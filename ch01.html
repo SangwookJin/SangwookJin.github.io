@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1장. 초음속 유동은 어떻게 만들어질까? — 수식 없이 읽는 극초음속 추진</title>
+<meta name="description" content="정원 호스는 끝을 누르면 빨라지고 넓어지면 느려지는데, 로켓 노즐은 왜 넓어질수록 공기가 더 빨라질까? 수축-확산(라발) 노즐의 역설과 질식(choking)을 비유로 풀어봅니다.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/ch01.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="수식 없이 읽는 극초음속 추진" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="수식 없이 읽는 극초음속 추진">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="1장. 초음속 유동은 어떻게 만들어질까?">
+<meta property="og:description" content="넓어지면 느려져야 하는데, 왜 오히려 더 빨라질까? 수축-확산 노즐의 역설을 말로 풀어봅니다.">
+<meta property="og:url" content="https://sangwookjin.github.io/ch01.html">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:section" content="PART 1 · 공기가 총알보다 빨라질 때 벌어지는 일">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "1장. 초음속 유동은 어떻게 만들어질까?",
+  "description": "수축-확산(라발) 노즐에서 공기가 마하 1을 넘어 가속되는 원리를 비유로 설명한다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "url": "https://sangwookjin.github.io/ch01.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/ch01.html",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "수식 없이 읽는 극초음속 추진", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">MACH 5+</span>
+      <span class="brand__title">수식 없이 읽는 극초음속 추진</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="index.html#outline">목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <span class="chip">1장 · PART 1</span>
+        <h1>초음속 유동은 어떻게 만들어질까?</h1>
+        <div class="article-meta">
+          <span>2026. 12. 17.</span>
+          <span>약 4분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">"넓어지면 느려져야 하는데, 왜 오히려 더 빨라질까?" — 수축-확산 노즐의 역설을 말로 풀어봅니다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 정원 호스의 상식과 배신</h2>
+        <p>정원 호스 끝을 손가락으로 살짝 누르면 물줄기가 세차게 튀어나갑니다. 좁은 틈으로 같은 양의 물이 지나가려니 속도가 빨라지는 거죠. 반대로 관이 넓어지면 물의 속도는 뚝 떨어집니다. 물은 아무리 세게 눌러도 부피가 거의 줄어들지 않기 때문입니다.</p>
+        <p>그래서 유체역학을 처음 배운 학생들은 당연히 이렇게 생각합니다. <strong>"통로가 좁아지면 빨라지고, 넓어지면 느려진다."</strong> 하지만 초음속의 세계에서는 이 상식이 정반대로 뒤집힙니다.</p>
+
+        <h2>2. 공기는 꾹 누르면 줄어든다</h2>
+        <p>물과 달리 공기는 '압축되는 기체'입니다. 속도가 느릴 때(아음속)는 공기도 밀도가 크게 변하지 않아서, 물처럼 통로가 좁아질수록 빨라집니다. 노즐 앞부분이 점점 좁아지는 이유가 바로 이것이죠.</p>
+        <p>공기가 계속 가속되다가 통로의 가장 좁은 곳인 <strong>'목(Throat)'</strong>에 다다르면, 속도가 마침내 소리의 속도, 즉 마하 1에 도달합니다. 여기서 신기한 일이 벌어집니다. 유동이 음속에 도달하는 순간, 뒤쪽의 압력 변화 신호가 더 이상 앞쪽으로 거슬러 올라가지 못합니다. 마치 꽉 막힌 톨게이트처럼 목을 통과할 수 있는 최대 공기량이 딱 고정되어 버리는데, 이것을 유체역학에서는 <strong>'질식(Choking)'</strong>이라고 부릅니다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="수축-확산 노즐에서 아음속 구간은 좁아지며 가속하고, 목에서 마하 1에 도달한 뒤, 확산 구간에서는 넓어지며 더 가속하는 모습">
+            <defs>
+              <linearGradient id="flowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.22"/>
+                <stop offset="38%" stop-color="#3b82f6" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.35"/>
+              </linearGradient>
+            </defs>
+            <path d="M 30 35 Q 150 35 215 70 Q 320 40 530 22 L 530 168 Q 320 150 215 120 Q 150 155 30 155 Z" fill="url(#flowGrad)" stroke="#64748b" stroke-width="2.5"/>
+            <line x1="215" y1="20" x2="215" y2="170" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M 55 95 L 155 95" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="155,89 169,95 155,101" fill="#2563eb"/>
+            <path d="M 245 95 L 495 95" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="495,88 512,95 495,102" fill="#d97706"/>
+            <text x="110" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">아음속 (M &lt; 1)</text>
+            <text x="110" y="138" text-anchor="middle" font-size="11" fill="#8b93a1">좁아질수록 가속</text>
+            <text x="215" y="15" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">목 (M = 1)</text>
+            <text x="390" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">초음속 (M &gt; 1)</text>
+            <text x="390" y="138" text-anchor="middle" font-size="11" fill="#8b93a1">넓어지며 급팽창 · 더 빨라짐</text>
+          </svg>
+          <figcaption>그림 1-1. 수축-확산(라발) 노즐에서 속도가 마하 1을 넘어가는 원리</figcaption>
+        </figure>
+
+        <h2>3. 넓어지는데 오히려 빨라지는 반전</h2>
+        <p>이제 목을 지났습니다. 통로가 다시 넓어지기 시작합니다. 물이라면 여기서 속도가 느려져야 하지만, 높은 압력으로 꾹 눌려 있던 공기는 갑자기 뻥 뚫린 공간을 만나며 순식간에 팽창합니다.</p>
+        <p>이때 핵심이 하나 있습니다. <strong>통로가 넓어지는 비율보다, 공기가 팽창해서 옅어지는(밀도가 줄어드는) 비율이 훨씬 크다</strong>는 점입니다. 매초 목을 지나온 똑같은 양의 공기가 계속 빠져나가야 하는데, 공기가 순식간에 듬성듬성해지니 살아남기 위해(?) 오히려 속도를 더 높여서 달려 나갈 수밖에 없는 겁니다.</p>
+
+        <div class="callout">
+          <strong>한 줄 요약</strong>
+          수축-확산 노즐은 공기가 쥐고 있던 '압력과 열 에너지'를 앞으로 튀어나가는 '운동 에너지'로 한꺼번에 환전해 주는 장치입니다.
+        </div>
+
+        <p>다음 장에서는 이렇게 마하 1을 넘긴 유동이 어디까지 빨라질 수 있는지, 그리고 왜 하필 '마하 5'라는 숫자가 경계로 불리는지 살펴봅니다.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev is-disabled" href="index.html" aria-disabled="true">
+          <span class="k">이전 글</span>
+          <span class="t">첫 번째 글입니다</span>
+        </a>
+        <a class="next" href="ch02.html">
+          <span class="k">다음 글</span>
+          <span class="t">2장. 왜 하필 '마하 5'부터 극초음속일까?</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>수식 없이 읽는 극초음속 추진</em> (집필 중)</span>
+    <span><a href="index.html#outline">전체 목차</a> · <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

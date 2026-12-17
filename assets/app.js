@@ -1,0 +1,55 @@
+/* Theme toggle + hash shortcuts (#ch01 → ch01.html) */
+(function () {
+  var root = document.documentElement;
+
+  function effectiveTheme() {
+    var stored = null;
+    try { stored = localStorage.getItem("theme"); } catch (e) {}
+    if (stored === "dark" || stored === "light") return stored;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function setLabel(theme) {
+    var btn = document.querySelector(".theme-toggle");
+    if (btn) btn.setAttribute("aria-label", theme === "dark" ? "밝은 화면으로 전환" : "어두운 화면으로 전환");
+  }
+
+  function apply(theme) {
+    if (theme === "dark" || theme === "light") {
+      root.setAttribute("data-theme", theme);
+    } else {
+      root.removeAttribute("data-theme");
+    }
+    setLabel(effectiveTheme());
+  }
+
+  var stored = null;
+  try { stored = localStorage.getItem("theme"); } catch (e) {}
+  apply(stored);
+
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+    setLabel(effectiveTheme());
+  });
+
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest(".theme-toggle") : null;
+    if (!btn) return;
+    ev.preventDefault();
+    var next = effectiveTheme() === "dark" ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  /* Short share links on the home page: /#ch01, /#ch02 */
+  var MAP = { ch01: "ch01.html", ch02: "ch02.html" };
+
+  function routeHash() {
+    var key = (location.hash || "").replace("#", "").toLowerCase();
+    if (!MAP[key]) return;
+    if (document.body.classList.contains("is-article")) return;
+    location.replace(MAP[key]);
+  }
+
+  routeHash();
+  window.addEventListener("hashchange", routeHash);
+})();
