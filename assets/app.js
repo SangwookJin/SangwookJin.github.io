@@ -38,6 +38,7 @@
     var next = effectiveTheme() === "dark" ? "light" : "dark";
     apply(next);
     try { localStorage.setItem("theme", next); } catch (e) {}
+    setLabel(next);
   });
 
   /* Short share links on the home page: /#ch01, /#ch02 */
