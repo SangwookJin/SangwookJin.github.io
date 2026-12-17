@@ -1,4 +1,4 @@
-/* Theme toggle + hash shortcuts (#ch01 → ch01.html) */
+/* Theme toggle + hash shortcuts (#prologue/#ch01/#ch02 → 장 페이지) */
 (function () {
   var root = document.documentElement;
 
@@ -41,8 +41,8 @@
     setLabel(next);
   });
 
-  /* Short share links on the home page: /#ch01, /#ch02 */
-  var MAP = { ch01: "ch01.html", ch02: "ch02.html" };
+  /* Short share links on the home page: /#prologue, /#ch01, /#ch02 */
+  var MAP = { prologue: "prologue.html", ch01: "ch01.html", ch02: "ch02.html" };
 
   function routeHash() {
     var key = (location.hash || "").replace("#", "").toLowerCase();
