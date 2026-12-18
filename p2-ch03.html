@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2편 3장. 열을 더할수록 흐름이 막히고, 오히려 가속된다 — 레일리 유동과 이중모드 램제트 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="넓이가 변하지 않는 곧은 관에 마찰 대신 열을 계속 더하면 아음속 공기는 부풀어 빨라지고 초음속 공기는 눌리며 느려진다. 둘 다 마하 1에서 막히는 열적 질식, 그 막힘이 '보이지 않는 목'이 되어 초음속 가속을 만드는 이중모드 램제트의 이야기를 수식 없이 읽는다.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p2-ch03.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2편 3장. 열을 더할수록 흐름이 막히고, 오히려 가속된다 — 레일리 유동과 이중모드 램제트">
+<meta property="og:description" content="곧은 관에 열을 더하면 아음속은 빨라지고 초음속은 느려진다. 마하 1에 막히는 열적 질식이 '보이지 않는 목'이 되어 초음속 가속을 만드는 이중모드 램제트.">
+<meta property="og:url" content="https://sangwookjin.github.io/p2-ch03.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/sjx61-scramjet-engine-test.jpg">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:section" content="2편 PART 1 · 초음속을 만들고, 관을 통과하기">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "2편 3장. 열을 더할수록 흐름이 막히고, 오히려 가속된다 — 레일리 유동과 이중모드 램제트",
+  "description": "넓이가 변하지 않는 곧은 관에 마찰 대신 열을 계속 더하면 아음속 공기는 부풀어 빨라지고 초음속 공기는 눌리며 느려진다. 둘 다 마하 1에서 막히는 열적 질식, 그 막힘이 '보이지 않는 목'이 되어 초음속 가속을 만드는 이중모드 램제트의 이야기를 수식 없이 읽는다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "url": "https://sangwookjin.github.io/p2-ch03.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p2-ch03.html",
+  "image": "https://sangwookjin.github.io/assets/img/sjx61-scramjet-engine-test.jpg",
+  "articleSection": "2편 PART 1 · 초음속을 만들고, 관을 통과하기",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "오감으로 느끼는 열·유체 이야기", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#outline">목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">2편 · 수식 없이 이해하는 초음속·극초음속과 유동 계측</p>
+        <span class="chip">2편 3장 · PART 1</span>
+        <h1>열을 더할수록 흐름이 막히고, 오히려 가속된다 — 레일리 유동과 이중모드 램제트</h1>
+        <div class="article-meta">
+          <span>2026. 12. 18.</span>
+          <span>약 13분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">2장에서는 마찰이 흐름을 마하 1로 밀어 올렸다. 이번에는 마찰을 빼고, 연료가 타며 내뿜는 열을 관 안에 계속 불어넣어 보자. 놀랍게도 흐름은 또 마하 1을 향해 간다. 아음속은 부풀어 빨라지고, 초음속은 눌리며 느려진다. 그리고 열을 더 넣어 흐름을 마하 1에 딱 세우는 순간, 금속 목 하나 없는 관이 스스로 초음속을 밀어내는 '보이지 않는 노즐'로 바뀐다. 램제트와 스크램제트, 이중모드 램제트의 심장이 여기 있다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 마찰을 빼고 열만 더하는 관 — 레일리 유동</h2>
+        <p>2장에서 본 것은 넓이가 변하지 않는 곧은 관 안에서 벽과의 마찰이 하는 일이었다. 마찰은 아음속 공기를 빨라지게 하고 초음속 공기를 느려지게 하며, 둘 다 마하 1이라는 꼭대기로 밀어 올렸다. 이번에는 마찰을 잠시 빼 놓고, 그 대신 관 밖에서 열을 계속 넣어 보자. 연료를 태워 뜨거운 열을 내뿜는 연소실이 바로 이런 곳이다.</p>
+        <p>조건은 2장과 똑같이 소박하다. 관의 넓이는 변하지 않고, 공기는 관을 따라 곧게 흐른다. 다른 것은 딱 하나다. 2장에서는 열이 밖으로 새지 않는 보온병 같은 관을 생각했지만, 이제는 벽을 통해 열이 관 속으로 들어온다. 마찰은 없는 것으로 하고 열만 남겨 보자. 실제 엔진 안에서는 마찰과 열이 함께 있지만, 먼저 열 하나만 떼어 놓고 그 몫을 알아야 둘을 합쳐 볼 수 있다.</p>
+        <p>이렇게 넓이가 변하지 않는 관에 열을 더하는 흐름을 <strong>레일리 유동</strong>이라고 부른다. 이름은 영국의 물리학자 레일리 경(John William Strutt, 1842~1919)에서 왔다. 하늘은 왜 파란지 설명한 빛의 산란 이론으로 노벨 물리학상을 받은 그 사람이다. 빛이 공기 분자에 부딪히며 흩어지는 이야기를 하던 사람이, 공기 덩어리 자체에 열을 부으면 어떻게 흐르는지도 정리해 놓았다. 머리카락보다 가는 빛의 흩어짐과 관 속 공기의 움직임이 같은 사람의 손끝에서 정리된 셈이다.</p>
+        <p>이 이상한 관은 먼 나라 이야기가 아니다. 제트 엔진의 애프터버너, 가스터빈의 연소실, 그리고 다음 절들에서 만날 램제트와 스크램제트의 연소기 — 모두 관 안에서 연료를 태워 열을 불어넣는 곳이다. 공기를 태우는 엔진의 심장은 이 레일리 유동이라는 관 하나 위에 서 있다.</p>
+
+        <h2>2. 열을 더하면 무엇이 오르고 무엇이 깎이는가 — 총온도와 총압력</h2>
+        <p>열을 더하면 먼저 눈에 띄는 것은 온도다. 2장에서 온도를 두 가지로 나눠 보았다. 공기와 함께 달리며 재는 본래 온도(정온도)가 있고, 달리던 공기를 완전히 멈춰 세웠을 때 앞으로 가던 몫까지 모두 열로 바뀌어 더해지는 것을 합친 총온도(전온도)가 있다. 관 밖에서 열을 넣으면 공기가 가진 에너지 총량이 늘어나므로 이 총온도가 올라간다. 2장의 단열 관에서는 총온도가 입구와 출구에서 같았지만, 이제는 열을 넣은 만큼 총온도가 확실히 올라간다.</p>
+        <p>압력에도 같은 짝이 있었다. 공기와 함께 달리며 느끼는 본래 압력(정압), 바람이 정면으로 부딪히며 밀어붙이는 움직임 압력(동압), 그리고 둘을 모두 더해 공기를 완전히 멈춰 세웠을 때 모아지는 총압력(전압)이다. 공기가 가진 압력 에너지를 한데 모은 값이 총압력이었다.</p>
+        <p>그런데 열을 더하면 총압력은 오히려 깎인다. 열은 공기의 움직임을 아무렇게나 흩어 놓는 일이다. 가지런히 줄을 서서 앞으로 가던 공기 분자들이 뜨거워지며 제자리에서 이리저리 부딪히기 시작하면, 다시는 그 줄을 그대로 세울 수 없다. 2장에서 이 되돌릴 수 없이 흩어진 정도를 엔트로피라고 불렀다. 열을 더하는 것도 엔트로피를 올리는 일이고, 그 대가로 쓸 수 있는 압력 에너지 — 총압력 — 가 깎인다.</p>
+        <p>정리하면 이렇다. 열을 넣으면 공기의 총온도는 올라가고, 총압력은 내려간다. 가진 에너지의 총량은 늘었는데, 그 에너지로 방향을 정돈된 힘을 내는 능력은 줄어든 것이다. 열을 많이 넣을수록, 특히 빠른 공기에 넣을수록 이 깎임은 더 커진다. 이 장 전체에서 이 두 문장이 저울의 양쪽 접시처럼 오르고 내린다.</p>
+
+        <h2>3. 아음속에 열을 더하면 — 부풀어서 빨라진다</h2>
+        <p>이제 곧은 관 입구에 소리보다 느린 공기를 흘려넣고, 관 벽을 통해 열을 조금씩 더해 보자. 공기가 뜨거워지며 부풀어 오른다. 온도가 오른 공기 분자들이 서로 더 멀찍이 밀려나, 같은 부피 안에 들어 있는 공기의 양(밀도)이 줄어드는 것이다. 빵이 부풀면 같은 틀 안에 든 반죽의 양이 옅어지는 것과 같다.</p>
+        <p>2장에서 몇 번이고 되풀이한 균형을 떠올려 보자. 관의 넓이는 그대로고, 지나가는 공기의 양도 그대로다. [넓이 × 밀도 × 속도]가 일정하므로, 밀도가 줄어든 몫은 속도가 메워야 한다. 압력도 내려가 공기는 한층 더 부풀고, 그만큼 속도는 더 올라간다.</p>
+        <p>여기에 온도의 영향이 하나 더 붙는다. 온도가 오르면 공기 안의 소리 속도도 빨라진다. 마하수는 속도를 소리 속도로 나눈 비율이니, 아래에 놓인 소리 속도가 커지면 마하수는 좀처럼 오르기 어려울 것 같다. 그런데 아음속에서는 속도가 오르는 폭이 소리 속도가 오르는 폭보다 더 크다. 위에 놓인 속도가 아래의 잣대보다 더 빠르게 자라므로, 마하수는 오히려 올라간다. 2장의 마찰 때와는 반대의 이유다. 마찰은 온도를 내려 소리 속도를 느리게 만들었지만, 가열은 온도를 올려 소리 속도를 빠르게 만든다. 그런데도 아음속에서는 속도가 더 빨리 자란다.</p>
+        <p>결과는 마찰과 똑같은 방향이다. 마하 0.3으로 들어온 공기는 열을 받으며 마하 0.5, 마하 0.8로 빨라지고, 결국 마하 1을 향해 다가간다. 압력과 밀도는 내려가고 속도와 마하수는 올라간다. 마찰 대신 열을 넣어도, 아음속 공기는 곧은 관 안에서 빠른 쪽으로 옮겨 간다.</p>
+
+        <h2>4. 초음속에 열을 더하면 — 눌리며 느려진다</h2>
+        <p>이번에는 관 입구에 소리보다 빠른 공기를 넣어 보자. 마하 2짜리 공기는 1장의 확산부를 막 빠져나온 것처럼 차갑고 압력은 낮으며, 어마어마한 속도로 앞으로 달리고 있다. 이 공기에 열을 더하면 결과가 반대로 뒤집힌다.</p>
+        <p>달리던 공기에 열이 더해지면 공기가 눌린다. 본래 압력이 올라가고 밀도도 올라간다. 넓이가 그대로인 관에서 밀도가 올라가면, 같은 양을 밀어 보내기 위해 속도는 줄어들 수밖에 없다. [넓이 × 밀도 × 속도]의 균형이 이번에는 반대 방향으로 작동하는 것이다. 게다가 온도가 올라 소리 속도까지 빨라지니, 줄어든 속도를 더 큰 잣대로 나누게 되어 마하수는 더 빠르게 내려간다.</p>
+        <p>빠르게 달리던 공기의 운동에너지가 열로 바뀌며 스스로를 압축하고, 압축된 공기는 속도를 잃는다. 초음속 공기에게 열은 브레이크다. 마하 2로 들어온 공기는 마하 1.5, 마하 1.2로 주저앉고, 결국 마하 1에 닿는다. 여기서도 총압력은 계속 깎이고 엔트로피는 계속 오른다. 오히려 초음속에서 열을 더하면 총압력의 손실이 아음속 때보다 훨씬 크다. 빠른 공기에 열을 부으면 흐름의 정돈이 거칠게 무너지기 때문이다.</p>
+        <p>정리하면 레일리 유동에서 열은 양쪽에서 전혀 다른 얼굴을 한다. 아음속에서는 흐름을 밀어 올리는 조력자이고, 초음속에서는 브레이크다. 그런데 어느 쪽이든 도착지는 마하 1이다.</p>
+        <p>그래서 빨리 나는 엔진에 열을 넣는 일은 대단히 조심스럽다. 연료를 태워 추진력을 얻으려고 열을 넣는데, 그 열이 공기의 속도를 깎고 쓸 수 있는 압력을 태워 버린다. 초음속 연소가 어려운 이유가 여기 있다. 그런데 이 깎임과 막힘을 거꾸로 이용하는 방법이 있다.</p>
+
+        <h2>5. 열적 질식 — 마하 1에서 막힌다</h2>
+        <p>아음속은 아래에서, 초음속은 위에서 마하 1을 향해 다가온다. 2장의 파노 유동과 같은 그림이다. 마하 1은 엔트로피가 가장 높은 꼭대기이고, 열을 더하는 일은 엔트로피를 올리는 일이므로 그 꼭대기를 넘어설 수 없다. 아음속 공기에 열을 아무리 많이 넣어도 마하 1을 지나 마하 1.2가 되지 못하고, 초음속 공기에 열을 넣어도 마하 1 아래로 미끄러지지 못한 채 꼭대기에서 멈춘다.</p>
+        <p>관에 들어올 수 있는 열의 양에도 한계가 생긴다. 흐름이 어느 지점에서 마하 1에 딱 닿으면, 그 뒤로는 아무리 벽을 뜨겁게 달궈도 열이 더 들어가지 않는다. 흐름이 열을 받아들일 자리가 이미 꽉 찬 것이다. 이것을 <strong>열적 질식</strong>이라고 부른다. 2장의 파노 질식이 관의 길이가 유량을 정했던 것이라면, 열적 질식은 더해 준 열의 양이 유량을 정한다. 관은 그대로인데, 열이 목이 된 셈이다. 그림 3-1이 넓이가 같은 관에서 열을 더할 때 마하수가 움직이는 모습을 한눈에 보여 준다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 452" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="레일리 유동 도해. 왼쪽은 아음속 입구로, 벽을 통해 열을 더하면 화살표가 길어지며 마하수가 올라간다. 오른쪽은 초음속 입구로, 열을 더하면 화살표가 짧아지며 마하수가 내려간다. 아래 그래프에서 두 곡선이 열적 질식 지점인 마하 1에 함께 닿는다">
+            <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">레일리 유동 — 열만 더해도 아음속은 빨라지고 초음속은 느려진다</text>
+
+            <!-- ===== left: subsonic ===== -->
+            <text x="20" y="46" font-size="11.5" font-weight="700" fill="var(--dg-cool)">아음속 입구 — 열이 밀어 올린다</text>
+            <rect x="24" y="64" width="242" height="60" fill="var(--dg-cool)" opacity="0.07"/>
+            <line x1="24" y1="64" x2="266" y2="64" stroke="currentColor" stroke-width="2.4" opacity="0.6"/>
+            <line x1="24" y1="124" x2="266" y2="124" stroke="currentColor" stroke-width="2.4" opacity="0.6"/>
+            <line x1="24" y1="94" x2="266" y2="94" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.18"/>
+
+            <!-- heat arrows into the duct -->
+            <g stroke="var(--dg-hot)" stroke-width="1.4" opacity="0.85">
+              <line x1="56" y1="51" x2="56" y2="61"/><line x1="56" y1="137" x2="56" y2="127"/>
+              <line x1="106" y1="51" x2="106" y2="61"/><line x1="106" y1="137" x2="106" y2="127"/>
+              <line x1="156" y1="51" x2="156" y2="61"/><line x1="156" y1="137" x2="156" y2="127"/>
+              <line x1="206" y1="51" x2="206" y2="61"/><line x1="206" y1="137" x2="206" y2="127"/>
+            </g>
+            <g fill="var(--dg-hot)" opacity="0.85">
+              <polygon points="56,64 52.5,57 59.5,57"/><polygon points="56,124 52.5,131 59.5,131"/>
+              <polygon points="106,64 102.5,57 109.5,57"/><polygon points="106,124 102.5,131 109.5,131"/>
+              <polygon points="156,64 152.5,57 159.5,57"/><polygon points="156,124 152.5,131 159.5,131"/>
+              <polygon points="206,64 202.5,57 209.5,57"/><polygon points="206,124 202.5,131 209.5,131"/>
+            </g>
+
+            <!-- growing flow arrows -->
+            <g stroke="var(--dg-cool)" stroke-width="1.8" stroke-linecap="round" opacity="0.8">
+              <line x1="32" y1="94" x2="46" y2="94"/>
+              <line x1="78" y1="94" x2="100" y2="94"/>
+              <line x1="132" y1="94" x2="164" y2="94"/>
+              <line x1="196" y1="94" x2="238" y2="94"/>
+            </g>
+            <g fill="var(--dg-cool)" opacity="0.9">
+              <polygon points="51,94 43,90 43,98"/>
+              <polygon points="106,94 98,90 98,98"/>
+              <polygon points="170,94 162,90 162,98"/>
+              <polygon points="244,94 236,90 236,98"/>
+            </g>
+
+            <!-- particles: dense at inlet, sparse at exit -->
+            <g fill="var(--dg-cool)" opacity="0.55">
+              <circle cx="34" cy="71" r="1.7"/><circle cx="46" cy="78" r="1.7"/><circle cx="58" cy="71" r="1.7"/><circle cx="70" cy="76" r="1.7"/>
+              <circle cx="34" cy="109" r="1.7"/><circle cx="46" cy="116" r="1.7"/><circle cx="58" cy="109" r="1.7"/><circle cx="70" cy="115" r="1.7"/>
+              <circle cx="122" cy="72" r="1.6"/><circle cx="142" cy="112" r="1.6"/><circle cx="164" cy="72" r="1.6"/><circle cx="182" cy="112" r="1.6"/>
+              <circle cx="222" cy="72" r="1.5"/><circle cx="244" cy="112" r="1.5"/><circle cx="256" cy="78" r="1.5"/>
+            </g>
+
+            <text x="24" y="142" font-size="10.5" fill="var(--ink-muted)">느림 · 밀도 높음</text>
+            <text x="266" y="142" text-anchor="end" font-size="10.5" fill="var(--ink-muted)">빨라짐 · 밀도 낮음</text>
+            <text x="145" y="160" text-anchor="middle" font-size="10" fill="var(--ink-soft)">온도 ↑ &#160;|&#160; 속도 ↑ · 마하 ↑</text>
+
+            <!-- ===== right: supersonic ===== -->
+            <text x="294" y="46" font-size="11.5" font-weight="700" fill="var(--dg-hot)">초음속 입구 — 열이 브레이크를 건다</text>
+            <rect x="294" y="64" width="242" height="60" fill="var(--dg-hot)" opacity="0.06"/>
+            <line x1="294" y1="64" x2="536" y2="64" stroke="currentColor" stroke-width="2.4" opacity="0.6"/>
+            <line x1="294" y1="124" x2="536" y2="124" stroke="currentColor" stroke-width="2.4" opacity="0.6"/>
+            <line x1="294" y1="94" x2="536" y2="94" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.18"/>
+
+            <!-- heat arrows into the duct -->
+            <g stroke="var(--dg-hot)" stroke-width="1.4" opacity="0.85">
+              <line x1="326" y1="51" x2="326" y2="61"/><line x1="326" y1="137" x2="326" y2="127"/>
+              <line x1="376" y1="51" x2="376" y2="61"/><line x1="376" y1="137" x2="376" y2="127"/>
+              <line x1="426" y1="51" x2="426" y2="61"/><line x1="426" y1="137" x2="426" y2="127"/>
+              <line x1="476" y1="51" x2="476" y2="61"/><line x1="476" y1="137" x2="476" y2="127"/>
+            </g>
+            <g fill="var(--dg-hot)" opacity="0.85">
+              <polygon points="326,64 322.5,57 329.5,57"/><polygon points="326,124 322.5,131 329.5,131"/>
+              <polygon points="376,64 372.5,57 379.5,57"/><polygon points="376,124 372.5,131 379.5,131"/>
+              <polygon points="426,64 422.5,57 429.5,57"/><polygon points="426,124 422.5,131 429.5,131"/>
+              <polygon points="476,64 472.5,57 479.5,57"/><polygon points="476,124 472.5,131 479.5,131"/>
+            </g>
+
+            <!-- shrinking flow arrows -->
+            <g stroke="var(--dg-hot)" stroke-width="1.8" stroke-linecap="round" opacity="0.8">
+              <line x1="302" y1="94" x2="344" y2="94"/>
+              <line x1="370" y1="94" x2="396" y2="94"/>
+              <line x1="420" y1="94" x2="438" y2="94"/>
+              <line x1="462" y1="94" x2="474" y2="94"/>
+            </g>
+            <g fill="var(--dg-hot)" opacity="0.9">
+              <polygon points="350,94 342,90 342,98"/>
+              <polygon points="402,94 394,90 394,98"/>
+              <polygon points="443,94 435,90 435,98"/>
+              <polygon points="479,94 471,90 471,98"/>
+            </g>
+
+            <!-- particles: sparse at inlet, dense at exit -->
+            <g fill="var(--dg-hot)" opacity="0.55">
+              <circle cx="312" cy="72" r="1.5"/><circle cx="336" cy="112" r="1.5"/><circle cx="366" cy="78" r="1.5"/><circle cx="396" cy="72" r="1.5"/>
+              <circle cx="412" cy="72" r="1.6"/><circle cx="430" cy="78" r="1.6"/><circle cx="448" cy="72" r="1.6"/><circle cx="466" cy="78" r="1.6"/>
+              <circle cx="420" cy="110" r="1.6"/><circle cx="438" cy="116" r="1.6"/><circle cx="456" cy="110" r="1.6"/><circle cx="474" cy="116" r="1.6"/>
+              <circle cx="490" cy="74" r="1.7"/><circle cx="494" cy="112" r="1.7"/><circle cx="510" cy="92" r="1.7"/>
+            </g>
+
+            <text x="294" y="142" font-size="10.5" fill="var(--ink-muted)">빠름 · 밀도 낮음</text>
+            <text x="536" y="142" text-anchor="end" font-size="10.5" fill="var(--ink-muted)">느려짐 · 압력·밀도 높음</text>
+            <text x="415" y="160" text-anchor="middle" font-size="10" fill="var(--ink-soft)">온도 ↑ &#160;|&#160; 속도 ↓ · 마하 ↓</text>
+
+            <text x="290" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-soft)">열을 더하면 — 총온도 ↑ &#160;·&#160; 총압력 ↓ (엔트로피 ↑)</text>
+
+            <!-- ===== graph ===== -->
+            <line x1="44" y1="412" x2="536" y2="412" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+            <text x="8" y="206" font-size="9.5" fill="var(--ink-muted)">마하수</text>
+
+            <!-- Mach 1 line -->
+            <line x1="44" y1="282" x2="536" y2="282" stroke="var(--dg-hot)" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.6"/>
+            <text x="50" y="275" font-size="10" font-weight="700" fill="var(--dg-hot)">마하 1</text>
+
+            <!-- max heat -->
+            <line x1="506" y1="204" x2="506" y2="412" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" opacity="0.3"/>
+            <text x="506" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-muted)">열적 질식 지점</text>
+
+            <!-- supersonic curve -->
+            <path d="M70 216 C 190 228, 360 258, 506 282" fill="none" stroke="var(--dg-hot)" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="70" cy="216" r="3" fill="var(--dg-hot)"/>
+            <text x="82" y="212" font-size="10.5" font-weight="700" fill="var(--dg-hot)">초음속 입구 (마하 &gt; 1)</text>
+            <text x="120" y="262" font-size="10" fill="var(--dg-hot)">열을 더할수록 마하 ↓</text>
+
+            <!-- subsonic curve -->
+            <path d="M70 398 C 200 392, 360 356, 506 282" fill="none" stroke="var(--dg-cool)" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="70" cy="398" r="3" fill="var(--dg-cool)"/>
+            <text x="82" y="386" font-size="10.5" font-weight="700" fill="var(--dg-cool)">아음속 입구 (마하 &lt; 1)</text>
+            <text x="120" y="344" font-size="10" fill="var(--dg-cool)">열을 더할수록 마하 ↑</text>
+
+            <!-- meeting point -->
+            <circle cx="506" cy="282" r="4" fill="var(--dg-hot)"/>
+            <text x="498" y="302" text-anchor="end" font-size="10" font-weight="700" fill="var(--ink-soft)">출구: 마하 1</text>
+
+            <text x="290" y="434" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">더한 열 (열량) →</text>
+          </svg>
+          <figcaption>그림 3-1. 레일리 유동. 넓이가 변하지 않는 곧은 관에 벽을 통해 열을 더한다(위 단면의 붉은 화살표). 아음속 흐름(왼쪽)은 부풀어 빨라지며 마하수가 올라가고, 초음속 흐름(오른쪽)은 눌리며 느려져 마하수가 내려간다. 아래 그래프처럼 두 곡선은 모두 열을 더할수록 마하 1에 가까워지고, 더 이상 열을 받아들일 수 없는 열적 질식 지점에서 만난다</figcaption>
+        </figure>
+
+        <p>열적 질식 지점은 총온도가 가장 높은 곳이기도 하다. 그 지점에 이르기 전까지는 열을 넣을수록 총온도가 올라가지만, 마하 1에 닿으면 총온도도 더는 오르지 못한다. 연소기에서 낼 수 있는 가장 뜨거운 상태가 바로 이 꼭대기다. 연료를 아무리 많이 뿌려도 이 꼭대기 위로 공기를 데울 수는 없다.</p>
+        <p>질식한 흐름은 방법을 바꾼다. 아음속으로 들어오던 공기는 입구로 들어오는 양 자체를 줄여, 관을 천천히 지나는 동안 열을 받아 출구에서 딱 마하 1이 되도록 몸을 낮춘다. 초음속으로 들어오던 공기는 관 안에 수직 충격파를 세워 한 번에 아음속으로 떨어뜨린 뒤, 남은 구간에서 열을 받아 다시 마하 1에 닿는다. 2장에서 관이 너무 길 때 보았던 두 장면과 같은 얼굴이다. 다른 것은 '긴 관' 대신 '많은 열'이 그 역할을 한다는 것뿐이다.</p>
+        <p>연소기 설계자의 입장에서 열적 질식은 골칫거리다. 연료를 더 태워 힘을 내고 싶어도 마하 1이라는 천장에 막혀 열을 더 넣을 수 없으니 말이다. 연소실에 연료를 너무 많이 뿌리면 흐름이 흔들리거나 불이 붙지 못하는 것도 이 천장 때문이다. 그런데 이 천장을 일부러 만들어 쓰는 엔진이 있다.</p>
+
+        <h2>6. 반전 — 열적 질식이 '보이지 않는 목'이 된다</h2>
+        <p>1장에서 초음속을 만드는 도구를 배웠다. 좁아지는 관으로 아음속 공기를 마하 1까지 밀어 올리고, 그 뒤에 이어지는 넓어지는 관(확산부)에서 마하 1을 넘겨 마하 2, 마하 3으로 가속했다. 이때 마하 1이 되는 잘록한 자리가 목이고, 그것은 금속으로 만들어진 실제 관의 좁아진 부분이었다.</p>
+        <p>이제 그 금속 목을 아예 없애 보자. 램제트와 스크램제트는 달리며 밀려 들어오는 공기를 압축기 없이 스스로 압축해 태우는 엔진이다. 흡입구로 들어온 초음속 공기는 비스듬한 충격파들을 지나며 느려지고, 단면적이 거의 변하지 않는 격리기라는 관을 지나 연소기로 들어간다. 연소기는 앞이 좁고 뒤로 갈수록 넓어지는 관이다. 목은 없다.</p>
+        <p>이 연소기 안의 아음속 공기에 연료를 뿌려 열을 더해 보자. 아음속 공기는 열을 받으면 부풀어 빨라지고, 마침내 연소기의 어느 지점에서 딱 마하 1에 닿는다. 열적 질식이다. 바로 그 지점이 '보이지 않는 목'이 된다. 그 뒤로 연소기는 넓어지고, 마하 1에 닿은 공기는 1장의 확산부에서와 똑같이 다시 초음속으로 가속된다. 금속 목 없이도 초음속 가속이 시작되는 것이다.</p>
+        <p>반전이다. 아음속 연소 구간을 막아 버리던 열적 질식이, 그 막히는 자리를 목으로 삼아 초음속 가속의 출발점으로 바꿔 놓았다. 흐름에 열을 부으면 부을수록 막히는데, 그 막힘이 다시 가속의 씨앗이 된다. 브레이크와 엑셀이 같은 페달에 달린 셈이다. 그래서 사람들은 이 보이지 않는 목을 <strong>열적 목</strong>, 또는 가상의 목이라고 부른다. 엔진의 어디에도 그런 금속은 없지만, 흐름 입장에서는 1장의 목과 똑같이 작동한다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 532" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="열적 목과 이중모드 램제트 도해. 위는 아음속 연소기에서 열을 받은 공기가 마하 1이 되는 열적 목을 지나 넓어지는 관에서 다시 초음속으로 가속되는 모습이다. 아래는 저속 램제트 모드에서 충격파열이 연소기 안으로 들어오고, 고속 스크램제트 모드에서는 충격파열이 격리기 쪽으로 밀려나 연소기 안이 초음속인 채로 있는 모습이다">
+            <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">열적 질식이 만든 '보이지 않는 목' — 이중모드 램제트</text>
+
+            <!-- ===== panel 1 ===== -->
+            <text x="20" y="44" font-size="11" font-weight="700" fill="var(--dg-cool)">① 아음속 연소기에 열을 더하면 — 연소기 안에 '보이지 않는 목'이 생긴다</text>
+
+            <rect x="30" y="90" width="170" height="60" fill="var(--dg-hot)" opacity="0.05"/>
+            <polygon points="200,104 300,104 300,136 200,136" fill="var(--dg-cool)" opacity="0.12"/>
+            <polygon points="300,104 530,78 530,162 300,136" fill="var(--dg-hot)" opacity="0.05"/>
+
+            <!-- walls -->
+            <path d="M30 90 L100 104 L200 104 L530 78" fill="none" stroke="currentColor" stroke-width="2.4" opacity="0.6" stroke-linejoin="round"/>
+            <path d="M30 150 L100 136 L200 136 L530 162" fill="none" stroke="currentColor" stroke-width="2.4" opacity="0.6" stroke-linejoin="round"/>
+            <line x1="30" y1="120" x2="530" y2="120" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.15"/>
+
+            <!-- heat arrows -->
+            <g stroke="var(--dg-hot)" stroke-width="1.4" opacity="0.85">
+              <line x1="232" y1="82" x2="232" y2="95"/><line x1="232" y1="160" x2="232" y2="143"/>
+              <line x1="258" y1="82" x2="258" y2="95"/><line x1="258" y1="160" x2="258" y2="143"/>
+              <line x1="284" y1="82" x2="284" y2="95"/><line x1="284" y1="160" x2="284" y2="143"/>
+            </g>
+            <g fill="var(--dg-hot)" opacity="0.85">
+              <polygon points="232,99 228.5,92 235.5,92"/><polygon points="232,139 228.5,146 235.5,146"/>
+              <polygon points="258,99 254.5,92 261.5,92"/><polygon points="258,139 254.5,146 261.5,146"/>
+              <polygon points="284,99 280.5,92 287.5,92"/><polygon points="284,139 280.5,146 287.5,146"/>
+            </g>
+
+            <!-- flow arrows: supersonic inlet (shrinking) -->
+            <g stroke="var(--dg-hot)" stroke-width="1.7" stroke-linecap="round" opacity="0.8">
+              <line x1="40" y1="120" x2="70" y2="120"/>
+              <line x1="108" y1="120" x2="132" y2="120"/>
+              <line x1="150" y1="120" x2="176" y2="120"/>
+            </g>
+            <g fill="var(--dg-hot)" opacity="0.9">
+              <polygon points="76,120 68,116 68,124"/>
+              <polygon points="138,120 130,116 130,124"/>
+              <polygon points="182,120 174,116 174,124"/>
+            </g>
+            <!-- subsonic combustor (growing) -->
+            <g stroke="var(--dg-cool)" stroke-width="1.7" stroke-linecap="round" opacity="0.8">
+              <line x1="206" y1="120" x2="228" y2="120"/>
+              <line x1="244" y1="120" x2="262" y2="120"/>
+              <line x1="274" y1="120" x2="288" y2="120"/>
+            </g>
+            <g fill="var(--dg-cool)" opacity="0.9">
+              <polygon points="234,120 226,116 226,124"/>
+              <polygon points="268,120 260,116 260,124"/>
+              <polygon points="294,120 286,116 286,124"/>
+            </g>
+            <!-- after thermal throat: supersonic (growing) -->
+            <g stroke="var(--dg-hot)" stroke-width="1.8" stroke-linecap="round" opacity="0.8">
+              <line x1="308" y1="120" x2="334" y2="120"/>
+              <line x1="356" y1="120" x2="392" y2="120"/>
+              <line x1="416" y1="120" x2="462" y2="120"/>
+              <line x1="486" y1="120" x2="524" y2="120"/>
+            </g>
+            <g fill="var(--dg-hot)" opacity="0.9">
+              <polygon points="340,120 332,116 332,124"/>
+              <polygon points="398,120 390,116 390,124"/>
+              <polygon points="468,120 460,116 460,124"/>
+              <polygon points="530,120 522,116 522,124"/>
+            </g>
+
+            <!-- thermal throat -->
+            <line x1="300" y1="64" x2="300" y2="150" stroke="var(--dg-warm)" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <text x="300" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--dg-warm)">열적 목 (마하 1)</text>
+
+            <text x="55" y="176" text-anchor="middle" font-size="10" fill="var(--ink-muted)">흡입구</text>
+            <text x="150" y="176" text-anchor="middle" font-size="10" fill="var(--ink-muted)">격리기 (넓이 일정)</text>
+            <text x="255" y="176" text-anchor="middle" font-size="10" fill="var(--ink-muted)">연소기</text>
+            <text x="470" y="176" text-anchor="middle" font-size="10" fill="var(--ink-muted)">넓어지는 관 → 노즐</text>
+
+            <text x="55" y="193" text-anchor="middle" font-size="10" font-weight="700" fill="var(--dg-hot)">초음속</text>
+            <text x="250" y="193" text-anchor="middle" font-size="10" font-weight="700" fill="var(--dg-cool)">아음속 — 열을 받아 마하 1로</text>
+            <text x="440" y="193" text-anchor="middle" font-size="10" font-weight="700" fill="var(--dg-hot)">다시 초음속으로 가속</text>
+
+            <!-- ===== panel 2 ===== -->
+            <text x="20" y="226" font-size="11" font-weight="700" fill="var(--ink)">② 비행 속도에 따라 충격파열과 목의 자리가 움직인다</text>
+
+            <!-- row A : low speed ramjet -->
+            <text x="20" y="250" font-size="10.5" font-weight="700" fill="var(--dg-cool)">저속 · 램제트 모드 — 충격파열이 연소기 안으로 들어와 아음속으로 탄다</text>
+            <polygon points="30,263 80,271 170,271 170,299 80,299 30,307" fill="var(--dg-hot)" opacity="0.05"/>
+            <polygon points="170,271 330,271 330,299 170,299" fill="var(--dg-cool)" opacity="0.12"/>
+            <polygon points="330,271 530,250 530,320 330,299" fill="var(--dg-hot)" opacity="0.05"/>
+            <path d="M30 263 L80 271 L170 271 L330 271 L530 250" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.6" stroke-linejoin="round"/>
+            <path d="M30 307 L80 299 L170 299 L330 299 L530 320" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.6" stroke-linejoin="round"/>
+            <line x1="30" y1="285" x2="530" y2="285" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.15"/>
+
+            <!-- shock train in combustor -->
+            <g fill="none" stroke="var(--dg-hot)" stroke-width="1.6" stroke-linejoin="round" opacity="0.9">
+              <path d="M186 271 L190 278 L182 285 L190 292 L186 299"/>
+              <path d="M210 271 L214 278 L206 285 L214 292 L210 299"/>
+              <path d="M236 271 L240 278 L232 285 L240 292 L236 299"/>
+              <path d="M266 271 L270 278 L262 285 L270 292 L266 299"/>
+            </g>
+            <text x="226" y="263" text-anchor="middle" font-size="10" font-weight="700" fill="var(--dg-hot)">충격파열</text>
+            <line x1="330" y1="262" x2="330" y2="300" stroke="var(--dg-warm)" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <text x="330" y="256" text-anchor="middle" font-size="10" font-weight="700" fill="var(--dg-warm)">열적 목</text>
+
+            <g stroke="var(--dg-hot)" stroke-width="1.6" stroke-linecap="round" opacity="0.8">
+              <line x1="40" y1="285" x2="62" y2="285"/><line x1="92" y1="285" x2="114" y2="285"/><line x1="140" y1="285" x2="164" y2="285"/>
+            </g>
+            <g fill="var(--dg-hot)" opacity="0.9">
+              <polygon points="68,285 60,281 60,289"/><polygon points="120,285 112,281 112,289"/><polygon points="170,285 162,281 162,289"/>
+            </g>
+            <g stroke="var(--dg-cool)" stroke-width="1.6" stroke-linecap="round" opacity="0.8">
+              <line x1="186" y1="285" x2="212" y2="285"/><line x1="234" y1="285" x2="262" y2="285"/><line x1="282" y1="285" x2="312" y2="285"/>
+            </g>
+            <g fill="var(--dg-cool)" opacity="0.9">
+              <polygon points="218,285 210,281 210,289"/><polygon points="268,285 260,281 260,289"/><polygon points="318,285 310,281 310,289"/>
+            </g>
+            <g stroke="var(--dg-hot)" stroke-width="1.7" stroke-linecap="round" opacity="0.8">
+              <line x1="340" y1="285" x2="382" y2="285"/><line x1="406" y1="285" x2="462" y2="285"/>
+            </g>
+            <g fill="var(--dg-hot)" opacity="0.9">
+              <polygon points="388,285 380,281 380,289"/><polygon points="468,285 460,281 460,289"/>
+            </g>
+
+            <text x="245" y="334" text-anchor="middle" font-size="10" fill="var(--ink-muted)">충격파열 뒤: 아음속</text>
+            <text x="428" y="334" text-anchor="middle" font-size="10" fill="var(--ink-muted)">열적 목에서 마하 1 → 다시 초음속</text>
+
+            <!-- row B : high speed scramjet -->
+            <text x="20" y="370" font-size="10.5" font-weight="700" fill="var(--dg-hot)">고속 · 스크램제트 모드 — 충격파열이 격리기로 밀려나 연소기 안도 초음속</text>
+            <polygon points="30,383 80,391 230,391 230,419 80,419 30,427" fill="var(--dg-hot)" opacity="0.05"/>
+            <polygon points="230,391 530,368 530,442 230,419" fill="var(--dg-hot)" opacity="0.05"/>
+            <path d="M30 383 L80 391 L230 391 L530 368" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.6" stroke-linejoin="round"/>
+            <path d="M30 427 L80 419 L230 419 L530 442" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.6" stroke-linejoin="round"/>
+            <line x1="30" y1="405" x2="530" y2="405" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.15"/>
+
+            <!-- shock train in isolator -->
+            <g fill="none" stroke="var(--dg-hot)" stroke-width="1.5" stroke-linejoin="round" opacity="0.9">
+              <path d="M96 392 L100 398 L92 405 L100 412 L96 418"/>
+              <path d="M116 391 L120 397 L112 405 L120 412 L116 419"/>
+              <path d="M136 391 L140 397 L132 405 L140 412 L136 419"/>
+              <path d="M158 391 L162 397 L154 405 L162 412 L158 419"/>
+            </g>
+            <text x="127" y="381" text-anchor="middle" font-size="10" font-weight="700" fill="var(--dg-hot)">충격파열</text>
+
+            <!-- heat arrows in combustor -->
+            <g stroke="var(--dg-hot)" stroke-width="1.4" opacity="0.85">
+              <line x1="270" y1="368" x2="270" y2="383"/><line x1="270" y1="452" x2="270" y2="431"/>
+              <line x1="300" y1="366" x2="300" y2="381"/><line x1="300" y1="454" x2="300" y2="433"/>
+              <line x1="330" y1="364" x2="330" y2="379"/><line x1="330" y1="456" x2="330" y2="435"/>
+            </g>
+            <g fill="var(--dg-hot)" opacity="0.85">
+              <polygon points="270,387 266.5,380 273.5,380"/><polygon points="270,427 266.5,434 273.5,434"/>
+              <polygon points="300,385 296.5,378 303.5,378"/><polygon points="300,429 296.5,436 303.5,436"/>
+              <polygon points="330,383 326.5,376 333.5,376"/><polygon points="330,431 326.5,438 333.5,438"/>
+            </g>
+
+            <!-- flow arrows all supersonic -->
+            <g stroke="var(--dg-hot)" stroke-width="1.7" stroke-linecap="round" opacity="0.8">
+              <line x1="40" y1="405" x2="62" y2="405"/>
+              <line x1="178" y1="405" x2="206" y2="405"/>
+              <line x1="232" y1="405" x2="270" y2="405"/>
+              <line x1="294" y1="405" x2="340" y2="405"/>
+              <line x1="366" y1="405" x2="424" y2="405"/>
+              <line x1="448" y1="405" x2="508" y2="405"/>
+            </g>
+            <g fill="var(--dg-hot)" opacity="0.9">
+              <polygon points="68,405 60,401 60,409"/>
+              <polygon points="212,405 204,401 204,409"/>
+              <polygon points="276,405 268,401 268,409"/>
+              <polygon points="346,405 338,401 338,409"/>
+              <polygon points="430,405 422,401 422,409"/>
+              <polygon points="514,405 506,401 506,409"/>
+            </g>
+
+            <text x="280" y="474" text-anchor="middle" font-size="10" fill="var(--ink-muted)">충격파열은 앞쪽(격리기)으로 밀려나고, 연소기 안은 초음속 그대로 — 열적 목이 사라진다</text>
+
+            <text x="290" y="508" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-soft)">비행 속도가 오르면 충격파열과 목의 자리가 저절로 옮겨 간다 — 이중모드 램제트</text>
+          </svg>
+          <figcaption>그림 3-2. 열적 목과 이중모드 램제트. ① 아음속 연소기에 열을 더하면 흐름이 연소기 안의 한 지점에서 마하 1에 닿고(열적 목), 그 뒤로 넓어지는 관에서 다시 초음속으로 가속된다. 금속 목은 어디에도 없다. ② 비행 속도가 낮으면 충격파열이 연소기 안까지 들어와 아음속으로 태우는 램제트 모드가 되고, 속도가 높으면 충격파열이 격리기 쪽으로 밀려나 연소기 안이 초음속인 채로 타는 스크램제트 모드가 된다</figcaption>
+        </figure>
+
+        <h2>7. 비행 속도가 바뀌면 목의 자리도 움직인다 — 램제트와 스크램제트 사이</h2>
+        <p>그런데 비행 속도가 빨라지면 이야기가 달라진다. 마하 2라면 서울–부산을 10분 안팎에 건너는 속도, 마하 5면 3~4분, 마하 9.6이면 2분도 채 걸리지 않는다. 비행기가 이렇게 빨라지면 흡입구로 밀려 들어오는 공기의 총온도가 어마어마하게 올라간다. 공기를 짜내듯 느리게 만들면 온도는 더 뛰어, 연소기가 견딜 수 있는 재료의 한계에 부딪힌다.</p>
+        <p>그래서 낮은 마하수에서는 공기를 충분히 느리게 만들어 아음속으로 연소하고(램제트), 높은 마하수에서는 공기를 초음속에 둔 채 그대로 태운다(스크램제트). 이 둘을 한 엔진 안에서 오가는 것이 이중모드 램제트다. 그런데 모드가 바뀌는 순간에 '목'은 어떻게 될까.</p>
+        <p>보통은 낮은 마하수에서는 램제트로, 높은 마하수에서는 스크램제트로 넘어가며, 그 경계는 엔진의 설계와 고도, 연료에 따라 갈린다. 중요한 것은 경계가 딱 한 점이 아니라, 같은 엔진이 속도에 따라 두 모드를 자연스럽게 오갈 수 있다는 것이다.</p>
+        <p>열쇠는 격리기와 연소기 사이를 오가는 <strong>충격파열</strong>에 있다. 흡입구에서 느려진 초음속 공기는 격리기 안에서 줄줄이 늘어선 충격파들의 무리를 지날 수 있다. 이 무리는 뒤에서 올라오는 연소기의 압력이 강해지면 흡입구 쪽으로 밀려 올라가고, 약해지면 뒤로 물러난다(이 이야기는 7장에서 자세히 다룬다). 낮은 마하수에서는 충격파열이 연소기 안까지 들어와 공기를 아음속으로 떨어뜨린다. 그러면 연소기는 아음속 연소실이 되고, 열을 더해 만든 열적 목이 그 뒤에 생겨 초음속 가속을 이어 간다. 램제트 모드다.</p>
+        <p>속도가 오르면 충격파열은 격리기 쪽으로 밀려난다. 연소기 안의 공기는 이미 초음속이라, 열을 더해도 마하 1까지 떨어뜨리지 않을 만큼만 태운다. 열적 목도 사라진다. 그래도 관이 넓어지며 흐름이 더 빨라지니, 초음속 연소(스크램제트 모드)로 그대로 날아간다. 충격파열이 밀리고 당겨지는 만큼 목의 자리도 움직이고, 엔진은 램제트와 스크램제트 사이를 오간다. 이중모드 램제트의 '이중모드'는 바로 이 줄다리기를 가리키는 말이다.</p>
+
+        <h2>8. 하늘을 실제로 날았던 이중모드 램제트 — X-43A와 X-51A</h2>
+        <p>이 이야기는 교과서 속 상상이 아니다. 2004년 미국 항공우주국(NASA)은 X-43A라는 무인 비행체로 이 엔진의 가능성을 실제로 하늘에 올려 보였다. B-52 폭격기 아래에 매달려 날아가 공중에서 떨어져 나온 뒤 페가수스 로켓 부스터로 가속되고, 그 뒤 스크램제트 엔진으로 스스로 날았다. 그해 3월에는 마하 6.8을, 11월에는 마하 9.6을 찍었다. 서울–부산을 2분 안팎에 건너는 속도로, 공기 호흡식(대기 중의 산소를 써서 태우는) 엔진으로는 아직도 이 기록이 가장 빠르다. NASA는 X-43A를 아음속 연소부터 초음속 연소까지 한 기체로 시험하는 이중모드 램제트/스크램제트 시험체로 소개했다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/x43a-scramjet-technicians.jpg" width="1200" height="960" loading="lazy" decoding="async" alt="야외 포장 위에 놓인 길쭉한 X-43A 기체의 덮개를 벗긴 채 두 기술자가 몸을 숙여 내부 배선과 장비를 점검하고 있다. 기체 위쪽 노란 덮개에는 DO NOT TOUCH 라고 적혀 있다">
+          <figcaption>
+            그림 3-3. 2004년 11월 16일, 마하 9.6 기록 비행을 앞두고 NASA 항공전자 기술자 랜디 와그너와 테리 비숍이 스크램제트 엔진을 단 X-43A를 최종 점검하고 있다. 길쭉한 기체 안쪽에는 배선과 계측 장비가 빽빽하고, 기체 아래쪽 납작한 통로에서 연료가 타며 열을 더한다.
+            <span class="credit">사진: NASA/Tony Landis (NASA Armstrong Flight Research Center), <a href="https://commons.wikimedia.org/wiki/File:NASA_avionics_technicians_Randy_Wagner_and_Terry_Bishop_make_final_adjustments_on_the_scramjet-powered_X-43A_before_its_record_Mach_9_6_flight_(EC04-0323-53).jpg" rel="noopener">Wikimedia Commons</a>, 퍼블릭 도메인 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <p>그림 3-3은 마하 9.6 비행을 앞두고 X-43A를 점검하는 현장이다. 길쭉한 기체의 덮개를 벗기면 안쪽에는 배선과 계측 장비가 빽빽하다. 이 얇은 기체 아래쪽에 공기가 지나갈 아주 납작한 통로가 있고, 그 안에서 연료가 타며 열을 더한다. 관 하나와 열 하나가 이 작은 기체를 마하 9.6까지 밀어 올렸다.</p>
+        <p>스크램제트 쪽에도 대표주자가 있다. 2010년부터 2013년까지 네 차례 비행한 미국 공군의 X-51A 웨이브라이더다. 수소 대신 비행기 연료와 비슷한 탄화수소 연료(JP-7)를 태우는 SJX61 스크램제트를 달았다. 2013년 5월 마지막 비행에서는 마하 5.1로 240초(4분) 동안 스크램제트로 날아, 이 방식의 최장 비행 기록을 세웠다. 그림 3-4는 2007년 시험 설비 안에서 연료를 JP-7으로 바꿔 점화한 SJX61 엔진이다. 구리빛 시험 엔진 왼쪽으로 파란 불꽃이 뻗어 나가는 모습이, 관 안에서 열을 더하는 순간을 그대로 보여 준다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/sjx61-scramjet-engine-test.jpg" width="803" height="535" loading="lazy" decoding="async" alt="시험 설비 안에서 구리빛의 길쭉한 스크램제트 엔진이 파란 불꽃을 왼쪽으로 뿜어내고 있다. 위쪽에서 밝은 빛이 비치고, 왼쪽에는 둥근 시험 설비의 입구가 보인다">
+          <figcaption>
+            그림 3-4. 2007년 2월, 시험 설비 안에서 연료를 JP-7으로 바꿔 점화한 프랫 &amp; 휘트니 로켓다인의 SJX61 스크램제트 엔진. 나중에 X-51A 웨이브라이더에 달려 마하 5 부근의 초음속 연소 비행을 했다.
+            <span class="credit">사진: 미 공군 (Curt Bedke), <a href="https://commons.wikimedia.org/wiki/File:SJX61_1EngineTest20070221_TransitionToJP7.jpg" rel="noopener">Wikimedia Commons</a>, 퍼블릭 도메인 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <p>실제 비행에서는 마찰도, 가열도, 그리고 다음 4장과 5장에서 만날 충격파도 한꺼번에 일어난다. 레일리 유동은 그 가운데 '열'의 몫만 떼어서 본 이상적인 그림이다. 그런데 이 그림 하나만으로도 왜 이 엔진들이 금속 목 없이 초음속을 만들고, 왜 비행 속도에 따라 모드를 바꾸는지가 설명된다. 설계자들은 이 레일리 유동의 셈 위에 마찰과 충격파의 몫을 겹쳐 엔진의 구간 길이와 연료량을 정한다.</p>
+        <p>이 엔진들의 공통점은 무엇보다 움직이는 금속이 거의 없다는 것이다. 압축기도 터빈도 없이 관과 열만으로 초음속 비행을 만들어 내니, 엔진 자체가 가볍고 구조가 단순하다. 대신 공기가 스스로 압축될 만큼 속도가 높아야 하므로, 비행기는 먼저 로켓이나 다른 엔진의 도움을 받아 가속되어야 한다.</p>
+
+        <h2>9. 다음 장 — 흐름을 뒤에서 조종하는 손</h2>
+        <p>1장은 관의 넓이로, 2장은 마찰로, 3장은 열로 흐름을 마하 1 쪽으로 움직여 보았다. 세 가지 도구는 모양은 달라도 하는 일이 같다. 모두 흐름을 마하 1이라는 엔트로피 꼭대기로 모으고, 그 대가로 총압력을 깎는다. 그리고 세 가지 모두, 출구 쪽의 압력이 흐름을 제멋대로 흔들지 못하게 막아 줄 때 비로소 안정된 모습을 보인다.</p>
+        <p>관의 출구 너머에는 항상 바깥 공기가 있고, 그 공기는 흐름을 뒤에서 밀어 올리는 힘 — 배압(back pressure) — 으로 작용한다. 아음속 관에서는 이 힘의 소식이 흐름을 거슬러 입구까지 올라가지만, 목이 마하 1로 잠기는 순간부터는 꿈쩍도 못 하고 앞에서 막힌다. 반대로 배압을 높이면 관 안으로 충격파가 기어들어온다. 2장과 3장에서 스쳐 간 '충격파'가 본격적으로 등장하는 순간이다.</p>
+        <p>다음 4장에서는 배압이 무엇이고 어디까지 지배하는지, 배압을 높이면 흐름이 어떤 얼굴로 바뀌는지, 그리고 총압력이 깎이는 일이 왜 엔진의 '힘 통장'을 비우는 일인지 정리한다. 2부에서 다룰 충격파 이야기의 문턱을 4장에서 미리 넘어 두는 셈이다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          페트병 하나와 작은 풍선으로, 열을 더하면 공기가 부푼다는 첫걸음을 직접 확인해 볼 수 있습니다. 빈 페트병을 냉장고에 10분쯤 넣어 차갑게 한 뒤 꺼내서, 입구에 작은 풍선을 씌우고 틈을 손으로 감싸 막습니다. 그리고 두 손으로 병을 감싸 데워 보세요. 잠시 뒤 풍선이 조금씩 부풀어 오릅니다. 병 속 공기가 데워지며 부피가 커진 것입니다. 여기서 한 걸음 더 나아가, 이 부푼 공기가 좁은 목을 지나 밖으로 나갈 상황을 상상해 보세요. 지나갈 자리는 그대로인데 공기가 부푼다면, 같은 양을 밀어내기 위해 공기는 더 빨라져야 합니다. 3장의 아음속 레일리 유동이 바로 이 방향으로 시작됩니다. 뜨거운 물이나 불은 쓰지 마세요. 페트병은 열을 가하면 변형될 수 있으니 손의 온기로만 데우고, 풍선은 터지지 않게 작은 것으로 씁니다.
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p2-ch02.html">
+          <span class="k">이전 글</span>
+          <span class="t">2장. 벽과의 마찰이 속도를 바꾼다 — 파노 유동</span>
+        </a>
+        <a class="next" href="p2-ch04.html">
+          <span class="k">다음 글</span>
+          <span class="t">4장. 흐름을 뒤에서 조종하는 손 — 배압과 압력 손실의 비밀</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#outline">1편 목차</a> · <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
