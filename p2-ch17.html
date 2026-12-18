@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2편 17장. 레이저 분광과 순간 팽창 계측 — TDLAS · LITA · LIBS — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="분자마다 먹는 빛의 색이 다르다는 성질에서 출발해, 흡수선을 1초에 수만 번 훑어 농도·압력·온도·유속을 읽는 TDLAS, 두 레이저로 공기에 미세한 소리 물결(열음향 격자)을 만들어 입자 없이 정온도·음속·압력·유속을 재는 LITA, 강한 펄스 레이저로 공기를 순간 폭발시켜 성분과 속도를 읽는 LIBS·레이저 스파크·FLEET·MTV까지. 2편의 마지막 장.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p2-ch17.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2편 17장. 레이저 분광과 순간 팽창 계측 — TDLAS · LITA · LIBS">
+<meta property="og:description" content="흡수선을 훑어 연소기 안을 읽는 TDLAS, 두 레이저가 만든 열음향 격자로 입자 없이 정온도와 압력·유속을 재는 LITA, 펄스 레이저로 공기를 터뜨려 성분과 속도를 읽는 LIBS와 레이저 스파크.">
+<meta property="og:url" content="https://sangwookjin.github.io/p2-ch17.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/tdlas-tunable-laser-spectrometer.jpg">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:section" content="2편 PART 5 · 보이지 않는 흐름을 재고 찍는다">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "2편 17장. 레이저 분광과 순간 팽창 계측 — TDLAS · LITA · LIBS",
+  "description": "분자마다 먹는 빛의 색이 다르다는 성질에서 출발해, 흡수선을 1초에 수만 번 훑어 농도·압력·온도·유속을 읽는 TDLAS, 두 레이저로 공기에 미세한 소리 물결(열음향 격자)을 만들어 입자 없이 정온도·음속·압력·유속을 재는 LITA, 강한 펄스 레이저로 공기를 순간 폭발시켜 성분과 속도를 읽는 LIBS·레이저 스파크·FLEET·MTV까지.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "url": "https://sangwookjin.github.io/p2-ch17.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p2-ch17.html",
+  "image": "https://sangwookjin.github.io/assets/img/tdlas-tunable-laser-spectrometer.jpg",
+  "articleSection": "2편 PART 5 · 보이지 않는 흐름을 재고 찍는다",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "오감으로 느끼는 열·유체 이야기", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#outline">목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">2편 · 수식 없이 이해하는 초음속·극초음속과 유동 계측</p>
+        <span class="chip">2편 17장 · PART 5</span>
+        <h1>레이저 분광과 순간 팽창 계측 — TDLAS · LITA · LIBS</h1>
+        <div class="article-meta">
+          <span>2026. 12. 19.</span>
+          <span>약 14분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">16장의 PIV와 LDV는 작은 입자에, PLIF는 기체 분자의 형광에 기대었다. 17장에서는 레이저를 한층 더 직접적으로 쓴다. 분자가 먹는 빛의 색을 훑어 연소기 안을 들여다보는 TDLAS, 두 레이저로 공기에 미세한 소리 물결을 만들어 입자 없이 온도와 압력을 콕 집어 재는 LITA, 그리고 강한 펄스 레이저로 공기를 순간 폭발시켜 성분과 속도를 읽는 LIBS·레이저 스파크 계측을 만난다. 2편의 마지막 장이다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 빛의 색깔로 분자를 읽는다 — 흡수 스펙트럼</h2>
+        <p>우리는 공기를 투명하다고 생각하지만, 공기를 이루는 분자들은 저마다 좋아하는 빛의 색이 있다. 물 분자는 1.4마이크로미터쯤 되는 적외선을 잘 먹고, 산소와 메탄도 각자 다른 파장의 적외선을 먹는다. 흰 빛을 물 분자 층에 통과시키면 그 색만 쏙 빠진 채 나온다. 이렇게 빠진 색을 늘어놓은 것이 <strong>흡수 스펙트럼</strong>이고, 빠진 자리 하나하나를 <strong>흡수선</strong>이라 부른다. 별빛을 분광기로 벌려 놓으면 별의 대기와 지구 대기 속 분자들이 먹은 검은 선들이 보이는 것과 같은 원리다.</p>
+        <p>흡수선은 위치만 알려 주지 않는다. 흡수선이 얼마나 깊은지는 그 빛길에 그 분자가 얼마나 많은지를 말해 준다. 분자가 길게 늘어선 만큼 빛을 더 많이 먹기 때문이다. 흡수선은 하나의 뾰족한 선이 아니라 봉우리처럼 퍼진 모양인데, 그 폭은 분자들이 제각각 다른 속도로 움직이며 생기는 도플러 퍼짐과 다른 분자와 부딪히며 생기는 퍼짐이 합쳐진 것이다. 그래서 온도가 높으면 분자들이 더 빨리 움직여 선이 넓어지고, 압력이 높으면 부딪힘이 잦아져 역시 넓어진다. 그리고 기체가 레이저 쪽으로 다가오면 선의 중심이 짧은 파장 쪽으로, 멀어지면 긴 파장 쪽으로 아주 조금 쏠린다. 경적 소리가 다가올 때 높게, 멀어질 때 낮게 들리는 것과 같은 도플러 효과다.</p>
+        <p>정리하면 흡수선 하나에 농도와 온도, 압력, 그리고 유속이 함께 담겨 있다. 문제는 흡수선이 아주 좁고, 그 좁은 폭 안을 아주 세밀하게 읽어야 한다는 것이다. 이 일을 해내는 레이저가 <strong>가변 파장 다이오드 레이저</strong>이고, 그 방법이 TDLAS다.</p>
+        <p>사람의 눈에는 보이지 않는 빛도 분자에게는 잘 보이는 색이 많다. 물 분자가 좋아하는 1.4마이크로미터는 눈으로 보는 빨간빛보다 파장이 두 배 가까이 긴 적외선이다. 적외선은 공기 속을 잘 지나가지만 분자에 닿으면 특정한 파장에서만 쏙 먹힌다. TDLAS가 굳이 적외선 다이오드 레이저를 쓰는 이유가 여기에 있다.</p>
+
+        <h2>2. TDLAS — 흡수선을 훑는 가변 파장 레이저</h2>
+        <p><strong>TDLAS</strong>(Tunable Diode Laser Absorption Spectroscopy, 가변 파장 다이오드 레이저 흡수 분광법)는 이름 그대로의 도구다. 통신용으로 값싸게 만들어지는 작은 다이오드 레이저는 전류나 온도를 조금씩 바꾸면 내뿜는 빛의 파장을 아주 미세하게 밀고 당길 수 있다. 이 레이저를 물 분자의 흡수선 한가운데에 맞추고, 파장을 그 선 위로 쓸 듯이 훑으며 기체를 통과시킨다. 기체가 그 색을 얼마나 먹었는지를 검출기가 읽으면, 그 자리의 흡수선 모양이 그려진다. 이 훑기를 1초에 수만 번 반복하면, 흐름 속에서 흡수선이 실시간으로 흔들리는 모습을 볼 수 있다.</p>
+        <p>레이저를 어디에 두는지도 자유롭다. 빛이 흐름을 건드리지 않고 통과하므로, 연소기의 창 너머에서 빛을 쏘아 반대편 창의 검출기로 받으면 그 사이를 지나는 기체 전체의 값을 읽는다. 이 빛길을 여러 높이로 나란히 놓으면 단면의 온도 분포를 토모그래피로 되살릴 수도 있다. 3장에서 본 스크램제트 연소기처럼 좁고 뜨거운 곳에 TDLAS가 널리 쓰이는 까닭이 여기에 있다. NASA 랭글리연구센터와 공군연구소는 HIFiRE 2 극초음속 엔진의 연소기 출구에 TDLAS 계측 장치를 달아 연소가 끝난 기체의 온도와 물 분자 농도를 읽었고, 작게 줄인 비행용 장치는 무게 2킬로그램, 전력 2와트 수준으로 만들어졌다.</p>
+        <p>민감도를 더 올리는 지혜도 있다. 빛길이 짧으면 옅은 기체는 거의 먹지 않으므로, 거울 두 장 사이로 빛을 여러 번 접어 들여 보내는 <strong>다중 반사 셀</strong>을 쓴다. 수십 번 왕복하면 실제로는 몇 센티미터인 셀이 10미터가 넘는 빛길로 바뀌어, 아주 적은 분자도 읽을 수 있다. 레이저의 파장을 흡수선 위아래로 규칙적으로 빠르게 흔들며 미세한 어긋남을 찾아내는 파장 변조 기법도 더해져, 흐르는 화염 속에서도 흡수선이 분명하게 드러난다.</p>
+        <p>훑는 속도가 빠르다는 것도 중요하다. 스크램제트 연소기 안에서는 연소가 1초에 수천 번씩 흔들린다. 느린 분광기로 몇 초에 한 번 읽으면 그 흔들림은 뭉개진 평균값이 된다. TDLAS는 흡수선 하나를 훑는 데 아주 짧은 시간만 쓰고 그 훑기를 1초에 수만 번 반복하므로, 연소가 붙었다 꺼졌다 하는 순간까지 흡수선의 변화로 포착한다. 이 빠른 시간 기록이 연소 불안정과 화염 소음을 연구하는 데 결정적인 단서가 된다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TDLAS 가변 파장 다이오드 레이저 흡수 분광법 도해. 위에는 다이오드 레이저에서 나온 빛이 연소기(유로)를 가로질러 검출기로 들어가는 모습이 있다. 아래에는 파장에 따라 통과한 빛의 양이 흡수선에서 골짜기처럼 꺾이는 그래프가 있고, 골짜기의 깊이는 농도, 폭은 압력과 온도, 중심의 쏠림은 유속을 알려 준다는 설명이 있다">
+  <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">TDLAS — 가변 파장 레이저로 흡수선을 훑는다</text>
+  <text x="20" y="40" font-size="9.5" fill="var(--ink-muted)">분자는 저마다 먹는 빛의 색(파장)이 다르다 — 그 색을 쓸듯이 훑어 흡수선의 모양을 읽는다</text>
+
+  <rect x="24" y="84" width="84" height="44" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="66" y="103" text-anchor="middle" font-size="8.8" fill="var(--ink-soft)">다이오드</text>
+  <text x="66" y="118" text-anchor="middle" font-size="8.8" fill="var(--ink-soft)">레이저</text>
+  <line x1="108" y1="106" x2="290" y2="106" stroke="var(--dg-hot)" stroke-width="1.6"/>
+  <polygon points="294,106 284,102 284,110" fill="var(--dg-hot)"/>
+  <rect x="230" y="78" width="130" height="66" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="295" y="70" text-anchor="middle" font-size="8.8" fill="var(--ink-soft)">연소기 · 유로</text>
+  <line x1="240" y1="124" x2="262" y2="124" stroke="var(--dg-cool)" stroke-width="1.3"/>
+  <polygon points="266,124 258,121 258,127" fill="var(--dg-cool)"/>
+  <line x1="240" y1="136" x2="262" y2="136" stroke="var(--dg-cool)" stroke-width="1.3"/>
+  <polygon points="266,136 258,133 258,139" fill="var(--dg-cool)"/>
+  <line x1="360" y1="106" x2="436" y2="106" stroke="var(--dg-hot)" stroke-width="1.6"/>
+  <polygon points="440,106 430,102 430,110" fill="var(--dg-hot)"/>
+  <rect x="442" y="84" width="70" height="44" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="477" y="111" text-anchor="middle" font-size="9" fill="var(--ink-soft)">검출기</text>
+  <text x="24" y="158" font-size="9" fill="var(--ink-muted)">레이저 빛이 기체를 지나며 일부를 먹고 나온다 — 파장을 바꿔 가며 먹은 양을 잰다</text>
+
+  <line x1="40" y1="320" x2="300" y2="320" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+  <line x1="40" y1="320" x2="40" y2="190" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+  <text x="48" y="186" font-size="8.6" fill="var(--ink-muted)">통과한 빛의 양</text>
+  <text x="232" y="338" font-size="8.6" fill="var(--ink-muted)">파장(색) →</text>
+  <path d="M 40 204 L 112 204 C 132 204 140 282 170 284 C 200 282 208 204 228 204 L 300 204" fill="none" stroke="var(--dg-cool)" stroke-width="2"/>
+  <path d="M 52 204 L 124 204 C 144 204 152 282 182 284 C 212 282 220 204 240 204 L 312 204" fill="none" stroke="var(--dg-hot)" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.7"/>
+  <text x="320" y="204" font-size="9" fill="var(--ink-soft)">굴곡의 깊이 → 분자의 농도</text>
+  <text x="320" y="222" font-size="9" fill="var(--ink-soft)">굴곡의 폭 → 압력과 온도</text>
+  <text x="320" y="240" font-size="9" fill="var(--ink-soft)">중심의 쏠림 → 유속(도플러)</text>
+  <text x="320" y="264" font-size="8.6" fill="var(--dg-hot)">점선: 흐름을 따라 다가올 때</text>
+  <text x="320" y="280" font-size="8.6" fill="var(--dg-cool)">실선: 멈춰 있을 때</text>
+
+  <text x="20" y="374" font-size="9.2" fill="var(--ink-soft)">레이저를 흡수선 위로 쓸듯이 훑으며 1초에 수만 번의 흡수선을 찍는다.</text>
+  <text x="20" y="392" font-size="9.2" fill="var(--ink-soft)">흡수선 하나에 농도·압력·온도·유속이 모두 담겨 있다 — 스크램제트 연소기 안을 들여다보는 눈.</text>
+  <text x="20" y="410" font-size="9.2" fill="var(--ink-soft)">물·산소·메탄처럼 분자마다 고유한 흡수선 자리가 있어, 겨냥하는 분자를 골라 볼 수도 있다.</text>
+</svg>
+          <figcaption>그림 17-1. TDLAS의 원리. 가변 파장 다이오드 레이저에서 나온 빛이 연소기(유로)를 가로질러 검출기로 간다. 파장을 바꿔 가며 통과한 빛의 양을 재면 흡수선이 그려지고, 굴곡의 깊이는 분자의 농도를, 폭은 압력과 온도를, 중심의 쏠림은 유속을 알려 준다.</figcaption>
+        </figure>
+
+        <h2>3. 그림 17-1 읽기 — 흡수선의 깊이·폭·쏠림, 그리고 큐리오시티의 가변 레이저 분광기</h2>
+        <p>그림 17-1의 위쪽은 빛길이다. 작은 다이오드 레이저에서 나온 빛이 연소기나 유로를 가로질러 반대쪽 검출기로 들어간다. 빛이 기체를 지나는 동안 그 분자가 좋아하는 색이 조금 먹힌다. 아래 그래프는 그 결과다. 가로축은 파장, 세로축은 통과한 빛의 양이다. 흡수선이 없는 파장에서는 통과한 빛이 거의 그대로이고, 흡수선 자리에서만 골짜기처럼 꺾인다. 파장을 쓸듯이 훑으면 바로 이 골짜기 모양이 그려진다.</p>
+        <p>이 골짜기에서 세 가지를 읽는다. 첫째, 골짜기의 깊이 — 정확히는 골짜기 전체가 차지하는 넓이다 — 는 빛길 안의 분자 농도와 빛길 길이를 곱한 만큼이다. 둘째, 골짜기의 폭은 압력과 온도가 함께 만든다. 압력이 높으면 부딪힘으로 인한 퍼짐이 커지고, 온도가 높으면 분자의 빠른 움직임으로 선폭이 넓어지며, 온도에 따라 세기가 다르게 변하는 흡수선 두 개를 함께 읽으면 온도만 따로 떼어 낼 수 있다. 셋째, 골짜기의 중심이 원래 자리에서 옆으로 쏠린 정도가 흐름의 속도다. 그림에서 점선은 흐름이 레이저 쪽으로 다가올 때를, 실선은 멈춰 있을 때를 그린 것이다.</p>
+        <p>같은 원리가 화성 탐사선에서도 쓰인다. 그림 17-2는 NASA 큐리오시티 로버가 화성 대기의 메탄, 이산화탄소, 수증기를 재는 데 실은 <strong>가변 레이저 분광기</strong>(TLS)다. 위쪽 도해를 보면 레이저 빛이 거울 사이를 81번 접어 지나가며 16.8미터의 빛길을 만드는 헤리엇 셀이 그려져 있고, 아래쪽 사진은 실제로 로버에 실린 분광기 본체다. 행성 대기처럼 아주 옅은 기체를 재려면 이렇게 빛길을 길게 늘여야 한다. TDLAS의 다중 반사 셀과 똑같은 생각이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/tdlas-tunable-laser-spectrometer.jpg" width="845" height="616" loading="lazy" decoding="async" alt="NASA 큐리오시티 로버의 가변 레이저 분광기 자료. 위에는 빛이 거울 사이를 81번 왕복해 16.8미터의 빛길을 만드는 헤리엇 셀과 앞쪽 광학부의 도해가 있고, 아래에는 금박과 배선으로 덮인 실제 비행용 분광기 본체 사진이 있다">
+          <figcaption>
+            그림 17-2. NASA 큐리오시티 로버의 가변 레이저 분광기(TLS). 위 도해는 빛을 81번 접어 16.8미터의 빛길을 만드는 헤리엇 다중 반사 셀을 보여 주고, 아래 사진은 실제 비행용 장치다. TDLAS처럼 빛이 기체를 지나며 먹은 양으로 분자를 읽으며, 빛길을 길게 접는 것으로 감도를 높인다.
+            <span class="credit">자료: NASA / JPL-Caltech, PIA19086 (2014-12-16), NASA Image Library, 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <h2>4. LITA — 두 레이저가 한 점에 만드는 미세한 소리</h2>
+        <p>TDLAS가 빛길을 따라 늘어선 기체 전체를 읽는다면, 이번에는 한 점을 콕 집어 입자 없이 재는 방법이다. <strong>LITA</strong>(Laser-Induced Thermal Acoustics, 레이저 유도 열음향법)는 두 갈래의 강한 짧은 레이저 빛을 아주 작은 각도로 한 점에서 교차시킨다. 두 빛이 겹치는 그 작은 자리에는 밝은 줄과 어두운 줄이 번갈아 서는 무늬가 생긴다. 공기는 그 밝은 줄에서만 빛을 아주 조금 먹어 순식간에 살짝 데워진다. 그 결과가 바로 「뜨거운 줄과 차가운 줄이 번갈아 선」 아주 작은 온도 무늬 — <strong>열음향 격자</strong>다.</p>
+        <p>뜨거운 줄은 곧 식으며 옆의 차가운 줄을 데우려 하고, 그 사이의 공기는 부풀어 작은 소리 물결을 밀어낸다. 소리라고 해도 사람 귀에는 들리지 않는 아주 작은 밀도 물결이다. 이 물결이 무늬를 따라 앞뒤로 오르내리며 격자가 진동하고, 시간이 지나면 열이 퍼지며 무늬가 서서히 흐려진다. 한편 흐름이 있으면 이 무늬 전체가 공기와 함께 떠내려간다. 이제 다른 한 갈래의 약한 레이저 — 「읽는 레이저」 — 를 격자에 비추면, 무늬의 진동과 흐림, 그리고 떠내려가는 모습이 검출기에 신호로 잡힌다.</p>
+        <p>이 신호 하나에서 수많은 정보가 나온다. 첫째, 격자가 오르내리는 진동의 빠르기는 그 자리 공기의 음속이다. 음속은 같은 기체에서 기온이 오르면 빨라지므로, 온도를 알 수 있다. 사람이 온도계를 넣지 않아도, 공기가 멈춰 서지 않으므로 <strong>본래 온도(정온도)</strong>를 그대로 읽는다. 둘째, 진동이 잦아드는 빠르기는 열이 줄 사이로 스며드는 빠르기이고, 이것은 압력과 밀도에 달려 있다. 셋째, 무늬가 흐름을 따라 떠내려가는 속도가 곧 그 점의 유속이다. 격자 간격은 두 레이저가 만나는 각도와 파장으로 정해지므로 무늬의 크기를 미리 정확히 알 수 있고, 덕분에 보정할 거리가 적다.</p>
+        <p>격자를 만들 때는 레이저 빛이 공기에 실제로 얼마간 흡수되어야 하므로, 파장을 공기가 조금이라도 먹는 색으로 맞춘다. 다만 흡수가 너무 강하면 레이저가 그 자리에서 다 먹혀 버리니 아주 약하게 넣어야 한다. 이 약한 흡수가 만드는 온도 차는 몇 도에도 못 미칠 만큼 작아, 흐름을 방해하지 않으면서도 격자를 진동시키기에 충분하다.</p>
+
+        <h2>5. 그림 17-3 읽기 — 열음향 격자가 알려 주는 정온도·음속·압력·유속</h2>
+        <p>그림 17-3의 위쪽을 보자. 레이저 ①과 레이저 ②가 한 점에서 교차하며, 그 자리에 뜨거운 줄과 차가운 줄이 번갈아 선다. 동심원 모양의 점선은 그 무늬에서 퍼져 나가는 작은 소리 물결이다. 읽는 레이저가 그 무늬를 지나 검출기로 들어가고, 오른쪽 그래프처럼 진동하다가 서서히 잦아드는 신호를 받는다.</p>
+        <p>가운데 상자는 격자를 확대한 것이다. 뜨거운 줄과 차가운 줄이 번갈아 서 있고, 이 줄의 간격이 곧 소리의 파장이다. 줄 간격이 좁을수록 진동이 잦고, 넓을수록 느리다. 아래쪽 그래프의 진동이 처음에는 크게 오르내리다가 점점 작아지는 것은 열이 뜨거운 줄에서 차가운 줄로 퍼져 나가 온도 차가 줄어들기 때문이다.</p>
+        <p>그래서 이 신호 하나에서 세 가지를 동시에 읽는다. 소리 물결이 퍼지는 빠르기 — 진동의 진동수 — 는 곧 음속이고, 음속은 기체의 온도로 정해지므로 본래 온도(정온도)를 알려 준다. 신호가 잦아드는 정도는 열이 스며드는 빠르기와 이어져 압력과 밀도를 알려 준다. 그리고 격자가 흐름을 따라 떠내려가는 속도가 유속이 된다. LITA는 1990년대 미국 프린스턴대의 마일스와 렘퍼트 등이 개발한 방법으로, 한 번의 레이저 섬광으로 아주 짧은 순간의 온도와 압력, 유속을 한 점에서 얻는다. 씨앗 입자가 없어도 된다는 것이 초음속·극초음속 시험에서 가장 큰 장점이다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LITA 레이저 유도 열음향법 도해. 두 레이저가 한 점에서 교차하면 공기가 줄무늬 모양으로 아주 잠깐 데워지며 열음향 격자가 생기고, 작은 소리 물결이 퍼져 나간다. 읽는 레이저와 검출기로 그 진동이 잦아드는 신호를 읽어, 소리가 퍼지는 빠르기로 본래 온도를, 줄어드는 정도로 압력과 밀도를, 무늬가 떠내려가는 속도로 유속을 잰다">
+  <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">LITA — 두 레이저가 한 점에 만드는 미세한 소리(열음향 격자)</text>
+  <text x="20" y="40" font-size="9.5" fill="var(--ink-muted)">레이저 두 줄기가 교차한 자리에서 공기가 줄무늬대로 아주 잠깐 데워지고, 작은 소리 물결이 퍼져 나간다</text>
+
+  <text x="34" y="78" font-size="8.8" fill="var(--dg-hot)">레이저 ①</text>
+  <line x1="30" y1="92" x2="188" y2="150" stroke="var(--dg-hot)" stroke-width="1.6"/>
+  <line x1="30" y1="208" x2="188" y2="150" stroke="var(--dg-cool)" stroke-width="1.6"/>
+  <text x="34" y="228" font-size="8.8" fill="var(--dg-cool)">레이저 ②</text>
+  <circle cx="190" cy="150" r="24" fill="none" stroke="var(--dg-warm)" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.8"/>
+  <circle cx="190" cy="150" r="38" fill="none" stroke="var(--dg-warm)" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.5"/>
+  <line x1="174" y1="138" x2="174" y2="162" stroke="var(--dg-warm)" stroke-width="1.3"/>
+  <line x1="180" y1="138" x2="180" y2="162" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <line x1="186" y1="138" x2="186" y2="162" stroke="var(--dg-warm)" stroke-width="1.3"/>
+  <line x1="192" y1="138" x2="192" y2="162" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <line x1="198" y1="138" x2="198" y2="162" stroke="var(--dg-warm)" stroke-width="1.3"/>
+  <line x1="204" y1="138" x2="204" y2="162" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <line x1="210" y1="150" x2="408" y2="150" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="232" y="140" font-size="8.8" fill="var(--ink-soft)">읽는 레이저</text>
+  <text x="232" y="196" font-size="8.8" fill="var(--dg-warm)">소리 물결</text>
+  <text x="232" y="118" font-size="8.8" fill="var(--ink-soft)">데워진 줄과 차가운 줄이 번갈아</text>
+  <rect x="410" y="130" width="70" height="40" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="445" y="155" text-anchor="middle" font-size="9" fill="var(--ink-soft)">검출기</text>
+
+  <text x="20" y="266" font-size="9.6" font-weight="700" fill="var(--ink)">잠깐: 줄무늬의 간격이 소리의 파장이다</text>
+  <rect x="24" y="276" width="220" height="54" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+  <rect x="32" y="284" width="12" height="38" fill="var(--dg-warm)" opacity="0.3"/>
+  <rect x="56" y="284" width="12" height="38" fill="var(--dg-green)" opacity="0.3"/>
+  <rect x="80" y="284" width="12" height="38" fill="var(--dg-warm)" opacity="0.3"/>
+  <rect x="104" y="284" width="12" height="38" fill="var(--dg-green)" opacity="0.3"/>
+  <rect x="128" y="284" width="12" height="38" fill="var(--dg-warm)" opacity="0.3"/>
+  <rect x="152" y="284" width="12" height="38" fill="var(--dg-green)" opacity="0.3"/>
+  <rect x="176" y="284" width="12" height="38" fill="var(--dg-warm)" opacity="0.3"/>
+  <rect x="200" y="284" width="12" height="38" fill="var(--dg-green)" opacity="0.3"/>
+  <text x="134" y="350" text-anchor="middle" font-size="8.6" fill="var(--ink-muted)">데워진 줄 / 차가운 줄</text>
+
+  <line x1="300" y1="360" x2="540" y2="360" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+  <line x1="300" y1="360" x2="300" y2="272" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+  <polyline points="304,356 310,318 316,286 322,308 328,336 334,296 340,340 346,312 352,334 358,320 364,332 370,324 376,330 382,326 388,329 394,327 400,328 406,327 412,328 418,327 424,328 430,327 436,328 442,327 448,328 454,327 460,328 466,327 472,328 478,327 484,328 490,327 496,328 502,327 508,328 514,327 520,328 526,327 532,328 538,327" fill="none" stroke="var(--dg-green)" stroke-width="1.5"/>
+  <text x="304" y="264" font-size="8.6" fill="var(--ink-soft)">진동하다 잦아드는 신호</text>
+  <text x="482" y="378" font-size="8.6" fill="var(--ink-muted)">시간 →</text>
+
+  <text x="20" y="402" font-size="9.2" fill="var(--ink-soft)">① 소리 물결이 퍼지는 빠르기 → 음속 → 본래 온도(정온도)</text>
+  <text x="20" y="420" font-size="9.2" fill="var(--ink-soft)">② 신호가 잦아드는 정도 → 열이 스며드는 빠르기 → 압력·밀도</text>
+  <text x="20" y="438" font-size="9.2" fill="var(--ink-soft)">③ 무늬가 흐름을 따라 떠내려가는 속도 → 유속</text>
+</svg>
+          <figcaption>그림 17-3. LITA의 원리. 두 레이저가 한 점에서 교차하면 공기가 줄무늬 모양으로 아주 잠깐 데워지며 열음향 격자가 생기고, 작은 소리 물결이 퍼져 나간다. 읽는 레이저와 검출기로 읽은 신호의 진동수는 음속과 본래 온도를, 잦아드는 정도는 압력·밀도를, 무늬가 떠내려가는 속도는 유속을 알려 준다.</figcaption>
+        </figure>
+
+        <h2>6. LIBS — 펄스 레이저로 공기를 순간 폭발시켜 성분을 읽는다</h2>
+        <p>지금까지는 레이저로 공기를 조용히 들여다보았다면, 이번에는 반대로 아주 강한 펄스 레이저로 공기를 순간 폭발시킨다. 렌즈로 빛을 한 점에 모으면 전기장이 너무 강해져 공기 분자가 전자를 잃고 이온이 된다. 나노초(10억분의 1초) 동안의 짧은 섬광 끝에, 그 점에는 해바라기 표면보다 뜨거운 수만 도의 작은 <strong>플라스마 스파크</strong>가 생겼다가 곧 사그라든다. 이 플라스마가 빛을 낼 때의 색깔을 분광기로 벌려 읽는 방법이 <strong>LIBS</strong>(Laser-Induced Breakdown Spectroscopy, 레이저 유도 붕괴 분광법)다.</p>
+        <p>플라스마가 내뿜는 빛에는 그 자리에 있던 원소들이 저마다의 색으로 찍혀 있다. 산소, 질소, 수소, 탄소, 그리고 연료에 섞인 금속 원소까지 각자 정해진 파장에서 빛을 낸다. 처음 순간에는 플라스마가 아주 뜨거워 온갖 색이 섞인 밝은 빛이 쏟아지지만, 아주 조금 뒤에는 각 원소의 고유한 선들이 또렷하게 드러난다. 그래서 검출기를 조금 늦게 열어 그 선들의 세기를 견주면, 연료와 공기가 어떤 비율로 섞였는지, 어떤 원소가 얼마나 있는지가 나온다. 스크램제트 엔진 안에서 연료-공기 비를 읽거나, 화염 속 조성을 분석할 때 이 방법이 쓰인다.</p>
+        <p>LIBS는 한 점을 읽는 도구이고, 시료를 특별히 준비할 필요가 없어 아주 먼 곳에도 쓸 수 있다. NASA 큐리오시티와 퍼시비런스 로버의 화성 암석 분석기인 켐캠(ChemCam)과 슈퍼캠도 바로 이 LIBS를 쓴다. 로버가 로봇 팔의 레이저를 암석에 쏘면, 암석 표면에서 작은 스파크가 튀고 그 빛의 스펙트럼으로 암석의 원소 조성이 밝혀진다. 대신 플라스마가 생기며 그 자리 흐름을 잠깐 흔들어 놓기 때문에, 아주 미세한 난류 변동을 읽기에는 맞지 않는다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/libs-army-research-lab.jpg" width="710" height="553" loading="lazy" decoding="async" alt="미국 육군연구소의 레이저 유도 붕괴 분광법(LIBS) 개념 그림. 왼쪽의 Q 스위치 Nd:YAG 레이저에서 나온 빛이 렌즈로 모여 표면에 작은 플라스마를 만들고, 그 플라스마가 내뿜는 빛을 렌즈와 광섬유로 모아 프리즘 분광기와 CCD 카메라로 읽는 모습이 그려져 있다">
+          <figcaption>
+            그림 17-4. 레이저 유도 붕괴 분광법(LIBS)의 개념. Q 스위치 Nd:YAG 레이저의 짧은 펄스를 렌즈로 한 점에 모으면 표면이나 공기가 뜨거운 플라스마로 터져 오르고, 그 빛을 거울과 광섬유로 모아 프리즘으로 벌려 CCD 카메라로 읽는다. 원소마다 정해진 파장에서 빛을 내므로, 스펙트럼 한 장에 원소의 지문이 담긴다.
+            <span class="credit">자료: U.S. Army Research Laboratory, <a href="https://commons.wikimedia.org/wiki/File:Libs_Laser-induced_breakdown_spectroscopy.jpg" rel="noopener">Wikimedia Commons File:Libs Laser-induced breakdown spectroscopy.jpg</a>, 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <h2>7. 레이저 스파크 · FLEET · MTV — 떠내려가는 빛과 표식으로 초음속을 읽는다</h2>
+        <p>LIBS의 플라스마는 성분뿐 아니라 속도도 알려 준다. 강한 펄스 레이저로 만든 밝은 점과 작은 충격파는 흐름에 실려 아래쪽으로 떠내려간다. 고속 카메라로 그 밝은 점이 시간에 따라 얼마나 움직였는지를 찍으면, 움직인 거리를 시간으로 나누어 그 자리의 유속을 읽는다. 이것을 <strong>레이저 스파크 계측</strong>이라 부른다. 아주 짧은 펄스 하나로 한 점에 표식을 남기는 셈이라, 초음속 풍동에서 입자 없이 속도를 확인하는 데 쓰인다. 스파크가 만든 작은 충격파가 퍼지는 빠르기를 보면 그 자리 공기의 음속과 온도까지 어림할 수 있다.</p>
+        <p>이 생각을 더 정교하게 만든 것이 <strong>FLEET</strong>(Femtosecond Laser Electronic Excitation Tagging, 펨토초 레이저 전자 여기 표식법)다. 펨토초(1000조분의 1초)라는 아주 짧은 레이저 펄스를 공기 중에 한 줄로 집중시키면, 그 줄을 따라 있던 질소 분자가 잠깐 두 갈래로 쪼개졌다가 곧 다시 만나 빛을 낸다. 그 빛줄기는 수십 마이크로초 동안 공기와 함께 흐르며 빛난다. 고속 카메라로 이 빛줄기의 이동을 찍으면, 씨앗 입자도, 레이저 판도 없이 공기 자체에 그은 한 줄의 표식으로 유속을 잴 수 있다. 특별한 기체를 섞지 않아도 되는 공기 속 질소를 그대로 쓰기 때문에, 마하 10을 넘는 극초음속 풍동에서도 유속을 재는 데 성공했다.</p>
+        <p>비슷한 가족으로 <strong>MTV</strong>(Molecular Tagging Velocimetry, 분자 표식 유속계)가 있다. 레이저로 격자 모양이나 여러 줄의 표식을 기체 분자에 새기고, 그 표식이 흐름을 따라 떠내려간 뒤의 모습을 찍어 속도를 읽는다. 표식을 한 줄로만 남기면 한 방향의 속도를, 격자처럼 가로세로로 남기면 두 방향의 속도를 동시에 얻는다. 뜨거운 초음속 흐름에서는 NO 같은 분자를 표식으로 쓴다. 레이저 스파크, FLEET, MTV는 모두 「빛으로 남긴 표식이 얼마나 떠내려갔는가」를 읽는다는 한 가지 생각에서 나왔다.</p>
+        <p>이 가족의 공통점은 「속도를 재려면 표식이 필요하고, 표식은 흐름을 따라가야 한다」는 것이다. 씨앗 입자는 표식 중에서 가장 크고 무거워 흐름을 늦게 따라갈 수 있다. 반면 FLEET가 공기 분자 자체에 그은 빛줄기나 MTV가 분자에 새긴 무늬는 공기와 똑같은 속도로 움직이므로 입자 지연이 원리적으로 없다. 대신 레이저가 아주 짧고 강해야 하고, 찍을 수 있는 영역이 좁으며, 장치가 비싸다. 그래서 초음속 풍동에서는 PIV와 FLEET를 나란히 찍어 서로를 검증하곤 한다.</p>
+
+        <h2>8. 세 가지 눈을 한눈에 — 무엇을, 어떻게, 언제 쓰는가</h2>
+        <p>17장의 세 도구를 견주어 보자. <strong>TDLAS</strong>는 흡수선을 훑어 빛길을 따라 있는 기체 전체의 농도·온도·압력·유속을 1초에 수만 번 읽는다. 창만 있으면 어디든 빛을 보낼 수 있어 연소기 안쪽 계측의 대표 선수다. 대신 빛길 위의 값이 합쳐져 나오므로, 여러 빛길을 겹쳐 토모그래피로 공간 분포를 되살려야 한다. <strong>LITA</strong>는 한 점에서 두 레이저로 열음향 격자를 만들어, 입자 없이 본래 온도(정온도)와 압력, 유속을 한 번에 읽는다. 씨앗이 필요 없어 극초음속 풍동에 잘 맞지만, 기체가 너무 옅으면 신호가 약해진다. <strong>LIBS</strong>는 강한 펄스 레이저로 공기를 터뜨려 원소 조성과 연료-공기 비를 읽고, 같은 스파크의 이동으로 속도까지 얻는다. 그리고 <strong>FLEET·MTV</strong>는 레이저로 남긴 표식이 떠내려가는 거리로 초음속의 속도를 잰다.</p>
+        <p>여기에 15장과 16장을 합치면 2편에서 만난 계측의 지도가 완성된다. 압력은 구멍과 프로브와 PSP로, 온도와 열유속은 열전대와 적외선과 박막으로, 충격파와 밀도는 섀도우그래프와 슐리렌과 BOS로, 속도는 PIV와 LDV로, 종류와 농도는 PLIF와 TDLAS로, 그리고 한 점의 온도·압력을 입자 없이 LITA로 읽는다. 어떤 도구를 고를지는 언제나 질문이 정한다. 평균값이 궁금한지, 순간을 얼려야 하는지, 한 점이 궁금한지, 단면 전체가 궁금한지, 접근할 수 없는 뜨거운 곳인지에 따라 도구가 달라진다.</p>
+        <p>같은 점을 서로 다른 도구로 겹쳐 읽는 것도 좋은 시험의 기본이다. LITA로 잰 한 점의 온도와 TDLAS로 잰 빛길 평균 온도를 견주고, 레이저 스파크로 잰 속도와 PIV의 화살표를 나란히 놓으면, 어느 값이 어디서 어긋나는지가 금세 드러난다. 서로 다른 원리의 도구가 같은 값을 가리킬 때, 우리는 비로소 그 숫자를 믿을 수 있다.</p>
+
+        <h2>9. 2편을 마치며 — 1장 노즐에서 17장 레이저 분광까지</h2>
+        <p>돌아보면 긴 여정이었다. 1장에서 라발 노즐의 좁아졌다 넓어지는 관 하나로 초음속을 만들었고, 2장과 3장에서 마찰과 열이 관 속 흐름을 어떻게 뒤흔드는지 보았다. 4장에서는 배압이 흐름을 뒤에서 조종하는 손이었고, 5장부터 7장까지는 충격파의 얼굴을, 8장부터 10장까지는 마하 5 너머의 극초음속 세계를 걸었다. 11장과 12장에서는 마하 수와 레이놀즈 수 같은 비율과 열·압력 계수로 흐름의 성격을 숫자로 읽었고, 13장부터 17장까지의 PART 5에서는 그 흐름을 재고 찍는 도구들을 하나씩 만났다.</p>
+        <p>수식은 한 줄도 쓰지 않았다. 대신 아지랑이 하나, 노즐 하나, 풍동의 사진 한 장에서 출발해 초음속 흐름이 만들어지고, 부딪히고, 식고, 레이저로 읽히는 모습을 말과 그림으로 따라갔다. 이제 2편의 17장이 모두 끝났으니, 다음은 책의 첫머리인 프롤로그로 돌아갈 차례다. 프롤로그는 차창 밖으로 내민 손, 비 오는지 확인하려 연 창문, 난로 위에 올린 손바닥이라는 세 장면에서 출발해 1편과 2편 전체를 한 줄로 꿰는 안내 역할을 한다. 2편의 마지막 배치에서 프롤로그가 이어지면, 이 연재는 한 권의 책으로 완성된다.</p>
+        <p>여기까지 함께 걸어온 독자께 감사드린다. 다음 장(프롤로그)에서 만나자.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기 — CD로 흡수선과 분광기를 흉내 내기</strong>
+          오래된 CD 한 장을 손전등 빛에 비스듬히 비춰 보세요. 빛이 무지개처럼 부채꼴로 펼쳐집니다. CD의 가느다란 홈이 빛을 파장별로 나란히 벌려 주기 때문입니다 — 분자가 먹은 색을 늘어놓는 분광기와 같은 원리입니다. 이번에는 집에 있는 TV 리모컨 열쇠를 스마트폰 카메라로 찍어 보세요(전면 카메라가 더 잘 봅니다). 사람 눈에는 안 보이던 보라빛 불꽃이 카메라에는 찍힙니다. 눈에 안 보이는 적외선도 분자에는 아주 잘 보이는 색이 많고, TDLAS가 쓰는 1.4마이크로미터 적외선도 그런 색입니다. 마지막으로 머리카락 한 올에 레이저 포인터를 비춰(눈에 쏘이지 않게, 사람이나 거울을 향하지 않게) 벽에 비추면, 밝고 어두운 가는 줄들이 늘어선 회절무늬가 보입니다. 빛이 줄무늬를 만드는 이 성질이 LDV의 간섭무늬와 LITA의 열음향 격자에도 그대로 쓰입니다.
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p2-ch16.html">
+          <span class="k">이전 글</span>
+          <span class="t">16장. 입자와 레이저로 속도·흐름을 재다 — PIV · LDV · PLIF</span>
+        </a>
+        <a class="next" href="index.html#p2-outline">
+          <span class="k">다음 글</span>
+          <span class="t">2편 전체 목차로 — 1장 노즐에서 17장 레이저 분광까지</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#outline">1편 목차</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
