@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2편 16장. 입자와 레이저로 속도·흐름을 재다 — PIV · LDV · PLIF — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="아주 작은 씨앗 입자를 띄우고 레이저 칼날을 마이크로초 간격으로 두 번 쏘아 단면 전체의 속도 화살표 지도를 얻는 PIV와 입자 지연의 함정, 두 레이저가 만든 빛의 줄무늬로 한 점의 속도를 정밀하게 읽는 LDV, 그리고 연소기 안 기체 분자의 형광을 찍어 온도·농도·충격파를 지도로 그리는 PLIF까지.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p2-ch16.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2편 16장. 입자와 레이저로 속도·흐름을 재다 — PIV · LDV · PLIF">
+<meta property="og:description" content="씨앗 입자와 레이저 칼날로 단면의 속도 지도를 만드는 PIV, 빛의 줄무늬로 한 점을 읽는 LDV, 기체 분자의 형광으로 온도·농도를 찍는 PLIF.">
+<meta property="og:url" content="https://sangwookjin.github.io/p2-ch16.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/piv-icing-tunnel-grc.jpg">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:section" content="2편 PART 5 · 보이지 않는 흐름을 재고 찍는다">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "2편 16장. 입자와 레이저로 속도·흐름을 재다 — PIV · LDV · PLIF",
+  "description": "아주 작은 씨앗 입자를 띄우고 레이저 칼날을 마이크로초 간격으로 두 번 쏘아 단면 전체의 속도 화살표 지도를 얻는 PIV와 입자 지연의 함정, 두 레이저가 만든 빛의 줄무늬로 한 점의 속도를 정밀하게 읽는 LDV, 그리고 연소기 안 기체 분자의 형광을 찍어 온도·농도·충격파를 지도로 그리는 PLIF까지.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "url": "https://sangwookjin.github.io/p2-ch16.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p2-ch16.html",
+  "image": "https://sangwookjin.github.io/assets/img/piv-icing-tunnel-grc.jpg",
+  "articleSection": "2편 PART 5 · 보이지 않는 흐름을 재고 찍는다",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "오감으로 느끼는 열·유체 이야기", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#outline">목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">2편 · 수식 없이 이해하는 초음속·극초음속과 유동 계측</p>
+        <span class="chip">2편 16장 · PART 5</span>
+        <h1>입자와 레이저로 속도·흐름을 재다 — PIV · LDV · PLIF</h1>
+        <div class="article-meta">
+          <span>2026. 12. 19.</span>
+          <span>약 14분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">압력과 온도는 벽에 구멍을 뚫거나 센서를 세워 잴 수 있었다. 그런데 흐름의 속도는 어디에나 있고, 방향도 있다. 한 점의 속도를 알았다고 해서 흐름 전체를 안다고 할 수는 없다. 16장에서는 흐름을 건드리지 않고 레이저로 속도와 농도를 읽는 세 가지 방법 — 입자 영상 유속계(PIV), 레이저 도플러 유속계(LDV), 평면 레이저 유도 형광(PLIF) — 을 만난다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 흐름의 속도를 잰다는 것 — 한 점과 단면</h2>
+        <p>14장의 핫 와이어는 머리카락보다 가는 뜨거운 선을 흐름에 세워, 선이 식는 정도로 한 점의 속도를 아주 빠르게 읽었다. 압력 프로브는 구멍에 들어오는 공기의 힘으로 마하수를 거꾸로 계산했다. 그런데 이 탐침들은 모두 흐름 속에 몸을 담근다. 탐침이 서 있는 자리의 흐름은 탐침 때문에 바뀌고, 초음속에서는 작은 탐침 앞에도 충격파가 생긴다. 게다가 한 번에 한 점만 잰다. 날개 위를 흐르는 공기의 속도 지도를 그리려면 점을 수백 개 찍어야 하는데, 그때마다 흐름이 조금씩 달라진다.</p>
+        <p>속도는 압력이나 온도와 달리 방향이 있는 값이다. 빠르기만이 아니라 어느 쪽으로 흐르는지가 함께 있어야 하고, 난류처럼 떠는 흐름에서는 위아래와 좌우로 오르내리는 성분까지 있어야 한다. 그래서 유동 계측의 오랜 꿈은 「흐름을 방해하지 않으면서, 한 점이 아니라 단면 전체의 속도를 한 번에 보는 것」이었다. 레이저가 이 꿈을 현실로 만들었다. 빛은 공기를 거의 건드리지 않고 통과하며, 좁은 칼날 모양으로 펼칠 수도 있고, 아주 짧은 순간에 번쩍일 수도 있다.</p>
+        <p>PIV가 풍동의 표준 도구가 된 것은 1990년대 들어 디지털 카메라와 컴퓨터가 빨라진 뒤였다. 그 전에도 입자 사진으로 속도를 재려는 시도는 있었지만, 두 사진에서 같은 입자를 짝지어 찾는 계산이 너무 오래 걸렸다. 오늘은 카메라가 마이크로초 간격으로 사진을 찍고, 컴퓨터가 몇 분 만에 수만 개의 화살표를 그려 낸다.</p>
+        <p>16장의 세 도구는 같은 레이저를 쓰지만 읽는 대상이 다르다. PIV는 공기와 함께 떠다니는 작은 씨앗 입자를 찍어 속도 화살표 지도를 만들고, LDV는 두 레이저가 만든 빛의 줄무늬를 입자가 지나는 박자로 한 점의 속도를 정밀하게 잰다. PLIF는 입자를 띄우는 대신 기체 분자 자신이 내뿜는 형광을 찍어 온도와 농도, 연소의 지도를 그린다. 하나씩 들여다보자.</p>
+
+        <h2>2. 씨앗 입자 — 공기를 따라가는 아주 작은 알갱이</h2>
+        <p>PIV의 첫 준비는 공기 속에 아주 작은 <strong>씨앗 입자</strong>(seeding)를 띄우는 일이다. 공기는 투명하고, 빛을 쏘아도 스스로 반짝이지 않는다. 그래서 공기와 똑같이 흘러가는 작은 알갱이를 수만 개 띄우고, 그 알갱이가 빛을 받아 반짝이는 모습을 찍는다. 풍동에서는 주로 기름(올리브유 같은 것)을 안개처럼 아주 곱게 뿌린 물방울, 글리콜, 또는 산화알루미늄이나 이산화티타늄 같은 고운 가루를 쓴다. 지름은 대개 1마이크로미터 안팎, 사람 머리카락의 100분의 1쯤이다.</p>
+        <p>씨앗 입자는 「공기를 따라가는 것이 일」이다. 입자가 무겁거나 크면 공기가 방향을 바꿀 때 입자는 관성 때문에 곧장 따라오지 못한다. 굽은 길에서 차가 미끄러지듯, 입자는 흐름보다 바깥으로 밀려나거나 느려진다. 그래서 좋은 씨앗 입자는 작고 가벼워야 하며, 가급적 흐름 전체에 고르게 퍼져야 한다. 너무 적으면 사진에 점이 드문드문 찍혀 속도를 계산하기 어렵고, 너무 많으면 점들이 겹쳐 얼룩이 된다. 옅은 안개가 가장 좋은 농도다.</p>
+        <p>입자를 고를 때는 빛을 얼마나 잘 반짝이는지도 중요하다. 레이저는 한 가지 색만 담긴 빛이라, 입자가 그 색을 받아 사방으로 튕겨내는 산란광을 카메라가 본다. 기름 방울은 반짝임이 좋고 공기를 잘 따라가며, 고체 가루는 더 뜨거운 곳에서도 견딘다. 반면 풍동 안에 이미 습기가 많거나 얼어붙는 조건이라면, 씨앗 입자와 자연스럽게 생기는 물방울이 섞이지 않도록 따로 구별해야 한다.</p>
+        <p>씨앗 입자를 어디에서 넣을지도 중요하다. 보통은 노즐 앞의 큰 정체실이나 시험부 상류의 파이프에 뿌려, 입자가 노즐을 지나며 공기와 고르게 섞이게 한다. 충격파 뒤처럼 문제가 되는 곳의 바로 앞에서 뿌리면 입자가 흐름을 따라갈 시간이 없으므로 피한다. 풍동의 온도와 압력에 따라 얼지 않거나 타지 않는 재료를 고르는 것도 씨앗 준비의 일부다.</p>
+
+        <h2>3. PIV — 레이저 칼날 두 번, 사진 두 장</h2>
+        <p>씨앗 입자를 띄웠으면, 이제 레이저를 레이저 포인터처럼 좁은 점이 아니라 얇은 칼날 모양의 <strong>시트</strong>로 펼쳐 시험부를 가로지르게 한다. 렌즈 몇 장으로 막대 모양의 레이저 빛을 수 밀리미터 두께의 평평한 판으로 펴면, 그 판이 지나가는 단면의 입자들만 찍힌다. 카메라는 시트와 직각 방향에 세워 그 단면을 정면으로 본다. 이렇게 하면 시트 한 장으로 흐름의 한 단면 전체가 화상 하나에 담긴다.</p>
+        <p>핵심은 같은 시트를 아주 짧은 간격으로 두 번 번쩍이는 것이다. 보통은 하나의 레이저에서 나온 빛을 나누어 마이크로초 단위로 두 번 쏘고, 카메라도 두 번 나누어 찍는다. 첫 번째 사진에서 입자가 있던 자리와 두 번째 사진에서 옮겨 간 자리를 견주면, 그 사이에 입자가 지나간 거리가 나온다. 시간 간격을 알고 있으니 거리를 시간으로 나누면 속도이고, 옮겨 간 방향이 곧 흐름의 방향이다. 사진 한 쌍에서 이런 비교를 가는 격자 창마다 수천 군데에서 반복하면, 단면 전체에 화살표가 빼곡한 <strong>속도 지도</strong>가 완성된다.</p>
+        <p>간격을 얼마로 잡을지는 흐름의 빠르기에 달렸다. 초음속에서는 공기가 1마이크로초에 1밀리미터쯤 움직이므로, 간격이 길면 입자가 사진 틈을 벗어나 버린다. 그래서 마이크로초 안팎의 짧은 간격과 아주 밝은 섬광이 필요하다. 카메라는 시트를 정면이 아니라 살짝 비스듬히 두 대를 써서 찍으면, 한 평면 안에서 위아래로 움직이는 성분까지 얻을 수 있다. 이것을 스테레오 PIV라 부른다.</p>
+        <p>화살표를 그릴 때는 격자 창의 크기도 고민거리다. 창을 작게 하면 작은 소용돌이까지 보이지만 창 안에 입자가 몇 개 없어 짝짓기가 자주 틀린다. 창을 크게 하면 계산은 튼튼해지지만 세밀한 무늬가 뭉개진다. 그래서 좋은 PIV 사진은 한 창에 입자가 열 개쯤 들어오도록 씨앗 농도를 맞춘다. 계산이 끝난 뒤에도 이상하게 튀는 화살표를 골라내는 후처리 과정을 거친다.</p>
+
+        <h2>4. 그림 16-1 읽기 — PIV의 세 단계</h2>
+        <p>그림 16-1의 첫 단계는 씨앗 입자와 레이저 시트다. 시험부 안에 고르게 뿌려진 작은 점들이 왼쪽에서 오른쪽으로 흐르고, 한가운데를 초록색 레이저 시트가 가로지른다. 카메라는 시트와 직각으로 세워 그 단면을 본다. 이때 카메라가 시트를 비스듬히 보면 입자가 실제보다 길게 늘어나 보이고 위치도 어긋나므로, 직각이 기본이다.</p>
+        <p>두 번째 단계는 마이크로초 간격으로 찍은 두 장의 사진이다. 왼쪽 사진의 점들이 오른쪽 사진에서는 조금씩 오른쪽 위로 옮겨 가 있다. 점선 원이 첫 번째 자리이고, 색을 입힌 점이 두 번째 자리다. 두 점 사이의 거리가 그 시간 동안 입자가 지나간 길이다. 아주 많은 점 가운데 어느 점이 어느 점으로 갔는지는 컴퓨터가 작은 창 안의 무늬를 서로 맞춰 보고 찾아낸다.</p>
+        <p>세 번째 단계는 화살표 지도다. 격자마다 찾아낸 이동을 시간으로 나누어 화살표로 그린다. 화살표가 긴 곳은 빠른 곳, 짧은 곳은 느린 곳이다. 모델 위의 경계층처럼 벽에 바짝 붙어 느려진 곳, 충격파 뒤에서 갑자기 방향이 바뀌는 곳, 소용돌이가 도는 곳이 화살표의 길이와 방향으로 한눈에 드러난다. 압력계 수백 개를 꽂는 대신, 레이저 시트 한 장으로 단면 전체의 흐름을 읽는 셈이다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PIV 입자 영상 유속계 원리 도해. 첫째, 풍동 시험부에 작은 씨앗 입자를 띄우고 레이저 시트를 쏘며 직각에 놓인 카메라로 찍는다. 둘째, 마이크로초 간격으로 두 번 찍은 사진에서 입자의 위치가 조금씩 옮겨져 있다. 셋째, 격자마다 입자의 이동을 화살표로 바꾸면 단면 전체의 속도 지도가 된다">
+  <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">PIV — 씨앗 입자와 레이저 칼날로 단면의 속도 화살표 지도를 만든다</text>
+  <text x="20" y="40" font-size="9.5" fill="var(--ink-muted)">① 입자를 띄우고 ② 레이저 시트를 마이크로초 간격으로 두 번 쏘아 ③ 두 사진에서 이동을 찾는다</text>
+
+  <text x="20" y="74" font-size="10.2" font-weight="700" fill="var(--ink)">① 씨앗 입자를 띄우고 레이저 시트를 쏜다</text>
+  <rect x="30" y="90" width="230" height="90" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="42" y1="106" x2="68" y2="106" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="74,106 65,102 65,110" fill="var(--dg-cool)"/>
+  <line x1="42" y1="135" x2="68" y2="135" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="74,135 65,131 65,139" fill="var(--dg-cool)"/>
+  <line x1="42" y1="164" x2="68" y2="164" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="74,164 65,160 65,168" fill="var(--dg-cool)"/>
+  <circle cx="108" cy="112" r="1.7" fill="var(--dg-cool)"/>
+  <circle cx="172" cy="106" r="1.7" fill="var(--dg-cool)"/>
+  <circle cx="198" cy="122" r="1.7" fill="var(--dg-cool)"/>
+  <circle cx="126" cy="148" r="1.7" fill="var(--dg-cool)"/>
+  <circle cx="216" cy="152" r="1.7" fill="var(--dg-cool)"/>
+  <circle cx="168" cy="164" r="1.7" fill="var(--dg-cool)"/>
+  <circle cx="206" cy="104" r="1.7" fill="var(--dg-cool)"/>
+  <circle cx="102" cy="162" r="1.7" fill="var(--dg-cool)"/>
+  <rect x="137" y="88" width="6" height="94" fill="var(--dg-green)" opacity="0.22"/>
+  <line x1="140" y1="86" x2="140" y2="184" stroke="var(--dg-green)" stroke-width="1.6"/>
+  <text x="148" y="140" font-size="8.8" fill="var(--dg-green)">레이저 시트</text>
+  <text x="150" y="174" font-size="8.6" fill="var(--ink-muted)">입자</text>
+  <text x="36" y="196" font-size="8.8" fill="var(--ink-muted)">흐름</text>
+  <line x1="230" y1="135" x2="280" y2="137" stroke="var(--ink-muted)" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <rect x="280" y="115" width="58" height="44" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="309" y="141" text-anchor="middle" font-size="9" fill="var(--ink-soft)">카메라</text>
+  <text x="286" y="176" font-size="8.6" fill="var(--ink-muted)">직각으로 본다</text>
+
+  <text x="20" y="226" font-size="10.2" font-weight="700" fill="var(--ink)">② 마이크로초 간격으로 두 번 찍는다</text>
+  <rect x="30" y="240" width="200" height="96" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <rect x="250" y="240" width="200" height="96" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="40" y="256" font-size="8.8" fill="var(--ink-soft)">첫 번째 빛 (t)</text>
+  <text x="260" y="256" font-size="8.8" fill="var(--ink-soft)">두 번째 빛 (t + Δt)</text>
+  <circle cx="66" cy="286" r="2.4" fill="var(--dg-cool)"/>
+  <circle cx="112" cy="304" r="2.4" fill="var(--dg-cool)"/>
+  <circle cx="146" cy="274" r="2.4" fill="var(--dg-cool)"/>
+  <circle cx="184" cy="312" r="2.4" fill="var(--dg-cool)"/>
+  <circle cx="206" cy="280" r="2.4" fill="var(--dg-cool)"/>
+  <circle cx="162" cy="322" r="2.4" fill="var(--dg-cool)"/>
+  <circle cx="78" cy="286" r="2.4" fill="var(--dg-hot)"/>
+  <circle cx="123" cy="303" r="2.4" fill="var(--dg-hot)"/>
+  <circle cx="157" cy="272" r="2.4" fill="var(--dg-hot)"/>
+  <circle cx="194" cy="310" r="2.4" fill="var(--dg-hot)"/>
+  <circle cx="217" cy="278" r="2.4" fill="var(--dg-hot)"/>
+  <circle cx="174" cy="320" r="2.4" fill="var(--dg-hot)"/>
+  <circle cx="66" cy="286" r="4.5" fill="none" stroke="var(--dg-cool)" stroke-width="1" stroke-dasharray="2 2"/>
+  <circle cx="112" cy="304" r="4.5" fill="none" stroke="var(--dg-cool)" stroke-width="1" stroke-dasharray="2 2"/>
+  <text x="30" y="352" font-size="9" fill="var(--ink-muted)">두 사진 사이: 수 마이크로초 (예: 1~10 µs) · 입자가 옮겨 간 양이 곧 속도</text>
+  <text x="466" y="298" font-size="8.8" fill="var(--dg-cool)">처음 자리</text>
+  <text x="466" y="314" font-size="8.8" fill="var(--dg-hot)">나중 자리</text>
+  <text x="466" y="272" font-size="8.8" fill="var(--ink-muted)">점선 원</text>
+
+  <text x="20" y="380" font-size="10.2" font-weight="700" fill="var(--ink)">③ 격자마다 이동을 화살표로 그린다</text>
+  <rect x="30" y="392" width="300" height="76" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="52" y1="404" x2="68" y2="404" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="70,404 64,401 64,407" fill="var(--dg-green)"/>
+  <line x1="86" y1="404" x2="118" y2="404" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="120,404 113,401 113,407" fill="var(--dg-green)"/>
+  <line x1="140" y1="404" x2="168" y2="404" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="170,404 163,401 163,407" fill="var(--dg-green)"/>
+  <line x1="194" y1="404" x2="214" y2="404" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="216,404 209,401 209,407" fill="var(--dg-green)"/>
+  <line x1="238" y1="404" x2="262" y2="404" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="264,404 257,401 257,407" fill="var(--dg-green)"/>
+  <line x1="286" y1="404" x2="312" y2="404" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="314,404 307,401 307,407" fill="var(--dg-green)"/>
+  <line x1="52" y1="430" x2="72" y2="430" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="74,430 68,427 68,433" fill="var(--dg-green)"/>
+  <line x1="86" y1="430" x2="126" y2="430" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="128,430 121,427 121,433" fill="var(--dg-green)"/>
+  <line x1="140" y1="430" x2="184" y2="430" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="186,430 179,427 179,433" fill="var(--dg-green)"/>
+  <line x1="194" y1="430" x2="240" y2="430" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="242,430 235,427 235,433" fill="var(--dg-green)"/>
+  <line x1="238" y1="430" x2="280" y2="430" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="282,430 275,427 275,433" fill="var(--dg-green)"/>
+  <line x1="286" y1="430" x2="322" y2="430" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="324,430 317,427 317,433" fill="var(--dg-green)"/>
+  <line x1="52" y1="456" x2="62" y2="456" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="64,456 58,453 58,459" fill="var(--dg-green)"/>
+  <line x1="86" y1="456" x2="100" y2="456" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="102,456 96,453 96,459" fill="var(--dg-green)"/>
+  <line x1="140" y1="456" x2="156" y2="456" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="158,456 152,453 152,459" fill="var(--dg-green)"/>
+  <line x1="194" y1="456" x2="204" y2="456" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="206,456 200,453 200,459" fill="var(--dg-green)"/>
+  <line x1="238" y1="456" x2="250" y2="456" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="252,456 246,453 246,459" fill="var(--dg-green)"/>
+  <line x1="286" y1="456" x2="296" y2="456" stroke="var(--dg-green)" stroke-width="1.3"/>
+  <polygon points="298,456 292,453 292,459" fill="var(--dg-green)"/>
+  <text x="346" y="418" font-size="9" fill="var(--ink-soft)">긴 화살표</text>
+  <text x="346" y="432" font-size="8.6" fill="var(--ink-muted)">→ 빠른 곳</text>
+  <text x="346" y="454" font-size="9" fill="var(--ink-soft)">짧은 화살표</text>
+  <text x="346" y="468" font-size="8.6" fill="var(--ink-muted)">→ 느린 곳</text>
+</svg>
+          <figcaption>그림 16-1. PIV의 세 단계. ① 시험부에 씨앗 입자를 띄우고 레이저 시트를 쏘며 직각에 놓인 카메라로 찍는다. ② 마이크로초 간격으로 두 번 찍은 사진에서 입자의 위치가 옮겨 간다. ③ 격자마다 이동을 화살표로 바꾸면 단면 전체의 속도 지도가 된다.</figcaption>
+        </figure>
+
+        <h2>5. 그림 16-2 읽기 — NASA 글렌연구센터 결빙풍동의 PIV</h2>
+        <p>그림 16-2는 미국 NASA 글렌연구센터의 결빙풍동(아이싱 리서치 터널)에서 찍은 PIV 시험 사진이다. 진한 초록빛 띠가 시험부 가운데 날개 모델의 윗면을 가로질러 아치 모양으로 빛나고 있다. 저 초록색 칼날이 레이저 시트이고, 주위를 가득 채운 뿌연 안개가 씨앗 입자다. 결빙풍동은 비행기의 날개에 얼음이 어떻게 붙는지 연구하는 곳이라, 원래부터 안개 같은 작은 물방울을 잔뜩 뿌려 둔다. PIV에 필요한 씨앗 입자가 이미 공기 중에 있는 셈이다.</p>
+        <p>이 시험의 목표는 회전익 항공기의 속도와 기동성을 떨어뜨리는 동적 실속을 줄이는 것이었다. 날개가 받음각을 빠르게 바꾸며 움직일 때 윗면 공기가 어디서 떨어져 나가고 소용돌이가 어떻게 자라는지를, 레이저 시트 한 장으로 단면 전체에서 읽어 낸다. 사진에서는 보이지 않지만, 시트 위쪽과 날개 뒷전 부근의 입자 이동을 격자마다 계산하면 그 순간의 속도 화살표가 나온다.</p>
+        <p>PIV가 이렇게 강력한 까닭은 「한 번에, 전체를, 겹치지 않게」 보기 때문이다. 핫 와이어처럼 한 점씩 옮겨 다니며 잴 필요가 없고, 탐침이 흐름을 막지도 않는다. 대신 씨앗 입자가 흐름을 얼마나 잘 따라오는지, 시트가 정말 얇은 평면인지, 카메라와 레이저가 정확히 동시에 터지는지가 모두 결과의 정확도를 좌우한다.</p>
+        <p>비슷한 시험은 NASA 랭글리연구센터의 14×22피트 풍동에서도 진행되었다. 하이브리드 날개몸체 모델의 윗면을 레이저 시트로 비추고, 초록빛 평면 아래로 지나가는 입자들을 찍어 날개 뒷전에서 일어나는 소용돌이와 박리 구역을 단면 전체에서 읽었다. 풍동이 클수록 시트를 펴는 렌즈가 커지고 레이저의 에너지도 많이 든다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/piv-icing-tunnel-grc.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="NASA 글렌연구센터 결빙풍동 안의 PIV 시험 사진. 뿌연 안개가 가득한 시험부 가운데 날개 모델이 서 있고, 초록색 레이저 시트가 날개 윗면을 따라 비스듬히 빛나고 있다">
+          <figcaption>
+            그림 16-2. NASA 글렌연구센터 결빙풍동에서 진행한 PIV 시험. 진한 초록색 평면이 레이저 시트이고, 시험부를 채운 뿌연 안개가 씨앗 입자 역할을 한다. 날개 윗면을 따라 지나가는 시트로 받음각이 빠르게 바뀌는 날개 주위의 흐름을 단면 전체에서 읽는다.
+            <span class="credit">사진: NASA / Glenn Research Center, GRC-2015-C-03761 (2015-05-12), NASA Image Library, 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <h2>6. 입자 지연 — 초음속 충격파 직후의 함정</h2>
+        <p>PIV를 초음속에 쓰면 꼭 마주치는 함정이 있다. 충격파를 지나는 공기는 눈 깜짝할 사이에 확 느려지고 밀도가 몇 배로 뛴다. 그런데 그 속에 떠 있던 씨앗 입자는 무게가 있으므로, 공기가 느려진 뒤에도 잠깐은 예전 빠르기로 계속 날아간다. 입자가 공기를 늦게 따라가는 이 현상을 <strong>입자 지연</strong>(Particle lag)이라 부른다. 그 순간 카메라가 찍은 입자의 위치는 공기의 실제 흐름보다 충격파 뒤쪽으로 더 밀려나 있어, 충격파 직후의 속도를 실제보다 빠르게 읽게 된다.</p>
+        <p>입자가 공기를 따라가는 데 걸리는 시간은 입자의 크기와 무게에 크게 달린다. 지름이 두 배가 되면 따라가는 시간은 네 배로 늘어나고, 열 배가 되면 백 배로 늘어난다. 그래서 초음속 PIV에는 가능한 한 작은 입자, 아주 옅은 기름 방울이나 나노미터급의 고운 가루를 쓴다. 그리고 충격파 바로 뒤의 아주 좁은 영역은 아예 계산에서 빼거나, 입자가 공기를 거의 따라잡을 만큼 긴 간격을 따로 써서 확인한다. 저밀도 극초음속 풍동에서는 공기 분자 사이가 멀어 마찰이 약해지므로, 같은 입자라도 따라가는 시간이 훨씬 길어진다. 입자 지연은 초음속 PIV의 가장 큰 오차 원인이고, 논문마다 이 문제를 어떻게 다뤘는지가 늘 적혀 있다.</p>
+        <p>입자 지연을 줄이는 또 다른 방법은 두 번 찍는 간격을 아주 짧게 잡는 것이다. 간격이 짧으면 입자가 공기보다 얼마나 앞서 나갔는지도 그만큼 작아진다. 다만 너무 짧으면 입자가 사진에서 조금밖에 움직이지 않아 거리 읽기가 부정확해지므로, 픽셀 몇 개만큼 옮겨 가되 지연은 작은 지점을 골라야 한다. 초음속 PIV를 할 때마다 이 두 가지 요구가 서로 맞서는 것이다.</p>
+        <p>이 함정을 피하는 다른 길도 있다. 입자를 아예 띄우지 않고 공기 분자 자체에 표식을 남기는 방법이다. 레이저로 공기 분자의 일부를 특별한 상태로 만들어 놓고, 그 표식이 흐름을 따라 떠내려가는 모습을 찍는 것이다. 다음 장에서 만날 FLEET나 MTV가 바로 그런 방법이고, 17장에서 다룰 레이저 분광과 함께 「입자 없이 초음속을 읽는」 흐름의 한 갈래를 이룬다.</p>
+
+        <h2>7. LDV — 두 레이저가 만든 줄무늬의 박자로 한 점을 읽는다</h2>
+        <p>PIV가 단면 전체를 보여 준다면, 한 점의 속도를 아주 정밀하게 읽는 도구도 있다. <strong>레이저 도플러 유속계</strong>(LDV, Laser Doppler Velocimetry)다. 두 갈래의 같은 색 레이저 빛을 렌즈로 모아 한 점에서 비스듬히 교차시키면, 그 좁은 교차 공간에 밝은 줄과 어두운 줄이 번갈아 나란히 선 무늬 — <strong>간섭무늬</strong>가 만들어진다. 줄의 간격은 레이저의 파장과 두 빛이 만나는 각도로 정해지므로, 미리 정확히 알 수 있다.</p>
+        <p>흐름 속을 떠다니던 작은 입자 하나가 이 줄무늬를 가로지르면 어떻게 되나. 밝은 줄을 지날 때마다 입자가 빛을 반짝이고, 어두운 줄에서는 어둡다. 반대편 검출기는 그 반짝임을 미세한 박자 신호로 받는다. 입자가 빨리 지나갈수록 깜빡임의 박자도 빨라진다. 줄의 간격을 알고 박자를 알면, 입자가 줄무늬를 지나간 속도를 바로 계산할 수 있다. 다른 속도계처럼 미리 속도계를 보정해 둘 필요가 없다는 것이 LDV의 큰 장점이다. 한쪽으로 다가오는지 멀어지는지도 구별할 수 있어, 방향까지 읽는다.</p>
+        <p>LDV의 시초는 1964년 미국의 예와 커민스가 레이저로 물속 입자의 속도를 잰 실험이었다. 이후 풍동과 터보 기계의 날개 사이처럼 손을 넣기 어려운 곳에 레이저 빛을 보내는 도구로 자리 잡았다. 검출기는 입자 하나가 지나갈 때마다 한 번의 「버스트」를 받으므로, 신호가 뭉개지지 않게 하려면 한 번에 한두 개의 입자만 줄무늬를 지나가게 씨앗 농도를 옅게 유지한다.</p>
+        <p>LDV는 한 점에 좁게 집중하지만 그만큼 정밀하고 빠르다. 1초에 수만 번의 속도 값을 내놓아 난류의 파형까지 잡는다. 한 점만 읽는 대신 여러 방향의 빛을 섞으면 위아래와 좌우 성분을 함께 잴 수 있다. 단점은 여전히 씨앗 입자가 필요하다는 것, 그리고 점을 하나씩 옮겨 다니며 쓸어야 하므로 PIV처럼 한 번에 단면을 주지는 못한다는 것이다. 그래서 오랜 동안 풍동의 표준 속도계로 쓰였고, 오늘도 PIV 결과를 검증하는 기준으로 남아 있다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/ldv-ames-1983.jpg" width="960" height="1195" loading="lazy" decoding="async" alt="1983년 NASA 에임스연구센터의 큰 풍동 안. 높다란 모델 옆에 흰 가운을 입은 연구자가 서 있고, 위쪽에서 초록색 레이저 빛줄기가 비스듬히 내려와 모델의 앞부분을 가로지른다">
+          <figcaption>
+            그림 16-3. 1983년 NASA 에임스연구센터 40×80×120피트 풍동(미국 전소음풍동)에 설치된 원거리 레이저 유속계(LDV). 초록색 레이저 빛줄기가 모델을 가로질러 한 점의 속도를 읽는다. 큰 풍동에서는 멀리서도 한 점을 겨냥할 수 있도록 레이저를 아주 좁게 모아 보낸다.
+            <span class="credit">사진: NASA / Ames Research Center, 촬영 Tom Trower (1983-03-18), AC83-0224-2, NASA Image Library, 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <h2>8. PLIF — 입자 없이 기체 분자의 형광을 찍는다</h2>
+        <p>PIV와 LDV는 둘 다 씨앗 입자에 기대지만, 초음속 연소기 안처럼 뜨겁고 빠르고 미세한 흐름에서는 입자를 띄우기가 어렵다. 입자가 타 버리거나 노즐을 막고, 입자 지연도 걱정해야 한다. 이때 등장하는 것이 <strong>평면 레이저 유도 형광</strong>(PLIF, Planar Laser-Induced Fluorescence)이다. 공기 중의 산화질소(NO)나 연소 중에 생기는 OH 같은 분자는 저마다 특정한 색의 빛을 흡수한다. 그 색에 정확히 맞춘 레이저를 시트 모양으로 펼쳐 흐름을 비추면, 빛을 먹은 분자들이 잠깐 들뜨었다가 형광 빛을 내뿜는다. 카메라로 그 빛을 찍으면 흐름의 단면에 그 분자가 얼마나 있는지가 밝기로 나타난다.</p>
+        <p>왜 이것이 강력할까. 형광의 세기는 그 자리에 있는 분자의 수와 온도에 함께 달린다. 그래서 파장이 조금 다른 레이저 두 가지로 같은 단면을 나누어 찍어 밝기를 견주면, 온도의 지도를 뽑아낼 수 있다. OH는 불꽃 속에서만 생기므로 OH의 형광을 찍으면 연소가 일어나는 화염면이 그대로 드러난다. 초음속 연소기 안에서 연료가 공기와 섞이며 타는 모습, 오목한 공동(캐비티)에 불꽃이 붙잡혀 있는 자리, 충격파가 지나가며 데워진 공기의 모습이 PLIF 사진에 담긴다. 차가운 초음속 흐름에는 아세톤이나 NO를 아주 조금 섞어 넣어 농도와 혼합을 찍기도 한다.</p>
+        <p>PLIF가 가장 빛을 발하는 곳은 초음속 연소기다. 3장에서 본 스크램제트는 흡입구를 지난 초음속 공기 속에 연료를 뿌려 오목한 공동(캐비티) 뒤에서 불꽃을 붙잡아 두는 엔진이다. 그 안은 창 하나를 내기도 어려울 만큼 좁고 뜨거워서, 탐침도 씨앗 입자도 쉽게 넣지 못한다. PLIF는 창 밖에서 레이저 시트를 쏘아 넣어, 연소가 어디서 시작되고 연료가 얼마나 섞였는지를 단면 사진으로 보여 준다. NASA 랭글리연구센터와 공군연구소는 이런 PLIF 사진으로 HIFiRE 같은 극초음속 엔진의 연소실을 연구해 왔다.</p>
+        <p>그림 16-4의 아래쪽이 PLIF의 모습이다. 얇은 레이저 시트가 흐름을 가로지르고, 시트 위의 분자가 내뿜는 형광을 직각에 놓인 카메라가 찍는다. 시트 사이에 형광이 밝은 곳은 그 분자가 많거나 뜨거운 곳이고, 어두운 곳은 그 분자가 없거나 차가운 곳이다. 렌즈 앞에 색 필터를 끼워 레이저가 튕겨 나온 빛은 막고 형광만 통과시키는 것도 잊으면 안 된다. 어려운 점은 형광이 주위 분자와 부딪히며 꺼지는 정도가 압력과 온도에 따라 달라진다는 것이다. 그래서 같은 시험 조건에서 미리 보정해 두거나, 두 파장을 함께 써서 그 영향을 걷어낸다.</p>
+        <p>PLIF의 밝기를 정확히 이해하려면, 형광이 레이저의 세기와 분자 농도뿐 아니라 온도에도 달려 있다는 점을 잊지 말아야 한다. 그래서 같은 단면을 서로 다른 두 흡수선에 맞춘 레이저로 번갈아 찍어 두 밝기를 견주면, 농도와 온도의 영향을 갈라내어 온도 지도만 얻을 수 있다. 이 방법은 연소기 안의 온도가 얼마나 고르게 분포하는지 보여 주는 데 자주 쓰인다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LDV와 PLIF 원리 도해. 위에는 두 레이저가 한 점에서 교차해 만든 빛의 줄무늬(간섭무늬)를 입자가 가로지르면 검출기에 깜빡이는 신호가 생기는 LDV가 있다. 아래에는 레이저 시트를 지난 기체 분자가 형광을 내뿜고 카메라가 그 단면을 찍어 온도·농도·연소의 지도를 얻는 PLIF가 있다">
+  <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">LDV와 PLIF — 한 점의 박자, 그리고 단면의 형광</text>
+  <text x="20" y="40" font-size="9.5" fill="var(--ink-muted)">LDV는 두 레이저가 만든 줄무늬를 입자가 지나는 박자로, PLIF는 레이저를 먹은 분자가 내뿜는 빛으로 읽는다</text>
+
+  <text x="20" y="66" font-size="10.2" font-weight="700" fill="var(--ink)">LDV — 교차한 두 레이저의 간섭무늬</text>
+  <text x="32" y="98" font-size="8.8" fill="var(--dg-hot)">레이저 ①</text>
+  <line x1="40" y1="106" x2="200" y2="150" stroke="var(--dg-hot)" stroke-width="1.6"/>
+  <polygon points="204,151 193,151 197,143" fill="var(--dg-hot)"/>
+  <line x1="40" y1="194" x2="200" y2="150" stroke="var(--dg-cool)" stroke-width="1.6"/>
+  <polygon points="204,149 197,157 193,149" fill="var(--dg-cool)"/>
+  <text x="32" y="214" font-size="8.8" fill="var(--dg-cool)">레이저 ②</text>
+  <line x1="184" y1="136" x2="184" y2="164" stroke="var(--dg-green)" stroke-width="1.2"/>
+  <line x1="190" y1="136" x2="190" y2="164" stroke="var(--dg-green)" stroke-width="1.2"/>
+  <line x1="196" y1="136" x2="196" y2="164" stroke="var(--dg-green)" stroke-width="1.2"/>
+  <line x1="208" y1="136" x2="208" y2="164" stroke="var(--dg-green)" stroke-width="1.2"/>
+  <line x1="214" y1="136" x2="214" y2="164" stroke="var(--dg-green)" stroke-width="1.2"/>
+  <line x1="220" y1="136" x2="220" y2="164" stroke="var(--dg-green)" stroke-width="1.2"/>
+  <circle cx="202" cy="150" r="3" fill="var(--dg-warm)"/>
+  <text x="230" y="126" font-size="8.8" fill="var(--ink-soft)">입자</text>
+  <text x="230" y="196" font-size="8.8" fill="var(--ink-soft)">간섭무늬 — 입자가 지나가면 깜빡인다</text>
+  <line x1="226" y1="150" x2="348" y2="150" stroke="var(--ink-muted)" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <rect x="350" y="118" width="64" height="64" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="382" y="155" text-anchor="middle" font-size="9" fill="var(--ink-soft)">검출기</text>
+  <line x1="430" y1="180" x2="540" y2="180" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+  <line x1="430" y1="180" x2="430" y2="98" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+  <polyline points="434,178 438,166 442,152 446,140 450,132 454,140 458,156 462,170 466,150 470,128 474,118 478,128 482,148 486,166 490,158 494,140 498,132 502,140 506,154 510,164 514,158 518,148 522,142 526,148 530,156 534,162 538,158" fill="none" stroke="var(--dg-green)" stroke-width="1.5"/>
+  <text x="434" y="92" font-size="8.6" fill="var(--ink-muted)">신호</text>
+  <text x="510" y="196" font-size="8.6" fill="var(--ink-muted)">시간</text>
+
+  <text x="20" y="252" font-size="10.2" font-weight="700" fill="var(--ink)">PLIF — 레이저를 먹은 분자가 내뿜는 형광을 찍는다</text>
+  <rect x="30" y="270" width="250" height="110" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="42" y1="292" x2="68" y2="292" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="74,292 65,288 65,296" fill="var(--dg-cool)"/>
+  <line x1="42" y1="325" x2="68" y2="325" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="74,325 65,321 65,329" fill="var(--dg-cool)"/>
+  <line x1="42" y1="358" x2="68" y2="358" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="74,358 65,354 65,362" fill="var(--dg-cool)"/>
+  <ellipse cx="140" cy="325" rx="18" ry="46" fill="var(--dg-green)" opacity="0.16"/>
+  <line x1="140" y1="264" x2="140" y2="386" stroke="var(--dg-green)" stroke-width="1.6"/>
+  <text x="150" y="292" font-size="8.8" fill="var(--dg-green)">레이저 시트</text>
+  <text x="168" y="360" font-size="8.6" fill="var(--ink-soft)">NO · OH</text>
+  <line x1="280" y1="325" x2="310" y2="325" stroke="var(--ink-muted)" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <rect x="310" y="300" width="60" height="50" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="340" y="329" text-anchor="middle" font-size="9" fill="var(--ink-soft)">카메라</text>
+  <rect x="392" y="270" width="148" height="110" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="466" y="288" text-anchor="middle" font-size="8.6" fill="var(--ink-muted)">PLIF 영상</text>
+  <ellipse cx="452" cy="336" rx="18" ry="34" fill="var(--dg-green)" opacity="0.24"/>
+  <path d="M 404 352 C 424 322 440 316 466 314" fill="none" stroke="var(--dg-hot)" stroke-width="1.6"/>
+  <text x="466" y="398" text-anchor="middle" font-size="8.8" fill="var(--ink-soft)">형광 지도</text>
+  <text x="466" y="412" text-anchor="middle" font-size="8.6" fill="var(--ink-muted)">온도·농도·연소의 지도</text>
+
+  <text x="20" y="436" font-size="9.2" fill="var(--ink-soft)">LDV — 한 점을 아주 정밀하게, 씨앗 입자가 필요하다</text>
+  <text x="20" y="454" font-size="9.2" fill="var(--ink-soft)">PLIF — 단면 전체의 온도·농도·충격파를 형광으로 직접 본다</text>
+</svg>
+          <figcaption>그림 16-4. LDV(위)와 PLIF(아래)의 원리. LDV는 두 레이저가 교차해 만든 빛의 줄무늬(간섭무늬)를 입자가 지나는 깜빡임의 박자로 한 점의 속도를 읽고, PLIF는 레이저 시트를 먹은 기체 분자가 내뿜는 형광을 카메라로 찍어 단면의 온도·농도·연소를 지도로 그린다.</figcaption>
+        </figure>
+
+        <h2>9. 정리 — 입자로 읽고, 빛으로 읽는 세 가지 눈</h2>
+        <p>16장에서 만난 도구를 한 줄로 이어 보자. <strong>PIV</strong>는 아주 작은 씨앗 입자를 띄워 레이저 시트를 마이크로초 간격으로 두 번 쏘고, 두 사진에서 입자의 이동을 찾아 단면 전체의 속도 화살표 지도를 만든다. <strong>LDV</strong>는 두 레이저가 만든 빛의 줄무늬를 입자가 가로지르는 박자로 한 점의 속도를 아주 정밀하게 읽는다. <strong>PLIF</strong>는 입자 없이 기체 분자 자신이 내뿜는 형광을 시트 모양으로 찍어 온도와 농도, 연소와 충격파의 지도를 얻는다.</p>
+        <p>세 도구의 공통점은 「보이지 않는 흐름에 빛으로 표식을 남긴다」는 것이다. PIV와 LDV는 작은 입자를 표식으로 삼고, PLIF는 분자 자신을 표식으로 삼는다. 반대로 이들의 약점도 분명하다. 입자는 공기를 늦게 따라가고, 형광은 주위 분자에 꺼지며, 레이저 시트는 한 평면만 비춘다. 좋은 계측자는 눈에 보이는 화려한 색 지도 뒤에 얼마나 많은 보정과 검증이 숨어 있는지를 먼저 묻는다.</p>
+        <p>다음 17장에서는 레이저를 한층 더 직접적으로 쓴다. 물과 산소 같은 분자의 흡수선을 훑어 농도·압력·온도·유속을 1초에 수만 번 읽는 <strong>TDLAS</strong>, 두 레이저로 공기에 미세한 소리 물결을 만들어 입자 없이 본래 온도(정온도)와 압력, 유속을 재는 <strong>LITA</strong>, 그리고 강한 펄스 레이저로 공기를 순간 폭발시켜 성분과 속도를 읽는 <strong>LIBS</strong>와 레이저 스파크 계측을 만난다. 2편의 마지막 장이다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기 — 후추 가루로 PIV 흉내 내기</strong>
+          투명한 유리컵에 물을 담고 후추 가루를 아주 조금 띄우세요. 어두운 방에서 손전등을 컵 옆에서 비추고, 빨대로 물 표면을 살짝 불어 작은 소용돌이를 만듭니다. 스마트폰의 슬로모션(초당 240프레임 정도)으로 그 모습을 찍어 보세요. 화면을 넘겨 보면 후추 가루들이 프레임마다 조금씩 옮겨 가 있는 것이 보입니다. 프레임 사이의 시간은 약 250분의 1초쯤이니, 화면에서 가루가 몇 밀리미터 옮겨 갔는지 어림하면 속도까지 계산할 수 있습니다. 이것이 바로 PIV가 하는 일입니다 — 작은 입자를 마이크로초 간격으로 두 번 찍어 옮겨 간 거리로 속도를 읽는 것. 이번에는 물에 큰 스티로폼 조각과 고운 후추 가루를 함께 띄우고 젓개로 물을 휘저어 보세요. 큰 조각은 물이 꺾이는 곳에서 늦게 따라오고, 고운 가루는 물을 곧장 따라갑니다. 입자 지연을 눈으로 확인하는 셈입니다.
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p2-ch15.html">
+          <span class="k">이전 글</span>
+          <span class="t">15장. 빛으로 보는 충격파 — 슐리렌과 섀도우그래프</span>
+        </a>
+        <a class="next" href="p2-ch17.html">
+          <span class="k">다음 글</span>
+          <span class="t">17장. 레이저 분광과 순간 팽창 계측 — TDLAS · LITA · LIBS</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#outline">1편 목차</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
