@@ -41,8 +41,8 @@
     setLabel(next);
   });
 
-  /* Short share links on the home page: /#prologue, /#ch01, /#ch02 */
-  var MAP = { prologue: "prologue.html", ch01: "ch01.html", ch02: "ch02.html" };
+  /* Short share links on the home page: /#prologue, /#ch01, /#ch02, /#ch03 */
+  var MAP = { prologue: "prologue.html", ch01: "ch01.html", ch02: "ch02.html", ch03: "ch03.html" };
 
   function routeHash() {
     var key = (location.hash || "").replace("#", "").toLowerCase();
