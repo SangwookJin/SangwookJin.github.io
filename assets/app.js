@@ -1,4 +1,4 @@
-/* Theme toggle + hash shortcuts (#prologue/#ch01~#ch07/#p2-ch01~#p2-ch07 → 장 페이지) */
+/* Theme toggle + hash shortcuts (#prologue/#ch01~#ch07/#p2-ch01~#p2-ch10 → 장 페이지) */
 (function () {
   var root = document.documentElement;
 
@@ -41,8 +41,8 @@
     setLabel(next);
   });
 
-  /* Short share links on the home page: /#prologue, /#ch01 ~ /#ch07, /#p2-ch01 ~ /#p2-ch07 */
-  var MAP = { prologue: "prologue.html", ch01: "ch01.html", ch02: "ch02.html", ch03: "ch03.html", ch04: "ch04.html", ch05: "ch05.html", ch06: "ch06.html", ch07: "ch07.html", "p2-ch01": "p2-ch01.html", "p2-ch02": "p2-ch02.html", "p2-ch03": "p2-ch03.html", "p2-ch04": "p2-ch04.html", "p2-ch05": "p2-ch05.html", "p2-ch06": "p2-ch06.html", "p2-ch07": "p2-ch07.html" };
+  /* Short share links on the home page: /#prologue, /#ch01 ~ /#ch07, /#p2-ch01 ~ /#p2-ch10 */
+  var MAP = { prologue: "prologue.html", ch01: "ch01.html", ch02: "ch02.html", ch03: "ch03.html", ch04: "ch04.html", ch05: "ch05.html", ch06: "ch06.html", ch07: "ch07.html", "p2-ch01": "p2-ch01.html", "p2-ch02": "p2-ch02.html", "p2-ch03": "p2-ch03.html", "p2-ch04": "p2-ch04.html", "p2-ch05": "p2-ch05.html", "p2-ch06": "p2-ch06.html", "p2-ch07": "p2-ch07.html", "p2-ch08": "p2-ch08.html", "p2-ch09": "p2-ch09.html", "p2-ch10": "p2-ch10.html" };
 
   function routeHash() {
     var key = (location.hash || "").replace("#", "").toLowerCase();
