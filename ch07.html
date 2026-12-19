@@ -120,48 +120,53 @@
             <!-- pane 1: subsonic -->
             <text x="100" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--dg-cool)">① 소리보다 느릴 때</text>
             <g fill="none" stroke="var(--dg-cool)" stroke-width="1.7" opacity="0.7">
-              <circle cx="100" cy="184" r="24"/>
-              <circle cx="90" cy="184" r="34"/>
-              <circle cx="80" cy="184" r="44"/>
+              <circle cx="100" cy="184" r="20"/>
+              <circle cx="90" cy="184" r="32.5"/>
+              <circle cx="80" cy="184" r="45"/>
             </g>
             <polygon points="116,184 86,174 92,184 86,194" fill="currentColor" opacity="0.86"/>
             <path d="M116 184 L154 184" fill="none" stroke="var(--dg-cool)" stroke-width="1.7" stroke-dasharray="2 4" opacity="0.8"/>
             <text x="100" y="248" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">파동이 비행기보다 앞서 퍼진다</text>
             <text x="100" y="266" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">아직 파동끼리 겹치지 않는다</text>
 
-            <!-- pane 2: transonic -->
-            <text x="280" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--dg-warm)">② 음속 근처</text>
+            <!-- pane 2: transonic (Ma = 1): every circle's right edge meets the nose at x = 302 -->
+            <text x="280" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--dg-warm)">② 음속 근처 (마하 1)</text>
             <g fill="none" stroke="var(--dg-warm)" stroke-width="1.7" opacity="0.8">
               <circle cx="294" cy="184" r="8"/>
               <circle cx="281" cy="184" r="21"/>
               <circle cx="268" cy="184" r="34"/>
             </g>
             <polygon points="302,184 272,174 278,184 272,194" fill="currentColor" opacity="0.86"/>
-            <path d="M292 164 L300 176" fill="none" stroke="var(--dg-hot)" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
-            <path d="M292 204 L300 192" fill="none" stroke="var(--dg-hot)" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+            <line x1="302" y1="148" x2="302" y2="220" stroke="var(--dg-hot)" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+            <text x="306" y="160" font-size="9.5" font-weight="700" fill="var(--dg-hot)">수직 충격파</text>
+            <text x="306" y="212" font-size="9.5" font-weight="700" fill="var(--dg-hot)">90°</text>
             <text x="280" y="248" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">파동의 앞면이 코앞에서 겹친다</text>
             <text x="280" y="266" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">압력이 갑자기 계단처럼 뛴다</text>
 
-            <!-- pane 3: supersonic -->
-            <text x="460" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--dg-hot)">③ 소리보다 빠를 때</text>
-            <path d="M496 184 L414 118 L406 124 Z" fill="var(--dg-hot)" opacity="0.08"/>
-            <path d="M496 184 L414 250 L406 244 Z" fill="var(--dg-hot)" opacity="0.08"/>
-            <path d="M496 184 L410 112" fill="none" stroke="var(--dg-hot)" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M496 184 L410 256" fill="none" stroke="var(--dg-hot)" stroke-width="2.2" stroke-linecap="round"/>
-            <g fill="none" stroke="var(--dg-cool)" stroke-width="1.6" opacity="0.7">
-              <circle cx="472" cy="184" r="10"/>
-              <circle cx="450" cy="184" r="30"/>
-              <circle cx="428" cy="184" r="50"/>
+            <!-- pane 3: supersonic (Ma = 1.5, sin μ = 1/1.5 = 2/3, μ ≈ 41.81°).
+                 Nose at (500,184). Each circle: center cx = 500 − d, radius r = d·sin μ (d = 20, 42, 64).
+                 Shock lines from the nose at ±μ are tangent to every circle at
+                 x_t = 500 − d·cos²μ, y_t = 184 ± d·sin μ·cos μ. -->
+            <text x="460" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--dg-hot)">③ 소리보다 빠를 때 (마하 1.5)</text>
+            <path d="M500 184 L426.21 118 L426.21 250 Z" fill="var(--dg-hot)" opacity="0.08"/>
+            <path d="M500 184 L426.21 118" fill="none" stroke="var(--dg-hot)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M500 184 L426.21 250" fill="none" stroke="var(--dg-hot)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M470 184 A30 30 0 0 0 477.64 164" fill="none" stroke="var(--dg-hot)" stroke-width="1.2" opacity="0.75"/>
+            <g fill="none" stroke="var(--dg-cool)" stroke-width="1.6" opacity="0.75">
+              <circle cx="480" cy="184" r="13.33"/>
+              <circle cx="458" cy="184" r="28"/>
+              <circle cx="436" cy="184" r="42.67"/>
             </g>
-            <polygon points="498,184 468,174 474,184 468,194" fill="currentColor" opacity="0.86"/>
+            <polygon points="500,184 470,174 476,184 470,194" fill="currentColor" opacity="0.86"/>
+            <text x="452" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="var(--dg-hot)">충격파 반각 μ ≈ 41.8°</text>
             <text x="450" y="272" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">파동이 모두 뒤에 깔린다</text>
-            <text x="450" y="290" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">그 바깥 경계가 충격파다</text>
+            <text x="450" y="290" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">빨간 직선은 모든 원에 접한다</text>
 
             <line x1="24" y1="302" x2="536" y2="302" stroke="var(--border-strong)" stroke-width="1"/>
-            <text x="280" y="328" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">파란 원: 비행기가 지나가며 낸 소리 · 빨간 띠: 겹쳐진 파동의 앞면</text>
+            <text x="280" y="328" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">파란 원: 비행기가 지나가며 낸 소리 · 빨간 선: 겹쳐진 파동의 앞면(충격파)</text>
             <text x="280" y="350" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">비행기가 빠를수록 파동의 중심은 점점 뒤처진다</text>
           </svg>
-          <figcaption>그림 7-2. 소리가 뭉쳐 충격파가 되는 세 순간 — 느릴 때는 파동이 앞질러 가고, 음속 근처에서는 앞면이 코앞에 겹치며, 음속을 넘으면 파동이 모두 뒤에 깔려 뾰족한 원뿔 경계를 만든다</figcaption>
+          <figcaption>그림 7-2. 소리가 뭉쳐 충격파가 되는 세 순간 — 느릴 때는 파동이 앞질러 가고, 음속 근처에서는 앞면이 코앞에 겹치며, 음속을 넘으면(③은 마하 1.5) 파동이 모두 뒤에 깔려 뾰족한 원뿔 경계를 만들고, 빨간 두 직선이 모든 파란 원에 정확히 접한다</figcaption>
         </figure>
 
         <p>채찍을 세게 휘두르면 끝에서 '짝' 소리가 난다. 그 소리는 가죽이 부딪혀서가 아니라, 채찍 끝이 공기 중 소리의 빠르기를 잠깐 넘어서며 작은 충격파를 만들기 때문이다. 소리의 빠르기를 넘는다는 것은 공기라는 단단한 벽을 깨는 일이 아니다. 내가 낸 소리가 나보다 빨리 도망가지 못하게 되는 일이다. 그 순간부터 소리는 나를 앞서 가지 못하고, 내 뒤에 겹겹이 쌓여 꼬리를 끈다.</p>
