@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 2 · 1장. 왜 만능 풍동이 없을까 — 속도·온도·시간의 3가지 트레이드오프 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="풍동(風洞, wind tunnel)은 왜 한 대로 모든 비행을 흉내 내지 못할까. 마하수(속도)·총온도와 엔탈피(온도)·시험 시간(운전 길이) 세 손잡이가 서로 맞바꿈 관계인 이유를 전력·압력 용기·노즐 목의 한계로 풀고, 냉풍동(cold wind tunnel)과 고엔탈피 설비(high-enthalpy facility)의 차이, 마하 7 비행과 마하 7 냉풍동의 비교, 아음속 연속식부터 아크 가열 풍동·충격파 터널·팽창파관·경가스포까지 설비 영역 지도 — 수식 없이 직관과 도해로 읽는 별책 2의 첫 장.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/sup2-ch01.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 2 · 1장. 왜 만능 풍동이 없을까 — 속도·온도·시간의 3가지 트레이드오프">
+<meta property="og:description" content="마하수(속도)·총온도와 엔탈피(온도)·시험 시간은 하나를 키우면 하나가 준다. 전력·압력 용기·노즐 목의 벽, 냉풍동과 고엔탈피 설비의 차이, 마하 7 비행과 냉풍동 비교, 설비 영역 지도까지 — 수식 없이 읽는 별책 2의 첫 장.">
+<meta property="og:url" content="https://sangwookjin.github.io/sup2-ch01.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/x43a-mach7-wind-tunnel.jpg">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:section" content="별책 2 · 바람을 만드는 시험 시설들">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 2 · 1장. 왜 만능 풍동이 없을까 — 속도·온도·시간의 3가지 트레이드오프",
+  "description": "풍동은 왜 한 대로 모든 비행을 흉내 내지 못할까. 마하수(속도)·총온도와 엔탈피(온도)·시험 시간 세 손잡이의 맞바꿈을 전력·압력 용기·노즐 목의 한계로 풀고, 냉풍동과 고엔탈피 설비, 마하 7 비행과 냉풍동 비교, 설비 영역 지도까지 수식 없이 읽는다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "url": "https://sangwookjin.github.io/sup2-ch01.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/sup2-ch01.html",
+  "image": "https://sangwookjin.github.io/assets/img/x43a-mach7-wind-tunnel.jpg",
+  "articleSection": "별책 2 · 바람을 만드는 시험 시설들",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "오감으로 느끼는 열·유체 이야기", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2-outline">별책 2 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">별책 2 · 바람을 만드는 시험 시설들</p>
+        <span class="chip">별책 2 · 1장</span>
+        <h1>왜 만능 풍동이 없을까 — 속도·온도·시간의 <span style="white-space:nowrap">3가지 트레이드오프</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 19.</span>
+          <span>약 20분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">마하 7, 2,000켈빈이 넘는 공기, 그리고 수십 초에서 수 분. 세 가지를 한꺼번에 내주는 풍동은 지구 어디에도 없다. 그 이유는 풍동이 거대한 에너지 청구서를 뒤집어쓴 기계이기 때문이다. 속도(마하수), 온도(총온도와 엔탈피), 시간(시험 시간) 세 손잡이가 서로 어떻게 맞바꿈되는지, 냉풍동과 고엔탈피 설비가 각각 무엇을 「진짜」로 맞추는지, 그리고 아음속 연속식부터 아크 가열 풍동·충격파 터널·팽창파관·경가스포까지 설비들이 어느 영역을 나눠 갖는지 — 별책 2의 첫 장에서 지도를 펼친다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 질문 — 왜 만능 풍동은 한 대로 끝나지 않을까</h2>
+        <p>극초음속(hypersonic, 極超音速) 비행체의 앞면이나 스크램제트(scramjet, supersonic combustion ramjet — supersonic 초음속의, combustion 연소, ramjet 램제트) 엔진, 재진입 우주선의 열보호 재료를 지상에서 시험하려면 무엇이 필요할까. 우선 고도 30킬로미터를 마하 7로 달리는 바람 — 초속 약 2,100미터의 공기가 필요하다. 그다음, 그 바람이 비행체 앞에서 부딪혀 멈출 때의 온도 — 2,000켈빈(K, Kelvin)이 훌쩍 넘는 뜨거운 공기다. 마지막으로, 엔진에 불이 붙고 재료가 달아오르고 표면이 깎여 나갈 시간 — 적어도 수십 초, 가능하면 수 분이다. 세 가지를 다 내주는 <strong>풍동</strong>(風洞, wind tunnel)이 지구 어디에 있을까. 없다.</p>
+        <p>없는 데는 이유가 있다. 풍동은 마음대로 바람을 만드는 마법 상자가 아니라, 전기·압축 공기·연료로 에너지를 밀어 넣어 공기를 가속하고 데우는 기계다. 그리고 에너지에는 반드시 청구서가 따라온다. 이 장에서는 세 손잡이를 하나씩 잡아 보고, 셋을 동시에 잡으려 할 때 벌어지는 일을 전력·압력 용기·노즐 목 세 가지 벽으로 풀어 본다. 이어서 <strong>냉풍동</strong>(冷風洞, cold wind tunnel)과 <strong>고엔탈피 설비</strong>(high-enthalpy facility, 高 엔탈피 設備)가 각각 무엇을 맞추는지 구분하고, 설비 지도(그림 1-1)와 마하 7 비행·냉풍동 비교(그림 1-2)를 읽는다. 별책 2의 여섯 장이 이 지도 위에서 출발한다.</p>
+
+        <h2>2. 첫 손잡이 — 마하수: 속도를 맞추는 일</h2>
+        <p><strong>마하수</strong>(Mach number, 馬赫數)는 흐르는 공기의 속도가 그 공기 속의 <strong>음속</strong>(speed of sound, 音速)보다 몇 배 빠른지를 나타내는 수다. 오스트리아의 물리학자 <strong>에른스트 마하</strong>(Ernst Mach, 1838~1916)의 이름을 땄다. 1보다 작으면 <strong>아음속</strong>(subsonic, 亞音速), 1보다 크면 <strong>초음속</strong>(supersonic, 超音速), 5배를 넘으면 흔히 <strong>극초음속</strong>(hypersonic, 極超音速)이라 부른다. 고도 30킬로미터의 공기는 약 227켈빈(섭씨 영하 46도)이고, 그 속의 음속은 초속 약 302미터다. 마하 7은 초속 약 2,100미터, 시속으로 7,600킬로미터쯤 되는 셈이다.</p>
+        <p>풍동에서 마하수를 만드는 장치는 <strong>라발 노즐</strong>(de Laval nozzle — 스웨덴의 공학자 <strong>카를 구스타프 드 라발</strong>(Carl Gustaf de Laval)의 이름을 딴 <strong>수렴–발산 노즐</strong>, converging–diverging nozzle)이다. 2편 1장에서 본 대로, 가만히 있는 공기가 정류실(settling chamber, 整流室)에서 좁아지는 수렴부를 지나 가장 좁은 <strong>목</strong>(throat)에서 마하 1이 되고, 그 뒤 발산부에서 더 넓어지며 초음속으로 가속된다. 이 가속의 대가는 압력이다. 노즐이 공기를 마하 3으로 가속하려면 앞뒤의 압력 차이가 약 37배, 마하 5면 약 530배, 마하 7이면 약 4,000배, 마하 10이면 약 4만 3,000배나 되어야 한다. 고도 30킬로미터의 <strong>정압</strong>(static pressure, 靜壓 — 흐르는 공기 자체의 압력)은 약 1.2킬로파스칼로 대기압의 80분의 1쯤인데, 같은 압력을 시험부에 만들려면 노즐 앞 정류실에는 40~50기압의 공기가 있어야 한다는 뜻이다.</p>
+        <p>평범한 송풍기로는 그런 압력비를 만들 수 없다. 그래서 초음속 풍동은 아음속 풍동처럼 바람을 밀어 넣는 대신, 수십 기압의 압축 공기 탱크를 통째로 비우거나(블로우다운, blowdown), 뒤의 거대한 진공 탱크로 빨아들인다(진공흡입식, indraft). 그 자세한 이야기가 다음 장이다.</p>
+        <p>그리고 마하수만 맞추면 끝이 아니다. 3편 1장에서 본 <strong>레이놀즈 수</strong>(Reynolds number — 오즈본 레이놀즈(Osborne Reynolds)의 이름)도 비행과 맞춰야 점성의 효과가 비슷해진다. 레이놀즈 수는 공기 밀도와 속도, 모형 크기로 정해지므로, 비행체보다 작은 모형으로 같은 값을 얻으려면 공기 밀도를 높여야 한다. 다시 말해 정류실 압력을 더 올리거나, 시험부를 지나는 공기를 진공으로 더 빨아들여야 한다 — 속도를 맞추는 일은 곧 압력을 다루는 일이다.</p>
+
+        <h2>3. 둘째 손잡이 — 총온도와 엔탈피: 열에너지의 양</h2>
+        <p>비행기가 마하 7로 달릴 때, 앞에 서 있는 공기는 비행기 입장에서 초속 2,100미터로 날아온다. 이 공기가 비행기 앞면에 부딪혀 흐름이 멈춘다고 생각해 보자. 운동 에너지가 전부 열로 바뀐다. 이렇게 흐름을 손실 없이 멈추게 했을 때 공기가 가지는 온도를 <strong>총온도</strong>(total temperature, 總溫度) 또는 <strong>정체온도</strong>(stagnation temperature, 停滯溫度)라 부른다. 공기가 품고 있는 에너지의 총량은 <strong>엔탈피</strong>(enthalpy, 焓)라 하고, 흐름을 멈추게 했을 때의 엔탈피를 <strong>정체 엔탈피</strong>(stagnation enthalpy, 停滯 enthalpy)라 한다. 엔탈피는 공기의 내부 에너지에, 공기가 흐르며 바깥을 밀어내는 일까지 더한 값이다 — 「공기 한 킬로그램이 품고 있는 에너지」라고 생각하면 된다.</p>
+        <p>숫자로 보자. 고도 30킬로미터의 <strong>정온도</strong>(static temperature, 靜溫度 — 흐르는 공기 자체의 온도)는 약 227켈빈이다. 마하 7에서는 정체온도가 2,000켈빈대 — 이상 기체로 단순 계산하면 2,450켈빈쯤이고, 실제 공기는 분자의 진동과 해리에 에너지를 쓰므로 그보다 조금 낮지만 여전히 2,000켈빈이 넘는다. 마하 10이면 3,000켈빈대, 마하 15면 5,000켈빈대, 마하 20이면 7,000~8,000켈빈에 이르러 <strong>전리</strong>(ionization, 電離)까지 시작된다. 그 온도에서는 공기의 산소 분자(O₂)가 산소 원자(O)로 <strong>해리</strong>(dissociation, 解離)되고, 4,000켈빈을 넘으면 질소 분자까지 쪼개지며 일산화 질소(NO) 같은 분자가 만들어진다. 2편 9장에서 본 실제 기체 효과다 — 공기가 더 이상 「기체답지 않은」 상태가 되는 것이다.</p>
+        <p>이렇게 비행과 같은 정체 엔탈피와 화학 상태를 공기에 실제로 넣어 주는 설비를 <strong>고엔탈피 설비</strong>라 부른다. 냉풍동이 마하수와 레이놀즈 수를 맞추는 데 집중한다면, 고엔탈피 설비는 정체 엔탈피와 해리까지 맞춘다. 그런데 공기에 열을 넣는 일은 곧 전력을 쓰는 일이고, 그 양은 가열 전력과 시간의 곱이다. 여기서 두 번째 청구서가 나온다.</p>
+
+        <h2>4. 셋째 손잡이 — 시험 시간: 얼마나 오래 바람을 유지하느냐</h2>
+        <p><strong>시험 시간</strong>(test time, 試驗 時間)은 시험부에서 원하는 조건이 유지되는 시간이다(운전 시간, run time이라고도 한다). 설비마다 격차가 엄청나다. 연속식 풍동은 분에서 시간 단위로, 아크 가열 풍동은 수십 초에서 수십 분까지, 블로우다운은 수 초에서 수십 초, 루드비히 튜브는 0.05~0.5초, 충격파 터널은 1~10밀리초, 팽창파관은 0.1~1밀리초, 경가스포는 마이크로초에서 밀리초 수준이다. 같은 「풍동」이라도 천 배, 백만 배 차이가 나는 셈이다.</p>
+        <p>시험 시간이 왜 길어야 하는가. 열보호 재료를 보자. 표면에 뜨거운 바람이 닿으면 열은 표면에서 재료 속으로 스며들고, 표면은 <strong>탄화</strong>(炭化, charring — 탄소가 굳어 숯층이 되는 것)하거나 <strong>삭마</strong>(ablation, 削磨)하며 깎여 나간다. 열이 재료 깊이 들어가고 탄화층이 자라고 뒷면까지 뜨거워지는 데는 시간이 걸린다. 10밀리초 동안의 바람은 표면 한 겹을 잠깐 데우고 끝나 버린다 — 표면 온도는 올라가도 재료의 안쪽은 아무 일도 일어나지 않는다. 반대로 10초, 1분 동안의 가열은 열이 재료 안으로 들어가 팽창하고, 탄화층이 만들어지고, 표면이 실제로 깎여 나가는 것을 보여 준다. 열보호 재료의 삭마 시험에 아크 가열 풍동이 독보적인 이유가 여기 있다(3장).</p>
+        <p>연소 시험도 비슷하다. 스크램제트 엔진 속에서 공기가 지나가는 시간은 밀리초 단위지만, 점화가 붙고 화염이 자리 잡고 벽이 뜨겁게 달아오르는 것은 더 긴 시간의 이야기다. 계측기(압력·추력·온도)로 안정적인 데이터를 모으려면 시험 시간이 길수록 좋다. 그런데 긴 시간은 공짜가 아니다. 그 시간만큼 에너지를 계속 공급해야 한다.</p>
+        <p>시험 시간은 대략 세 구간으로 나뉜다. 첫째, <strong>연속식</strong>(continuous) — 분에서 시간 단위로 끝없이 이어지는 긴 시간이다. 둘째, <strong>준정상</strong>(quasi-steady) — 0.1초에서 수십 초로, 그동안 흐름이 거의 변하지 않는 짧은 정상 구간이다(블로우다운, 루드비히 튜브). 셋째, <strong>임펄스</strong>(impulse) — 밀리초에서 마이크로초 이하로, 흐름이 변하는 도중에 한순간을 잡아 읽어야 하는 극단 구간이다(충격파 터널, 팽창파관, 경가스포). 시험 시간이 짧아질수록 계측기는 더 빨라야 하고, 모형은 그 짧은 순간 안에 흐름이 자리 잡기를 기다릴 수 있어야 하며, 데이터 해석도 더 조심스러워진다. 임펄스 설비에서 압력·열유속 센서의 응답 속도가 중요해지는 이유다.</p>
+
+        <h2>5. 셋을 동시에 잡을 수 없는 이유 — 전력·용기·목의 세 가지 벽</h2>
+        <p>세 손잡이는 서로 독립적이지 않다. 하나를 크게 잡으면 다른 하나의 비용이 폭발한다. 세 가지 벽을 차례로 보자.</p>
+        <p><strong>첫째, 전력의 벽.</strong> 시험부 단면을 가로세로 1미터 정사각형으로 잡고, 고도 30킬로미터의 공기 밀도(세제곱미터당 약 0.018킬로그램)로 마하 7을 만들면 매초 약 40킬로그램의 공기가 지나간다. 이 공기에 정지 상태의 227켈빈 공기에서 마하 7의 정체 엔탈피까지 에너지를 넣으려면 매초 약 85~90<strong>메가와트</strong>(MW, megawatt)의 열을 공급해야 한다. 손실까지 생각하면 그 이상이다. 이 일을 몇 분 동안 계속하려면 대형 발전기 한 기를 붙여 두고, 그만큼 커다란 가열기를 돌려야 한다. 실제로 미국 항공우주국(NASA, National Aeronautics and Space Administration — National 국가의, Aeronautics 항공, and 그리고, Space 우주, Administration 행정) 글렌 연구센터의 10×10피트 초음속 풍동은 약 29만 마력(약 215메가와트)의 전동기로 압축기를 돌려 마하 2~3.5를 연속으로 유지한다 — 그것도 공기를 수천 도로 데우지 않는 냉풍동에서다. 그래서 고마하 풍동은 전기를 계속 쓰는 대신, 에너지를 압축 공기나 진공으로 미리 저장해 두었다가 한순간에 쓴다. 에너지는 전력과 시간의 곱이므로, 시간을 줄이면 필요한 전력도 줄어든다.</p>
+        <p><strong>둘째, 압력 용기와 저장의 벽.</strong> 마하 7 초음속 풍동은 노즐 앞에 40~50기압의 공기가 필요하다. 이 압력을 몇 분씩 유지하려면 수백에서 수천 세제곱미터의 고압 탱크가 필요하고, 탱크를 다시 채우는 데는 수십 분이 걸린다. 뒤에서 진공으로 빨아들이는 방법도 생각해 보자. 시험부가 1.2킬로파스칼이고 단면 1제곱미터에 10초를 유지하려면 대략 390킬로그램의 공기를 빨아들여야 한다. 그 공기를 1.2킬로파스칼에서 담으려면 약 2만 세제곱미터의 용기가 필요하다 — 25미터 수영장 서른 개가 넘는 부피다. 「10초」라는 짧은 시간이 이만큼의 용기를 요구한다.</p>
+        <p><strong>셋째, 노즐 목과 전극의 벽.</strong> 라발 노즐의 가장 좁은 곳, <strong>목</strong>을 보자. 시험부가 1제곱미터라면 마하 7 노즐의 목 지름은 11센티미터 안팎이다(시험부 단면적의 약 104분의 1). 같은 양의 공기가 아주 좁은 목을 아주 빠르고 뜨겁게 지나간다. 열은 좁은 면에 몰린다. 목 벽에 쏟아지는 대류 <strong>열유속</strong>(heat flux, 熱流束)은 보통 금속이 녹고도 남을 수준이어서, 목은 물로 식히는 구리로 만들고, 그래도 열을 물에 빼앗기므로 손실이 생긴다. 아크로 공기를 직접 데우는 설비에서는 목과 전극 자체가 소모품이 된다(3장). 그리고 노즐에서 공기가 팽창하며 식을 때 수증기나 이산화 탄소가 <strong>응결</strong>(condensation, 凝結)하지 않도록 공기를 미리 말리고 조금 데워 두어야 한다(2장).</p>
+        <p>규모를 보면 더 분명해진다. 현실의 60메가와트급 아크 가열 풍동도 엔탈피가 20메가줄 매 킬로그램(MJ/kg, megajoule)이면 초당 3킬로그램 안팎의 공기를 다룬다. 단면 1제곱미터 마하 7에 필요한 초당 40킬로그램에는 한참 못 미친다. 그래서 아크 가열 풍동은 시험편 크기와 노즐 마하수를 줄이고, 엔탈피와 열유속으로 비행을 흉내 낸다. 세 손잡이를 모두 끝까지 잡는 설비가 없다는 것은 기술이 아직 부족해서가 아니라, 에너지와 구조가 허락하지 않기 때문이다.</p>
+        <p>그래서 셋을 동시에 다 잡는 설비는 없다. 무엇을 맞추고 무엇을 포기할지 고르는 것이 풍동 설계의 출발점이다. 예를 들어 아크 가열 풍동은 온도와 시간을 둘 다 잡는 대신 마하수를 비행보다 낮추고, 충격파 터널은 속도와 온도를 잡는 대신 시간을 밀리초로 줄인다. 이 맞바꿈이 그림 1-1의 설비 지도다.</p>
+
+        <h2>6. 냉풍동과 고엔탈피 설비 — 무엇을 「진짜」로 맞추는가</h2>
+        <p>현장에서는 둘 다 「풍동」이라고 뭉뚱그리지만, 실제로는 두 가족이다. <strong>냉풍동</strong>(冷風洞, cold wind tunnel)과 <strong>고엔탈피 설비</strong>다.</p>
+        <p>냉풍동은 마하수와 레이놀즈 수, 압력 분포, 충격파의 모양 같은 유동장을 맞추는 데 집중한다. 온도는 비행과 같게 하지 않는다. 오히려 마하수가 높아질수록 시험부의 공기는 아주 차가워진다 — 노즐에서 팽창하며 정온도가 뚝 떨어지기 때문이다. 마하 7이면 시험부 정온도는 정류실 온도의 10분의 1 아래로 내려간다. 공급 공기를 600~800켈빈으로 데워 두어도 시험부는 60~75켈빈, 섭씨 영하 200도 안팎이다. 비행의 30킬로미터 정온도 227켈빈의 3분의 1도 안 된다. 그런데도 공기를 조금이라도 데우는 이유는 응결을 막기 위해서다. 팽창하며 식은 공기 속에서 수증기와 이산화 탄소가 얼음이나 안개 알갱이가 되면, 그 순간 <strong>응결 충격파</strong>가 생겨 유동을 망가뜨린다. 그래서 공기를 <strong>제습</strong>(除濕, dehumidification)해 <strong>이슬점</strong>(dew point)을 섭씨 영하 50도 이하로 떨어뜨리고, 응결하지 않을 만큼만 데운다.</p>
+        <p>냉풍동이 잘하는 것은 힘(양력·항력)과 압력 분포, 충격파와 팽창파의 모양, 흡입구의 유동장, 박리(separation, 剝離)와 경계층 천이(boundary-layer transition, 境界層 遷移), 모형에 걸리는 하중이다. 레이놀즈 수를 맞출 수 있으므로 실제 비행체의 공기역학을 꽤 충실히 흉내 낸다. 못 하는 것은 표면 열유속의 절대값, 열보호 재료의 삭마, 해리 같은 실제 기체 화학, 그리고 연소다. 60켈빈 공기에는 불이 붙지 않고, 산소 원자도 없다.</p>
+        <p>반대로 고엔탈피 설비는 공기에 비행과 같은 정체 엔탈피를 불어넣는다. <strong>아크 가열 풍동</strong>(arc-heated wind tunnel, arc-jet, 3장), <strong>충격파 터널</strong>(shock tunnel, 衝擊波 터널)과 <strong>충격파관</strong>(shock tube, 衝擊波管), <strong>팽창파관</strong>(expansion tube, 膨脹波管), <strong>경가스포</strong>(light-gas gun, 輕 gas 砲)가 이 가족이다. 이 설비들은 공기를 수천 켈빈으로 데우거나 초속 수 킬로미터로 쏘아 비행의 온도·화학·열유속을 흉내 낸다. 대신 시험 시간이 짧거나(밀리초에서 마이크로초), 아크 가열 풍동처럼 마하수가 비행보다 낮거나, 유동이 오염되는 대가를 치른다. 그 사이를 잇는 <strong>연소 가열식</strong>(vitiated air heater, 燃燒 加熱式)은 연료를 태워 공기를 2,000켈빈 가까이 데우므로 오래 걸리지만, 연소 생성물(물·이산화 탄소)이 섞여 「진짜 공기」가 아니다 — 이 오염을 비티에이션(vitiation)이라 부른다. 미국 항공우주국 랭글리 연구센터의 8피트 고온 풍동은 메탄·공기·액체 산소를 태워 마하 3~6.5의 유동을 만들어 왔고, X-43A의 초음속 연소 램제트와 X-51A의 엔진, 큰 열보호 시편을 시험했다. 연료를 태운 열로 오래 버티는 대신, 산소를 보충해 주고도 조성이 진짜 공기와 조금 다른 것이다.</p>
+        <p>이 지점에서 「무엇을 진짜로 맞추는가」라는 질문이 중요해진다. 극초음속 흡입구의 충격파 위치와 압력 분포를 보려는 시험은 차가운 공기로도 충분하다. 그러나 그 흡입구 안에서 연료가 실제로 타는지, 벽면에 들어가는 열이 얼마인지, 열보호 재료가 몇 초 만에 깎여 나가는지는 차가운 공기로는 알 수 없다. 설비를 고르는 일은 곧 「이 시험에서 무엇을 진짜로 알아야 하는가」를 고르는 일이다.</p>
+        <p>이렇게 비행의 여러 성질 중 일부만 골라 맞추는 것을 <strong>부분 상사</strong>(partial similarity, 部分 相似)라 부른다. 모든 것을 매 순간 똑같이 맞추는 완전 상사는 지상에서 불가능하다. 어느 성질을 맞추고 어느 성질을 포기할지는 시험의 목적이 정한다.</p>
+
+        <h2>7. 설비 지도 — 그림 1-1 읽기</h2>
+        <p>그림 1-1의 위쪽 ⓐ는 세 손잡이를 삼각형으로 그린 것이다. 꼭짓점은 속도(마하수), 온도(총온도·엔탈피), 시간(시험 시간)이다. 가운데에 「만능 풍동」을 놓고 싶지만, 꼭짓점 하나를 키우면 다른 쪽은 줄어든다. 속도와 온도를 함께 높이면 시간이 밀리초·마이크로초로 짧아지고, 온도와 시간을 함께 잡으면 전력과 냉각수 부담이 커져 마하수를 낮춰야 하며, 속도와 시간을 함께 잡으면 고압·진공 용기가 거대해진다. 아래에 적은 세 줄이 그 맞바꿈이다.</p>
+        <p>아래쪽 ⓑ는 설비 영역 지도다. 가로는 마하수, 세로는 총온도(엔탈피)이고, 말풍선 안의 괄호가 대체적인 시험 시간이다. 왼쪽 아래의 <strong>아음속·천음속 연속식</strong>(천음속, transonic, 遷音速)은 마하 0~1.5 안팎, 낮은 온도에서 분에서 시간까지 오래 간다. 그 옆의 <strong>초음속 블로우다운·진공흡입식</strong>은 마하 1.5~5, 여전히 차가운 공기로 수 초에서 수 분을 준다. 가운데의 <strong>루드비히 튜브</strong>(Ludwieg tube — 독일의 공기역학자 후베르트 루드비히(Hubert Ludwieg)의 이름)는 마하 5에서 7 너머까지 가지만 시험 시간이 0.05~0.5초로 짧다. 위쪽 가운데의 <strong>아크 가열 풍동</strong>은 수천 켈빈의 열과 수십 초에서 수 분을 동시에 주지만, 노즐 출구 마하수는 2~8로 비행보다 낮다. 오른쪽 위의 <strong>충격파 터널</strong>(마하 5~15, 1~10밀리초), <strong>팽창파관</strong>(마하 7~15, 0.1~1밀리초), <strong>이단 경가스포</strong>(마하 10~25 이상, 마이크로초~밀리초)는 고속·고온을 잡는 대신 시간을 극단적으로 줄인다.</p>
+        <p>지도의 오른쪽 위 구석 — 마하 15 이상, 5,000켈빈 이상 — 에는 긴 시간을 가진 말풍선이 하나도 없다. 이 빈자리가 「왜 만능 풍동이 없는가」의 답이다. 말풍선의 크기와 위치는 어림이며, 설비마다 노즐을 바꾸고 저장 압력과 가열 온도를 바꾸면 영역이 늘거나 줄어든다. 표 1-1에 각 설비가 무엇을 잘하고 무엇을 포기하는지 정리했다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 설비별 무엇을 맞추고 무엇을 포기하는가 — 대체적인 범위</caption>
+            <thead>
+              <tr><th scope="col">설비</th><th scope="col">마하수</th><th scope="col">총온도·엔탈피</th><th scope="col">시험 시간</th><th scope="col">잘 맞추는 것</th><th scope="col">주요 한계</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">연속식 아음속·천음속 풍동<br><span class="region">continuous subsonic / transonic</span></th>
+                <td>0~1.5 안팎</td>
+                <td>낮음(대기~400 K)</td>
+                <td>분~시간(연속)</td>
+                <td>힘·압력·유동장, 레이놀즈 수, 정숙 환경</td>
+                <td>고마하·고온 불가, 전력·건설비 큼</td>
+              </tr>
+              <tr>
+                <th scope="row">초음속 블로우다운·진공흡입식<br><span class="region">blowdown · indraft</span></th>
+                <td>1.5~5</td>
+                <td>낮음(건조·약간 가열)</td>
+                <td>수 초~수십 초</td>
+                <td>초음속 유동장·흡입구·힘·충격파</td>
+                <td>온도·화학 재현 못 함, 소음·재충전</td>
+              </tr>
+              <tr>
+                <th scope="row">루드비히 튜브<br><span class="region">Ludwieg tube</span></th>
+                <td>1.5~7</td>
+                <td>낮음(가열 가능)</td>
+                <td>0.05~0.5 s</td>
+                <td>깨끗·정숙한 유동, 경계층 천이</td>
+                <td>시간 짧음, 압력·온도 한계</td>
+              </tr>
+              <tr>
+                <th scope="row">아크 가열 풍동(아크젯)<br><span class="region">arc-heated wind tunnel</span></th>
+                <td>노즐 2~8</td>
+                <td>2,000~8,000 K대</td>
+                <td>10 s~수십 분</td>
+                <td>열보호 재료의 삭마·내열, 긴 가열</td>
+                <td>전극 오염, 동결 유동, 전력·냉각수</td>
+              </tr>
+              <tr>
+                <th scope="row">충격파 터널<br><span class="region">shock tunnel</span></th>
+                <td>5~15</td>
+                <td>2,000~8,000 K대</td>
+                <td>1~10 ms</td>
+                <td>고엔탈피 극초음속 유동, 실제 기체</td>
+                <td>시간 ms, 센서·모형 제약</td>
+              </tr>
+              <tr>
+                <th scope="row">팽창파관<br><span class="region">expansion tube</span></th>
+                <td>7~15+</td>
+                <td>3,000~8,000 K대</td>
+                <td>0.1~1 ms</td>
+                <td>재진입급 속도·엔탈피</td>
+                <td>시간 µs~ms, 정밀 계측 어려움</td>
+              </tr>
+              <tr>
+                <th scope="row">이단 경가스포<br><span class="region">two-stage light-gas gun</span></th>
+                <td>10~25+</td>
+                <td>3,000~8,000 K 이상</td>
+                <td>µs~ms</td>
+                <td>궤도 속도 재현, 모형 직접 사격</td>
+                <td>시간 초극단, 광학 계측 중심</td>
+              </tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>8. 그림 1-2 읽기 — 마하 7 비행과 마하 7 냉풍동</h2>
+        <p>그림 1-2의 위쪽 ⓐ는 고도 30킬로미터를 마하 7로 나는 비행체의 앞면이다. 왼쪽에서 227켈빈, 초속 약 2,100미터의 <strong>자유류</strong>(freestream, 自由流)가 날아온다. 비행체 앞에 <strong>보우 쇼크</strong>(bow shock — 「활 모양의 충격파」라는 뜻)가 서고, 그 뒤의 얇은 <strong>충격층</strong>(shock layer, 衝擊層)에서 공기가 급격히 압축되며 2,000켈빈대까지 달아오른다. 이 열 속에서 산소 분자가 산소 원자로 해리되고 일산화 질소가 만들어지며, 달아오른 기체는 빛을 낸다. 비행체 표면에는 그 열이 열유속으로 쏟아진다 — 재진입 우주선이나 극초음속 비행체의 열보호가 감당해야 하는 열이다.</p>
+        <p>아래쪽 ⓑ는 같은 「마하 7」을 내주는 냉풍동이다. 정류실의 공기는 이슬점까지 말리고 600~800켈빈으로 조금 데워 둔다. 라발 노즐에서 팽창하며 속도는 마하 7이 되지만, 온도는 60~75켈빈까지 떨어진다. 공기는 여전히 O₂와 N₂ 분자 그대로이고 산소 원자는 없다. 소리의 속도도 227켈빈 공기보다 낮으므로(약 155미터 매초), 실제 속도는 초속 1,100미터 안팎으로 진짜 비행의 절반 조금 넘을 뿐이다. 충격파의 각도와 압력 분포, 양력·항력의 경향은 볼 수 있지만, 표면 열유속의 절대값과 표면 화학, 삭마, 연소는 볼 수 없다.</p>
+        <p>그래서 냉풍동의 마하 7은 「7배 빠른 공기」가 아니라 「마하 7의 노즐을 지난 차가운 공기」라고 이해해야 한다. 마하수는 맞고, 레이놀즈 수(압력을 조절하면)와 충격파 모양은 맞지만, 온도와 화학은 다른 부분 상사다. 비행의 2,000켈빈대를 진짜로 재현하려면 3장의 아크 가열 풍동과 4장의 충격파 터널이 필요하다.</p>
+
+        <h2>9. 현장에서의 선택 — 시험 목적이 설비를 고른다</h2>
+        <p>시험을 계획할 때 설비 담당자에게 물을 첫 질문은 「마하 몇이에요?」가 아니라 「엔탈피(또는 총온도)가 얼마이고, 시험 시간이 얼마예요?」다. 그리고 「무엇을 맞추고 무엇을 포기했는가」를 함께 봐야 한다. 목적별로 설비를 고르는 기준을 정리하면 이렇다.</p>
+        <div class="callout">
+          <strong>시험 목적별 설비 고르기 — 무엇을 맞추고 무엇을 포기할까</strong>
+          <br>· <strong>힘·압력·충격파·흡입구 유동장</strong> → 냉풍동: 연속식(분~시간, 레이놀즈 수 조절), 블로우다운·진공흡입식(마하 1.5~5, 수 초~수십 초), 루드비히 튜브(마하 5~7, 0.1초대)
+          <br>· <strong>경계층 천이·정숙 유동</strong> → 루드비히 튜브나 정숙 풍동 — 밸브·히터의 교란 없이 조건이 일정한 유동
+          <br>· <strong>공력 가열·열보호 재료의 삭마·내열</strong> → 아크 가열 풍동(수십 초~수 분, 엔탈피·열유속·삭마), 충격파 터널(수 ms, 실제 기체·고엔탈피)
+          <br>· <strong>스크램제트 흡입구·연소</strong> → 고엔탈피이면서 수 ms 이상 버티는 설비(충격파 터널·연소 가열식·아크 가열 직접 연결 등) — 조건에 따라
+          <br>· <strong>궤도 재진입급(마하 15~25)</strong> → 팽창파관·경가스포(마이크로초~밀리초, 광학 계측 중심)
+        </div>
+        <p>실제 선택은 이런 순서로 한다. 예를 들어 마하 7 흡입구를 시험한다고 하자. 첫째로 확인할 것이 충격파의 위치와 압력 분포, 흡입구의 시동(starting, 始動)·불시동(unstart, 未始動, 2편 4장)이라면 마하수와 레이놀즈 수만 맞으면 되므로 냉풍동(블로우다운·진공흡입식 또는 루드비히 튜브)으로 충분하다. 둘째로 연소와 벽면 가열까지 본다면 정체 엔탈피가 필요하므로 충격파 터널이나 아크 가열 직접 연결 설비가 필요하고, 시험 시간이 밀리초에서 수십 밀리초로 제한된다는 것을 감수해야 한다. 셋째로 열보호 재료의 삭마를 본다면 수십 초의 시간이 필요하므로 아크 가열 풍동으로 가되, 마하수가 비행보다 낮고 유동 조성이 다르다는 점(3장)을 해석에 반영해야 한다. 「무엇을 맞추고 무엇을 포기했는지」를 시험 계획서 첫머리에 적어 두는 것이 좋다.</p>
+        <p>또 하나, 설비의 「조건표」를 볼 때는 마하수 옆의 총온도(또는 엔탈피)와 시험 시간을 함께 보라는 점이다. 마하 7이라는 같은 숫자에도 냉풍동의 60켈빈과 비행의 2,000켈빈대, 아크 가열 풍동의 수천 켈빈이 모두 나오기 때문이다. 숫자 하나만 보면 시험의 의미를 잘못 읽게 된다.</p>
+        <p>다음 장부터는 이 지도의 말풍선을 하나씩 파헤친다. 2장에서는 아음속·초음속 풍동과 루드비히 튜브를, 3장에서는 아크 가열 풍동을, 4장에서는 충격파관·충격파 터널·팽창파관을, 5장에서는 이단·다단 경가스포와 탄도 사격장을, 6장에서는 세계 주요 시험 시설의 능력을 비교한다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="만능 풍동이 없는 이유와 설비 지도 도해. 위쪽 삼각형은 속도(마하수)와 온도(총온도·엔탈피), 시험 시간 세 손잡이가 서로 맞바꿈 관계임을 보여 주고, 아래쪽 지도는 가로 마하수와 세로 총온도 위에 아음속·천음속 연속식, 초음속 블로우다운·진공흡입식, 루드비히 튜브, 아크 가열 풍동, 충격파 터널, 팽창파관, 이단 경가스포가 각각 차지하는 영역과 시험 시간을 말풍선으로 표시한다">
+  <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">그림 1-1 — 만능 풍동은 없다: 세 손잡이의 트레이드오프와 설비 지도</text>
+  <text x="20" y="40" font-size="9.2" fill="var(--ink-muted)">위: 속도·온도·시간은 하나를 키우면 하나가 준다 · 아래: 설비 영역 지도 — 가로 마하수, 세로 총온도(엔탈피), 괄호는 시험 시간</text>
+
+  <text x="20" y="66" font-size="10" font-weight="700" fill="var(--ink)">ⓐ 세 손잡이 — 하나를 크게 잡으면 다른 하나가 준다</text>
+
+  <polygon points="280,104 118,246 442,246" fill="none" stroke="var(--ink-muted)" stroke-width="1.4"/>
+  <text x="280" y="92" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ink)">속도 (마하수)</text>
+  <text x="118" y="266" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ink)">온도 (총온도·엔탈피)</text>
+  <text x="442" y="266" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--ink)">시간 (시험 시간)</text>
+  <text x="280" y="178" font-size="11" font-weight="700" text-anchor="middle" fill="var(--ink)">만능 풍동은 없다</text>
+  <text x="280" y="196" font-size="8.3" text-anchor="middle" fill="var(--ink-muted)">하나를 크게 잡으면 다른 하나가 준다</text>
+
+  <text x="20" y="292" font-size="8.5" fill="var(--ink-soft)">· 속도를 높이고 온도를 높이면 → 시험 시간이 짧아진다 (충격파 터널·팽창파관: 밀리초·마이크로초)</text>
+  <text x="20" y="308" font-size="8.5" fill="var(--ink-soft)">· 온도를 높이고 시간을 길게 잡으면 → 전력·냉각수 부담 (아크 가열 풍동: 수십 초~수 분, 대신 낮은 마하수)</text>
+  <text x="20" y="324" font-size="8.5" fill="var(--ink-soft)">· 속도를 높이고 시간을 길게 잡으면 → 고압·진공 용기가 거대해진다 (연속식은 낮은 마하수·낮은 온도에서)</text>
+
+  <text x="20" y="356" font-size="10" font-weight="700" fill="var(--ink)">ⓑ 설비 영역 지도 — 가로: 마하수, 세로: 총온도(엔탈피) 어림</text>
+
+  <line x1="68" y1="390" x2="68" y2="632" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="68" y1="632" x2="556" y2="632" stroke="currentColor" stroke-width="1.2"/>
+  <text x="14" y="400" font-size="8" fill="var(--ink-soft)">총온도(K)</text>
+  <text x="14" y="648" font-size="8" fill="var(--ink-soft)">마하수 →</text>
+
+  <line x1="63" y1="628" x2="68" y2="628" stroke="currentColor" stroke-width="1"/>
+  <text x="60" y="631" font-size="7.6" text-anchor="end" fill="var(--ink-soft)">300</text>
+  <line x1="63" y1="548" x2="68" y2="548" stroke="currentColor" stroke-width="1"/>
+  <text x="60" y="551" font-size="7.6" text-anchor="end" fill="var(--ink-soft)">1,000</text>
+  <line x1="63" y1="509" x2="68" y2="509" stroke="currentColor" stroke-width="1"/>
+  <text x="60" y="512" font-size="7.6" text-anchor="end" fill="var(--ink-soft)">2,000</text>
+  <line x1="63" y1="469" x2="68" y2="469" stroke="currentColor" stroke-width="1"/>
+  <text x="60" y="472" font-size="7.6" text-anchor="end" fill="var(--ink-soft)">4,000</text>
+  <line x1="63" y1="430" x2="68" y2="430" stroke="currentColor" stroke-width="1"/>
+  <text x="60" y="433" font-size="7.6" text-anchor="end" fill="var(--ink-soft)">8,000</text>
+  <line x1="63" y1="417" x2="68" y2="417" stroke="currentColor" stroke-width="1"/>
+  <text x="60" y="420" font-size="7.6" text-anchor="end" fill="var(--ink-soft)">10,000</text>
+
+  <line x1="70" y1="632" x2="70" y2="637" stroke="currentColor" stroke-width="1"/>
+  <text x="70" y="648" font-size="7.6" text-anchor="middle" fill="var(--ink-soft)">0</text>
+  <line x1="141" y1="632" x2="141" y2="637" stroke="currentColor" stroke-width="1"/>
+  <text x="141" y="648" font-size="7.6" text-anchor="middle" fill="var(--ink-soft)">2</text>
+  <line x1="210" y1="632" x2="210" y2="637" stroke="currentColor" stroke-width="1"/>
+  <text x="210" y="648" font-size="7.6" text-anchor="middle" fill="var(--ink-soft)">5</text>
+  <line x1="251" y1="632" x2="251" y2="637" stroke="currentColor" stroke-width="1"/>
+  <text x="251" y="648" font-size="7.6" text-anchor="middle" fill="var(--ink-soft)">7</text>
+  <line x1="306" y1="632" x2="306" y2="637" stroke="currentColor" stroke-width="1"/>
+  <text x="306" y="648" font-size="7.6" text-anchor="middle" fill="var(--ink-soft)">10</text>
+  <line x1="391" y1="632" x2="391" y2="637" stroke="currentColor" stroke-width="1"/>
+  <text x="391" y="648" font-size="7.6" text-anchor="middle" fill="var(--ink-soft)">15</text>
+  <line x1="468" y1="632" x2="468" y2="637" stroke="currentColor" stroke-width="1"/>
+  <text x="468" y="648" font-size="7.6" text-anchor="middle" fill="var(--ink-soft)">20</text>
+  <line x1="540" y1="632" x2="540" y2="637" stroke="currentColor" stroke-width="1"/>
+  <text x="540" y="648" font-size="7.6" text-anchor="middle" fill="var(--ink-soft)">25</text>
+
+  <text x="76" y="402" font-size="8" fill="var(--ink-muted)">오른쪽 위로 갈수록 고속·고온 — 시험 시간은 짧아진다</text>
+
+  <ellipse cx="108" cy="598" rx="33" ry="20" fill="var(--dg-cool)" opacity="0.16"/>
+  <ellipse cx="108" cy="598" rx="33" ry="20" fill="none" stroke="var(--dg-cool)" stroke-width="1.1"/>
+  <text x="108" y="590" font-size="7" text-anchor="middle" fill="var(--ink)">아음속·천음속</text>
+  <text x="108" y="600" font-size="7" text-anchor="middle" fill="var(--ink)">연속식</text>
+  <text x="108" y="610" font-size="7" text-anchor="middle" fill="var(--ink)">분~시간</text>
+
+  <ellipse cx="198" cy="585" rx="46" ry="25" fill="var(--dg-cool)" opacity="0.16"/>
+  <ellipse cx="198" cy="585" rx="46" ry="25" fill="none" stroke="var(--dg-cool)" stroke-width="1.1"/>
+  <text x="198" y="572" font-size="7" text-anchor="middle" fill="var(--ink)">초음속 블로우다운</text>
+  <text x="198" y="583" font-size="7" text-anchor="middle" fill="var(--ink)">·진공흡입식</text>
+  <text x="198" y="594" font-size="7" text-anchor="middle" fill="var(--ink)">(초~분)</text>
+
+  <ellipse cx="310" cy="575" rx="50" ry="25" fill="var(--dg-cool)" opacity="0.14"/>
+  <ellipse cx="310" cy="575" rx="50" ry="25" fill="none" stroke="var(--dg-cool)" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="310" y="564" font-size="7" text-anchor="middle" fill="var(--ink)">루드비히 튜브</text>
+  <text x="310" y="576" font-size="7" text-anchor="middle" fill="var(--ink)">0.05~0.5 s</text>
+  <text x="310" y="587" font-size="7" text-anchor="middle" fill="var(--ink)">팽창파 왕복</text>
+
+  <ellipse cx="298" cy="478" rx="62" ry="27" fill="var(--dg-hot)" opacity="0.15"/>
+  <ellipse cx="298" cy="478" rx="62" ry="27" fill="none" stroke="var(--dg-hot)" stroke-width="1.1"/>
+  <text x="298" y="465" font-size="7.2" text-anchor="middle" fill="var(--ink)">아크 가열 풍동</text>
+  <text x="298" y="476" font-size="7.2" text-anchor="middle" fill="var(--ink)">수천 K · 마하 2~8</text>
+  <text x="298" y="487" font-size="7.2" text-anchor="middle" fill="var(--ink)">10 s ~ 30 min</text>
+
+  <ellipse cx="413" cy="442" rx="48" ry="24" fill="var(--dg-hot)" opacity="0.15"/>
+  <ellipse cx="413" cy="442" rx="48" ry="24" fill="none" stroke="var(--dg-hot)" stroke-width="1.1"/>
+  <text x="413" y="431" font-size="7" text-anchor="middle" fill="var(--ink)">충격파 터널</text>
+  <text x="413" y="442" font-size="7" text-anchor="middle" fill="var(--ink)">M 5~15</text>
+  <text x="413" y="453" font-size="7" text-anchor="middle" fill="var(--ink)">1~10 ms</text>
+
+  <ellipse cx="508" cy="468" rx="42" ry="24" fill="var(--dg-hot)" opacity="0.13"/>
+  <ellipse cx="508" cy="468" rx="42" ry="24" fill="none" stroke="var(--dg-hot)" stroke-width="1.1"/>
+  <text x="508" y="458" font-size="6.9" text-anchor="middle" fill="var(--ink)">팽창파관</text>
+  <text x="508" y="469" font-size="6.9" text-anchor="middle" fill="var(--ink)">M 7~15</text>
+  <text x="508" y="480" font-size="6.9" text-anchor="middle" fill="var(--ink)">0.1~1 ms</text>
+
+  <ellipse cx="505" cy="396" rx="45" ry="18" fill="var(--dg-hot)" opacity="0.11"/>
+  <ellipse cx="505" cy="396" rx="45" ry="18" fill="none" stroke="var(--dg-hot)" stroke-width="1.1"/>
+  <text x="505" y="391" font-size="6.9" text-anchor="middle" fill="var(--ink)">이단 경가스포</text>
+  <text x="505" y="402" font-size="6.9" text-anchor="middle" fill="var(--ink)">µs ~ ms</text>
+</svg>
+          <figcaption>그림 1-1. 위는 세 손잡이의 삼각형 — 속도(마하수)·온도(총온도·엔탈피)·시간(시험 시간)은 하나를 키우면 하나가 준다. 아래는 설비 영역 지도 — 가로 마하수, 세로 총온도(엔탈피) 위에 아음속·천음속 연속식부터 초음속 블로우다운·진공흡입식, 루드비히 튜브, 아크 가열 풍동, 충격파 터널, 팽창파관, 이단 경가스포가 놓이고, 말풍선 안 괄호가 시험 시간이다. 오른쪽 위(고속·고온) 구석에는 긴 시간을 가진 설비가 없다.</figcaption>
+        </figure>
+
+        <h2>10. 그림 1-1 읽기 — 세 손잡이의 삼각형과 설비 지도</h2>
+        <p>다시 그림 1-1을 보자. 위쪽 ⓐ의 삼각형 가운데에 「만능 풍동은 없다」고 썼다. 꼭짓점의 세 손잡이 중 하나를 끝까지 밀면 나머지 두 손잡이가 눈에 띄게 줄어든다. 충격파 터널은 속도와 온도를 끝까지 밀어 올리는 대신 시간을 밀리초로 줄였고, 연속식 풍동은 시간을 끝까지 늘리는 대신 속도와 온도를 낮은 곳에 두었다. 아크 가열 풍동은 온도와 시간을 잡는 대신 속도(마하수)를 비행보다 낮추고, 유동 오염과 동결 유동이라는 대가를 추가로 낸다.</p>
+        <p>아래쪽 ⓑ의 지도에서 말풍선이 놓인 위치를 보면 설비들의 역할 분담이 한눈에 들어온다. 왼쪽 아래의 낮고 차가운 구역에는 연속식과 블로우다운·진공흡입식, 루드비히 튜브가 모여 있고, 위쪽의 높고 뜨거운 구역에는 아크 가열 풍동·충격파 터널·팽창파관·경가스포가 모여 있다. 오른쪽 위로 갈수록 시험 시간이 짧아지고, 위쪽 가운데에서 아크 가열 풍동만이 오직 「긴 시간」이라는 예외를 가진다. 반대로 오른쪽 아래(고속이면서 차갑고 긴 시간)는 루드비히 튜브가 유일하게 조금 걸치고, 그 시간은 0.1초 안팎이다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="마하 7 실제 비행과 마하 7 냉풍동 비교 도해. 위에는 고도 30킬로미터를 마하 7로 나는 비행기의 뭉툭한 앞면 앞에 충격파와 충격층이 생기고 2,000켈빈대에서 산소 분자가 산소 원자로 해리되는 모습이, 아래에는 라발 노즐로 팽창한 약 60~75켈빈의 차가운 공기가 시험부로 흐르며 분자 상태 그대로이고 마하수만 같다는 설명이 그려져 있다">
+  <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">그림 1-2 — 마하 7 비행과 마하 7 냉풍동: 마하수만 같다</text>
+  <text x="20" y="40" font-size="9.2" fill="var(--ink-muted)">위: 실제 비행 — 2,000 K대, O₂가 원자로 해리 / 아래: 냉풍동 — 응결을 막을 만큼만 살짝 데운 공기</text>
+
+  <text x="20" y="66" font-size="10" font-weight="700" fill="var(--ink)">ⓐ 마하 7 비행 (고도 30 km) — 자유류 정온도 약 227 K, 정체온도 2,000 K대</text>
+
+  <line x1="30" y1="135" x2="232" y2="135" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="244,135 234,130 234,140" fill="var(--dg-cool)"/>
+  <line x1="30" y1="180" x2="232" y2="180" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="244,180 234,175 234,185" fill="var(--dg-cool)"/>
+  <line x1="30" y1="225" x2="232" y2="225" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="244,225 234,220 234,230" fill="var(--dg-cool)"/>
+  <text x="24" y="116" font-size="8.4" fill="var(--dg-cool)">자유류: 227 K · 약 2,100 m/s (마하 7)</text>
+  <text x="60" y="205" font-size="7.6" fill="var(--ink-soft)">O₂·N₂ (분자)</text>
+
+  <path d="M 296 92 Q 252 180 296 268 Q 316 242 366 230 L 366 130 Q 316 118 296 92 Z" fill="var(--dg-hot)" opacity="0.17"/>
+  <path d="M 296 92 Q 252 180 296 268" fill="none" stroke="var(--dg-hot)" stroke-width="1.8"/>
+  <path d="M 520 130 L 366 130 Q 334 180 366 230 L 520 230 Z" fill="currentColor" opacity="0.12" stroke="currentColor" stroke-width="1.3"/>
+
+  <text x="262" y="86" font-size="8.4" text-anchor="end" fill="var(--dg-hot)">충격파</text>
+  <text x="314" y="158" font-size="7.2" text-anchor="middle" fill="var(--dg-hot)">O₂ → 2O</text>
+  <text x="314" y="174" font-size="7.2" text-anchor="middle" fill="var(--dg-hot)">NO</text>
+  <text x="398" y="100" font-size="8" fill="var(--dg-hot)">충격층 2,000 K대</text>
+  <text x="398" y="114" font-size="8" fill="var(--dg-hot)">표면 열유속·빛</text>
+
+  <text x="20" y="286" font-size="8.3" fill="var(--ink-soft)">· 충격층에선 O₂가 O 원자로 해리 — 이 화학 에너지까지 재현해야 「진짜 가열」이다</text>
+
+  <text x="20" y="318" font-size="10" font-weight="700" fill="var(--ink)">ⓑ 마하 7 냉풍동 — 공급 약 600~800 K, 시험부 약 60~75 K (마하수만 맞춘다)</text>
+
+  <rect x="24" y="360" width="88" height="90" rx="3" fill="var(--dg-cool)" opacity="0.14"/>
+  <rect x="24" y="360" width="88" height="90" rx="3" fill="none" stroke="var(--dg-cool)" stroke-width="1.2"/>
+  <text x="68" y="384" font-size="7.8" text-anchor="middle" fill="var(--ink)">공급 공기</text>
+  <text x="68" y="398" font-size="7.8" text-anchor="middle" fill="var(--ink)">600~800 K</text>
+  <text x="68" y="412" font-size="7.4" text-anchor="middle" fill="var(--ink)">건조(제습)</text>
+  <text x="68" y="426" font-size="7.4" text-anchor="middle" fill="var(--ink)">이슬점 -50 °C</text>
+  <text x="68" y="440" font-size="7.4" text-anchor="middle" fill="var(--ink)">이하로 말림</text>
+
+  <path d="M 112 362 L 140 396 Q 175 385 220 350" fill="none" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <path d="M 112 448 L 140 414 Q 175 425 220 460" fill="none" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <text x="132" y="468" font-size="7.6" text-anchor="middle" fill="var(--dg-cool)">노즐 목</text>
+  <text x="196" y="486" font-size="7.6" text-anchor="middle" fill="var(--dg-cool)">라발 노즐</text>
+
+  <line x1="220" y1="350" x2="540" y2="350" stroke="var(--ink-muted)" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <line x1="220" y1="460" x2="540" y2="460" stroke="var(--ink-muted)" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <line x1="226" y1="380" x2="284" y2="380" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="292,380 282,375 282,385" fill="var(--dg-cool)"/>
+  <line x1="226" y1="405" x2="284" y2="405" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="292,405 282,400 282,410" fill="var(--dg-cool)"/>
+  <line x1="226" y1="430" x2="284" y2="430" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="292,430 282,425 282,435" fill="var(--dg-cool)"/>
+
+  <text x="300" y="374" font-size="8" font-weight="700" fill="var(--dg-cool)">시험부: 약 60~75 K</text>
+  <text x="300" y="391" font-size="8" fill="var(--ink-soft)">· 응결하지 않을 만큼만 따뜻한 공기</text>
+  <text x="300" y="408" font-size="8" fill="var(--ink-soft)">· O₂·N₂는 분자 그대로 — O 원자 없음</text>
+  <text x="300" y="425" font-size="8" fill="var(--ink-soft)">· 속도(음속)도 227 K 공기의 절반 수준</text>
+  <text x="300" y="442" font-size="8" fill="var(--ink-soft)">· 열유속·화학 반응·연소는 재현 못 함</text>
+
+  <text x="20" y="500" font-size="8.3" fill="var(--ink-soft)">· 냉풍동은 마하수(그리고 압력으로 레이놀즈 수)와 충격파 모양은 맞춘다 — 힘·압력 분포·흡입구에 강하다</text>
+  <text x="20" y="518" font-size="8.3" fill="var(--ink-soft)">· 재현하지 못하는 것: 실제 온도(해리·진동)·표면 열유속·삭마·연소 — 「부분 상사(部分 相似)」다</text>
+</svg>
+          <figcaption>그림 1-2. 위는 고도 30킬로미터를 마하 7로 나는 비행 — 자유류 227켈빈이 보우 쇼크 뒤에서 2,000켈빈대로 달아올라 산소 분자가 산소 원자로 해리되고 일산화 질소가 생기며 표면에 열유속이 쏟아진다. 아래는 같은 마하 7을 내주는 냉풍동 — 건조한 공급 공기(600~800켈빈)가 라발 노즐에서 팽창해 시험부에서 60~75켈빈으로 식지만 O₂·N₂는 분자 그대로이고, 속도도 비행의 절반 조금 넘는다. 마하수만 같은 부분 상사다.</figcaption>
+        </figure>
+
+        <h2>11. 그림 1-2 읽기 — 마하 7은 같은데 공기는 다르다</h2>
+        <p>그림 1-2의 위쪽에서 자유류의 공기는 227켈빈이지만, 비행체 앞의 충격파를 지나면서 2,000켈빈대로 뛴다. 그 열이 산소 분자를 쪼개고(해리), 일산화 질소를 만들고, 빛을 내고, 표면에 열유속으로 쏟아진다. 아래쪽 냉풍동에서는 600~800켈빈의 공급 공기가 노즐에서 팽창하며 60~75켈빈으로 식는다. 마하수는 7이지만 공기는 분자 상태 그대로이고, 속도는 비행의 절반 조금 넘으며, 표면에 들어가는 열도 훨씬 작다. 위아래를 비교하면 「마하수만 맞추는 냉풍동」이 무엇을 보여 주고 무엇을 감추는지가 분명해진다.</p>
+
+        <h2>12. 정리 — 만능 풍동이 없는 것은 한계가 아니라 지도다</h2>
+        <p>이 장의 결론은 간단하다. 풍동은 비행을 통째로 복사하는 기계가 아니라, 비행의 여러 성질 가운데 필요한 몇 가지를 골라 맞추는 기계다. 속도(마하수)와 레이놀즈 수, 온도(총온도·엔탈피), 시간(시험 시간)은 하나를 키우면 다른 하나의 비용이 커지는 맞바꿈 관계에 있고, 그 비용은 전력·압력 용기·노즐 목이라는 세 가지 벽으로 되돌아온다.</p>
+        <p>냉풍동은 마하수와 유동장을 잡고, 고엔탈피 설비는 온도와 화학을 잡는다. 아크 가열 풍동은 시간을 잡고, 충격파 터널과 팽창파관은 온도와 속도를 잡으며, 경가스포는 속도 자체를 잡는다. 완전 상사가 불가능하므로 부분 상사로 시험을 설계하고, 남은 차이는 보정과 해석으로 메운다. 이 지도를 머리에 두고 다음 장의 풍동들을 하나씩 열어 보자 — 먼저 공기를 가둬 돌리는 연속식과, 고압 탱크를 비우는 블로우다운, 그리고 팽창파가 왕복하는 루드비히 튜브다.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="sup1-ch05.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 1 · 5장. 고체 연료·연소실 계측 — 초음파 후퇴율에서 목 침식까지</span>
+        </a>
+        <a class="next" href="sup2-ch02.html">
+          <span class="k">다음 글</span>
+          <span class="t">별책 2 · 2장. 아음속·초음속 풍동과 루드비히 튜브 — 연속식에서 팽창파 왕복까지</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#sup2-outline">별책 2 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#outline">1편 목차</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
