@@ -706,3 +706,393 @@ figure.photo figcaption .credit a:hover { color: var(--ink-muted); }
   body { background: #fff; color: #000; }
   .prose { font-size: 11.5pt; line-height: 1.7; }
 }
+
+/* ============================================================
+   appendix — formula cards, symbol tables, practice problems
+   ============================================================ */
+
+.formula-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 10px;
+  font-family: var(--sans);
+}
+.formula-index__group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.formula-index__group--wide { grid-column: 1 / -1; }
+.formula-index__group h3 {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.formula-index__group h3 a { color: var(--accent); }
+.formula-index__group ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.formula-index__group li { margin: 2px 0; }
+.formula-index__group li a { color: var(--ink-soft); }
+.formula-index__group li a:hover { color: var(--accent); }
+.formula-index__num {
+  display: inline-block;
+  min-width: 2.4em;
+  margin-right: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--warm);
+}
+.formula-index__tag {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-faint);
+}
+
+.part-intro {
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  margin: 0 0 6px !important;
+}
+
+.formula-card {
+  margin: 26px 0 30px;
+  padding: 26px 22px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--ink-soft);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  scroll-margin-top: 84px;
+}
+.formula-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 4px;
+}
+.formula-card__no {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 6px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.formula-card__title {
+  font-family: var(--serif);
+  font-size: 19.5px;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 !important;
+}
+.formula-card__origin {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+.formula-card__where {
+  margin: 8px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--ink-faint);
+}
+.formula-card__where a { color: var(--accent); }
+.formula-card__why {
+  margin: 14px 0 0;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+.formula-card__why::before {
+  content: "어떤 직관 → ";
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--warm);
+}
+.formula-card__why i,
+.formula-card__note i,
+.formula-card__extra i,
+.formula-card__origin i,
+.symbols-table i {
+  font-family: "Times New Roman", "Hahmlet", Georgia, serif;
+  font-style: italic;
+}
+
+.eq-box {
+  margin: 14px 0 0;
+  padding: 14px 16px 12px;
+  background: var(--surface-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.eq-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 2.2em;
+  margin: 6px 0;
+}
+.eq-line + .eq-line {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+}
+.eq-label {
+  flex: 0 0 auto;
+  min-width: 5.8em;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.eq-body {
+  display: inline-block;
+  font-family: "Hahmlet", "Times New Roman", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.eq-body i {
+  font-style: italic;
+  font-family: "Times New Roman", "Hahmlet", Georgia, serif;
+}
+.eq-body sub, .eq-body sup { font-size: 0.68em; line-height: 0; font-style: normal; }
+.eq-body sub { vertical-align: -0.26em; }
+.eq-body sup { vertical-align: 0.6em; }
+.eq-body sup i { font-size: 0.95em; }
+.eq-small { font-size: 0.94em; }
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  font-size: 0.94em;
+  line-height: 1.22;
+  text-align: center;
+}
+.frac__num { padding: 0 4px 3px; white-space: nowrap; }
+.frac__den { padding: 3px 4px 0; border-top: 1.5px solid currentColor; white-space: nowrap; }
+
+.formula-card__note {
+  margin: 12px 0 0;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+.formula-card__extra {
+  margin: 10px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.symbols { margin-top: 16px; }
+.symbols__cap {
+  margin: 0 0 6px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+.symbols-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.symbols-table th {
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-strong);
+}
+.symbols-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.symbols-table tr:last-child td { border-bottom: 0; }
+.symbols-table .sym-cell {
+  width: 5.4em;
+  font-family: "Times New Roman", "Hahmlet", Georgia, serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.symbols-table .sym-cell sub, .symbols-table .sym-cell sup { font-size: 0.68em; line-height: 0; }
+.symbols-table .sym-cell sub { vertical-align: -0.25em; }
+.symbols-table .sym-cell sup { vertical-align: 0.55em; }
+.symbols-table .sym-term { font-weight: 700; color: var(--ink); }
+.symbols-table .sym-origin { color: var(--ink-muted); font-size: 12px; }
+.symbols-table .sym-desc { color: var(--ink-soft); }
+.symbols-table .sym-unit-cell {
+  width: 7.4em;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--accent);
+}
+
+.problem {
+  margin: 18px 0;
+  padding: 18px 20px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  scroll-margin-top: 84px;
+}
+.problem__tag {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--warm);
+}
+.problem__q { color: var(--ink); }
+.problem__q i, .problem__q sub, .problem__q sup {
+  font-family: "Times New Roman", "Hahmlet", Georgia, serif;
+}
+.problem__q i { font-style: italic; }
+.problem__q sub, .problem__q sup { font-size: 0.7em; line-height: 0; }
+.problem__q sub { vertical-align: -0.25em; }
+.problem__q sup { vertical-align: 0.6em; }
+
+details.answer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+}
+details.answer summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  user-select: none;
+  -webkit-user-select: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before {
+  content: "＋";
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+details.answer[open] summary::before { content: "−"; }
+details.answer[open] summary { margin-bottom: 10px; }
+details.answer summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.answer__body {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.answer__body p { margin: 0 0 0.7em; }
+.answer__body p.eq-p {
+  padding: 8px 12px;
+  background: var(--surface-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+.answer__body i {
+  font-family: "Times New Roman", "Hahmlet", Georgia, serif;
+  font-style: italic;
+}
+.answer__body .ans-note {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 640px) {
+  .formula-index { grid-template-columns: 1fr; }
+  .formula-card { padding: 22px 15px 16px; }
+  .formula-card__title { font-size: 18px; }
+  .formula-card__why { font-size: 15px; }
+  .eq-box { padding: 12px 12px 10px; }
+  .eq-line { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .eq-label { min-width: 0; }
+  .eq-body { font-size: 16.5px; }
+  .symbols-table { font-size: 12.5px; }
+  .symbols-table th, .symbols-table td { padding: 6px 5px; }
+  .symbols-table .sym-cell { width: 4.6em; font-size: 15px; }
+  .symbols-table .sym-unit-cell { width: 6.2em; font-size: 10.8px; }
+  .problem { padding: 16px 15px 14px; font-size: 14.5px; }
+  .answer__body { font-size: 15px; }
+}
