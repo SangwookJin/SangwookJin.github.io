@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 1 · 5장. 고체 연료·연소실 계측 — 초음파 후퇴율에서 목 침식까지 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="타는 고체의 속과 고온·고압 연소실을 재는 현장 계측. 초음파 펄스-에코(TOF)로 실시간 두께 감소와 후퇴율을 읽는 법, 실시간 X선 투과, 매립 단선 와이어·광섬유·질량 차감법, 슬래그와 열을 막는 그리스 충진 압력 포트와 헬륨·질소 퍼지, 도압관 음향 공진, 추력대와 로드셀의 축 정렬·강성 간섭(테어 포스)·사하중 교정, 노즐 목 침식의 시험 전후 측정과 압력·추력 역산, 이색 고온계와 매립 미세 열전대까지 — 수식 없이 실무 직관과 체크리스트로 읽는 별책 1의 마지막 장.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/sup1-ch05.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 1 · 5장. 고체 연료·연소실 계측 — 초음파 후퇴율에서 목 침식까지">
+<meta property="og:description" content="초음파 펄스-에코 후퇴율, 실시간 X선 투과, 단선 와이어·질량 차감, 그리스 충진 압력 포트와 퍼지, 추력대 로드셀 축 정렬·테어 포스·사하중 교정, 목 침식 역산, 이색 고온계와 매립 미세 열전대 — 별책 1 완결.">
+<meta property="og:url" content="https://sangwookjin.github.io/sup1-ch05.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/supersonic-wind-tunnel-test-section.jpg">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:section" content="별책 1 · 유동 계측과 배관 현장 세팅">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 1 · 5장. 고체 연료·연소실 계측 — 초음파 후퇴율에서 목 침식까지",
+  "description": "초음파 펄스-에코로 후퇴율을 읽는 법, 실시간 X선 투과, 단선 와이어·광섬유·질량 차감법, 그리스 충진 압력 포트와 퍼지, 추력대 로드셀의 축 정렬·테어 포스·사하중 교정, 목 침식 역산, 이색 고온계·매립 미세 열전대의 현장 세팅 노하우.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "url": "https://sangwookjin.github.io/sup1-ch05.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/sup1-ch05.html",
+  "image": "https://sangwookjin.github.io/assets/img/supersonic-wind-tunnel-test-section.jpg",
+  "articleSection": "별책 1 · 유동 계측과 배관 현장 세팅",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "오감으로 느끼는 열·유체 이야기", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup1-outline">별책 1 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">별책 1 · 유동 계측과 배관 현장 세팅</p>
+        <span class="chip">별책 1 · 5장</span>
+        <h1>고체 연료·연소실 계측 — 초음파 후퇴율에서 <span style="white-space:nowrap">목 침식까지</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 19.</span>
+          <span>약 22분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">별책 1의 마지막 장은 시험의 본론으로 들어간다. 고체 추진제나 하이브리드 연료가 타면서 줄어드는 속도(후퇴율)를 연료 뒤에서 초음파로 읽고, 실시간 X선으로 모터를 꿰뚫으며, 단선 와이어와 질량 차감으로 교차 확인한다. 수천 도의 연소 가스와 슬래그로부터 압력 포트를 그리스와 퍼지로 지키고, 추력대 위 로드셀에 축 정렬과 강성 간섭을 다루며, 노즐 목의 침식과 벽 온도를 이색 고온계·매립 열전대로 잰다. 시험 전후 체크리스트까지 — 현장에서 바로 쓰는 다섯 장의 대미다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 타는 고체의 속을 들여다본다는 것</h2>
+        <p>액체 추진제 엔진은 밸브와 유량계로 흐름을 조절하지만, <strong>고체 추진제</strong>(solid propellant, 固體 推進劑) 모터와 <strong>하이브리드 로켓</strong>(hybrid rocket — 고체 연료와 액체·기체 산화제를 함께 쓰는 방식)은 연료 자체가 조금씩 타면서 소모된다. 그 소모 속도를 <strong>후퇴율</strong>(regression rate, 後退率) 또는 연소 속도(burn rate)라 부른다. 연소면이 벽 쪽으로 얼마나 빨리 파고드는지를 뜻하고, 보통 초당 밀리미터나 마이크로미터 단위다. 하이브리드 연료는 액체 엔진보다 단순하지만 후퇴율이 낮아, 그 값을 정확히 알아야 연료 길이와 연소 시간, 추력을 설계할 수 있다. 고체 모터에서는 후퇴율이 연소실 압력·온도·그레인 형상과 얽혀 있어, 압력이 터지는(over-pressure) 원인을 찾으려면 후퇴율을 알아야 한다.</p>
+        <p>그런데 후퇴율은 시험 전에 알 수 없다. 시험 전 무게와 형상을 재고 시험 후 다시 재는 「차감법」이 가장 기본이지만, 그건 시험 전체의 평균값일 뿐 「타는 동안 어떻게 변했는가」는 말해 주지 않는다. 그리고 후퇴율은 위치마다 다르다 — 산화제가 들어오는 앞쪽(인젝터 쪽)은 유동이 강해 더 빨리 타고, 뒤쪽은 느리게 타며, 포트 형상이 달라지면 유동이 한쪽으로 쏠려 비대칭으로 파먹는다. 그래서 후퇴율은 시간에 따라, 위치마다 <strong>연소 중에</strong> 재야 한다.</p>
+        <p>이 장은 세 덩어리다. 첫째, 연료가 타면서 줄어드는 것을 재는 법 — 초음파 펄스-에코, 실시간 X선, 단선 와이어·광섬유, 질량·형상 차감. 둘째, 연소실의 압력과 추력 — 슬래그를 막는 그리스 충진 포트와 퍼지, 추력대와 로드셀의 축 정렬·강성 간섭·사하중 교정. 셋째, 노즐 목 침식과 표면 온도 — 시험 전후 측정과 압력·추력 역산, 이색 고온계와 매립 미세 열전대다. 모두 3편 3~7장과 이 별책 3~4장의 원리를 고온·고압·오염이라는 극한 조건에 밀어 넣은 것이다.</p>
+
+        <h2>2. 초음파 펄스-에코 — 연료 뒤에서 두께를 읽는다</h2>
+        <p>가장 널리 쓰이고 강력한 실시간 방법이 <strong>초음파 펄스-에코</strong>(ultrasonic pulse-echo, 超音波 — 超 초, 音波 음파, pulse 맥박·펄스, echo 메아리)다. 2장의 초음파 유량계와 같은 초음파 변환기를, 연료의 <strong>뒷면</strong>(케이스 바깥 또는 연료 지지대 바깥)에 붙인다. 변환기가 짧은 초음파 펄스를 연료 안으로 쏘면, 펄스는 케이스와 연료를 지나 <strong>연소면</strong>(고체 연료와 연소 가스의 경계)에 닿는다. 고체의 <strong>음향 임피던스</strong>(acoustic impedance, 소리의 진행을 방해하는 정도)는 기체보다 수천 배 크므로, 연소면에 닿은 초음파는 거의 전부 반사되어 고체 안으로 되돌아온다 — 투명한 연소 가스 속을 꿰뚫을 필요가 없다. 변환기가 되돌아온 메아리를 받는 시간(<strong>TOF</strong>, Time of Flight, 飛行時間 — Time 시간, of ~의, Flight 비행)을 재면, 그 시간이 「연료 두께의 두 배(왕복)」를 초음파가 지나는 데 걸린 시간이다. 두께가 줄면 왕복 시간도 짧아지므로, 시간을 계속 따라가면 연료 두께와 후퇴율을 실시간으로 얻는다.</p>
+        <p>가장 큰 함정은 <strong>음속</strong>이다. 초음파가 고체 연료 속을 지나는 속도는 연료의 조성뿐 아니라 <strong>온도와 압력</strong>에 따라 변한다. 하이브리드 연료(HTPB, HDPE, 파라핀 등)와 복합 고체 추진제(AP/HTPB, AP/HTPE)는 온도가 오르면 고무·왁스가 부드러워지며 음속이 낮아지고, 음파가 퍼지며 빨리 사라진다(감쇠). 연소 중에는 연료 뒷면은 차갑고 연소면은 뜨거워 연료 두께 방향으로 온도 구배가 생기므로, 음속도 두께 방향으로 변한다. 그래서 초기 두께와 초기 온도에서 한 번 보정하고, 시험 중에는 연료 뒷면 온도를 함께 재어(연료 표면 온도는 측정이 어렵다) 경험적 보정 곡선을 적용한다. 보정을 빼먹으면 「두께는 줄었는데 음속이 느려져 왕복 시간이 늘었다」는 현상이 상쇄되어 후퇴율을 놓치거나 반대로 과대평가한다. 파라핀왁스 연료는 연소면에 얇은 액체층이 생기는데, 이 액체층은 음속이 아주 낮아 두께 계산을 흔들므로 별도의 보정이나 다른 방법과의 비교가 필요하다.</p>
+        <p>설치의 기본은 <strong>커플런트</strong>(couplant, 接觸 매질 — 초음파가 변환기와 케이스 사이 공기를 건너뛰지 못하게 채우는 젤·그리스)와 <strong>접촉 압력</strong>이다. 변환기와 케이스 사이에 공기 틈이 머리카락만큼만 있어도 초음파는 거의 다 반사되어 신호가 사라진다. 케이스 표면의 페인트·녹·그을음을 벗겨 내고, 고온용 커플런트(실리콘 그리스 등)를 충분히 발라 공기를 밀어낸 뒤 클램프·자석·나사 받침으로 일정한 압력으로 누른다. 케이스가 곡면이면 곡률에 맞춘 쐐기(shoe)를 끼운다. 케이스가 뜨거워지면 변환기 자체가 열로 손상되므로, 변환기를 직접 대지 않고 열에 강한 <strong>지연 블록</strong>(delay line)이나 짧은 <strong>웨이브가이드</strong>(waveguide, 금속 막대로 초음파를 멀리 보냄)를 사이에 둔다. 이때 지연 블록·웨이브가이드의 왕복 시간은 미리 재어 빼 둔다.</p>
+        <p>신호를 읽을 때는 <strong>게이트</strong>(gate, 메아리가 돌아올 것으로 예상되는 시간 창)를 연소면 메아리 주위에 두고, 그 창 안에서 가장 큰 봉우리의 도착 시간을 찾는다. 펄스를 반복해서 쏘는 주파수는 초당 100번에서 수천 번이면 충분하고(후퇴율은 초당 수 밀리미터 이하로 느리다), 너무 자주 쏘면 이전 메아리가 다음 펄스와 섞이므로 펄스 간격을 왕복 시간보다 길게 잡는다. 두 함정이 있다. 첫째, <strong>사이클 스킵</strong>(cycle skipping) — 메아리 봉우리가 반 칸 옆의 봉우리로 건너뛰어 시간이 갑자기 한 주기씩 튀는 것인데, 후퇴율 그래프에 계단이 생긴다. 게이트 폭을 좁히고 이전 시간의 메아리를 추적(tracking)하게 하면 막을 수 있다. 둘째, <strong>케이스 열팽창</strong> — 케이스가 뜨거워지며 늘어나면 왕복 시간에 케이스 두께 변화가 더해진다. 케이스 온도를 함께 재어 보정하거나, 케이스를 기준으로 한 상대 두께만 읽는다. 포트 앞뒤의 압력이 아주 높으면(수십 바) 케이스 자체가 조금 늘어나므로 압력 보정도 고려한다. 같은 이유로 변환기는 산화제·연료 배관에서 떨어진 곳, 진동이 적은 곳에 붙이고, 여러 위치(인젝터 쪽·중간·노즐 쪽)에 변환기를 여러 개 붙여 위치별 후퇴율을 함께 본다.</p>
+
+        <h2>3. 실시간 X선 투과 — 모터 전체를 꿰뚫어 본다</h2>
+        <p>초음파가 「한 줄」의 두께를 재는 자라면, <strong>실시간 X선 투과</strong>(real-time X-ray radiography, 實時間 X線 透過)는 모터 단면 전체를 한 장의 영상으로 본다. X선은 물질을 지나며 밀도와 두께에 비례해 흡수되므로, 밀도가 다른 부위 — 금속 케이스, 절연 라이너, 추진제, 빈 공간(보어), 기포·균열·박리 — 가 서로 다른 밝기로 영상에 나타난다. 그래서 연소 중에 그레인의 형상이 어떻게 바뀌는지, 보어가 휘어지는지, 추진제와 라이너 사이가 떨어지는지(<strong>박리</strong>, debond), 내부에 <strong>보이드</strong>(void, 빈 기포·공동)가 생기는지를 눈으로 볼 수 있다. 3편에서 다룬 적외선이나 가시광과 달리 X선은 금속 케이스도 일부 투과하므로 모터 바깥에서 안을 들여다볼 수 있다.</p>
+        <p>장치는 X선관(수십에서 수백 킬로볼트, 모터 두께에 따라 전압·전류를 고른다), 검출기(영상 증배관 image intensifier 또는 평판 검출기 flat-panel detector), 그리고 고속 영상 저장 장치다. 연소 중의 빠른 움직임을 얼리려면 노출 시간을 짧게(밀리초 이하) 하고 초당 수십~수백 프레임으로 찍는다. X선관의 초점 크기(작을수록 선명하지만 출력이 낮다), 모터와 검출기의 거리, 콜리메이터(collimator로 빔을 좁힘)를 조절해 선명도와 밝기를 맞춘다. 척도를 재기 위해 모터 옆에 정확히 치수를 아는 <strong>마커</strong>(marker grid)를 같이 둔다. 영상은 원래 흑백 음영이므로, 시간별로 겹쳐 보거나 배경을 빼서 보이드·박리의 모양이 움직이는 것을 강조하기도 한다.</p>
+        <p>X선의 한계와 안전도 분명하다. 두꺼운 금속 케이스나 알루미늄이 많이 드는 추진제(알루미늄 분말은 X선을 잘 막는다)는 모터 전체를 뚫기 어렵고, 작은 보이드나 미세 균열은 분해능에 묻힌다. 그리고 X선은 <strong>방사선</strong>이므로 시험 전후와 시험 중에 누출이 없게 납 차폐실·납 유리·납 앞치마를 쓰고, 시험실 접근을 통제하며, 개인 선량계(dosimeter)를 차고, 전원·문 인터록과 경고등을 갖춘다. 그래서 실시간 X선은 비싸고 시간이 걸리지만, 초음파가 놓치는 「2차원 형상·결함」을 보는 보완재로 아주 값지다.</p>
+
+        <h2>4. 매립 단선 와이어·광섬유, 그리고 질량·형상 차감법</h2>
+        <p>더 단순하고 값싼 실시간 방법이 <strong>매립 단선 와이어</strong>(embedded breakwire, 埋立 斷線 — 埋立 묻은, 斷線 끊어진 선)다. 굵기 0.1~0.3밀리미터쯤의 가는 구리·콘스탄탄 와이어를 연료 안의 알고 있는 깊이와 위치에 미리 묻어 두고(연료를 주조·압출할 때 함께 넣거나, 구멍을 뚫어 넣고 메운다), 각 와이어에 낮은 전압(예: 5볼트)과 직렬 저항을 통해 작은 전류를 흘려 둔다. 연소면이 그 위치에 닿는 순간 와이어가 녹아 끊기고, 그 채널의 전압이 계단처럼 변한다. 각 채널이 끊긴 시각을 기록하면 「연소면이 이 깊이를 지나간 시각」을 알 수 있다 — 와이어 수만큼의 이산점을 시간 순서로 얻는 셈이다. 연료 두께를 여러 깊이로 나눠 와이어를 배치하면 후퇴율 곡선을 직접 그릴 수 있고, 초음파·X선과 교차 검증하기에도 좋다.</p>
+        <p>주의할 점은 와이어가 연소에 영향을 주지 않게 가는 것을 고르는 것, 절연 피복이 늦게 녹아 끊김이 지연되지 않게 하는 것, 그리고 끊어진 와이어가 녹은 금속으로 서로 붙어(브리지) 계속 연결되는 일이 없게 하는 것이다. 신호선은 트위스트 페어로 만들고 점화 노이즈로부터 보호한다(3장의 접지·차폐를 그대로 적용). 와이어는 연소면을 따라 배치 방향(축 방향·반경 방향·원주 방향)을 정해 「어느 위치의 후퇴」를 잴지 미리 설계한다. 좁은 곳에 많은 와이어를 넣으면 연료 구조를 약하게 하므로 보통은 4~12채널 안팎이 실용적이다.</p>
+        <p><strong>광섬유</strong>(optical fiber, 光纖維)를 연료에 묻는 방법도 있다. 연소면이 광섬유 끝에 닿아 섬유가 녹거나 끊기면, 반대 끝에서 보낸 빛의 투과가 뚝 끊긴다 — 전기 노이즈에 강하고(전기가 흐르지 않는다) 가늘어 연소에 미치는 영향이 작다. 광섬유를 길게 묻어 두고 OTDR(Optical Time Domain Reflectometry, 빛의 반사 위치를 시간으로 읽는 방법)으로 끊긴 위치를 찾으면 분포형으로 읽을 수도 있지만, 장비가 비싸고 광섬유가 고온에서 견디는 시간이 짧으며 구부러지면 부러지는 단점이 있다. 와이어와 마찬가지로 이산점(또는 구간) 정보를 준다.</p>
+        <p>가장 오래되고 지금도 기준이 되는 방법이 <strong>시험 전후 질량·형상 차감법</strong>(mass-loss / geometry method)이다. 시험 전에 모터(또는 연료 단품)의 무게를 정밀 저울로 재고, 내부 형상(초음파 두께 측정, 보어 내경 측정, 레이저·광학 3D 스캔)을 기록한다. 시험 후 남은 연료와 슬래그·잔여물을 정리해 다시 무게와 형상을 잰다. 잃은 질량을 연료 밀도와 연소 면적으로 나누고 연소 시간으로 나누면 평균 후퇴율이 나온다. 간단하고 믿을 만하지만, 「평균」일 뿐 시간 변화를 모르고, 남은 슬래그·수분·절연재까지 무게에 들어가는 함정이 있다. 그래서 시험 후 연료를 잘라 단면을 관찰하고(표면이 거친지, 파먹은 곳이 있는지) 3D 스캔과 영상(X선·초음파)을 비교해 「평균값이 어디에 몰려 있는지」를 확인한다. 실시간 방법(초음파·X선·와이어)과 차감법을 함께 쓰면 서로의 오차를 잡아낼 수 있다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 후퇴율 측정 네 가지 방법 — 주는 정보, 강점, 함정</caption>
+            <thead>
+              <tr><th scope="col">방법</th><th scope="col">주는 정보</th><th scope="col">강점</th><th scope="col">함정</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">초음파 펄스-에코<br><span class="region">ultrasonic pulse-echo</span></th>
+                <td>한 위치의 실시간 두께·후퇴율</td>
+                <td>비접촉(뒷면), 실시간, 값싸고 여러 위치 가능</td>
+                <td>음속의 온도·압력 의존, 커플런트, 사이클 스킵, 케이스 열팽창</td>
+              </tr>
+              <tr>
+                <th scope="row">실시간 X선 투과<br><span class="region">real-time radiography</span></th>
+                <td>단면 전체의 형상·보이드·박리</td>
+                <td>2차원 영상, 결함과 비대칭 연소를 직접 봄</td>
+                <td>고가·방사선 안전, 두꺼운 금속·알루미늄에 약함, 프레임 속도 한계</td>
+              </tr>
+              <tr>
+                <th scope="row">매립 단선 와이어·광섬유<br><span class="region">breakwire · optical fiber</span></th>
+                <td>정해 둔 위치의 통과 시각(이산점)</td>
+                <td>단순·저렴, 전기 노이즈·고온에 강함(광섬유)</td>
+                <td>이산점만, 연소 영향, 브리지·지연, 좁은 곳에 많이 못 넣음</td>
+              </tr>
+              <tr>
+                <th scope="row">질량·형상 차감<br><span class="region">mass-loss / geometry</span></th>
+                <td>시험 전체 평균 후퇴율</td>
+                <td>가장 기본·신뢰, 특별한 계측기 불필요</td>
+                <td>평균만, 슬래그·수분·절연재 포함 오차, 시간 정보 없음</td>
+              </tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>5. 고온·고압 연소실 압력 — 슬래그와 열을 막는 포트</h2>
+        <p>연소실 압력은 추력과 함께 모터 성능의 두 축이다. 그런데 고체·하이브리드 연소실에서는 압력 변환기를 벽면에 바로 노출시킬 수 없다. 수천 도의 연소 가스, 녹아서 굳는 <strong>슬래그</strong>(slag, 금속 산화물 알루미나 Al₂O₃ 등이 뭉친 찌꺼기), 그을음과 고온 입자가 다이어프램을 태우고 구멍을 막아 버리기 때문이다. 그래서 압력 포트를 벽에서 조금 들어가게(recess) 만들고, 포트 안을 <strong>그리스나 실리콘 오일</strong>(silicone oil)로 채워 압력만 전달하고 열·입자는 막는다. 3장의 도압관과 같은 원리지만, 여기서는 「막아 가면서 압력을 전한다」는 점이 다르다.</p>
+        <p><strong>그리스 충진 포트</strong>는 이렇게 만든다. 연소실 벽에 지름 수 밀리미터의 짧은 구멍(포트)을 뚫고, 그 끝에 압력 변환기를 붙인다. 포트 구멍 전체를 고온용 실리콘 그리스나 오일로 공기 없이 채운다. 그리스는 연소실 압력을 다이어프램에 거의 그대로 전달하지만, 연소 가스와 입자가 변환기에 닿지 못하게 막고 열을 조금 늦춘다. 시험 중 그리스가 조금씩 날아가거나 연소면에 닿아 타 버리므로, 시험 전마다 새로 채우고 기포가 없게 조심한다(기포가 있으면 압력이 그 기포를 압축하는 데 시간을 쓰느라 응답이 느려지고, 불안정 맥동이 왜곡된다). 포트 구멍은 짧고 지름이 크지 않아야 하며, 그리스 양이 많으면 열팽창·점성으로 응답이 느려진다 — 「최소한으로, 꽉 차게」가 원칙이다.</p>
+        <p>여기에 <strong>퍼지</strong>(purge, 掃除 — 관을 청소하듯 밀어내는 것)를 더하면 더 오래 버틴다. 헬륨이나 질소를 포트 구멍 옆의 가는 통로로 아주 약하게(연소실 압력보다 조금 높은 압력으로) 계속 흘려보내, 슬래그·고온 입자가 포트 입구로 들어오지 못하게 밀어내고 그리스를 비교적 서늘하게 유지한다. 헬륨은 음속이 빨라 응답 지연이 작고 열도 잘 나르는 장점이 있다. 퍼지 유량은 시험 중 일정하게 유지하고, 너무 세게 흘리면 포트 입구에 압력 교란을 만들어 압력이 실제보다 높게 읽히므로 유량계로 확인한다. 시험 전후에 퍼지 통로가 막히지 않았는지, 그리스가 충분히 찬 상태인지 확인하는 것도 필수다.</p>
+        <p>그리고 3장에서 배운 <strong>음향 공진</strong>이 여기서 더 치명적이다. 포트 구멍과 연결 튜브, 변환기 캐비티가 만드는 1/4 파장 공진은 포트 길이가 5센티미터면 수백 헤르츠, 1센티미터면 수 킬로헤르츠에 나타난다. 연소 불안정(연소실 음향 모드와 열 방출이 맞물려 압력이 크게 울리는 현상)은 보통 수백 헤르츠에서 수 킬로헤르츠에 있으므로, 포트와 튜브의 공진이 바로 그 대역에 겹치기 쉽다. 대책은 포트·튜브를 <strong>가능한 한 짧게</strong>(몇 센티미터 이내), 캐비티 부피를 작게, 변환기를 벽 가까이 다는 것이다. 변환기 보호를 위해 <strong>수냉 재킷</strong>(water-cooling jacket)이나 단열 받침을 두더라도, 그 부피와 길이가 응답을 늦추지 않게 설계한다. 시험 후 압력 신호의 스펙트럼을 보아 특정 주파수에서 뾰족한 봉우리가 솟았는지 확인하고, 그것이 포트 공진인지 실제 연소 불안정인지 구별한다(포트를 바꾸면 공진 봉우리만 움직인다).</p>
+
+        <h2>6. 추력대와 로드셀 — 축 정렬, 강성 간섭, 사하중 교정</h2>
+        <p><strong>추력</strong>(thrust)은 모터가 가스를 뒤로 뿜으며 앞으로 밀어내는 힘이다. 이것을 재는 틀이 <strong>추력대</strong>(thrust stand)이고, 힘을 전기 신호로 바꾸는 부품이 <strong>로드셀</strong>(load cell, 하중 센서 — 보통 금속 빔·기둥에 붙인 <strong>스트레인 게이지</strong> strain gauge의 저항 변화로 힘을 읽는다)이다. 구조는 대개 이렇다. 모터를 <strong>추력대 차량</strong>(thrust carriage)에 단단히 고정하고, 차량을 <strong>플렉서</strong>(flexure, 柔性 板簧 — 얇은 판 스프링)로 매달아 추력 축 방향으로만 거의 마찰 없이 움직이게 한다. 차량과 고정벽 사이에 로드셀을 끼워, 모터가 밀어내는 힘이 로드셀을 통해 고정벽으로 전달되게 한다. 플렉서는 옆 방향(측방향)과 위아래 힘, 굽힘 모멘트를 받아 주어 로드셀이 순수한 축 방향 힘만 받게 한다.</p>
+        <p>첫 번째 조건은 <strong>축 정렬</strong>(thrust axis alignment)이다. 로드셀의 축, 연결 로드, 모터의 추력 중심선이 하나의 직선 위에 있어야 한다. 몇 도 어긋나면 힘의 일부가 옆으로 새고(코사인 오차는 1도에 0.015퍼센트로 작지만), 더 큰 문제는 옆 방향 힘이 로드셀에 굽힘 모멘트로 걸려 <strong>히스테리시스</strong>(hysteresis — 올라갈 때와 내려갈 때의 읽는 값이 다른 것)와 마찰을 만드는 것이다. 그래서 로드셀 양끝에 <strong>로드 엔드</strong>(rod end, 구면 베어링이 들어간 연결구)나 구면 와셔를 두어 굽힘 모멘트가 로드셀 몸체로 전달되지 않게 하고, 다이얼 게이지나 레이저 정렬기로 축을 확인하고 심(shim)으로 맞춘다. 모터 노즐의 추력 방향이 차량을 미는 방향과 정확히 같아야 하므로, 노즐 축도 추력 축과 맞춘다. 시험 전 차량을 손으로 아주 살짝 밀어 움직임이 부드러운지(걸림이 없는지) 확인한다.</p>
+        <p>두 번째이자 가장 많이 잊는 것이 <strong>강성 간섭</strong>(stiffness interference)과 <strong>테어 포스</strong>(tare force, 皮重 힘 — 구조물·부속품이 자체 무게나 배선 때문에 로드셀에 더하는 힘)이다. 모터에는 추진제(산화제·연료) 공급 호스, 점화선, 압력·온도 센서 케이블, 퍼지 튜브, 냉각수 호스가 붙는다. 이들이 모두 차량에 달려 있고 반대쪽은 바닥·고정 구조물에 단단히 고정되어 있으면, 차량이 추력으로 0.1밀리미터 움직일 때 이 호스·케이블이 스프링처럼 늘어나며 차량을 뒤로 당긴다. 그래서 로드셀이 읽는 힘은 추력에서 그 당김을 뺀 값이 되고, 차량이 미세하게 진동하면 그 강성이 동역학을 바꿔 신호를 울리게 한다. 해결은 「힘길을 물리적으로 끊는」 것이다. 호스는 <strong>느슨한 U 루프</strong>나 <strong>벨로스</strong>(bellows, 주름관)로 늘어질 길이를 주고, 고정 지지대는 차량이 아니라 바닥에 두며, 케이블은 <strong>슬랙</strong>(slack, 여분의 늘어진 길이)을 두고 차량 쪽에서 하중이 걸리지 않게 한다. 단단한 금속 튜브를 모터에서 곧장 바닥으로 이으면 안 된다 — 반드시 중간에 유연한 호스를 끼운다.</p>
+        <p>세 번째는 <strong>사하중 교정</strong>(dead-weight calibration, 死荷重 校正)이다. 추력은 힘이므로, 알고 있는 힘(정확히 잰 질량의 무게)을 추력 축과 같은 방향으로 로드셀에 걸어 「힘 → 전압」 관계를 확인한다. 모터 대신 차량에 철사를 걸고 도르래를 넘겨 추 매달기로 알려진 무게를 매단다(또는 차량을 수평으로 당기는 교정 장치). 도르래로 방향을 바꿀 때는 도르래 마찰과 철사의 각도(수평에서 벗어난 정도)를 보정하고, 무게를 올리며(상승) 내리며(하강) 양방향으로 읽어 직선성과 히스테리시스를 확인한다. 교정점은 보통 0에서 풀 스케일까지 20~25퍼센트 간격으로 5점 이상 잡고, 실제 시험에서 예상되는 추력 근처를 반드시 포함한다. 교정 후에는 추를 내리고 잠금 장치를 잠근다. 그리고 시험 전후의 <strong>0점</strong>을 기록한다 — 연소 중 차량과 로드셀이 뜨거워지면 영점이 조금씩 흐르므로, 단열판·수냉으로 열을 막고 시험 후 0점 드리프트를 기록해 추력 곡선을 보정한다. 시험 중 압력과 추력을 함께 적분해 총추력(임펄스)을 구하고, 압력으로 계산한 값과 맞는지 대조한다.</p>
+
+        <h2>7. 노즐 목 침식 — 시험 전후 측정과 압력·추력 역산</h2>
+        <p>노즐의 <strong>목</strong>(throat)은 연소 가스를 마하 1로 가속하는 가장 좁은 부분으로, 고온·고속의 연소 가스와 알루미나 입자에 가장 거세게 깎인다. <strong>목 침식</strong>(throat erosion, 목 侵蝕)은 시험(또는 연소)이 진행되며 목 안벽 재질(흑연, 페놀릭, 탄소-탄소 복합재)이 깎여 목 지름이 커지는 현상이다. 목이 커지면 같은 유량으로도 연소실 압력이 낮아지고 추력이 떨어지므로, 모터 성능의 열화를 정량화하는 핵심 지표다.</p>
+        <p>가장 직접적인 방법은 <strong>시험 전후 목 지름을 재는 것</strong>이다. 시험 전에 목 내경을 <strong>핀 게이지</strong>(pin gauge, 지름이 조금씩 다른 봉 세트)나 내경 마이크로미터, 보어 게이지로 여러 각도에서 재고 사진을 남긴다. 시험 후 다시 재어 늘어난 지름과 타원화(ovalization, 한쪽이 더 깎여 찌그러진 정도)를 기록한다. 목 안이 거칠어져 입자가 걸리거나, 목 뒤 확산부까지 깎일 수도 있으므로 내부를 내시경으로 들여다본다. 목 침식은 열팽창으로도 생기므로 시험 직후가 아니라 충분히 식은 뒤에 재야 한다.</p>
+        <p>시험 중의 침식을 실시간으로 보려면 <strong>압력·추력 기반 역산</strong>을 쓴다. 노즐을 지나는 유량은 목 면적과 연소실 압력(정체 압력)으로 정해지고, 추력은 연소실 압력과 목 면적, <strong>추력계수</strong>(thrust coefficient — 노즐이 압력을 추력으로 바꾸는 효율)로 정해진다. 따라서 측정한 <strong>연소실 압력</strong>과 <strong>추력</strong>, 그리고 추진제의 성질로 계산한 이론 추력계수(또는 시험 전 교정한 값)를 알면, 그 순간의 <strong>유효 목 면적</strong>(effective throat area)을 거꾸로 계산할 수 있다. 초음파 유량계나 질량 유량을 알면 <strong>특성 속도</strong>(characteristic velocity, c* — 추진제의 연소 성능을 나타내는 값, 연소실 압력 × 목 면적 ÷ 질량 유량)를 거쳐 목 면적을 더 직접 구한다. 시험 전에 잰 실제 목 면적과 비교하면 시간에 따른 침식 곡선이 나오고, 시험 후에 잰 목 지름과 맞는지 확인할 수 있다.</p>
+        <p>주의할 점은 이론 추력계수가 실제보다 크게 잡히면 목 침식이 과소평가된다는 것이다. 알루미나 입자가 섞인 <strong>2상 유동</strong>(two-phase flow, 고체·액체 입자와 기체가 함께 흐르는 것)은 입자가 벽과 부딪히며 에너지를 잃어 노즐 효율을 떨어뜨리므로, 이론 추력계수에 노즐 효율(0.90~0.98, 시험 전 교정)을 곱해 쓴다. 또 압력 탭의 위치(연소실 정체 압력이 아닌 곳이면 손실이 섞임), 추력대의 테어·0점 드리프트, 시험 중 추진제 조성 변화도 역산에 영향을 준다. 그래서 역산으로 얻은 목 면적은 시험 후 직접 측정과 대조해 보정하는 것이 원칙이다.</p>
+
+        <h2>8. 이색 고온계와 매립 미세 열전대 — 노즐 벽·표면 온도</h2>
+        <p>노즐 목 안벽과 연소실 벽의 표면 온도는 재질 선택(흑연이 버티는가, 페놀릭이 탈까)과 열차폐 설계의 근거다. 그런데 이 온도는 수천 도에 이르고, 표면은 그을음·산화물로 덮여 방사율이 시간에 따라 변하며, 창문은 연소 가스와 입자로 흐려진다. <strong>단색 고온계</strong>(single-color pyrometer)는 한 파장의 복사 밝기로 온도를 읽는데, 방사율이 변하면 온도가 틀어진다. 그래서 고온·오염 환경에서는 <strong>이색 고온계</strong>(two-color pyrometer, 二色 高溫計)를 쓴다.</p>
+        <p>이색 고온계는 서로 가까운 두 파장(예: 1.6마이크로미터와 2.3마이크로미터, 또는 가시광의 0.8과 0.9마이크로미터)의 복사 밝기를 동시에 재고, 그 <strong>비율</strong>로 온도를 계산한다. 회색체(방사율이 파장에 따라 거의 변하지 않는 물체)라면 두 파장의 방사율이 거의 같으므로, 비율에서 방사율이 약분되어 사라진다. 그래서 표면이 그을음으로 검어지거나 광택이 변해도, 창문이 조금 흐려져 두 파장의 빛이 같이 줄어도 온도값이 크게 흔들리지 않는다 — 이것이 「방사율 변화에 덜 민감한」 이유다. 다만 방사율이 파장에 따라 크게 변하는 재질(금속 표면 등)이나, 화염·가스가 내는 빛이 관측 시야에 섞이는 경우에는 비율이 왜곡되므로 보정이 필요하다. 시야(field of view) 안에 노즐 안벽만 들어오게 조준하고, 화염의 빛을 피하기 위해 좁은 대역 필터와 시선을 노즐 벽에 최대한 수직으로 잡는다. 시험 전에 알고 있는 온도의 흑체(또는 교정로)로 두 파장의 감도와 오프셋을 교정하고, 응답 시간(마이크로초~밀리초)을 확인한다.</p>
+        <p>이색 고온계가 표면을 「멀리서」 본다면, <strong>매립 미세 열전대</strong>(embedded micro thermocouple, 埋立 微細 熱電對)는 벽 속에 아주 가는 열전대를 묻어 「안에서」 잰다. 노즐 목이나 연소실 벽의 흑연·페놀릭 안에 지름 0.5밀리미터 이하의 구멍을 뚫고, 가는 텅스텐-레늄(W-Re, C형)이나 S·B형 열전대를 표면 바로 아래(0.5~1밀리미터 깊이)에 넣은 뒤 고온용 세라믹 시멘트로 메운다. 표면 바로 아래의 온도를 재면 표면 열전대보다 바람·입자·화염의 직접 교란을 덜 받고, 깊이별로 여러 개를 묻으면 벽 안의 온도 구배와 열유속을 계산할 수 있다. 다만 표면과 측정점 사이의 고체 열저항 때문에 표면 온도는 측정값보다 더 높고, 열전대 도선이 열을 빼앗아(3장의 핀 효과) 낮게 읽히므로, 깊이와 재질의 열전도도를 알고 외삽하거나 보정한다. 도선은 노즐 바깥으로 빠져나와 3장의 규칙(비접지·트위스트·차폐 한쪽 접지)대로 배선해야 접지 루프 노이즈가 끼지 않는다. 고온에서 열전대가 끊어지거나 절연이 상하지 않게 예비 채널을 함께 묻고, 시험 전 저항을 확인한다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 575" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="고체 연소실 초음파 펄스-에코 후퇴율과 그리스 보호 압력 포트 단면 도해. 위에는 케이스 바깥의 초음파 트랜스듀서가 연료를 지나 연소면에서 반사된 펄스의 왕복 시간을 읽어 줄어드는 두께를 재는 모습과 송신 펄스·에코 파형이, 아래에는 연소실 벽의 포트를 그리스로 채우고 헬륨·질소로 퍼지해 슬래그와 열을 막는 단면이 그려져 있다">
+  <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">그림 5-1 — 초음파 펄스-에코 후퇴율과 그리스 충진 압력 포트</text>
+  <text x="20" y="40" font-size="9.5" fill="var(--ink-muted)">위: 연료 뒷면에서 읽는 왕복 시간(TOF) · 아래: 슬래그·열을 막는 그리스 충진 포트</text>
+
+  <text x="20" y="66" font-size="10" font-weight="700" fill="var(--ink)">ⓐ 초음파 펄스-에코: 연소면에서 반사된 에코의 왕복 시간</text>
+
+  <text x="44" y="92" font-size="8.6" fill="var(--dg-cool)">연소 가스 →</text>
+  <line x1="112" y1="98" x2="148" y2="98" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="152,98 144,94 144,102" fill="var(--dg-cool)"/>
+
+  <line x1="300" y1="108" x2="530" y2="108" stroke="var(--ink-soft)" stroke-width="1.1"/>
+  <path d="M 326 108 L 330 80 L 334 108" fill="none" stroke="var(--dg-hot)" stroke-width="1.4"/>
+  <path d="M 446 108 L 450 88 L 454 108" fill="none" stroke="var(--dg-hot)" stroke-width="1.4"/>
+  <text x="318" y="76" font-size="8.2" fill="var(--dg-hot)">송신</text>
+  <text x="440" y="76" font-size="8.2" fill="var(--dg-hot)">에코</text>
+  <text x="356" y="96" font-size="8.2" fill="var(--ink-soft)">Δt = 왕복 시간</text>
+
+  <line x1="40" y1="120" x2="530" y2="120" stroke="var(--ink-muted)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="44" y="114" font-size="8.4" fill="var(--ink-muted)">초기 연소면(점선)</text>
+  <line x1="40" y1="150" x2="530" y2="150" stroke="var(--dg-hot)" stroke-width="1.6"/>
+  <text x="44" y="144" font-size="8.4" fill="var(--dg-hot)">현재 연소면</text>
+  <line x1="470" y1="124" x2="470" y2="146" stroke="var(--dg-hot)" stroke-width="1.3"/>
+  <polygon points="470,148 466,140 474,140" fill="var(--dg-hot)"/>
+  <text x="426" y="140" font-size="8.4" fill="var(--dg-hot)">후퇴율</text>
+
+  <rect x="40" y="150" width="490" height="70" fill="var(--dg-warm)" opacity="0.16"/>
+  <rect x="40" y="220" width="490" height="16" fill="currentColor" opacity="0.22"/>
+  <line x1="40" y1="220" x2="530" y2="220" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="40" y1="236" x2="530" y2="236" stroke="currentColor" stroke-width="1.4"/>
+  <text x="360" y="190" font-size="8.4" fill="var(--ink-soft)">고체 연료(그레인)</text>
+  <text x="360" y="232" font-size="8.4" fill="var(--ink-soft)">케이스</text>
+  <line x1="165" y1="236" x2="165" y2="156" stroke="var(--dg-cool)" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <polygon points="165,152 161,160 169,160" fill="var(--dg-cool)"/>
+  <polygon points="165,238 161,230 169,230" fill="var(--dg-cool)"/>
+  <text x="196" y="214" font-size="8.4" fill="var(--dg-cool)">두께 감소를 실시간으로</text>
+  <rect x="138" y="236" width="54" height="20" rx="3" fill="none" stroke="var(--dg-cool)" stroke-width="1.2"/>
+  <text x="165" y="249" font-size="7.6" text-anchor="middle" fill="var(--dg-cool)">트랜스듀서</text>
+  <text x="200" y="251" font-size="8.4" fill="var(--ink-soft)">케이스 바깥 · 커플런트로 밀착</text>
+
+  <text x="20" y="276" font-size="8.8" fill="var(--ink-soft)">· 반사는 고체–기체 경계에서 거의 전부 일어난다 — 연소 가스 속을 꿰뚫지 않아도 두께를 읽는다</text>
+  <text x="20" y="294" font-size="8.8" fill="var(--ink-soft)">· 음속은 연료 온도·압력에 따라 변한다 — 초기 두께·온도로 보정하고 연료 뒷면 온도를 함께 잰다</text>
+  <text x="20" y="312" font-size="8.8" fill="var(--ink-soft)">· 커플런트·접촉 압력·케이스 열팽창 보정을 빼먹으면 두께가 조금씩 틀어진다</text>
+
+  <text x="20" y="340" font-size="10" font-weight="700" fill="var(--ink)">ⓑ 그리스 충진 압력 포트: 슬래그·열을 막고 압력만 전한다</text>
+
+  <rect x="24" y="380" width="86" height="100" fill="var(--dg-hot)" opacity="0.12"/>
+  <text x="32" y="398" font-size="8.4" fill="var(--dg-hot)">연소실 가스</text>
+  <text x="32" y="412" font-size="8.4" fill="var(--dg-hot)">고온·슬래그</text>
+  <circle cx="112" cy="424" r="4" fill="var(--dg-warm)"/>
+  <polygon points="108,436 116,436 112,428" fill="var(--dg-warm)"/>
+  <text x="76" y="430" font-size="8.2" fill="var(--dg-warm)">슬래그</text>
+  <rect x="110" y="380" width="50" height="100" fill="currentColor" opacity="0.2"/>
+  <line x1="110" y1="380" x2="110" y2="420" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="110" y1="436" x2="110" y2="480" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="160" y1="380" x2="160" y2="420" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="160" y1="436" x2="160" y2="480" stroke="currentColor" stroke-width="1.4"/>
+  <text x="118" y="468" font-size="8.4" fill="var(--ink-soft)">금속 벽</text>
+  <rect x="110" y="420" width="120" height="16" fill="var(--dg-warm)" opacity="0.4"/>
+  <line x1="110" y1="420" x2="230" y2="420" stroke="var(--dg-warm)" stroke-width="1.3"/>
+  <line x1="110" y1="436" x2="230" y2="436" stroke="var(--dg-warm)" stroke-width="1.3"/>
+  <text x="116" y="431" font-size="7.6" fill="var(--ink)">그리스 충진</text>
+  <rect x="230" y="408" width="60" height="40" rx="4" fill="none" stroke="var(--dg-cool)" stroke-width="1.3"/>
+  <text x="260" y="432" font-size="8.4" text-anchor="middle" fill="var(--dg-cool)">변환기</text>
+  <path d="M 205 492 L 205 448 L 214 436" fill="none" stroke="var(--dg-cool)" stroke-width="1.3"/>
+  <polygon points="216,434 211,441 218,442" fill="var(--dg-cool)"/>
+  <text x="220" y="500" font-size="8.4" fill="var(--dg-cool)">He/N₂ 퍼지</text>
+
+  <text x="20" y="520" font-size="8.8" fill="var(--ink-soft)">· 슬래그·고온 입자가 포트를 막지 않게 그리스·실리콘 오일을 공기 없이 채우고, 헬륨/질소로 약하게 퍼지한다</text>
+  <text x="20" y="538" font-size="8.8" fill="var(--ink-soft)">· 포트·튜브는 짧게(몇 cm) — 길면 수백 Hz~수 kHz에서 1/4 파장 공진이 연소 불안정 신호를 왜곡한다</text>
+  <text x="20" y="556" font-size="8.8" fill="var(--ink-soft)">· 퍼지는 연소 중 계속(연소실보다 조금 높게), 변환기는 수냉·단열 받침으로 열로부터 지킨다</text>
+</svg>
+          <figcaption>그림 5-1. 위는 초음파 펄스-에코. 케이스 바깥의 트랜스듀서가 연료 안으로 펄스를 보내면 연소면에서 거의 전부 반사되어 돌아오고, 송신 펄스와 에코 사이의 왕복 시간 Δt가 줄어드는 만큼 연료 두께가 줄어든다 — 그것이 후퇴율이다. 아래는 그리스 충진 압력 포트. 연소실 벽의 짧은 포트를 그리스로 채워 압력만 변환기로 전하고, 헬륨·질소 퍼지가 슬래그와 열을 밀어낸다.</figcaption>
+        </figure>
+
+        <h2>9. 그림 5-1 읽기 — 시간이 두께가 되고, 그리스가 압력을 지킨다</h2>
+        <p>그림 5-1의 위쪽 ⓐ를 보자. 아래쪽 케이스 바깥에 붙은 트랜스듀서가 위로 초음파 펄스를 쏜다(파란 점선의 위쪽 화살표). 펄스는 케이스를 지나 고체 연료를 통과하고, 고체와 연소 가스의 경계인 현재 연소면(빨간 실선)에서 반사되어 아래로 돌아온다(아래쪽 화살표). 연소가 진행되면 연소면이 점선(초기 연소면)에서 실선까지 내려오고, 왕복 거리가 짧아진 만큼 에코가 빨리 돌아온다. 오른쪽 위 파형에서는 송신 펄스와 에코의 간격 Δt가 바로 그 왕복 시간이다 — 이 간격의 변화를 계속 기록하면 두께와 후퇴율 곡선이 된다. 후퇴율(빨간 화살표)은 연소면이 벽 쪽으로 내려가는 속도다.</p>
+        <p>아래쪽 ⓑ는 압력 포트다. 왼쪽 연소실의 고온 가스와 슬래그가 벽의 포트 입구로 밀려오지만, 포트 구멍을 가득 채운 그리스가 그것들을 막고 압력만 오른쪽 변환기로 전한다. 아래에서 들어오는 헬륨·질소 퍼지가 포트 입구 쪽으로 약하게 흘러 슬래그와 열을 되밀어낸다. 포트 길이가 길수록 그 안의 공기·그리스 기둥이 1/4 파장 공진을 일으키기 쉬우므로 짧게 유지한다.</p>
+
+        <h2>10. 그림 5-2 읽기 — 힘이 로드셀에만 가게 만드는 법</h2>
+        <p>그림 5-2의 위쪽 ⓐ는 추력대를 위에서 본 모습이다. 왼쪽 고정벽에 로드셀이 붙고, 그 오른쪽에 연결 로드로 추력대 차량이 이어진다. 차량 위의 모터가 오른쪽으로 가스를 뿜으면 차량은 왼쪽으로 밀려 로드셀을 누른다(또는 당긴다). 차량은 아래위로 세운 얇은 플렉서 판으로 바닥에 매달려 있어, 축 방향으로는 거의 자유롭게 움직이지만 옆 방향과 위아래로는 단단히 버틴다. 점선으로 그은 추력 축이 로드셀 축, 연결 로드, 모터 중심선과 한 줄로 맞아야 옆 굽힘 없이 힘이 로드셀에만 전달된다.</p>
+        <p>아래쪽 ⓑ는 강성 간섭을 없앤 배치다. 왼쪽에서 추진제를 공급하는 호스가 차량에 곧장 팽팽하게 이어지지 않고, 아래로 느슨하게 처진 U 루프를 그린 뒤 모터로 올라간다. 케이블도 여분의 슬랙을 두어 차량이 조금 움직여도 당겨지지 않는다. 오른쪽은 사하중 교정으로, 차량(또는 로드셀)에 걸린 철사가 도르래를 넘어 추 매달기로 이어져 추력 축과 같은 방향으로 아는 무게를 건다. 이 무게가 실제 교정 기준이 되고, 추를 올렸다 내리며 로드셀의 읽음을 확인한다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 578" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="추력대 로드셀 정렬과 배관 강성 간섭 제거 배치도. 위에는 고정벽에 붙은 로드셀과 추력대 차량 위의 모터가 한 축에 정렬되고 플렉서가 옆 방향 힘을 받는 모습이, 아래 왼쪽에는 공급 호스가 느슨한 U 루프를 그리고 케이블에 슬랙을 둔 강성 간섭 제거 배치가, 오른쪽에는 도르래와 추로 사하중 교정을 하는 모습이 그려져 있다">
+  <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">그림 5-2 — 추력대 로드셀 정렬과 강성 간섭(테어 포스) 제거</text>
+  <text x="20" y="40" font-size="9.5" fill="var(--ink-muted)">위: 축 정렬과 플렉서 지지 · 아래: 느슨한 호스 루프·케이블 슬랙과 사하중 교정</text>
+
+  <text x="20" y="66" font-size="10" font-weight="700" fill="var(--ink)">ⓐ 축 정렬: 로드셀 축·연결 로드·모터 추력 중심선을 일직선으로</text>
+
+  <text x="64" y="100" font-size="8.4" fill="var(--ink-soft)">추력 축(점선)</text>
+  <line x1="40" y1="150" x2="392" y2="150" stroke="var(--ink-muted)" stroke-width="1.1" stroke-dasharray="6 4"/>
+  <rect x="40" y="110" width="20" height="80" fill="currentColor" opacity="0.25"/>
+  <line x1="40" y1="110" x2="60" y2="110" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="40" y1="190" x2="60" y2="190" stroke="currentColor" stroke-width="1.4"/>
+  <text x="24" y="106" font-size="8.4" fill="var(--ink-soft)">고정벽</text>
+  <rect x="60" y="136" width="40" height="28" fill="none" stroke="var(--dg-cool)" stroke-width="1.3"/>
+  <text x="60" y="132" font-size="8" fill="var(--dg-cool)">로드셀</text>
+  <line x1="100" y1="150" x2="180" y2="150" stroke="var(--dg-cool)" stroke-width="2"/>
+  <circle cx="106" cy="150" r="4" fill="none" stroke="var(--dg-cool)" stroke-width="1.2"/>
+  <circle cx="176" cy="150" r="4" fill="none" stroke="var(--dg-cool)" stroke-width="1.2"/>
+  <text x="116" y="142" font-size="8.2" fill="var(--dg-cool)">로드 엔드</text>
+  <rect x="180" y="104" width="130" height="92" rx="4" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.7"/>
+  <text x="190" y="118" font-size="8.2" fill="var(--ink-soft)">추력대 차량</text>
+  <rect x="200" y="124" width="90" height="52" rx="4" fill="var(--dg-warm)" opacity="0.25"/>
+  <text x="245" y="138" font-size="8.4" text-anchor="middle" fill="var(--dg-warm)">모터</text>
+  <polygon points="290,138 322,150 290,162" fill="var(--dg-warm)" opacity="0.4"/>
+  <text x="298" y="132" font-size="8.2" fill="var(--dg-warm)">노즐</text>
+  <line x1="330" y1="150" x2="382" y2="150" stroke="var(--dg-hot)" stroke-width="1.6"/>
+  <polygon points="386,150 376,145 376,155" fill="var(--dg-hot)"/>
+  <text x="336" y="140" font-size="8.4" fill="var(--dg-hot)">추력 →</text>
+  <line x1="196" y1="196" x2="196" y2="222" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="204" y1="196" x2="204" y2="222" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="296" y1="196" x2="296" y2="222" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="304" y1="196" x2="304" y2="222" stroke="currentColor" stroke-width="1.4"/>
+  <rect x="150" y="222" width="210" height="10" fill="currentColor" opacity="0.22"/>
+  <text x="212" y="244" font-size="8.4" fill="var(--ink-muted)">플렉서(얇은 판 스프링) — 축 방향으로만 자유</text>
+
+  <text x="20" y="270" font-size="8.8" fill="var(--ink-soft)">· 로드셀 축과 추력 중심선을 일직선으로 — 어긋나면 옆 굽힘·마찰로 히스테리시스가 생긴다</text>
+  <text x="20" y="288" font-size="8.8" fill="var(--ink-soft)">· 로드 엔드·구면 와셔로 굽힘 모멘트를 없애고, 플렉서는 옆 방향·위아래 힘을 받아 낸다</text>
+
+  <text x="20" y="322" font-size="10" font-weight="700" fill="var(--ink)">ⓑ 강성 간섭 제거(왼쪽)와 사하중 교정(오른쪽)</text>
+
+  <rect x="24" y="404" width="46" height="24" rx="3" fill="none" stroke="var(--dg-cool)" stroke-width="1.2"/>
+  <text x="47" y="419" font-size="8" text-anchor="middle" fill="var(--dg-cool)">공급</text>
+  <rect x="150" y="366" width="90" height="50" rx="3" fill="var(--dg-warm)" opacity="0.22"/>
+  <text x="195" y="394" font-size="8.2" text-anchor="middle" fill="var(--dg-warm)">모터</text>
+  <polygon points="240,380 266,390 240,400" fill="var(--dg-warm)" opacity="0.4"/>
+  <line x1="154" y1="416" x2="154" y2="440" stroke="currentColor" stroke-width="1.3"/>
+  <line x1="160" y1="416" x2="160" y2="440" stroke="currentColor" stroke-width="1.3"/>
+  <line x1="230" y1="416" x2="230" y2="440" stroke="currentColor" stroke-width="1.3"/>
+  <line x1="236" y1="416" x2="236" y2="440" stroke="currentColor" stroke-width="1.3"/>
+  <rect x="110" y="440" width="180" height="8" fill="currentColor" opacity="0.22"/>
+  <path d="M 70 416 C 100 416 92 468 128 468 C 164 468 130 420 150 386" fill="none" stroke="var(--dg-cool)" stroke-width="1.6"/>
+  <text x="76" y="486" font-size="8.2" fill="var(--dg-cool)">유연 호스 U 루프</text>
+  <path d="M 200 416 C 210 450 182 456 154 450 C 126 444 104 452 88 460" fill="none" stroke="var(--dg-green)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="170" y="486" font-size="8.2" fill="var(--dg-green)">케이블 슬랙</text>
+
+  <rect x="316" y="360" width="16" height="60" fill="currentColor" opacity="0.25"/>
+  <line x1="316" y1="360" x2="332" y2="360" stroke="currentColor" stroke-width="1.3"/>
+  <line x1="316" y1="420" x2="332" y2="420" stroke="currentColor" stroke-width="1.3"/>
+  <rect x="332" y="378" width="36" height="24" fill="none" stroke="var(--dg-cool)" stroke-width="1.2"/>
+  <text x="330" y="372" font-size="8" fill="var(--dg-cool)">로드셀</text>
+  <line x1="368" y1="390" x2="430" y2="390" stroke="var(--ink-soft)" stroke-width="1.2"/>
+  <circle cx="440" cy="390" r="10" fill="none" stroke="var(--ink-soft)" stroke-width="1.3"/>
+  <line x1="440" y1="380" x2="440" y2="352" stroke="var(--ink-soft)" stroke-width="1.3"/>
+  <text x="418" y="348" font-size="8.2" fill="var(--ink-soft)">도르래(고정)</text>
+  <line x1="450" y1="390" x2="450" y2="420" stroke="var(--ink-soft)" stroke-width="1.2"/>
+  <rect x="434" y="420" width="32" height="28" rx="2" fill="currentColor" opacity="0.3"/>
+  <line x1="434" y1="420" x2="466" y2="420" stroke="currentColor" stroke-width="1.3"/>
+  <line x1="434" y1="448" x2="466" y2="448" stroke="currentColor" stroke-width="1.3"/>
+  <text x="474" y="432" font-size="8.2" fill="var(--ink-soft)">사하중</text>
+  <text x="474" y="446" font-size="8.2" fill="var(--ink-muted)">기지 질량</text>
+
+  <text x="20" y="510" font-size="8.8" fill="var(--ink-soft)">· 배관·케이블을 단단히 고정하면 차량의 미세한 움직임을 막아 그 힘이 로드셀에 더해진다(강성 간섭·테어 포스)</text>
+  <text x="20" y="528" font-size="8.8" fill="var(--ink-soft)">· 호스는 느슨한 U 루프·벨로스로, 케이블은 슬랙을 두고, 고정 지지대는 차량이 아니라 바닥에</text>
+  <text x="20" y="546" font-size="8.8" fill="var(--ink-soft)">· 시험 전 빈 차량·냉간 유동(점화 없이)으로 테어 힘을 재어 빼고, 시험 전후 0점 드리프트를 기록</text>
+  <text x="20" y="564" font-size="8.8" fill="var(--ink-soft)">· 사하중 교정: 도르래로 추력 축과 같은 방향의 아는 무게를 걸어 상승·하강 — 마찰·줄 각도 보정</text>
+</svg>
+          <figcaption>그림 5-2. 위는 추력대와 로드셀의 축 정렬. 고정벽–로드셀–로드 엔드–차량–모터 노즐이 한 축 위에 놓이고, 플렉서가 옆 방향 힘을 받아 내 로드셀에는 축 방향 힘만 간다. 아래 왼쪽은 강성 간섭 제거 — 공급 호스는 느슨한 U 루프를 그리고 케이블에는 슬랙을 두어 차량의 움직임을 붙잡지 않는다. 오른쪽은 도르래와 추를 이용한 사하중 교정이다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>현장 세팅 체크리스트 — 고체·연소 시험 전</strong>
+          <br>· 후퇴율(초음파): 변환기를 케이스 바깥에 커플런트·일정 압력으로 밀착, 지연 블록·웨이브가이드, 초기 두께·온도 보정, 뒷면 온도 기록, 게이트 폭 좁혀 사이클 스킵 방지, 케이스 열팽창 보정
+          <br>· 후퇴율(보완): X선은 마커·콜리메이터·방사선 차폐/인터록/선량계, 단선 와이어는 깊이·위치 설계와 브리지 확인, 광섬유는 굽힘·고온 내구 확인, 질량·형상 차감은 시험 전후 3D 스캔·잔여물 정리
+          <br>· 연소실 압력: 그리스·실리콘 오일을 기포 없이 충진, 헬륨/질소 약한 퍼지(연소실보다 약간 높게), 포트·튜브 몇 cm 이내, 수냉·단열, 시험 후 스펙트럼으로 포트 공진 확인
+          <br>· 추력대: 로드셀 축·로드 엔드·모터 축 일직선, 플렉서 부드러움 확인, 호스 U 루프·케이블 슬랙·강성 간섭 제거, 사하중 교정(상승·하강 5점 이상), 냉간 유동 테어 측정, 시험 전후 0점
+          <br>· 목 침식: 시험 전후 핀 게이지·내경 마이크로미터로 여러 각도 측정·사진, 압력·추력 역산에 노즐 효율(2상 유동) 반영, 시험 후 직접 측정과 대조
+          <br>· 표면 온도: 이색 고온계는 두 파장 교정·시야 조준·화염광 차단, 매립 열전대는 깊이·외삽·핀 효과·비접지 배선, 예비 채널·시험 전 저항 확인
+        </div>
+
+        <h2>11. 정리 — 별책 1을 마치며: 재는 일은 지키는 일이다</h2>
+        <p>별책 1의 다섯 장은 시험실의 한 바퀴를 돌았다. 1장에서 스텐 튜브와 피팅·밸브로 배관을 세우고, 2장에서 오리피스·벤투리·음속 노즐·코리올리·열질량·초음파·캐비테이션 벤투리로 유량을 읽었고, 3장에서 정압공·도압관·열전대·RTD·열유속 게이지·핫와이어를 현장에 세우는 법을 익혔으며, 4장에서 슐리렌·BOS·PIV·TDLAS·라만으로 빛과 레이저를 시험부에 들였고, 이 5장에서 타는 고체와 연소실의 압력·추력·침식·온도를 쟀다. 그 모든 장을 관통하는 생각은 하나다 — <strong>정확한 계측은 좋은 센서에서 오는 것이 아니라, 센서가 벽과 유동과 DAQ 사이를 걸어오는 길을 지키는 데서 온다</strong>. 버를 없애고, 도압관을 짧게 하고, 접지 고리를 끊고, 그리스를 채우고, 호스를 느슨하게 하고, 보안경을 쓰는 일 — 그 작은 수고들이 시험의 값을 만든다.</p>
+        <p>이제 3편 「바람을 재는 기술과 계수」의 원리와 별책 1의 현장 세팅이 사용자의 책 집필과 시험실 실무에 함께 쓰일 수 있는 뼈대가 되었다. 별책 1은 여기서 5장으로 완결된다. 다음 글을 기다리는 독자라면, 1장 배관부터 다시 한 번 훑어보며 자기 시험실의 체크리스트에 이 다섯 장의 항목을 옮겨 적어 보길 권한다 — 시험 전 10분의 체크리스트가 시험 후 일주일의 그래프 해석을 구한다.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="sup1-ch04.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 1 · 4장. 광학·레이저 계측 현장 세팅 — 슐리렌에서 TDLAS·라만까지</span>
+        </a>
+        <a class="next" href="index.html#sup1-outline">
+          <span class="k">별책 1 목차</span>
+          <span class="t">별책 1 목차로 — 5장 완결</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#sup1-outline">별책 1 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#outline">1편 목차</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

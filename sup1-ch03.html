@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 1 · 3장. 압력·온도·열유속·핫와이어 현장 세팅 — 정압공에서 과열비까지 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="유량이 지나가는 동안의 압력과 온도, 벽으로 빠져나가는 열, 난류의 숨결을 재는 센서를 시험실 현장에 세우는 법. 정압공 구멍 지름과 버(burr) 제거, 도압관 응답 지연과 2차 공진, 스너버와 블리딩, 절대압·게이지압·차압과 영점·스팬 교정, DAQ 샘플링과 앨리어싱, 열전대 K/S/B형과 냉접점 보상(CJC), 접지 루프와 차폐 케이블, RTD 2·3·4선식, 매립형 동축 열전대와 가돈 열유속 게이지, 그리고 핫와이어(HWA/CTA)의 과열비와 킹의 법칙 교정까지 — 수식 없이 실무 직관과 체크리스트로 읽는다.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/sup1-ch03.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 1 · 3장. 압력·온도·열유속·핫와이어 현장 세팅 — 정압공에서 과열비까지">
+<meta property="og:description" content="정압공의 버를 없애고 도압관의 지연·공진을 잡는 법, 열전대와 냉접점 보상·접지 루프, RTD 2·3·4선식, 가돈 열유속 게이지, 핫와이어의 과열비와 교정까지 — 무엇을, 어떤 함정을 피해, 어떻게 세팅하는가.">
+<meta property="og:url" content="https://sangwookjin.github.io/sup1-ch03.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/supersonic-wind-tunnel-test-section.jpg">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:section" content="별책 1 · 유동 계측과 배관 현장 세팅">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 1 · 3장. 압력·온도·열유속·핫와이어 현장 세팅 — 정압공에서 과열비까지",
+  "description": "정압공 구멍 지름과 버 제거, 도압관 응답 지연과 공진, 스너버·블리딩, 절대압·게이지압·차압과 영점·스팬 교정, DAQ 샘플링과 앨리어싱, 열전대 K/S/B형과 냉접점 보상, 접지 루프와 차폐, RTD 2·3·4선식, 동축 열전대와 가돈 게이지, 핫와이어 과열비·킹의 법칙 교정의 현장 노하우.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "url": "https://sangwookjin.github.io/sup1-ch03.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/sup1-ch03.html",
+  "image": "https://sangwookjin.github.io/assets/img/supersonic-wind-tunnel-test-section.jpg",
+  "articleSection": "별책 1 · 유동 계측과 배관 현장 세팅",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "오감으로 느끼는 열·유체 이야기", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup1-outline">별책 1 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">별책 1 · 유동 계측과 배관 현장 세팅</p>
+        <span class="chip">별책 1 · 3장</span>
+        <h1>압력·온도·열유속·핫와이어 현장 세팅 — 정압공에서 <span style="white-space:nowrap">과열비까지</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 19.</span>
+          <span>약 26분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">1장에서 배관을 세우고 2장에서 유량을 읽었다면, 이제 그 흐름이 지나가는 동안의 <strong>압력</strong>과 <strong>온도</strong>, 벽으로 빠져나가는 <strong>열</strong>, 그리고 난류의 숨결을 잰다. 그런데 시험장에서 압력 신호가 이상하면 범인은 변환기가 아니라 정압공 입구의 0.1밀리미터 버(burr)이고, 온도가 60헤르츠로 떨리면 범인은 접지된 열전대가 만든 접지 루프다. 이 장은 센서의 원리를 다시 설명하는 대신, 센서가 벽에서 DAQ까지 걸어오는 길 위의 함정들을 하나씩 치운다 — 정압공과 도압관, 기준압과 교정, 샘플링과 앨리어싱, 열전대와 냉접점·접지, RTD 배선, 가돈 열유속 게이지, 그리고 핫와이어의 과열비와 교정까지.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 센서는 벽에서 데이터까지 — 신호가 걸어오는 길</h2>
+        <p>압력계를 샀을 때 사양서에 적힌 정확도는 ±0.25퍼센트 풀 스케일, 응답 시간 1밀리초쯤 된다. 그런데 시험을 마치고 그래프를 열면 불규칙하게 튀는 압력, 60헤르츠 톱니가 얹힌 온도, 0점이 스르르 내려가는 신호를 만난다. 대체로 그 원인은 변환기 안이 아니라 <strong>변환기 앞과 뒤</strong>에 있다. 흐름 속에서 센서 표면까지 오는 길(정압공, 도압관, 프로브 지지대), 센서에서 신호가 빠져나와 증폭기와 <strong>DAQ</strong>(Data Acquisition, 데이터 수집 장치 — Data 데이터, Acquisition 획득)까지 가는 길(열전대 도선, 접지, 차폐, 샘플링) 말이다.</p>
+        <p>이 길의 문제는 원리적으로 센서를 바꿔도 사라지지 않는다. 정압공에 버가 있으면 정확한 변환기를 달아도 그 구멍 입구에서 생긴 작은 충격파가 압력을 바꿔 놓는다. 열전대를 접지된 금속 벽에 용접하면, 열전대 자체는 정확한데 대지(땅)를 통해 모터 구동 전류가 신호선으로 흘러들어 온다. 도압관을 길게 늘어뜨리면 1밀리초짜리 변환기가 1초에 한 번씩만 움직이는 신호로 바뀐다. 그래서 이 장은 「센서 자체」보다 「센서를 세우는 방법」을 먼저 다룬다.</p>
+        <p>별책 1의 앞 장들과 이 장의 연결도 분명하다. 1장의 스텐 튜브와 더블 페룰·VCR 피팅이 도압관과 퍼지 라인을 만들고, 2장의 유량계가 흐르는 양을 재고, 이 장의 정압공·도압관·열전대·열유속 게이지·핫와이어가 그 흐름의 상태를 잰다. 3편 3장(정압공·다이어프램)과 3편 4장(제베크 효과·열전대·RTD·가돈 게이지·핫 와이어)이 원리를 말했다면, 이 장은 그 원리를 아는 사람이 시험실에서 도구를 손에 들고 실제로 세우는 순서를 말한다.</p>
+
+        <h2>2. 정압공 — 작은 구멍 하나가 만드는 오차</h2>
+        <p><strong>정압공</strong>(static pressure tap, 靜壓孔)은 벽면에 뚫은 작은 구멍으로, 흐르는 유체가 벽을 수직으로 미는 압력(정압)을 재는 입구다. 3편 3장에서 벽면 정압공을 보았듯이, 초음속에서는 흐름에 탐침을 넣는 순간 충격파가 생기므로 벽에 구멍을 뚫어 재는 것이 기본이다. 그런데 이 구멍이 만족해야 할 조건이 생각보다 까다롭다.</p>
+        <p>첫째, <strong>지름</strong>이다. 시험실에서 흔히 쓰는 정압공은 <strong>0.5~1.0밀리미터</strong>다. 너무 작으면(0.3밀리미터 아래) 먼지·기름·수증기가 막고 가공도 어려워 빠진다. 너무 크면 구멍 안의 유동이 벽면 경계층보다 큰 교란을 만들고, 압력이 구멍 가장자리와 안쪽 벽을 지나는 동안 평균화되어 빠른 맥동을 잃는다. 경계층이 얇은 초음속 풍동에서는 구멍 지름을 경계층 두께보다 작게 잡는 것이 원칙이고, 그래서 0.5밀리미터 안팎이 흔하다. 구멍은 벽면에 <strong>수직으로</strong>(90도) 뚫고, 안쪽에 턱이나 모따기(chamfer)가 생기지 않게 한다. 미세 가공으로 뚫은 다음 안쪽 입구를 리머(reamer)나 연마로 매끈하게 다듬는다.</p>
+        <p>둘째, <strong>버(burr, 구멍을 뚫을 때 밀려 나온 금속 부스러기·돌출부)</strong>다. 이것이 이 절의 핵심이다. 드릴로 벽에 구멍을 뚫으면 안쪽이나 바깥쪽 가장자리에 아주 작은 금속 털이 밀려 나온다. 눈으로 보면 사포로 한 번 문지른 것 같은데, 초음속 흐름에게 0.1밀리미터의 돌출은 마하 2에서 몇 퍼센트의 압력 오차를 만들 만큼 큰 장애물이다. 버가 상류(흐름이 먼저 닿는 쪽) 가장자리에 있으면 유동이 버에 부딪혀 작은 경사 충격파와 박리(박리 영역)를 만들고, 그 압력 교란이 구멍 입구로 전해져 실제 벽면 정압보다 높거나 낮게 읽힌다. 버가 하류 쪽에 있으면 흐름이 구멍 위를 건너다니며 구멍 안에서 소용돌이가 생겨 압력이 조금 낮게 읽히기도 한다. 그래서 <strong>버 제거(deburring)</strong>는 「하면 좋은 것」이 아니라 필수 공정이다. 구멍을 뚫은 뒤 입구 안쪽을 확대경이나 보어스코프로 들여다보고, 비슷한 지름의 핀으로 살짝 긁거나 연마 페이스트로 다듬은 다음, 압축공기로 씻어 낸다. 다만 과하게 연마해 모서리를 둥글게 깎으면 그것도 오차를 만든다 — 초음속에서는 날카로운 90도 모서리가 정답이고, 연마는 버만 제거하고 모서리 각은 유지해야 한다.</p>
+        <p>셋째, <strong>위치와 주변</strong>이다. 정압공은 벽면의 곡률이나 모서리, 다른 구멍, 용접 자국에서 충분히 떨어진 매끈한 곳에 둔다. 흐름 방향으로는 충격파가 닿는 자리나 경계층이 갈라지는 자리를 피하고, 반대로 주위에 다른 돌출물(센서 보스, 볼트 머리)이 없는 곳을 고른다. 같은 단면의 반대편에 구멍을 하나 더 뚫어 두면 두 압력이 거의 같아야 한다 — 다르면 흐름이 비대칭이거나 구멍 하나가 막혔거나 버가 있다는 증거다. 그리고 시험 전에 구멍에 압축공기를 불어 넣어 뚫려 있는지 확인한다. 기름·먼지·연소 잔여물이 구멍을 조금만 막아도 응답이 느려지고 값이 틀어진다.</p>
+
+        <h2>3. 도압관 — 길이와 지름이 신호를 늦춘다</h2>
+        <p>정압공에서 변환기까지 압력을 실어 나르는 관이 <strong>도압관</strong>(pressure tubing, impulse line)이다. 2장의 차압식 유량계에서도 말했지만, 이 관은 신호에 두 가지를 한다 — <strong>늦추고(lag)</strong>, <strong>울린다(공진)</strong>.</p>
+        <p>응답 지연은 이렇게 생긴다. 변환기 속에는 압력을 받는 작은 <strong>다이어프램</strong>(diaphragm, 膜) 앞에 일정한 부피의 <strong>캐비티</strong>(cavity, 空洞)가 있고, 도압관 안에도 공기나 액체가 가득 차 있다. 압력이 계단처럼 확 올라가면 그 압력 변화가 관 속 유체를 밀어서 캐비티 부피를 줄여 주어야 변환기가 새 압력을 읽는다. 관이 길고 가늘수록, 또 캐비티와 어댑터·티·밸브 같은 이음부의 부피가 클수록 밀어 넣어야 할 유체가 많고 길목이 좁아서 시간이 오래 걸린다. 현장 기준으로 도압관은 <strong>짧게(가급적 1미터 이내)</strong>, <strong>안지름은 되도록 굵게(1~2밀리미터 이상)</strong>, 변환기는 정압공 가까이에 단다. 남는 관을 돌돌 말아 묶어 두는 것은 지연과 공진을 둘 다 키우는 나쁜 습관이다.</p>
+        <p>두 번째 현상이 <strong>2차 공진</strong>(secondary resonance)이다. 도압관은 한쪽 끝이 압력원(정압공)에, 다른 쪽이 변환기 캐비티에 붙은 가느다란 막대기 모양의 공기 기둥이다. 양 끝이 열린 관? 이 아니라 한쪽은 압력원, 다른 쪽은 닫힌 캐비티이므로 <strong>1/4 파장 공진</strong>을 만든다. 관 길이가 L이면 파장의 4배가 2L이 되는 주파수, 곧 관 길이의 네 배로 음속을 나눈 주파수에서 공명한다. 공기 중 음속이 초속 약 340미터이므로, 길이 1미터 관은 약 <strong>85헤르츠</strong>, 0.3미터 관은 약 280헤르츠에서 울린다. 짧은 관일수록 공진 주파수가 올라가 측정 대역 밖으로 나간다. 이 공진이 측정하고 싶은 압력 맥동 주파수 근처에 있으면, 그 주파수의 작은 맥동이 관 안에서 몇 배로 증폭되어 변환기에 닿는다. 그래서 도압관 길이를 정할 때는 시험에서 예상되는 맥동 주파수(연소 불안정 1~수 킬로헤르츠, 펌프 맥동 수십~수백 헤르츠)를 먼저 적어 두고, 관 길이로 만든 공진 주파수가 그 근처에 오지 않게 한다.</p>
+        <p>현장에는 이 두 문제를 다루는 도구가 있다. <strong>스너버</strong>(snubber)는 변환기 앞에 끼우는 아주 작은 구멍(가늘거나 다공질 금속)으로, 압력 스파이크로부터 다이어프램을 보호하고 맥동·공진을 깎아 준다. 대신 좁은 목이 응답을 늦추므로, <strong>평균 정압이나 느린 추세</strong>를 재는 곳에만 쓴다. 연소실 압력처럼 수 킬로헤르츠 맥동을 보아야 하는 곳에서는 스너버가 신호를 죽이므로 쓰지 않거나, 쓰더라도 그 주파수 응답을 미리 확인한다. <strong>블리딩</strong>(bleeding, 공기 빼기)은 액체를 재는 도압관에서 가장 흔한 실수를 막는다. 액체 라인에 기포가 한 덩어리 끼면 그 기포가 스펀지처럼 압력 변화를 흡수해 응답이 몇 배로 느려지고, 높은 곳에 고인 기포는 정수 두 차이만큼 오차를 만든다. 그래서 액체 라인은 배관을 변환기 쪽으로 살짝 올려 가며(1:10 정도 구배) 높은 끝에 블리드 밸브를 달아 공기를 뺀다. 반대로 기체 라인에는 응축수가 생길 수 있으므로 낮은 쪽에 드레인(drain) 밸브를 둔다. 시험 전에 블리드 밸브를 잠깐 열어 맑은 액체가 나오는지 보는 것이 기본 절차다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="정압공 버 유무와 도압관 응답 지연 비교 도해. 위 왼쪽은 버 없는 깨끗한 정압공으로 벽면 정압이 그대로 전달되고, 오른쪽은 구멍 가장자리의 버가 작은 충격파와 박리를 만들어 압력이 어긋나는 모습이다. 아래에는 짧은 도압관과 긴 도압관의 계단 입력에 대한 응답 곡선이 그려져 있으며, 긴 관은 늦게 오르고 링잉이 길다">
+  <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">그림 3-1 — 정압공의 버와 도압관의 지연: 작은 것이 압력 신호를 망친다</text>
+  <text x="20" y="40" font-size="9.5" fill="var(--ink-muted)">위: 정압공 모서리의 버(burr) 유무에 따른 국부 유동 · 아래: 긴 도압관이 만드는 응답 지연과 링잉</text>
+
+  <text x="20" y="66" font-size="10" font-weight="700" fill="var(--ink)">ⓐ 정압공: 버 없음(왼쪽) vs 버 있음(오른쪽)</text>
+
+  <text x="36" y="88" font-size="8.6" fill="var(--dg-cool)">흐름 →</text>
+  <line x1="86" y1="96" x2="118" y2="96" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="122,96 114,92 114,100" fill="var(--dg-cool)"/>
+  <text x="160" y="104" font-size="8.6" fill="var(--ink-soft)">버 없음 · 모서리 90°</text>
+  <rect x="28" y="112" width="112" height="52" fill="currentColor" opacity="0.16"/>
+  <rect x="152" y="112" width="118" height="52" fill="currentColor" opacity="0.16"/>
+  <line x1="28" y1="112" x2="140" y2="112" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="152" y1="112" x2="270" y2="112" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="28" y1="164" x2="140" y2="164" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="152" y1="164" x2="270" y2="164" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="140" y1="112" x2="140" y2="164" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="152" y1="112" x2="152" y2="164" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="146" y1="164" x2="146" y2="188" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <rect x="124" y="188" width="44" height="20" rx="3" fill="none" stroke="var(--dg-cool)" stroke-width="1.2"/>
+  <text x="146" y="201" font-size="8" text-anchor="middle" fill="var(--dg-cool)">변환기</text>
+  <text x="176" y="200" font-size="8.4" fill="var(--ink-muted)">정압 그대로</text>
+  <text x="28" y="228" font-size="8.6" fill="var(--ink-soft)">· 버 없음: 흐름이 벽을 매끄럽게 스쳐 정압이 그대로 읽힘</text>
+
+  <text x="302" y="88" font-size="8.6" fill="var(--dg-cool)">흐름 →</text>
+  <line x1="352" y1="96" x2="384" y2="96" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <polygon points="388,96 380,92 380,100" fill="var(--dg-cool)"/>
+  <path d="M 386 104 C 392 96 400 94 404 100" fill="none" stroke="var(--dg-warm)" stroke-width="1.2"/>
+  <line x1="404" y1="100" x2="446" y2="82" stroke="var(--dg-hot)" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <text x="424" y="74" font-size="8.4" fill="var(--dg-hot)">작은 충격파·박리</text>
+  <text x="336" y="108" font-size="8.4" fill="var(--dg-warm)">버(burr)</text>
+  <rect x="294" y="112" width="112" height="52" fill="currentColor" opacity="0.16"/>
+  <rect x="418" y="112" width="118" height="52" fill="currentColor" opacity="0.16"/>
+  <line x1="294" y1="112" x2="406" y2="112" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="418" y1="112" x2="536" y2="112" stroke="currentColor" stroke-width="1.5"/>
+  <polygon points="400,112 407,112 404,99 401,104" fill="var(--dg-warm)"/>
+  <line x1="294" y1="164" x2="406" y2="164" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="418" y1="164" x2="536" y2="164" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="406" y1="112" x2="406" y2="164" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="418" y1="112" x2="418" y2="164" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="412" y1="164" x2="412" y2="188" stroke="var(--dg-hot)" stroke-width="1.4"/>
+  <rect x="390" y="188" width="44" height="20" rx="3" fill="none" stroke="var(--dg-hot)" stroke-width="1.2"/>
+  <text x="412" y="201" font-size="8" text-anchor="middle" fill="var(--dg-hot)">변환기</text>
+  <text x="440" y="200" font-size="8.4" fill="var(--ink-muted)">압력 편향</text>
+  <text x="294" y="228" font-size="8.6" fill="var(--ink-soft)">· 버 있음: 국부 박리·충격파로 정압이 높거나 낮게 어긋남</text>
+
+  <text x="20" y="262" font-size="10" font-weight="700" fill="var(--ink)">ⓑ 도압관 응답: 짧은 관 vs 긴 관 (계단 입력에 대한 응답)</text>
+
+  <line x1="70" y1="283" x2="100" y2="283" stroke="var(--dg-neutral)" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="106" y="286" font-size="8.6" fill="var(--ink-soft)">이상적 계단(점선)</text>
+  <line x1="236" y1="283" x2="266" y2="283" stroke="var(--dg-cool)" stroke-width="1.5"/>
+  <text x="272" y="286" font-size="8.6" fill="var(--dg-cool)">짧은 도압관</text>
+  <line x1="342" y1="283" x2="372" y2="283" stroke="var(--dg-hot)" stroke-width="1.5"/>
+  <text x="378" y="286" font-size="8.6" fill="var(--dg-hot)">긴 도압관(지연+링잉)</text>
+
+  <line x1="70" y1="300" x2="70" y2="430" stroke="currentColor" stroke-width="1.3"/>
+  <line x1="70" y1="430" x2="530" y2="430" stroke="currentColor" stroke-width="1.3"/>
+  <text x="26" y="368" font-size="8.6" fill="var(--ink-soft)">압력</text>
+  <text x="486" y="448" font-size="8.6" fill="var(--ink-soft)">시간 →</text>
+  <text x="112" y="448" font-size="8.4" fill="var(--ink-muted)">입력 순간</text>
+  <path d="M 70 412 H 120 V 322 H 530" fill="none" stroke="var(--dg-neutral)" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <path d="M 70 412 H 120 C 125 412 125 334 134 326 C 140 321 143 330 149 325 C 155 320 158 328 165 324 C 178 321 190 323 210 323 H 530" fill="none" stroke="var(--dg-cool)" stroke-width="1.5"/>
+  <path d="M 70 412 H 120 C 170 412 200 408 240 385 C 285 358 315 335 370 326 C 392 322 402 314 420 315 C 438 316 450 328 470 324 C 490 321 505 323 530 323" fill="none" stroke="var(--dg-hot)" stroke-width="1.5"/>
+
+  <text x="20" y="478" font-size="8.8" fill="var(--ink-soft)">· 1 m 공기 도압관의 1/4 파장 공진은 약 85 Hz — 관이 길수록 공진이 낮아져 측정 대역에 들어온다</text>
+  <text x="20" y="496" font-size="8.8" fill="var(--ink-soft)">· 스너버(snubber)와 좁은 목은 맥동·공진을 깎지만 응답을 늦춘다 — 평균 정압 측정에만 쓴다</text>
+  <text x="20" y="514" font-size="8.8" fill="var(--ink-soft)">· 액체 라인은 높은 곳에서 공기 빼기(블리딩), 기체 라인은 낮은 곳에서 응축수 빼기</text>
+  <text x="20" y="532" font-size="8.8" fill="var(--ink-soft)">· 도압관은 짧게, 안지름은 굵게, 변환기 캐비티(dead volume)는 작게 — 지연은 길이와 부피가 키운다</text>
+</svg>
+          <figcaption>그림 3-1. 위는 정압공 모서리. 왼쪽처럼 버(burr)를 깨끗하게 제거한 날카로운 90도 모서리에서는 벽면 정압이 그대로 변환기로 전해지지만, 오른쪽처럼 구멍 가장자리에 버가 남으면 작은 박리와 경사 충격파가 생겨 압력이 높거나 낮게 어긋난다. 아래는 같은 계단 압력 입력에 대한 짧은 도압관과 긴 도압관의 응답이다. 긴 관은 오르는 데 오래 걸리고, 관 길이로 정해지는 공진 주파수에서 링잉(진동)이 오래 남는다.</figcaption>
+        </figure>
+
+        <h2>4. 무엇을 0으로 둘 것인가 — 절대압·게이지압·차압, 영점과 스팬</h2>
+        <p>변환기를 달기 전에 「이 압력이 무엇에 대한 압력인가」를 정한다. <strong>절대압</strong>(absolute pressure)은 완전 진공을 0으로 둔 압력이고, <strong>게이지압</strong>(gauge pressure)은 그 순간의 대기압을 0으로 둔 압력이며, <strong>차압</strong>(differential pressure)은 두 지점의 압력 차이다. 연소실 압력이나 음속 노즐 상류 정체 압력처럼 「진공 위로 얼마나」가 중요한 곳에는 절대압 변환기를 쓴다. 게이지압 변환기는 대기압이 날마다 수십 헥토파스칼씩 변하므로 오래 두고 보면 0점이 서서히 움직이고, 낮은 절대압(진공조·고도 모사)을 재는 데는 아예 쓸 수 없다. 차압 변환기는 차압식 유량계나 필터 앞뒤 압력 강하처럼 두 점의 차이만 중요할 때 쓴다. 차압 변환기는 두 압력이 함께 오르내리는 <strong>공통 모드</strong>(common mode)를 잘 지워 주지만, 두 압력 자체가 변환기의 허용 정격 압력(라인 압력) 안에 있어야 한다.</p>
+        <p>설치의 기본 도구는 <strong>매니폴드</strong>(manifold, 3밸브 또는 5밸브 블록)다. 차압 변환기에는 차압을 읽는 고압·저압 포트 외에 두 포트를 서로 이어 주는 <strong>이퀄라이즈 밸브</strong>(equalizing valve)가 있고, 게이지압·절대압 변환기에는 대기로 여는 벤트 밸브가 있다. 순서가 안전을 좌우한다 — 밸브를 조작할 때는 반드시 이퀄라이즈(또는 벤트)를 먼저 열어 변환기 양쪽에 같은 압력이 걸리게 한 뒤 고압·저압 밸브를 조작한다. 한쪽만 갑자기 열면 과압이나 압력 충격으로 다이어프램이 상한다.</p>
+        <p><strong>영점 조정(zeroing)</strong>은 변환기가 「0」이라고 읽어야 할 상태를 실제로 만들어 그때의 출력을 0으로 맞추는 일이다. 게이지압 변환기는 밸브를 대기로 열어 두고, 차압 변환기는 이퀄라이즈를 열어 양쪽에 같은 압력을 걸고, 절대압 변환기는 진공을 만들 수 없으니 제조사 영점 계수 또는 교정값으로 맞춘다. 중요한 것은 <strong>운전 온도에서 영점을 잡는 것</strong>이다. 변환기는 온도가 오르면 0점이 조금씩 움직인다(열 영점 드리프트). 차가운 장비에 압력을 걸기 전에 0을 잡고 더운 연소 시험을 하면, 시험이 끝날 무렵 0점이 허용 오차 밖으로 나가 있을 수 있다. 그래서 시험 전 워밍업 뒤에 한 번, 시험 직후 대기 상태에서 다시 한 번 0을 확인해 드리프트를 기록한다.</p>
+        <p><strong>스팬(span)</strong>은 「풀 스케일에서 얼마를 더하면 얼마가 읽히는가」, 곧 감도다. 영점만 맞추는 것으로는 부족하고, 일정한 간격으로 기준 압력을 걸어 직선성과 감도를 확인한다. 가장 믿을 만한 기준기는 <strong>사하중 압력계</strong>(deadweight tester, 死荷重 — 알고 있는 질량의 추를 피스톤에 올려 그 무게가 만드는 정확한 압력을 기준으로 삼는 장치)이고, 작은 압력 범위에는 정밀 디지털 압력계나 수은·물 기둥이 쓰인다. 현장에서는 0점, 25%, 50%, 75%, 100% 스팬을 오르내리며(상승·하강 양방향) 읽어 히스테리시스를 확인하고, 시험 기록에 교정 날짜·기준기 번호·편차를 남긴다. 교정은 보통 분기 또는 연 1회, 그리고 변환기를 떨어뜨리거나 과압을 먹인 뒤에는 즉시 한다.</p>
+
+        <h2>5. DAQ와 앨리어싱 — 샘플링이 만드는 가짜 파동</h2>
+        <p>센서가 아무리 좋아도 <strong>DAQ</strong>(Data Acquisition, 데이터 수집 장치)가 신호를 잘못 찍으면 그래프에는 없던 파동이 나타난다. 가장 흔한 것이 <strong>앨리어싱</strong>(aliasing, 折返 — 높은 주파수의 신호가 낮은 주파수의 가짜 신호로 접혀 보이는 현상)이다. 예를 들어 1킬로헤르츠로 맥동하는 압력을 초당 800번만 찍으면, 그 샘플들은 200헤르츠로 천천히 오르내리는 것처럼 보인다. 진짜 1킬로헤르츠 파동은 사라지고 없던 200헤르츠 파동이 생긴다. 시험 후 그래프에서 「왜 200헤르츠가 나오지?」 하고 고민하게 되는 것이다.</p>
+        <p>막는 방법은 두 가지를 함께 쓰는 것이다. 첫째, <strong>충분히 빠르게 샘플링</strong>한다. 이론적으로는 측정할 가장 빠른 주파수의 두 배(나이퀴스트, Nyquist — 미국 전자공학자 해리 나이퀴스트 Harry Nyquist의 이름에서)면 되지만, 파형의 모양과 피크까지 보려면 <strong>가장 빠른 주파수의 5~10배</strong>로 찍는 것이 실무 기준이다. 1킬로헤르츠 맥동을 보려면 초당 5천~1만 번이다. 둘째, <strong>ADC 앞에 아날로그 저항-축전기(저역 통과) 필터</strong>를 두어, 샘플링 속도의 절반(실제로는 0.4배 안팎)보다 높은 주파수를 먼저 깎아낸다. 디지털 필터는 이미 샘플링된 뒤에 작동하므로, 한 번 접혀 버린 가짜 파동은 절대로 되돌리지 못한다. 요즘 DAQ 카드에는 델타-시그마 ADC의 내장 디지털 필터가 있어 샘플링의 절반 아래를 깔끔하게 잘라 주지만, 그 설정이 켜져 있는지와 컷오프 주파수를 늘 확인한다.</p>
+        <p>현장에서 자주 놓치는 함정이 <strong>멀티플렉서(multiplexer)의 채널 나눠 쓰기</strong>다. 한 장의 DAQ 카드가 여러 채널을 순서대로 돌아가며 재면, 사양서의 총 샘플링 속도를 채널 수로 나눈 것이 채널당 속도다. 초당 1만 번짜리 카드에 채널 8개를 꽂으면 채널당 1,250번뿐이고, 게다가 채널끼리 같은 순간이 아니라 조금씩 다른 시각에 찍힌다. 압력과 추력을 나란히 놓고 상관관계를 보거나 핫와이어 두 채널의 위상차를 보려면, 채널마다 ADC가 따로 있는 <strong>동시 샘플링(simultaneous sampling)</strong> 카드를 쓰고, 케이블 길이 차이까지 맞춘다. 또한 입력 범위(예: ±10볼트)와 분해능(16비트)을 확인한다 — ±10볼트를 16비트로 나누면 최소 눈금이 0.3밀리볼트쯤이므로, 수 밀리볼트짜리 열전대 신호를 증폭 없이 그대로 넣으면 눈금 몇 칸 위에서 읽는 셈이 된다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 압력·온도 신호를 망치는 흔한 원인과 처방 — 증상으로 원인을 좁힌다</caption>
+            <thead>
+              <tr><th scope="col">증상</th><th scope="col">흔한 원인</th><th scope="col">현장 처방</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">압력이 차가울 때와 더울 때 다름</th>
+                <td>열 영점 드리프트, 온도 보상 안 한 변환기</td>
+                <td>운전 온도에서 영점 재확인, 시험 전후 0점 기록, 온도 보상 변환기 사용</td>
+              </tr>
+              <tr>
+                <th scope="row">맥동이 작아 보이거나 위상이 뒤짐</th>
+                <td>긴 도압관의 지연, 기포·응축수, 스너버</td>
+                <td>관을 짧게·굵게, 블리딩, 스너버 제거, 변환기를 정압공 가까이</td>
+              </tr>
+              <tr>
+                <th scope="row">특정 주파수에서 신호가 커짐</th>
+                <td>도압관 1/4 파장 공진, 캐비티 헬름홀츠 공진</td>
+                <td>관 길이 변경, 스너버·감쇠, 변환기 캐비티·어댑터 부피 축소</td>
+              </tr>
+              <tr>
+                <th scope="row">그래프에 없던 느린 파동이 생김</th>
+                <td>앨리어싱(샘플링 부족·필터 없음)</td>
+                <td>샘플링 5~10배, ADC 앞 아날로그 저역 통과 필터, 채널당 속도 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">온도에 50/60 Hz 톱니, 신호가 튐</th>
+                <td>접지 루프, 차폐 한쪽만接地 안 함, 전원선 나란히</td>
+                <td>비접지(절연) 접점, 절연형 DAQ, 차폐는 DAQ 쪽 한 점接地, 트위스트 페어</td>
+              </tr>
+              <tr>
+                <th scope="row">온도가 한쪽으로 천천히 흐름</th>
+                <td>냉접점 위치 오차, 보상도선 종류·극성 불일치</td>
+                <td>등온 단자대, 같은 형식의 보상도선, 극성 표시 확인, CJC 주변 온도 안정</td>
+              </tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>6. 열전대 — K·S·B형을 고르는 법과 냉접점 보상(CJC)</h2>
+        <p>온도를 전압으로 바꾸는 가장 흔한 센서는 <strong>열전대</strong>(thermocouple, 熱電對)다. 3편 4장에서 보았듯이 서로 다른 두 금속을 한쪽 끝에서 붙이면(열접점, hot junction) 두 금속의 다른 끝(냉접점, cold junction)과 온도가 다를 때 <strong>제베크 효과</strong>(Seebeck effect — 독일 물리학자 토마스 제베크 Thomas Johann Seebeck의 이름에서)로 전압이 생긴다. 문제는 이 전압이 절대 온도가 아니라 <strong>두 접점의 온도 차이</strong>에 비례한다는 것이다. 그래서 열전대 표준표(예: K형)는 냉접점이 섭씨 0도일 때를 기준으로 만들어져 있다. 시험실 단자대는 0도가 아니므로, <strong>냉접점 보상</strong>(CJC, Cold Junction Compensation — Cold 차가운, Junction 접점, Compensation 보상)이 필요하다.</p>
+        <p>CJC는 DAQ 단자대 바로 옆에 작은 온도 센서(서미스터나 RTD)를 두어 단자대 온도를 재고, 열전대가 만든 「열접점과 단자대의 차이」 전압에 단자대 온도를 더해 실제 온도를 계산하는 방식이다. 이것이 잘 되려면 모든 열전대 도선이 만나는 단자대가 <strong>등온(isothermal)</strong>이어야 한다 — 단자 하나만 다른 금속·다른 온도에 있으면 그 접점이 또 하나의 열전대가 되어 오차를 만든다. 그래서 DAQ의 CJC 단자 블록은 한 덩어리 구리 블록으로 만들어져 있고, 블록 근처에 뜨거운 장비나 바람을 두지 않는다. CJC 자체 오차는 보통 ±0.5도 안팎이고, 그 오차는 온도 측정값에 그대로 더해진다. 저온 측정(±1도가 중요한 곳)에서는 CJC 오차가 곧 측정 오차이므로 얼음물 기준 접점을 직접 만들어 쓰거나, 교정된 외부 CJC를 쓴다.</p>
+        <p>열전대는 금속 쌍에 따라 형식이 나뉜다. <strong>K형</strong>(크로멜-알루멜, chromel–alumel, 니켈 합금 두 가지)은 값싸고 감도가 좋으며 영하 200도에서 1,260도까지 폭넓게 쓴다 — 시험실의 기본 열전대다. 다만 800~1,100도에서 환원성(산소가 적은) 분위기에 오래 노출되면 크롬이 빠져나가 「녹색 부식(green rot)」으로 보정이 어긋난다. 연소 가스처럼 산소가 부족한 고온에는 <strong>N형</strong>(니크로실-니실, nicrosil–nisil)이나 아래의 귀금속 열전대가 더 안전하다. <strong>S형</strong>(백금-10%로듐 대 백금)과 <strong>R형</strong>(백금-13%로듐 대 백금)은 0~1,600도에서 정확도와 안정성이 뛰어나 고온 연소실·노즐 벽에 쓰지만, 감도가 K형의 1/4 수준(섭씨 1도당 6~10마이크로볼트)이라 증폭기 노이즈에 취약하고 값이 비싸다. <strong>B형</strong>(백금-30%로듐 대 백금-6%로듐)은 1,700도까지 견디며, 상온 부근에서는 두 금속의 전압이 거의 0이라 냉접점 보상 오차에 덜 민감하다 — 대신 600도 아래에서는 감도가 너무 낮으니 고온 전용으로만 쓴다. 로켓 연소실의 탄소질·수소 분위기처럼 백금이 해(害)를 입는 곳에서는 <strong>텅스텐-레늄(W-Re)</strong> 열전대(W5Re 대 W26Re, C형)가 2,300도 부근까지 쓰인다. 대신 산소가 있으면 산화해 부서지고 충격에 약하다.</p>
+        <p>접점 모양도 응답을 바꾼다. <strong>노출형(exposed)</strong>은 두 금속 끝을 직접 용접해 열접점을 만든 것으로 가장 빠르지만(밀리초 단위), 유동·연소 가스에 직접 닿아 오염되고 부식된다. <strong>접지형(grounded)</strong>은 열접점을 금속 보호관(sheath) 끝 벽에 붙여 용접한 것으로 빠르고 튼튼하지만, 보호관이 금속이므로 열접점이 사실상 보호관과 전기적으로 이어져 있다. <strong>비접지형(ungrounded)</strong>은 열접점을 세라믹 절연 속에 넣어 보호관 끝 가까이에 두지만 보호관과 전기적으로 떨어져 있다. 비접지형은 전기적으로 절연되어 접지 루프에 강한 대신, 열이 보호관과 절연층을 지나와야 하므로 응답이 느리다(보통 수십 밀리초에서 수백 밀리초). 열접점 알갱이(bead)가 작을수록 응답이 빠르지만 오래 쓰면 터지기 쉽다.</p>
+
+        <h2>7. 접지 루프 — 조용한 신호에 60헤르츠가 섞이는 이유</h2>
+        <p>열전대 신호는 섭씨 1도에 수십 마이크로볼트, 1볼트의 10만분의 1 수준이다. 이 조용한 신호에 갑자기 한국의 60헤르츠(미국은 50헤르츠) 톱니가 얹히거나, 모터·펌프를 켤 때마다 온도가 수 도씩 튀면 범인은 거의 <strong>접지 루프</strong>(ground loop, 接地 루프 — 전기적으로 이어져야 할 길이 두 군데 이상으로 연결되어 닫힌 고리를 만드는 것)다.</p>
+        <p>어떻게 생기는지 그림으로 따라가 보자. 접지형 열전대를 접지된 금속 배관이나 연소실 벽에 붙이면, 열접점이 금속 벽을 통해 대지로 이어져 있다. 한편 DAQ와 증폭기는 신호선을 기준 전압에 맞추려고 자기 접지를 가지고 있다. 그 결과 「벽 → 대지 → DAQ 접지 → 신호선 → 열전대 → 벽」으로 닫힌 회로가 생긴다. 벽과 DAQ의 접지 전위가 정확히 같다면 별일 없지만, 현장에는 모터·히터·점화 전원에서 흐르는 전류가 대지를 타고 조금씩 전위차를 만든다. 그 전위차가 이 고리를 통해 흘러, 신호선에 노이즈 전압을 얹는다. 이 신호는 실제 온도가 아닌데도 DAQ는 온도로 읽는다.</p>
+        <p>해결은 고리를 <strong>한 군데에서 끊는</strong> 것이다. 첫째, 접점을 <strong>비접지형(절연형, ungrounded/isolated junction)</strong>으로 바꾼다 — 열접점이 보호관·벽과 전기적으로 떨어져 있으므로 벽-대지-신호선 고리가 아예 생기지 않는다. 둘째, 케이블 외피의 <strong>차폐(shield)</strong>는 <strong>DAQ 쪽 한쪽 끝만</strong> 접지한다. 양쪽 끝을 모두 접지하면 차폐 자체가 또 하나의 접지 루프가 된다. 셋째, 신호선은 <strong>트위스트 페어(twisted pair, 두 가닥을 꼬아 서로 반대되는 노이즈를 상쇄하게 한 쌍)</strong>로 배선하고, 모터 전원선·점화 케이블과 나란히 붙여 지나가지 않게 한다(교차할 때는 직각으로). 넷째, DAQ가 채널 간 절연(channel-to-channel isolation)을 지원하면 채널마다 따로 떨어진 접지 기준으로 측정해 고리를 끊는다. 다섯째, 모터·점화 전원은 가능하면 별도 접지(또는 절연 변압기)로 분리한다.</p>
+        <p>주의할 점은, 비접지형이 만능은 아니라는 것이다. 응답이 느려지고, 보호관 끝이 오염·마모로 벽에 닿으면 어느 순간 접지형으로 변해 다시 루프가 생긴다. 또 열전대에 고온을 오래 걸면 절연 세라믹이 전기를 조금 흘려 반쯤 접지된 상태가 되기도 한다. 그래서 시험 전에 측정 채널의 접점-보호관 간 저항(무한대에 가까워야 함)을 확인하고, 시험 중 온도 신호의 60헤르츠 성분을 모니터링해 두는 것이 좋다.</p>
+
+        <h2>8. RTD 2·3·4선식 — 리드 저항을 지우는 법</h2>
+        <p>열전대와 함께 가장 많이 쓰는 온도 센서가 <strong>RTD</strong>(Resistance Temperature Detector, 저항 온도 검출기 — Resistance 저항, Temperature 온도, Detector 검출기)다. 대표는 <strong>백금 저항온도계</strong>(Pt100 — 섭씨 0도에서 저항이 100옴인 백금 소자)로, 온도가 오르면 백금의 전기 저항이 거의 일정한 비율(온도 1도당 약 0.385퍼센트)로 커지는 것을 잰다. 선형성이 좋고 안정적이며 정확도가 높아(±0.1~0.3도 수준) 정밀한 온도 기준·교정용으로 쓰인다. 범위는 영하 200도에서 650도 안팎이고, 열전대보다 상한이 낮고 값이 비싸며 응답이 느리다.</p>
+        <p>문제는 백금 소자의 저항이 작다는 것이다. Pt100의 저항은 100옴인데, 1도 변화가 만드는 저항 변화는 0.385옴뿐이다. 그런데 소자에 연결된 구리 도선의 저항이 가는 케이블에서 1미터에 0.05~0.1옴쯤 된다. 10미터 짜리 2선식 배선이면 왕복 20미터에 1~2옴이 되어, 이 리드 저항이 소자 저항에 그대로 더해진다. 0.2옴이면 약 0.5도, 1옴이면 2.6도의 오차다. 게다가 도선의 구리는 온도가 오르면 저항이 커지므로 오차가 비선형으로 움직인다. 그래서 PT100의 배선은 <strong>2선식·3선식·4선식</strong>으로 나뉘고, 정밀도에 따라 방식을 고른다.</p>
+        <p><strong>2선식</strong>은 전류를 흘리는 선과 전압을 읽는 선이 같은 두 가닥이다. 리드 저항이 그대로 측정값에 들어가므로, 배선이 아주 짧거나(수십 센티미터 이내) 오차가 커도 되는 감시용이 아니면 쓰지 않는다. <strong>3선식</strong>은 한쪽에 두 가닥, 다른 쪽에 한 가닥을 보내 계측기가 두 리드 저항이 같다고 가정하고 한쪽을 빼 주는 방식이다. 배선 두 가닥이 같은 상자 안에 들어 있어 온도가 비슷하면 오차가 대부분 지워지므로, 산업 현장에서 가장 흔히 쓴다. <strong>4선식(켈빈 배선, Kelvin connection — 영국 물리학자 윌리엄 톰슨 William Thomson, 켈빈 경의 이름에서)</strong>은 전류를 흘리는 두 가닥과 전압을 재는 두 가닥을 완전히 나눈다. 전압을 읽는 회로는 입력 저항이 아주 커서 전류가 거의 흐르지 않으므로, 전압선에는 저항에 의한 전압 강하가 거의 생기지 않는다. 따라서 리드 저항이 측정값에서 원리적으로 사라진다. 정밀 계측기와 저온·교정용 측정에는 4선식을 쓴다.</p>
+        <p>또 하나의 함정은 <strong>자기 가열(self-heating)</strong>이다. RTD는 온도를 재려고 일부러 전류를 흘려야 하고, 그 전류가 소자를 조금 덥힌다. Pt100에 1밀리암페어를 흘리면 소자에서 0.1밀리와트쯤이 열로 바뀌고, 이는 정지한 공기 속에서 0.05도 안팎의 온도 상승을 만든다. 전류를 5밀리암페어로 올리면 자기 가열이 25배가 되어 오차가 1도 이상 된다. 그래서 여기 전류는 1밀리암페어 안팎으로 작게 유지하고, 짧게 펄스로 흘려 측정하는 계측기도 있다. 소자가 벽에 잘 붙어 열을 잘 빼 주면 자기 가열은 줄지만, 벽의 온도가 달라지지 않게 여기 전류를 정해진 값으로 지켜야 한다. 배선은 열전대와 마찬가지로 트위스트·차폐를 쓰고, 가는 여기 전류가 노이즈에 묻히지 않게 DAQ의 입력 범위와 필터를 맞춘다.</p>
+
+        <h2>9. 표면 열전대와 가돈 열유속 게이지 — 벽이 받는 열을 재다</h2>
+        <p>엔진 노즐 벽이나 풍동 모델 표면의 온도는 보통 열전대를 표면에 붙이거나 매립해서 잰다. 그런데 표면 온도 측정은 내부 온도보다 훨씬 까다롭다. <strong>핀 효과(fin effect)</strong> — 열전대 도선이 표면에서 열을 밖으로 실어 나가 그 자리 온도를 낮추는 것, 접착제 두께가 만드는 <strong>접촉 저항</strong>, 복사에 의한 열 손실, 그리고 고온 유동에서 열접점이 직접 가스를 보며 달궈지는 <strong>회복 온도</strong> 문제가 겹친다. 그래서 초음속·충격파 풍동처럼 밀리초 이하로 급변하는 표면 온도에는 <strong>매립형 동축 열전대</strong>(coaxial surface thermocouple, 同軸 表面 熱電對)를 쓴다. 가운데에 가는 심선(예: 백금), 바깥에 원통 보호관(예: 백금-로듐 합금), 사이에 얇은 세라믹 절연을 넣은 동축 구조로, 끝을 벽면과 정확히 같은 높이로 갈아(polish flush) 끼워 넣는다. 심선과 보호관의 접점이 벽면 바로 그 자리에 있으므로 응답이 수 마이크로초에서 밀리초 수준으로 빠르고, 벽면을 흐트러뜨리지 않는다. 다만 벽면과 정확히 같은 높이로 맞추기 어렵고, 공구·열팽창으로 틈이 생기면 오차가 난다.</p>
+        <p>온도가 아니라 <strong>열유속</strong>(heat flux, 熱流束 — 단위 면적을 지나 단위 시간에 흐르는 열의 양)을 직접 재는 센서가 <strong>가돈 게이지</strong>(Gardon gauge — 미국 연구자 로버트 가돈 Robert Gardon이 1950년대에 고안)다. 얇은 원판 모양의 <strong>콘스탄탄</strong>(constantan, 구리-니켈 합금) 호일의 가장자리를 수냉식 구리 몸체에 단단히 붙이고, 호일 원판이 유동에 닿게 한다. 호일 중심에 열이 쏟아지면 중심이 가장자리보다 뜨거워지고, 호일 양 끝(중심과 가장자리)에 붙인 가는 구리 도선 사이에 그 온도 차에 비례하는 전압이 생긴다. 전압은 호일을 지나는 열유속에 거의 비례한다. 반응이 빠르고(밀리초 수준) 값이 싸며, 연소실 벽·노즐·충격파 상호작용·복사 가열 시험에 널리 쓴다.</p>
+        <p>가돈 게이지는 <strong>수냉(水冷)</strong>이 생명이다. 호일이 열을 받으면 가장자리의 구리 몸체가 그 열을 물에 넘겨야 호일 온도가 견딜 수 있고 신호가 0점으로 돌아온다. 그래서 냉각수 공급·회수 호스를 게이지 몸체의 지정된 입구와 출구에 바르게 연결하고, 시험 전에 <strong>유량을 눈으로 확인</strong>하며, 가능하면 유량 스위치(flow switch)를 인터록에 연결해 물이 끊기면 점화·가열이 멈추게 한다. 물에 기포가 끼거나 녹이 섞이면 냉각이 불균형해져 영점이 흔들리므로, 시험 전에 물을 잠시 흘려 기포를 빼고 깨끗한 물(가능하면 탈이온수)을 쓴다. 수냉 호스를 게이지에 꺾이거나 당기지 않게 고정하는 것도 잊지 않는다.</p>
+        <p>게이지가 읽는 값은 <strong>복사와 대류가 섞인 총열유속</strong>이다. 화염·백열 가스에서 오는 복사와 뜨거운 가스가 표면에 부딪혀 넘기는 대류가 함께 호일에 들어온다. 게이지는 표면에 검은 흡수 코팅을 해 복사도 거의 다 흡수하게 만들지만, 시험할 벽면의 방사율(emissivity, 放射率)이나 온도가 게이지와 다르면 그 차이를 보정해야 한다. 보통은 게이지 옆에 표면 온도(동축 열전대·이색 고온계)를 함께 재서, 측정한 표면 온도와 방사율로 복사 몫을 계산해 빼거나, 방사율이 다른 두 게이지(검은 코팅·반사 코팅)를 나란히 두어 복사와 대류를 나눈다. 교정은 흑체 복사로 한다 — 알고 있는 온도의 흑체 공동이 내는 복사 열유속(슈테판-볼츠만 법칙)을 기준으로 게이지 출력을 맞추고, 교정 상수를 기록한다. 시험 전에 게이지 표면이 오염(그을음·기름)되지 않았는지도 확인한다 — 그을음은 흡수율을 바꾸는 동시에 열 저항층을 얹어 응답을 늦춘다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 530" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="열전대 접지 루프와 절연 접점, RTD 2선식과 4선식 배선 비교 도해. 왼쪽은 접지형 열전대가 금속 벽에 닿아 대지와 DAQ를 통해 닫힌 고리를 만들고, 오른쪽은 절연 접점과 한쪽만 접지한 차폐로 고리를 끊는다. 아래에는 2선식 RTD에 리드 저항이 더해지는 모습과, 전류선과 전압선을 나눈 4선식이 그려져 있다">
+  <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">그림 3-2 — 접지 루프 vs 절연 접점, 그리고 RTD 2선식 vs 4선식</text>
+  <text x="20" y="40" font-size="9.5" fill="var(--ink-muted)">위: 접지형 열전대가 만드는 닫힌 고리와 절연형 해법 · 아래: 리드 저항을 지우는 4선식(켈빈) 배선</text>
+
+  <text x="20" y="66" font-size="10" font-weight="700" fill="var(--ink)">ⓐ 열전대 접지: 접지형(왼쪽) vs 절연형(오른쪽)</text>
+
+  <text x="38" y="158" font-size="9" font-weight="700" fill="var(--dg-hot)">접지 루프</text>
+  <rect x="150" y="82" width="100" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="200" y="102" font-size="8.4" text-anchor="middle" fill="var(--ink-soft)">DAQ(접지)</text>
+  <line x1="104" y1="206" x2="104" y2="114" stroke="var(--dg-hot)" stroke-width="1.4"/>
+  <line x1="116" y1="206" x2="116" y2="114" stroke="var(--dg-hot)" stroke-width="1.4"/>
+  <circle cx="110" cy="206" r="4" fill="var(--dg-hot)"/>
+  <rect x="50" y="210" width="120" height="26" fill="currentColor" opacity="0.18"/>
+  <line x1="50" y1="210" x2="170" y2="210" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="50" y1="236" x2="170" y2="236" stroke="currentColor" stroke-width="1.5"/>
+  <text x="110" y="227" font-size="8.4" text-anchor="middle" fill="var(--ink-soft)">접지된 금속 벽</text>
+  <text x="126" y="168" font-size="8.4" fill="var(--dg-hot)">노이즈 혼입</text>
+  <line x1="60" y1="236" x2="60" y2="248" stroke="var(--dg-hot)" stroke-width="1.3"/>
+  <line x1="50" y1="248" x2="70" y2="248" stroke="var(--dg-hot)" stroke-width="1.3"/>
+  <line x1="54" y1="253" x2="66" y2="253" stroke="var(--dg-hot)" stroke-width="1.3"/>
+  <line x1="200" y1="114" x2="200" y2="126" stroke="var(--dg-hot)" stroke-width="1.3"/>
+  <line x1="190" y1="126" x2="210" y2="126" stroke="var(--dg-hot)" stroke-width="1.3"/>
+  <line x1="194" y1="131" x2="206" y2="131" stroke="var(--dg-hot)" stroke-width="1.3"/>
+  <line x1="60" y1="253" x2="60" y2="264" stroke="var(--dg-hot)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="60" y1="264" x2="200" y2="264" stroke="var(--dg-hot)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="200" y1="264" x2="200" y2="136" stroke="var(--dg-hot)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="118" y="278" font-size="8.4" fill="var(--dg-hot)">대지를 타고 흐르는 루프 전류</text>
+
+  <text x="280" y="146" font-size="9" font-weight="700" fill="var(--dg-green)">절연 · 고리 끊김</text>
+  <rect x="330" y="82" width="150" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="405" y="102" font-size="8.4" text-anchor="middle" fill="var(--ink-soft)">절연형 DAQ/증폭기</text>
+  <rect x="344" y="114" width="36" height="80" fill="none" stroke="var(--dg-green)" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="356" y1="194" x2="356" y2="116" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <line x1="368" y1="194" x2="368" y2="116" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <line x1="344" y1="160" x2="332" y2="160" stroke="var(--dg-green)" stroke-width="1.2"/>
+  <line x1="326" y1="166" x2="338" y2="166" stroke="var(--dg-green)" stroke-width="1.2"/>
+  <line x1="329" y1="171" x2="335" y2="171" stroke="var(--dg-green)" stroke-width="1.2"/>
+  <circle cx="362" cy="200" r="4" fill="var(--dg-cool)"/>
+  <rect x="346" y="204" width="32" height="6" fill="var(--dg-green)" opacity="0.45"/>
+  <text x="384" y="200" font-size="8.4" fill="var(--dg-green)">절연(비접지)</text>
+  <text x="384" y="148" font-size="8.4" fill="var(--dg-green)">차폐는 한쪽만</text>
+  <text x="384" y="160" font-size="8.4" fill="var(--dg-green)">접지</text>
+  <rect x="310" y="210" width="120" height="26" fill="currentColor" opacity="0.18"/>
+  <line x1="310" y1="210" x2="430" y2="210" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="310" y1="236" x2="430" y2="236" stroke="currentColor" stroke-width="1.5"/>
+  <text x="370" y="227" font-size="8.4" text-anchor="middle" fill="var(--ink-soft)">접지된 금속 벽</text>
+  <line x1="420" y1="236" x2="420" y2="248" stroke="currentColor" stroke-width="1.3"/>
+  <line x1="410" y1="248" x2="430" y2="248" stroke="currentColor" stroke-width="1.3"/>
+  <line x1="414" y1="253" x2="426" y2="253" stroke="currentColor" stroke-width="1.3"/>
+  <text x="296" y="278" font-size="8.4" fill="var(--ink-muted)">벽이 접지돼 있어도 접점이 떨어져 루프가 없다 — 응답은 조금 느리다</text>
+
+  <text x="20" y="298" font-size="8.8" fill="var(--ink-soft)">· 접지형: 벽–대지–DAQ–신호선으로 닫힌 고리 → 50/60 Hz·모터 노이즈가 신호에 더해진다</text>
+
+  <text x="20" y="332" font-size="10" font-weight="700" fill="var(--ink)">ⓑ RTD 배선: 2선식(리드 저항이 더해짐) vs 4선식(전류선·전압선 분리)</text>
+
+  <text x="88" y="364" font-size="8.4" fill="var(--ink-soft)">RTD 소자</text>
+  <rect x="88" y="372" width="52" height="32" rx="3" fill="var(--dg-cool)" opacity="0.25"/>
+  <rect x="88" y="372" width="52" height="32" rx="3" fill="none" stroke="var(--dg-cool)" stroke-width="1.2"/>
+  <text x="114" y="392" font-size="8.2" text-anchor="middle" fill="var(--dg-cool)">Pt100</text>
+  <line x1="140" y1="380" x2="196" y2="380" stroke="var(--dg-hot)" stroke-width="1.4"/>
+  <line x1="140" y1="396" x2="196" y2="396" stroke="var(--dg-hot)" stroke-width="1.4"/>
+  <text x="146" y="371" font-size="8.2" fill="var(--dg-hot)">리드 저항</text>
+  <rect x="196" y="360" width="72" height="56" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="232" y="392" font-size="8.4" text-anchor="middle" fill="var(--ink-soft)">계측기</text>
+  <text x="88" y="424" font-size="8.4" fill="var(--dg-hot)">2선: 리드 저항이 그대로 더해짐</text>
+
+  <rect x="310" y="372" width="52" height="32" rx="3" fill="var(--dg-green)" opacity="0.25"/>
+  <rect x="310" y="372" width="52" height="32" rx="3" fill="none" stroke="var(--dg-green)" stroke-width="1.2"/>
+  <text x="336" y="392" font-size="8.2" text-anchor="middle" fill="var(--dg-green)">Pt100</text>
+  <line x1="362" y1="376" x2="440" y2="376" stroke="var(--dg-hot)" stroke-width="1.4"/>
+  <line x1="362" y1="384" x2="440" y2="384" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <line x1="362" y1="392" x2="440" y2="392" stroke="var(--dg-cool)" stroke-width="1.4"/>
+  <line x1="362" y1="400" x2="440" y2="400" stroke="var(--dg-hot)" stroke-width="1.4"/>
+  <text x="372" y="370" font-size="8.2" fill="var(--dg-hot)">전류 I</text>
+  <text x="372" y="414" font-size="8.2" fill="var(--dg-cool)">전압 V</text>
+  <rect x="440" y="360" width="90" height="56" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="485" y="392" font-size="8.4" text-anchor="middle" fill="var(--ink-soft)">계측기</text>
+  <text x="310" y="432" font-size="8.4" fill="var(--dg-green)">4선(켈빈): 전압선에 전류 거의 0</text>
+
+  <text x="20" y="452" font-size="8.8" fill="var(--ink-soft)">· 2선식: 가는 구리선 0.2 Ω만 더해도 Pt100에서 약 0.5 °C 오차 — 케이블이 길수록 커진다</text>
+  <text x="20" y="470" font-size="8.8" fill="var(--ink-soft)">· 3선식: 양쪽 리드 저항이 같다고 보고 하나를 빼 준다 — 현장 대부분에 충분</text>
+  <text x="20" y="488" font-size="8.8" fill="var(--ink-soft)">· 4선식: 전류를 흘리는 선과 전압을 읽는 선을 나눠 리드 저항을 원리적으로 지운다</text>
+  <text x="20" y="506" font-size="8.8" fill="var(--ink-soft)">· 자기 가열(self-heating): 여기 전류를 작게(1 mA 안팎) — 소자에 열이 쌓이면 높게 읽힌다</text>
+</svg>
+          <figcaption>그림 3-2. 위는 열전대의 접지. 왼쪽처럼 접지형 열전대를 접지된 금속 벽에 붙이고 DAQ도 접지돼 있으면 벽–대지–DAQ–신호선으로 닫힌 고리가 생겨 노이즈가 신호에 더해진다. 오른쪽처럼 접점을 절연하고 차폐를 한쪽(DAQ 쪽)만 접지하면 고리가 끊긴다. 아래는 RTD 배선으로, 2선식은 리드 저항이 소자 저항에 그대로 더해지지만 4선식은 전류를 흘리는 선과 전압을 읽는 선을 나눠 리드 저항을 원리적으로 지운다.</figcaption>
+        </figure>
+
+        <h2>10. 핫와이어 — 얇은 선 하나를 살려 세우는 법</h2>
+        <p>3편 4장에서 <strong>핫와이어</strong>(hot wire)로 난류를 들었다면, 여기서는 그것을 시험실에 세운다. <strong>HWA</strong>(Hot-Wire Anemometer, 열선 유속계) 또는 <strong>CTA</strong>(Constant Temperature Anemometer, 정온도 열선 유속계 — Constant 일정한, Temperature 온도, Anemometer 유속계)는 지름 2.5~5마이크로미터, 길이 1~2밀리미터의 아주 가는 <strong>텅스텐</strong>(tungsten) 선(또는 백금 도금 텅스텐·백금 선)을 공기 흐름에 대고 전기로 가열한다. 흐름이 빠를수록 선에서 열을 더 많이 가져가므로, 선의 온도를 일정하게 유지하려고 넣어 주는 전력(전압)을 읽으면 속도를 알 수 있다. CTA는 브리지 회로로 선의 저항(곧 온도)을 일정하게 유지하며 그때 필요한 전압을 출력한다.</p>
+        <p>가장 중요한 설정값이 <strong>과열비</strong>(overheat ratio)다. 과열비는 선을 가열했을 때의 저항을 차가울 때 저항으로 나눈 값(또는 그에 상응하는 온도 상승폭)으로, 보통 <strong>1.5~1.8</strong>로 맞춘다. 예를 들어 1.8이면 선 온도가 주위 공기보다 200도 안팎 높게 유지된다. 과열비가 너무 낮으면 신호(전압)가 작아 노이즈에 묻히고, 무엇보다 <strong>유동 온도 변화가 속도 신호로 둔갑</strong>한다 — 같은 속도라도 공기가 차가워지면 선에서 빼앗기는 열이 늘어 출력이 달라지기 때문이다. 반대로 과열비가 너무 높으면 선이 약해지고, 산화·오염이 빨라지며, 조금만 과전류가 흘러도 선이 녹아 끊어진다. 고온 풍동이나 오염된 유동(연소 가스·먼지)에서는 1.5 안팎으로 낮추고, 깨끗한 상온 풍동에서는 1.8 안팎까지 올려 감도를 얻는다.</p>
+        <p>선은 사람 머리카락의 1/20 굵기다. 취급 규칙을 어기면 금방 끊어진다. 핀셋으로 잡지 말고(오일·정전기), 선을 만지지 않으며, 프로브를 보관 상자에 넣어 옮긴다. 선은 납땜이 안 되므로 프로브 끝의 두 가느다란 바늘(prong)에 <strong>스폿 용접</strong>(spot welding, 전기 방전으로 순간적으로 붙이는 것)으로 단다. 용접할 때는 충전식 축전기 방전 장치를 쓰고, 방전 에너지를 너무 크게 하면 선이 녹아 없어지므로 예비 선으로 먼저 연습한다. 선은 열팽창과 공기력으로 늘어지므로, 양 끝 간격(보통 1~2밀리미터)과 장력을 맞춘다. 시험 전후에 선의 <strong>차가운 저항</strong>을 재어 기록한다 — 저항이 몇 퍼센트 이상 달라졌으면 오염·변형·손상된 것이므로 교정값을 믿지 않는다. 프로브를 흐름에 넣을 때는 선이 흐름에 <strong>수직</strong>이 되게 하고, 지지대(prong)가 만드는 교란과 <strong>프로브 간섭</strong>을 피한다. 초음속에서는 지지대 앞에 작은 충격파가 서서 선에 닿는 유동을 바꾸므로, 가능하면 선을 지지대보다 흐름 위쪽(상류)에 두고 프로브를 가늘게 만든다. 역류가 생기는 곳이나 충격파가 프로브를 때리는 자리에서는 핫와이어를 쓰지 않는다.</p>
+        <p>핫와이어는 「전압 → 속도」 관계를 이론으로 바로 계산하지 않고 <strong>교정</strong>한다. 풍동의 속도를 여러 단계로 바꾸며(예: 5~50미터 매초, 8~12점) 각 점에서 기준 유속계(피토 정압관, 2장의 음속 노즐, 또는 풍동 자체 교정값)로 잰 속도와 핫와이어 출력을 짝지어 곡선을 맞춘다. 이때 쓰는 것이 <strong>킹의 법칙</strong>(King's law — 영국 물리학자 루이스 킹 Louis V. King이 1914년에 제안한 열손실-유속 관계)이다. 말로 풀면, 선에서 빼앗기는 열(가열 전력)은 유속의 거듭제곱(아음속에서 보통 0.5제곱)에 비례한다는 것, 곧 「전압의 제곱」이 「속도의 0.5제곱」에 직선으로 맞춰진다는 것이다. 실제 현장에서는 로그-로그 그래프에서 직선으로 맞추거나 4차 다항식으로 맞추어 계수 A·B·n을 구하고, 그 계수를 DAQ에 넣어 실시간으로 속도를 계산한다. 곡선이 잘 맞는지(결정계수·잔차)를 보고, 교정 전후에 같은 점을 다시 재어 <strong>드리프트</strong>가 허용 범위 안인지 확인한다.</p>
+        <p>마지막 함정은 <strong>유동 온도 변화</strong>다. 핫와이어 출력은 속도뿐 아니라 선과 유동의 온도 차이에도 달려 있다. 고온 풍동(정체 온도가 수백 도)이나 핫샷·충격파 풍동처럼 시험 중 온도가 급변하는 곳에서는, 같은 속도라도 온도가 오르면 출력이 달라진다. 그래서 핫와이어와 함께 <strong>전온도(total temperature)</strong>를 재고, 온도 변화분을 보정해 속도를 계산한다. 고온에서는 선 재료(텅스텐)가 산화·승화로 서서히 가늘어져 교정이 밀리므로, 시험 전후 저항 확인과 짧은 시험 시간(핫샷)이 필수다. 액체(물)에는 선 대신 가열된 얇은 필름(hot-film)을 쓰며, 과열비는 공기에서보다 훨씬 낮게(1.05~1.2) 잡는다 — 물이 열을 훨씬 잘 빼앗기 때문이다.</p>
+
+        <h2>11. 그림 3-1 읽기 — 버와 도압관이 신호를 바꾸는 방법</h2>
+        <p>그림 3-1의 위쪽 ⓐ를 보자. 왼쪽은 구멍 가장자리가 90도로 날카롭고 버가 없는 정압공이다. 흐름이 벽을 매끄럽게 스치며 지나가고, 구멍 입구에는 아무 교란도 없으므로 구멍 안의 압력은 벽면 정압 그대로다. 오른쪽은 같은 구멍에 상류 쪽 가장자리에 작은 버가 남아 있다. 흐름이 이 버에 부딪혀 작은 충격파(점선)와 박리 소용돌이(주황색 곡선)를 만들고, 그 교란이 구멍 입구의 압력을 실제 벽면 정압과 다르게 만든다. 그래서 구멍을 뚫은 뒤에는 반드시 버를 제거하고, 시험 전에 압축공기로 뚫려 있는지 확인한다.</p>
+        <p>아래쪽 ⓑ는 도압관의 응답이다. 점선은 압력이 계단처럼 확 오르는 이상적인 입력이고, 파란 실선은 짧은 도압관, 빨간 실선은 긴 도압관의 응답이다. 짧은 관은 입력 직후 빠르게 올라가 작은 링잉만 남기고 정착하지만, 긴 관은 천천히 기어 올라가고 늦게 정착하며, 관 길이로 정해지는 공진 주파수에서 링잉이 오래 이어진다. 1미터 공기 관에서 그 공진은 약 85헤르츠이므로, 만약 시험에서 80~90헤르츠의 압력 맥동을 보고 싶었다면 도압관이 그 맥동을 몇 배로 부풀려 보여 줄 수 있다. 관을 짧게 줄이면 공진 주파수가 200~300헤르츠 이상으로 올라가 측정 대역 밖으로 나간다.</p>
+
+        <h2>12. 그림 3-2 읽기 — 고리를 끊고, 리드 저항을 지운다</h2>
+        <p>그림 3-2의 위쪽 ⓐ 왼쪽을 보자. 접지형 열전대의 열접점이 접지된 금속 벽에 닿아 있고, DAQ도 접지되어 있다. 벽의 접지선과 DAQ의 접지선이 대지에서 이어지고, 신호선이 열전대와 DAQ를 잇고 있어 「벽 → 대지 → DAQ → 신호선 → 벽」으로 닫힌 고리가 된다. 대지를 타고 흐르는 전류(점선)가 이 고리를 지나며 신호선에 노이즈 전압을 얹는다. 오른쪽은 열접점을 녹색 절연층 위에 두어 벽과 전기적으로 떼어 낸 경우다. 접점이 벽과 이어지지 않으므로 고리가 끊기고, 차폐도 DAQ 쪽 한 군데에서만 접지해 차폐 자체가 고리를 만들지 않는다.</p>
+        <p>아래쪽 ⓑ는 RTD 배선이다. 왼쪽 2선식에서는 전류가 흐르는 선(주황색)의 리드 저항이 소자 저항에 그대로 더해진다. 오른쪽 4선식에서는 바깥의 두 전류선(주황색)으로 전류를 흘려보내고, 안쪽의 두 전압선(파란색)으로 전압만 읽는다. 전압을 읽는 회로에는 전류가 거의 흐르지 않으므로 리드 저항에 의한 전압 강하가 생기지 않고, 계측기는 순수하게 Pt100 소자 양단의 전압만 본다. 리드 저항이 얼마가 되든 측정값이 변하지 않는 것이다.</p>
+
+        <div class="callout">
+          <strong>현장 세팅 체크리스트 — 시험 전 10분</strong>
+          <br>· 정압공: 0.5~1.0 mm, 수직 90°, 버 제거·리머 다듬기, 압축공기로 뚫림 확인, 반대편 탭과 값 비교
+          <br>· 도압관: 1 m 이내·굵게·짧게, 말아 묶지 않기, 액체는 높은 곳 블리딩·기체는 낮은 곳 드레인, 스너버는 평균압에만
+          <br>· 교정: 운전 온도에서 영점, 시험 전후 0점 기록, 25·50·75·100% 스팬 상승·하강 확인, 매니폴드 이퀄라이즈 먼저
+          <br>· DAQ: 최고 주파수의 5~10배 샘플링, ADC 앞 아날로그 저역 통과 필터, 멀티플렉서 채널당 속도·동시 샘플링 확인
+          <br>· 열전대: 형식(K·S·B·W-Re)과 온도 범위 확인, 등온 단자대·CJC, 같은 형식 보상도선·극성, 접지형이면 절연형으로 교체 검토
+          <br>· 배선: 트위스트 페어, 차폐는 DAQ 쪽 한 점 접지, 모터·점화 전원선과 이격, 채널 간 절연 확인
+          <br>· RTD: Pt100은 3선식 이상(정밀 측정은 4선식), 여기 전류 1 mA 안팎, 자기 가열 확인
+          <br>· 표면 온도·열유속: 동축 열전대는 벽면과 같은 높이로 연마, 가돈 게이지는 냉각수 유량·기포 확인, 유량 스위치 인터록, 교정 상수·오염 확인
+          <br>· 핫와이어: 과열비 1.5~1.8(고온·오염 유동은 낮게), 선 차가운 저항 시험 전후 기록, 스폿 용접 후 장력·수직 확인, 8~12점 교정과 전온도 보정
+        </div>
+
+        <h2>13. 정리 — 센서가 벽에서 DAQ까지 걷는 길</h2>
+        <p>이 장을 관통하는 생각은 하나다. 압력과 온도 신호의 정확도는 변환기의 사양서가 아니라 <strong>벽에서 DAQ까지의 길</strong>이 정한다. 정압공의 0.1밀리미터 버, 1미터 도압관의 85헤르츠 공진, 2선식 RTD의 0.2옴 리드 저항, 접지형 열전대의 닫힌 고리 — 하나하나 작아 보이지만 쌓이면 시험 전체를 의심하게 만든다. 그래서 시험 전 10분의 점검이 시험 후 일주일의 그래프 해석을 구한다.</p>
+        <p>1장의 배관, 2장의 유량계, 3장의 압력·온도·열유속·핫와이어가 시험실의 「손발」을 만들었다면, 다음 4장은 시험부의 투명한 공기와 불꽃을 <strong>빛으로 보고(슐리렌·섀도우그래프·BOS·PIV)</strong>, <strong>레이저로 분자를 읽는(TDLAS·라만)</strong> 광학 계측을 현장에 세운다. 광학은 렌즈·거울·창문의 정렬과 진동, 레이저 안전이 목숨을 좌우하는 분야인 만큼, 다음 장은 「무엇을 보는가」보다 「어떻게 정렬하고 지키는가」에 무게를 둔다.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="sup1-ch02.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 1 · 2장. 유량 계측과 제어 — 오리피스에서 초임계 유체까지</span>
+        </a>
+        <a class="next" href="sup1-ch04.html">
+          <span class="k">다음 글</span>
+          <span class="t">별책 1 · 4장. 광학·레이저 계측 현장 세팅 — 슐리렌에서 TDLAS·라만까지</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#sup1-outline">별책 1 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#outline">1편 목차</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
