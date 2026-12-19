@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3편 4장. 온도·열유속·난류를 재는 법 — 열전대 · 적외선 · 박막 센서 · 핫와이어 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="서로 다른 두 금속 끝을 붙이면 온도 차만으로 전압이 생긴다 — 제베크 효과와 열전대. 백금 저항온도계와 적외선 열화상, 초음속에서 본래 온도를 직접 잴 수 없는 이유, 벽으로 쏟아지는 열을 재는 박막·동축·가돈 열유속 게이지, 그리고 머리카락보다 가는 선으로 난류를 듣는 핫 와이어까지.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p3-ch04.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="3편 4장. 온도·열유속·난류를 재는 법 — 열전대 · 적외선 · 박막 센서 · 핫와이어">
+<meta property="og:description" content="서로 다른 두 금속의 이음매가 만드는 작은 전압, 저항으로 읽는 온도, 만지지 않고 찍는 적외선, 벽으로 꽂히는 열의 양, 그리고 머리카락보다 가는 선으로 듣는 난류까지.">
+<meta property="og:url" content="https://sangwookjin.github.io/p3-ch04.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/thermocouple-type-k.jpg">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:section" content="3편 PART 2 · 유동 계측 — 보이지 않는 흐름을 재고 찍는다">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "3편 4장. 온도·열유속·난류를 재는 법 — 열전대 · 적외선 · 박막 센서 · 핫와이어",
+  "description": "서로 다른 두 금속 끝을 붙이면 온도 차만으로 전압이 생긴다 — 제베크 효과와 열전대. 백금 저항온도계와 적외선 열화상, 초음속에서 본래 온도를 직접 잴 수 없는 이유, 벽으로 쏟아지는 열을 재는 박막·동축·가돈 열유속 게이지, 그리고 머리카락보다 가는 선으로 난류를 듣는 핫 와이어까지.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "url": "https://sangwookjin.github.io/p3-ch04.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p3-ch04.html",
+  "image": "https://sangwookjin.github.io/assets/img/thermocouple-type-k.jpg",
+  "articleSection": "3편 PART 2 · 유동 계측 — 보이지 않는 흐름을 재고 찍는다",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "오감으로 느끼는 열·유체 이야기", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#outline">목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">3편 · 바람을 재는 기술과 계수</p>
+        <span class="chip">3편 4장 · PART 2</span>
+        <h1>온도·열유속·난류를 재는 법 — 열전대 · 적외선 · 박막 센서 · 핫와이어</h1>
+        <div class="article-meta">
+          <span>2026. 12. 18.</span>
+          <span>약 14분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">3편 2장에서 회복 온도가 층류에서 85%, 난류에서 90%라고 했다. 그 숫자를 재다 보면 금세 벽에 부딪힌다. 온도계를 흐름 속에 세우는 순간 공기가 멈춰 서서 총온도를 재고, 벽 표면은 수 밀리초 만에 수백 도를 오르내리며, 난류는 1초에 수만 번 속도를 바꾼다. 4장에서는 이 빠르고 뜨거운 세계의 온도·열유속·난류를 재는 도구 — 열전대, 백금 저항온도계, 적외선, 박막 열유속 게이지, 핫 와이어 — 를 차례로 만난다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 온도계는 무엇을 재고 있는가 — 압력보다 까다로운 온도 계측</h2>
+        <p>압력은 구멍에 공기가 밀려들어 오는 힘으로 쟀다. 온도는 그렇게 단순하지 않다. 온도계는 무언가와 열을 주고받아야 숫자를 바꾸기 때문에, 재는 행위 자체가 온도계 주변의 열 흐름을 바꿔 버린다. 흐름 속에 온도계를 세우면 공기가 그 앞에서 멈춰 서며 깎아 놓은 열까지 받아먹는다. 그래서 온도 계측에는 늘 세 가지 질문이 따라붙는다. 무엇의 온도인가, 얼마나 빨리 변하는가, 그리고 열이 어디로 새는가.</p>
+        <p>2편 9장과 3편 2장에서 온도의 두 얼굴을 만났다. 흐름과 함께 달리는 공기 알갱이가 스스로 가진 온도가 <strong>본래 온도(정온도)</strong>이고, 그 공기를 멈춰 세웠을 때 도달하는 온도가 <strong>총온도(전온도)</strong>다. 벽 앞에서 실제로 마주하는 온도는 그보다 조금 낮은 회복 온도였고, 공기에서는 층류에서 총온도와 본래 온도 사이 차이의 85%, 난류에서 90%를 돌려받는다고 했다. 30킬로미터, 마하 5에서 본래 온도는 영하 43도쯤인데 총온도는 1,000도를 넘고, 벽 앞 회복 온도는 870~920도쯤 된다.</p>
+        <p>여기에 하나 더 얹히면 극초음속 가열의 성적표가 나온다. 온도가 몇 도인가에서 멈추지 않고, 단위 면적에 단위 시간 동안 얼마나 많은 열이 꽂히는가 — 곧 열유속이다. 그리고 난류처럼 빠르게 흔들리는 흐름에서는 평균 속도가 아니라 1초에 수만 번의 속도 변동을 읽어야 한다. 이 장의 도구들은 이 세 가지 질문 — 온도, 열유속, 난류 — 에 각각 다른 방식으로 대답한다.</p>
+        <p>온도를 재는 도구의 역사는 곧 「온도가 무엇인지」를 정하는 역사이기도 하다. 수은이나 알코올이 든 유리관 온도계는 액체가 부푸는 정도를 눈금으로 삼았고, 19세기 후반부터는 열전대와 백금 저항온도계가 실험실의 표준이 되었다. 오늘의 극초음속 시험은 그 위에 세 가지 요구를 더한다. 아주 빠르게 변하는 온도를 따라가야 하고, 만지지 않고 찍어야 하며, 모델 표면 전체를 한눈에 봐야 한다. 이 장의 앞 절들은 그 세 요구를 하나씩 풀어 간다.</p>
+
+        <h2>2. 열전대 — 서로 다른 두 금속의 끝을 붙이면 전압이 생긴다</h2>
+        <p>1821년, 독일의 물리학자 토마스 제베크는 두 가지 다른 금속을 이어 만든 회로의 한쪽 이음매만 데우면 바늘이 움직인다는 것을 발견했다. 처음에는 자석 때문이라고 생각했지만, 곧 온도의 차이가 전기를 만든다는 것이 밝혀졌다. 오늘 우리는 이것을 <strong>제베크 효과</strong>라 부르고, 이 원리를 쓴 온도 센서를 <strong>열전대(Thermocouple)</strong>라 부른다.</p>
+        <p>만드는 법은 놀랄 만큼 단순하다. 서로 다른 금속 A와 B의 한쪽 끝을 맞대어 용접하거나 꽈서 한 덩어리로 만든다. 이 「뜨거운 이음매」를 재고 싶은 곳에 대고, 다른 쪽 두 끝은 온도를 알고 있는 「기준 이음매」에 연결해 전압계로 둘 사이의 전압을 읽는다. 두 이음매의 온도가 같으면 전압은 0이다. 차이가 나기 시작하면 전압이 생기고, 차이가 클수록 커진다. 두 금속이 서로 같으면 어느 쪽을 데워도 전압이 생기지 않는다. 다르다는 것 자체가 이 센서의 재료다.</p>
+        <p>전압은 아주 작다. 가장 흔한 K형 열전대(크로멜과 알루멜)는 1도 차이에 약 41마이크로볼트, 백만분의 41볼트만큼 생긴다. 1,000도 차이라도 41밀리볼트다. 그런데도 열전대가 지난 200년 동안 사랑받아 온 데에는 이유가 있다. 두 금속이 같기만 하다면 전압은 이음매 사이의 온도 차이에만 달려, 전선을 아무리 길게 늘여도, 아무리 가늘게 해도 값이 변하지 않는다. 그래서 머리카락보다 가는 선 두 가닥의 끝을 용접한, 지름 1밀리미터 안팎의 작고 빠른 이음매를 만들 수 있다. 뜨거운 엔진 배기관에서부터 냉동고 안쪽까지, 범위도 거의 무한하다.</p>
+        <p>열전대에는 형제가 많다. K형은 값이 싸고 넓은 범위를 덮어 산업 현장의 기본이고, T형(구리와 콘스탄탄)은 저온에서 정밀하며, E형은 감도가 가장 크다. S·R·B형은 백금과 로듐 합금을 써서 1,500~1,800도 가까이까지 견디고, 그보다 뜨거운 곳에는 텅스텐-레늄 합금 열전대가 쓰이지만 부서지기 쉽다. 재료를 바꾸어 온도 범위를 넓힐 수 있다는 것도 열전대의 장점이다. 반면 이음매가 굵고 피복이 두꺼우면 열용량이 커서 반응이 느려진다. 빠른 측정이 필요할수록 선은 더 가늘고 이음매는 더 작아야 한다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/thermocouple-type-k.jpg" width="1118" height="839" loading="lazy" decoding="async" alt="흰 배경 위에 놓인 K형 열전대. 초록색 피복선 두 가닥 끝에 구리빛과 은빛의 가는 금속선이 나와 있고, 그 끝을 용접해 만든 작은 금속 구슬 모양의 이음매가 오른쪽에 맺혀 있다">
+          <figcaption>
+            그림 4-1. K형 열전대. 초록색과 흰색 피복선 두 가닥에서 나온 서로 다른 두 금속선의 끝을 용접해 만든 지름 약 1.2밀리미터의 이음매(구슬)가 보인다. 이 작은 구슬 하나가 뜨거운 이음매이고, 다른 쪽 두 끝은 기준 접점에 연결된다.
+            <span class="credit">사진: Harke (2009), <a href="https://commons.wikimedia.org/wiki/File:Thermocouple_K_(1).jpg" rel="noopener">Wikimedia Commons File:Thermocouple K (1).jpg</a>, 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <h2>3. 그림 4-1 읽기 — 뜨거운 이음매, 기준 접점, 그리고 감도</h2>
+        <p>그림 4-1은 K형 열전대의 실제 모습이다. 왼쪽의 초록 피복선 속에서 서로 다른 두 금속선이 나와 오른쪽 끝에서 녹아 하나의 작은 구슬을 이룬다. 저 구슬이 「뜨거운 이음매」다. 이 구슬을 뜨거운 곳에 대고, 피복선의 다른 쪽 두 끝을 온도를 아는 기준 접점에 물리면 두 점 사이의 온도 차이가 전압으로 나타난다.</p>
+        <p>그림 4-2의 위쪽 회로를 보자. 왼쪽 구슬에서 만난 두 금속 A(붉은 선)와 B(파란 선)가 오른쪽의 전압계로 이어진다. 전압계는 두 이음매의 온도 차이만큼만 가리키므로, 기준 접점의 온도를 모르면 절대 온도를 알 수 없다. 역사적으로는 얼음물에 담근 0도 기준 접점을 썼다. 오늘의 계측기는 기준 접점 자리에 작은 온도계를 함께 달아 그 온도를 스스로 재고 보정한다. 이것을 냉접점 보상이라 부른다.</p>
+        <p>아래쪽 카드 두 장은 열전대와 백금 저항온도계가 1도 변화를 어떻게 신호로 바꾸는지 견준 것이다. K형 열전대는 1도에 약 41마이크로볼트, 1,000도에서도 약 41밀리볼트다. Pt100 백금 저항온도계는 0도에서 100옴이던 저항이 1도에 약 0.385옴씩 커져, 100도에서 138.5옴이 된다. 열전대는 작고 빠르고 넓은 범위를 덮지만 신호가 미세해 증폭과 보정이 필요하고, 백금 저항온도계는 느리고 크지만 훨씬 안정되고 정확하다.</p>
+        <p>실제 계측에서는 열전대의 두 선 사이에 납땜이나 단자가 끼어들어 다른 금속이 섞이기도 한다. 다행히 그 접속점의 온도가 한쪽에 균일하게 같으면, 끼어든 금속의 종류는 최종 전압에 영향을 주지 않는다. 이 성질 덕분에 우리는 긴 전선을 자유롭게 이어 붙이고 증폭기에 연결할 수 있다. 다만 접속점마다 온도가 다르면 그 차이가 오차로 더해지므로, 접속점은 한데 모아 같은 온도에 두는 것이 좋다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="열전대와 백금 저항온도계 도해. 위에는 서로 다른 두 금속 A와 B의 한쪽 끝을 뜨거운 이음매에서 용접하고 다른 쪽은 기준 접점에 두어 전압계로 전압을 읽는 제베크 효과 회로가 있다. 아래에는 K형 열전대는 1도에 약 41마이크로볼트, 백금 저항온도계 Pt100은 1도에 약 0.385옴만큼 신호가 커진다는 비교 카드가 있다">
+            <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">열전대의 원리 — 서로 다른 두 금속의 이음매가 만드는 작은 전압</text>
+            <text x="20" y="40" font-size="9.5" fill="var(--ink-muted)">한쪽 이음매는 재고 싶은 곳(뜨거움), 다른 쪽은 기준 온도(차가움). 두 금속이 다를 때만 전압이 생긴다</text>
+
+            <circle cx="112" cy="172" r="7" fill="var(--dg-hot)"/>
+            <line x1="42" y1="158" x2="92" y2="158" stroke="var(--dg-hot)" stroke-width="1.4" stroke-linecap="round"/>
+            <polygon points="98,158 89,154 89,162" fill="var(--dg-hot)"/>
+            <line x1="42" y1="172" x2="92" y2="172" stroke="var(--dg-hot)" stroke-width="1.4" stroke-linecap="round"/>
+            <polygon points="100,172 91,168 91,176" fill="var(--dg-hot)"/>
+            <line x1="42" y1="186" x2="92" y2="186" stroke="var(--dg-hot)" stroke-width="1.4" stroke-linecap="round"/>
+            <polygon points="98,186 89,182 89,190" fill="var(--dg-hot)"/>
+            <text x="24" y="142" font-size="9" fill="var(--dg-hot)">뜨거운 곳</text>
+
+            <path d="M 118 166 L 158 118 L 432 118" fill="none" stroke="var(--dg-hot)" stroke-width="2"/>
+            <path d="M 118 178 L 158 236 L 432 236" fill="none" stroke="var(--dg-cool)" stroke-width="2"/>
+            <text x="206" y="110" font-size="9.5" fill="var(--ink-soft)">금속 A (예: 크로멜)</text>
+            <text x="206" y="254" font-size="9.5" fill="var(--ink-soft)">금속 B (예: 알루멜)</text>
+            <text x="176" y="160" font-size="9.2" fill="var(--ink-muted)">뜨거운 이음매 — 두 금속을 용접한 구슬</text>
+
+            <rect x="388" y="104" width="112" height="146" rx="8" fill="none" stroke="var(--dg-cool)" stroke-width="1.2" stroke-dasharray="5 4"/>
+            <text x="444" y="98" text-anchor="middle" font-size="9" fill="var(--dg-cool)">기준 접점 (0°C)</text>
+            <line x1="432" y1="118" x2="432" y2="158" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="432" y1="194" x2="432" y2="236" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="432" cy="176" r="19" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+            <text x="432" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">mV</text>
+            <text x="444" y="268" text-anchor="middle" font-size="9" fill="var(--ink-muted)">전압계로 전압을 읽는다</text>
+
+            <text x="24" y="296" font-size="9.2" fill="var(--ink-soft)">두 금속의 차이가 클수록, 두 이음매의 온도 차가 클수록 전압이 커진다.</text>
+
+            <text x="20" y="330" font-size="10.2" font-weight="700" fill="var(--ink)">1°C 오를 때 신호는 얼마나 커질까</text>
+            <rect x="20" y="342" width="252" height="74" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+            <text x="32" y="362" font-size="9.6" font-weight="700" fill="var(--ink)">열전대 (K형)</text>
+            <text x="32" y="380" font-size="9" fill="var(--ink-soft)">1°C 오를 때 약 41 마이크로볼트</text>
+            <text x="32" y="396" font-size="9" fill="var(--ink-soft)">1,000°C에서도 약 41 mV — 가늘고 빠르다</text>
+
+            <rect x="288" y="342" width="252" height="74" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+            <text x="300" y="362" font-size="9.6" font-weight="700" fill="var(--ink)">백금 저항온도계 (Pt100)</text>
+            <text x="300" y="380" font-size="9" fill="var(--ink-soft)">1°C 오를 때 약 0.385 Ω (0°C 100 Ω → 100°C 138.5 Ω)</text>
+            <text x="300" y="396" font-size="9" fill="var(--ink-soft)">기준이 안정되고 정확도가 높다</text>
+          </svg>
+          <figcaption>그림 4-2. 열전대의 원리 — 서로 다른 두 금속의 이음매가 만드는 작은 전압(제베크 효과). 위: 한쪽 이음매는 뜨거운 곳에, 다른 쪽은 기준 접점(0°C)에 두고 전압계로 전압을 읽는다. 아래: K형 열전대는 1도에 약 41마이크로볼트, 백금 저항온도계 Pt100은 1도에 약 0.385옴만큼 신호가 커진다.</figcaption>
+        </figure>
+
+        <h2>4. 백금 저항온도계와 서미스터, 그리고 적외선</h2>
+        <p>열전대가 두 금속의 온도 차로 전압을 만든다면, 금속의 또 다른 성질을 쓰는 센서도 있다. 대부분의 금속은 더워지면 전자가 더 활발히 움직여 전기를 흐르기 어렵게 만들고, 그만큼 저항이 커진다. 이 변화가 안정적이고 되풀이되는 성질을 쓴 것이 <strong>저항온도계(RTD)</strong>다. 재료로는 화학적으로 변하지 않고 저항 변화가 고른 백금을 쓴다. 가장 흔한 것이 0도에서 100옴인 Pt100이다. 저항이 1도에 약 0.385옴씩 커지므로, 아주 작은 전류를 흘려 저항만 정확히 읽으면 온도를 읽을 수 있다.</p>
+        <p>백금 저항온도계는 표준 연구실이 온도의 기준을 잡을 때 쓰는 도구로, 측정 요소가 열전대보다 커서 응답이 몇 초로 느리다. 대신 오랜 시간이 지나도 값이 변하지 않아 정확도가 매우 높다. 리드선의 저항이 측정값에 섞이지 않도록 네 가닥의 선으로 재는 방법이 흔하다. 한편 세라믹 반도체인 <strong>서미스터</strong>는 온도가 오르면 저항이 1도에 몇 퍼센트씩이나 뚝뚝 떨어지는 성질이 있어, 작은 회로로도 미세한 온도 변화를 잘 잡는다. 다만 좁은 범위에서만 쓰이고, 저항 변화가 곡선이라 보정이 번거롭다.</p>
+        <p>만지지 않고 재는 방법도 있다. 모든 물체는 온도에 따라 적외선을 내뿜는다. 뜨거울수록 더 세고, 파장이 더 짧은 쪽으로 옮겨 간다. 이 빛을 받아 찍는 것이 <strong>적외선 열화상 카메라</strong>이고, 한 점만 읽는 <strong>파이로미터</strong>도 같은 원리다. 300켈빈(섭씨 약 27도)의 물체는 파장 10마이크로미터 안팎의 적외선을 내뿜고, 1,000켈빈쯤 되면 파장 3마이크로미터 부근이 가장 밝다. 그래서 카메라도 3~5마이크로미터(중적외선)나 8~14마이크로미터(원적외선) 대역을 주로 본다. 3편 2장에서 본 NASA 글렌연구센터의 결빙풍동 열화상 사진이 바로 이 도구로 날개 앞전의 온도를 찍은 것이다.</p>
+        <p>적외선 온도의 숨은 함정은 방사율이다. 카메라가 보는 것은 표면이 내뿜는 빛의 세기인데, 깨끗한 금속 표면은 열을 잘 내뿜지 않고 주위의 적외선을 거울처럼 되비춘다. 그래서 금속 앞전을 그냥 찍으면 실제보다 훨씬 차갑게 나온다. 표면에 방사율이 높은 검은 도료나 테이프를 발라야 정확한 온도가 나온다. 극초음속 풍동에서는 아예 방사율을 아는 도료를 모델에 입히거나, 두 파장의 빛을 함께 읽어 방사율을 상쇄하는 이색 파이로미터를 쓴다.</p>
+        <p>적외선 열화상의 진짜 무기는 「한 번에 넓게 본다」는 것이다. 점마다 센서를 붙일 수 없는 넓은 날개 앞전이나 열방호 타일 시편에, 아크젯의 불꽃이나 충격파 풍동의 뜨거운 흐름을 쏘이고 카메라로 표면 전체의 온도 변화를 찍는다. 1,000프레임을 넘는 고속 적외선 카메라로 밀리초 사이의 온도 변화를 기록하면, 온도 지도가 곧 열이 집중되는 곳을 알려 주는 지도가 된다. 같은 원리로 회전하는 엔진 날개, 터빈 블레이드의 뜨거운 점을 찾아내기도 한다.</p>
+
+        <h2>5. 초음속 온도의 함정 — 탐침은 총온도를 잰다</h2>
+        <p>이제 이 장에서 가장 중요한 이야기다. 초음속 흐름 속에 온도계를 세우면 무엇을 재게 될까. 온도계 앞에서 공기는 충격파를 지나 멈춰 선다. 달리던 공기의 운동 에너지가 열로 바뀌며 공기가 달아오른다. 그래서 온도계가 읽는 값은 본래 온도(정온도)가 아니라, 멈춰 선 공기가 가진 총온도(전온도) 쪽으로 치우친다. 정확히는 열이 벽으로 조금 빠져나가므로 총온도보다 약간 낮은 회복 온도를 읽는다.</p>
+        <p>숫자로 보면 충격적이다. 30킬로미터 상공, 마하 5의 공기는 본래 온도가 약 230켈빈, 섭씨로 영하 43도쯤이다. 그런데 이 공기를 멈춰 세우면 총온도는 1,300켈빈(약 1,000도)에 이르고, 벽 앞 회복 온도는 1,100~1,190켈빈이 된다. 흐름 속에 세운 온도계는 900도 안팎의 뜨거운 공기를 읽지만, 공기 알갱이 스스로는 여전히 영하 수십 도로 달리고 있다. 그래서 「초음속에서는 공기와 함께 달리지 않고서는 본래 온도를 직접 잴 수 없다」고 말한다. 온도계를 든 순간, 온도계는 흐름과 함께 달릴 수 없기 때문이다.</p>
+        <p>이 함정은 실험실만의 이야기가 아니다. 여객기나 초음속 비행기 앞쪽 동체 옆면에 뒤로 꺾여 달린 작은 L자 금속 막대가 바로 <strong>전온도(TAT, Total Air Temperature) 프로브</strong>다. 탐침이 앞을 향해 활짝 열려 있으니 공기를 그대로 들이마실 것 같지만, 그 안은 일부러 비뚤어지게 만들어져 있다. 그림 4-3은 그 속을 단면으로 그린 것이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/tat-probe-theory.png" width="1980" height="972" loading="lazy" decoding="async" alt="전온도(TAT) 프로브의 내부 원리 단면 도해. 왼쪽 입구로 빠른 유입 공기와 물방울이 들어오고, 무거운 물방울·얼음은 관성으로 직진해 위쪽 곧은 통로로 빠져나간다(하늘색 점선). 가벼운 공기만 90도 꺾여 아래쪽 막다른 방으로 들어가 거의 정지하며, 운동 에너지가 열로 바뀐 총온도를 백금 센서가 잰다. 바닥에는 공기 순환을 위한 작은 배출구가 있고, 아래쪽 회색 면은 항공기 동체 외벽이다">
+          <figcaption>
+            그림 4-3. 전온도(TAT) 프로브의 내부 원리 — 공기는 꺾어 세우고, 물방울·얼음은 직진해 버린다. 왼쪽 입구(정면 유동 수용)로 들어온 흐름 가운데 무거운 물방울·얼음은 관성으로 곧은 통로를 지나 뒤로 배출되고(하늘색 점선), 가벼운 공기만 90° 꺾여 막다른 방 안에서 거의 정지한다. 그때 운동 에너지가 열로 바뀐 총온도를 백금 센서가 읽는다. 바닥의 작은 배출구로는 공기가 조금씩 순환한다.
+            <span class="credit">그림: 이 글을 위해 새로 그린 해설 도해</span>
+          </figcaption>
+        </figure>
+
+        <p>그림 4-3의 왼쪽 입구로 빠른 공기와 물방울·얼음이 함께 밀려든다. 입구를 지나면 길은 두 갈래로 갈린다. 하나는 위쪽으로 곧게 뻗은 통로다. 물방울과 얼음 입자는 공기 분자보다 훨씬 무겁고 커서, 방향을 틀지 못하고 관성으로 그냥 직진해 뒤쪽으로 빠져나간다(하늘색 점선). 다른 하나는 아래로 90도 꺾여 들어가는 막다른 방이다. 가벼운 공기 알갱이만 이 굽은 길을 따라 꺾여 들어가, 막다른 방 안쪽에서 거의 멈춰 선다. 달리던 운동 에너지가 그 자리에서 열로 바뀌므로, 방 안쪽에 달린 백금 센서는 멈춰 선 공기의 온도 — 곧 총온도를 잰다. 바닥의 작은 배출구는 공기가 아주 조금씩 흐르게 해서, 센서가 제자리에 머문 공기에 갇히지 않도록 한다.</p>
+
+        <p>그림 4-4는 실제 항공기의 TAT 프로브 사진에 같은 유동 구조를 1:1로 겹쳐 본 것이다. 왼쪽 (a)는 항공자위대 C-2 수송기 동체 옆면에 달린 프로브를 좌우 반전해, 유동이 왼쪽에서 오른쪽으로 흐르는 그림 4-3과 같은 방향으로 맞춘 사진이다. 동체에 원형 플랜지로 볼트 고정된 검은 막대가 뒤로 꺾여 있고, 그 끝의 입구가 비행 방향을 정면으로 받는다. 오른쪽 (b)의 흰 화살표는 입구로 밀려드는 빠른 공기, 노란 선은 90도 꺾여 내부 백금 센서 앞에서 멈추는 공기, 하늘색 점선은 직진해 뒤로 빠져나가는 물방울·얼음의 길이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/tat-probe-overlay.png" width="2070" height="864" loading="lazy" decoding="async" alt="실제 항공기 전온도(TAT) 프로브 사진(왼쪽)과 유동 구조 겹침(오른쪽)의 1:1 대조. 왼쪽은 항공자위대 C-2 수송기 동체 옆면에 원형 플랜지로 볼트 고정된 L자형 프로브를 좌우 반전한 사진이다. 오른쪽에는 왼쪽에서 들어오는 빠른 공기(흰 화살표)가 입구에서 90도 꺾여 내부 백금 센서 앞에서 정지하는 경로(노란 선)와, 무거운 물방울·얼음이 관성으로 직진해 뒤로 빠져나가는 경로(하늘색 점선)가 겹쳐 그려져 있다">
+          <figcaption>
+            그림 4-4. 실제 항공기 전온도(TAT) 프로브 사진(왼쪽)과 유동 구조 겹침(오른쪽)의 1:1 대조. (a) 항공자위대 C-2 수송기(68-1203) 동체 옆면의 TAT 프로브를 좌우 반전한 사진. (b) 왼쪽에서 들어온 빠른 공기가 입구에서 90° 꺾여 내부 백금 센서(총온도) 앞에서 멈추는 경로(노란 선)와, 무거운 물방울·얼음이 관성으로 직진해 뒤로 배출되는 경로(하늘색 점선). 동체에는 프로브를 붙이는 원형 부착 플랜지가 볼트로 고정되어 있다.
+            <span class="credit">사진: Hunini (2017), Wikimedia Commons <a href="https://commons.wikimedia.org/wiki/File:JASDF_C-2(68-1203)_pitot_tube_%26_TAT_sensor_at_Miho_Air_Base_May_28,_2017.jpg" rel="noopener">File:JASDF C-2(68-1203) pitot tube &amp; TAT sensor at Miho Air Base May 28, 2017.jpg</a>, CC BY-SA 4.0 — 좌우 반전 후 유동 도해 겹침</span>
+          </figcaption>
+        </figure>
+
+        <p>왜 굳이 L자로 꺾었는지가 이 프로브의 핵심이다. 구름 속을 지나는 높은 하늘에는 물방울과 얼음 결정이 떠 있다. 입구를 정면으로 내민 막대에 센서를 그대로 두면, 무거운 물방울과 얼음이 센서에 부딪혀 얼어붙고, 그것들이 가진 운동 에너지가 공기와 상관없는 열을 더해 온도계를 속인다. 그래서 길을 한 번 꺾어, 무게와 관성이 큰 물방울·얼음은 곧게 직진해 지나가게 하고, 가벼운 공기만 굽은 길로 안내해 백금 센서 앞에서 멈춰 세운다. 「무거운 것은 곧게 보내고, 가벼운 것만 꺾어 세운다」 — L자형은 그 한 줄짜리 지혜를 금속으로 빚은 것이다. 여객기의 바깥 공기 온도 역시 이 프로브가 잰 총온도에서 마하수를 함께 계산해 본래 온도로 되돌려 얻는다.</p>
+        <p>그럼 본래 온도는 어떻게 아는가. 두 가지 길이 있다. 하나는 총온도를 정확히 잰 뒤 마하수를 함께 알아서 계산으로 되돌리는 길이다. 초음속 풍동의 「총온도 프로브」는 작은 굴뚝 같은 보호관 안에 열전대를 넣어, 공기를 안에서 멈춰 세우고 복사로 새는 열을 줄여 총온도를 잰다. 다른 하나는 공기를 건드리지 않고 빛으로 읽는 길이다. 레이저 분광으로 공기 분자의 상태를 직접 들여다보는 방법인데, 7장에서 자세히 다룬다. 그리고 2편 9장에서 본 대로 마하 5를 넘으면 공기 분자가 진동하고 해리하며 에너지를 숨기므로, 온도계가 읽는 값과 이상 기체로 계산한 값도 서로 어긋나기 시작한다.</p>
+        <p>조금 낮은 속도로도 확인해 보자. 고도 11킬로미터쯤의 공기는 본래 온도가 217켈빈(영하 56도)쯤이다. 마하 2로 날면 총온도는 390켈빈(117도)쯤, 마하 3이면 607켈빈(334도)쯤이 된다. 마하 2로 날 때 기체 앞에 멈춰 선 공기는 117도로 뜨겁지만, 옆을 스쳐 지나가는 공기 알갱이는 여전히 영하 56도다. 같은 공간에 두 온도가 겹쳐 사는 셈이다. 그래서 초음속 풍동의 온도 측정은 늘 「이 값이 정온도인가, 전온도인가」를 밝히는 일부터 시작한다.</p>
+
+        <h2>6. 열유속 — 벽에 꽂히는 열의 양을 재는 법</h2>
+        <p>극초음속 충격파 풍동은 대개 수 밀리초 동안만 작동한다. 그 짧은 순간에 벽은 수백 도를 오르내린다. 이때 궁금한 것은 온도 자체보다 「벽 1제곱센티미터에 1초 동안 몇 와트의 열이 꽂히는가」 — <strong>열유속</strong>이다. 3편 2장의 스탠턴 수로 어림한 대로, 30킬로미터 마하 5에서 벽 1제곱미터에 꽂히는 열은 수십 킬로와트이고, 재진입하는 우주선의 앞코에서는 수백 킬로와트에서 메가와트급이 된다. 이걸 견디게 설계하려면 열의 양과 시간 변화를 아주 정확히 재야 한다.</p>
+        <p>열유속 센서의 공통된 생각은 이렇다. 벽 표면의 온도가 시간에 따라 얼마나 가파르게 오르는지를 아주 정밀하게 기록하면, 열이 얼마나 빨리 들어왔는지 거꾸로 계산할 수 있다. 벽을 반쯤 무한히 두꺼운 고체로 보고, 표면 온도의 오름새를 열전도 법칙으로 되짚는 것이다. 그래서 센서는 「온도를 얼마나 빨리, 얼마나 작은 열용량으로 읽는가」가 전부다.</p>
+        <p>대표적인 것이 세 가지다. 첫째, <strong>박막 게이지</strong>다. 유리나 석영, 폴리이미드 같은 절연 기판 위에 백금이나 니켈의 아주 얇은 저항막을 증착한다. 표면 온도가 오르면 막의 저항이 변하고, 빠른 브리지 회로가 그 변화를 읽는다. 막이 극히 얇아 열용량이 작으므로 마이크로초 수준의 변화도 잡는다. 둘째, <strong>동축 열전대</strong>다. 서로 다른 두 금속을 가는 막대 모양으로 coaxial하게 겹쳐 붙이고, 끝을 표면과 같은 높이로 갈아낸다. 그 끝 단면이 곧 열전대의 이음매라, 표면 온도를 마이크로초 단위로 읽는다. 셋째, <strong>가돈 게이지</strong>다. 얇은 원형 금속박의 중심과 테두리에 열전대를 달고, 열이 닿는 중심은 뜨겁고 열을 빼앗는 테두리는 상대적으로 차가워지는 것을 잰다. 중심과 테두리의 온도 차가 열유속에 비례해, 수 밀리초의 긴 신호에도 강하다. 이 밖에 표면에서 뿜어 나오는 적외선을 고속 카메라로 찍어 온도 이력으로 바꾸고, 거기서 열유속을 역산하는 방법도 널리 쓰인다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="열유속 게이지와 핫 와이어 도해. 위에서는 뜨거운 기체가 벽면의 박막 게이지, 동축 열전대, 가돈 게이지에 열을 쏟아붓고 표면 온도가 수 밀리초 만에 가파르게 오르는 곡선이 그려진다. 아래에서는 브리지 회로에 연결된 가느다란 뜨거운 선이 바람에 식는 정도를 읽어 속도 변동 곡선을 얻는 핫 와이어의 원리가 그려진다">
+            <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">벽으로 꽂히는 열, 머리카락보다 가는 선의 바람 — 열유속과 핫 와이어</text>
+            <text x="20" y="40" font-size="9.5" fill="var(--ink-muted)">위: 열유속 게이지 — 표면 온도가 오르는 빠르기로 열의 양을 역산 / 아래: 핫 와이어 — 뜨거운 선이 식는 정도로 속도 변동을 읽는다</text>
+
+            <text x="20" y="66" font-size="10.5" font-weight="700" fill="var(--ink)">① 열유속 게이지 — 벽 표면의 온도가 오르는 기울기로 잰다</text>
+
+            <line x1="68" y1="100" x2="68" y2="130" stroke="var(--dg-hot)" stroke-width="1.5" stroke-linecap="round"/>
+            <polygon points="68,138 63,128 73,128" fill="var(--dg-hot)"/>
+            <line x1="142" y1="100" x2="142" y2="130" stroke="var(--dg-hot)" stroke-width="1.5" stroke-linecap="round"/>
+            <polygon points="142,138 137,128 147,128" fill="var(--dg-hot)"/>
+            <line x1="212" y1="100" x2="212" y2="130" stroke="var(--dg-hot)" stroke-width="1.5" stroke-linecap="round"/>
+            <polygon points="212,138 207,128 217,128" fill="var(--dg-hot)"/>
+            <text x="24" y="90" font-size="9" fill="var(--dg-hot)">충격파 뒤 뜨거운 기체가 쏟는 열</text>
+
+            <text x="68" y="156" text-anchor="middle" font-size="8.8" fill="var(--ink-soft)">박막 게이지</text>
+            <text x="142" y="156" text-anchor="middle" font-size="8.8" fill="var(--ink-soft)">동축 열전대</text>
+            <text x="212" y="156" text-anchor="middle" font-size="8.8" fill="var(--ink-soft)">가돈 게이지</text>
+            <line x1="68" y1="160" x2="68" y2="174" stroke="var(--ink-muted)" stroke-width="1"/>
+            <line x1="142" y1="160" x2="142" y2="174" stroke="var(--ink-muted)" stroke-width="1"/>
+            <line x1="212" y1="160" x2="212" y2="174" stroke="var(--ink-muted)" stroke-width="1"/>
+
+            <rect x="28" y="178" width="232" height="56" fill="var(--dg-neutral)" opacity="0.16"/>
+            <line x1="28" y1="178" x2="260" y2="178" stroke="currentColor" stroke-width="2"/>
+            <path d="M 28 234 L 28 178 M 28 234 L 260 234 L 260 178" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <rect x="52" y="174" width="32" height="6" fill="var(--dg-cool)" opacity="0.7"/>
+            <circle cx="142" cy="178" r="4" fill="var(--dg-warm)"/>
+            <circle cx="212" cy="178" r="7" fill="none" stroke="var(--dg-green)" stroke-width="1.8"/>
+            <text x="38" y="204" font-size="9" fill="var(--ink-muted)">벽 (모델 표면)</text>
+
+            <line x1="304" y1="104" x2="304" y2="232" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+            <line x1="304" y1="232" x2="530" y2="232" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+            <path d="M 306 229 L 326 228 C 340 228 344 220 348 170 C 351 138 358 126 380 124 L 524 120" fill="none" stroke="var(--dg-hot)" stroke-width="2"/>
+            <text x="380" y="112" font-size="9" fill="var(--dg-hot)">표면 온도</text>
+            <text x="462" y="248" font-size="9" fill="var(--ink-muted)">시간 (수 밀리초) →</text>
+            <text x="310" y="140" font-size="9" fill="var(--ink-muted)">온도</text>
+
+            <text x="24" y="264" font-size="9.2" fill="var(--ink-soft)">표면 온도가 오르는 기울기, 또는 가돈 게이지의 중심과</text>
+            <text x="24" y="280" font-size="9.2" fill="var(--ink-soft)">테두리 온도 차로 벽에 꽂힌 열의 양을 역산한다.</text>
+
+            <text x="20" y="312" font-size="10.5" font-weight="700" fill="var(--ink)">② 핫 와이어 — 뜨거워진 가는 선이 바람에 식는 정도로 속도를 읽는다</text>
+
+            <text x="24" y="356" font-size="9" fill="var(--ink-muted)">바람</text>
+            <line x1="24" y1="372" x2="76" y2="372" stroke="var(--ink-muted)" stroke-width="1.4" stroke-linecap="round"/>
+            <polygon points="84,372 74,368 74,376" fill="var(--ink-muted)"/>
+            <line x1="24" y1="396" x2="76" y2="396" stroke="var(--ink-muted)" stroke-width="1.4" stroke-linecap="round"/>
+            <polygon points="84,396 74,392 74,400" fill="var(--ink-muted)"/>
+            <line x1="24" y1="420" x2="76" y2="420" stroke="var(--ink-muted)" stroke-width="1.4" stroke-linecap="round"/>
+            <polygon points="84,420 74,416 74,424" fill="var(--ink-muted)"/>
+
+            <text x="108" y="348" font-size="9" fill="var(--ink-soft)">머리카락보다 가는 선 (지름 수 µm)</text>
+            <line x1="110" y1="352" x2="112" y2="378" stroke="var(--ink-muted)" stroke-width="1"/>
+            <line x1="112" y1="382" x2="112" y2="416" stroke="var(--dg-hot)" stroke-width="2.2"/>
+            <line x1="112" y1="382" x2="196" y2="382" stroke="currentColor" stroke-width="1.8"/>
+            <line x1="112" y1="416" x2="196" y2="416" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="196" y="372" width="52" height="54" rx="4" fill="var(--dg-neutral)" opacity="0.18"/>
+            <rect x="196" y="372" width="52" height="54" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="222" y="402" text-anchor="middle" font-size="8.8" fill="var(--ink-soft)">프로브</text>
+
+            <line x1="248" y1="388" x2="296" y2="388" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="248" y1="410" x2="296" y2="410" stroke="currentColor" stroke-width="1.4"/>
+            <rect x="296" y="372" width="106" height="54" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="349" y="395" text-anchor="middle" font-size="9.2" fill="var(--ink-soft)">브리지 회로</text>
+            <text x="349" y="412" text-anchor="middle" font-size="8.5" fill="var(--ink-muted)">뜨겁게 유지 → 전류 읽기</text>
+
+            <line x1="404" y1="399" x2="432" y2="399" stroke="var(--ink-muted)" stroke-width="1.4" stroke-linecap="round"/>
+            <polygon points="440,399 430,395 430,403" fill="var(--ink-muted)"/>
+
+            <line x1="448" y1="360" x2="448" y2="432" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+            <line x1="448" y1="432" x2="542" y2="432" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+            <polyline points="450,416 456,404 462,412 468,398 474,410 480,402 486,414 492,400 498,408 504,396 510,412 516,404 522,416 528,402 534,410 540,406" fill="none" stroke="var(--dg-cool)" stroke-width="1.5"/>
+            <text x="496" y="352" text-anchor="middle" font-size="9" fill="var(--dg-cool)">속도 변동</text>
+            <text x="452" y="448" font-size="8.6" fill="var(--ink-muted)">시간 →</text>
+
+            <text x="280" y="480" text-anchor="middle" font-size="9.2" fill="var(--ink-muted)">선이 식는 정도가 곧 바람의 세기다 — 그 떨림을 읽으면 1초에 수만 번의 난류까지 잡힌다.</text>
+          </svg>
+          <figcaption>그림 4-5. 위: 열유속 게이지 — 뜨거운 기체가 벽면의 박막 게이지·동축 열전대·가돈 게이지에 열을 쏟아붓고, 표면 온도가 수 밀리초 만에 가파르게 오르는 기울기로 열의 양을 역산한다. 아래: 핫 와이어 — 브리지 회로에 연결된 가느다란 뜨거운 선이 바람에 식는 정도를 읽어 속도 변동 곡선을 얻는다.</figcaption>
+        </figure>
+
+        <h2>7. 그림 4-5 읽기 — 표면 온도의 기울기, 그리고 핫 와이어의 미리 보기</h2>
+        <p>그림 4-5의 위쪽을 보자. 뜨거운 기체가 벽면 위에서 열을 쏟아붓는다(붉은 화살표). 벽 표면에는 세 가지 게이지가 나란히 박혀 있다. 박막 게이지는 벽면과 같은 높이의 얇은 저항막, 동축 열전대는 벽면에 드러난 작은 원, 가돈 게이지는 중심과 테두리 사이의 온도 차를 재는 원형 금속박이다. 오른쪽 그래프가 그 결과다. 열이 닿기 시작한 직후 표면 온도는 수 밀리초 만에 가파르게 솟다가 완만해진다. 같은 최종 온도에 도달하더라도 오르는 기울기가 가파르면 열유속이 큰 것이고, 완만하면 작은 것이다. 그래서 이 그래프에서 읽어야 할 것은 꼭대기 숫자가 아니라 처음 몇 밀리초의 기울기다.</p>
+        <p>아래쪽은 잠시 뒤에 자세히 다룰 핫 와이어의 예고편이다. 머리카락보다 가는 선을 전류로 데워 두고, 바람이 스치게 한다. 바람이 선을 식히면 선의 저항이 바뀌고, 브리지 회로가 그 변화를 전압으로 바꾼다. 오른쪽의 톱니 같은 선은 1초에 수만 번 오르내리는 속도 변동 — 난류의 지문이다.</p>
+        <p>가돈 게이지의 그림을 조금 더 떠올려 보자. 원형 금속박의 중심에 열이 쏟아지면 중심은 데워지지만, 테두리는 두꺼운 열싱크에 붙어 있어 늘 차갑다. 중심에서 테두리로 흐르는 열의 양은 중심과 테두리의 온도 차에 비례하므로, 가돈 게이지는 「온도 차」 하나로 열유속을 직접 읽는다. 반면 박막 게이지와 동축 열전대는 「시간에 따른 온도 상승의 기울기」를 읽는다. 같은 열유속이라도 센서에 따라 읽는 신호가 다르고, 그만큼 장단점도 다르다. 박막과 동축은 아주 빠르지만 기판의 열물성값에 기대고, 가돈은 계산이 간단하지만 조금 느리다.</p>
+
+        <h2>8. 핫 와이어 — 머리카락보다 가는 선이 난류를 듣는다</h2>
+        <p>앞의 온도 센서들이 열을 읽었다면, 마지막 도구는 바람 자체를 읽는다. <strong>핫 와이어(Hot-Wire Anemometry)</strong>는 지름 수 마이크로미터, 길이 1~2밀리미터의 텅스텐이나 백금 선을 두 갈래 쇠 끝에 걸고, 전기를 흘려 주위 공기보다 200~300도쯤 뜨겁게 데워 둔다. 사람 머리카락이 지름 60~80마이크로미터쯤이니, 이 선은 머리카락보다 열 배 이상 가늘다. 이 선에 바람이 스치면 열이 빠져나가며 선이 식고, 온도가 내려가면 선의 전기 저항이 줄어든다. 저항의 변화는 곧 속도의 변화다.</p>
+        <p>보통은 선의 온도를 늘 일정하게 유지하는 <strong>정온형 회로</strong>를 쓴다. 바람이 불어 선이 식으려 하면, 브리지 회로가 더 많은 전류를 흘려 선을 원래 온도로 되돌린다. 그때 필요한 전류의 양이 바람이 식힌 만큼을 그대로 보여 준다. 이 전류 값을 미리 표준 유속계로 보정해 두면, 어떤 속도에서든 이 전류를 속도로 바꿀 수 있다. 선에 열이 쌓이지 않고 즉시 빠져나가는 덕분에, 이 선은 1초에 수만에서 수십만 번의 변화까지 따라갈 수 있다 — 시간으로는 마이크로초 단위다.</p>
+        <p>그래서 핫 와이어는 난류의 눈이 된다. 경계층이 층류에서 난류로 바뀌는 순간, 충격파와 경계층이 부딪히며 압력이 떠는 자리(2편 7장의 SBLI), 제트의 뒤섞임, 날개 뒤의 소용돌이. 이런 곳에서 속도가 초당 수만 번 오르내리는 파형을 그대로 그려 준다. 선을 엇갈리게 두 가닥 걸면(X형 프로브) 위아래와 좌우 속도 변동을 함께 읽을 수 있고, 낮은 전류로 식혀 두면 온도 변동을 재는 「차가운 선」이 된다.</p>
+        <p>약점도 분명하다. 선이 흐름 속에 들어가니 흐름을 조금 방해하고, 아주 약해서 먼지나 충격파에 잘 끊어진다. 초음속에서는 줄 없이 서 있는 선에 충격파가 부딪쳐 휘고, 극초음속의 뜨거운 공기 속에서는 선 자체가 견디지 못한다. 그래서 초음속·극초음속 풍동에서는 벽면에 얇은 금속막으로 같은 원리를 구현한 <strong>핫필름</strong> 게이지로 대신하는 일이 많다. NASA 글렌연구센터가 8×6피트 초음속 풍동에서 마찰 응력 게이지와 압력 게이지, 핫필름을 함께 시험한 것도 그런 까닭이다. 그림 4-6은 전류로 달아오른 핫 와이어 프로브의 작은 선을 찍은 사진이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/hot-wire-probe.jpg" width="930" height="605" loading="lazy" decoding="async" alt="어두운 배경 위에서 빛나는 핫 와이어 프로브. 오른쪽의 밝은 막대 끝에서 두 갈래 쇠심이 왼쪽으로 뻗고, 그 끝 사이에 걸린 가느다란 선이 전류로 달아올라 빛나고 있다">
+          <figcaption>
+            그림 4-6. 핫 와이어 유속계 프로브. 오른쪽의 금속 프로브 끝에서 뻗은 두 갈래 쇠심 사이에 걸린 가느다란 금속선이 전류로 달아올라 빛난다. 이 선이 바람에 식는 정도를 저항 변화로 읽어, 1초에 수만 번의 속도 변동을 잡아낸다.
+            <span class="credit">사진: Maiko666 (2008), <a href="https://commons.wikimedia.org/wiki/File:Hot_wire.JPG" rel="noopener">Wikimedia Commons File:Hot wire.JPG</a>, 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <h2>9. 정리 — 온도와 열과 난류를 읽는 다섯 가지 눈</h2>
+        <p>4장에서 만난 도구를 한 줄로 이어 보자. <strong>열전대</strong>는 서로 다른 두 금속의 이음매에서 온도 차만으로 전압을 만들어 낸다(제베크 효과). <strong>백금 저항온도계와 서미스터</strong>는 저항의 변화로, <strong>적외선 카메라와 파이로미터</strong>는 물체가 뿜는 빛으로 만지지 않고 온도를 잰다. <strong>박막·동축·가돈 열유속 게이지</strong>는 표면 온도가 오르는 기울기나 중심과 테두리의 온도 차로 벽에 꽂힌 열을 읽는다. 그리고 <strong>핫 와이어</strong>는 머리카락보다 가는 뜨거운 선이 식는 정도로 난류의 속도 변동을 듣는다.</p>
+        <p>다섯 도구의 공통점은 「온도계가 읽는 값은 온도계가 처한 자리의 온도」라는 당연한 사실이다. 흐름 속에 세우면 총온도를, 벽에 붙이면 회복 온도를, 벽에서 조금 떨어진 곳에 두면 반대로 식은 온도를 읽는다. 그래서 좋은 계측자는 숫자를 믿기 전에 「이 센서는 지금 어디에 있고, 무엇과 열을 주고받는가」를 먼저 묻는다.</p>
+        <p>어떤 도구를 고를지는 질문이 정한다. 평균 표면 온도를 오랫동안 안정되게 알고 싶으면 백금 저항온도계나 보정된 열전대, 평범한 모델 표면의 온도 지도를 한눈에 보고 싶으면 적외선 카메라, 몇 밀리초 만에 끝나는 충격파 풍동에서 벽으로 꽂히는 열을 보고 싶으면 박막·동축·가돈 게이지, 1초에 수만 번 떠는 난류의 파형을 보고 싶으면 핫 와이어다. 도구마다 읽는 대상과 속도가 다르므로, 여러 도구를 함께 걸어 서로를 검증하는 것이 좋은 시험의 기본이다.</p>
+        <p>온도와 열과 난류까지 재는 도구를 갖췄으니, 다음은 보는 차례다. 2편 7장에서 잠깐 보고 온 슐리렌 사진을 기억하는가. 5장에서는 빛이 공기의 밀도 차이를 어떻게 어둡고 밝은 무늬로 바꾸는지, 슐리렌과 섀도우그래프, 그리고 색을 입힌 마하-젠더 간섭계까지 만난다. 충격파는 그때 비로소 눈에 보이게 된다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기 — 부채질과 온도계의 응답</strong>
+          같은 크기의 컵 두 개에 같은 양의 따뜻한 물을 따르고, 한 컵에만 손 선풍기로 바람을 붓습니다. 1분마다 주방 온도계로 두 컵의 온도를 재 보세요. 바람을 맞은 컵이 훨씬 빠르게 식습니다 — 흐르는 공기가 열을 앗아가는 비율이 훨씬 크기 때문입니다. 이번에는 온도계를 뜨거운 물에서 꺼내 곧바로 방 안 공기 중에 세워 보세요. 숫자는 금세 떨어지지 않고 천천히 제자리를 찾아갑니다. 온도계 몸체의 열용량 때문입니다. 그래서 열유속을 잴 때는 얇은 막이나 동축 열전대처럼 열용량이 아주 작은 센서를 씁니다. 마지막으로 뜨거운 컵에 손을 대지 않고 옆에 두고 느껴 보세요. 공기가 데워져 오는 것과 적외선 복사가 함께 피부에 닿는 것을 느낄 수 있습니다.
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p3-ch03.html">
+          <span class="k">이전 글</span>
+          <span class="t">3장. 초음속의 압력을 재는 법 — 벽면 정압공 · 정압 프로브 · 트랜스듀서 · PSP</span>
+        </a>
+        <a class="next" href="p3-ch05.html">
+          <span class="k">다음 글</span>
+          <span class="t">5장. 빛으로 보는 충격파 — 슐리렌과 섀도우그래프</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#outline">1편 목차</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
