@@ -54,3 +54,56 @@
   routeHash();
   window.addEventListener("hashchange", routeHash);
 })();
+
+  /* Figure zoom: tap/click a diagram sheet (or photo) to see it full size */
+  (function () {
+    var overlay = null;
+    function closeZoom() {
+      if (overlay) { overlay.remove(); overlay = null; document.body.style.overflow = ""; }
+    }
+    function openZoom(src, alt) {
+      closeZoom();
+      overlay = document.createElement("div");
+      overlay.className = "fig-zoom";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-label", "그림 크게 보기 — 탭하거나 Esc로 닫기");
+      var img = document.createElement("img");
+      img.src = src; img.alt = alt || "";
+      overlay.appendChild(img);
+      var hint = document.createElement("span");
+      hint.className = "fig-zoom__hint";
+      hint.textContent = "탭하거나 Esc를 눌러 닫기";
+      overlay.appendChild(hint);
+      overlay.addEventListener("click", closeZoom);
+      document.body.appendChild(overlay);
+      document.body.style.overflow = "hidden";
+    }
+    document.addEventListener("click", function (ev) {
+      var img = ev.target.closest ? ev.target.closest("figure.diagram.sheet img, figure.photo img") : null;
+      if (!img) return;
+      ev.preventDefault();
+      openZoom(img.currentSrc || img.src, img.alt);
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") closeZoom();
+    });
+    function initHints() {
+      var figs = document.querySelectorAll("figure.diagram.sheet, figure.photo");
+      for (var i = 0; i < figs.length; i++) {
+        var img = figs[i].querySelector("img");
+        var cap = figs[i].querySelector("figcaption");
+        if (!img) continue;
+        img.classList.add("zoomable");
+        img.title = "클릭(탭)하면 크게 볼 수 있습니다";
+        if (cap && !cap.querySelector(".zoom-hint")) {
+          var sp = document.createElement("span");
+          sp.className = "zoom-hint";
+          sp.textContent = "그림을 클릭(탭)하면 크게 볼 수 있습니다";
+          cap.appendChild(sp);
+        }
+      }
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initHints);
+    else initHints();
+  })();
+

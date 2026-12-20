@@ -1173,3 +1173,34 @@ details.answer summary:hover { text-decoration: underline; text-underline-offset
   .problem { padding: 16px 15px 14px; font-size: 14.5px; }
   .answer__body { font-size: 15px; }
 }
+
+/* ---- figure zoom (lightbox) ---- */
+figure.diagram.sheet img.zoomable, figure.photo img.zoomable { cursor: zoom-in; }
+.fig-zoom {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(8, 10, 14, 0.94);
+  display: flex; align-items: center; justify-content: center;
+  overflow: auto; padding: 10px; cursor: zoom-out;
+  -webkit-overflow-scrolling: touch;
+}
+.fig-zoom img {
+  display: block; width: auto; height: auto;
+  max-width: min(96vw, 1344px); max-height: 92vh;
+  background: #fff; border-radius: 6px;
+}
+.fig-zoom__hint {
+  position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
+  font: 12px/1.4 var(--sans, sans-serif); color: #eef1f5;
+  background: rgba(0, 0, 0, 0.6); padding: 4px 10px; border-radius: 999px;
+  pointer-events: none; white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .fig-zoom { display: block; text-align: center; }
+  .fig-zoom img { max-width: none; max-height: none; margin: 0 auto; }
+}
+.zoom-hint {
+  display: block; margin-top: 6px;
+  font-size: 11.5px; color: var(--ink-faint);
+}
+.zoom-hint::before { content: "🔍 "; }
+
