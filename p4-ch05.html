@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4편 5장. 한 번 불을 붙이면 멈추지 않는다 — 고체 로켓 그레인과 추력 곡선 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="연료와 산화제가 한 덩어리 안에 든 고체 로켓 — 과염소산암모늄 복합 추진제(APCP)의 배합과 주조, 그레인(grain) 구멍 모양이 연소 면적과 추력 곡선(점진형·중립형·감소형)을 어떻게 설계하는지, 케이싱·단열재·노즐·점화기, 추력 종단이 어려운 까닭과 셔틀 SRB·SLS·아리안·베가·나로호·누리호 비교까지 수식 없이 읽는다.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p4-ch05.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="4편 5장. 한 번 불을 붙이면 멈추지 않는다 — 고체 로켓 그레인과 추력 곡선">
+<meta property="og:description" content="고체 로켓 그레인과 추력 곡선 — APCP 추진제의 배합과 주조, 원형·별형·핀오실 구멍이 만드는 연소 면적과 추력 곡선(점진형·중립형·감소형), 케이싱·단열재·노즐·점화기, 추력 종단의 어려움과 셔틀 SRB·아리안·베가·나로호·누리호 비교.">
+<meta property="og:url" content="https://sangwookjin.github.io/p4-ch05.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p4-ch05-fig4-grains-3d.jpg">
+<meta property="article:published_time" content="2026-12-20">
+<meta property="article:section" content="4편 2부 · 로켓 추진">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "4편 5장. 한 번 불을 붙이면 멈추지 않는다 — 고체 로켓 그레인과 추력 곡선",
+  "description": "연료와 산화제가 한 덩어리 안에 든 고체 로켓 — 과염소산암모늄 복합 추진제(APCP)의 배합과 주조, 그레인(grain) 구멍 모양이 연소 면적과 추력 곡선(점진형·중립형·감소형)을 어떻게 설계하는지, 케이싱·단열재·노즐·점화기, 추력 종단이 어려운 까닭과 셔틀 SRB·SLS·아리안·베가·나로호·누리호 비교까지 수식 없이 읽는다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "url": "https://sangwookjin.github.io/p4-ch05.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p4-ch05.html",
+  "image": "https://sangwookjin.github.io/assets/img/p4-ch05-fig4-grains-3d.jpg",
+  "articleSection": "4편 2부 · 로켓 추진",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://sangwookjin.github.io/p4-ch05.html" },
+  "isPartOf": { "@type": "Blog", "name": "오감으로 느끼는 열·유체 이야기", "url": "https://sangwookjin.github.io/p4-ch05.html" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p4-outline">4편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">4편 · 하늘과 우주를 미는 힘 — 추진기관의 세계 · 2부 로켓 추진</p>
+        <span class="chip">4편 · 5장</span>
+        <h1>한 번 불을 붙이면 멈추지 않는다 — 고체 로켓 그레인과 추력 곡선</h1>
+        <div class="article-meta">
+          <span>2026. 12. 20.</span>
+          <span>약 22분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">4장에서 로켓은 자기 몸의 질량을 뒤로 던져 앞으로 간다고 보았다. 던질 질량은 액체일 수도, 고체일 수도 있다. 고체 로켓은 연료와 산화제가 고무 같은 한 덩어리 안에 함께 들어 있어 탱크도 펌프도 밸브도 없다. 그 단순함은 대가를 요구한다 — 한 번 불이 붙으면 연료가 다 탈 때까지 멈출 수 없다. 이 장에서는 고체 추진제(APCP)의 배합과 주조, 그레인(grain)의 구멍 모양이 연소 면적과 추력 곡선(점진형·중립형·감소형)을 어떻게 설계하는지, 케이싱·단열재·노즐·점화기, 그리고 추력 종단이 어려운 까닭을 수식 없이 읽는다. 마지막에 셔틀 SRB, SLS, 아리안, 베가, 나로호·누리호를 비교한다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 한 번 불을 붙이면 멈추지 않는다 — 고체 로켓의 성질</h2>
+        <p>고체 로켓(固體 로켓, solid-propellant rocket)은 연료와 산화제를 모두 고체 덩어리 안에 넣은 로켓이다. 액체 로켓처럼 연료 탱크와 산화제 탱크를 따로 두지 않고, 터보펌프로 밀어 넣지도 않으며, 밸브로 유량을 조절하지도 않는다. 통 안에 고무 같은 고체 추진제가 가득 차 있고, 가운데에 구멍이 하나 뚫려 있으며, 끝에 노즐이 달려 있다. 점화기가 그 구멍에 불을 붙이면 추진제 표면이 타 들어가며 뜨거운 가스가 노즐로 뿜어져 나온다. 탱크도 펌프도 밸브도 없는 이 단순한 구조가 고체 로켓의 가장 큰 무기다.</p>
+        <p>화약을 통에 다져 넣고 불을 붙이는 고체 로켓은 13세기 중국에서, 15세기 조선의 신기전(神機箭)에서 이미 쓰였다. 오늘날의 고체 로켓은 화약과는 비교할 수 없을 만큼 에너지가 큰 합성 추진제를 쓰지만, 「통 안에 고체를 채우고 한 번 불을 붙인다」는 뼈대는 같다. 구조가 단순한 만큼 부품이 적고, 고장 날 곳이 적으며, 몇 년이고 보관했다가 필요할 때 곧바로 쏠 수 있다. 그래서 전 세계의 크고 작은 미사일 대부분이 고체 로켓을 쓰고, 큰 발사체에서는 이륙 순간 가장 큰 힘을 보태는 고체 부스터로 쓰인다. 자동차 에어백을 순간에 부풀리는 가스 발생기도 고체 추진제의 먼 친척이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p4-sts125-liftoff.jpg" width="1600" height="1070" loading="lazy" decoding="async" alt="2009년 5월 11일 발사대 39A에서 이륙하는 우주왕복선 아틀란티스. 흰색 궤도선 양옆에 하얀 고체 로켓 부스터 두 대가 주황색 외부 탱크를 사이에 두고 서 있고, 아래로 거대한 흰 연기 구름과 밝은 불꽃이 퍼진다.">
+          <figcaption>
+            그림 5-1. 이륙하는 우주왕복선 아틀란티스(STS-125, 2009년 5월 11일). 양옆의 흰 원통 두 대가 고체 로켓 부스터(SRB)다. 이 둘이 이륙 순간 추력의 70~80퍼센트를 맡고 약 2분 뒤 떨어져 나간다. 고체 로켓은 공기나 바닷물에 닿는 이륙의 첫 구간에서 순식간에 가장 큰 힘을 낸다.
+            <span class="credit">사진: NASA(Scott Andrews), 2009-05-11, <a href="https://commons.wikimedia.org/wiki/File:STS-125_Atlantis_Liftoff_02.jpg" rel="noopener">Wikimedia Commons</a>, 퍼블릭 도메인 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <p>그 대가는 「멈출 수 없다」는 것이다. 액체 로켓은 밸브를 잠가 연료 공급을 끊으면 불이 꺼진다. 추력을 줄이고 싶으면 밸브를 조금 닫고, 다시 켜고 싶으면 점화 장치를 다시 작동시키면 된다. 고체 로켓에는 그 밸브가 없다. 산화제가 연료 바로 옆에 섞여 들어 있어 공기나 연료 공급을 끊어도 불이 꺼지지 않는다. 그래서 고체 로켓의 추력 크기와 연소 시간은 조종실에서 정하는 것이 아니라, 추진제를 통에 부어 굳힐 때 미리 <strong>그레인(grain)</strong>의 모양으로 새겨 넣는 것이다. 점화하는 순간부터 연료가 다 탈 때까지, 고체 로켓은 그 미리 새겨진 대본대로 끝까지 탄다. 그래서 5장 전체의 주인공은 이 그레인과, 그레인이 만드는 추력 곡선이다.</p>
+
+        <h2>2. 고체 추진제 — 무엇으로 만드나</h2>
+        <p>고체 추진제는 크게 두 가족이 있다. 오래된 군용 로켓과 소형 모터에 쓰이는 <strong>더블베이스</strong>(double-base, 이중 염기) 추진제는 나이트로셀룰로오스와 나이트로글리세린을 섞어 만든다. 현대의 대형 고체 로켓에는 주로 <strong>복합 추진제</strong>(composite propellant)를 쓴다. 산화제 가루와 연료 가루를 고무 같은 결합제로 반죽해 굳힌 것으로, 대표가 <strong>APCP</strong>다. APCP는 Ammonium Perchlorate Composite Propellant의 약자로, Ammonium은 '암모늄', Perchlorate는 '과염소산염', Composite는 '복합', Propellant는 '추진제'라는 뜻이다. 우리말로는 과염소산암모늄 복합 추진제라고 부른다.</p>
+        <p>셔틀 SRB의 추진제 배합을 보면 무엇이 들어 있는지 분명해진다. 무게 기준으로 과염소산암모늄(AP, NH₄ClO₄)이 약 70퍼센트로 가장 많다. 이것이 산화제다. 물에 녹는 흰 가루로, 연소에 필요한 산소를 스스로 공급한다. 알루미늄 분말이 16퍼센트 들어간다. 이것이 연료다. 알루미늄은 타면서 밝은 불꽃과 높은 열을 내고, 밀도가 높아 같은 부피 안에 더 많은 에너지를 담게 해 준다. 나머지 12~14퍼센트는 고무와 같은 결합제(PBAN 또는 HTPB)와 에폭시 경화제다. 가루들을 한 덩어리로 붙여 주는 뼈대이면서, 자기 자신도 연료로 탄다. 여기에 산화철 0.2~0.4퍼센트를 촉매로 넣어 연소 속도를 원하는 값으로 맞춘다.</p>
+        <p>약어를 풀어 보자. <strong>PBAN</strong>은 Polybutadiene Acrylonitrile, 곧 폴리부타디엔 아크릴로니트릴이다(Polybutadiene '폴리부타디엔', Acrylonitrile '아크릴로니트릴'). 셔틀 SRB와 SLS 부스터가 이 결합제를 쓴다. <strong>HTPB</strong>는 Hydroxyl-Terminated Polybutadiene, 하이드록시 말단 폴리부타디엔이다(Hydroxyl '수산기', Terminated '끝이 달린', Polybutadiene '폴리부타디엔'). 베가 P80, 아리안 6의 P120C 같은 유럽의 일체형 모터가 HTPB 계열이다. 예를 들어 베가 P80의 추진제(HTPB 1912)는 AP 약 69퍼센트, 알루미늄 약 19퍼센트, HTPB 약 12퍼센트로 배합된다. 셔틀보다 알루미늄이 조금 더 들어가 열과 불꽃이 더 강하다.</p>
+        <p>이 가루들이 타면 연소실 안의 온도가 약 3,100도(3,400켈빈)까지 오른다. 쇠가 끓는 온도보다 훨씬 높다. 추진제는 경화되면 단단한 고무 지우개 정도의 질감이 되는데, 그 안에서 산화제와 연료가 나란히 타며 초당 수 킬로미터의 가스가 뿜어져 나온다. 연소 뒤에는 염화수소와 물, 질소, 그리고 알루미늄이 타고 남은 산화알루미늄(Al₂O₃) 입자가 섞인다. 염화수소가 공기 중의 수분과 만나면 미세한 물방울이 되고, 산화알루미늄 입자가 섞여 발사대 아래에 거대한 흰 연기 구름이 생긴다. 그림 5-1의 하얀 연기와 그림 5-7의 시험장 연기도, 그 안에 산화알루미늄 입자가 들어 있다.</p>
+        <p>고체 추진제는 압력이 높을수록 빨리 탄다. 연소실 압력이 오르면 타는 속도가 빨라져 가스가 더 많이 나오고, 그것이 다시 압력을 올리는 되먹임이 있다. 그래서 케이싱이 견딜 수 있는 설계 압력 안에서 안정되도록, 노즐 목의 넓이(가스가 빠져나가는 양)와 그레인의 연소 면적을 함께 맞춘다. 목이 좁으면 가스가 못 빠져나가 압력이 오르고, 목이 넓으면 압력이 떨어진다. 연소 속도는 추진제 입자의 굵기와 촉매의 양으로도 조절한다. 굵은 알루미늄·AP 입자와 고운 입자를 섞으면 촘촘하게 탄다.</p>
+
+        <figure class="diagram">
+                    <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="고체 추진제 APCP의 배합 막대와 고체·액체 로켓 비교. 과염소산암모늄 69.6퍼센트, 알루미늄 16퍼센트, PBAN 결합제와 경화제 14퍼센트, 산화철 촉매 0.4퍼센트로 이루어지며, 고체 로켓은 한 덩어리 안에 연료와 산화제가 함께 있고 액체 로켓은 두 탱크에 따로 담아 터보펌프로 보낸다">
+  <text x="20" y="22" font-size="12.5" font-weight="700" fill="var(--ink)">그림 5-2 — 고체 추진제 APCP: 산화제·연료·결합제를 한 덩어리로</text>
+  <text x="20" y="40" font-size="8.8" fill="var(--ink-muted)">과염소산암모늄 복합 추진제(APCP, Ammonium Perchlorate Composite Propellant) · 질량 기준(셔틀 SRB)</text>
+  <rect x="24" y="58" width="356.4" height="28" fill="var(--dg-hot)" fill-opacity="0.20" stroke="var(--dg-hot)" stroke-width="1.1"/>
+  <text x="32" y="76" font-size="8.0" font-weight="700" fill="var(--ink)">과염소산암모늄(AP) 69.6% — 산화제</text>
+  <rect x="380.4" y="58" width="81.9" height="28" fill="var(--dg-warm)" fill-opacity="0.24" stroke="var(--dg-warm)" stroke-width="1.1"/>
+  <text x="421.31199999999995" y="76" font-size="7.4" font-weight="700" text-anchor="middle" fill="var(--ink)">알루미늄 16%</text>
+  <rect x="462.3" y="58" width="71.7" height="28" fill="var(--dg-cool)" fill-opacity="0.18" stroke="var(--dg-cool)" stroke-width="1.1"/>
+  <text x="498.11199999999997" y="76" font-size="7.4" font-weight="700" text-anchor="middle" fill="var(--ink)">PBAN 14%</text>
+  <rect x="534.0" y="58" width="2.0" height="28" fill="var(--dg-green)" fill-opacity="0.30" stroke="var(--dg-green)" stroke-width="1.0"/>
+  <line x1="24" y1="104" x2="536" y2="104" stroke="var(--border)" stroke-width="1"/>
+  <rect x="24" y="112" width="10" height="10" rx="2" fill="var(--dg-hot)" fill-opacity="0.25" stroke="var(--dg-hot)" stroke-width="1"/>
+  <text x="40" y="121" font-size="7.8" fill="var(--ink-soft)">산화제 — 과염소산암모늄(AP, NH₄ClO₄): 탈 산소를 스스로 공급한다</text>
+  <rect x="24" y="134" width="10" height="10" rx="2" fill="var(--dg-warm)" fill-opacity="0.28" stroke="var(--dg-warm)" stroke-width="1"/>
+  <text x="40" y="143" font-size="7.8" fill="var(--ink-soft)">연료 — 알루미늄 분말 16%: 높은 열과 눈이 부신 불꽃, 무거운 산화알루미늄 입자</text>
+  <rect x="24" y="156" width="10" height="10" rx="2" fill="var(--dg-cool)" fill-opacity="0.22" stroke="var(--dg-cool)" stroke-width="1"/>
+  <text x="40" y="165" font-size="7.8" fill="var(--ink-soft)">결합제 — PBAN 12% + 에폭시 경화제 2%: 가루를 붙이고 자체도 탄다 (HTPB 계열도 흔하다)</text>
+  <rect x="24" y="178" width="10" height="10" rx="2" fill="var(--dg-green)" fill-opacity="0.35" stroke="var(--dg-green)" stroke-width="1"/>
+  <text x="40" y="187" font-size="7.8" fill="var(--ink-soft)">촉매 — 산화철 0.2~0.4%: 연소 속도를 맞춘다 · 베가 P80은 AP 69% · Al 19% · HTPB 12%</text>
+  <line x1="24" y1="200" x2="536" y2="200" stroke="var(--border)" stroke-width="1"/>
+  <rect x="28" y="226" width="76" height="54" rx="3" fill="var(--dg-neutral)" fill-opacity="0.06" stroke="currentColor" stroke-width="1.2"/>
+  <rect x="34" y="232" width="64" height="42" fill="var(--dg-warm)" fill-opacity="0.20"/>
+  <rect x="34" y="247" width="64" height="12" fill="var(--surface-soft)" stroke="var(--dg-cool)" stroke-width="0.9"/>
+  <text x="118" y="238" font-size="7.8" font-weight="700" fill="var(--ink)">고체 — 한 덩어리 안에 연료와 산화제</text>
+  <text x="118" y="254" font-size="7.6" fill="var(--ink-soft)">탱크·펌프·밸브 없이 통 하나로 끝</text>
+  <text x="118" y="270" font-size="7.6" fill="var(--ink-soft)">한 번 점화하면 끌 수 없다</text>
+  <rect x="294" y="228" width="32" height="16" rx="3" fill="var(--dg-cool)" fill-opacity="0.20" stroke="var(--dg-cool)" stroke-width="1"/>
+  <rect x="294" y="254" width="32" height="16" rx="3" fill="var(--dg-warm)" fill-opacity="0.22" stroke="var(--dg-warm)" stroke-width="1"/>
+  <circle cx="344" cy="250" r="8" fill="var(--dg-green)" fill-opacity="0.25" stroke="var(--dg-green)" stroke-width="1.1"/>
+  <rect x="360" y="234" width="16" height="32" rx="3" fill="var(--dg-hot)" fill-opacity="0.18" stroke="var(--dg-hot)" stroke-width="1.1"/>
+  <line x1="326" y1="236" x2="337" y2="246" stroke="var(--dg-cool)" stroke-width="1.1"/>
+  <line x1="326" y1="262" x2="337" y2="254" stroke="var(--dg-warm)" stroke-width="1.1"/>
+  <line x1="352" y1="250" x2="360" y2="250" stroke="var(--dg-green)" stroke-width="1.1"/>
+  <text x="386" y="238" font-size="7.8" font-weight="700" fill="var(--ink)">액체 — 연료와 산화제를 따로 담고</text>
+  <text x="386" y="254" font-size="7.6" fill="var(--ink-soft)">터보펌프로 연소실에 밀어 넣는다</text>
+  <text x="386" y="270" font-size="7.6" fill="var(--ink-soft)">밸브로 추력을 줄이고 끌 수 있다</text>
+  <text x="24" y="312" font-size="7.8" fill="var(--ink-soft)">· 고체 추진제는 연료와 산화제가 한 덩어리 안에 있어 공기가 없어도 타고, 펌프·밸브·탱크가 없다.</text>
+  <text x="24" y="330" font-size="7.8" fill="var(--ink-soft)">· 대신 추력을 줄이거나 끌 밸브가 없다 — 연소 면적은 그레인 구멍 모양이 정한다(그림 5-4).</text>
+  <text x="24" y="348" font-size="7.4" fill="var(--ink-muted)">※ 막대 오른쪽 끝의 산화철 촉매 0.4%는 너무 얇아 거의 보이지 않는다.</text>
+  </svg>
+          <figcaption>그림 5-2. 고체 추진제 APCP의 배합(질량 기준, 셔틀 SRB) — 과염소산암모늄 69.6퍼센트(산화제), 알루미늄 16퍼센트(연료), PBAN 결합제와 경화제 14퍼센트, 산화철 촉매 0.4퍼센트. 연료와 산화제가 한 덩어리 안에 함께 있어 공기 없이도 타고, 탱크·펌프·밸브가 필요 없다. 대신 추력을 줄이거나 끌 밸브가 없다.</figcaption>
+        </figure>
+
+        <h2>3. 주조와 그레인 — 연료를 「통」에 붓지 않고 「모양」을 만든다</h2>
+        <p>고체 로켓을 만드는 일은 거대한 고무통 안에 화약 같은 반죽을 붓고, 가운데에 원하는 모양의 구멍을 남기는 일이다. 추진제가 통 안에서 굳어 만든 한 덩어리를 <strong>그레인</strong>(grain — grain은 '알갱이, 낟알')이라 부른다. 만들기 순서는 대략 이렇다. 먼저 <strong>케이싱</strong>(casing, 연소관)을 준비한다. 셔틀 SRB처럼 강철(D6AC 강)을 쓰기도 하고, 베가 P80이나 아리안 6의 P120C처럼 탄소섬유 다발을 회전하는 통에 감아 만든 복합재 케이싱(filament winding, 필라멘트 와인딩)을 쓰기도 한다. 케이싱 안쪽에는 두꺼운 고무 계열 <strong>단열재</strong>(insulation)를 붙인다. 추진제가 다 타고 난 뒤에도 케이싱이 3,000도의 열에 견디도록 막아 주는 옷이다. 그 위에 <strong>라이너</strong>(liner)를 발라 추진제와 단열재가 서로 달라붙게 한다.</p>
+        <p>다음은 <strong>주조</strong>(casting)다. 결합제 액체에 AP 가루, 알루미늄 가루, 촉매를 섞어 진흙처럼 된 반죽을 만든다. 이 반죽을 진공 탱크에 넣어 기포를 뽑는다. 기포가 남으면 연소 중에 구멍이 무너지거나 불안정하게 타올라 위험하다. 그다음 케이싱 안에 가운데 축인 <strong>맨드릴</strong>(mandrel, 중심축)을 세워 두고, 그 둘레에 반죽을 붓는다. 오븐에서 며칠 동안 가열해 굳힌 뒤(셔틀 SRB는 섭씨 57도에서 나흘) 식히고 맨드릴을 뽑아내면, 가운데에 맨드릴 단면 모양 그대로의 구멍이 남는다. 별 모양 맨드릴을 쓰면 별 모양 구멍이, 핀이 달린 맨드릴을 쓰면 핀구멍이 생긴다. 그레인의 구멍 모양은 이렇게 맨드릴 하나로 정해진다.</p>
+        <p>여기서 중요한 점이 있다. 추진제는 케이싱 안쪽에 단단히 달라붙어 있어(케이스 본딩) 바깥면으로는 타지 않는다. 양 끝면도 필요하면 절연제(인히비터)로 덮어 막는다. 그래서 연소는 오직 안쪽에 드러난 면에서만 시작해, 그 면이 면에 수직인 방향(바깥쪽)으로 조금씩 밀려 들어간다. 이 후퇴를 <strong>후퇴</strong>(regression)라 한다. 가운데 구멍은 단순히 빈 공간이 아니라 가스가 모여 노즐로 흘러가는 <strong>연소실</strong> 역할을 겸한다. 타면서 구멍이 넓어지고, 어느 순간 추진제가 얇은 조각(슬리버, sliver)만 남아 다 타면 연소가 끝난다.</p>
+        <p>다 타 버린 추진제는 스스로 케이싱을 열로부터 지켜 주는 두꺼운 벽이었다. 그래서 다 타고 나면 이번에는 붙여 둔 단열재와 라이너가 케이싱을 지킨다. 그림 5-3은 1977년 NASA가 그린 우주왕복선 고체 로켓 부스터(SRB)의 단면 설명도다. 맨 위의 노즈콘과 앞 스커트, 가운데의 추진제가 든 네 개의 모터 세그먼트, 아래의 노즐과 뒤 스커트, 그리고 두 세그먼트를 이어 붙이는 현장 이음매(field joint)와 분리 모터까지 한눈에 보인다. 큰 고체 로켓은 이렇게 한 덩어리로 만들지 않고 몇 개의 세그먼트(segment)로 나누어 공장에서 주조한 뒤, 발사장에서 이어 붙인다. 운반하기 쉽고 만들기 쉽게 하기 위해서다. 1986년 챌린저호 참사는 이 현장 이음매의 고무 씰(O링)이 추위에 굳어 뜨거운 가스를 막지 못한 데서 시작했다. 이음매 하나가 로켓 전체의 운명을 쥐고 있었던 셈이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p4-srb-cutaway.jpg" width="1600" height="1117" loading="lazy" decoding="async" alt="1977년 NASA가 그린 우주왕복선 고체 로켓 부스터의 컬러 단면 설명도. 위에서부터 노즈콘과 앞 스커트, 점화기가 든 앞 세그먼트, 네 개의 추진제 세그먼트, 아래의 노즐과 뒤 스커트, 앞뒤에 달린 분리 모터까지 영어 설명이 붙어 있다.">
+          <figcaption>
+            그림 5-3. 우주왕복선 고체 로켓 부스터(SRB)의 단면 설명도(1977년). 맨 위 점화기에서 시작해 추진제 그레인이 든 네 세그먼트, 아래의 가동 노즐과 추력 방향 제어 장치, 앞뒤의 분리 모터까지 보인다. 세그먼트를 이어 붙이는 현장 이음매도 표시되어 있다.
+            <span class="credit">그림: NASA, 1977, <a href="https://commons.wikimedia.org/wiki/File:Solid_Rocket_Booster_(SRB-SP-070B)_-_7776231.jpg" rel="noopener">Wikimedia Commons</a>, 퍼블릭 도메인 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <h2>4. 그레인의 구멍 모양 — 연소 면적을 설계한다</h2>
+        <p>고체 로켓의 추력은 한 순간에 타고 있는 면적, 곧 <strong>연소 면적</strong>(burning area)이 정한다. 같은 추진제라도 한 번에 넓게 타면 짧은 시간에 가스가 많이 나와 추력이 커지고, 좁게 타면 가스가 적게 나와 추력이 작아진다. 그리고 그 연소 면적은 시간에 따라 변한다. 후퇴하는 면의 넓이가 처음 모양에 따라 늘기도 하고 줄기도 하기 때문이다. 그래서 그레인의 구멍 모양은 단순한 모양 자르기가 아니라, 시간에 따라 추력이 어떻게 변할지를 미리 적어 넣는 설계도다. 그림 5-4는 대표적인 세 가지 구멍 모양을 3D 컷어웨이로 보인 것이다.</p>
+        <p>첫째는 <strong>원형 구멍</strong>(원통형 구멍, cylindrical bore)이다. 원통 모양의 구멍 안쪽 면이 타면서 구멍의 지름이 점점 커진다. 원둘레는 지름에 비례해 길어지므로, 타고 있는 면적은 시간이 지날수록 계속 커진다. 그래서 추력이 점점 커지는 <strong>점진형</strong>(progressive)이 된다. 만들기는 가장 쉽지만, 끝무렵에 압력과 추력이 가장 커지므로 케이싱과 노즐을 그 최대치에 맞춰 튼튼하게 만들어야 한다. 또 로켓이 가벼워지는 끝무렵에 추력까지 커지면 몸이 받는 가속도가 지나치게 올라간다.</p>
+        <p>둘째는 <strong>별형</strong>(star)이다. 원통 구멍의 둘레에 뾰족한 홈을 여덟 개, 열한 개처럼 여러 개 파 놓은 모양이다. 처음에는 뾰족한 홈들이 표면적을 크게 만든다. 타기 시작하면 뾰족한 끝부분이 먼저 둥글게 타 없어지며 면적이 줄어드는 한편, 구멍 전체의 지름이 커지며 원둘레는 길어진다. 이 두 변화가 서로 어긋나게 맞아떨어지도록 홈의 수와 깊이를 설계하면, 타는 동안의 면적이 거의 일정하게 유지된다. 그래서 추력도 거의 일정한 <strong>중립형</strong>(neutral)이 된다. 면적이 일정하면 케이싱과 노즐을 가장 효율적으로 쓸 수 있고, 추력을 조절할 수 없는 고체 로켓에서 가장 반가운 모양이다.</p>
+        <p>셋째는 <strong>핀오실</strong>(finocyl — fin은 '날개·핀', cyl은 '원통')이다. 가운데의 원통 구멍 둘레에 직사각형 날개(핀) 홈 여러 개가 바깥으로 뻗은 모양이다. 핀이 붙어 있는 동안에는 면적이 넓고, 핀이 타서 사라지면 원통 구멍만 남는다. 핀의 수, 길이, 두께를 조절하면 중립형에 가깝게 만들 수도 있고, 처음에는 넓게 타다가 갈수록 좁아지는 감소형 쪽으로 기울일 수도 있다. 모양을 자유롭게 빚어 원하는 추력 곡선을 만들 수 있어, 오늘날의 대형 고체 모터에 가장 널리 쓰인다. 그 밖에 끝면만 타는 <strong>엔드버너</strong>(end-burner — 끝면의 면적이 일정해 작은 추력으로 오래 탄다), 구멍을 여러 개 뚫은 다중 원통, 수레바퀴 모양의 웨건휠(wagon-wheel), 긴 홈을 판 슬롯(slotted) 그레인 등이 있다.</p>
+        <p>우주왕복선 SRB의 그레인은 이 세 가지를 적절히 섞은 좋은 예다. NASA의 설명 자료에 따르면, SRB의 네 세그먼트 가운데 맨 위의 앞 세그먼트에는 <strong>11각 별형</strong> 구멍이, 나머지 가운데 두 세그먼트와 아래 세그먼트에는 양 끝이 잘린 원뿔 모양(이중 잘린 원뿔, DTC)의 구멍이 뚫려 있다. 앞 세그먼트의 11각 별형이 이륙 순간의 큰 추력을 만들고, 별의 뾰족한 조각(슬리버)이 타 없어지며 발사 약 50초 뒤 추력이 3분의 1 줄어든다. 그 뒤로는 네 세그먼트의 원통 구멍이 타면서 추력이 완만히 다시 올라가고, 아래 세그먼트의 세 번 꺾인 구멍이 다 타 없어질 때 10초 남짓 곧게 꺼진다. 이렇게 한 로켓 안에서 별형과 원통형을 섞어, 이륙의 큰 힘과 최대 동압 구간의 부담 덜기를 한 그레인 안에 함께 담은 것이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p4-ch05-fig4-grains-3d.jpg" width="1344" height="1048" loading="lazy" decoding="async" alt="세 가지 고체 로켓 추진제 그레인의 3D 컷어웨이 기술 일러스트. 왼쪽은 원형 구멍, 가운데는 별 모양 구멍, 오른쪽은 원통 구멍에 직사각형 핀 여섯 개가 붙은 핀오실 구멍이다. 각 원통은 검은 케이싱, 주황색 단열재와 라이너, 회색 추진제의 층을 보여 주고, 번호 1~5의 한글 설명이 붙어 있다.">
+          <figcaption>그림 5-4. 고체 로켓 그레인 구멍 모양(3D 컷어웨이) — 왼쪽 원형 구멍은 둘레가 길어져 면적이 늘고(점진형), 가운데 별형은 뾰족한 부분이 먼저 타 없어져 면적이 거의 일정하며(중립형), 오른쪽 핀오실은 원통에 핀을 붙여 핀의 수와 길이로 원하는 추력 곡선을 빚는다.</figcaption>
+        </figure>
+
+        <h2>5. 추력 곡선 — 점진형·중립형·감소형</h2>
+        <p>어떤 그레인이든 점화 뒤 시간에 따른 추력을 그래프로 그린 것을 <strong>추력 곡선</strong>(thrust curve)이라 한다. 그림 5-5의 위쪽에 세 가지 기본형이 있다. 시간에 따라 추력이 커지는 <strong>점진형</strong>(progressive), 거의 일정한 <strong>중립형</strong>(neutral), 처음에 크고 점점 줄어드는 <strong>감소형</strong>(regressive)이다. 원형 구멍은 점진형이 되기 쉽고, 별형은 중립형, 원통 바깥면이 타는 그레인이나 끝이 둥글게 깎인 슬롯은 감소형이 되기 쉽다. 핀오실과 여러 모양을 섞은 그레인은 이 세 가지를 자유롭게 섞어 원하는 곡선을 만든다.</p>
+        <p>추력 곡선이 왜 이렇게 중요할까. 로켓은 발사대에 서 있을 때 가장 무겁기 때문에, 처음에는 무게보다 큰 추력으로 빠르게 떠올라야 한다. 그리고 발사 약 1분 뒤, 고도 10~15킬로미터 부근에서 소리의 속도를 넘어서는 동안 기체가 받는 공기 압력이 가장 커진다. 이것을 <strong>최대 동압</strong>(max Q, maximum dynamic pressure)이라 한다. 이 구간에서 추력을 조금 줄이면 기체와 구조가 받는 부담이 크게 줄어든다. 마지막으로 로켓이 거의 다 올라간 끝무렵에는 연료를 다 써서 무게가 가볍다. 같은 추력이라도 무게가 가벼우면 가속도가 훨씬 커지므로, 끝무렵에는 오히려 추력을 줄여야 몸이 버틴다. 그래서 고체 로켓의 이상적인 추력 곡선은 「이륙에서 크게, 최대 동압에서 한 번 낮추고, 다시 조금 올렸다가, 끝에서 곧게 꺼지는」 울퉁불퉁한 모양이 된다.</p>
+        <p>그림 5-5의 아래쪽은 셔틀 SRB의 어림 추력 곡선이다. 이륙 순간에는 11각 별형의 넓은 면적이 큰 추력을 내고, 약 50초 부근에서 별 조각이 타 없어지며 추력이 3분의 1가량 떨어진다. 이 구간이 바로 최대 동압 구간과 겹친다. 그 뒤로는 원통 구멍이 타면서 추력이 완만히 올라가고, 끝무렵 10초 동안은 삼중 테이퍼 구멍이 다 타 없어지며 곧게 꺼진다. 이 곡선은 점화하는 순간부터 정해져 있다. 액체 로켓처럼 점화 뒤에 추력을 조금 줄이거나 다시 켤 수는 없다. 고체 로켓은 「곡선을 주조한다」고 말하는 이유가 여기에 있다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p4-ch05-fig5-thrust-curves.jpg" width="1344" height="988" loading="lazy" decoding="async" alt="추력 곡선 정밀 도해. 위쪽 그래프에는 점진형(원형 구멍), 중립형(별형·엔드버너), 감소형(바깥면 연소)의 세 곡선이 있고, 아래쪽 그래프에는 셔틀 SRB의 어림 추력 곡선이 이륙의 높은 추력, 약 50초의 최대 동압 구간에서 추력 3분의 1 감소, 끝 10초의 테일오프와 함께 그려져 있다.">
+          <figcaption>그림 5-5. 추력 곡선의 세 가지 얼굴과 실제 예(셔틀 SRB) — 위: 점진형·중립형·감소형. 아래: 셔틀 SRB는 이륙에서 11각 별형으로 큰 추력을 내고, 약 50초 부근 최대 동압 구간에서 별 조각이 타 없어지며 추력을 약 3분의 1 줄이고, 끝 10초 동안 곧게 꺼진다.</figcaption>
+        </figure>
+
+        <h2>6. 케이싱·단열재·노즐 — 타는 통을 붙잡아 두는 껍질</h2>
+        <p><strong>케이싱</strong>(casing, 연소관)은 60~100기압 안팎의 연소 압력과 로켓 전체의 무게를 함께 받아 내는 껍질이다. 셔틀 SRB의 케이싱은 두께가 있는 D6AC 강철 세그먼트 네 개로 만들어졌고, 발사대에 서 있을 때는 두 부스터의 뒤 스커트가 궤도선과 외부 탱크, 그리고 자기 무게까지 모두 떠받쳤다. SLS의 5세그먼트 부스터도 같은 강철 케이싱을 쓰며, 2,600톤이 넘는 SLS 전체의 무게가 부스터의 뒤 스커트를 지나 구조를 타고 발사대로 전해진다. 반면 베가 P80과 아리안 6의 P120C는 탄소섬유 다발을 회전하는 틀에 감아 만든 일체형 복합재 케이싱을 쓴다. P120C는 길이 13.5미터, 지름 3.4미터의 통에 추진제 142톤을 담고도 모터 전체 건조 무게가 11톤(케이싱 8.3톤)밖에 되지 않는다. 추진제 142톤을 11톤의 껍질로 붙잡아 두는 셈이다. 그림 5-6은 베가 P80 모터의 케이싱을 탄소섬유로 감는 작업이다.</p>
+        <p>케이싱 안쪽에는 앞 절에서 본 대로 두꺼운 <strong>단열재</strong>를 붙인다. 셔틀 초기 모델은 석면이 든 NBR 고무를 썼고, 지금은 석면 없는 EPDM 계열 고무를 쓴다. 추진제가 다 탄 뒤에도 남은 열이 케이싱에 닿지 않게 막는 마지막 방어선이다. 그 위의 <strong>라이너</strong>는 추진제와 단열재를 붙이는 얇은 접착층이다. 단열재와 라이너가 조금이라도 벌어지면 그 틈으로 불꽃이 스며들어 케이싱을 태운다.</p>
+        <p><strong>노즐</strong>은 고체 모터에서 가장 혹독한 곳을 견뎌야 한다. 3,100도의 가스와 함께 알루미늄이 타고 남은 단단한 산화알루미늄 입자가 초음속으로 노즐 벽과 목을 갈아먹기 때문이다. 그래서 고체 모터의 노즐은 안쪽에 흑연이나 탄소-탄소(C/C) 복합재, 탄소-페놀릭(phenolic) 같은 내열·내삭마 재료를 겹쳐 입힌다. 목 부분에는 녹는점이 아주 높은 흑연 인서트를 넣어 침식(erosion)을 늦춘다. 노즐 전체는 뒤 스커트에 짐벌(gimbal)로 매달려 있어 위아래·좌우로 몇 도씩 기울 수 있다. 이것이 <strong>추력 벡터 제어</strong>(TVC, Thrust Vector Control — Thrust '추력', Vector '방향', Control '제어')다. 셔틀 SRB의 노즐은 앞뒤로 최대 8도까지 기울어 추력을 엿가락처럼 휘게 했고, 그 힘으로 발사체의 방향을 잡았다. 고체 로켓은 추력의 크기를 바꿀 수 없지만, 방향은 이렇게 바꿀 수 있다. 추력 방향 제어가 없으면 고체 부스터는 그저 곧게만 밀어 줄 뿐, 로켓을 원하는 방향으로 몰 수 없다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p4-p80-filament-winding.jpg" width="981" height="566" loading="lazy" decoding="async" alt="베가 로켓 1단 P80 고체 로켓 모터의 케이싱을 탄소섬유로 감는 작업장 사진. 회전하는 검은 원통 위로 탄소섬유 다발이 여러 겹 감기며 매끄러운 검은 껍질을 만들고 있다.">
+          <figcaption>
+            그림 5-6. 베가 로켓 1단 P80 고체 로켓 모터의 필라멘트 와인딩 — 탄소섬유 다발을 회전하는 심재 위에 감아 일체형 복합재 케이싱을 만든다. P80은 추진제 88톤, 지름 3미터, 길이 약 11미터의 일체형 모터다.
+            <span class="credit">사진: Gdipasquale1, 2018-01-05, <a href="https://commons.wikimedia.org/wiki/File:Filament_winding_of_the_P80_solid_rocket_motor.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <h2>7. 점화기와 점화 — 한 번 불이 붙으면</h2>
+        <p>고체 로켓의 불을 붙이는 장치는 <strong>점화기</strong>(igniter)다. 점화기는 추진제 통의 맨 앞쪽에 달린 작은 고체 로켓이다. 셔틀 SRB의 점화기는 길이 48인치(약 1.2미터), 지름 17인치(약 43센티미터)로, 안에 추진제 134파운드(약 61킬로그램)가 든 40각 별형 그레인의 작은 모터다. 발사 명령이 내려지면 점화기가 먼저 불을 뿜고, 그 뜨거운 가스와 불씨가 그레인의 구멍을 따라 아래로 뻗어 나가며 구멍 전체 표면에 한꺼번에 불을 붙인다. 그레인의 속이 빈 구멍이 사실상 점화기의 불길이 지나가는 통로인 셈이다. 점화기에서 추진제 표면으로 불이 옮아가고 압력이 설계 압력까지 올라가는 데는 1초도 걸리지 않는다.</p>
+        <p>점화 회로에는 안전장치가 여러 겹 붙는다. 셔틀 SRB에는 점화 명령을 잠가 두는 <strong>점화안전장치</strong>(SAD, Safety and Arm Device — Safety '안전', Arm '장전', Device '장치')가 있어, 발사 직전에 장전(arm) 신호를 받아야 점화 회로가 이어진다. 발사대에서는 주엔진(RS-25) 세 대가 먼저 점화하여 정상 추력에 도달한 것을 확인한 뒤에야 두 SRB의 점화기가 작동한다. 두 SRB가 모두 정상 추력에 이르면 발사대 고정 볼트가 터지며 로켓이 떠오른다. 점화가 한쪽만 늦어도 로켓이 뒤틀리며 발사대에 부딪힐 수 있으므로, 두 부스터의 점화는 거의 동시에 같은 세기로 일어나야 한다. 4장에서 본 「작용과 반작용」이 두 갈래로 동시에 밀어 올려야만 똑바로 뜨는 셈이다.</p>
+        <p>그림 5-7은 1978년 미국 유타주 브리검시티 근처 시올콜 시험장에서 수평으로 누인 우주왕복선 SRB용 시험 모터 DM-2(Demonstration Motor 2)를 정지 연소한 사진이다. 지상 시험에서는 실제와 같은 크기의 모터를 수평으로 눕혀 점화하고, 추력 곡선과 케이싱 변형, 노즐 침식, 이음매의 기밀을 확인한다. 고체 모터는 한 번 점화하면 멈출 수 없으므로, 지상 시험은 처음부터 끝까지 한 번에 다 태워 버리는 일발승부다. 시험대가 부서질 것을 각오하고 모터를 수평으로 누여야 하는 이유이기도 하다. 그림 5-2에서 말한 대로 고체 추진제는 공기 없이도 타므로, 시험할 때와 우주에서 점화할 때의 차이는 공기보다 오히려 바깥 압력뿐이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p4-srb-dm2-test.jpg" width="1600" height="1250" loading="lazy" decoding="async" alt="1978년 미국 유타주 시올콜 시험장에서 수평으로 누여 정지 연소 중인 우주왕복선 SRB 개발용 시험 모터. 모터 끝에서 두껍고 밝은 흰 연기와 불꽃이 뿜어져 나와 시험대 주변을 하얗게 덮고 있다.">
+          <figcaption>
+            그림 5-7. 우주왕복선 SRB 시험 모터 DM-2의 정지 연소 시험(1978년, 유타주). 고체 모터는 한 번 점화하면 중간에 멈출 수 없으므로, 지상 시험은 추력 곡선 전체를 한 번에 확인하는 일발승부다. 두꺼운 흰 연기에는 염화수소 물방울과 산화알루미늄 입자가 섞여 있다.
+            <span class="credit">사진: NASA(사진가 미상), 1978, <a href="https://commons.wikimedia.org/wiki/File:Static_Test_Firing_DM-2_for_Solid_Rocket_Booster_-_GPN-2000-000053.jpg" rel="noopener">Wikimedia Commons</a>, 퍼블릭 도메인 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <h2>8. 멈출 수 없다는 말의 진짜 뜻 — 추력 종단의 어려움</h2>
+        <p>고체 로켓의 「멈출 수 없다」는 말은 정상적인 방법으로는 추력을 끌 수도, 줄일 수도 없다는 뜻이다. 밸브가 없고, 산화제가 연료와 섞여 한 덩어리 안에 있으므로 연료를 떼어 낼 수도 없다. 물을 뿌린다고 꺼지지도 않는다. 3,000도의 추진제 표면에 물을 뿌리면 수증기로 바뀌며 오히려 가스를 더 만들 뿐이다. 그래서 고체 모터의 정상적인 종료는 「설계한 대로 연료가 다 타는 것」 하나뿐이다. 셔틀 SRB는 약 123초 동안 연소한 뒤 스스로 꺼지고, 그때 떨어져 나간다. 액체 로켓처럼 「중간에 끄기」는 없다.</p>
+        <p>그런데 탄도 미사일처럼 정확한 속도로 연료를 끊어야 하는 곳에서는 연소를 도중에 끝내는 장치가 필요하다. 이것을 <strong>추력 종단</strong>(推力終端, thrust termination)이라고 한다. 가장 흔한 방법은 모터 옆면에 큰 배출구(포트)를 터뜨려 여는 것이다. 압력이 순식간에 빠져나가면 연소실 압력이 떨어지고, 압력이 낮아지면 추진제가 타는 속도도 급격히 떨어져 불꽃이 꺼진다. 연소를 「끄는」 것이 아니라 연소실의 압력을 빼앗아 스스로 꺼지게 만드는 것이다. 발사체가 위험한 방향으로 벗어났을 때 쓰는 범위 안전 장치(range safety system)는 더 과격하다. 케이싱을 세로로 쪼개는 폭발 코드(선상 폭약)를 터뜨려 케이싱을 찢고 가스를 옆으로 빼내어, 연소를 끊고 잔해가 안전한 구역 안에 떨어지게 한다. 우주왕복선 SRB에도 지상에서 보내는 명령으로 케이싱을 찢는 이 장치가 달려 있었다. 챌린저호 참사 때도 이 장치가 작동해 부스터를 파괴했지만, 그것은 이미 조종사들이 탄 궤도선이 사고를 겪은 뒤였다.</p>
+        <p>정상적인 부스터 분리에서도 고체 모터가 한 번 더 나온다. 부스터가 연소를 마치면 본체와의 연결 볼트를 폭발로 끊는 동시에, 부스터 앞뒤에 달린 작은 고체 로켓인 <strong>부스터 분리 모터</strong>(BSM, Booster Separation Motor — Booster '부스터', Separation '분리', Motor '모터')에 불을 붙여 빈 부스터를 확실하게 밀어낸다. SLS 부스터에는 앞쪽 네 기와 뒤쪽 네 기, 부스터당 모두 여덟 기(두 부스터 합쳐 16기)가 달려 있고, 한 기가 약 89킬로뉴턴(약 9톤힘)의 추력을 낸다. 셔틀 SRB에도 앞뒤에 분리 모터가 달려 있었다. 이 작은 모터들도 고체 로켓이라 한 번 점화하면 짧게 끝까지 탄다. 그림 5-8은 1981년 4월 12일 STS-1 첫 발사에서 두 SRB가 외부 탱크에서 떨어져 나가는 순간이다. 부스터 옆에 보이는 작은 불꽃이 분리 모터다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p4-sts1-srb-separation.jpg" width="1272" height="1600" loading="lazy" decoding="async" alt="1981년 4월 12일 STS-1 발사 직후, 우주왕복선 컬럼비아호의 외부 탱크에서 두 고체 로켓 부스터가 떨어져 나가는 모습을 아래에서 올려다본 사진. 어두운 하늘 아래 흰 외부 탱크와 궤도선 주위로 두 부스터가 갈라져 나가고, 부스터 끝에서 작은 분리 모터 불꽃이 보인다.">
+          <figcaption>
+            그림 5-8. STS-1 첫 발사에서 두 고체 로켓 부스터가 떨어져 나가는 순간(1981년 4월 12일). 연소를 마친 부스터는 폭발 볼트가 풀리고 앞뒤의 작은 고체 로켓(분리 모터)의 불꽃에 밀려 외부 탱크에서 멀어진다. 이 부스터들은 바다에 떨어진 뒤 낙하산으로 회수되어 다시 쓰였다.
+            <span class="credit">사진: NASA, 1981-04-12, <a href="https://commons.wikimedia.org/wiki/File:STS-1_The_Shuttle%27s_Solid_Rocket_Boosters_break_away_from_Columbia%27s_External_Tank.jpg" rel="noopener">Wikimedia Commons</a>, 퍼블릭 도메인 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <p>고체 로켓은 추력 조절과 재점화가 안 되는 대신 구조가 단순하고 추력이 크며 저장성이 좋다. 액체 로켓은 밸브로 추력을 줄이고 끄고 다시 켤 수 있고 비추력도 높지만, 터보펌프와 배관과 밸브가 많고 극저온 추진제를 채우고 탱크를 차갑게 식히는 준비가 필요하다. 그래서 큰 발사체는 대개 둘을 섞는다. 우주왕복선과 SLS, 아리안 5·6은 액체 엔진으로 만든 코어(또는 1단)에 고체 부스터를 옆에 붙이고, 베가는 모든 단을 고체로 만들고 맨 위의 위성 투입용 모듈만 액체로 둔다. 한국의 나로호는 1단을 액체로, 2단 위성 투입 킥 모터를 고체로 만들었다. 누리호는 세 단을 모두 액체로 만든 대조적인 예다. 고체 로켓은 「한 번만 강하게」, 액체 로켓은 「여러 번 섬세하게」에 강하다. 어느 쪽이 더 낫다기보다, 로켓의 어느 자리에서 무슨 일을 해야 하는지가 고체와 액체를 갈라 놓는다.</p>
+
+        <h2>9. 고체 로켓의 자리 — 표 5-1과 함께</h2>
+        <p>표 5-1에서 대표적인 고체 로켓들과 대조용 누리호를 나란히 보았다. 위의 네 줄 — 셔틀 SRB, SLS 부스터, 아리안 5의 EAP, 아리안 6·베가-C의 P120C — 는 모두 과염소산암모늄 계열의 복합 추진제를 쓰는 대형 고체 모터다. 셔틀 SRB는 강철 케이싱 네 세그먼트로 만들고 재사용했으며, SLS는 세그먼트를 다섯 개로 늘려 추력을 키웠다. 두 로켓 모두 부스터가 로켓 전체 추력의 70퍼센트가 넘는 몫을 이륙 순간에 맡았다. 아리안 6와 베가-C는 같은 P120C 모터를 둘이 나눠 쓴다. 하나는 아리안 6의 옆 부스터로, 하나는 베가-C의 1단으로 쓰는 식이다. 같은 모터를 대량으로 만들어 값을 낮추려는 선택이다. 베가의 1단 P80은 그 P120C의 바탕이 된 모터다.</p>
+        <p>맨 아래쪽의 나로호 2단 킥 모터는 지름 1미터가 안 되는 작은 고체 모터지만, 우주에서 진공 점화해 위성을 궤도에 올리는 데 성공한 국내 개발 모터다. 추력이 10톤힘에 못 미치지만 비추력은 진공에서 290초에 가깝다. 누리호는 고체 부스터 없이 전부 액체 엔진으로 1단 300톤힘을 만든 대조 사례다. 1단의 75톤급 엔진 네 대를 한데 묶는 클러스터링(clustering)으로 힘을 냈고, 2단과 3단은 각각 1기씩 엔진을 써서 궤도를 섬세하게 조절한다. 고체 부스터가 없는 대신 엔진을 네 대나 묶어 제어해야 하는 어려움이 있었지만, 그 덕분에 추력 조절과 재점화가 자유롭다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 대표 고체 로켓과 대조 사례 비교 (공개 자료 대표값)</caption>
+            <thead>
+              <tr><th scope="col">부스터·모터 (사용처)</th><th scope="col">추진제</th><th scope="col">크기·무게</th><th scope="col">추력</th><th scope="col">연소 시간 · 비추력</th><th scope="col">특징</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">셔틀 SRB<br>(RSRM, 4세그먼트)</th><td>APCP — AP 69.8% · Al 16% · PBAN 12% + 경화제 · Fe₂O₃ 촉매</td><td>길이 45.5 m · 지름 3.71 m · 추진제 약 500톤 · 발사 시 약 590톤</td><td>최대 3,300,000 lbf (14.7 MN, 약 1,500톤힘) / 이륙 약 12.9 MN</td><td>약 123 s · 해면 242 s / 진공 268 s</td><td>앞 세그먼트 11각 별형 + 뒤 세 세그먼트 DTC·원통 구멍, 낙하산 회수·재사용, 노즐 ±8° TVC</td></tr>
+              <tr><th scope="row">SLS 5세그먼트 부스터<br>(아르테미스)</th><td>APCP — PBAN 계열</td><td>길이 54.1 m · 지름 3.7 m · 추진제 약 630톤 · 전체 약 726톤</td><td>최대 3,600,000 lbf (16,014 kN, 약 1,630톤힘) / 2기 합쳐 7.2 million lbf</td><td>약 126 s · —</td><td>셔틀 부스터를 5세그먼트로 늘려 1회용으로 개량, 부스터당 분리 모터 8기</td></tr>
+              <tr><th scope="row">아리안 5 EAP<br>(P230, 부스터 2기)</th><td>HTPB 계열 APCP — AP 약 68% · Al 18% · 결합제 14%</td><td>길이 31.6 m · 지름 3.05 m · 추진제 237.7톤 · 전체 약 277.5톤</td><td>진공 약 6,470 kN (약 660톤힘)</td><td>129 s · 진공 271~275 s / 해면 250 s</td><td>아리안 5의 고체 부스터, 앞 세그먼트 슬롯 그레인, 분리 뒤 대서양에 떨어짐</td></tr>
+              <tr><th scope="row">아리안 6 P120C<br>(부스터 2·4기, 베가-C 1단)</th><td>HTPB 계열 APCP</td><td>길이 13.5 m · 지름 3.4 m · 추진제 142톤 · 건조 11톤(케이싱 8.3톤)</td><td>평균 4,500 kN · 최대 4,615 kN (진공)</td><td>135 s · 진공 278.5 s</td><td>탄소섬유 일체형 케이싱, 아리안 6와 베가-C가 나눠 쓰는 공용 모터</td></tr>
+              <tr><th scope="row">베가 P80<br>(1단)</th><td>HTPB 1912 — AP 69% · Al 19% · HTPB 12%</td><td>길이 약 11 m · 지름 3 m · 추진제 88톤 · 전체 약 95톤</td><td>최대 진공 3,015~3,040 kN · 평균 2,200 kN</td><td>107~110 s · 진공 280 s</td><td>탄소섬유 일체형 케이싱, 2012년 첫 비행, P120C의 바탕</td></tr>
+              <tr><th scope="row">나로호 2단 킥 모터<br>(KSLV-I)</th><td>고체 복합 추진제</td><td>지름 0.98 m · 길이 2.34 m · 추진제 약 1.6톤</td><td>진공 최대 약 10톤힘 이하 (9.6톤힘, 약 94 kN)</td><td>약 59 s · 진공 289.8 s</td><td>국내 개발 고체 상단 모터, 진공 점화·잠입형 가동 노즐(TVC), 2013년 3차 발사 성공</td></tr>
+              <tr><th scope="row">누리호 (KSLV-II)<br>대조 — 전부 액체</th><td>케로신·액체산소</td><td>길이 47.2 m · 지름 3.5 m · 이륙 중량 200톤</td><td>1단 300톤힘(75톤급 4기) · 2단 75톤 · 3단 7톤</td><td>1.5톤 위성을 600~800 km 태양동기궤도로 · 75톤급 진공 비추력 304.8 s</td><td>고체 부스터 없이 전 단 액체, 1단 엔진 클러스터링, 추력 조절·재점화 가능</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>이 장은 세 문장으로 줄인다. 첫째, 고체 로켓은 연료와 산화제를 한 덩어리의 고체 추진제(APCP)로 굳혀 케이싱 안에 붓고, 가운데 구멍 모양(그레인)으로 연소 면적과 추력 곡선을 미리 새겨 넣는다. 둘째, 원형 구멍은 면적이 늘어 점진형, 별형은 면적이 일정해 중립형, 핀오실은 핀을 조절해 원하는 곡선을 만들며, 셔틀 SRB는 별형과 원통형을 섞어 이륙의 큰 추력과 최대 동압 구간의 추력 감소를 한 그레인에 담았다. 셋째, 고체 로켓은 한 번 점화하면 밸브로 끌 수 없어 추력 종단은 옆면 배출구나 케이싱 파열 같은 별도의 장치에 의존하며, 그 대신 단순함과 큰 추력, 저장성으로 부스터와 미사일의 주인공이 되었다.</p>
+        <p>다음 6장에서는 밸브와 펌프로 연료와 산화제를 조절하는 액체 로켓의 세계로 간다. 큰 힘을 내기 위해 연료를 수백 기압으로 밀어 올리는 터보펌프, 3,000도의 연소실을 연료로 식히는 재생 냉각, 가스 발생기 사이클과 다단 연소 사이클, 그리고 빈 단을 버리지 않고 되돌아오는 재사용 로켓까지 이어진다. 고체 로켓이 「한 번 불을 붙이면 멈추지 않는」 로켓이라면, 액체 로켓은 「불을 껐다 켰다 할 수 있는」 로켓이다. 그 자유가 얼마나 큰 대가를 요구하는지 6장에서 본다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① 풍선 입구 크기와 추력 곡선 — 풍선 두 개를 같은 크기로 불어 한 개는 입구를 크게 벌리고, 다른 한 개는 입구를 작게 쥐고 동시에 놓아 보세요. 입구가 큰 쪽은 공기가 한꺼번에 빠져나가 빠르고 짧게 날아가고, 작은 쪽은 오래 천천히 날아갑니다. 노즐 목의 넓이와 연소 면적이 추력의 크기와 지속 시간을 바꾸는 것과 같은 직관입니다.
+          ② 찰흙으로 그레인 구멍 만들기 — 고무찰흙을 원통으로 빚어 가운데를 젓가락으로 뚫어 보고, 다른 하나는 별 모양으로 파 보고, 또 하나는 원통 둘레에 날개 홈을 파 보세요. 단면을 칼로 반으로 잘라 안쪽 면적을 비교해 보면, 별 모양이 원형보다 안쪽 둘레가 훨씬 길다는 것을 알 수 있습니다. 타는 면적이 큰 쪽이 처음에 더 센 추력을 냅니다.
+          ③ 양초의 일정한 불꽃 — 양초에 불을 붙이고 한참 지켜보세요. 심지 둘레의 촛농이 타는 면적이 거의 일정해 불꽃의 크기도 일정하게 유지됩니다. 끝면만 일정하게 타는 엔드버너 그레인이 추력이 일정한 중립형이 되는 것과 비슷한 모습입니다.
+          ④ 고무 풍선을 손으로 쥐었을 때의 압력 — 풍선 입구를 손가락으로 막고 있으면 풍선 안의 공기가 손가락을 밀어냅니다. 입구를 조금 열면 바람이 세게 나오고, 더 열면 약해지며 오래 나옵니다. 고체 로켓의 노즐 목과 압력의 관계를 손끝으로 느껴 보는 셈입니다.
+          ⑤ 고체 로켓을 집에서 만들지 마세요 — 질산칼륨과 설탕, 화약, 성냥 머리, 알코올 등을 섞어 고체 로켓을 만드는 실험은 폭발과 화상, 화재, 법적 처벌의 위험이 매우 큽니다. 고체 로켓은 일단 불이 붙으면 멈출 수 없다는 것을 잊지 마세요. 모형 로켓을 날려 보고 싶다면 상용 전동(전기) 모터나 공인된 모형 로켓 모터를 쓰고, 안전 수칙과 법규를 지키세요.
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p4-ch04.html">
+          <span class="k">이전 글</span>
+          <span class="t">4편 · 4장. 공기가 없어도 왜 날아가는가 — 작용·반작용과 단 분리의 비밀</span>
+        </a>
+        <a class="next" href="index.html#p4-outline">
+          <span class="k">다음 글</span>
+          <span class="t">4편 2부는 계속됩니다 — 6장. 작은 집채만 한 힘을 뿜는 펌프 (액체 로켓, 예정) · 4편 목차로</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#p4-outline">4편 목차</a> · <a href="index.html#sup2-outline">별책 2 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#outline">1편 목차</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
