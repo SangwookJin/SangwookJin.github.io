@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>별책 1 · 2장. 유량 계측과 제어 — 오리피스에서 초임계 유체까지 — 오감으로 느끼는 열·유체 이야기</title>
-<meta name="description" content="1장에서 세운 배관 위에 유량계를 올린다. 차압식(오리피스·벤투리·유량 노즐)에서 시작해, 목이 마하 1에 잠기면 하류가 흔들려도 유량이 고정되는 음속 노즐(CFV), 진동하는 U자 관의 전향력 비틀림으로 진짜 질량과 밀도를 재는 코리올리 질량유량계, 기체가 빼앗아 간 열로 재는 열질량유량계와 MFC, 배관 밖에서 도착 시간차로 읽는 초음파 유량계, 그리고 액체 추진제용 캐비테이션 벤투리와 초임계 유체 계측까지 — 수식 없이 실무 직관과 현장 노하우로 읽는다.">
+<meta name="description" content="1장에서 세운 배관 위에 유량계를 올린다. 차압식(오리피스·벤투리·유량 노즐)에서 시작해, 목이 마하 1에 잠기면 하류가 흔들려도 유량이 고정되는 음속 노즐(CFV), 진동하는 U자 관의 전향력 비틀림으로 진짜 질량과 밀도를 재는 코리올리 질량유량계, 기체가 빼앗아 간 열로 재는 열질량유량계와 MFC(Mass Flow Controller — 질량 유량 제어기), 배관 밖에서 도착 시간차로 읽는 초음파 유량계, 그리고 액체 추진제용 캐비테이션 벤투리와 초임계 유체 계측까지 — 수식 없이 실무 직관과 현장 노하우로 읽는다.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
@@ -99,7 +99,7 @@
           <figcaption>그림 2-1. 오리피스 플랜지·차압 탭 설치 조립도(설치 순서 1→7). ① 상류 직관부(10 D 이상) → ② 차압 탭(상류·하류) → ③ 하류 직관부(5 D 이상) → ④ 개스킷(판 앞뒤에 한 장씩) → ⑤ 오리피스 플레이트(베벨 방향이 유입구 쪽) → ⑥ 볼트·너트 4세트 → ⑦ 차압 변환기와 임펄스 튜브. 두 탭의 차압을 읽어 유량을 구한다.</figcaption>
         </figure>
 
-        <h2>3. 질식 유량계 — 음속 노즐(sonic nozzle · CFV)</h2>
+        <h2>3. 질식 유량계 — 음속 노즐(sonic nozzle · CFV, Critical Flow Venturi)</h2>
         <p>2편 1장에서 라발 노즐을 보았다. 목에서 흐름이 마하 1에 잠기면 하류에서 무슨 일이 일어나도 그 소식이 목을 거슬러 올라오지 못한다. 이 「잠김」을 유량계로 만든 것이 <strong>음속 노즐</strong>(sonic nozzle)이다. 수렴하는 노즐을 지난 기체가 목에서 정확히 마하 1이 되면, 그 뒤로는 하류 압력을 아무리 바꿔도 목을 지나는 <strong>질량 유량</strong>이 변하지 않는다. 유량은 오직 상류의 압력(정체 압력)과 온도(전온도), 목의 단면적과 기체의 성질로만 정해진다.</p>
         <p>성립에는 조건이 있다. 하류 압력이 상류 압력에 비해 충분히 낮아야 목이 계속 마하 1로 잠긴다. 공기는 상류 압력의 약 <strong>0.53배</strong> 아래, 헬륨은 약 0.49배, 이산화탄소는 약 0.55배 아래로 유지되어야 한다. 하류(시험부나 진공조)가 이보다 압력이 높아지면 잠김이 풀려 유량이 뚝 떨어진다. 그래서 음속 노즐은 시험부가 충분히 낮은 압력을 유지하는 곳, 또는 목 뒤에 확산부를 붙여 압력을 일부 되찾는 <strong>임계 유량 벤투리</strong>(CFV, Critical Flow Venturi — Critical 임계의, Flow 흐름, Venturi 벤투리)와 함께 쓴다.</p>
         <p>현장에서 음속 노즐은 두 가지 역할로 만난다. 첫째는 <strong>기준 유량계</strong>(primary standard)다. 미국 NIST(National Institute of Standards and Technology, 미국 국립표준기술연구소), 독일 PTB(Physikalisch-Technische Bundesanstalt, 독일 연방물리기술원), 우리나라 KRISS(Korea Research Institute of Standards and Science, 한국표준과학연구원) 같은 표준기관이 음속 노즐과 정밀한 상류 압력·온도 측정으로 유량의 기준을 세우고, 다른 유량계를 교정한다. 둘째는 시험장의 <strong>노즐 뱅크</strong>다. 유량 계수가 조금씩 다른 음속 노즐 여러 개를 밸브로 켜고 꺼서 조합하면, 이산적이지만 아주 정확하고 하류에 흔들리지 않는 유량을 만들 수 있다. 이때도 유량은 상류 압력에 비례하고 전온도의 제곱근에 반비례하므로, 상류 압력계와 온도계의 정확도가 곧 유량의 정확도다. 습기와 먼지는 목 지름을 바꾸므로, 앞에 건조·여과 장치를 두고 목을 주기적으로 확인한다.</p>
