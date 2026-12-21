@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 2 · 9장. 손계산 홀에서 GPU까지 — CFD의 역사와 결정적 변곡점 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="1922년 루이스 프라이 리처드슨의 6만 4천 명 손계산 홀과 1928년 CFL 조건에서 1950년 폰 노이만·리히트마이어의 인공점성, 1958년 로스앨러모스 T-3 그룹 할로의 PIC·MAC, 1959년 고두노프에서 1990년대 WENO까지의 충격파 포착, 1960년대 헤스·스미스 패널법과 1981년 제임슨의 유한체적법·비정렬 격자, 1992년 SA·1994년 k-ω SST, PHOENICS·Fluent·STAR-CCM+·OpenFOAM, GPU·WMLES·AI 대리모델까지 CFD 100년의 주요 인물·변곡점·핵심 기술을 수식 없이 정리한다.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/sup2-ch09.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 2 · 9장. 손계산 홀에서 GPU까지 — CFD의 역사와 결정적 변곡점">
+<meta property="og:description" content="1922년 리처드슨의 6만 4천 명 손계산 홀과 1928년 CFL 조건에서 1959년 고두노프·MUSCL·Roe·TVD·WENO까지의 충격파 포착, 1960년대 패널법과 1981년 제임슨 유한체적법·비정렬 격자, 1992년 SA·1994년 k-ω SST, PHOENICS·Fluent·STAR-CCM+·OpenFOAM, GPU·WMLES·AI 대리모델까지 — CFD 100년의 주요 인물·변곡점·핵심 기술을 수식 없이 읽는다.">
+<meta property="og:url" content="https://sangwookjin.github.io/sup2-ch09.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/cfd-x43a-mach7.jpg">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:section" content="별책 2 · 바람을 만드는 시험 시설들">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 2 · 9장. 손계산 홀에서 GPU까지 — CFD의 역사와 결정적 변곡점",
+  "description": "1922년 리처드슨의 6만 4천 명 손계산 홀과 1928년 CFL 조건에서 1959년 고두노프·MUSCL·Roe·TVD·WENO까지의 충격파 포착, 1960년대 패널법과 1981년 제임슨 유한체적법·비정렬 격자, 1992년 SA·1994년 k-ω SST, PHOENICS·Fluent·STAR-CCM+·OpenFOAM, GPU·WMLES·AI 대리모델까지 — CFD 100년의 주요 인물·변곡점·핵심 기술을 수식 없이 읽는다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "url": "https://sangwookjin.github.io/sup2-ch09.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/sup2-ch09.html",
+  "image": "https://sangwookjin.github.io/assets/img/cfd-x43a-mach7.jpg",
+  "articleSection": "별책 2 · 바람을 만드는 시험 시설들",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://sangwookjin.github.io/sup2-ch09.html" },
+  "isPartOf": { "@type": "Blog", "name": "오감으로 느끼는 열·유체 이야기", "url": "https://sangwookjin.github.io/sup2-ch09.html" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2-outline">별책 2 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">별책 2 · 바람을 만드는 시험 시설들</p>
+        <span class="chip">별책 2 · 9장</span>
+        <h1>손계산 홀에서 GPU까지 — CFD의 <span style="white-space:nowrap">역사와 결정적 변곡점</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 21.</span>
+          <span>약 32분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">8장에서 컴퓨터 안의 풍동 CFD(Computational Fluid Dynamics, 전산유체역학)의 세 기둥 — 격자·지배방정식·수치기법 — 과 세 가지 검증 문제를 보았다. 이번 장은 그 세 기둥이 누가, 언제, 어떤 막힘 앞에서 만들어졌는지 따라가는 <strong>100년의 계보</strong>다. 1922년 루이스 프라이 리처드슨의 <strong>6만 4천 명 손계산 홀</strong>에서 1928년 CFL 조건, 1950년 폰 노이만·리히트마이어의 인공점성, 1959년 고두노프에서 WENO까지의 충격파 포착, 1960년대 패널법과 1981년 제임슨의 유한체적법, 1992년 SA·1994년 k-ω SST, 그리고 PHOENICS·Fluent·STAR-CCM+·OpenFOAM과 GPU·WMLES·AI 대리모델까지 — 이름과 연대를 따라가면 8장의 수치(數値)들이 단순한 옵션이 아니라 <strong>각 시대가 풀려던 문제의 이름</strong>이었음을 알게 된다. 수식은 한 줄도 쓰지 않는다.</p>
+      </header>
+
+      <div class="prose">
+
+        <h2>1. 1922년 손계산 홀 — 리처드슨의 꿈과 1928년 CFL 조건</h2>
+        <p>1922년 영국의 수학자·기상학자 <strong>루이스 프라이 리처드슨(Lewis Fry Richardson)</strong>은 케임브리지 대학 출판부에서 『Weather Prediction by Numerical Process』(수치 과정에 의한 일기예보)라는 책을 냈다. 대기를 가로세로 격자 칸으로 나누고, 각 칸의 압력·온도·밀도·바람을 <strong>유한차분(finite difference)</strong> — 도함수를 이웃 칸의 값 차이로 바꾸는 계산 — 으로 한 시간 걸음씩 전진시켜 내일 날씨를 계산하자는 제안이었다. 대기를 흐르는 공기 덩어리의 운동량과 열에너지가 이웃 칸으로 넘어가는 것을 회계장부처럼 한 줄씩 맞춰 나가는 일이었다.</p>
+        <p>그는 책의 11장에서 “이만큼 고생했으니 상상을 좀 해 보자”며 유명한 <strong>‘예보 공장(forecast factory)’</strong>을 그려 놓았다. 극장처럼 둥근 거대한 홀의 벽에는 지구 지도가 칠해져 있고, <strong>6만 4천 명의 인간 계산기</strong>가 제 칸 앞에 앉아 있다. 지도 위 칸마다 32명, 지구 전체의 활동적인 기둥 2,000개를 합친 숫자였다. 중앙 기둥 꼭대기 단상에는 전체를 지휘하는 사람이 앉아 오케스트라 지휘자처럼 앞서가는 지역에는 장미빛 등불을, 뒤처지는 지역에는 푸른빛 등불을 비춘다. 계산 결과는 작은 표지판에 적혀 이웃 칸 사람들이 읽고, 미래의 날씨를 모은 계산지는 공압관으로 조용한 방에 보내 전화로 송신소에 넘긴다. 오늘날의 병렬 컴퓨터가 하는 일 — <strong>영역 분할(domain decomposition)</strong>, 이웃 칸과만 값을 주고받기, 전체 속도를 맞추는 동기화 — 을 1922년에 사람으로 그려 본 셈이다.</p>
+
+        <figure class="photo" style="max-width:300px;margin-left:auto;margin-right:auto;">
+          <img src="assets/img/cfd-richardson.png" width="253" height="368" loading="lazy" decoding="async" alt="흑백 인물 사진. 짙은 양복을 입고 안경을 쓴 루이스 프라이 리처드슨이 정면을 바라보고 있다.">
+          <figcaption>
+            그림 9-1. 루이스 프라이 리처드슨(1881~1953). 1922년 『Weather Prediction by Numerical Process』에서 수치 일기예보의 원리와 6만 4천 명의 ‘예보 공장’ 상상을 남겼다.
+            <span class="credit">사진: NOAA, <a href="https://commons.wikimedia.org/wiki/File:Lewis_Fry_Richardson.png" rel="noopener">Wikimedia Commons</a>, 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <p>그런데 리처드슨이 직접 손으로 해 본 계산은 처참하게 틀렸다. 그가 6시간 시험 예보를 계산했더니 뮌헨 부근 한 지점의 기압이 6시간 만에 145 hPa이나 오르는 것으로 나왔다. 실제 날씨는 그렇게 변하지 않았다. 원리는 틀리지 않았지만, 관측 자료의 작은 불균형이 빠르게 움직이는 중력파로 커져 계산을 압도한 것이었다. 훗날 기상학자 피터 린치 등이 이 실패를 분석했고, 초기 자료를 ‘평형에 가깝게’ 다듬는 처리가 필요하다는 교훈을 남겼다. 그래서 리처드슨의 책은 성공한 예보의 기록이 아니라, <strong>계산으로 날씨를 예측할 수 있다는 원리와 그것이 얼마나 큰 병렬 계산인가</strong>를 먼저 보여 준 문서였다.</p>
+        <p>그 꿈을 가능하게 만든 것은 계산 조직만이 아니라 “한 시간 걸음을 얼마나 크게 갈 수 있는가”라는 수학적 조건이었다. 1928년 독일의 수학자 <strong>리하르트 쿠란트(Richard Courant)</strong>, <strong>쿠르트 프리드리히스(Kurt Friedrichs)</strong>, <strong>한스 레비(Hans Lewy)</strong>가 『수리물리학의 편미분방정식에 관하여』라는 긴 논문에서 이 문제를 정면으로 다뤘다. 요지는 이렇다. 한 시간 걸음 동안 계산이 볼 수 있는 정보는 이웃한 격자 칸 하나(또는 그 정도)까지다. 그런데 실제 파동이 그 시간 동안 두 칸, 세 칸을 가로질러 간다면, 계산은 파동이 지나간 사실을 ‘보지’ 못하고 엉뚱한 값을 낸다. 따라서 유한차분 계산이 실제 해를 따라가려면 <strong>시간 걸음이 격자 간격을 파동이 건너가는 시간보다 짧아야</strong> 한다. 이것이 <strong>CFL 조건(Courant–Friedrichs–Lewy condition, 코란트–프리드리히스–레비 조건)</strong>이다. 파동이 한 걸음 동안 지나가는 격자 칸 수를 오늘날 <strong>CFL 수(쿠란트 수)</strong>라 부른다.</p>
+        <p>CFL 조건은 단지 옛날 수학 논문의 결론이 아니다. 오늘날 모든 CFD 코드를 돌리면 화면에 CFL 수가 찍히고, 격자를 두 배로 고우면 시간 걸음도 두 배로 작아져 계산 시간이 크게 늘어난다. 리처드슨의 계산 홀은 ‘영역 분할 병렬 계산’으로, 1928년의 조건은 ‘시간 걸음의 속도 제한’으로 100년 뒤까지 그대로 살아 있다. 그 사이 사람들이 씨름한 것은 격자가 감당하기 어려운 <strong>충격파</strong>와 <strong>난류</strong>, 그리고 <strong>복잡한 비행기 형상</strong>이었다. 그림 9-2가 그 100년의 계보를 한 장에 그린 지도다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CFD 100년 연대기와 계보 지도. 1922년 리처드슨의 손계산 홀과 1928년 CFL 조건, 1940~60년대 폰 노이만·리히트마이어의 인공점성과 로스앨러모스 T-3 그룹 할로의 PIC·MAC, 1959년 고두노프에서 1990년대 WENO까지의 충격파 포착, 1960년대 헤스·스미스 패널법과 1981년 제임슨 유한체적법·비정렬 격자, 1992년 SA·1994년 k-ω SST, 1981년 PHOENICS·1983년 Fluent·2004년 OpenFOAM, 2000년대 이후 GPU·WMLES·AI 대리모델의 여섯 줄기를 한 장에 정리한다.">
+<defs><marker id="t9-ink" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker><marker id="t9-cool" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-cool)"/></marker><marker id="t9-warm" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-warm)"/></marker><marker id="t9-hot" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-hot)"/></marker><marker id="t9-green" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-green)"/></marker><marker id="t9-muted" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink-muted)"/></marker><marker id="t9-neutral" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-neutral)"/></marker></defs>
+<text x="20" y="22" font-size="11.8" fill="var(--ink)" font-weight="700">그림 9-2 — CFD 100년 연대기·계보 지도: 손계산 홀에서 GPU까지</text>
+<text x="20" y="39" font-size="8.6" fill="var(--ink-muted)">수치해석 · 격자와 공력 · 난류 모델 · 컴퓨팅 네 줄기가 만나 오늘의 CFD가 되었다</text>
+<line x1="70" y1="62" x2="70" y2="748" stroke="var(--border-strong)" stroke-width="2.2"/>
+<circle cx="70" cy="88" r="6" fill="var(--dg-cool)" stroke="var(--surface)" stroke-width="2"/>
+<text x="56" y="92" font-size="7.6" fill="var(--dg-cool)" font-weight="700" text-anchor="end">1922–1928</text>
+<rect x="94" y="70" width="448" height="98" rx="7" fill="var(--dg-cool)" opacity="0.06"/>
+<rect x="94" y="70" width="448" height="98" rx="7" fill="none" stroke="var(--dg-cool)" stroke-width="1.0" opacity="0.55"/>
+<text x="106" y="87" font-size="10" fill="var(--dg-cool)" font-weight="700">① 손계산 홀과 CFL</text>
+<text x="106" y="103" font-size="7.4" fill="var(--ink)">1922 리처드슨 — 6만 4천 명 계산 홀, 『Weather Prediction by Numerical Process』</text>
+<text x="106" y="121" font-size="7.4" fill="var(--ink)">1928 쿠란트·프리드리히스·레비 — CFL 조건: 한 걸음이 격자 한 칸을 넘지 못한다</text>
+<text x="106" y="139" font-size="7.0" fill="var(--ink-muted)">오늘날 모든 시간 전진 코드의 ‘시간 걸음 한계’와 영역 분할 병렬의 원형</text>
+<line x1="70" y1="96" x2="70" y2="180" stroke="var(--dg-cool)" stroke-width="1.4" opacity="0.6" marker-end="url(#t9-cool)"/>
+<circle cx="70" cy="202" r="6" fill="var(--dg-warm)" stroke="var(--surface)" stroke-width="2"/>
+<text x="56" y="206" font-size="7.6" fill="var(--dg-warm)" font-weight="700" text-anchor="end">1940s–1960s</text>
+<rect x="94" y="184" width="448" height="98" rx="7" fill="var(--dg-warm)" opacity="0.06"/>
+<rect x="94" y="184" width="448" height="98" rx="7" fill="none" stroke="var(--dg-warm)" stroke-width="1.0" opacity="0.55"/>
+<text x="106" y="201" font-size="10" fill="var(--dg-warm)" font-weight="700">② 로스앨러모스 수치 유체</text>
+<text x="106" y="217" font-size="7.4" fill="var(--ink)">1940s 폰 노이만 — 안정성 해석, 맨해튼 프로젝트의 폭발 계산</text>
+<text x="106" y="235" font-size="7.4" fill="var(--ink)">1950 폰 노이만·리히트마이어 — 인공점성으로 충격파를 ‘포착’하다</text>
+<text x="106" y="253" font-size="7.0" fill="var(--ink-muted)">1958 T-3 그룹·할로 — PIC(1957)·MAC(1965)·k-ε 난류 모델의 원류</text>
+<line x1="70" y1="210" x2="70" y2="294" stroke="var(--dg-warm)" stroke-width="1.4" opacity="0.6" marker-end="url(#t9-warm)"/>
+<circle cx="70" cy="316" r="6" fill="var(--dg-hot)" stroke="var(--surface)" stroke-width="2"/>
+<text x="56" y="320" font-size="7.6" fill="var(--dg-hot)" font-weight="700" text-anchor="end">1959–1990s</text>
+<rect x="94" y="298" width="448" height="98" rx="7" fill="var(--dg-hot)" opacity="0.06"/>
+<rect x="94" y="298" width="448" height="98" rx="7" fill="none" stroke="var(--dg-hot)" stroke-width="1.0" opacity="0.55"/>
+<text x="106" y="315" font-size="10" fill="var(--dg-hot)" font-weight="700">③ 충격파 포착의 고해상도 혁명</text>
+<text x="106" y="331" font-size="7.4" fill="var(--ink)">1959 고두노프 — 리만 해법과 ‘1차 정확도’ 정리의 벽</text>
+<text x="106" y="349" font-size="7.4" fill="var(--ink)">1979 반 레어 MUSCL → 1981 로 근사 리만 해법 → 1983 하튼 TVD</text>
+<text x="106" y="367" font-size="7.0" fill="var(--ink-muted)">1987~1996 오셔·슈 ENO·WENO — 매끄러운 곳은 고차, 충격파는 1~2칸</text>
+<line x1="70" y1="324" x2="70" y2="408" stroke="var(--dg-hot)" stroke-width="1.4" opacity="0.6" marker-end="url(#t9-hot)"/>
+<circle cx="70" cy="430" r="6" fill="var(--dg-green)" stroke="var(--surface)" stroke-width="2"/>
+<text x="56" y="434" font-size="7.6" fill="var(--dg-green)" font-weight="700" text-anchor="end">1960s–1990s</text>
+<rect x="94" y="412" width="448" height="98" rx="7" fill="var(--dg-green)" opacity="0.06"/>
+<rect x="94" y="412" width="448" height="98" rx="7" fill="none" stroke="var(--dg-green)" stroke-width="1.0" opacity="0.55"/>
+<text x="106" y="429" font-size="10" fill="var(--dg-green)" font-weight="700">④ 격자와 공력 설계의 확장</text>
+<text x="106" y="445" font-size="7.4" fill="var(--ink)">1960s 헤스·스미스 — 더글러스 패널법: 임의 3차원 물체 퍼텐셜 유동</text>
+<text x="106" y="463" font-size="7.4" fill="var(--ink)">1981 제임슨 — 유한체적법·룽게–쿠타·JST 인공소산, 천음속 날개</text>
+<text x="106" y="481" font-size="7.0" fill="var(--ink-muted)">1980s–90s 비정렬 자동 격자·AMR — CAD 형상에서 복잡한 비행기 전체로</text>
+<line x1="70" y1="438" x2="70" y2="522" stroke="var(--dg-green)" stroke-width="1.4" opacity="0.6" marker-end="url(#t9-green)"/>
+<circle cx="70" cy="544" r="6" fill="var(--dg-cool)" stroke="var(--surface)" stroke-width="2"/>
+<text x="56" y="548" font-size="7.6" fill="var(--dg-cool)" font-weight="700" text-anchor="end">1981–2004</text>
+<rect x="94" y="526" width="448" height="98" rx="7" fill="var(--dg-cool)" opacity="0.06"/>
+<rect x="94" y="526" width="448" height="98" rx="7" fill="none" stroke="var(--dg-cool)" stroke-width="1.0" opacity="0.55"/>
+<text x="106" y="543" font-size="10" fill="var(--dg-cool)" font-weight="700">⑤ 난류 표준과 상용화</text>
+<text x="106" y="559" font-size="7.4" fill="var(--ink)">1992 SA(스팔라트–올마라스) · 1994 k-ω SST(멘터) — RANS 두 표준</text>
+<text x="106" y="577" font-size="7.4" fill="var(--ink)">1981 PHOENICS(스폴딩) → 1983 Fluent → 2004 OpenFOAM(웰러)</text>
+<text x="106" y="595" font-size="7.0" fill="var(--ink-muted)">STAR-CCM+(2004) — 격자·솔버·후처리를 한 화면에 묶은 상용 흐름</text>
+<line x1="70" y1="552" x2="70" y2="636" stroke="var(--dg-cool)" stroke-width="1.4" opacity="0.6" marker-end="url(#t9-cool)"/>
+<circle cx="70" cy="658" r="6" fill="var(--dg-warm)" stroke="var(--surface)" stroke-width="2"/>
+<text x="56" y="662" font-size="7.6" fill="var(--dg-warm)" font-weight="700" text-anchor="end">2000s–2026</text>
+<rect x="94" y="640" width="448" height="98" rx="7" fill="var(--dg-warm)" opacity="0.06"/>
+<rect x="94" y="640" width="448" height="98" rx="7" fill="none" stroke="var(--dg-warm)" stroke-width="1.0" opacity="0.55"/>
+<text x="106" y="657" font-size="10" fill="var(--dg-warm)" font-weight="700">⑥ GPU·WMLES·AI 대리모델</text>
+<text x="106" y="673" font-size="7.4" fill="var(--ink)">2007 CUDA 이후 GPU가 CFD의 주 연산 장치로 — 엑사스케일 슈퍼컴퓨터</text>
+<text x="106" y="691" font-size="7.4" fill="var(--ink)">2010s~ 벽면 모델 LES(WMLES) — 벽은 모델, 큰 소용돌이는 직접</text>
+<text x="106" y="709" font-size="7.0" fill="var(--ink-muted)">2019 PINN·신경 연산자 — 빠른 대리모델과 물리·데이터 하이브리드</text>
+<text x="20" y="779" font-size="7.5" fill="var(--ink-muted)">네 줄기는 따로 태어났지만 오늘의 모든 코드 안에서 다시 만난다 — 격자·수치기법·난류모델·컴퓨팅을 고르는 일이 곧 계보를 고르는 일이다.</text>
+</svg>
+          <figcaption>그림 9-2. CFD 100년 연대기·계보 지도. 1922~28년의 손계산 홀·CFL 조건, 1940~60년대 로스앨러모스의 인공점성·PIC·MAC, 1959~90년대 고두노프에서 WENO까지의 충격파 포착, 1960~90년대 패널법·유한체적법·비정렬 격자, 1981~2004년 상용 코드와 SA·k-ω SST, 2000년대 이후 GPU·WMLES·AI 대리모델의 여섯 줄기를 정리했다. 오늘의 코드 안에서 이 줄기들은 다시 만난다.</figcaption>
+        </figure>
+
+        <h2>2. 맨해튼 프로젝트에서 T-3 그룹까지 — 폰 노이만의 인공점성과 할로의 PIC·MAC</h2>
+        <p>두 번째 변곡점은 전쟁에서 왔다. 1943년 시작된 <strong>맨해튼 프로젝트</strong>의 핵심 과제 하나는 내폭형 원자폭탄의 설계였다. 고체 폭약 바깥에서 폭발이 안쪽으로 모이고, 그 충격파가 서로 부딪히며 금속을 밀고 압축하는 과정은 해석적으로 풀 수 없는 강한 비선형 유체 문제였다. 1944년 로스앨러모스 보고서 LA-94에 정리된 1차원 계산에서는 <strong>충격파 맞춤(shock-fitting)</strong>이 쓰였다. 충격파가 어디 있는지 미리 알고 그 자리에만 점프 조건(랭킨–휴고니오 관계)을 적용하는 방식이었다. 하지만 충격파가 움직이고 서로 부딪히고 물질 경계를 지나는 2차원·3차원 문제에서는 손으로 충격파 위치를 따라갈 수 없다.</p>
+        <p><strong>존 폰 노이만(John von Neumann)</strong>은 1943년 로스앨러모스에 컨설턴트로 합류한 뒤 이 문제에 두 가지 씨앗을 남겼다. 첫째는 <strong>안정성 해석</strong>이다. 계산 오차를 여러 파동 모드로 나누어 보면, 시간 걸음마다 어떤 모드가 커지고 어떤 모드가 작아지는지 따라갈 수 있다. 이른바 <strong>폰 노이만 안정성 해석</strong>은 “이 시간 걸음과 이 격자에서 계산이 폭발하지 않는가”를 계산으로 판정하는 도구가 됐고, 오늘날 CFL 조건과 함께 모든 시간 전진 코드의 기본 점검표에 들어 있다.</p>
+        <p>둘째는 <strong>인공점성(artificial viscosity, 人工粘性)</strong>이다. 실제 충격파는 분자 평균 자유 경로 정도로 얇아 격자로는 그 두께를 표현할 수 없다. 충격파를 직접 ‘맞추지’ 않고 격자 위에 그냥 담으려고 하면, 충격파 양옆에서 값이 계속 위아래로 출렁이고 압력이 음수가 되어 계산이 터졌다. 폰 노이만과 <strong>로버트 리히트마이어(Robert D. Richtmyer)</strong>는 압축되는 곳에서만 큰 점성을, 팽창하는 곳에서는 0인 가짜 점성을 방정식에 넣었다. 1948년 리히트마이어가 로스앨러모스 보고서에서 처음 모양을 잡았고, 1950년 두 사람이 『유체역학적 충격파의 수치 계산 방법』으로 정리했다. 인공점성은 충격파를 2~3칸에 걸쳐 매끄럽게 ‘펴’ 주면서도 충격파 앞뒤의 압력·밀도·온도 도약은 맞게 유지했다. 이것이 <strong>충격파 포착(shock capturing)</strong>의 시작이다. 오늘날 제임슨 기법의 JST 인공소산, 로·하튼의 고해상도 해법에도 이 뿌리가 남아 있다.</p>
+
+        <figure class="photo" style="max-width:380px;margin-left:auto;margin-right:auto;">
+          <img src="assets/img/cfd-von-neumann.jpg" width="960" height="1204" loading="lazy" decoding="async" alt="흑백 인물 사진. 짙은 양복과 넥타이를 입은 존 폰 노이만이 앉아서 정면을 바라보고 있다.">
+          <figcaption>
+            그림 9-3. 1956년 미국 에너지부(DOE) 자료에 실린 존 폰 노이만. 로스앨러모스에서 안정성 해석과 인공점성을 이끌며 유체 계산을 ‘컴퓨터가 할 수 있는 일’로 만들었다.
+            <span class="credit">사진: U.S. Department of Energy, <a href="https://commons.wikimedia.org/wiki/File:HD.3F.191_(11239892036).jpg" rel="noopener">Wikimedia Commons(HD.3F.191)</a>, 퍼블릭 도메인 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <p>전후 로스앨러모스에서 이 계산 전통을 이어받은 것이 유체역학 그룹 <strong>T-3</strong>다. 1958년 이론부(Theoretical Division) 안에 만들어졌고, 1973년까지 초대 그룹장을 맡은 사람이 <strong>프랜시스 할로(Francis H. Harlow)</strong>다. 할로는 1950년대 중반 마사 에번스(Martha Evans)와 함께 <strong>PIC(Particle-in-Cell, 입자-격자법)</strong>를 만들었다. 격자 칸 안에 질량을 가진 입자를 뿌리고, 입자가 칸 사이를 옮겨 다니며 질량·운동량·에너지를 나르게 했다. 격자만으로는 표현하기 어려운 물질 경계의 큰 변형과 여러 물질이 섞이는 유동을 다룰 수 있었다. 1957년 논문으로 공개된 PIC는 IBM 701·704 같은 초기 상용 컴퓨터 위에서 돌았고, 훗날 <strong>FLIP(Fluid-Implicit-Particle, 1986)</strong>과 오늘날의 입자법·자유표면법으로 이어진다.</p>
+        <p>1965년 할로와 J. 에디 웰치(J. Eddie Welch)는 <strong>MAC(Marker-and-Cell, 표지 입자 격자법)</strong>을 내놓았다. 자유 표면이 있는 비압축성 유동 — 물이 컵을 넘치는 문제 같은 것 — 을 풀기 위해서였다. 입자는 유체 표면을 표시하는 표지 역할만 하고, 압력은 유체가 압축되지 않도록 푸아송 방정식을 풀어 정한다. MAC은 자유 표면이 있는 비압축성 유동을 푼 최초의 성공적인 기법으로 꼽힌다. 그리고 1960년대 후반 할로와 폴 나카야마(Paul Nakayama)는 난류 운동에너지의 소산률(ε)에 대한 수송 방정식을 제안했는데, 이것이 훗날 <strong>k-ε 모델</strong>의 원류가 됐다. 1972·1974년 런더와 스폴딩이 이를 표준 k-ε 모델로 다듬는다. 로스앨러모스의 전쟁 계산에서 태어난 도구들이 기상·항공·산업 유동으로 퍼져 나가는 통로였다.</p>
+
+        <h2>3. 충격파를 뭉개지 않는 법 — 고두노프에서 WENO까지</h2>
+        <p>인공점성은 충격파를 담을 수 있게 했지만 값이 컸다. 점성이 세면 충격파가 여러 칸에 걸쳐 뭉개지고, 점성이 약하면 충격파 옆에서 값이 출렁였다. 1950년대까지 중심차분 계열 기법(라스–웬드로프 등)은 매끄러운 파동에는 좋았지만 충격파에서 진동이 생겼다. 이 줄다리기를 끊은 사람은 소련의 수학자 <strong>세르게이 고두노프(Sergei K. Godunov)</strong>다. 1959년 그는 격자 칸 경계면마다 <strong>리만 문제(Riemann problem)</strong>를 풀자는 아이디어를 냈다. 리만 문제란 왼쪽의 균일한 기체와 오른쪽의 균일한 기체가 격막 하나로 맞서다가 격막이 사라진 순간, 그 사이에서 충격파·팽창파·접촉면이 어떻게 퍼져 나가는가를 묻는 문제다. 고두노프는 경계면에서 그 해의 값이 얼마나 흐르는지를 계산해 다음 시간 걸음의 값을 정했다.</p>
+        <p>고두노프 기법은 아름다웠지만 치명적인 제약이 있었다. 1차 정확도에 머물렀고, 더 나쁘게는 <strong>고두노프 정리</strong>가 “선형이면서 단조인 기법은 아무리 애써도 2차 정확도에 이르지 못한다”는 것을 증명했다. 단조(monotone)란 새로운 최댓값이나 최솟값을 만들지 않는다는 뜻이다. 충격파 옆에서 진동하지 않으려면 단조여야 하는데, 선형 기법으로 단조를 지키면 해가 매끄러운 곳에서도 봉우리가 깎여 1차 정확도로 떨어진다. 1차 정확도를 넘으려면 <strong>기법 자체를 비선형으로</strong> 만들어야 한다는 것이 이 정리의 숨은 메시지였다.</p>
+        <p>첫 걸음은 네덜란드 천체물리학자 <strong>브람 반 레어(Bram van Leer)</strong>가 뗐다. 그는 1972년 파리 회의에서 진동 없는 2차 기법을 발표한 뒤 1974~1979년 『Journal of Computational Physics』에 다섯 편의 논문을 이어 냈다. 이름은 <strong>MUSCL(Monotone Upstream-centered Scheme for Conservation Laws, 단조 상류 중심 보존 법칙 기법)</strong>이다. 각 칸 안의 값을 일정한 상자로 두지 않고 기울어진 직선(조각별 선형)으로 그리되, 충격파 근처에서는 기울기를 <strong>제한자(limiter)</strong>로 깎아 새로운 봉우리가 생기지 않게 했다. 매끄러운 곳에서는 2차 정확도를 얻고, 충격파에서는 1차처럼 단조로움을 지킨다. 첫 MUSCL 코드는 라이덴 천문대의 폴 우드워드(Paul Woodward)가 작성했다. 같은 시기 미국에서는 피터 콜렐라(Phillip Colella)가 조각 포물선 기법(PPM)으로 이를 더 높은 차수로 확장했다.</p>
+        <p>1981년 영국의 항공공학자 <strong>필립 로(Philip L. Roe)</strong>는 <strong>근사 리만 해법(Roe approximate Riemann solver)</strong>을 내놓았다. 정확한 리만 문제를 매번 푸는 대신, 두 칸 사이의 상태를 국소적으로 선형화해 그 사이의 점프를 파동별 강도로 나누는 <strong>플럭스 차이 분할(flux-difference splitting)</strong>이다. 계산이 훨씬 빠르고 충격파를 날카롭게 잡아, ‘로 기법’은 압축성 유동 코드의 주력이 됐다. 같은 해 스탠리 오셔(Stanley Osher)의 근사 해법도 나왔고, 훗날 하튼·라스·반 레어의 HLL 해법(1983)과 그 개량형 HLLC가 가족을 이루게 된다.</p>
+        <p>1983년 이스라엘 출신 수학자 <strong>아미 하튼(Ami Harten)</strong>은 제임스 글림(James Glimm)의 정리에서 힌트를 얻어 <strong>TVD(Total Variation Diminishing, 총변동 감소)</strong>라는 개념을 세웠다. 함수가 위아래로 오르내린 총량인 총변동이 시간이 지나도 늘지 않으면 새로운 진동이 생길 수 없다. 하튼은 이 조건을 만족하는 <strong>고해상도 기법(high-resolution scheme)</strong>을 만들고 제한자와 엔트로피 수정을 정리했다. 1980년대 내내 TVD는 ‘고해상도 기법’의 대명사였고, 상용 코드의 제한자 옵션도 대부분 이 계보에 속한다. 다만 2차원 이상에서는 TVD를 만족하는 기법이 1차 정확도로 떨어지는 한계가 굿먼과 르벡(1985)에 의해 증명됐다.</p>
+        <p>그래서 다음 혁명이 왔다. 1985년부터 하튼은 오셔, 비외른 엥크비스트(Björn Engquist), 수쿠마르 차크라바티(Sukumar Chakravarthy) 등과 함께 <strong>ENO(Essentially Non-Oscillatory, 본질적 비진동)</strong> 기법을 만들었다. 고정된 틀 대신 여러 후보 틀 가운데 가장 매끄러운 보간을 주는 틀을 골라 쓴다. 충격파를 가로지르는 틀은 버리고 매끄러운 쪽을 고르니 진동이 억제되고, 매끄러운 곳에서는 고차 정확도를 유지한다. 오셔의 제자 <strong>치왕 슈(Chi-Wang Shu)</strong>가 1988년 효율적인 구현을 내놓았다. 이어 1994년 류·오셔·챈이 후보 틀들을 가중 평균하는 <strong>WENO(Weighted Essentially Non-Oscillatory, 가중 본질적 비진동)</strong>를 제안했고, 1996년 장과 슈가 5차 WENO를 정리했다. 매끄러운 곳에서는 여러 틀에 고른 가중치를 주고, 충격파 근처에서는 매끄러운 틀에만 큰 가중치를 준다. 결과는 충격파 1~2칸, 매끄러운 파동은 고차 정확도다. 오늘날 NASA FUN3D·SU2·OpenFOAM의 압축성 해석에서 WENO와 TVD 제한자를 흔히 만난다.</p>
+        <p>이 계보가 별책 2의 8장에서 본 “충격파를 뭉개지 않는 법”의 정체다. 8장의 초음속 노즐·초음속 흡입구·열전달 세 문제는 모두 유한체적법 위에서 충격파를 포착해야 풀린다. 그림 9-4가 1차 정확도의 뭉개짐과 TVD·WENO의 날카로움을 같은 격자 위에 나란히 그렸다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="충격파 포착 기법의 진화를 보여 주는 세 그래프. 1차 정확도 풍상 기법은 충격파가 약 여덟 칸에 걸쳐 완만하게 뭉개지고, 2차 TVD·MUSCL은 제한자로 기울기를 깎아 두세 칸으로 좁히며, 5차 WENO는 매끄러운 곳은 고차로 유지하면서 충격파를 한두 칸에 날카롭게 잡는다.">
+<defs><marker id="s9-ink" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker><marker id="s9-cool" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-cool)"/></marker><marker id="s9-warm" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-warm)"/></marker><marker id="s9-hot" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-hot)"/></marker><marker id="s9-green" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-green)"/></marker><marker id="s9-muted" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink-muted)"/></marker><marker id="s9-neutral" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-neutral)"/></marker></defs>
+<text x="20" y="22" font-size="11.8" fill="var(--ink)" font-weight="700">그림 9-4 — 충격파 포착 기법의 진화: 뭉개짐에서 1~2칸 날카로움까지</text>
+<text x="20" y="39" font-size="8.6" fill="var(--ink-muted)">같은 충격파를 같은 22칸 격자에 담았을 때의 압력 분포 — 가로축은 위치, 세로축은 압력(위가 높음)</text>
+<rect x="14" y="58" width="532" height="116" rx="7" fill="var(--dg-neutral)" opacity="0.04"/>
+<rect x="14" y="58" width="532" height="116" rx="7" fill="none" stroke="var(--border-strong)" stroke-width="1"/>
+<text x="26" y="74" font-size="9.8" fill="var(--dg-warm)" font-weight="700">① 1차 정확도 풍상(고두노프·도너셀)</text>
+<line x1="92.0" y1="86" x2="92.0" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="111.7" y1="86" x2="111.7" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="131.4" y1="86" x2="131.4" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="151.0" y1="86" x2="151.0" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="170.7" y1="86" x2="170.7" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="190.4" y1="86" x2="190.4" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="210.1" y1="86" x2="210.1" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="229.8" y1="86" x2="229.8" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="249.5" y1="86" x2="249.5" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="269.1" y1="86" x2="269.1" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="288.8" y1="86" x2="288.8" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="308.5" y1="86" x2="308.5" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="328.2" y1="86" x2="328.2" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="347.9" y1="86" x2="347.9" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="367.5" y1="86" x2="367.5" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="387.2" y1="86" x2="387.2" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="406.9" y1="86" x2="406.9" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="426.6" y1="86" x2="426.6" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="446.3" y1="86" x2="446.3" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="466.0" y1="86" x2="466.0" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="485.6" y1="86" x2="485.6" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="505.3" y1="86" x2="505.3" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="525.0" y1="86" x2="525.0" y2="152" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="92" y1="152" x2="525" y2="152" stroke="var(--ink-muted)" stroke-width="1" opacity="0.6"/>
+<text x="84" y="94" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">높음</text>
+<text x="84" y="152" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">낮음</text>
+<line x1="305" y1="84" x2="305" y2="154" stroke="var(--ink-muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="309" y="89" font-size="6.4" fill="var(--ink-muted)">진짜 충격파</text>
+<polyline points="101.8,143.9 121.5,143.2 141.2,142.3 160.9,141.0 180.6,139.4 200.2,137.4 219.9,134.9 239.6,131.9 259.3,128.4 279.0,124.5 298.7,120.4 318.3,116.2 338.0,112.1 357.7,108.3 377.4,105.0 397.1,102.2 416.8,99.8 436.4,98.0 456.1,96.5 475.8,95.4 495.5,94.5 515.2,93.9" fill="none" stroke="var(--dg-warm)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="101.8" cy="143.9" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="121.5" cy="143.2" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="141.2" cy="142.3" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="160.9" cy="141.0" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="180.6" cy="139.4" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="200.2" cy="137.4" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="219.9" cy="134.9" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="239.6" cy="131.9" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="259.3" cy="128.4" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="279.0" cy="124.5" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="298.7" cy="120.4" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="318.3" cy="116.2" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="338.0" cy="112.1" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="357.7" cy="108.3" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="377.4" cy="105.0" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="397.1" cy="102.2" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="416.8" cy="99.8" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="436.4" cy="98.0" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="456.1" cy="96.5" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="475.8" cy="95.4" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="495.5" cy="94.5" r="1.6" fill="var(--dg-warm)"/>
+<circle cx="515.2" cy="93.9" r="1.6" fill="var(--dg-warm)"/>
+<line x1="505.3181818181818" y1="159" x2="525" y2="159" stroke="var(--dg-neutral)" stroke-width="1"/>
+<line x1="505.3181818181818" y1="156" x2="505.3181818181818" y2="162" stroke="var(--dg-neutral)" stroke-width="1"/>
+<line x1="525" y1="156" x2="525" y2="162" stroke="var(--dg-neutral)" stroke-width="1"/>
+<text x="525" y="171" font-size="6.4" fill="var(--ink-muted)" text-anchor="end">격자 한 칸</text>
+<text x="26" y="162" font-size="6.9" fill="var(--ink)">충격파가 8칸에 걸쳐 완만하게 번진다</text>
+<text x="26" y="172" font-size="6.9" fill="var(--ink-muted)">수의 점성이 크다 — 격자를 고우면 그만큼 칸이 늘어난다</text>
+<rect x="14" y="188" width="532" height="116" rx="7" fill="var(--dg-neutral)" opacity="0.04"/>
+<rect x="14" y="188" width="532" height="116" rx="7" fill="none" stroke="var(--border-strong)" stroke-width="1"/>
+<text x="26" y="204" font-size="9.8" fill="var(--dg-cool)" font-weight="700">② 2차 TVD · MUSCL(제한자)</text>
+<line x1="92.0" y1="216" x2="92.0" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="111.7" y1="216" x2="111.7" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="131.4" y1="216" x2="131.4" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="151.0" y1="216" x2="151.0" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="170.7" y1="216" x2="170.7" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="190.4" y1="216" x2="190.4" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="210.1" y1="216" x2="210.1" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="229.8" y1="216" x2="229.8" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="249.5" y1="216" x2="249.5" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="269.1" y1="216" x2="269.1" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="288.8" y1="216" x2="288.8" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="308.5" y1="216" x2="308.5" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="328.2" y1="216" x2="328.2" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="347.9" y1="216" x2="347.9" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="367.5" y1="216" x2="367.5" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="387.2" y1="216" x2="387.2" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="406.9" y1="216" x2="406.9" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="426.6" y1="216" x2="426.6" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="446.3" y1="216" x2="446.3" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="466.0" y1="216" x2="466.0" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="485.6" y1="216" x2="485.6" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="505.3" y1="216" x2="505.3" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="525.0" y1="216" x2="525.0" y2="282" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="92" y1="282" x2="525" y2="282" stroke="var(--ink-muted)" stroke-width="1" opacity="0.6"/>
+<text x="84" y="224" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">높음</text>
+<text x="84" y="282" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">낮음</text>
+<line x1="305" y1="214" x2="305" y2="284" stroke="var(--ink-muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="309" y="219" font-size="6.4" fill="var(--ink-muted)">진짜 충격파</text>
+<polyline points="101.8,276.0 121.5,276.0 141.2,275.9 160.9,275.9 180.6,275.7 200.2,275.4 219.9,274.6 239.6,272.8 259.3,269.2 279.0,262.5 298.7,252.6 318.3,241.6 338.0,232.7 357.7,227.2 377.4,224.4 397.1,223.1 416.8,222.5 436.4,222.2 456.1,222.1 475.8,222.0 495.5,222.0 515.2,222.0" fill="none" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="101.8" cy="276.0" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="121.5" cy="276.0" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="141.2" cy="275.9" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="160.9" cy="275.9" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="180.6" cy="275.7" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="200.2" cy="275.4" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="219.9" cy="274.6" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="239.6" cy="272.8" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="259.3" cy="269.2" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="279.0" cy="262.5" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="298.7" cy="252.6" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="318.3" cy="241.6" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="338.0" cy="232.7" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="357.7" cy="227.2" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="377.4" cy="224.4" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="397.1" cy="223.1" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="416.8" cy="222.5" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="436.4" cy="222.2" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="456.1" cy="222.1" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="475.8" cy="222.0" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="495.5" cy="222.0" r="1.6" fill="var(--dg-cool)"/>
+<circle cx="515.2" cy="222.0" r="1.6" fill="var(--dg-cool)"/>
+<line x1="505.3181818181818" y1="289" x2="525" y2="289" stroke="var(--dg-neutral)" stroke-width="1"/>
+<line x1="505.3181818181818" y1="286" x2="505.3181818181818" y2="292" stroke="var(--dg-neutral)" stroke-width="1"/>
+<line x1="525" y1="286" x2="525" y2="292" stroke="var(--dg-neutral)" stroke-width="1"/>
+<text x="525" y="301" font-size="6.4" fill="var(--ink-muted)" text-anchor="end">격자 한 칸</text>
+<text x="26" y="292" font-size="6.9" fill="var(--ink)">기울기를 제한자로 깎아 2~3칸으로 좁힌다</text>
+<text x="26" y="302" font-size="6.9" fill="var(--ink-muted)">충격파 옆에서 새로운 진동(과녁)을 만들지 않는다</text>
+<rect x="14" y="318" width="532" height="116" rx="7" fill="var(--dg-neutral)" opacity="0.04"/>
+<rect x="14" y="318" width="532" height="116" rx="7" fill="none" stroke="var(--border-strong)" stroke-width="1"/>
+<text x="26" y="334" font-size="9.8" fill="var(--dg-hot)" font-weight="700">③ 5차 WENO(가중 ENO)</text>
+<line x1="92.0" y1="346" x2="92.0" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="111.7" y1="346" x2="111.7" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="131.4" y1="346" x2="131.4" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="151.0" y1="346" x2="151.0" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="170.7" y1="346" x2="170.7" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="190.4" y1="346" x2="190.4" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="210.1" y1="346" x2="210.1" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="229.8" y1="346" x2="229.8" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="249.5" y1="346" x2="249.5" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="269.1" y1="346" x2="269.1" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="288.8" y1="346" x2="288.8" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="308.5" y1="346" x2="308.5" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="328.2" y1="346" x2="328.2" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="347.9" y1="346" x2="347.9" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="367.5" y1="346" x2="367.5" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="387.2" y1="346" x2="387.2" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="406.9" y1="346" x2="406.9" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="426.6" y1="346" x2="426.6" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="446.3" y1="346" x2="446.3" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="466.0" y1="346" x2="466.0" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="485.6" y1="346" x2="485.6" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="505.3" y1="346" x2="505.3" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="525.0" y1="346" x2="525.0" y2="412" stroke="var(--ink-muted)" stroke-width="0.45" opacity="0.22"/>
+<line x1="92" y1="412" x2="525" y2="412" stroke="var(--ink-muted)" stroke-width="1" opacity="0.6"/>
+<text x="84" y="354" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">높음</text>
+<text x="84" y="412" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">낮음</text>
+<line x1="305" y1="344" x2="305" y2="414" stroke="var(--ink-muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="309" y="349" font-size="6.4" fill="var(--ink-muted)">진짜 충격파</text>
+<polyline points="101.8,406.0 121.5,406.0 141.2,406.0 160.9,406.0 180.6,406.0 200.2,406.0 219.9,406.0 239.6,405.9 259.3,405.6 279.0,402.8 298.7,387.7 318.3,362.6 338.0,353.6 357.7,352.2 377.4,352.0 397.1,352.0 416.8,352.0 436.4,352.0 456.1,352.0 475.8,352.0 495.5,352.0 515.2,352.0" fill="none" stroke="var(--dg-hot)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="101.8" cy="406.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="121.5" cy="406.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="141.2" cy="406.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="160.9" cy="406.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="180.6" cy="406.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="200.2" cy="406.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="219.9" cy="406.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="239.6" cy="405.9" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="259.3" cy="405.6" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="279.0" cy="402.8" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="298.7" cy="387.7" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="318.3" cy="362.6" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="338.0" cy="353.6" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="357.7" cy="352.2" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="377.4" cy="352.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="397.1" cy="352.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="416.8" cy="352.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="436.4" cy="352.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="456.1" cy="352.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="475.8" cy="352.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="495.5" cy="352.0" r="1.6" fill="var(--dg-hot)"/>
+<circle cx="515.2" cy="352.0" r="1.6" fill="var(--dg-hot)"/>
+<line x1="505.3181818181818" y1="419" x2="525" y2="419" stroke="var(--dg-neutral)" stroke-width="1"/>
+<line x1="505.3181818181818" y1="416" x2="505.3181818181818" y2="422" stroke="var(--dg-neutral)" stroke-width="1"/>
+<line x1="525" y1="416" x2="525" y2="422" stroke="var(--dg-neutral)" stroke-width="1"/>
+<text x="525" y="431" font-size="6.4" fill="var(--ink-muted)" text-anchor="end">격자 한 칸</text>
+<text x="26" y="422" font-size="6.9" fill="var(--ink)">충격파는 1~2칸에 날카롭게, 매끄러운 파동은 고차 정확도로</text>
+<text x="26" y="432" font-size="6.9" fill="var(--ink-muted)">매끄러운 틀에만 큰 가중치 — 진동 없이 날카로움을 얻는다</text>
+<text x="20" y="468" font-size="7.4" fill="var(--ink-muted)">고두노프 정리 때문에 1차 선형 기법은 이 벽을 넘을 수 없었다 — 해법은 ‘기법을 비선형으로’ 만드는 것이었다.</text>
+<text x="20" y="485" font-size="7.4" fill="var(--ink-muted)">반 레어·로·하튼·오셔·슈의 공통된 발상 — 고차 정확도는 파동을 덜 뭉개고, 날카로움은 충격파 위치와 열유속 피크를 맞힌다.</text>
+</svg>
+          <figcaption>그림 9-4. 충격파 포착 기법의 진화. 같은 22칸 격자에 충격파를 담았을 때, 1차 정확도 풍상 기법은 충격파가 8칸에 걸쳐 완만하게 번지고, 2차 TVD·MUSCL은 제한자로 2~3칸까지 좁히며, 5차 WENO는 충격파를 1~2칸에 날카롭게 잡으면서 매끄러운 파동은 고차로 유지한다. 점은 격자 칸 중심의 계산값, 점선은 진짜 충격파 위치다.</figcaption>
+        </figure>
+
+        <h2>4. 비행기를 통째로 감싸다 — 패널법에서 유한체적법·비정렬 격자까지</h2>
+        <p>1960년대 제트 여객기와 초음속 항공기가 등장하면서 엔지니어들은 비행기 전체의 압력 분포를 계산하고 싶어졌다. 이때 등장한 것이 더글러스 항공의 공력 연구 그룹을 이끌던 <strong>A.M.O. 스미스(A. M. O. Smith)</strong>와 <strong>존 헤스(John L. Hess)</strong>의 <strong>패널법(panel method)</strong>이다. 1962년 더글러스 보고서 ES 4062, 1964년 『Journal of Ship Research』, 1967년 『Progress in Aerospace Sciences』의 긴 총설로 정리됐다. 발상은 단순했다. 물체 표면을 수백~수천 개의 작은 사각형 패널로 덮고, 각 패널 위에 근원(source) 세기를 두어 유체가 표면을 뚫지 못하게 하는 경계조건을 패널 중앙에서 맞춘다. 그러면 미지수는 패널 수만큼의 선형 연립방정식이 되고, 컴퓨터가 한 번에 풀어 준다.</p>
+        <p>퍼텐셜 유동은 라플라스 방정식을 따르므로 해를 겹칠 수 있고, 패널법은 이 성질을 이용해 임의의 3차원 물체에 적용할 수 있었다. 양력을 계산할 때는 근원 외에 와류(이중극)와 쿠타 조건을 더한다. 속도가 빠르고 항공기 전체를 다룰 수 있어 개념 설계의 첫 계산 도구가 됐고, 선박 유체역학에도 쓰였다. 한계도 분명했다. 비점성·비회전을 가정하므로 충격파·박리·점성을 모델 밖에 두고, 천음속에서는 퍼텐셜 방정식 자체가 비선형이 되어 충격파를 제대로 담지 못한다. 그래도 오늘날 항공기 개념 설계의 빠른 초기 탐색에 패널 코드가 여전히 쓰인다.</p>
+        <p>천음속 순항에서는 약한 충격파가 날개 위에 생기고, 충격파 뒤에서 엔트로피와 와류가 만들어져 퍼텐셜 유동 가정이 무너진다. 1970년대 후반부터 연구자들은 <strong>오일러 방정식</strong> — 점성과 열전도는 무시하지만 비선형이고 충격파를 담을 수 있는 방정식 — 을 3차원 형상에서 풀기 시작했다. 1981년 프린스턴의 <strong>앤서니 제임슨(Antony Jameson)</strong>이 도른사의 볼프강 슈미트(Wolfgang Schmidt), 텔아비브의 엘리 터켈(Eli Turkel)과 함께 발표한 AIAA 81-1259가 결정적이었다. <strong>유한체적법(Finite Volume Method, FVM, 有限體積法)</strong>으로 공간을 쪼개고, <strong>룽게–쿠타 시간 적분</strong>으로 정상 상태까지 밀어 보내며, 2차·4차 차분을 섞은 <strong>JST 인공소산</strong>으로 충격파 근처에서만 소산을 켜고 매끄러운 곳에서는 약하게 두었다. 제임슨은 1981년 2월 이 기법으로 3차원 후퇴익 오일러 계산을 Cray에서 돌렸고, 이후 다중격자(multigrid) 가속으로 천음속 날개 설계가 실용화됐다.</p>
+        <p>유한체적법이 중요한 이유는 ‘보존’에 있다. 격자 한 칸을 검사체적(control volume)으로 잡고, 그 경계면을 드나드는 질량·운동량·에너지 플럭스의 합이 칸 안에 쌓인 양과 같다고 직접 맞춘다. 유한요소법(FEM, 有限要素法)이 방정식에 가중함수를 곱해 적분하는 방식이라면, 유한체적법은 칸마다 보존량의 출입을 회계처럼 맞추는 방식이다. 충격파처럼 값이 불연속으로 뛰는 곳에서도 보존을 지키기 쉬워 압축성 유동의 표준이 됐다. 오늘날 상용·연구 코드의 뼈대는 대부분 제임슨식 유한체적법이다.</p>
+        <p>1980년대 후반부터 격자 쪽에서 두 번째 혁명이 일어났다. 구조 격자(structured grid)는 몸 주위에 O자·C자 모양의 규칙적인 사각 칸을 늘어놓는 방식으로, 날개 단면 같은 단순한 형상에는 효율적이지만 동체·날개·발전기·틈새가 얽힌 복잡한 형상에서는 격자를 짜는 데 몇 주에서 몇 달이 걸렸다. <strong>비정렬 격자(unstructured grid)</strong>는 삼각형(2차원)과 사면체(3차원)를 자동으로 생성한다. 델라우니 삼각분할과 전진면법 같은 알고리즘이 CAD 형상에서 직접 격자를 만들어 냈다. 1991년 플루언트의 Rampant·TGrid, 1991년 STAR-CD의 두 번째 판이 비정렬 상용 코드의 문을 열었고, NASA의 USM3D·FUN3D도 1990년대에 비정렬 솔버를 발전시켰다. 여기에 <strong>AMR(Adaptive Mesh Refinement, 적응 격자 세분화)</strong>가 더해졌다. 버거와 올리거(1984)가 제안하고 버거와 콜렐라(1989)가 정리한 방식으로, 충격파·와류·접촉면처럼 값이 급한 곳만 칸을 쪼개고 나머지는 성기게 둔다. 4진 트리·8진 트리로 칸을 나누고, 벽면 경계층에는 각기둥·육면체 층을 따로 쌓아 y+를 관리한다. 그 결과 수백만~수억 칸의 격자가 병렬 컴퓨터 위에서 돌아가며, 날개·동체·엔진 흡입구·랜딩기어가 모두 붙은 비행기 전체를 계산할 수 있게 됐다. 그림 9-5가 세 시대를 나란히 그렸다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="격자 혁명 도해. 왼쪽 패널법은 날개 표면만 사각 패널로 덮어 퍼텐셜 유동을 푸는 1960년대 방식이고, 가운데 구조 격자는 날개 주위를 사각 칸으로 감싸 유한체적법과 충격파 포착을 가능하게 한 1970~80년대 방식이며, 오른쪽 비정렬·적응 격자는 삼각형 자동 생성과 앞전·뒷전의 국소 세분화로 복잡한 형상과 충격파·박리를 1990년대 이후 계산하게 했다.">
+<defs><marker id="m9-ink" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker><marker id="m9-cool" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-cool)"/></marker><marker id="m9-warm" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-warm)"/></marker><marker id="m9-hot" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-hot)"/></marker><marker id="m9-green" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-green)"/></marker><marker id="m9-muted" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink-muted)"/></marker><marker id="m9-neutral" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-neutral)"/></marker></defs>
+<text x="20" y="22" font-size="11.8" fill="var(--ink)" font-weight="700">그림 9-5 — 격자의 세 시대: 표면 패널 → 구조 격자 → 비정렬·적응 격자(AMR)</text>
+<text x="20" y="39" font-size="8.6" fill="var(--ink-muted)">“얼마나 잘게 쪼개나”가 아니라 “복잡한 형상을 얼마나 자동으로, 필요한 곳에만 촘촘히”가 변곡점이었다</text>
+<rect x="14" y="56" width="160" height="330" rx="7" fill="var(--dg-neutral)" opacity="0.04"/>
+<rect x="14" y="56" width="160" height="330" rx="7" fill="none" stroke="var(--border-strong)" stroke-width="1"/>
+<text x="23" y="72" font-size="8.6" fill="var(--dg-cool)" font-weight="700">① 표면 패널 (1960s)</text>
+<rect x="198" y="56" width="160" height="330" rx="7" fill="var(--dg-neutral)" opacity="0.04"/>
+<rect x="198" y="56" width="160" height="330" rx="7" fill="none" stroke="var(--border-strong)" stroke-width="1"/>
+<text x="207" y="72" font-size="8.6" fill="var(--dg-warm)" font-weight="700">② 구조 격자 (1970s~80s)</text>
+<rect x="382" y="56" width="160" height="330" rx="7" fill="var(--dg-neutral)" opacity="0.04"/>
+<rect x="382" y="56" width="160" height="330" rx="7" fill="none" stroke="var(--border-strong)" stroke-width="1"/>
+<text x="391" y="72" font-size="8.6" fill="var(--dg-hot)" font-weight="700">③ 비정렬·적응 격자 (1990s~)</text>
+<path d="M 35.0,167.4 L 35.7,165.7 L 37.9,164.1 L 41.4,162.5 L 46.3,161.0 L 52.3,159.7 L 59.3,158.7 L 67.2,158.0 L 75.8,157.7 L 84.8,157.8 L 94.0,158.2 L 103.2,158.9 L 112.2,159.9 L 120.8,161.1 L 128.7,162.3 L 135.7,163.6 L 141.7,164.7 L 146.6,165.8 L 150.1,166.6 L 152.3,167.1 L 153.0,167.3 L 152.3,167.6 L 150.1,167.7 L 146.6,167.8 L 141.7,168.0 L 135.7,168.3 L 128.7,168.7 L 120.8,169.1 L 112.2,169.6 L 103.2,170.1 L 94.0,170.7 L 84.8,171.3 L 75.8,171.8 L 67.2,172.1 L 59.3,172.3 L 52.3,172.2 L 46.3,171.8 L 41.4,171.2 L 37.9,170.2 L 35.7,168.9 L 35.0,167.4 Z" fill="var(--dg-cool)" opacity="0.08"/>
+<line x1="35.0" y1="167.4" x2="35.7" y2="165.7" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="35.7" y1="165.7" x2="37.9" y2="164.1" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="37.9" y1="164.1" x2="41.4" y2="162.5" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="41.4" y1="162.5" x2="46.3" y2="161.0" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="46.3" y1="161.0" x2="52.3" y2="159.7" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="52.3" y1="159.7" x2="59.3" y2="158.7" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="59.3" y1="158.7" x2="67.2" y2="158.0" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="67.2" y1="158.0" x2="75.8" y2="157.7" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="75.8" y1="157.7" x2="84.8" y2="157.8" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="84.8" y1="157.8" x2="94.0" y2="158.2" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="94.0" y1="158.2" x2="103.2" y2="158.9" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="103.2" y1="158.9" x2="112.2" y2="159.9" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="112.2" y1="159.9" x2="120.8" y2="161.1" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="120.8" y1="161.1" x2="128.7" y2="162.3" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="128.7" y1="162.3" x2="135.7" y2="163.6" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="135.7" y1="163.6" x2="141.7" y2="164.7" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="141.7" y1="164.7" x2="146.6" y2="165.8" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="146.6" y1="165.8" x2="150.1" y2="166.6" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="150.1" y1="166.6" x2="152.3" y2="167.1" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="152.3" y1="167.1" x2="153.0" y2="167.3" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="153.0" y1="167.3" x2="152.3" y2="167.6" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="152.3" y1="167.6" x2="150.1" y2="167.7" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="150.1" y1="167.7" x2="146.6" y2="167.8" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="146.6" y1="167.8" x2="141.7" y2="168.0" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="141.7" y1="168.0" x2="135.7" y2="168.3" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="135.7" y1="168.3" x2="128.7" y2="168.7" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="128.7" y1="168.7" x2="120.8" y2="169.1" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="120.8" y1="169.1" x2="112.2" y2="169.6" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="112.2" y1="169.6" x2="103.2" y2="170.1" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="103.2" y1="170.1" x2="94.0" y2="170.7" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="94.0" y1="170.7" x2="84.8" y2="171.3" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="84.8" y1="171.3" x2="75.8" y2="171.8" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="75.8" y1="171.8" x2="67.2" y2="172.1" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="67.2" y1="172.1" x2="59.3" y2="172.3" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="59.3" y1="172.3" x2="52.3" y2="172.2" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="52.3" y1="172.2" x2="46.3" y2="171.8" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="46.3" y1="171.8" x2="41.4" y2="171.2" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="41.4" y1="171.2" x2="37.9" y2="170.2" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="37.9" y1="170.2" x2="35.7" y2="168.9" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="35.7" y1="168.9" x2="35.0" y2="167.4" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="35.0" y1="167.4" x2="35.0" y2="167.4" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="35.4" cy="166.6" r="2.0" fill="var(--ink)"/>
+<circle cx="43.8" cy="161.7" r="2.0" fill="var(--ink)"/>
+<circle cx="63.3" cy="158.3" r="2.0" fill="var(--ink)"/>
+<circle cx="89.4" cy="158.0" r="2.0" fill="var(--ink)"/>
+<circle cx="116.5" cy="160.5" r="2.0" fill="var(--ink)"/>
+<circle cx="138.7" cy="164.2" r="2.0" fill="var(--ink)"/>
+<circle cx="151.2" cy="166.8" r="2.0" fill="var(--ink)"/>
+<circle cx="151.2" cy="167.6" r="2.0" fill="var(--ink)"/>
+<circle cx="138.7" cy="168.2" r="2.0" fill="var(--ink)"/>
+<circle cx="116.5" cy="169.3" r="2.0" fill="var(--ink)"/>
+<circle cx="89.4" cy="171.0" r="2.0" fill="var(--ink)"/>
+<circle cx="63.3" cy="172.2" r="2.0" fill="var(--ink)"/>
+<circle cx="43.8" cy="171.5" r="2.0" fill="var(--ink)"/>
+<circle cx="35.4" cy="168.2" r="2.0" fill="var(--ink)"/>
+<text x="94.0" y="238" font-size="6.6" fill="var(--ink-muted)" text-anchor="middle">표면을 사각 패널로 덮고</text>
+<text x="94.0" y="249" font-size="6.6" fill="var(--ink-muted)" text-anchor="middle">패널마다 세기를 풀어 선형 연립방정식</text>
+<text x="23" y="314" font-size="6.7" fill="var(--ink)" if j==0 else "var(--ink-muted)">빠르고 싸다 — 비점성 퍼텐셜 유동</text>
+<text x="23" y="329" font-size="6.7" fill="var(--ink)" if j==0 else "var(--ink-muted)">충격파·박리·점성은 모델 밖</text>
+<text x="23" y="344" font-size="6.7" fill="var(--ink)" if j==0 else "var(--ink-muted)">개념 설계의 첫 계산으로 오늘도</text>
+<rect x="210.0" y="125.8" width="136.0" height="78.3" rx="21.0" fill="none" stroke="var(--dg-warm)" stroke-width="0.9" opacity="0.55"/>
+<rect x="194.0" y="115.9" width="168.0" height="98.2" rx="25.5" fill="none" stroke="var(--dg-warm)" stroke-width="0.9" opacity="0.55"/>
+<rect x="176.0" y="104.8" width="204.0" height="120.5" rx="30.6" fill="none" stroke="var(--dg-warm)" stroke-width="0.9" opacity="0.55"/>
+<rect x="156.0" y="92.4" width="244.0" height="145.3" rx="36.2" fill="none" stroke="var(--dg-warm)" stroke-width="0.9" opacity="0.55"/>
+<line x1="228.0" y1="167.0" x2="156.1" y2="170.0" stroke="var(--dg-warm)" stroke-width="0.55" opacity="0.55"/>
+<line x1="237.5" y1="161.6" x2="165.8" y2="155.5" stroke="var(--dg-warm)" stroke-width="0.55" opacity="0.55"/>
+<line x1="262.5" y1="158.8" x2="195.7" y2="132.1" stroke="var(--dg-warm)" stroke-width="0.55" opacity="0.55"/>
+<line x1="293.5" y1="160.7" x2="362.8" y2="141.3" stroke="var(--dg-warm)" stroke-width="0.55" opacity="0.55"/>
+<line x1="318.5" y1="164.8" x2="390.4" y2="164.4" stroke="var(--dg-warm)" stroke-width="0.55" opacity="0.55"/>
+<line x1="328.0" y1="166.9" x2="399.9" y2="169.7" stroke="var(--dg-warm)" stroke-width="0.55" opacity="0.55"/>
+<line x1="318.5" y1="167.6" x2="390.3" y2="172.1" stroke="var(--dg-warm)" stroke-width="0.55" opacity="0.55"/>
+<line x1="293.5" y1="168.9" x2="363.3" y2="186.4" stroke="var(--dg-warm)" stroke-width="0.55" opacity="0.55"/>
+<line x1="262.5" y1="170.7" x2="195.1" y2="195.8" stroke="var(--dg-warm)" stroke-width="0.55" opacity="0.55"/>
+<line x1="237.5" y1="170.8" x2="166.3" y2="181.0" stroke="var(--dg-warm)" stroke-width="0.55" opacity="0.55"/>
+<line x1="228.0" y1="167.0" x2="156.1" y2="170.0" stroke="var(--dg-warm)" stroke-width="0.55" opacity="0.55"/>
+<path d="M 228.0,167.0 L 228.6,165.6 L 230.4,164.2 L 233.4,162.8 L 237.5,161.6 L 242.6,160.5 L 248.6,159.6 L 255.3,159.1 L 262.5,158.8 L 270.2,158.9 L 278.0,159.2 L 285.8,159.9 L 293.5,160.7 L 300.7,161.7 L 307.4,162.7 L 313.4,163.8 L 318.5,164.8 L 322.6,165.7 L 325.6,166.3 L 327.4,166.8 L 328.0,166.9 L 327.4,167.2 L 325.6,167.3 L 322.6,167.4 L 318.5,167.6 L 313.4,167.8 L 307.4,168.1 L 300.7,168.5 L 293.5,168.9 L 285.8,169.3 L 278.0,169.8 L 270.2,170.3 L 262.5,170.7 L 255.3,171.0 L 248.6,171.2 L 242.6,171.1 L 237.5,170.8 L 233.4,170.2 L 230.4,169.4 L 228.6,168.3 L 228.0,167.0 Z" fill="var(--dg-warm)" opacity="0.16" stroke="var(--ink)" stroke-width="1.2"/>
+<text x="278.0" y="247" font-size="6.6" fill="var(--ink-muted)" text-anchor="middle">몸을 감싸는 사각 칸(C/O 격자)</text>
+<text x="207" y="314" font-size="6.7" fill="var(--ink)" if j==0 else "var(--ink-muted)">유한체적·충격파 포착·천음속 날개</text>
+<text x="207" y="329" font-size="6.7" fill="var(--ink)" if j==0 else "var(--ink-muted)">몸에 붙인 격자 — 짜는 노동이 크다</text>
+<text x="207" y="344" font-size="6.7" fill="var(--ink)" if j==0 else "var(--ink-muted)">복잡한 날개·틈새는 격자가 벽</text>
+<path d="M 410.0,167.1 L 410.6,165.7 L 412.5,164.2 L 415.7,162.8 L 419.9,161.4 L 425.2,160.3 L 431.4,159.4 L 438.4,158.8 L 445.9,158.6 L 453.9,158.6 L 462.0,159.0 L 470.1,159.7 L 478.1,160.5 L 485.6,161.5 L 492.6,162.6 L 498.8,163.7 L 504.1,164.8 L 508.3,165.7 L 511.5,166.4 L 513.4,166.8 L 514.0,167.0 L 513.4,167.3 L 511.5,167.4 L 508.3,167.5 L 504.1,167.7 L 498.8,167.9 L 492.6,168.2 L 485.6,168.6 L 478.1,169.0 L 470.1,169.5 L 462.0,170.0 L 453.9,170.5 L 445.9,171.0 L 438.4,171.3 L 431.4,171.4 L 425.2,171.3 L 419.9,171.0 L 415.7,170.4 L 412.5,169.6 L 410.6,168.5 L 410.0,167.1 Z" fill="var(--dg-hot)" opacity="0.12" stroke="var(--ink)" stroke-width="1.2"/>
+<polygon points="358.2,55.6 365.5,55.6 363.4,62.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,55.6 363.4,62.2 358.2,63.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,63.1 363.4,62.2 364.4,73.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,63.1 364.4,73.1 358.2,71.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,71.1 364.4,73.1 362.5,81.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,71.1 362.5,81.2 358.2,79.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,79.7 362.5,81.2 367.6,87.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,79.7 367.6,87.0 358.2,89.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,89.3 367.6,87.0 368.1,101.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,89.3 368.1,101.5 358.2,100.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,100.2 368.1,101.5 367.9,112.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,100.2 367.9,112.2 358.2,113.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,113.4 367.9,112.2 364.8,131.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,113.4 364.8,131.2 358.2,131.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,131.8 364.8,131.2 368.5,176.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,131.8 368.5,176.7 358.2,176.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,176.2 368.5,176.7 364.7,194.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,176.2 364.7,194.2 358.2,194.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,194.6 364.7,194.2 364.2,205.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,194.6 364.2,205.0 358.2,207.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,207.8 364.2,205.0 363.1,220.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,207.8 363.1,220.7 358.2,218.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,218.7 363.1,220.7 364.2,230.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,218.7 364.2,230.9 358.2,228.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,228.3 364.2,230.9 364.0,235.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,228.3 364.0,235.5 358.2,236.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,236.9 364.0,235.5 365.6,243.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,236.9 365.6,243.0 358.2,244.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,244.9 365.6,243.0 365.5,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="358.2,244.9 365.5,252.4 358.2,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="365.5,55.6 373.4,55.6 372.6,65.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="365.5,55.6 372.6,65.8 363.4,62.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="363.4,62.2 372.6,65.8 375.7,72.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="363.4,62.2 375.7,72.9 364.4,73.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="364.4,73.1 375.7,72.9 374.2,82.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="364.4,73.1 374.2,82.2 362.5,81.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="362.5,81.2 374.2,82.2 376.0,89.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="362.5,81.2 376.0,89.6 367.6,87.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="367.6,87.0 376.0,89.6 374.7,97.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="367.6,87.0 374.7,97.5 368.1,101.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="368.1,101.5 374.7,97.5 374.8,113.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="368.1,101.5 374.8,113.1 367.9,112.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="367.9,112.2 374.8,113.1 374.9,132.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="367.9,112.2 374.9,132.7 364.8,131.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="364.8,131.2 374.9,132.7 372.1,173.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="364.8,131.2 372.1,173.5 368.5,176.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="368.5,176.7 372.1,173.5 375.9,192.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="368.5,176.7 375.9,192.3 364.7,194.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="364.7,194.2 375.9,192.3 373.2,206.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="364.7,194.2 373.2,206.8 364.2,205.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="364.2,205.0 373.2,206.8 372.2,220.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="364.2,205.0 372.2,220.1 363.1,220.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="363.1,220.7 372.2,220.1 376.2,226.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="363.1,220.7 376.2,226.8 364.2,230.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="364.2,230.9 376.2,226.8 374.3,235.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="364.2,230.9 374.3,235.7 364.0,235.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="364.0,235.5 374.3,235.7 373.7,244.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="364.0,235.5 373.7,244.3 365.6,243.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="365.6,243.0 373.7,244.3 373.4,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="365.6,243.0 373.4,252.4 365.5,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="373.4,55.6 381.8,55.6 379.8,61.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="373.4,55.6 379.8,61.1 372.6,65.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="372.6,65.8 379.8,61.1 380.1,73.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="372.6,65.8 380.1,73.5 375.7,72.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="375.7,72.9 380.1,73.5 381.8,78.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="375.7,72.9 381.8,78.1 374.2,82.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="374.2,82.2 381.8,78.1 384.3,92.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="374.2,82.2 384.3,92.3 376.0,89.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="376.0,89.6 384.3,92.3 381.5,98.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="376.0,89.6 381.5,98.1 374.7,97.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="374.7,97.5 381.5,98.1 380.0,111.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="374.7,97.5 380.0,111.0 374.8,113.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="374.8,113.1 380.0,111.0 380.9,129.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="374.8,113.1 380.9,129.4 374.9,132.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="374.9,132.7 380.9,129.4 380.3,174.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="374.9,132.7 380.3,174.7 372.1,173.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="372.1,173.5 380.3,174.7 382.2,196.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="372.1,173.5 382.2,196.9 375.9,192.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="375.9,192.3 382.2,196.9 383.3,207.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="375.9,192.3 383.3,207.2 373.2,206.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="373.2,206.8 383.3,207.2 381.3,218.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="373.2,206.8 381.3,218.8 372.2,220.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="372.2,220.1 381.3,218.8 381.1,227.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="372.2,220.1 381.1,227.3 376.2,226.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="376.2,226.8 381.1,227.3 379.2,235.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="376.2,226.8 379.2,235.6 374.3,235.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="374.3,235.7 379.2,235.6 384.6,242.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="374.3,235.7 384.6,242.7 373.7,244.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="373.7,244.3 384.6,242.7 381.8,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="373.7,244.3 381.8,252.4 373.4,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="381.8,55.6 391.1,55.6 391.1,63.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="381.8,55.6 391.1,63.9 379.8,61.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="379.8,61.1 391.1,63.9 393.3,69.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="379.8,61.1 393.3,69.4 380.1,73.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="380.1,73.5 393.3,69.4 389.7,78.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="380.1,73.5 389.7,78.2 381.8,78.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="381.8,78.1 389.7,78.2 390.5,89.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="381.8,78.1 390.5,89.0 384.3,92.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="384.3,92.3 390.5,89.0 393.8,102.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="384.3,92.3 393.8,102.3 381.5,98.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="381.5,98.1 393.8,102.3 393.3,110.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="381.5,98.1 393.3,110.5 380.0,111.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="380.0,111.0 393.3,110.5 388.3,133.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="380.0,111.0 388.3,133.1 380.9,129.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="380.9,129.4 388.3,133.1 393.5,176.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="380.9,129.4 393.5,176.0 380.3,174.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="380.3,174.7 393.5,176.0 391.6,191.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="380.3,174.7 391.6,191.6 382.2,196.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="382.2,196.9 391.6,191.6 390.4,210.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="382.2,196.9 390.4,210.3 383.3,207.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="383.3,207.2 390.4,210.3 393.0,220.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="383.3,207.2 393.0,220.8 381.3,218.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="381.3,218.8 393.0,220.8 393.9,226.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="381.3,218.8 393.9,226.8 381.1,227.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="381.1,227.3 393.9,226.8 388.7,234.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="381.1,227.3 388.7,234.9 379.2,235.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="379.2,235.6 388.7,234.9 391.2,246.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="379.2,235.6 391.2,246.0 384.6,242.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="384.6,242.7 391.2,246.0 391.1,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="384.6,242.7 391.1,252.4 381.8,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="391.1,55.6 401.5,55.6 404.1,64.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="391.1,55.6 404.1,64.4 391.1,63.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="391.1,63.9 404.1,64.4 402.4,72.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="391.1,63.9 402.4,72.7 393.3,69.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="393.3,69.4 402.4,72.7 401.2,80.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="393.3,69.4 401.2,80.0 389.7,78.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="389.7,78.2 401.2,80.0 398.7,91.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="389.7,78.2 398.7,91.0 390.5,89.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="390.5,89.0 398.7,91.0 399.9,102.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="390.5,89.0 399.9,102.8 393.8,102.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="393.8,102.3 399.9,102.8 402.3,112.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="393.8,102.3 402.3,112.2 393.3,110.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="393.3,110.5 402.3,112.2 399.2,130.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="393.3,110.5 399.2,130.3 388.3,133.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="388.3,133.1 399.2,130.3 402.3,177.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="388.3,133.1 402.3,177.4 393.5,176.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="393.5,176.0 402.3,177.4 399.1,192.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="393.5,176.0 399.1,192.0 391.6,191.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="391.6,191.6 399.1,192.0 401.6,208.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="391.6,191.6 401.6,208.2 390.4,210.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="390.4,210.3 401.6,208.2 400.8,217.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="390.4,210.3 400.8,217.0 393.0,220.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="393.0,220.8 400.8,217.0 402.1,225.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="393.0,220.8 402.1,225.3 393.9,226.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="393.9,226.8 402.1,225.3 400.3,236.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="393.9,226.8 400.3,236.7 388.7,234.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="388.7,234.9 400.3,236.7 404.2,245.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="388.7,234.9 404.2,245.8 391.2,246.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="391.2,246.0 404.2,245.8 401.5,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="391.2,246.0 401.5,252.4 391.1,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="401.5,55.6 413.6,55.6 415.9,62.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="401.5,55.6 415.9,62.9 404.1,64.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="404.1,64.4 415.9,62.9 412.0,69.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="404.1,64.4 412.0,69.6 402.4,72.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="402.4,72.7 412.0,69.6 416.3,81.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="402.4,72.7 416.3,81.0 401.2,80.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="401.2,80.0 416.3,81.0 412.4,86.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="401.2,80.0 412.4,86.5 398.7,91.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="398.7,91.0 412.4,86.5 413.6,101.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="398.7,91.0 413.6,101.3 399.9,102.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="399.9,102.8 413.6,101.3 413.1,112.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="399.9,102.8 413.1,112.0 402.3,112.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="402.3,112.2 413.1,112.0 414.6,134.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="402.3,112.2 414.6,134.4 399.2,130.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="399.2,130.3 414.6,134.4 411.9,173.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="399.2,130.3 411.9,173.4 402.3,177.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="402.3,177.4 411.9,173.4 412.6,194.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="402.3,177.4 412.6,194.1 399.1,192.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="399.1,192.0 412.6,194.1 414.7,205.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="399.1,192.0 414.7,205.9 401.6,208.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="401.6,208.2 414.7,205.9 415.3,220.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="401.6,208.2 415.3,220.1 400.8,217.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="400.8,217.0 415.3,220.1 413.6,226.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="400.8,217.0 413.6,226.5 402.1,225.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="402.1,225.3 413.6,226.5 416.4,235.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="402.1,225.3 416.4,235.8 400.3,236.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="400.3,236.7 416.4,235.8 415.5,243.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="400.3,236.7 415.5,243.3 404.2,245.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="404.2,245.8 415.5,243.3 413.6,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="404.2,245.8 413.6,252.4 401.5,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="413.6,55.6 428.9,55.6 427.2,64.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="413.6,55.6 427.2,64.7 415.9,62.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="415.9,62.9 427.2,64.7 427.7,73.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="415.9,62.9 427.7,73.8 412.0,69.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="412.0,69.6 427.7,73.8 428.9,77.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="412.0,69.6 428.9,77.9 416.3,81.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="416.3,81.0 428.9,77.9 427.3,88.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="416.3,81.0 427.3,88.8 412.4,86.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="412.4,86.5 427.3,88.8 429.9,102.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="412.4,86.5 429.9,102.9 413.6,101.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="413.6,101.3 429.9,102.9 426.8,112.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="413.6,101.3 426.8,112.8 413.1,112.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="413.1,112.0 426.8,112.8 427.2,134.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="413.1,112.0 427.2,134.7 414.6,134.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="411.9,173.4 426.8,173.5 426.3,193.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="411.9,173.4 426.3,193.9 412.6,194.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="412.6,194.1 426.3,193.9 431.3,210.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="412.6,194.1 431.3,210.1 414.7,205.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="414.7,205.9 431.3,210.1 430.3,221.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="414.7,205.9 430.3,221.7 415.3,220.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="415.3,220.1 430.3,221.7 431.5,227.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="415.3,220.1 431.5,227.2 413.6,226.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="413.6,226.5 431.5,227.2 427.0,239.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="413.6,226.5 427.0,239.5 416.4,235.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="416.4,235.8 427.0,239.5 430.4,242.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="416.4,235.8 430.4,242.1 415.5,243.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="415.5,243.3 430.4,242.1 428.9,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="415.5,243.3 428.9,252.4 413.6,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="428.9,55.6 462.0,55.6 463.0,62.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="428.9,55.6 463.0,62.4 427.2,64.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="427.2,64.7 463.0,62.4 461.2,70.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="427.2,64.7 461.2,70.1 427.7,73.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="427.7,73.8 461.2,70.1 460.0,76.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="427.7,73.8 460.0,76.8 428.9,77.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="428.9,77.9 460.0,76.8 460.7,88.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="428.9,77.9 460.7,88.4 427.3,88.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="427.3,88.8 460.7,88.4 464.7,98.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="427.3,88.8 464.7,98.0 429.9,102.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="429.9,102.9 464.7,98.0 464.8,111.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="429.9,102.9 464.8,111.7 426.8,112.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="426.8,112.8 464.8,111.7 461.1,133.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="426.8,112.8 461.1,133.8 427.2,134.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="426.3,193.9 459.3,194.4 461.2,210.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="426.3,193.9 461.2,210.3 431.3,210.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="431.3,210.1 461.2,210.3 460.2,217.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="431.3,210.1 460.2,217.9 430.3,221.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="430.3,221.7 460.2,217.9 464.4,225.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="430.3,221.7 464.4,225.4 431.5,227.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="431.5,227.2 464.4,225.4 461.5,238.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="431.5,227.2 461.5,238.8 427.0,239.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="427.0,239.5 461.5,238.8 463.6,242.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="427.0,239.5 463.6,242.2 430.4,242.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="430.4,242.1 463.6,242.2 462.0,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="430.4,242.1 462.0,252.4 428.9,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="462.0,55.6 495.1,55.6 492.3,60.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="462.0,55.6 492.3,60.5 463.0,62.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="463.0,62.4 492.3,60.5 497.6,69.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="463.0,62.4 497.6,69.6 461.2,70.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="461.2,70.1 497.6,69.6 496.6,82.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="461.2,70.1 496.6,82.1 460.0,76.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="460.0,76.8 496.6,82.1 494.1,88.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="460.0,76.8 494.1,88.0 460.7,88.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="460.7,88.4 494.1,88.0 497.8,101.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="460.7,88.4 497.8,101.0 464.7,98.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="464.7,98.0 497.8,101.0 493.7,114.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="464.7,98.0 493.7,114.7 464.8,111.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="464.8,111.7 493.7,114.7 494.0,130.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="464.8,111.7 494.0,130.5 461.1,133.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="463.9,175.8 492.1,177.7 497.6,195.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="463.9,175.8 497.6,195.4 459.3,194.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="459.3,194.4 497.6,195.4 497.7,204.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="459.3,194.4 497.7,204.9 461.2,210.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="461.2,210.3 497.7,204.9 493.5,218.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="461.2,210.3 493.5,218.5 460.2,217.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="460.2,217.9 493.5,218.5 497.8,231.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="460.2,217.9 497.8,231.0 464.4,225.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="464.4,225.4 497.8,231.0 494.4,235.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="464.4,225.4 494.4,235.4 461.5,238.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="461.5,238.8 494.4,235.4 494.7,244.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="461.5,238.8 494.7,244.9 463.6,242.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="463.6,242.2 494.7,244.9 495.1,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="463.6,242.2 495.1,252.4 462.0,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="495.1,55.6 510.4,55.6 513.0,61.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="495.1,55.6 513.0,61.2 492.3,60.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="492.3,60.5 513.0,61.2 512.2,72.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="492.3,60.5 512.2,72.5 497.6,69.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="497.6,69.6 512.2,72.5 512.4,81.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="497.6,69.6 512.4,81.4 496.6,82.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="496.6,82.1 512.4,81.4 511.1,88.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="496.6,82.1 511.1,88.3 494.1,88.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="494.1,88.0 511.1,88.3 509.4,99.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="494.1,88.0 509.4,99.4 497.8,101.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="497.8,101.0 509.4,99.4 512.1,110.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="497.8,101.0 512.1,110.9 493.7,114.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="493.7,114.7 512.1,110.9 508.6,133.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="493.7,114.7 508.6,133.3 494.0,130.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="492.1,177.7 508.9,173.6 507.6,194.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="492.1,177.7 507.6,194.9 497.6,195.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="497.6,195.4 507.6,194.9 509.4,210.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="497.6,195.4 509.4,210.6 497.7,204.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="497.7,204.9 509.4,210.6 512.7,221.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="497.7,204.9 512.7,221.6 493.5,218.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="493.5,218.5 512.7,221.6 509.0,225.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="493.5,218.5 509.0,225.8 497.8,231.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="497.8,231.0 509.0,225.8 508.0,236.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="497.8,231.0 508.0,236.9 494.4,235.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="494.4,235.4 508.0,236.9 511.7,244.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="494.4,235.4 511.7,244.6 494.7,244.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="494.7,244.9 511.7,244.6 510.4,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="494.7,244.9 510.4,252.4 495.1,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="510.4,55.6 522.5,55.6 520.9,62.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="510.4,55.6 520.9,62.6 513.0,61.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="513.0,61.2 520.9,62.6 523.3,72.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="513.0,61.2 523.3,72.1 512.2,72.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="512.2,72.5 523.3,72.1 524.0,81.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="512.2,72.5 524.0,81.8 512.4,81.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="512.4,81.4 524.0,81.8 523.5,87.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="512.4,81.4 523.5,87.1 511.1,88.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="511.1,88.3 523.5,87.1 524.6,99.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="511.1,88.3 524.6,99.0 509.4,99.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="509.4,99.4 524.6,99.0 522.9,112.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="509.4,99.4 522.9,112.7 512.1,110.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="512.1,110.9 522.9,112.7 524.0,130.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="512.1,110.9 524.0,130.0 508.6,133.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="508.6,133.3 524.0,130.0 521.0,174.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="508.9,173.6 521.0,174.7 520.5,196.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="508.9,173.6 520.5,196.9 507.6,194.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="507.6,194.9 520.5,196.9 523.0,206.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="507.6,194.9 523.0,206.7 509.4,210.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="509.4,210.6 523.0,206.7 521.9,221.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="509.4,210.6 521.9,221.6 512.7,221.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="512.7,221.6 521.9,221.6 522.6,226.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="512.7,221.6 522.6,226.7 509.0,225.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="509.0,225.8 522.6,226.7 524.4,237.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="509.0,225.8 524.4,237.8 508.0,236.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="508.0,236.9 524.4,237.8 525.5,242.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="508.0,236.9 525.5,242.5 511.7,244.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="511.7,244.6 525.5,242.5 522.5,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="511.7,244.6 522.5,252.4 510.4,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="522.5,55.6 532.9,55.6 532.8,65.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="522.5,55.6 532.8,65.0 520.9,62.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="520.9,62.6 532.8,65.0 535.0,73.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="520.9,62.6 535.0,73.6 523.3,72.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="523.3,72.1 535.0,73.6 530.2,78.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="523.3,72.1 530.2,78.5 524.0,81.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="524.0,81.8 530.2,78.5 530.6,87.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="524.0,81.8 530.6,87.5 523.5,87.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="523.5,87.1 530.6,87.5 535.7,100.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="523.5,87.1 535.7,100.7 524.6,99.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="524.6,99.0 535.7,100.7 535.5,112.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="524.6,99.0 535.5,112.6 522.9,112.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="522.9,112.7 535.5,112.6 535.1,131.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="522.9,112.7 535.1,131.5 524.0,130.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="524.0,130.0 535.1,131.5 531.5,177.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="524.0,130.0 531.5,177.8 521.0,174.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="521.0,174.7 531.5,177.8 535.6,192.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="521.0,174.7 535.6,192.2 520.5,196.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.8" opacity="0.7"/>
+<polygon points="520.5,196.9 535.6,192.2 533.5,208.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="520.5,196.9 533.5,208.5 523.0,206.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="523.0,206.7 533.5,208.5 531.2,217.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="523.0,206.7 531.2,217.9 521.9,221.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="521.9,221.6 531.2,217.9 530.8,226.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="521.9,221.6 530.8,226.5 522.6,226.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="522.6,226.7 530.8,226.5 531.4,237.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="522.6,226.7 531.4,237.5 524.4,237.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="524.4,237.8 531.4,237.5 533.8,243.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="524.4,237.8 533.8,243.1 525.5,242.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="525.5,242.5 533.8,243.1 532.9,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="525.5,242.5 532.9,252.4 522.5,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="532.9,55.6 542.2,55.6 539.2,62.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="532.9,55.6 539.2,62.1 532.8,65.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="532.8,65.0 539.2,62.1 543.2,69.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="532.8,65.0 543.2,69.2 535.0,73.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="535.0,73.6 543.2,69.2 541.0,78.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="535.0,73.6 541.0,78.0 530.2,78.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="530.2,78.5 541.0,78.0 543.9,89.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="530.2,78.5 543.9,89.6 530.6,87.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="530.6,87.5 543.9,89.6 539.5,97.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="530.6,87.5 539.5,97.9 535.7,100.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="535.7,100.7 539.5,97.9 541.5,113.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="535.7,100.7 541.5,113.7 535.5,112.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="535.5,112.6 541.5,113.7 543.0,129.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="535.5,112.6 543.0,129.4 535.1,131.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="535.1,131.5 543.0,129.4 540.2,177.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="535.1,131.5 540.2,177.4 531.5,177.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="531.5,177.8 540.2,177.4 541.6,193.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="531.5,177.8 541.6,193.3 535.6,192.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="535.6,192.2 541.6,193.3 541.0,210.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="535.6,192.2 541.0,210.5 533.5,208.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="533.5,208.5 541.0,210.5 541.0,219.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="533.5,208.5 541.0,219.1 531.2,217.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="531.2,217.9 541.0,219.1 541.3,227.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="531.2,217.9 541.3,227.8 530.8,226.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="530.8,226.5 541.3,227.8 544.4,239.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="530.8,226.5 544.4,239.9 531.4,237.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="531.4,237.5 544.4,239.9 541.4,243.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="531.4,237.5 541.4,243.1 533.8,243.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="533.8,243.1 541.4,243.1 542.2,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="533.8,243.1 542.2,252.4 532.9,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="542.2,55.6 550.6,55.6 552.0,61.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="542.2,55.6 552.0,61.3 539.2,62.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="539.2,62.1 552.0,61.3 547.7,73.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="539.2,62.1 547.7,73.5 543.2,69.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="543.2,69.2 547.7,73.5 550.2,81.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="543.2,69.2 550.2,81.7 541.0,78.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.0,78.0 550.2,81.7 550.1,91.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.0,78.0 550.1,91.6 543.9,89.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="543.9,89.6 550.1,91.6 550.4,98.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="543.9,89.6 550.4,98.2 539.5,97.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="539.5,97.9 550.4,98.2 547.7,113.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="539.5,97.9 547.7,113.7 541.5,113.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.5,113.7 547.7,113.7 551.5,134.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.5,113.7 551.5,134.3 543.0,129.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="543.0,129.4 551.5,134.3 548.2,176.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="543.0,129.4 548.2,176.9 540.2,177.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="540.2,177.4 548.2,176.9 549.9,194.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="540.2,177.4 549.9,194.6 541.6,193.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.6,193.3 549.9,194.6 548.5,206.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.6,193.3 548.5,206.4 541.0,210.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.0,210.5 548.5,206.4 550.8,221.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.0,210.5 550.8,221.2 541.0,219.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.0,219.1 550.8,221.2 548.3,228.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.0,219.1 548.3,228.2 541.3,227.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.3,227.8 548.3,228.2 552.5,239.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.3,227.8 552.5,239.7 544.4,239.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="544.4,239.9 552.5,239.7 548.8,242.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="544.4,239.9 548.8,242.7 541.4,243.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.4,243.1 548.8,242.7 550.6,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="541.4,243.1 550.6,252.4 542.2,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="550.6,55.6 558.5,55.6 561.1,65.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="550.6,55.6 561.1,65.9 552.0,61.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="552.0,61.3 561.1,65.9 558.4,68.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="552.0,61.3 558.4,68.4 547.7,73.5" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="547.7,73.5 558.4,68.4 561.0,79.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="547.7,73.5 561.0,79.1 550.2,81.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="550.2,81.7 561.0,79.1 560.9,90.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="550.2,81.7 560.9,90.0 550.1,91.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="550.1,91.6 560.9,90.0 560.4,98.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="550.1,91.6 560.4,98.2 550.4,98.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="550.4,98.2 560.4,98.2 560.2,111.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="550.4,98.2 560.2,111.7 547.7,113.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="547.7,113.7 560.2,111.7 557.9,133.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="547.7,113.7 557.9,133.9 551.5,134.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="551.5,134.3 557.9,133.9 560.4,174.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="551.5,134.3 560.4,174.3 548.2,176.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="548.2,176.9 560.4,174.3 556.8,194.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="548.2,176.9 556.8,194.0 549.9,194.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="549.9,194.6 556.8,194.0 558.6,207.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="549.9,194.6 558.6,207.1 548.5,206.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="548.5,206.4 558.6,207.1 556.2,217.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="548.5,206.4 556.2,217.2 550.8,221.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="550.8,221.2 556.2,217.2 559.8,230.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="550.8,221.2 559.8,230.6 548.3,228.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="548.3,228.2 559.8,230.6 555.7,237.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="548.3,228.2 555.7,237.3 552.5,239.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="552.5,239.7 555.7,237.3 560.0,242.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="552.5,239.7 560.0,242.1 548.8,242.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="548.8,242.7 560.0,242.1 558.5,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="548.8,242.7 558.5,252.4 550.6,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="558.5,55.6 565.8,55.6 565.8,63.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="558.5,55.6 565.8,63.1 561.1,65.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="561.1,65.9 565.8,63.1 565.8,71.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="561.1,65.9 565.8,71.1 558.4,68.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="558.4,68.4 565.8,71.1 565.8,79.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="558.4,68.4 565.8,79.7 561.0,79.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="561.0,79.1 565.8,79.7 565.8,89.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="561.0,79.1 565.8,89.3 560.9,90.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="560.9,90.0 565.8,89.3 565.8,100.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="560.9,90.0 565.8,100.2 560.4,98.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="560.4,98.2 565.8,100.2 565.8,113.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="560.4,98.2 565.8,113.4 560.2,111.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="560.2,111.7 565.8,113.4 565.8,131.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="560.2,111.7 565.8,131.8 557.9,133.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="557.9,133.9 565.8,131.8 565.8,176.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="557.9,133.9 565.8,176.2 560.4,174.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="560.4,174.3 565.8,176.2 565.8,194.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="560.4,174.3 565.8,194.6 556.8,194.0" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="556.8,194.0 565.8,194.6 565.8,207.8" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="556.8,194.0 565.8,207.8 558.6,207.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="558.6,207.1 565.8,207.8 565.8,218.7" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="558.6,207.1 565.8,218.7 556.2,217.2" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="556.2,217.2 565.8,218.7 565.8,228.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="556.2,217.2 565.8,228.3 559.8,230.6" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="559.8,230.6 565.8,228.3 565.8,236.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="559.8,230.6 565.8,236.9 555.7,237.3" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="555.7,237.3 565.8,236.9 565.8,244.9" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="555.7,237.3 565.8,244.9 560.0,242.1" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="560.0,242.1 565.8,244.9 565.8,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<polygon points="560.0,242.1 565.8,252.4 558.5,252.4" fill="none" stroke="var(--dg-hot)" stroke-width="0.45" opacity="0.53"/>
+<text x="462.0" y="247" font-size="6.6" fill="var(--ink-muted)" text-anchor="middle">삼각형·사면체 자동 + AMR 국소 세분화</text>
+<text x="391" y="314" font-size="6.7" fill="var(--ink)" if j==0 else "var(--ink-muted)">CAD에서 복잡한 비행기 전체로 자동 생성</text>
+<text x="391" y="329" font-size="6.7" fill="var(--ink)" if j==0 else "var(--ink-muted)">앞전·충격파·박리만 촘촘히(AMR)</text>
+<text x="391" y="344" font-size="6.7" fill="var(--ink)" if j==0 else "var(--ink-muted)">수백만~수억 칸, 병렬로 슈퍼컴퓨터에</text>
+<line x1="175" y1="206" x2="196" y2="206" stroke="var(--ink-muted)" stroke-width="1.2" marker-end="url(#m9-muted)"/>
+<line x1="359" y1="206" x2="380" y2="206" stroke="var(--ink-muted)" stroke-width="1.2" marker-end="url(#m9-muted)"/>
+<text x="20" y="410" font-size="7.4" fill="var(--ink-muted)">격자 혁명의 핵심은 “더 촘촘히”가 아니라 “복잡한 형상을 자동으로, 필요한 곳에만”이었다.</text>
+<text x="20" y="427" font-size="7.4" fill="var(--ink-muted)">CAD 형상에서 계산 결과까지 걸리는 시간이 몇 주에서 며칠·몇 시간으로 줄었고, 패널법은 개념 설계의 첫 계산으로,</text>
+<text x="20" y="444" font-size="7.4" fill="var(--ink-muted)">유한체적법·비정렬·AMR은 상용·연구 코드의 기본 골격이 됐다 — 8장의 세 검증 문제도 이 격자 위에서 풀린다.</text>
+</svg>
+          <figcaption>그림 9-5. 격자의 세 시대. ① 1960년대 패널법은 날개 표면만 사각 패널로 덮어 비점성 퍼텐셜 유동을 풀고, ② 1970~80년대 구조 격자는 몸을 감싸는 사각 칸으로 유한체적법·충격파 포착·천음속 날개를 가능하게 했으며, ③ 1990년대 이후 비정렬·적응 격자(AMR)는 삼각형·사면체 자동 생성과 앞전·충격파 주변의 국소 세분화로 복잡한 비행기 전체를 계산한다.</figcaption>
+        </figure>
+
+        <h2>5. 난류를 닫는 두 표준 — SA와 k-ω SST</h2>
+        <p>난류는 CFD의 가장 큰 구멍이다. 나비에–스토크스 방정식은 원리적으로 정확하지만, 난류의 모든 크기 소용돌이를 직접 풀려면 격자 수가 레이놀즈 수의 몇 제곱으로 늘어난다. 항공기 크기와 순항 속도에서는 꿈같은 숫자다. 그래서 실무의 주력은 <strong>RANS(Reynolds-Averaged Navier–Stokes, 레이놀즈 평균 나비에–스토크스)</strong>다. 흐름을 시간 평균으로 바꾸면 난류가 만들어 내는 추가 응력(레이놀즈 응력)이 남는데, 이것을 <strong>난류 모델</strong>로 닫아야 한다. 1925년 프란틀의 혼합 길이 가설에서 출발해 1978년 볼드윈–로맥스, 1985년 존슨–킹 같은 대수 모델이 쓰였지만, 3차원 박리 유동에서는 경계층 두께를 찾는 일부터 어렵고 한계가 드러났다.</p>
+        <p>1972·1974년 런더와 스폴딩이 정리한 <strong>k-ε 모델</strong>은 난류 운동에너지(k)와 소산률(ε) 두 개의 수송 방정식을 푸는 표준이었다. 자유 전단류와 발달한 난류에는 좋았지만, 벽면 근처의 역압력 구배와 박리에는 약했고 벽면 함수에 기대야 했다. 1988년 윌콕스의 k-ω 모델은 벽면 안쪽까지 적분할 수 있어 벽면 근처에 강했지만, 자유류의 ω 값에 지나치게 민감했다. 이 두 계보를 하나로 묶은 사람이 <strong>플로리안 멘터(Florian R. Menter)</strong>다. 1992년 NASA 기술보고서에서 BSL 모델과 <strong>SST(Shear Stress Transport, 전단응력 수송)</strong> 모델을 내놓고 1994년 『AIAA Journal』에 정리했다.</p>
+        <p>k-ω SST는 블렌딩 함수로 경계층 안쪽에서는 k-ω를, 바깥 경계층과 자유 전단류에서는 k-ε(을 k-ω 형태로 바꾼 것)를 쓰는 전략이다. 여기에 브래드쇼(Bradshaw)의 가정 — 주 전단응력이 난류 운동에너지에 비례한다 — 을 점성 계수 정의에 넣어, 역압력 구배에서 점성이 과하게 커지지 않게 했다. 덕분에 박리 시작점과 박리 후 유동을 더 잘 맞혔다. 보통 벽면 첫 칸의 y+를 1 이하로 두기를 권한다. 오늘날 상용·오픈소스 코드에서 사실상 표준으로 쓰이고, 8장의 초음속 노즐·흡입구·열전달 세 문제도 모두 k-ω SST를 기준으로 했다.</p>
+        <p>또 하나의 표준은 <strong>SA(Spalart–Allmaras, 스팔라트–올마라스) 1방정식 모델</strong>이다. 1992년 NASA의 필리프 스팔라트(Philippe R. Spalart)와 스티븐 올마라스(Steven R. Allmaras)가 AIAA 92-0439로 발표했다. 난류 점성(와점성)에 대한 수송 방정식 하나만 풀고, 길이 척도는 벽까지의 거리로 정한다. 계산이 싸고 수치적으로 튼튼해 부착 경계층·항공기 날개·기체에 잘 맞았고, 오늘날 항공우주 RANS의 기본값이 됐다. SA-neg, SA-RC 같은 개량형도 널리 쓰인다. 다만 SA도 모델인 이상 강한 박리·충돌 제트·코너 유동·층류–난류 천이에서는 틀린다.</p>
+        <p>SA와 k-ω SST가 30년 넘게 살아남은 이유는 ‘진실’이라서가 아니라 ‘쓸 수 있는 범위에서 비용과 정확도의 균형이 좋아서’다. SA는 빠르고 튼튼해 큰 형상과 많은 경우의 수를 훑는 데, SST는 박리·열전달·내부 유동처럼 역압력 구배가 중요한 곳에 쓰인다. 천이는 별도의 천이 모델(예를 들어 γ–Re_θ)이나 LES·WMLES가 필요하다. 난류 사다리와 오늘의 변곡점은 그림 9-7에서 한 번 더 정리한다.</p>
+
+        <h2>6. 변곡점과 산업화 — 아폴로·셔틀에서 PHOENICS·Fluent·STAR-CCM+·OpenFOAM까지</h2>
+        <p>산업화의 문턱에서 NASA의 이야기는 흔히 오해된다. “우리는 CFD와 병렬 컴퓨터 없이 달에 갔다”는 NASA 존슨 우주센터의 회고가 있듯, 1960년대 아폴로 설계의 주력은 풍동·아크 가열 풍동·비행 시험이었고 컴퓨터는 주로 궤도·유도 계산과 1차원·2차원 근사를 맡았다. <strong>우주왕복선</strong>이 설계되던 1970년대 초에도 CFD는 아직 성숙하지 않아 셔틀 공력 데이터베이스의 대부분은 거의 10만 시간(11년)에 이르는 풍동 시험이 만들었다. 그러나 같은 시기에 분위기가 바뀌었다. 1977년 궤도선 앞동체의 비점성 계산이 나왔고, 1984년에는 Cray X-MP로 궤도선 주위 유동을 그린 결과가 나왔으며, 1986년 챌린저 사고 뒤에는 스테거(Joseph Steger)와 버닝(Pieter Buning)이 중첩 격자(overset grid) 기법으로 발사 형상 전체를 계산하는 OVERFLOW 계보를 열었다. 1988년 NASA 랭글리의 총설은 “10년 전에는 궤도선 앞동체의 비점성 계산이 고작이었는데 이제는 받음각이 있는 궤도선 전체의 점성 유동을 계산한다”고 적었다. 우주왕복선은 CFD가 ‘풍동을 대신하는 도구’가 아니라 ‘풍동·비행과 나란히 검증해야 하는 설계 도구’로 자리 잡은 첫 대형 프로그램이었다.</p>
+        <p>같은 시기 영국에서는 엔지니어가 일상에서 쓰는 도구가 태어났다. 임페리얼 칼리지의 <strong>브라이언 스폴딩(Brian D. Spalding)</strong>은 1972년 파탄카르(Suhas Patankar)와 함께 압력과 속도를 번갈아 풀어내는 SIMPLE 알고리즘을 정리했고, 런더와 함께 k-ε 모델을 다듬었으며, 1974년 회사 CHAM을 세웠다. 1981년 3분기 CHAM은 세계 최초의 상용 범용 CFD 코드 <strong>PHOENICS</strong>(Parabolic Hyperbolic Or Elliptic Numerical Integration Code Series, 포물형·쌍곡형·타원형 수치 적분 코드 계열)를 내놓았다. 초기 활용 사례 하나는 우주왕복선 조립동(VAB) 안에서 로켓 모터가 실수로 점화될 경우의 유동을 모의한 것이었다. 스폴딩은 오늘날 ‘상용 CFD 산업의 아버지’로 불린다.</p>
+        <p>1983년에는 셰필드 대학의 템페스트(Tempest) 코드가 미국 크레아(Creare)를 거쳐 <strong>Fluent</strong>로 상용화됐다. 그래픽 인터페이스로 형상과 경계조건을 직접 바꿔 보는 방식이 당시로서는 혁신이었고, 1991년에는 비정렬 사면체 격자 코드 Rampant와 TGrid가 나와 복잡한 형상으로의 길을 열었다. 1998년 Fluent 5에서 두 코드가 합쳐졌고, 2006년 ANSYS가 Fluent를 인수했다. 임페리얼 칼리지의 데이비드 구스먼(David Gosman) 그룹에서 나온 STAR-CD는 1987년 회사 Computational Dynamics를 세우며 출발해 1991년 두 번째 판에서 비정렬 격자를 갖춘 첫 상용 코드가 됐고, 2004년 STAR-CCM+로 다시 태어났으며 2016년 지멘스에 인수됐다. 그리고 1989년 헨리 웰러(Henry Weller)가 만든 FOAM은 2004년 12월 <strong>OpenFOAM</strong>이라는 이름으로 GPL 오픈소스로 공개됐다. 소스 코드를 열어 둔 이 결정은 대학·연구실·스타트업이 CFD를 배우고 고칠 수 있는 생태계를 만들었다.</p>
+        <p>1990년대~2000년대에 CFD는 자동차·터빈·보일러·건물 공조·의료 기기·스포츠 장비까지 들어갔다. “풍동 없이 비행기를 인증한다”는 뜻은 아니었다. CFD는 풍동 시험 전에 형상과 조건을 추리고 계측점을 줄이며, 풍동에서 잰 몇 개의 점을 3차원 전체 유동으로 확장하고, 비행 조건처럼 설비에서 재현하기 어려운 조건을 보간하는 도구가 됐다. 그림 9-6은 1997년 NASA가 공개한 X-43A(하이퍼-X)의 마하 7 조건 CFD 결과다. 스크램제트 내부 유동과 외부 유동, 배기 플룸과 기체의 상호작용을 한 번에 계산해 표면 열전달(빨강이 가장 뜨거움)과 국소 마하수 등고선을 보여 준다. 4편 9장의 X-43A 비행, 8장의 초음속 흡입구·공력 열전달 검증 문제가 여기서 한 장으로 이어진다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/cfd-x43a-mach7.jpg" width="1041" height="785" loading="lazy" decoding="async" alt="NASA의 X-43A 극초음속 비행체 주위 유동을 계산한 CFD 그림. 기체 표면의 열전달은 빨강과 노랑으로 가장 뜨거운 앞전과 동체 아랫면에 집중되고, 주위 유동의 국소 마하수 등고선이 파랑·초록·빨강 띠로 이어지며, 뒤쪽으로 엔진 배기 플룸이 길게 뻗어 나간다.">
+          <figcaption>
+            그림 9-6. 1997년 NASA가 공개한 X-43A(Hyper-X) 마하 7 조건 CFD 결과(ED97-43968-1). 스크램제트 내부 유동과 외부 유동, 배기 플룸의 상호작용을 함께 계산했고, 표면 색은 열전달(빨강이 가장 높음), 주위 띠는 국소 마하수 등고선이다. 극초음속 비행체의 성능·구조·열 설계 하중을 예측하는 데 쓰였다.
+            <span class="credit">사진: NASA, <a href="https://www.nasa.gov/image-article/cfd-image-of-x-43a-mach-7-test-condition/" rel="noopener">NASA Image Article</a> (ED97-43968-1), 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <h2>7. 오늘의 변곡점 — GPU 가속·WMLES·AI 대리모델</h2>
+        <p>2000년대 중반 CPU의 성능 향상은 전력 벽에 부딪혔다. 그때 등장한 것이 <strong>GPU(Graphics Processing Unit, 그래픽 처리 장치)</strong>를 과학 계산에 쓰는 흐름이었다. 2007년 NVIDIA CUDA가 나오면서 GPU는 단순한 연산을 수천~수만 개 동시에 처리하는 범용 가속기가 됐다. 유한체적법의 격자별 플럭스 계산, 행렬–벡터 곱, 명시적 시간 전진은 GPU에 잘 맞는다. NASA FUN3D의 GPU 이식에서는 1,400만 칸 CRM 형상에서 V100 GPU 하나가 CPU 노드 11개(24 CPU) 정도의 성능을 냈고, OpenFOAM의 GPU 이식도 수 배의 속도를 보고했다. 2020년대 초 <strong>엑사스케일(초당 100경 번 연산)</strong> 슈퍼컴퓨터들이 GPU를 주 연산 장치로 채용하면서, 3억 2,500만 칸 고양력 WMLES를 100개 CPU 노드와 16개 GPU 노드(4x A100)로 비교한 결과 노드당 처리량과 에너지 효율이 한 자릿수 이상 좋아졌다는 보고도 나왔다. 이제 비용은 ‘걸린 시간’만이 아니라 ‘한 걸음에 쓴 에너지’로도 계산한다.</p>
+        <p>GPU가 밀어 올린 대표적인 유동 모델이 <strong>WMLES(Wall-Modeled Large Eddy Simulation, 벽면 모델 큰 소용돌이 모의)</strong>다. LES(Large Eddy Simulation, 큰 소용돌이 모의)는 큰 소용돌이는 직접 풀고 작은 소용돌이는 모델로 대신한다. 그런데 벽면 근처의 소용돌이는 레이놀즈 수가 커질수록 점점 작아져, 고레이놀즈 수 외부 유동에서는 벽면 격자가 병목이 된다. WMLES는 벽면 안쪽 경계층을 <strong>벽면 모델</strong>(대수 법칙, 상미분 방정식 모델, 비평형 모델 등)로 대신하고 바깥의 큰 소용돌이만 직접 푼다. 덕분에 격자 수가 레이놀즈 수에 거의 무관해져, 항공기 고양력 형상(HL-CRM), 분리 유동, 열전달, 소음 계산에 실용적으로 쓰이기 시작했다. 대신 벽면 모델이 로그층 불일치, 압력 구배, 박리, 거칠기, 천이, 압축성을 어디까지 맞히는가가 관건이고, 최근에는 그래프 신경망으로 벽면 전단응력 모델을 학습하는 연구도 활발하다.</p>
+        <p><strong>AI 대리모델(surrogate model)</strong>은 이 흐름의 또 다른 축이다. CFD는 한 경우에 몇 시간에서 며칠이 걸리므로 설계 공간의 수천 가지 형상을 다 돌려 볼 수 없다. CFD 데이터로 훈련한 신경 연산자(neural operator)나 그래프 신경망은 새 형상의 유동장·양력·항력을 밀리초~초 단위로 예측한다. 최적화와 디지털 트윈, 실시간 운용에 쓰인다. 다만 훈련 데이터 밖의 형상·조건에서는 보장이 없고, 데이터 편향과 일반화·불확실성 문제가 남는다. <strong>PINN(Physics-Informed Neural Network, 물리 정보 신경망)</strong>은 2019년 라이시(M. Raissi)·페르디카리스(P. Perdikaris)·카르니아다키스(G. E. Karniadakis)가 정리한 방법으로, 데이터 오차와 함께 편미분방정식의 잔차를 손실 함수에 넣어 물리 법칙을 따르도록 네트워크를 훈련한다. 데이터가 적은 역문제와 매개변수 추정에는 강력하지만, 고레이놀즈 수·충격파·다중 스케일의 산업 문제에는 아직 약하다. 그래서 최근의 방향은 ‘AI가 CFD를 대신한다’가 아니라 <strong>물리·데이터 하이브리드</strong> — 난류 모델·벽면 모델·격자·후처리의 일부를 AI로 보조하는 것 — 이다.</p>
+        <p>이 세 가지가 만나는 곳이 오늘의 변곡점이다. GPU가 WMLES와 학습 데이터 생산을 싸게 만들고, AI가 그 데이터에서 빠른 대리모델을 만들며, WMLES가 다시 AI 학습에 쓸 고품질 데이터를 만든다. CFD의 병목은 이제 방정식을 푸는 속도만이 아니라 데이터·격자·모델·검증으로 옮겨 가고 있다. 그림 9-7이 난류 모델의 사다리와 오늘의 네 변곡점을 함께 그렸다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="난류 모델의 사다리와 오늘의 CFD 변곡점. 아래에서 위로 RANS(SA·k-ω SST)는 시간 평균 흐름과 난류 모델을 쓰고 가장 싸며 산업 표준이고, WMLES는 벽면을 모델로 대신하고 큰 소용돌이를 직접 풀며 GPU로 실용화되었고, LES는 작은 소용돌이까지 모델로 대신하며 비정상 박리와 열유속에 유망하지만 비싸고, DNS는 모든 소용돌이를 직접 풀어 가장 정확하지만 공학 문제에는 여전히 꿈같은 방법이다. 오른쪽에는 GPU 가속, WMLES, AI 대리모델·PINN, 디지털 트윈이 오늘의 네 변곡점으로 놓인다.">
+<defs><marker id="g9-ink" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker><marker id="g9-cool" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-cool)"/></marker><marker id="g9-warm" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-warm)"/></marker><marker id="g9-hot" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-hot)"/></marker><marker id="g9-green" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-green)"/></marker><marker id="g9-muted" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink-muted)"/></marker><marker id="g9-neutral" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-neutral)"/></marker></defs>
+<text x="20" y="22" font-size="11.8" fill="var(--ink)" font-weight="700">그림 9-7 — 난류 모델의 사다리와 오늘의 변곡점: RANS에서 WMLES·AI로</text>
+<text x="20" y="39" font-size="8.6" fill="var(--ink-muted)">위로 갈수록 더 많은 소용돌이를 직접 풀고 비싸진다 — 오늘의 GPU·AI는 이 사다리를 아래에서 위로 밀어 올리는 힘이다</text>
+<rect x="14" y="54" width="300" height="300" rx="8" fill="var(--dg-neutral)" opacity="0.04"/>
+<rect x="14" y="54" width="300" height="300" rx="8" fill="none" stroke="var(--border-strong)" stroke-width="1"/>
+<rect x="24" y="62" width="280" height="54" rx="6" fill="var(--dg-hot)" opacity="0.07"/>
+<rect x="24" y="62" width="280" height="54" rx="6" fill="none" stroke="var(--dg-hot)" stroke-width="1"/>
+<text x="33" y="76" font-size="8.3" fill="var(--dg-hot)" font-weight="700">DNS — 모든 소용돌이 직접</text>
+<text x="33" y="91" font-size="6.7" fill="var(--ink)">가장 정확, 레이놀즈 수의 몇 제곱으로 격자 폭발</text>
+<text x="33" y="104" font-size="6.7" fill="var(--ink-muted)">공학 문제엔 아직 꿈 / 모델 학습의 기준 데이터</text>
+<rect x="24" y="124" width="280" height="54" rx="6" fill="var(--dg-warm)" opacity="0.07"/>
+<rect x="24" y="124" width="280" height="54" rx="6" fill="none" stroke="var(--dg-warm)" stroke-width="1"/>
+<text x="33" y="138" font-size="8.3" fill="var(--dg-warm)" font-weight="700">LES — 큰 소용돌이 직접 + 작은 소용돌이 모델</text>
+<text x="33" y="153" font-size="6.7" fill="var(--ink)">비정상 박리·열유속·연소에 유망</text>
+<text x="33" y="166" font-size="6.7" fill="var(--ink-muted)">벽면 근처는 여전히 너무 비싸다</text>
+<rect x="24" y="186" width="280" height="54" rx="6" fill="var(--dg-cool)" opacity="0.07"/>
+<rect x="24" y="186" width="280" height="54" rx="6" fill="none" stroke="var(--dg-cool)" stroke-width="1"/>
+<text x="33" y="200" font-size="8.3" fill="var(--dg-cool)" font-weight="700">WMLES — 벽은 모델, 큰 소용돌이는 직접</text>
+<text x="33" y="215" font-size="6.7" fill="var(--ink)">벽면 격자 부담을 덜어 고레이놀즈 수로</text>
+<text x="33" y="228" font-size="6.7" fill="var(--ink-muted)">GPU와 만나 항공기 고양력·분리 유동에 실용화</text>
+<rect x="24" y="248" width="280" height="54" rx="6" fill="var(--dg-green)" opacity="0.07"/>
+<rect x="24" y="248" width="280" height="54" rx="6" fill="none" stroke="var(--dg-green)" stroke-width="1"/>
+<text x="33" y="262" font-size="8.3" fill="var(--dg-green)" font-weight="700">RANS — 시간 평균 + 난류 모델(SA·k-ω SST)</text>
+<text x="33" y="277" font-size="6.7" fill="var(--ink)">가장 싸고 안정적, 산업 설계의 기본값</text>
+<text x="33" y="290" font-size="6.7" fill="var(--ink-muted)">박리·천이·강한 비정상 유동은 여전히 틀린다</text>
+<line x1="19" y1="300" x2="19" y2="66" stroke="var(--ink-muted)" stroke-width="1.4" marker-end="url(#g9-muted)"/>
+<text x="8" y="190" font-size="6.5" fill="var(--ink-muted)" transform="rotate(-90 8 190)" text-anchor="middle">정확도·비용 ↑</text>
+<rect x="328" y="54" width="218" height="300" rx="8" fill="var(--dg-cool)" opacity="0.05"/>
+<rect x="328" y="54" width="218" height="300" rx="8" fill="none" stroke="var(--dg-cool)" stroke-width="1.1" opacity="0.7"/>
+<text x="340" y="74" font-size="10" fill="var(--dg-cool)" font-weight="700">오늘의 네 변곡점 (2000s~2026)</text>
+<text x="340" y="90" font-size="7.8" fill="var(--ink)" font-weight="700">① GPU 가속 · 엑사스케일</text>
+<text x="340" y="103" font-size="6.4" fill="var(--ink-muted)">CUDA(2007) 이후 GPU가 주 연산 장치로.</text>
+<text x="340" y="115" font-size="6.4" fill="var(--ink-muted)">같은 문제를 노드당 수 배~수십 배 빠르게, 전력당</text>
+<text x="340" y="127" font-size="6.4" fill="var(--ink-muted)">효율도 크게. NASA FUN3D·OpenFOAM</text>
+<text x="340" y="139" font-size="6.4" fill="var(--ink-muted)">GPU 이식, 3억 칸 WMLES 계산.</text>
+<text x="340" y="146" font-size="7.8" fill="var(--ink)" font-weight="700">② WMLES — 벽면 모델 큰 소용돌이 모의</text>
+<text x="340" y="159" font-size="6.4" fill="var(--ink-muted)">고레이놀즈 수 외부 유동에서 벽면을 모델로 대신하고</text>
+<text x="340" y="171" font-size="6.4" fill="var(--ink-muted)">큰 소용돌이를 직접. 고양력 항공기·분리</text>
+<text x="340" y="183" font-size="6.4" fill="var(--ink-muted)">유동·열전달·소음의 차세대 주력.</text>
+<text x="340" y="206" font-size="7.8" fill="var(--ink)" font-weight="700">③ AI 대리모델 · PINN</text>
+<text x="340" y="219" font-size="6.4" fill="var(--ink-muted)">CFD 데이터로 학습한 신경 연산자·그래프 신경망은</text>
+<text x="340" y="231" font-size="6.4" fill="var(--ink-muted)">새 형상을 초 단위로 예측. PINN(2019)은</text>
+<text x="340" y="243" font-size="6.4" fill="var(--ink-muted)">PDE 잔차를 손실에 넣어 물리와 데이터를 결합.</text>
+<text x="340" y="255" font-size="6.4" fill="var(--ink-muted)">학습 범위 밖 일반화·V&amp;V가 숙제.</text>
+<text x="340" y="280" font-size="7.8" fill="var(--ink)" font-weight="700">④ 디지털 트윈 · 하이브리드</text>
+<text x="340" y="293" font-size="6.4" fill="var(--ink-muted)">CFD·풍동·비행 데이터를 묶어 설계·운용·정비를 한</text>
+<text x="340" y="305" font-size="6.4" fill="var(--ink-muted)">가상 모형으로. AI는 CFD를 대체하는 새 풍동이</text>
+<text x="340" y="317" font-size="6.4" fill="var(--ink-muted)">아니라, CFD와 풍동 데이터로 훈련된 빠른 대리자.</text>
+<rect x="14" y="370" width="532" height="62" rx="8" fill="var(--dg-neutral)" opacity="0.05"/>
+<rect x="14" y="370" width="532" height="62" rx="8" fill="none" stroke="var(--border-strong)" stroke-width="1"/>
+<text x="26" y="387" font-size="8.6" fill="var(--ink)" font-weight="700">컴퓨팅의 계단 — 1922년 사람 6만 4천 명에서 2026년 GPU 서버실까지</text>
+<line x1="40" y1="408" x2="534" y2="408" stroke="var(--border-strong)" stroke-width="2"/>
+<circle cx="40" cy="408" r="4.5" fill="var(--dg-cool)"/>
+<text x="40" y="422" font-size="6.2" fill="var(--dg-cool)" font-weight="700" text-anchor="middle">1922</text>
+<text x="40" y="430" font-size="5.7" fill="var(--ink-muted)" text-anchor="middle">사람 6만 4천</text>
+<circle cx="136" cy="408" r="4.5" fill="var(--dg-warm)"/>
+<text x="136" y="422" font-size="6.2" fill="var(--dg-warm)" font-weight="700" text-anchor="middle">1950s</text>
+<text x="136" y="430" font-size="5.7" fill="var(--ink-muted)" text-anchor="middle">진공관 IBM·MANIAC</text>
+<circle cx="232" cy="408" r="4.5" fill="var(--dg-green)"/>
+<text x="232" y="422" font-size="6.2" fill="var(--dg-green)" font-weight="700" text-anchor="middle">1981~90s</text>
+<text x="232" y="430" font-size="5.7" fill="var(--ink-muted)" text-anchor="middle">Cray 슈퍼컴퓨터</text>
+<circle cx="328" cy="408" r="4.5" fill="var(--dg-warm)"/>
+<text x="328" y="422" font-size="6.2" fill="var(--dg-warm)" font-weight="700" text-anchor="middle">2000s</text>
+<text x="328" y="430" font-size="5.7" fill="var(--ink-muted)" text-anchor="middle">CPU 클러스터</text>
+<circle cx="424" cy="408" r="4.5" fill="var(--dg-hot)"/>
+<text x="424" y="422" font-size="6.2" fill="var(--dg-hot)" font-weight="700" text-anchor="middle">2010s</text>
+<text x="424" y="430" font-size="5.7" fill="var(--ink-muted)" text-anchor="middle">GPU 가속</text>
+<circle cx="512" cy="408" r="4.5" fill="var(--dg-cool)"/>
+<text x="512" y="422" font-size="6.2" fill="var(--dg-cool)" font-weight="700" text-anchor="middle">2020s</text>
+<text x="512" y="430" font-size="5.7" fill="var(--ink-muted)" text-anchor="middle">엑사스케일·AI</text>
+<text x="20" y="458" font-size="7.4" fill="var(--ink-muted)">GPU·WMLES·AI는 각각 따로가 아니라 함께 움직인다 — GPU가 WMLES와 학습 데이터를 싸게 만들고, AI가 그 데이터에서 빠른 대리모델을 만든다.</text>
+<text x="20" y="473" font-size="7.4" fill="var(--ink-muted)">그러나 어느 단계에서도 “격자·모델·수치기법이 맞는가”라는 8장의 V&amp;V 질문은 사라지지 않는다.</text>
+</svg>
+          <figcaption>그림 9-7. 난류 모델의 사다리와 오늘의 변곡점. 아래 RANS(SA·k-ω SST)에서 위로 WMLES, LES, DNS로 갈수록 더 많은 소용돌이를 직접 풀고 비싸진다. 오른쪽은 GPU 가속·WMLES·AI 대리모델·PINN·디지털 트윈이라는 오늘의 네 변곡점, 아래는 1922년 사람 6만 4천 명에서 2026년 GPU·엑사스케일·AI까지 컴퓨팅의 계단이다. 어느 단계에서도 8장의 V&amp;V 질문은 사라지지 않는다.</figcaption>
+        </figure>
+
+        <h2>8. 표 9-1 — CFD 역사를 바꾼 주요 인물·시기·핵심 기여</h2>
+        <p>앞의 여섯 절에서 만난 이름을 한 표에 모았다. ‘오늘의 흔적’ 열은 그 사람의 아이디어가 지금 코드의 어느 부분에 남아 있는지를 적은 것이다. 표를 읽을 때는 이름보다 <strong>그 사람이 어떤 막힘을 풀려고 만들었는가</strong>를 따라가는 것이 좋다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-1. CFD 역사를 바꾼 주요 인물·시기·핵심 기여 — 오늘의 코드 어디에 남아 있나</caption>
+            <thead>
+              <tr><th scope="col">인물</th><th scope="col">시기</th><th scope="col">핵심 기여</th><th scope="col">오늘의 흔적</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">루이스 프라이 리처드슨<span class="region">Lewis Fry Richardson</span></th><td>1922</td><td>손계산 수치 일기예보, 『Weather Prediction by Numerical Process』, 6만 4천 명 ‘예보 공장’ 상상</td><td>‘계산으로 예측한다’는 발상, 영역 분할 병렬 계산</td></tr>
+              <tr><th scope="row">리하르트 쿠란트·쿠르트 프리드리히스·한스 레비<span class="region">Courant · Friedrichs · Lewy</span></th><td>1928</td><td>유한차분의 수렴 조건(CFL 조건) — 시간 걸음과 격자 간격의 한계</td><td>모든 코드의 CFL 수·시간 걸음 제한</td></tr>
+              <tr><th scope="row">존 폰 노이만<span class="region">John von Neumann</span></th><td>1940s~1950</td><td>맨해튼 프로젝트 수치 계산, 폰 노이만 안정성 해석, 인공점성(1950, 리히트마이어와)</td><td>안정성 해석, JST 인공소산·충격파 포착의 뿌리</td></tr>
+              <tr><th scope="row">로버트 리히트마이어<span class="region">Robert D. Richtmyer</span></th><td>1948~1950</td><td>인공점성의 초기 형태(1948 보고서)와 충격파 포착 계산</td><td>충격파 포착 기법의 출발점</td></tr>
+              <tr><th scope="row">프랜시스 할로<span class="region">Francis H. Harlow</span></th><td>1950s~1960s</td><td>로스앨러모스 T-3 그룹 초대 그룹장(1958), PIC(1957), MAC(1965), k-ε 모델 원류(1960s 후반, 나카야마와)</td><td>입자법·자유표면법·k-ε 계보의 조상</td></tr>
+              <tr><th scope="row">세르게이 고두노프<span class="region">Sergei K. Godunov</span></th><td>1959</td><td>리만 문제를 푸는 유한체적 기법, 고두노프 정리(1차 정확도 벽)</td><td>고두노프 기법, 고해상도 기법의 이론적 토대</td></tr>
+              <tr><th scope="row">브람 반 레어<span class="region">Bram van Leer</span></th><td>1972~1979</td><td>MUSCL — 조각별 선형 복원과 제한자로 2차 고해상도</td><td>2차 고해상도 기법의 기본 틀, 제한자</td></tr>
+              <tr><th scope="row">필립 로<span class="region">Philip L. Roe</span></th><td>1981</td><td>Roe 근사 리만 해법, 플럭스 차이 분할</td><td>로 기법 — 압축성 코드의 충격파 포착 주력</td></tr>
+              <tr><th scope="row">아미 하튼<span class="region">Ami Harten</span></th><td>1983</td><td>TVD(총변동 감소) 기법, 제한자, 엔트로피 수정, HLL 해법(1983)</td><td>TVD 제한자·엔트로피 수정·HLL 계열 해법</td></tr>
+              <tr><th scope="row">스탠리 오셔·치왕 슈<span class="region">Stanley Osher · Chi-Wang Shu</span></th><td>1987~1996</td><td>ENO(1987~88)와 WENO(1994~96) — 고차 충격파 포착</td><td>5차 WENO, 압축성 유동의 고차 포착</td></tr>
+              <tr><th scope="row">A.M.O. 스미스·존 헤스<span class="region">A. M. O. Smith · John L. Hess</span></th><td>1962~1967</td><td>더글러스 패널법 — 임의 3차원 물체의 포텐셜 유동 계산</td><td>패널법, 개념 설계의 빠른 첫 계산</td></tr>
+              <tr><th scope="row">앤서니 제임슨<span class="region">Antony Jameson</span></th><td>1981</td><td>유한체적법·룽게–쿠타·JST 인공소산, 천음속 및 3차원 날개 오일러 계산</td><td>유한체적법 — 상용·연구 코드의 뼈대</td></tr>
+              <tr><th scope="row">필리프 스팔라트·스티븐 올마라스<span class="region">Philippe R. Spalart · Steven R. Allmaras</span></th><td>1992</td><td>SA 1방정식 난류 모델</td><td>항공우주 RANS의 기본값</td></tr>
+              <tr><th scope="row">플로리안 멘터<span class="region">Florian R. Menter</span></th><td>1992~1994</td><td>k-ω SST 2방정식 난류 모델(BSL·SST)</td><td>박리·열전달·내부 유동의 산업 표준</td></tr>
+              <tr><th scope="row">브라이언 스폴딩<span class="region">Brian D. Spalding</span></th><td>1970s~1981</td><td>SIMPLE 알고리즘(1972), k-ε 모델(런더와), CHAM, PHOENICS(1981) — 첫 상용 범용 CFD</td><td>상용 CFD 산업, 압력–속도 결합 알고리즘</td></tr>
+              <tr><th scope="row">헨리 웰러<span class="region">Henry Weller</span></th><td>1989~2004</td><td>FOAM(1989) → OpenFOAM(2004) 오픈소스 공개</td><td>오픈소스 CFD 생태계, 대학·연구 교육</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>9. 표 9-2 — CFD 5대 변곡점과 핵심 기술 비교</h2>
+        <p>100년을 다섯 변곡점으로 나누어 보면 각 시대가 무엇을 바꿨고 무엇을 숙제로 남겼는지 분명해진다. 첫째는 ‘계산으로 예측할 수 있다’는 증명, 둘째는 전자계산기 위의 충격파·자유표면 계산, 셋째는 충격파를 날카롭게 포착하는 고해상도 기법, 넷째는 3차원 비행기 전체를 설계에 넣은 유한체적법·비정렬·RANS, 다섯째는 상용화·오픈소스·GPU·WMLES·AI로 이어지는 오늘의 변곡점이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-2. CFD 5대 변곡점과 핵심 기술 비교 — 무엇을 바꿨고 무엇이 남았나</caption>
+            <thead>
+              <tr><th scope="col">변곡점</th><th scope="col">시기 · 주역</th><th scope="col">핵심 기술</th><th scope="col">무엇을 바꿨나</th><th scope="col">남은 한계</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1. 손계산에서 수치예보로<span class="region">계산 가능성의 증명</span></th>
+                <td>1922~1928<br>리처드슨, 쿠란트·프리드리히스·레비</td>
+                <td>격자·유한차분, CFL 조건, 영역 분할 병렬 계산의 상상</td>
+                <td>날씨를 계산으로 예측할 수 있음을 보이고, 시간 걸음 한계와 병렬 계산 구조를 제시</td>
+                <td>6만 4천 명의 계산량, 초기 자료 불균형, 관측 부족</td>
+              </tr>
+              <tr>
+                <th scope="row">2. 전자계산기와 충격파 계산<span class="region">비선형 유체의 계산</span></th>
+                <td>1940s~1960s<br>폰 노이만, 리히트마이어, 할로(T-3)</td>
+                <td>안정성 해석, 인공점성, PIC·MAC, k-ε 모델 원류</td>
+                <td>폭발·충격파·자유표면 같은 비선형 문제를 컴퓨터로 풀기 시작하고 난류 모델의 씨앗을 남김</td>
+                <td>인공점성의 충격파 뭉개짐(1차 정확도), 2·3차원 복잡 형상 한계</td>
+              </tr>
+              <tr>
+                <th scope="row">3. 고해상도 충격파 포착<span class="region">진동 없는 날카로움</span></th>
+                <td>1959~1990s<br>고두노프, 반 레어, 로, 하튼, 오셔·슈</td>
+                <td>리만 해법, MUSCL, Roe 근사 해법, TVD, ENO·WENO</td>
+                <td>충격파를 1~2칸에 진동 없이 잡아 천음속·극초음속 코드의 기반을 만듦</td>
+                <td>다차원·강한 화학 반응·난류와의 상호작용, 고차 기법의 비용</td>
+              </tr>
+              <tr>
+                <th scope="row">4. 유한체적·비정렬·RANS<span class="region">3차원 설계 도구</span></th>
+                <td>1960s~1990s<br>헤스·스미스, 제임슨, 스팔라트·올마라스, 멘터</td>
+                <td>패널법, 유한체적법·룽게–쿠타·JST, 비정렬 자동 격자·AMR, SA·k-ω SST</td>
+                <td>비행기 전체를 3차원으로 계산해 설계에 쓰는 시대를 열고 복잡 형상·천음속 충격파·난류 경계층을 다룸</td>
+                <td>격자 생성 노동, RANS의 박리·천이·열전달 오차, 모델 의존성</td>
+              </tr>
+              <tr>
+                <th scope="row">5. 상용화·GPU·WMLES·AI<span class="region">가상 설계 공간</span></th>
+                <td>1981~2026<br>스폴딩·상용 코드, GPU HPC, WMLES, PINN·신경 연산자</td>
+                <td>PHOENICS·Fluent·STAR-CCM+·OpenFOAM, GPU 가속, 벽면 모델 LES, AI 대리모델</td>
+                <td>엔지니어의 일상 설계 도구로 확산, 수억 칸 비정상 계산과 초 단위 대리모델·디지털 트윈 등장</td>
+                <td>검증·불확실성 정량화, 벽면 모델·충격파·실기체, 데이터 편향·일반화, 인증</td>
+              </tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>10. 정리 — 100년의 계보가 오늘의 선택을 어떻게 바꾸나</h2>
+        <p>이 장에서 본 100년을 다섯 문장으로 줄여 보자. <strong>첫째</strong>, 1922년 리처드슨은 대기를 격자로 나누어 손으로 날씨를 계산하려 했고 64,000명의 병렬 계산 홀을 상상했으며, 1928년 쿠란트·프리드리히스·레비는 시간 걸음이 격자와 파동 속도에 의해 제한된다는 CFL 조건을 세웠다. <strong>둘째</strong>, 1940~60년대 로스앨러모스에서 폰 노이만과 리히트마이어가 인공점성으로 충격파를 담는 길을 열었고, 할로의 T-3 그룹이 PIC·MAC과 k-ε의 원류를 만들었다. <strong>셋째</strong>, 1959년 고두노프의 리만 해법과 정리에서 출발해 반 레어의 MUSCL, 로의 근사 리만 해법, 하튼의 TVD, 오셔·슈의 ENO·WENO로 이어지며 충격파를 진동 없이 날카롭게 잡는 고해상도 기법이 완성됐다. <strong>넷째</strong>, 1960년대 헤스·스미스의 패널법에서 1981년 제임슨의 유한체적법·JST, 1990년대 비정렬·AMR, 1992년 SA와 1994년 k-ω SST를 거치며 비행기 전체를 3차원으로 계산하는 설계 도구가 됐다. <strong>다섯째</strong>, 1981년 스폴딩의 PHOENICS에서 Fluent·STAR-CCM+·OpenFOAM으로 이어지는 상용·오픈소스 생태계와 GPU·WMLES·AI 대리모델이 오늘의 변곡점을 만들고 있다.</p>
+        <p>이 계보를 알면 8장의 숫자들이 다르게 보인다. 솔버 로그에 찍히는 CFL 수는 1928년의 조건이고, 충격파 근처에서 켜지는 인공소산은 1950년 폰 노이만·리히트마이어의 후손이며, 제한자와 WENO 가중치는 반 레어·하튼·오셔·슈가 고두노프 정리를 우회하려고 만든 장치다. 유한체적법은 제임슨의 1981년 논문이 뼈대이고, k-ω SST의 y+ 1은 멘터가 윌콕스와 k-ε을 블렌딩해 만든 선택이며, 비정렬 격자와 AMR은 복잡한 비행기를 자동으로 계산하려는 1990년대의 요구에서 나왔다. 도구의 이름과 연대를 아는 것은 역사를 외우는 일이 아니라, <strong>왜 이 옵션이 있고 언제 이 옵션을 의심해야 하는지</strong>를 아는 일이다.</p>
+        <p>그리고 이 장으로 별책 2 「바람을 만드는 시험 시설들」의 아홉 장을 모두 마친다. 1장의 세 손잡이(속도·온도·시간)에서 2~7장의 풍동·충격파 터널·아크 가열·경가스포·세계 시설·엔진 시험 무대, 8장의 컴퓨터 안의 풍동과 세 가지 검증 문제, 그리고 9장의 100년 계보까지 — 결국 같은 질문이 반복된다. <strong>무엇을 진짜로 맞추고, 무엇을 모델로 대신하며, 그 모델이 틀렸을 때를 어떻게 아는가.</strong> 풍동도 CFD도 이 질문 앞에서는 같은 자리에 선다.</p>
+
+        <h2>오늘날 다시 보기 — 1922년 계산 홀과 2026년 GPU 서버실</h2>
+        <p>1922년 리처드슨의 예보 공장과 2026년의 GPU 서버실은 놀랍도록 닮았다. 6만 4천 명의 계산기들은 지구를 칸으로 나누어 제 칸만 계산하고, 이웃 칸의 표지판만 읽으며, 중앙 단상이 빛으로 속도를 맞췄다. 오늘날의 CFD 코드는 MPI나 GPU 메모리 통신으로 격자를 영역별로 나누고, 경계면의 격자 칸끼리만 값을 주고받으며, 시간 걸음마다 CFL 수를 확인한다. 하드웨어는 사람에서 진공관으로, Cray 슈퍼컴퓨터로, CPU 클러스터로, GPU·엑사스케일로 바뀌었지만 <strong>계산을 쪼개는 방식과 시간 걸음의 한계</strong>는 100년 전 그림 그대로다.</p>
+        <p>각 시대의 아이디어도 지금 코드 안에 살아 있다. 리처드슨의 유한차분과 영역 분할은 모든 병렬 CFD의 출발점이고, 폰 노이만·리히트마이어의 인공점성은 JST 인공소산과 각종 수치 소산으로, 할로의 PIC·MAC은 입자법(SPH·MPM·FLIP)과 자유표면법(VOF·레벨셋)의 조상으로 남았다. 고두노프에서 WENO까지의 계보는 압축성 유동 해석의 표준이 됐고, 헤스·스미스의 패널법은 개념 설계의 빠른 첫 계산으로, 제임슨의 유한체적법은 상용 코드의 뼈대로 남았다. SA와 k-ω SST는 여전히 산업 RANS의 두 기둥이며, 스폴딩의 상용화와 웰러의 오픈소스는 오늘의 CFD 생태계를 만들었다. GPU·WMLES·AI 대리모델은 이 모든 계보 위에 얹힌 21세기의 새 층이다.</p>
+        <p>그러나 해결되지 않은 문제도 분명하다. 고레이놀즈 수 난류와 층류–난류 천이, 충격파–경계층 상호작용, 실제 기체 효과와 화학 반응, 복사·삭마, 다중 물리 연동은 여전히 모델과 검증의 싸움이다. RANS는 빠르지만 박리·천이·열전달에서 틀리고, LES·WMLES는 비싸고 벽면 모델·아격자 모델에 의존하며, DNS는 공학 문제에는 너무 비싸다. AI 대리모델은 학습 데이터 밖에서 보장이 없고, PINN은 고레이놀즈 수·충격파 문제에서 아직 벽에 부딪힌다. 그래서 오늘날 더 중요해진 것은 <strong>불확실성 정량화(UQ)</strong>와 <strong>검증·확인(V&amp;V)</strong>이다. 도구가 정확해질수록 “이 숫자가 틀렸다는 것을 어떻게 아는가”가 더 큰 질문이 된다.</p>
+        <p>이 시리즈를 읽는 후배들에게 한 가지만 권한다면, solver의 체크박스에서 이름을 만날 때 <strong>그 이름이 어떤 막힘을 풀려고 태어났는지</strong> 한 줄로 적어 보라는 것이다. CFL은 1928년의 시간 걸음, 한계자는 1970~80년대의 진동 억제, SA·SST는 1990년대의 난류 닫힘, WENO는 1990년대의 고차 충격파 포착, GPU 가속은 2000년대의 전력 벽, PINN은 2019년의 물리·데이터 결합이다. 연대와 막힘을 알면 체크박스가 이야기로 바뀌고, 이야기를 아는 사람은 옵션을 잘못 고르는 일이 줄어든다. 1922년 리처드슨이 “이만큼 고생했으니 상상을 좀 해 보자”며 그린 계산 홀이, 100년 뒤 우리가 쓰는 GPU 서버실과 본질적으로 같은 질문을 던지고 있다는 사실도 함께 기억해 두면 좋겠다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기 — 손으로 한 걸음, 코드로 한 걸음</strong>
+          ① 종이에 1차원 격자 20칸을 그리고 왼쪽에 높은 압력, 오른쪽에 낮은 압력을 둔 뒤, 한 시간 걸음 동안 이웃 칸의 값을 가져오는 1차 풍상(upwind) 계산을 세 걸음 해 보기 — 충격파가 몇 칸에 걸쳐 번지는지 세어 보기. ② 가능하다면 Python·Octave로 같은 1차원 수송 문제를 1차 풍상, TVD 제한자(minmod), WENO(또는 간단한 가중치)로 각각 50걸음 돌려 그래프를 겹쳐 보기. ③ 8장의 <code>cfd-validation-nozzle.zip</code>을 ParaView로 열어 충격파가 걸린 격자 칸 수를 세고, 그림 9-4의 “1~2칸”과 비교하기. ④ 그림 9-6의 X-43A CFD 이미지에서 표면 열전달(빨강)과 엔진 배기 플룸을 찾아 4편 9장의 스크램제트·8장의 문제 2·3과 연결해 보기. ⑤ 가능하다면 OpenFOAM의 <code>cavity</code> 튜토리얼을 돌려 보고, 로그에 찍히는 CFL 수와 잔차 곡선이 8장의 “잔차·수렴”과 같은지 확인하기. ⑥ 리처드슨의 1922년 책 11장 ‘예보 공장’ 문단을 찾아 읽고, 오늘날 병렬 컴퓨터의 영역 분할과 비교해 보기.
+        </div>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="sup2-ch08.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 2 · 8장. 컴퓨터 안의 풍동 — CFD와 세 가지 검증 문제(초음속 노즐 · 흡입구 · 열전달)</span>
+        </a>
+        <a class="next" href="index.html#sup2-outline">
+          <span class="k">다음 글</span>
+          <span class="t">별책 2 전체 목차 — 바람을 만드는 시험 시설들 (전 9장 완결)</span>
+        </a>
+      </nav>
+</article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#sup2-outline">별책 2 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#outline">1편 목차</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
