@@ -179,6 +179,15 @@
       return window.matchMedia("(max-width: 960px)").matches;
     }
 
+    // jump without the page's CSS smooth-scroll animation
+    function jumpToTop() {
+      var rootEl = document.documentElement;
+      var prev = rootEl.style.scrollBehavior;
+      rootEl.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      rootEl.style.scrollBehavior = prev;
+    }
+
     function revealHash() {
       var id = (location.hash || "").replace(/^#/, "");
       if (!id) return;
@@ -204,7 +213,10 @@
         var tr = tree.getBoundingClientRect();
         var er = target.getBoundingClientRect();
         tree.scrollTop = Math.max(0, tree.scrollTop + (er.top - tr.top) - 8);
-        if (window.scrollY > 0) window.scrollTo(0, 0);
+        jumpToTop();
+        window.setTimeout(function () {
+          if (window.scrollY > 0) jumpToTop();
+        }, 420);
       }, 40);
     }
 
