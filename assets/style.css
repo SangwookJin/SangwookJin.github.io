@@ -1249,3 +1249,298 @@ figure.diagram.sheet img.zoomable, figure.photo img.zoomable { cursor: zoom-in; 
 @media (max-width: 560px) {
   .dl-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   home explorer — Windows Explorer-style left folder tree
+   ============================================================ */
+
+.is-home .site-header__inner,
+.is-home .site-footer__inner { max-width: 1180px; }
+
+.tree-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.explorer {
+  display: grid;
+  grid-template-columns: 316px minmax(0, 1fr);
+  gap: 36px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+  align-items: start;
+}
+
+.explorer__side {
+  position: sticky;
+  top: 76px;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 100px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.explorer__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 8px;
+  padding: 11px 12px 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+
+.explorer__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.explorer__title-ico { display: inline-grid; place-items: center; width: 18px; height: 18px; color: var(--warm); }
+.explorer__title-ico svg { width: 18px; height: 18px; display: block; }
+.explorer__total {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-faint);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 1px 7px;
+  line-height: 1.55;
+}
+
+.explorer__tools { display: flex; gap: 4px; margin-left: auto; }
+
+.tree-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 4px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+}
+.tree-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+.tree-btn:active { background: var(--surface-soft); }
+
+.explorer__toggle {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.explorer__toggle:hover { border-color: var(--border-strong); color: var(--ink); }
+.explorer__toggle-chev { width: 12px; height: 12px; transition: transform 0.15s ease; }
+
+.explorer__tree {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 8px 14px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.explorer__tree::-webkit-scrollbar { width: 8px; }
+.explorer__tree::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+}
+.explorer__tree::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- folder rows ---- */
+
+.tree-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+  padding: 5px 6px 5px 4px;
+  border-radius: 7px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  user-select: none;
+}
+.tree-row::-webkit-details-marker { display: none; }
+.tree-row::marker { content: ""; }
+.tree-row:hover { background: var(--surface-soft); }
+.tree-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.tree-caret {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 17px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--ink-faint);
+  margin-top: 1px;
+}
+.tree-caret svg { width: 11px; height: 11px; display: block; transition: transform 0.15s ease; }
+details[open] > summary > .tree-caret svg { transform: rotate(90deg); }
+
+.tree-ico {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  display: inline-grid;
+  place-items: center;
+  margin-top: 1px;
+}
+.tree-ico svg { width: 16px; height: 16px; display: block; }
+.tree-ico--folder { color: var(--warm); }
+.tree-ico--folder .ico-open { display: none; }
+details[open] > summary .tree-ico--folder .ico-closed { display: none; }
+details[open] > summary .tree-ico--folder .ico-open { display: block; }
+
+.tree-name { flex: 1 1 auto; min-width: 0; }
+.tree-folder > summary .tree-name { font-weight: 700; }
+.tree-row--sub { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
+.tree-row--sub:hover { color: var(--ink); }
+
+.tree-n {
+  flex: 0 0 auto;
+  margin-left: 2px;
+  padding-top: 1px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  line-height: 1.65;
+}
+
+/* ---- nested guide lines ---- */
+
+.tree-children {
+  margin: 1px 0 5px 10px;
+  padding-left: 9px;
+  border-left: 1px solid var(--border);
+}
+.tree-branch > .tree-files {
+  margin: 0 0 3px 10px;
+  padding-left: 9px;
+  border-left: 1px solid var(--border);
+}
+
+/* ---- chapter file links ---- */
+
+.tree-files { list-style: none; margin: 0; padding: 0; }
+.tree-files li { margin: 0; padding: 0; }
+.tree-files a {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 4px 6px 4px 4px;
+  margin: 1px 0;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-decoration: none;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.tree-files a:hover { background: var(--accent-soft); color: var(--ink); text-decoration: none; }
+.tree-files a:hover .tree-file-name {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--accent);
+}
+.tree-files a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tree-files a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.tree-ico--file {
+  flex: 0 0 13px;
+  width: 13px;
+  height: 13px;
+  margin-top: 2px;
+  color: var(--ink-faint);
+}
+.tree-ico--file svg { width: 13px; height: 13px; }
+.tree-files a:hover .tree-ico--file { color: var(--accent); }
+.tree-file-name { flex: 1 1 auto; min-width: 0; }
+
+/* ---- anchor-target flash (from index.html#p2-outline etc.) ---- */
+
+@keyframes treeFlash {
+  0%, 40% { background: var(--accent-soft); }
+  100% { background: transparent; }
+}
+.tree-folder.is-flash > summary,
+.tree-branch.is-flash > summary { animation: treeFlash 1.9s ease; }
+
+/* ---- right column ---- */
+
+.explorer__main { min-width: 0; max-width: 760px; padding-bottom: 40px; }
+.explorer__main .hero { padding-top: 40px; }
+
+/* ---- narrow screens: tree becomes a collapsible top panel ---- */
+
+@media (max-width: 960px) {
+  .explorer {
+    display: block;
+    max-width: 760px;
+    padding: 0 20px;
+  }
+  .explorer__side {
+    position: static;
+    max-height: none;
+    margin: 16px 0 0;
+    overflow: visible;
+  }
+  .explorer__head { padding: 10px 12px; }
+  .explorer__tools {
+    display: none;
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    padding-top: 2px;
+  }
+  .explorer__toggle { display: inline-flex; }
+  .explorer__side.is-open .explorer__tools { display: flex; }
+  .explorer__side.is-open .explorer__toggle-chev { transform: rotate(180deg); }
+  .explorer__tree { display: none; max-height: 58vh; padding-top: 6px; }
+  .explorer__side.is-open .explorer__tree { display: block; }
+  .explorer__main { max-width: none; }
+  .explorer__main .hero { padding-top: 30px; }
+}
+
+@media (max-width: 560px) {
+  .explorer { padding: 0 18px; }
+  .explorer__side { margin-top: 12px; }
+}

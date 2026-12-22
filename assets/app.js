@@ -107,3 +107,122 @@
     else initHints();
   })();
 
+
+  /* Explorer folder tree on the home page: all folders start open (<details open>),
+     each folder can be collapsed by its caret/folder row, "모두 펼치기/모두 접기"
+     collapse the whole tree, and the collapsed set is remembered in localStorage. */
+  (function () {
+    var tree = document.getElementById("explorer-tree");
+    if (!tree) return;
+    var side = document.getElementById("explorer-side");
+    var KEY = "thermo-blog-explorer-tree-v1";
+    var folders = Array.prototype.slice.call(tree.querySelectorAll("details"));
+
+    function readState() {
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (!raw) return null;
+        var obj = JSON.parse(raw);
+        return obj && typeof obj === "object" ? obj : null;
+      } catch (e) { return null; }
+    }
+
+    function saveState() {
+      var obj = {};
+      for (var i = 0; i < folders.length; i++) {
+        var k = folders[i].getAttribute("data-tree");
+        if (k) obj[k] = folders[i].open;
+      }
+      try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    var saved = readState();
+    if (saved) {
+      for (var i = 0; i < folders.length; i++) {
+        var key = folders[i].getAttribute("data-tree");
+        if (key && typeof saved[key] === "boolean") folders[i].open = saved[key];
+      }
+    }
+
+    for (var j = 0; j < folders.length; j++) {
+      folders[j].addEventListener("toggle", saveState);
+    }
+
+    var buttons = document.querySelectorAll("[data-tree-action]");
+    for (var b = 0; b < buttons.length; b++) {
+      buttons[b].addEventListener("click", function () {
+        var expand = this.getAttribute("data-tree-action") === "expand";
+        for (var n = 0; n < folders.length; n++) folders[n].open = expand;
+        saveState();
+        tree.scrollTop = 0;
+      });
+    }
+
+    var toggle = side ? side.querySelector(".explorer__toggle") : null;
+    var toggleLabel = toggle ? toggle.querySelector(".explorer__toggle-label") : null;
+
+    function setPanel(open) {
+      if (!side || !toggle) return;
+      if (open) side.classList.add("is-open");
+      else side.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (toggleLabel) toggleLabel.textContent = open ? "목차 접기" : "목차 펼치기";
+    }
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        setPanel(!side.classList.contains("is-open"));
+      });
+    }
+
+    function isNarrow() {
+      return window.matchMedia("(max-width: 960px)").matches;
+    }
+
+    function revealHash() {
+      var id = (location.hash || "").replace(/^#/, "");
+      if (!id) return;
+      try { id = decodeURIComponent(id); } catch (e) {}
+      var el = document.getElementById(id);
+      if (!el) return;
+      var target = el.closest ? el.closest("details") : null;
+      if (!target || !tree.contains(target)) return;
+      var p = target;
+      while (p) {
+        if (p.tagName === "DETAILS") p.open = true;
+        p = p.parentElement;
+      }
+      saveState();
+      if (isNarrow()) setPanel(true);
+      target.classList.remove("is-flash");
+      void target.offsetWidth;
+      target.classList.add("is-flash");
+      window.setTimeout(function () {
+        var tr = tree.getBoundingClientRect();
+        var er = target.getBoundingClientRect();
+        if (er.top < tr.top + 4 || er.top > tr.bottom - 48) {
+          tree.scrollTop += (er.top - tr.top) - 8;
+        }
+        var r = target.getBoundingClientRect();
+        if (r.top < 60 || r.bottom > window.innerHeight) {
+          target.scrollIntoView({ block: "center" });
+        }
+      }, 40);
+    }
+
+    window.addEventListener("hashchange", revealHash);
+    window.addEventListener("load", revealHash);
+    window.addEventListener("pageshow", function (ev) { if (ev.persisted) revealHash(); });
+    revealHash();
+
+    // mark the current file when the tree is reused on a chapter page
+    var here = (location.pathname.split("/").pop() || "").toLowerCase();
+    if (here) {
+      var links = tree.querySelectorAll("a[href]");
+      for (var a = 0; a < links.length; a++) {
+        if ((links[a].getAttribute("href") || "").toLowerCase() === here) {
+          links[a].setAttribute("aria-current", "page");
+        }
+      }
+    }
+  })();
