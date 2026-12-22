@@ -192,6 +192,9 @@
         if (p.tagName === "DETAILS") p.open = true;
         p = p.parentElement;
       }
+      // a destination folder (index.html#p2-outline etc.) opens with its chapters visible
+      var inner = target.querySelectorAll("details");
+      for (var s = 0; s < inner.length; s++) inner[s].open = true;
       saveState();
       if (isNarrow()) setPanel(true);
       target.classList.remove("is-flash");
@@ -200,13 +203,8 @@
       window.setTimeout(function () {
         var tr = tree.getBoundingClientRect();
         var er = target.getBoundingClientRect();
-        if (er.top < tr.top + 4 || er.top > tr.bottom - 48) {
-          tree.scrollTop += (er.top - tr.top) - 8;
-        }
-        var r = target.getBoundingClientRect();
-        if (r.top < 60 || r.bottom > window.innerHeight) {
-          target.scrollIntoView({ block: "center" });
-        }
+        tree.scrollTop = Math.max(0, tree.scrollTop + (er.top - tr.top) - 8);
+        if (window.scrollY > 0) window.scrollTo(0, 0);
       }, 40);
     }
 
