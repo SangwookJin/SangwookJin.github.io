@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4편 · 11장. 연료가 벽을 식히고 불로 돌아오다 — X-51A(SJX61-2) 추정 1D 연소기 해석: JP-7·벽면 열전달·혼합 모델 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="2013년 5월 1일 X-51A 4차 비행(M 4.8 → 5.1, 60,000 ft, 210초)을 공개 자료로 재구성한 준1차원 연소기 해석. JP-7 액체연료 3단계 열역학(가열·기화·흡열 열분해·연소, 열침전 3.21 MJ/kg), 회복 온도와 콜번–레이놀즈 상사로 구한 국부 벽면 열유속 q_w(x)·총 열부하 Q_w 674 kW, 유한 혼합 효율 η_m(x)과 열적 폐색 경계, 마하 4.5~6.0 스윕의 냉각비·비추력, 3D 반응유동 CFD 주의점과 파이썬 스크립트·CSV 다운로드. 모든 수치는 공개 자료 기반 추정임을 표로 구분한다.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/sup2-ch11.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="4편 · 11장. 연료가 벽을 식히고 불로 돌아오다 — X-51A(SJX61-2) 추정 1D 연소기 해석: JP-7·벽면 열전달·혼합 모델">
+<meta property="og:description" content="2013년 5월 1일 X-51A 4차 비행(M 4.8 → 5.1, 60,000 ft, 210초)을 공개 자료로 재구성한 준1차원 연소기 해석. JP-7 액체연료 3단계 열역학, 회복 온도와 콜번–레이놀즈 상사로 구한 국부 벽면 열유속 q_w(x)·총 열부하 Q_w 674 kW, 유한 혼합 효율 η_m(x)과 열적 폐색 경계, 마하 4.5~6.0 스윕의 냉각비·비추력, 3D 반응유동 CFD 주의점과 파이썬 스크립트·CSV 다운로드.">
+<meta property="og:url" content="https://sangwookjin.github.io/sup2-ch11.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/sup2-ch11-fig5-heat-transfer.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="4편 · 바람을 만드는 시험 시설과 CFD">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "4편 · 11장. 연료가 벽을 식히고 불로 돌아오다 — X-51A(SJX61-2) 추정 1D 연소기 해석: JP-7·벽면 열전달·혼합 모델",
+  "description": "2013년 5월 1일 X-51A 4차 비행(M 4.8 → 5.1, 60,000 ft, 210초)을 공개 자료로 재구성한 준1차원 연소기 해석. JP-7 액체연료 3단계 열역학, 회복 온도와 콜번–레이놀즈 상사로 구한 국부 벽면 열유속 q_w(x)·총 열부하 Q_w 674 kW, 유한 혼합 효율 η_m(x)과 열적 폐색 경계, 마하 4.5~6.0 스윕의 냉각비·비추력, 3D 반응유동 CFD 주의점과 파이썬 스크립트·CSV 다운로드.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/sup2-ch11.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/sup2-ch11.html",
+  "image": "https://sangwookjin.github.io/assets/img/sup2-ch11-fig5-heat-transfer.png",
+  "articleSection": "4편 · 바람을 만드는 시험 시설과 CFD",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://sangwookjin.github.io/sup2-ch11.html" },
+  "isPartOf": { "@type": "Blog", "name": "오감으로 느끼는 열·유체 이야기", "url": "https://sangwookjin.github.io/sup2-ch11.html" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2-outline">4편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">4편 · 바람을 만드는 시험 시설과 CFD</p>
+        <span class="chip">4편 · 11장</span>
+        <h1>연료가 벽을 식히고 불로 돌아오다 — X-51A(SJX61-2) <span style="white-space:nowrap">추정 1D 연소기 해석: JP-7·벽면 열전달·혼합 모델</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 33분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">2013년 5월 1일 태평양 상공. B-52 폭격기 날개 아래 매달렸던 무인기 한 대가 투하되어, 고체 부스터로 마하 4.8까지 가속한 뒤 <strong>자기 엔진으로 3분 반 동안 마하 5.1을 날았다</strong>. <strong>X-51A</strong> 「웨이브라이더」(Waverider — 파도 타는 기체라는 별명)다. 이번 장은 그 비행을 공개 자료만으로 재구성한 <strong>1차원 연소기 해석</strong>이다 — 액체 항공유 <strong>JP-7</strong>(Jet Propellant 7, 제트 연료 7번), <strong>벽면 열전달</strong>, <strong>유한 혼합</strong> 세 가지를 실제 파이썬 스크립트로 계산하고, 그 식 전부를 부록 2의 새 절에 수식 카드로 모았다. 본문에는 등호를 하나도 쓰지 않는다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. X-51A(SJX61-2)와 왜 공개 자료 기반 1D 추정인가</h2>
+        <p>2013년 5월 1일, 캘리포니아 에드워즈 공군기지에서 이륙한 B-52H 폭격기(B-52H Stratofortress — 보잉의 8발 장거리 폭격기)가 해발 약 50,000피트에서 X-51A를 떼어 놓았다. 고체 로켓 부스터가 약 26초 만에 마하 4.8까지 밀어 올렸고, 부스터와 연결부가 분리되자 스크램제트 <strong>SJX61-2</strong>(Supersonic combustion ramjet, 초음속 연소 램제트의 2번째 개발 유로)가 점화했다.</p>
+        <p>엔진은 60,000피트(약 18.3 km)에서 마하 5.1까지 가속하며 <strong>210초</strong> 동안 공기를 마시고 불을 뿜었다 — 당시 최장 기록이었다. 연료 270파운드(약 120 kg)의 JP-7을 모두 태워 엔진이 멈춘 뒤에도 기체는 6분 넘게 날아 230해리(약 430 km)를 지나 계획대로 바다에 떨어졌다. 네 번의 비행 가운데 성공은 이 마지막 한 번이었다.</p>
+        <p>프로그램은 미국 공군(USAF, United States Air Force)의 공군 연구소(<strong>AFRL</strong>, Air Force Research Laboratory, 공군연구소), <strong>DARPA</strong>(Defense Advanced Research Projects Agency, 국방고등연구계획국), <strong>NASA</strong>(National Aeronautics and Space Administration, 미국 항공우주국), 보잉, 프랫 앤 휘트니 로켓다인이 함께 만들었다. 순항체 길이 14피트(약 4.3 m), 전체 스택 25피트(약 7.6 m), 추력은 500~1,000파운드힘(lbf, pound-force)급이며, 엔진은 자기 연료 JP-7로 벽을 식히는 <strong>재생냉각</strong> 방식이다.</p>
+
+        <figure class="diagram">
+<svg viewBox="0 0 560 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="X-51A(SJX61-2) 추정 유로와 JP-7 재생냉각 루프 개념도. 위쪽에 기수가 왼쪽을 향한 X-51A 순항체 측면이 있고, 가운데에 확대한 SJX61-2 유로(격리부 0.45 m, 연소기 0.65 m, 노즐 0.40 m)를 왼쪽에서 오른쪽으로 유동이 흐른다. 아래쪽에 JP-7 탱크에서 펌프를 거쳐 벽면 냉각 채널을 오른쪽에서 왼쪽으로 흐르며 액체 가열·기화·흡열 열분해를 거친 연료가 연소기 입구로 분사되는 루프를 그린다.">
+<defs><marker id="d11-ink" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker><marker id="d11-hot" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-hot)"/></marker><marker id="d11-cool" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-cool)"/></marker><marker id="d11-green" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-green)"/></marker><marker id="d11-warm" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-warm)"/></marker></defs>
+<text x="20" y="21" font-size="11.8" fill="var(--ink)" font-weight="700">그림 11-1 — X-51A(SJX61-2) 추정 유로와 JP-7 재생냉각 루프 (개념도)</text>
+<text x="20" y="36" font-size="8.2" fill="var(--ink-muted)">유동은 왼쪽 → 오른쪽, 비행체 기수는 왼쪽. 냉각 채널의 JP-7은 배기와 반대(오른쪽 → 왼쪽)로 흐른다.</text>
+<text x="540" y="50" font-size="7.0" fill="var(--ink-muted)" text-anchor="end">출처: Boeing·USAF 보도자료(2013) · USAF Fact Sheet · 형상·치수는 공개 자료 기반 추정</text>
+<path d="M26,110 L52,100 L120,94 L235,94 L300,100 L306,110 L300,120 L235,126 L120,126 L52,124 Z" fill="var(--dg-cool)" opacity="0.16" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="52" y1="105" x2="300" y2="105" stroke="var(--ink)" stroke-width="0.8" opacity="0.55"/>
+<path d="M268,120 L284,140 L300,140 L292,120 Z" fill="var(--ink)" opacity="0.55"/>
+<path d="M246,94 L252,82 L262,82 L258,94 Z" fill="var(--ink)" opacity="0.55"/>
+<rect x="92" y="107" width="150" height="13" rx="1.5" fill="var(--dg-hot)" opacity="0.55"/>
+<text x="167" y="117" font-size="7.4" fill="#ffffff" text-anchor="middle" font-weight="700">SJX61-2 유로(추정)</text>
+<line x1="2" y1="104" x2="20" y2="104" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#d11-ink)"/>
+<line x1="2" y1="110" x2="20" y2="110" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#d11-ink)"/>
+<line x1="2" y1="116" x2="20" y2="116" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#d11-ink)"/>
+<text x="24" y="134" font-size="7.2" fill="var(--ink-muted)">자유류 →</text>
+<text x="316" y="102" font-size="7.8" fill="var(--ink)" font-weight="700">X-51A 순항체</text>
+<text x="316" y="113" font-size="7.2" fill="var(--ink-muted)">길이 약 4.3 m(14 ft)</text>
+<text x="316" y="124" font-size="7.2" fill="var(--ink-muted)">전체 스택 7.6 m(25 ft)</text>
+<line x1="250" y1="120" x2="250" y2="150" stroke="var(--ink-muted)" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M244,153 L256,153 L250,145 Z" fill="var(--ink-muted)"/>
+<text x="250" y="163" font-size="7.4" fill="var(--ink-muted)" text-anchor="middle">확대</text>
+<rect x="30" y="180" width="132" height="170" rx="5" fill="var(--dg-cool)" opacity="0.055"/>
+<rect x="30" y="180" width="132" height="170" rx="5" fill="none" stroke="var(--dg-cool)" stroke-width="0.9" opacity="0.42"/>
+<rect x="162" y="180" width="190" height="170" rx="5" fill="var(--dg-hot)" opacity="0.055"/>
+<rect x="162" y="180" width="190" height="170" rx="5" fill="none" stroke="var(--dg-hot)" stroke-width="0.9" opacity="0.42"/>
+<rect x="352" y="180" width="118" height="170" rx="5" fill="var(--dg-green)" opacity="0.055"/>
+<rect x="352" y="180" width="118" height="170" rx="5" fill="none" stroke="var(--dg-green)" stroke-width="0.9" opacity="0.42"/>
+<text x="96" y="196" font-size="9.2" fill="var(--dg-cool)" font-weight="700" text-anchor="middle">① 격리부  0.45 m</text>
+<text x="96" y="208" font-size="7.2" fill="var(--ink-muted)" text-anchor="middle">등단면 · 충격파열 여유</text>
+<text x="257" y="196" font-size="9.2" fill="var(--dg-hot)" font-weight="700" text-anchor="middle">② 연소기  0.65 m</text>
+<text x="257" y="208" font-size="7.2" fill="var(--ink-muted)" text-anchor="middle">등단면 0.10 + 발산 0.55 · 면적비 2.6</text>
+<text x="411" y="196" font-size="9.2" fill="var(--dg-green)" font-weight="700" text-anchor="middle">③ 노즐  0.40 m</text>
+<text x="411" y="208" font-size="7.2" fill="var(--ink-muted)" text-anchor="middle">발산 · 면적비 4.0</text>
+<polyline points="30,254 162,254 200,254 240,249.4 280,245.4 320,241.9 352,239.3 380,236.9 410,234.5 440,232.2 470,230" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="30,302 162,302 200,302 240,306.6 280,310.6 320,314.1 352,316.7 380,319.1 410,321.5 440,323.8 470,326" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="162,257 200,257 240,252.4 280,248.4 320,244.9 352,242.3 352,313.7 320,311.1 280,307.6 240,303.6 200,299 162,299" fill="var(--dg-hot)" opacity="0.13"/>
+<line x1="2" y1="270" x2="26" y2="270" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#d11-ink)"/>
+<line x1="2" y1="278" x2="26" y2="278" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#d11-ink)"/>
+<line x1="2" y1="286" x2="26" y2="286" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#d11-ink)"/>
+<line x1="16" y1="242" x2="34" y2="254" stroke="var(--dg-cool)" stroke-width="1.3"/>
+<line x1="16" y1="314" x2="34" y2="302" stroke="var(--dg-cool)" stroke-width="1.3"/>
+<text x="46" y="238" font-size="7.2" fill="var(--dg-cool)">경사 충격파(압축)</text>
+<polyline points="46,264 60,292 74,264 88,292 102,264 116,292 130,264 146,292 160,278" fill="none" stroke="var(--dg-warm)" stroke-width="1.1" opacity="0.75"/>
+<line x1="172" y1="256" x2="172" y2="270" stroke="var(--dg-hot)" stroke-width="1.2" marker-end="url(#d11-hot)"/>
+<line x1="188" y1="254" x2="188" y2="268" stroke="var(--dg-hot)" stroke-width="1.2" marker-end="url(#d11-hot)"/>
+<line x1="172" y1="300" x2="172" y2="286" stroke="var(--dg-hot)" stroke-width="1.2" marker-end="url(#d11-hot)"/>
+<line x1="188" y1="302" x2="188" y2="288" stroke="var(--dg-hot)" stroke-width="1.2" marker-end="url(#d11-hot)"/>
+<text x="196" y="232" font-size="7.4" fill="var(--dg-hot)" font-weight="700">JP-7 열분해 가스 분사</text>
+<line x1="188" y1="236" x2="180" y2="251" stroke="var(--dg-hot)" stroke-width="1.0"/>
+<line x1="40" y1="278" x2="455" y2="278" stroke="var(--ink)" stroke-width="1.0" opacity="0.35" marker-end="url(#d11-ink)"/>
+<line x1="470" y1="278" x2="486" y2="278" stroke="var(--dg-green)" stroke-width="1.6" marker-end="url(#d11-green)"/>
+<text x="466" y="220" font-size="7.2" fill="var(--dg-green)" text-anchor="end">초음속 배기 M 2.06</text>
+<line x1="30" y1="304" x2="30" y2="311" stroke="var(--ink-muted)" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="30" y="343" font-size="7.0" fill="var(--ink-muted)" text-anchor="start">x 0</text>
+<line x1="162" y1="304" x2="162" y2="311" stroke="var(--ink-muted)" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="162" y="343" font-size="7.0" fill="var(--ink-muted)" text-anchor="middle">0.45 m</text>
+<line x1="352" y1="318.7" x2="352" y2="325.7" stroke="var(--ink-muted)" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="352" y="343" font-size="7.0" fill="var(--ink-muted)" text-anchor="middle">1.10 m</text>
+<line x1="470" y1="328" x2="470" y2="335" stroke="var(--ink-muted)" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="470" y="343" font-size="7.0" fill="var(--ink-muted)" text-anchor="end">1.50 m</text>
+<text x="68" y="359" font-size="7.2" fill="var(--ink-muted)" text-anchor="middle">M 2.8 (격리부 입구)</text>
+<text x="256" y="359" font-size="7.2" fill="var(--ink-muted)" text-anchor="middle">최소 M 1.22 (x 0.70 m, 기준 혼합)</text>
+<line x1="30" y1="370" x2="470" y2="370" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<line x1="30" y1="366" x2="30" y2="374" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<line x1="162" y1="366" x2="162" y2="374" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<line x1="352" y1="366" x2="352" y2="374" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<line x1="470" y1="366" x2="470" y2="374" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="250" y="386" font-size="7.2" fill="var(--ink-muted)" text-anchor="middle">SJX61-2 추정 유로 전체 1.50 m (≈ 5 ft)</text>
+<rect x="20" y="396" width="520" height="94" rx="6" fill="var(--dg-warm)" opacity="0.05"/>
+<rect x="20" y="396" width="520" height="94" rx="6" fill="none" stroke="var(--dg-warm)" stroke-width="0.9" opacity="0.5"/>
+<rect x="30" y="408" width="86" height="44" rx="5" fill="var(--dg-cool)" opacity="0.14" stroke="var(--dg-cool)" stroke-width="1.2"/>
+<text x="73" y="424" font-size="8.0" fill="var(--dg-cool)" font-weight="700" text-anchor="middle">JP-7 탱크</text>
+<text x="73" y="435" font-size="6.8" fill="var(--ink-muted)" text-anchor="middle">약 120 kg (270 lb)</text>
+<text x="73" y="445" font-size="6.8" fill="var(--ink-muted)" text-anchor="middle">20 °C 액체 · ρ 790 kg/m³</text>
+<line x1="116" y1="429" x2="135" y2="429" stroke="var(--dg-cool)" stroke-width="1.5" marker-end="url(#d11-cool)"/>
+<circle cx="152" cy="429" r="15" fill="none" stroke="var(--dg-cool)" stroke-width="1.3"/>
+<text x="152" y="432" font-size="7.6" fill="var(--dg-cool)" font-weight="700" text-anchor="middle">펌프</text>
+<line x1="168" y1="429" x2="506" y2="429" stroke="var(--dg-cool)" stroke-width="1.5"/>
+<line x1="506" y1="429" x2="506" y2="464" stroke="var(--dg-cool)" stroke-width="1.5"/>
+<line x1="506" y1="464" x2="474" y2="464" stroke="var(--dg-cool)" stroke-width="1.5" marker-end="url(#d11-cool)"/>
+<rect x="130" y="452" width="322" height="24" rx="4" fill="var(--dg-warm)" opacity="0.16" stroke="var(--dg-warm)" stroke-width="1.2"/>
+<line x1="446" y1="464" x2="140" y2="464" stroke="var(--dg-warm)" stroke-width="1.8" marker-end="url(#d11-warm)"/>
+<text x="291" y="460" font-size="7.2" fill="var(--dg-warm)" font-weight="700" text-anchor="middle">벽면 냉각 채널 — JP-7 흐름: 오른쪽 → 왼쪽 (배기와 반대)</text>
+<text x="430" y="472" font-size="6.6" fill="var(--ink-muted)" text-anchor="middle">③ 흡열 열분해 700 °C</text>
+<text x="352" y="472" font-size="6.6" fill="var(--ink-muted)" text-anchor="middle">② 기화</text>
+<text x="268" y="472" font-size="6.6" fill="var(--ink-muted)" text-anchor="middle">① 액체 가열 300 → 560 K</text>
+<line x1="130" y1="464" x2="112" y2="464" stroke="var(--dg-warm)" stroke-width="1.5" marker-end="url(#d11-warm)"/>
+<text x="182" y="444" font-size="6.9" fill="var(--ink-muted)">총 열침전 H_SINK ≈ 3.21 MJ/kg (물리 2.22 + 흡열 0.99)</text>
+<text x="28" y="486" font-size="6.9" fill="var(--dg-warm)">← 채널을 나온 JP-7 열분해 가스는 연소기 입구로 분사된다 (닫힌 재생냉각 열수지)</text>
+</svg>
+          <figcaption>그림 11-1. X-51A(SJX61-2)의 추정 유로와 JP-7 재생냉각 루프 개념도. 흡입구(전체 압축) → 격리부 0.45 m → 연소기 0.65 m(등단면 0.10 m + 발산 0.55 m, 면적비 2.6) → 노즐 0.40 m(면적비 4.0)로 유동이 왼쪽에서 오른쪽으로 흐른다. 아래에는 JP-7 탱크·펌프·벽면 냉각 채널(액체 가열 → 기화 → 흡열 열분해)이 분사까지 이어지는 루프를 그렸다. 냉각 채널의 JP-7은 배기와 반대(오른쪽 → 왼쪽)로 그렸으며, 실제 유로의 흐름 방향·분사 위치는 공개 자료가 제한적이라 추정이다. 모든 치수는 공개 자료 기반 추정값이다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/sup2-ch11-photo1-x51a-b52-2013.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="B-52H 폭격기 왼쪽 날개 아래에 X-51A가 매달린 채 비행하는 사진. 2013년 5월 1일 네 번째이자 마지막 X-51A 비행 임무 중 촬영되었으며, 기수는 왼쪽을 향하고 있다.">
+          <figcaption>
+            그림 11-2. 2013년 5월 1일 네 번째(마지막) X-51A 임무를 위해 B-52H 스트래토포트리스의 안쪽 날개 아래에 매달려 비행하는 X-51A 웨이브라이더. 이날 부스터로 마하 4.8까지 가속한 뒤 스크램제트로 마하 5.1, 210초를 날았다.
+            <span class="credit">사진: U.S. Air Force, “Soaring high”, <a href="https://commons.wikimedia.org/wiki/File:Soaring_high_(8735649458).jpg" rel="noopener">Wikimedia Commons</a>, 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <p>그러나 <strong>세부 설계 수치는 공개되지 않았다</strong>. 공개된 것은 길이·무게·연료량·추력 등급과 비행 조건뿐이고, SJX61-2의 격리부 높이·연소기 길이·분사 위치 같은 내부 치수는 어떤 문헌에도 확정값이 없다. 그래서 이 장의 모든 내부 숫자는 <strong>공개 자료 기반 추정(estimated)</strong>이다 — 2절 표 11-1과 11-2에서 무엇이 확인된 사실이고 무엇이 추정인지 줄마다 구분했다.</p>
+        <p>왜 3차원 전산유체역학(<strong>CFD</strong>, Computational Fluid Dynamics, 전산유체역학)이 아니라 1D부터일까. 10장과 같은 이유다. 1D는 150개 운용점을 13초에 훑어 &ldquo;어디서 열적 폐색이 오는가, 냉각 용량은 어디서 한계에 닿는가&rdquo;를 지도로 보여 주고, 3D 계산을 돌릴 입구 경계조건과 비교 기준을 마련해 준다. 물론 1D는 정답이 아니라 지도다 — 미립화·액적 궤적·상세 화학반응은 3D의 몫이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/sup2-ch11-photo2-x51a-b52-2009.jpg" width="1400" height="999" loading="lazy" decoding="async" alt="2009년 7월 B-52 폭격기 파일런 아래에 매달린 X-51A와 고체 부스터·연결부를 아래에서 올려다본 사진. 회색 기체의 배면 구조와 붉은 장착 지지대, 그리고 아래에서 작업 중인 두 사람이 보인다.">
+          <figcaption>
+            그림 11-3. 2009년 7월, 비행 시험 준비를 위해 B-52 파일런 아래에 장착한 X-51A. 기수는 왼쪽을 향하고, 뒤쪽에 고체 부스터와 연결부가 함께 매달려 있다. 이 스택의 길이가 약 7.6 m다.
+            <span class="credit">사진: U.S. Air Force / Chad Bellay, <a href="https://commons.wikimedia.org/wiki/File:X-51A_Waverider_on_B-52_2009.jpg" rel="noopener">Wikimedia Commons</a>, 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 공개 자료 기반 추정 입력값·가정·한계</h2>
+        <p>대표 비행점은 4차 비행의 순항점에 맞췄다 — 마하수(<strong>M</strong>, Mach number — 속도 ÷ 그곳 음속) 5.1, 고도 18.288 km(60,000피트). 국제표준대기(<strong>ISA</strong>, International Standard Atmosphere)로 계산하면 자유류는 정온도 216.65 K, 정압 7.17 kPa, 속도 1,505 m/s, 동압 130.6 kPa, 전온도 1,344 K다.</p>
+        <p>흡입구는 자유류를 격리부 입구 마하 2.8까지 압축한다고 추정했다. 공개 문헌이 말하는 연소기 입구 마하 범위(2~4) 안에서 고른 값이다. 전압력 회복률은 10장과 같은 경험식(1 빼기 0.075 곱하기 (마하 빼기 1)의 1.35제곱)을 써서 마하 5.1에서 0.496이 되고, 이것이 격리부 입구 정압 77.5 kPa, 정온도 531 K, 공기 질량유량 7.87 kg/s로 이어진다.</p>
+        <p>유로는 직사각형 등가 단면이다. 격리부 입구 높이 0.060 m, 폭 0.200 m(단면적 0.0120 m², 수력직경 0.092 m)로 잡고, 격리부 0.45 m → 연소기 0.65 m(등단면 0.10 m + 발산 0.55 m, 면적비 2.6) → 노즐 0.40 m(면적비 4.0)를 이어 붙여 전체 1.50 m(약 5피트)로 두었다. AFRL 계열 직사각형 유로(1인치 × 4인치)를 16인치 차체에 맞게 키운 셈이며, 공개된 &ldquo;엔진이 뜨거워지면 약 0.75인치 늘어난다&rdquo;는 관측에서 역산한 길이(약 5피트)와 같은 자릿수다.</p>
+        <p>연료는 JP-7 — 화학양론 공기/연료비(<strong>AFR</strong>, Air–Fuel Ratio) 14.9, 저위발열량(<strong>LHV</strong>, Lower Heating Value — 물을 수증기로 남기는 연소열) 43.9 MJ/kg, 밀도 790 kg/m³, 연소효율 0.90을 쓴다. 대표 당량비는 0.70으로 두었다 — 연료유량 0.370 kg/s로, 4차 비행이 120 kg을 210초 동안 태운 평균 0.57 kg/s와 같은 자릿수다(비행 중 가속했으므로 실제 유량은 변한다).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-1. 대표 계산 조건과 형상 — <code>x51a_jp7_1d_model.py</code>의 입력. 근거 칸에서 확인(공개)과 추정을 구분했다</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">값</th><th scope="col">근거 · 불확실성</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">대표 비행점</th><td>M 5.1 · 고도 18.288 km(60,000 ft)</td><td><strong>확인</strong> — 2013-05-03 USAF·Boeing 보도자료(4차 비행 M 5.1, 60,000 ft). 대기값은 ISA로 계산</td></tr>
+              <tr><th scope="row">비행 궤적(참조)</th><td>부스터 M 4.8 → 순항 M 5.1, 210초 추진, JP-7 약 120 kg(270 lb)</td><td><strong>확인</strong> — 보도자료·USAF Fact Sheet. 240초 연료 공급</td></tr>
+              <tr><th scope="row">자유류 (M 5.1)</th><td>T∞ 216.65 K, p∞ 7.17 kPa, u∞ 1,505 m/s, q∞ 130.6 kPa, T0 1,344 K</td><td><strong>계산</strong> — ISA(11~20 km 등온층)</td></tr>
+              <tr><th scope="row">스윕 격자</th><td>M 4.5~6.0(0.1 간격, 16개) × φ 0.2~1.0(0.1 간격, 9개)의 144점</td><td>고도 18.288 km 고정. 프로그램 목표 범위 4.5~6.5의 일부</td></tr>
+              <tr><th scope="row">기체 크기</th><td>순항체 4.3 m(14 ft) · 전체 스택 7.6 m(25 ft) · 추력 500~1,000 lbf급</td><td><strong>확인</strong> — USAF Fact Sheet</td></tr>
+              <tr><th scope="row">흡입구 출구 마하 M1</th><td>2.8</td><td><strong>추정</strong> — 공개 연소기 입구 마하 2~4 범위 안</td></tr>
+              <tr><th scope="row">흡입구 전압력 회복률 π_d</th><td>1 − 0.075(M∞−1)<sup>1.35</sup> → 0.593(M 4.5) ~ 0.341(M 6.0), M 5.1에서 0.496</td><td><strong>추정</strong> — 10장과 같은 경험식. 불확실성 큰 항목</td></tr>
+              <tr><th scope="row">격리부</th><td>0.45 m, 등단면. H0 0.060 m × W0 0.200 m(0.0120 m²), Dh0 0.092 m</td><td><strong>추정</strong> — AFRL 계열 직사각형 유로(25.4 × 101.6 mm) 확대, 16 in 차체</td></tr>
+              <tr><th scope="row">연소기</th><td>0.65 m(등단면 0.10 m + 발산 0.55 m), 면적비 2.6. 분사 x 0.45 m</td><td><strong>추정</strong></td></tr>
+              <tr><th scope="row">노즐</th><td>0.40 m 발산, 면적비 4.0 → 전체 유로 1.50 m(≈ 5 ft)</td><td><strong>추정</strong> — 공개 열팽창 관측에서 역산한 엔진 길이와 같은 자릿수</td></tr>
+              <tr><th scope="row">JP-7 물성</th><td>AFR_st 14.9, LHV 43.9 MJ/kg, ρ 790 kg/m³, η_c 0.90</td><td><strong>공개 문헌</strong>(JP-7 물성: 끓는점 282~288 °C, 밀도 779~806 kg/m³, 순연소열 ≥43.5 MJ/kg) · η_c는 추정</td></tr>
+              <tr><th scope="row">JP-7 열침전</th><td>H_SINK 3.214 MJ/kg — 물리 2.224(액체 0.602 + 기화 0.30 + 증기 1.322) + 흡열 0.99</td><td><strong>공개 문헌 근거</strong> — 700 °C·23 bar에서 총 3,233·흡열 988 kJ/kg (Huang et al., Dinda et al. 2021 리뷰 표)</td></tr>
+              <tr><th scope="row">대표 당량비</th><td>φ 0.70 → ṁ_f 0.370 kg/s(ṁ_air 7.87 kg/s)</td><td><strong>추정</strong> — 4차 비행 평균 0.57 kg/s와 같은 자릿수</td></tr>
+              <tr><th scope="row">벽면 온도 · 회복 계수</th><td>T_w 1,000 K(900~1,100 K 가정), Pr 0.72, r은 Pr<sup>1/3</sup> ≈ 0.90, x_lead 0.05 m</td><td><strong>추정·가정</strong> — 재생냉각 금속 벽</td></tr>
+              <tr><th scope="row">유한 혼합</th><td>기준 L_mix 0.25 m · x_ign 0.05 m. 빠름 0.12/0.02, 느림 0.50/0.08, 즉각 0.01/0</td><td><strong>추정</strong> — 민감도로 제시</td></tr>
+              <tr><th scope="row">격리부 충격파열</th><td>운동량 두께 θ 1 mm, 높이 H 0.060 m, 격리부 길이 0.45 m(7.5 H)</td><td><strong>가정</strong> — 월트럽–빌리그 상관식</td></tr>
+              <tr><th scope="row">기체 모델</th><td>R 287.05 J/(kg·K), 비열비 γ(T) 1.40 − 4.0×10<sup>−5</sup>(T − 300), 1.28~1.40</td><td><strong>근사</strong> — 연료 질량 추가·해리 무시</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-2. 이 1D 모델이 말할 수 있는 것과 말할 수 없는 것</caption>
+            <thead><tr><th scope="col">말할 수 있는 것 (이 장이 계산한 것)</th><th scope="col">말할 수 없는 것 (3D 반응유동 CFD·시험이 할 몫)</th></tr></thead>
+            <tbody>
+              <tr><td>연소기 축방향 <strong>정압·마하수·온도</strong>의 1차 구조와 압력 피크 위치</td><td>3차원 충격파–경계층 상호작용(<strong>SBLI</strong>, Shock wave–Boundary Layer Interaction), 코너 유동, 캐비티 화염 안정</td></tr>
+              <tr><td>열적 폐색 경계 <strong>φ_choke(M)</strong>와 유한 혼합 길이의 영향</td><td>액체 JP-7의 <strong>미립화·액적 궤적·증발</strong>, 액적 간섭, 분사공 배치</td></tr>
+              <tr><td>벽면 열유속 <strong>q_w(x)</strong>, 총 열부하 Q_w, 냉각비 R_cool</td><td>상세 열분해 화학반응·종 생성·<strong>코킹</strong>(관 막힘)과 촉매 효과</td></tr>
+              <tr><td>단열 vs 벽면 열전달, 즉각 vs 유한 혼합의 <strong>차이와 방향</strong></td><td>비정상 버즈·스크리치, 비정상 SBLI, 연소 불안정 주파수</td></tr>
+              <tr><td>격리부 충격파열 길이 여유(월트럽–빌리그 상관식)</td><td>실기체·해리, 노즐 손실, 흡입구 외부 항력·첨가 항력, 실제 재생냉각 유로의 유량 분배</td></tr>
+              <tr><td>완전팽창 이상 기준 <strong>비추력·순추력</strong>의 경향과 최댓값 위치</td><td>비행 데이터와의 절댓값 비교(공개 자료로는 입구 조건부터 추정)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>여기에 쓰인 등엔트로피 관계(전온도·전압, 흡입구 회복률, 가변 비열비)와 질량유량 식은 <a href="appendix2.html#dmrj-isentropic">부록 2 G2-2</a>에, 준1차원 지배방정식은 <a href="appendix2.html#dmrj-q1d">부록 2 G2-1</a>에 기호·단위까지 정리해 두었다. 이 장의 식 전체를 한곳에서 보려면 <a href="appendix2.html#part-g">부록 2 G절 — X-51A · DMRJ 1D 연소기 해석 사용 수식 총정리</a>로 가면 된다.</p>
+
+        <h2 id="sec3">3. JP-7 액체연료 3단계 — 가열·기화 → 흡열 열분해 → 연소</h2>
+        <p>JP-7은 SR-71 블랙버드가 쓰던 항공유다. 휘발성이 낮고 인화점이 높아 다루기 쉬우며, 282~288 °C에서 끓고 밀도는 15 °C에서 779~806 kg/m³다. X-51A는 이 연료를 <strong>차가운 액체로 싣고, 먼저 엔진 벽을 식히는 데 쓴 다음, 700 °C 무렵의 열분해 가스로 연소실에 보낸다</strong>. 이 장의 계산도 연료를 세 단계로 나눠 본다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-3. JP-7 액체연료의 3단계 열역학 — 기준은 298.15 K 액체 JP-7의 엔탈피 0</caption>
+            <thead><tr><th scope="col">단계</th><th scope="col">과정</th><th scope="col">열 (MJ/kg 연료)</th><th scope="col">근거</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">① 가열·기화</th><td>액체 가열 298 → 560 K (정압비열 c_p 2,300 J/(kg·K))</td><td>0.602</td><td>상수 가정</td></tr>
+              <tr><th scope="row">① 가열·기화</th><td>기화 잠열</td><td>0.300</td><td>탄화수소 대표값 가정</td></tr>
+              <tr><th scope="row">① 가열·기화</th><td>증기 과열 560 → 973 K (c_p 3,200 J/(kg·K))</td><td>1.322</td><td>상수 가정</td></tr>
+              <tr><th scope="row">① 소계</th><td>물리 열침전 H_PHYS</td><td><strong>2.224</strong></td><td>—</td></tr>
+              <tr><th scope="row">② 흡열 열분해</th><td>긴 사슬 탄화수소를 가벼운 분자로 쪼개며 흡수(촉매 채널, 700 °C)</td><td><strong>0.990</strong></td><td>Huang et al. 실험·Dinda et al. 2021 리뷰 표(700 °C, 23 bar: 총 3,233, 흡열 988 kJ/kg)</td></tr>
+              <tr><th scope="row">총 열침전</th><td>H_SINK (H_PHYS + H_ENDOTH, 냉각 용량)</td><td><strong>3.214</strong></td><td>—</td></tr>
+              <tr><th scope="row">③ 연소</th><td>LHV 43.9 MJ/kg · 공기 1 kg당 q_chem,tot는 φ F_ST η_c LHV → φ 1에서 2.65</td><td>44.0 (φ 1, η_c 0.90)</td><td>JP-7 공개 물성(순연소열 ≥ 43.5)</td></tr>
+              <tr><th scope="row">닫힌 열수지</th><td>Q_EFF (LHV + H_SINK) (열분해 가스로 분사될 때의 총 엔탈피)</td><td>47.11</td><td>계산</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표 11-3의 마지막 줄이 이 장의 핵심이다. 벽이 가스에서 뺏은 열 <strong>Q_w</strong>는 사라지는 것이 아니라 JP-7이 받아 둔다. 그 연료가 700 °C 열분해 가스로 연소실에 들어가 타면 흡수한 엔탈피가 <strong>되돌아온다</strong> — 이것이 &ldquo;닫힌 재생냉각 열수지&rdquo;다. 다만 1D 연소 계산은 보수적으로 열을 <strong>LHV로 태우고 벽면 손실만 빼는</strong> 쪽으로 처리했다(3~5절의 모든 결과가 이 보수적 가정이다).</p>
+        <p>왜 X-51A는 수소(H₂)가 아니라 JP-7을 골랐을까. 10장의 수소 이중모드 램제트(DMRJ, Dual-Mode Ramjet)와 나란히 놓고 보면 답이 분명하다. 수소는 kg당 발열이 세 배 가까이 크지만, 액체수소는 −253 °C로 식혀야 하고 밀도가 70.8 kg/m³에 그쳐 같은 부피에 담기는 에너지가 8.5 GJ/m³뿐이다. JP-7은 상온 액체로 밀도 790 kg/m³, 부피당 34.7 GJ/m³ — 네 배다. 게다가 벽을 식히며 열분해까지 되는 <strong>흡열 연료(endothermic fuel)</strong>라 냉각 용량 3.21 MJ/kg을 공짜로 얻는다. 대가는 발열과 점화 쪽에 있다 — 공기 1 kg당 발열은 2.65 MJ로 수소(3.16 MJ)보다 작고, 연료-공기비가 2배 넘게 커 연료 질량이 많고, 무거운 분자는 점화·혼합이 느리다. 그래서 이 장에 <strong>유한 혼합 모델</strong>이 꼭 필요한 것이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-4. 수소(10장) vs JP-7(11장) — 왜 X-51A가 JP-7을 택했는가</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">수소 H₂ (4편 10장 DMRJ)</th><th scope="col">JP-7 (4편 11장 X-51A)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">저장 상태 · 온도</th><td>극저온 액체(20 K), 단열 탱크 필요</td><td>상온 액체(20 °C), 일반 항공유처럼 저장</td></tr>
+              <tr><th scope="row">밀도</th><td>액체 70.8 kg/m³</td><td>790 kg/m³</td></tr>
+              <tr><th scope="row">LHV</th><td>120 MJ/kg</td><td>43.9 MJ/kg</td></tr>
+              <tr><th scope="row">부피당 발열(LHV × 밀도)</th><td>8.5 GJ/m³</td><td><strong>34.7 GJ/m³</strong></td></tr>
+              <tr><th scope="row">화학양론 공기/연료비</th><td>34.1 (연료/공기 0.0293)</td><td>14.9 (연료/공기 0.0671)</td></tr>
+              <tr><th scope="row">φ 1 · η_c 0.90 발열 (공기 1 kg당)</th><td>3.16 MJ</td><td>2.65 MJ</td></tr>
+              <tr><th scope="row">냉각 열침전</th><td>현열·기화만(흡열 분해 없음)</td><td><strong>3.21 MJ/kg</strong> (물리 2.22 + 흡열 0.99)</td></tr>
+              <tr><th scope="row">점화·혼합</th><td>빠름, 넓은 마하 범위</td><td>느림 — 유한 혼합·점화 지연 모델 필요</td></tr>
+              <tr><th scope="row">운용상 이점</th><td>비추력·연소 효율</td><td>군수·저장·체적 효율·재생냉각</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>이 절의 식(화학양론·3단계 열침전·닫힌 열수지·냉각비)은 <a href="appendix2.html#dmrj-jp7">부록 2 G2-3</a>에 그대로 옮겨 두었다.</p>
+
+        <h2 id="sec4">4. 벽면 열전달과 재생냉각 열수지</h2>
+        <p>그림 11-4가 이 절의 무대다. 연소 가스는 왼쪽에서 오른쪽으로 흐르며 벽면 위에 난류 경계층을 키운다. 벽을 단열했다면 벽은 <strong>회복 온도 T_aw</strong>(adiabatic wall temperature — 경계층이 되찾아 준 온도)를 향해 달아오른다. 실제 벽은 JP-7 냉각 채널로 1,000 K 안팎(<strong>T_w</strong>, wall temperature)으로 식혀 둔다. T_aw가 T_w보다 높은 만큼 열이 가스에서 벽으로 들어오고, 그 국부 열유속이 <strong>q_w(x)</strong>다.</p>
+
+        <figure class="diagram">
+<svg viewBox="0 0 560 510" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="벽면 경계층·회복 온도·벽면 열유속·JP-7 재생냉각 채널 개념도. 왼쪽에서 오른쪽으로 흐르는 연소 가스가 벽면 경계층을 만들고, 회복 온도 T_aw 와 벽면 온도 T_w 의 차이가 벽면 열유속 q_w 를 만든다. 열은 금속 벽을 지나 배기와 반대 방향(오른쪽에서 왼쪽)으로 흐르는 JP-7 냉각 채널로 들어가 액체 가열·기화·흡열 열분해를 거치고, 연소기 입구로 분사된다. 오른쪽 아래에 실제 계산 q_w(x) 곡선이 있다.">
+<defs><marker id="e11-ink" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker><marker id="e11-hot" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-hot)"/></marker><marker id="e11-cool" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-cool)"/></marker><marker id="e11-green" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-green)"/></marker><marker id="e11-warm" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-warm)"/></marker></defs>
+<text x="20" y="21" font-size="11.8" fill="var(--ink)" font-weight="700">그림 11-4 — 벽면 경계층 · 회복 온도 T_aw · 열유속 q_w · JP-7 재생냉각 채널 (개념도)</text>
+<text x="20" y="36" font-size="8.2" fill="var(--ink-muted)">주 유동(연소 가스)은 왼쪽 → 오른쪽. 냉각 채널의 JP-7은 배기와 반대(오른쪽 → 왼쪽)로 흐른다.</text>
+<path d="M30,148 Q250,102 535,80 L535,150 L30,150 Z" fill="var(--dg-hot)" opacity="0.08"/>
+<path d="M30,148 Q250,102 535,80" fill="none" stroke="var(--dg-hot)" stroke-width="1.3" stroke-dasharray="5 3" opacity="0.85"/>
+<line x1="34" y1="62" x2="88" y2="62" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#e11-ink)"/>
+<line x1="34" y1="72" x2="88" y2="72" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#e11-ink)"/>
+<line x1="34" y1="82" x2="88" y2="82" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#e11-ink)"/>
+<text x="94" y="66" font-size="7.8" fill="var(--ink)" font-weight="700">자유 흐름: 전온도 T0, 속도 u</text>
+<text x="94" y="77" font-size="6.9" fill="var(--ink-muted)">(연소기에서 T0 2,765 K까지 오른다)</text>
+<text x="540" y="57" font-size="7.6" fill="var(--dg-hot)" font-weight="700" text-anchor="end">회복 온도 T_aw ≈ T + r (T0 − T),  r ≈ 0.90</text>
+<text x="540" y="68" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">벽을 단열하면 벽이 향하는 온도 (T: 정온도, T0: 전온도)</text>
+<text x="104" y="118" font-size="7.6" fill="var(--dg-hot)" font-weight="700">경계층 (난류)</text>
+<line x1="130" y1="122" x2="176" y2="139" stroke="var(--dg-hot)" stroke-width="1.0"/>
+<line x1="196" y1="128.8" x2="196" y2="146" stroke="var(--dg-cool)" stroke-width="1.2" marker-end="url(#e11-cool)"/>
+<line x1="240" y1="122.6" x2="240" y2="146" stroke="var(--dg-cool)" stroke-width="1.2" marker-end="url(#e11-cool)"/>
+<line x1="284" y1="116.4" x2="284" y2="146" stroke="var(--dg-cool)" stroke-width="1.2" marker-end="url(#e11-cool)"/>
+<line x1="400" y1="104.2" x2="400" y2="147" stroke="var(--dg-hot)" stroke-width="1.6" marker-end="url(#e11-hot)"/>
+<line x1="440" y1="98.6" x2="440" y2="147" stroke="var(--dg-hot)" stroke-width="1.6" marker-end="url(#e11-hot)"/>
+<line x1="480" y1="93" x2="480" y2="147" stroke="var(--dg-hot)" stroke-width="1.6" marker-end="url(#e11-hot)"/>
+<line x1="520" y1="87.4" x2="520" y2="147" stroke="var(--dg-hot)" stroke-width="1.6" marker-end="url(#e11-hot)"/>
+<text x="338" y="118" font-size="7.4" fill="var(--dg-hot)" font-weight="700">벽면 열유속 q_w</text>
+<line x1="402" y1="121" x2="412" y2="136" stroke="var(--dg-hot)" stroke-width="1.0"/>
+<rect x="30" y="150" width="505" height="16" fill="var(--ink)" opacity="0.55"/>
+<line x1="40" y1="152" x2="34" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="58" y1="152" x2="52" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="76" y1="152" x2="70" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="94" y1="152" x2="88" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="112" y1="152" x2="106" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="130" y1="152" x2="124" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="148" y1="152" x2="142" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="166" y1="152" x2="160" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="184" y1="152" x2="178" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="202" y1="152" x2="196" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="220" y1="152" x2="214" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="238" y1="152" x2="232" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="256" y1="152" x2="250" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="274" y1="152" x2="268" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="292" y1="152" x2="286" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="310" y1="152" x2="304" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="328" y1="152" x2="322" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="346" y1="152" x2="340" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="364" y1="152" x2="358" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="382" y1="152" x2="376" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="400" y1="152" x2="394" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="418" y1="152" x2="412" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="436" y1="152" x2="430" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="454" y1="152" x2="448" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="472" y1="152" x2="466" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="490" y1="152" x2="484" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="508" y1="152" x2="502" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<line x1="526" y1="152" x2="520" y2="164" stroke="#ffffff" stroke-width="0.7" opacity="0.35"/>
+<text x="34" y="182" font-size="7.3" fill="var(--ink-muted)">금속 벽면  T_w ≈ 1,000 K (재생냉각)</text>
+<text x="200" y="182" font-size="7.3" fill="var(--dg-hot)">열은 가스 → 벽 → JP-7로 흐른다</text>
+<rect x="30" y="192" width="505" height="30" rx="5" fill="var(--dg-warm)" opacity="0.13" stroke="var(--dg-warm)" stroke-width="1.2"/>
+<line x1="522" y1="211" x2="40" y2="211" stroke="var(--dg-warm)" stroke-width="2.0" marker-end="url(#e11-warm)"/>
+<text x="284" y="204" font-size="7.6" fill="var(--dg-warm)" font-weight="700" text-anchor="middle">JP-7 냉각 채널 — 흐름: 오른쪽 → 왼쪽 (배기와 반대)</text>
+<line x1="400" y1="167" x2="400" y2="190" stroke="var(--dg-hot)" stroke-width="1.1" opacity="0.7" marker-end="url(#e11-hot)"/>
+<line x1="440" y1="167" x2="440" y2="190" stroke="var(--dg-hot)" stroke-width="1.1" opacity="0.7" marker-end="url(#e11-hot)"/>
+<line x1="480" y1="167" x2="480" y2="190" stroke="var(--dg-hot)" stroke-width="1.1" opacity="0.7" marker-end="url(#e11-hot)"/>
+<line x1="520" y1="167" x2="520" y2="190" stroke="var(--dg-hot)" stroke-width="1.1" opacity="0.7" marker-end="url(#e11-hot)"/>
+<line x1="360" y1="222" x2="360" y2="226" stroke="var(--dg-warm)" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="278" y="236" font-size="7.2" fill="var(--dg-warm)" font-weight="700" text-anchor="middle">② 기화</text>
+<text x="278" y="247" font-size="6.7" fill="var(--ink-muted)" text-anchor="middle">잠열 0.30 MJ/kg</text>
+<line x1="535" y1="222" x2="535" y2="226" stroke="var(--dg-hot)" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="447" y="236" font-size="7.2" fill="var(--dg-hot)" font-weight="700" text-anchor="middle">③ 흡열 열분해 700 °C</text>
+<text x="447" y="247" font-size="6.7" fill="var(--ink-muted)" text-anchor="middle">촉매 채널 · 흡열 0.99 MJ/kg</text>
+<line x1="196" y1="222" x2="196" y2="226" stroke="var(--dg-cool)" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="113" y="236" font-size="7.2" fill="var(--dg-cool)" font-weight="700" text-anchor="middle">① 액체 가열 300 → 560 K</text>
+<text x="113" y="247" font-size="6.7" fill="var(--ink-muted)" text-anchor="middle">현열 0.60 MJ/kg</text>
+<line x1="30" y1="211" x2="16" y2="211" stroke="var(--dg-warm)" stroke-width="1.5"/>
+<line x1="16" y1="211" x2="16" y2="102" stroke="var(--dg-warm)" stroke-width="1.5"/>
+<line x1="16" y1="102" x2="30" y2="102" stroke="var(--dg-warm)" stroke-width="1.5" marker-end="url(#e11-warm)"/>
+<text x="34" y="106" font-size="7.0" fill="var(--dg-warm)">분사</text>
+<text x="34" y="116" font-size="6.8" fill="var(--ink-muted)">연소기 입구로</text>
+<rect x="20" y="262" width="260" height="234" rx="6" fill="var(--dg-cool)" opacity="0.045"/>
+<rect x="20" y="262" width="260" height="234" rx="6" fill="none" stroke="var(--dg-cool)" stroke-width="0.9" opacity="0.5"/>
+<text x="30" y="279" font-size="8.4" fill="var(--ink)" font-weight="700">벽면 열전달 — 계산에 쓴 식</text>
+<text x="30" y="295" font-size="7.0" fill="var(--dg-hot)">q_w ≈ St · ρ · u · cp · (T_aw − T_w)</text>
+<text x="30" y="309" font-size="7.0" fill="var(--ink)">St ≈ (Cf/2) · Pr^(−2/3)   (콜번–레이놀즈 상사)</text>
+<text x="30" y="323" font-size="7.0" fill="var(--ink)">Cf ≈ 0.0592 Re_x^(−1/5)   (난류 평판)</text>
+<text x="30" y="337" font-size="7.0" fill="var(--ink)">T_aw ≈ T + r (T0 − T),  r ≈ 0.90</text>
+<text x="30" y="351" font-size="7.0" fill="var(--ink)">T_w ≈ 1,000 K (재생냉각 금속 벽 가정)</text>
+<text x="30" y="365" font-size="7.0" fill="var(--ink-muted)">q_w(x)는 국부 흐름 상태로 매 지점마다 다시 계산</text>
+<line x1="30" y1="378" x2="270" y2="378" stroke="var(--ink-muted)" stroke-width="0.7" opacity="0.6"/>
+<text x="30" y="394" font-size="8.4" fill="var(--ink)" font-weight="700">열수지 — 닫힌 재생냉각</text>
+<text x="30" y="409" font-size="7.0" fill="var(--ink)">가스가 잃은 q_w를 JP-7이 흡수해</text>
+<text x="30" y="422" font-size="7.0" fill="var(--ink)">700 °C 열분해 가스로 분사되면,</text>
+<text x="30" y="435" font-size="7.0" fill="var(--ink)">그 엔탈피가 연소에서 되돌아온다.</text>
+<text x="30" y="448" font-size="7.0" fill="var(--ink)">총 열침전 H_SINK ≈ 3.21 MJ/kg</text>
+<text x="30" y="461" font-size="7.0" fill="var(--ink)">  (물리 2.22 + 흡열 0.99)</text>
+<text x="30" y="474" font-size="7.0" fill="var(--ink)">1D 해석은 보수적으로 벽면 손실만</text>
+<text x="30" y="487" font-size="7.0" fill="var(--ink)">빼고 계산한다 (본문 4절).</text>
+<rect x="290" y="262" width="250" height="234" rx="6" fill="var(--surface)" opacity="0.6"/>
+<rect x="290" y="262" width="250" height="234" rx="6" fill="none" stroke="var(--ink-muted)" stroke-width="0.8" opacity="0.5"/>
+<text x="300" y="278" font-size="7.8" fill="var(--ink)" font-weight="700">실제 계산 q_w(x) — M 5.1 · φ 0.70</text>
+<text x="300" y="289" font-size="6.7" fill="var(--ink-muted)">기준 혼합 · 벽면 온도 1,000 K · 격리부 → 연소기 → 노즐</text>
+<rect x="322" y="318" width="61.8" height="144" fill="var(--dg-cool)" opacity="0.08"/>
+<rect x="383.8" y="318" width="89.3" height="144" fill="var(--dg-hot)" opacity="0.08"/>
+<rect x="473.1" y="318" width="54.9" height="144" fill="var(--dg-green)" opacity="0.08"/>
+<line x1="322" y1="462" x2="528" y2="462" stroke="var(--ink-muted)" stroke-width="1.0"/>
+<line x1="322" y1="462" x2="322" y2="318" stroke="var(--ink-muted)" stroke-width="1.0"/>
+<polyline points="322,413.1 326.8,418 331.6,420.9 336.4,423 341.2,424.5 346,425.8 350.8,426.8 355.6,427.7 360.5,428.5 365.3,429.2 370.1,429.8 374.9,430.3 379.7,430.8 384.5,431.2 389.3,431.7 391.9,423.7 394,409.7 396.9,391.5 400.4,375.5 405.1,360.1 409.9,349.3 414.7,342.3 419.5,338.3 424.3,336.4 429.2,336.1 434,336.9 438.8,338.5 443.6,340.7 448.4,343.2 453.2,346 458,349 462.8,352.1 467.6,355.2 472.4,358.2 477.2,363.2 482,368 486.8,372.4 491.6,376.4 496.4,380 501.2,383.4 506,386.5 510.8,389.3 515.6,392 520.4,394.5 525.3,396.8 528,398" fill="none" stroke="var(--dg-hot)" stroke-width="1.9" stroke-linejoin="round"/>
+<line x1="322" y1="462" x2="322" y2="465" stroke="var(--ink-muted)" stroke-width="0.7"/>
+<text x="322" y="473" font-size="6.4" fill="var(--ink-muted)" text-anchor="middle">0</text>
+<line x1="383.8" y1="462" x2="383.8" y2="465" stroke="var(--ink-muted)" stroke-width="0.7"/>
+<text x="383.8" y="473" font-size="6.4" fill="var(--ink-muted)" text-anchor="middle">0.45</text>
+<line x1="473.1" y1="462" x2="473.1" y2="465" stroke="var(--ink-muted)" stroke-width="0.7"/>
+<text x="473.1" y="473" font-size="6.4" fill="var(--ink-muted)" text-anchor="middle">1.1</text>
+<line x1="528" y1="462" x2="528" y2="465" stroke="var(--ink-muted)" stroke-width="0.7"/>
+<text x="528" y="473" font-size="6.4" fill="var(--ink-muted)" text-anchor="middle">1.5</text>
+<line x1="319" y1="462" x2="322" y2="462" stroke="var(--ink-muted)" stroke-width="0.7"/>
+<text x="317" y="464" font-size="6.4" fill="var(--ink-muted)" text-anchor="end">0</text>
+<line x1="319" y1="399.4" x2="322" y2="399.4" stroke="var(--ink-muted)" stroke-width="0.7"/>
+<text x="317" y="401.4" font-size="6.4" fill="var(--ink-muted)" text-anchor="end">500</text>
+<line x1="319" y1="336.8" x2="322" y2="336.8" stroke="var(--ink-muted)" stroke-width="0.7"/>
+<text x="317" y="338.8" font-size="6.4" fill="var(--ink-muted)" text-anchor="end">1000</text>
+<text x="324" y="312" font-size="6.6" fill="var(--ink-muted)">q_w [kW/m²]</text>
+<text x="425" y="484" font-size="6.6" fill="var(--ink-muted)" text-anchor="middle">x [m]  (0: 격리부 입구)</text>
+<text x="528" y="330.8" font-size="6.6" fill="var(--dg-hot)" text-anchor="end">피크 1,006 kW/m²</text>
+<text x="528" y="320.8" font-size="6.6" fill="var(--dg-hot)" text-anchor="end">총 Q_w 674 kW</text>
+</svg>
+          <figcaption>그림 11-4. 벽면 경계층·회복 온도 T_aw·벽면 열유속 q_w·JP-7 재생냉각 채널 개념도. 왼쪽에서 오른쪽으로 가는 연소 가스가 경계층을 만들고, T_aw와 T_w의 차이가 열유속 q_w를 만든다. 열은 금속 벽을 지나 배기와 반대(오른쪽 → 왼쪽)로 흐르는 JP-7 냉각 채널로 들어가 액체 가열 → 기화 → 흡열 열분해를 거쳐 연소기 입구로 분사된다. 오른쪽 아래는 이 장의 실제 계산(그림 11-5)에서 뽑은 q_w(x) 곡선이다.</figcaption>
+        </figure>
+
+        <p>계산은 차례로 이어진다. 먼저 회복 온도는 전온도와 정온도 사이에서 <strong>T_aw (T + r(T0 − T))</strong>, 난류 회복 계수 r은 프란틀 수(<strong>Pr</strong>, Prandtl number — 운동량 퍼짐과 열 퍼짐의 비, 공기 0.72)의 1/3제곱인 0.90이다. 다음, 그 지점의 밀도·속도·정온도로 국부 레이놀즈 수(Re, Reynolds number)를 구하고, 난류 평판 마찰계수 <strong>C_f는 0.0592 Re_x^(−1/5)</strong>로 마찰을, 콜번–레이놀즈 상사로 <strong>St는 (C_f/2)·Pr^(−2/3)</strong>로 스탠턴 수(<strong>St</strong>, Stanton number)를 낸다. 마지막으로 <strong>q_w는 St·ρ·u·c_p·(T_aw − T_w)</strong>가 국부 열유속이다.</p>
+        <p>이 열유속에 직사각형 젖은 둘레 P(x)를 곱해 공기 질량유량으로 나누면, 에너지 방정식에 들어가는 벽면 열손실 dq_wall이 된다. 둘레와 수력직경은 면적비의 제곱근만큼 함께 커진다고 두었다. 모든 x에서 적분한 것이 <strong>총 벽면 열부하 Q_w</strong>다.</p>
+        <p>대표점(M 5.1 · φ 0.70 · 기준 혼합)의 결과다. 격리부 입구에서는 T_aw 1,262 K, q_w 391 kW/m²로 시작해 연소기가 뜨거워지며 열유속이 치솟고, x 0.77 m에서 <strong>피크 1,006 kW/m²</strong>, 총 <strong>Q_w 674 kW</strong>가 된다. 같은 연료량의 냉각 용량(ṁ_f·H_SINK 1,188 kW)과 견주면 <strong>냉각비 R_cool 0.57</strong> — JP-7 냉각 용량의 57 %를 벽을 식히는 데 쓰는 셈이다.</p>
+        <p>단열과 벽면 열전달을 나란히 놓으면 차이가 보인다(그림 11-5, 케이스 E와 C). 연소기 출구 전온도는 <strong>2,835 K(단열) → 2,765 K(벽면 열전달)</strong>로 70 K 내려가고, 비추력은 1,314초에서 1,256초로 4.4 % 줄어든다. 최소 마하수는 둘 다 1.22이고, 열적 폐색 한계 φ_choke는 0.822에서 0.831로 아주 조금 늦춰진다 — 열을 빼면 초음속이 조금 더 버티는 방향은 분명하지만, 벽면 손실이 연소 열의 5 % 남짓이라 크기는 작다.</p>
+        <p>그렇다면 벽면 열전달의 진짜 무게는 어디에 있을까. <strong>냉각 부하와 벽 온도</strong>다. 연소 열의 5 %라도 674 kW, 면적당 1 MW/m²는 냉각 채널과 펌프, 연료유량을 정하는 숫자다. 그리고 3절에서 본 닫힌 재생냉각을 그대로 세면, 가스가 잃은 70 K는 연료가 들고 돌아와 연소에서 다시 더해지므로 계 전체의 손실은 거의 사라진다. 1D의 &ldquo;손실만 빼기&rdquo;는 그 회수를 일부러 뺀 <strong>보수적 상한</strong>이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/sup2-ch11-fig5-heat-transfer.png" width="1980" height="1560" loading="lazy" decoding="async" alt="M 5.1, φ 0.70, 기준 혼합에서 단열과 벽면 열전달의 축방향 분포를 비교한 2곱하기 2 그래프. (a) 전온도 T0와 회복 온도 T_aw: 연소기 출구 전온도가 단열 2,835 K에서 벽면 열전달 2,765 K로 70 K 낮아진다. (b) 정압은 x 0.66 m에서 238 kPa로 피크를 이루고 (c) 마하수는 x 0.70 m에서 최소 1.22까지 내려갔다가 노즐에서 2.06까지 오른다. (d) 벽면 열유속 q_w(x)는 x 0.77 m에서 1,006 kW/m²로 피크를 이루고 누적 열부하는 674 kW에 이른다.">
+          <figcaption>그림 11-5. 단열 vs 벽면 열전달 — M 5.1 · φ 0.70 · 기준 혼합(L_mix 0.25 m)에서의 축방향 분포. (a) 전온도 T0(실선)와 회복 온도 T_aw(점선), (b) 정압(로그 눈금), (c) 마하수, (d) 벽면 열유속 q_w(x)(실선, 왼쪽 축)와 누적 열부하 Q_w(x)(점선, 오른쪽 축). 배경 띠는 격리부 0~0.45 m, 연소기 0.45~1.10 m, 노즐 1.10~1.50 m다. 계산: <code>x51a_jp7_1d_model.py</code>, 벽면 온도 1,000 K.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/sup2-ch11-photo3-sjx61-htt.jpg" width="760" height="1135" loading="lazy" decoding="async" alt="NASA 랭글리 연구센터의 지상 시험 설비 안에 비스듬히 놓인 X-51A의 스크램제트 엔진 SJX61-2 사진. 엔진 위쪽으로 푸른 빛이 번지고 뒤쪽에 커다란 원형 덕트 입구가 보인다.">
+          <figcaption>
+            그림 11-6. NASA 랭글리 연구센터의 8피트 고온 풍동(8-Ft HTT, High Temperature Tunnel — 마하 5 조건의 고온 고압 공기를 내는 설비)에서 지상 시험을 마친 X-51A의 스크램제트 엔진 SJX61-2. 이 시험의 목표 가운데 하나가 <strong>열관리(thermal management)</strong>, 즉 재생냉각이 실제로 버티는지 확인하는 것이었다. 옛 플럼브룩의 극초음속 터널 시설(HTF, Hypersonic Tunnel Facility)과 함께 이런 설비가 1D로 계산한 벽면 열부하를 시험으로 견주는 무대다.
+            <span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:X-51A_Makes_Longest_Scramjet_Flight.jpg" rel="noopener">Wikimedia Commons</a>(NASA Image of the Day), 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <p>이 절의 식(회복 온도·스탠턴 수·콜번 상사·국부 열유속·총 열부하)은 <a href="appendix2.html#dmrj-wall-heat">부록 2 G2-4</a>에, 회복 계수와 레이놀즈 상사의 기초는 <a href="appendix2.html#stanton-reynolds">카드 A2-3</a>에 있다.</p>
+
+        <h2 id="sec5">5. 유한 혼합 모델 — 즉각 연소는 왜 마하 1에 막히는가</h2>
+        <p>10장의 DMRJ 계산은 연소기 길이에 열을 균일하게 더했다. 이번에는 연료 쪽 사정을 조금 더 넣는다. 액체 JP-7은 분사된 뒤 곧바로 타지 않는다 — 미립화·기화에 걸리는 거리(<strong>x_ign</strong>)가 있고, 공기와 섞이며 타 들어가는 데 걸리는 혼합 길이(<strong>L_mix</strong>)가 있다. 누적 연소 몫을 <strong>η_m(x)는 1 − exp[−(x − x_inj − x_ign)/L_mix]</strong>라는 지수 곡선으로 두고, 그 미분에 총 발열을 곱해 축방향 열방출률로 쓴다.</p>
+        <p>기준값은 L_mix 0.25 m, x_ign 0.05 m다. 비교를 위해 빠른 혼합(0.12 m, 0.02 m), 느린 혼합(0.50 m, 0.08 m), 그리고 &ldquo;즉각 연소&rdquo;(L_mix 0.01 m, x_ign 0 — 1 cm 안에 열을 다 넣는다)를 함께 계산했다.</p>
+        <p>결과는 드라마틱하다. <strong>즉각 연소는 x 0.454 m, 연소기가 막 시작된 곳에서 마하 1에 닿아 열적 폐색에 걸린다</strong>. 그때까지 탄 연료는 34 %뿐이고 전온도는 1,840 K다 — 마하 2.8로 들어온 초음속 흐름이 열을 받아 맞이할 수 있는 한계(Rayleigh 한계)가 그쯤이기 때문이다. 열을 한곳에 몰아넣으면 못 버틴다는 뜻이다.</p>
+        <p>혼합을 허용하면 이야기가 달라진다. 기준 혼합은 정압이 x 0.66 m에서 238 kPa로 완만하게 피크를 이루고, 마하수는 x 0.70 m에서 최소 1.22까지 내려갔다가 노즐에서 2.06까지 다시 오른다. 연소기 출구(x 1.10 m)에서 탄 몫 η_m 0.91, 전온도 2,765 K, 비추력 1,256초, 순추력 4,553 N(약 1,020 lbf)이다. 느린 혼합은 열방출이 더 뒤로 퍼져 압력 피크가 137 kPa로 낮아지고 최소 마하수는 1.50으로 여유가 커지지만, 연소기 출구에서 타지 못한 연료가 남아 η_m 0.68, 전온도 2,417 K, 비추력 918초로 떨어진다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/sup2-ch11-fig6-mixing.png" width="1920" height="1740" loading="lazy" decoding="async" alt="즉각 연소, 기준 혼합, 느린 혼합, 빠른 혼합 네 경우의 축방향 정압·마하수·혼합 효율 3단 비교 그래프. 즉각 연소는 x 0.454 m에서 정압이 350 kPa로 치솟고 마하수가 1.0에 닿아 폐색된다. 기준 혼합은 정압 피크 238 kPa(x 0.66 m), 최소 마하 1.22(x 0.70 m), 연소기 출구 혼합 효율 0.91이고, 느린 혼합은 피크 137 kPa, 최소 마하 1.50, 출구 혼합 효율 0.68이다. 빠른 혼합은 φ 0.70에서 열적 폐색에 걸린다.">
+          <figcaption>그림 11-7. 즉각 연소 vs 유한 혼합 모델 — (a) 축방향 정압, (b) 마하수, (c) 혼합 효율 η_m(x). M 5.1 · φ 0.70 · 벽면 열전달 조건이며, 빠른 혼합을 얇은 점선으로 더했다. 즉각 연소(빨간 굵은 선)는 x 0.454 m에서 마하 1에 닿아 거기서 멈춘다. 계산: <code>x51a_jp7_1d_model.py</code>(빠른 혼합은 같은 코드의 함수를 직접 호출).</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-5. 혼합 모델 민감도 — M 5.1 · φ 0.70 · 벽면 열전달</caption>
+            <thead><tr><th scope="col">혼합 설정</th><th scope="col">η_m (연소기 출구)</th><th scope="col">압력 피크 · 위치</th><th scope="col">최소 마하수</th><th scope="col">전온도 출구</th><th scope="col">총 열부하 Q_w</th><th scope="col">순추력 · 비추력</th><th scope="col">φ_choke (M 5.1)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">즉각 (0.01 m, 0)</th><td>폐색 (0.34에서 M 1)</td><td>350 kPa · x 0.454 m</td><td>1.00 (폐색)</td><td>—</td><td>69 kW (폐색까지)</td><td>—</td><td>0.24</td></tr>
+              <tr><th scope="row">빠름 (0.12 m, 0.02 m)</th><td>폐색 (M 1)</td><td>354 kPa · x 0.519 m</td><td>1.00 (폐색)</td><td>—</td><td>85 kW (폐색까지)</td><td>—</td><td>0.48</td></tr>
+              <tr><th scope="row">기준 (0.25 m, 0.05 m)</th><td><strong>0.909</strong></td><td>238 kPa · x 0.66 m</td><td>1.22</td><td>2,765 K</td><td>674 kW</td><td>4,553 N · 1,256초</td><td>0.83</td></tr>
+              <tr><th scope="row">느림 (0.50 m, 0.08 m)</th><td>0.680</td><td>137 kPa · x 0.72 m</td><td>1.50</td><td>2,417 K</td><td>494 kW</td><td>3,327 N · 918초</td><td>1.27</td></tr>
+              <tr><th scope="row">기준 · 단열 (대조)</th><td>0.909</td><td>241 kPa · x 0.66 m</td><td>1.22</td><td>2,835 K</td><td>0</td><td>4,761 N · 1,314초</td><td>0.82</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>이 맞바꿈은 실제 엔진 설계의 고민 그대로다. 혼합이 빠르면 압력이 높아 추력에 좋지만 열적 폐색·언스타트 위험이 커지고, 느리면 안전하지만 연료를 다 못 태운다. 공개 자료에 따르면 X-51A는 연소기 길이 여러 지점에서 연료를 주입한다 — 빠른 혼합과 안전 여유를 동시에 잡으려는 설계다. 최근의 축약 모델 연구(Choi et al. 2021)도 JP-7의 유한 화학반응을 넣으면 이 혼합–반응–박리 맞바꿈이 레짐에 따라 극단으로 치달아 연료 분사공을 두 갈래로 나눠야 한다고 말한다.</p>
+        <p>이 절의 식(η_m(x)·dη_m/dx·열방출률·유효 당량비)과 네 가지 설정값은 <a href="appendix2.html#dmrj-mixing">부록 2 G2-5</a>에 정리했다.</p>
+
+        <h2 id="sec6">6. 마하 4.5~6.0 스윕 — 벽면 열부하 vs JP-7 냉각 한계</h2>
+        <p>이제 마하수 4.5~6.0(0.1 간격)과 당량비 0.2~1.0(0.1 간격)의 144점을 모두 계산해 지도를 그린다(그림 11-8). 고도는 18.288 km 고정, 벽면 열전달과 기준 혼합(L_mix 0.25 m)을 쓴다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/sup2-ch11-fig7-sweep.png" width="2340" height="945" loading="lazy" decoding="async" alt="마하 4.5~6.0 스윕 결과 3단 그래프. (a) 냉각비 Q_w/(연료 냉각 용량)이 마하와 함께 0.47~0.97로 오르고, φ 0.4에서 M 6.0이면 0.97로 냉각 한계 R 1에 다가선다. (b) 비추력은 마하가 오를수록 1,280초에서 1,050초로 내려간다. (c) 열적 폐색 경계 φ_choke(M)는 즉각 연소 0.18~0.33, 기준 혼합 0.64~1.19, 느린 혼합 0.99~1.83이며 대표점 M 5.1 φ 0.70이 표시되어 있다.">
+          <figcaption>그림 11-8. 마하 4.5~6.0 스윕 — (a) 냉각비 R_cool(Q_w ÷ 연료 냉각 용량), (b) 비추력, (c) 열적 폐색 한계 φ_choke(M). 고도 18.288 km, 벽면 온도 1,000 K, 기준 혼합(느린 혼합·즉각 연소·단열 선도 함께). 폐색점은 비추력 곡선에서 빠졌고, 별은 대표점 M 5.1 · φ 0.70이다. 계산: <code>x51a_jp7_1d_model.py</code>.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-6. 대표 당량비 φ 0.70에서 마하수에 따른 결과 (기준 혼합 · 벽면 열전달 · 고도 18.288 km)</caption>
+            <thead><tr><th scope="col">M∞</th><th scope="col">전온도 T0</th><th scope="col">총 벽면 열부하 Q_w</th><th scope="col">냉각비 R_cool</th><th scope="col">연소기 출구 → 노즐 출구</th><th scope="col">순추력 · 비추력</th><th scope="col">열적 폐색 한계 φ_choke</th><th scope="col">충격파열 길이 L_ST</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">4.5</th><td>1,094 K</td><td>— (열적 폐색)</td><td>—</td><td>폐색 (φ_choke 0.644)</td><td>—</td><td>0.644</td><td>—</td></tr>
+              <tr><th scope="row">4.8</th><td>1,215 K</td><td>500 kW</td><td>0.52</td><td>M 2.04</td><td>3,762 N · 1,273초</td><td>0.733</td><td>0.125 m (2.1 H)</td></tr>
+              <tr><th scope="row">5.1</th><td>1,344 K</td><td>674 kW</td><td>0.57</td><td>M 2.06</td><td>4,553 N · 1,256초</td><td>0.831</td><td>0.076 m (1.3 H)</td></tr>
+              <tr><th scope="row">5.4</th><td>1,480 K</td><td>883 kW</td><td>0.62</td><td>M 2.09</td><td>5,357 N · 1,236초</td><td>0.938</td><td>0.051 m (0.9 H)</td></tr>
+              <tr><th scope="row">5.7</th><td>1,624 K</td><td>1,126 kW</td><td>0.68</td><td>M 2.13</td><td>6,110 N · 1,210초</td><td>1.057</td><td>0.037 m (0.6 H)</td></tr>
+              <tr><th scope="row">6.0</th><td>1,777 K</td><td>1,391 kW</td><td>0.75</td><td>M 2.17</td><td>6,718 N · 1,180초</td><td>1.187</td><td>0.027 m (0.5 H)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표 11-6을 읽는 법은 세 줄이다. 첫째, 마하가 오르면 자유류 전온도가 1,094 K에서 1,777 K로 두 배 가까이 뛰고, 벽면 열유속과 총 열부하도 함께 뛴다 — Q_w는 500 kW(M 4.8)에서 1,391 kW(M 6.0)로 커진다. 둘째, 냉각비는 φ 0.70에서 0.52에서 0.75로 올라간다. 연료를 늘리면 냉각 용량이 늘어 냉각비가 내려가고, 줄이면 올라간다 — 마하 6.0에서 φ 0.4로 낮추면 Q_w 1,036 kW에 냉각 용량이 1,070 kW뿐이라 <strong>냉각비 0.97</strong>로 한계선에 닿는다. &ldquo;고속에서는 냉각 때문에 연료를 적게 넣지 못한다&rdquo;는 뜻이다.</p>
+        <p>셋째, 열적 폐색 경계다. 기준 혼합의 φ_choke는 0.644(M 4.5)에서 1.187(M 6.0)로 오른다 — 마하가 높을수록 전온도가 커서 같은 열을 넣어도 상대적 부담이 작기 때문이다. 즉각 연소는 0.18~0.33, 느린 혼합은 0.99~1.83이다. 대표점 M 5.1 · φ 0.70은 기준 혼합 한계 0.831 아래에 있고, 마하 4.5에서는 같은 φ 0.70이 열적 폐색에 걸린다 — 그래서 4차 비행이 부스터로 마하 4.8까지 올린 뒤 엔진을 켠 것과 방향이 맞는다(물론 실제는 유로·입구 조건이 다르니 경향으로만 읽는다).</p>
+        <p>성능 쪽은 이렇다. φ 0.70에서 비추력은 1,273초(M 4.8)에서 1,180초(M 6.0)로 내려가고, 순추력은 3.8 kN에서 6.7 kN으로 오른다. 비추력이 마하와 함께 내려가는 것은 극초음속 스크램제트의 일반 경향이다 — 같은 연료로 얻는 운동량 이득이 공기가 이미 가진 운동에너지에 비해 작아진다. 충격파열 길이는 기준 혼합에서 0.125 m(2.1 H)에서 0.027 m(0.5 H)로 짧아져 격리부 7.5 H 안에 여유롭게 들어온다.</p>
+        <p>이 절의 충격파열 상관식은 <a href="appendix2.html#dmrj-shock-train">부록 2 G2-6</a>에, 추력·비추력·노즐 완전팽창 식은 <a href="appendix2.html#dmrj-thrust">부록 2 G2-7</a>에 있다.</p>
+
+        <h2 id="sec7">7. 다운로드 — 계산 스크립트와 결과 CSV</h2>
+        <p>이 장의 모든 숫자와 그림은 아래 세 파일에서 나왔다. 스크립트는 표준 라이브러리만 쓰므로 받아서 <code>python3 x51a_jp7_1d_model.py</code> 한 줄이면 두 CSV를 다시 만들고 요약표를 출력한다(약 13초). 숫자를 바꾸는 일은 파일 맨 위 &ldquo;1. 상수와 형상&rdquo; 절에서 하면 된다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">x51a_jp7_1d_model.py — 추정 준1차원 해석 코드 전체</span>
+            <span class="dl-card__d">가변 비열비 준1차원 지배방정식(RK4), JP-7 3단계 열수지, 회복 온도·콜번 상사·국부 열유속, 유한 혼합 η_m(x), 월트럽–빌리그 충격파열, 완전팽창 이상 추력까지 방정식·단위·가정·출처 주석과 함께. 머리말 docstring에 방정식과 단위를 모두 적었다.</span>
+            <span class="dl-card__meta">x51a_jp7_1d_model.py · 38,130 B<br>sha256 6e30f038…c80921</span>
+            <a class="dl-btn" href="assets/downloads/x51a_jp7_1d_model.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">대표점 축방향 분포 · 5케이스</span>
+            <span class="dl-card__t">x51a_1d_axial_profile.csv — 1,176행</span>
+            <span class="dl-card__d">M 5.1 · φ 0.70 대표점의 다섯 케이스 — A 단열+즉각, B 벽면+즉각(둘 다 x 0.454 m에서 열적 폐색), C 벽면+기준 혼합, D 벽면+느린 혼합, E 단열+기준 혼합(벽면 열전달 대조). x별 면적·마하·정압·정온도·전온도·회복 온도 T_aw·열유속 q_w·혼합 효율 η_m·유효 당량비.</span>
+            <span class="dl-card__meta">x51a_1d_axial_profile.csv · 176,935 B<br>sha256 67a43156…31e70d</span>
+            <a class="dl-btn" href="assets/downloads/x51a_1d_axial_profile.csv" download>분포 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">마하 · 당량비 스윕</span>
+            <span class="dl-card__t">x51a_1d_mach_sweep.csv — 144행</span>
+            <span class="dl-card__d">M∞ 4.5~6.0(0.1 간격) × φ 0.2~1.0(0.1 간격). 고도 18.288 km, 벽면 열전달+기준 혼합. 모드(스크램/열적 폐색), 압력 피크, 총 벽면 열부하 Q_w, 냉각비, 충격파열 길이, 노즐 출구 마하, 전온도, 완전팽창 이상 추력·비추력.</span>
+            <span class="dl-card__meta">x51a_1d_mach_sweep.csv · 42,496 B<br>sha256 bfc37eda…57bf3f</span>
+            <a class="dl-btn" href="assets/downloads/x51a_1d_mach_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">같은 폴더의 <a href="assets/downloads/x51a_jp7_1d_model.py">원본 스크립트</a>를 텍스트 편집기로 열면 머리말에 지배방정식·JP-7 열수지·벽면 열전달·혼합 모델·가정과 한계가 모두 적혀 있다. 실행: <code>python3 x51a_jp7_1d_model.py</code> (CSV 두 개를 다시 쓰고 열적 폐색 경계 표·대표점 요약을 출력). 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-g">부록 2 G절 — X-51A · DMRJ 1D 연소기 해석 사용 수식 총정리</a>에 있다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-7. CSV 주요 열과 뜻 (열 이름의 단위는 밑줄 뒤에 붙임)</caption>
+            <thead><tr><th scope="col">열 이름</th><th scope="col">뜻</th><th scope="col">예 (M 5.1 · φ 0.70 · C 기준 혼합)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>case</code> · <code>zone</code></th><td>케이스 이름, 구간(isolator/combustor/nozzle)</td><td>C_wall_mix_base · combustor</td></tr>
+              <tr><th scope="row"><code>x_m</code> · <code>A_over_A0</code> · <code>A_m2</code></th><td>격리부 입구부터의 거리, 면적비, 단면적</td><td>0.74 m · 1.55 · 0.0186 m²</td></tr>
+              <tr><th scope="row"><code>M</code> · <code>p_kPa</code> · <code>T_K</code> · <code>T0_K</code></th><td>마하수, 정압, 정온도, 전온도</td><td>1.23 · 215 kPa · 1,846 K · 2,320 K</td></tr>
+              <tr><th scope="row"><code>Taw_K</code> · <code>qw_kW_m2</code> · <code>qw_wall_kW_per_m</code></th><td>회복 온도, 국부 벽면 열유속(적용값: 단열 케이스는 0), 단위 길이당 열부하</td><td>2,271 K · 1,002 kW/m² · 649 kW/m</td></tr>
+              <tr><th scope="row"><code>eta_m</code> · <code>phi_eff</code></th><td>혼합 효율, 유효 당량비(φ·η_m)</td><td>0.62 · 0.43</td></tr>
+              <tr><th scope="row"><code>u_m_s</code> · <code>rho_kg_m3</code> · <code>gamma</code> · <code>Cf</code> · <code>St</code></th><td>속도, 밀도, 국부 비열비, 피부마찰계수, 스탠턴 수</td><td>1,038 m/s · 0.407 kg/m³ · 1.34 · 0.00264 · 0.00165</td></tr>
+              <tr><th scope="row">(스윕) <code>regime</code> · <code>thermal_choke</code> · <code>choke_x_m</code></th><td>모드(scram/thermal_choke), 폐색 여부, 폐색 위치</td><td>scram · no · —</td></tr>
+              <tr><th scope="row">(스윕) <code>p_peak_kPa</code> · <code>x_peak_m</code> · <code>q_w_peak_kW_m2</code></th><td>최대 정압과 위치, 최대 열유속</td><td>238 kPa · 0.655 m · 1,006 kW/m²</td></tr>
+              <tr><th scope="row">(스윕) <code>Q_w_kW</code> · <code>cooling_ratio</code> · <code>fuel_cooling_kW</code></th><td>총 벽면 열부하, 냉각비, 연료 냉각 용량</td><td>674 kW · 0.567 · 1,188 kW</td></tr>
+              <tr><th scope="row">(스윕) <code>Re_theta</code> · <code>shock_train_ratio</code> · <code>shock_train_length_m</code> · <code>shock_train_fits</code></th><td>운동량 두께 레이놀즈 수, 압력비, 충격파열 길이, 격리부 수용 여부</td><td>2.34×10⁴ · 3.07 · 0.076 m · yes</td></tr>
+              <tr><th scope="row">(스윕) <code>M_nozzle_exit</code> · <code>T0_exit_K</code> · <code>u_exit_ideal_m_s</code> · <code>thrust_N</code> · <code>Isp_s</code></th><td>노즐 출구 마하, 출구 전온도, 완전팽창 이상 출구 속도, 순추력, 비추력</td><td>2.06 · 2,765 K · 1,990 m/s · 4,553 N · 1,256 s</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec8">8. 정리 — 10장(H₂)과 11장(JP-7), 그리고 3D 반응유동 CFD로</h2>
+        <p>10장과 11장은 같은 1D 뼈대에 서로 다른 연료를 얹은 쌍이다. 10장이 수소 이중모드 램제트로 &ldquo;연료량과 속도가 모드를 가른다&rdquo;를 보였다면, 11장은 JP-7로 &ldquo;연료가 벽을 식히고 열분해되어 돌아오며, 혼합이 한계를 만든다&rdquo;를 보인다. 표 11-8이 그 차이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-8. 4편 10장(H₂ DMRJ)과 11장(X-51A JP-7)의 비교</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">10장 — H₂ DMRJ</th><th scope="col">11장 — X-51A(SJX61-2) JP-7</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">비행점</th><td>M 4.0~7.5, 일정 동압 50 kPa(고도 21.3~29.5 km)</td><td>M 4.5~6.0, 고도 18.288 km(60,000 ft) 고정</td></tr>
+              <tr><th scope="row">흡입구</th><td>격리부 입구 M 2.5 고정</td><td>M 2.8(추정)</td></tr>
+              <tr><th scope="row">연료</th><td>H₂, LHV 120 MJ/kg, 연료/공기 0.0293</td><td>JP-7, LHV 43.9 MJ/kg, 연료/공기 0.0671 + 열침전 3.21 MJ/kg</td></tr>
+              <tr><th scope="row">기체 모델</th><td>γ 1.4 일정</td><td>γ(T) 가변(1.40 → 1.28)</td></tr>
+              <tr><th scope="row">열추가</th><td>연소기 0.60 m에 균일</td><td>유한 혼합 η_m(x): 점화 지연 + 혼합 길이</td></tr>
+              <tr><th scope="row">벽면</th><td>없음</td><td>회복 온도·콜번 상사로 q_w(x), 에너지 방정식에 벽면 손실</td></tr>
+              <tr><th scope="row">충격파열</th><td>월트럽–빌리그로 언스타트 한계</td><td>같은 식으로 격리부 수용 여유(0.076 m vs 0.45 m)</td></tr>
+              <tr><th scope="row">결과의 축</th><td>모드 천이 지도(스크램/램/언스타트), 비추력 1,000~4,200초</td><td>냉각비·열적 폐색 경계·혼합 민감도, 비추력 1,050~1,280초</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>이 장의 결론을 다섯 문장으로 줄이면 이렇다. <strong>첫째</strong>, X-51A의 공개 자료만으로 추정한 1D 모델은 M 5.1 · φ 0.70에서 노즐 출구 마하 2.06, 전온도 2,765 K, 순추력 4,553 N, 비추력 1,256초를 내놓는다 — 추력은 공개된 500~1,000 lbf급과 같은 자릿수다. <strong>둘째</strong>, JP-7은 가열·기화(2.22 MJ/kg)와 흡열 열분해(0.99 MJ/kg)로 3.21 MJ/kg을 흡수해 벽을 식히고, 닫힌 재생냉각으로 보면 그 열이 연소에서 돌아온다. <strong>셋째</strong>, 벽면 열유속은 x 0.77 m에서 1,006 kW/m², 총 열부하 674 kW로 JP-7 냉각 용량의 57 %를 쓰며, 마하 6.0 · φ 0.4에서는 97 %로 한계에 닿는다. <strong>넷째</strong>, 즉각 연소를 가정하면 마하 2.8로 들어온 초음속은 연소기 입구(x 0.454 m)에서 열적 폐색에 걸리고, 기준 혼합은 압력 피크 238 kPa · 최소 마하 1.22로 버틴다 — 유한 혼합이 한계를 좌우한다. <strong>다섯째</strong>, 열적 폐색 한계 φ_choke는 0.644(M 4.5)에서 1.187(M 6.0)로 오르고, 마하가 높아질수록 벽면 열부하와 냉각비가 커진다.</p>
+        <p>이제 3D로 간다. 1D가 그린 지도 위에 실제의 뒤틀림을 그려 넣는 것은 미립화·상세 화학반응·비정상 SBLI의 몫이다. 표 11-9에 3D 반응유동 계산으로 넘길 때 먼저 확인할 것을 정리했다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-9. 1D 결과를 3D 반응유동 CFD로 넘길 때의 주의점</caption>
+            <thead><tr><th scope="col">점검 항목</th><th scope="col">1D 결과값 (M 5.1 · φ 0.70)</th><th scope="col">3D에서 확인할 것</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">미립화·액적 궤적</th><td>점화 지연 거리 x_ign 0.05 m로 뭉뚱그림</td><td>분사공에서 액적 분포·증발·벽면 충돌 (DPM·Lagrangian 추적), 액적 크기 분포</td></tr>
+              <tr><th scope="row">상세 열분해 화학반응</th><td>흡열 0.99 MJ/kg 한 덩어리</td><td>JP-7 대표 성분·열분해 축약 메커니즘, 코킹·촉매 채널, 종 생성(H₂·에틸렌·메탄)</td></tr>
+              <tr><th scope="row">비정상 SBLI·충격파열</th><td>L_ST 0.076 m(1.3 H) 상관식</td><td>격리부·연소기 경계층 박리, 충격파열 진동, 언스타트 임계 배압</td></tr>
+              <tr><th scope="row">캐비티·화염 고정</th><td>없음(1D는 열방출률만)</td><td>캐비티 안 소용돌이, 화염 고정·재부착, 국부 열유속 피크</td></tr>
+              <tr><th scope="row">벽면 열전달·재생냉각</th><td>q_w 피크 1,006 kW/m², T_w 1,000 K 고정</td><td>유체–고체 결합(CHT), 냉각 채널 유량 분배, 국부 벽온</td></tr>
+              <tr><th scope="row">기체 모델</th><td>γ(T) 가변, 해리 없음</td><td>고온 해리·실기체 물성, 전온도 과대평가 보정</td></tr>
+              <tr><th scope="row">검증 계측</th><td>벽면 압력·마하·온도·열유속 분포</td><td>14편 슐리렌(BOS)·15편 TDLAS(T·H₂O·속도), 벽면 열전대·열유속 센서</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <div class="callout">
+          <strong>집에서 해 보기 — 스크립트 한 줄로 다섯 가지 실험</strong>
+          ① <code>x51a_jp7_1d_model.py</code>를 내려받아 <code>python3 x51a_jp7_1d_model.py</code>로 실행하고, 화면에 찍히는 열적 폐색 경계 표(네 가지 혼합 설정)를 그림 11-8(c)와 비교해 보기. ② 맨 위 <code>TW_K</code>를 1,000 K에서 900 K나 1,100 K로 바꿔 다시 돌려 보기 — 벽을 더 차갑게 하면 q_w와 Q_w가 어떻게 변하는가(냉각비가 움직인다). ③ <code>L_MIX_BASE</code>를 0.25 m에서 0.18 m나 0.35 m로 바꾸면 압력 피크 위치와 연소기 출구 η_m이 어떻게 움직이는가 — 빠른 혼합과 열적 폐색의 맞바꿈을 직접 확인. ④ <code>M_INLET_EXIT</code>를 2.8에서 2.5나 3.2로 바꿔 대표점 M 5.1 · φ 0.70이 아직 버티는지 보기(φ_choke가 크게 움직인다). ⑤ <code>x51a_1d_axial_profile.csv</code>를 펼쳐 C(기준)와 D(느린)의 <code>p_kPa</code>·<code>eta_m</code>·<code>T0_K</code>를 같은 x에서 견주어, 그림 11-7의 세 패널을 직접 숫자로 확인하기.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://boeing.mediaroom.com/2013-05-03-Boeing-X-51A-WaveRider-Sets-Record-with-Successful-4th-Flight" rel="noopener">Boeing, “Boeing X-51A WaveRider Sets Record with Successful 4th Flight,” 2013-05-03</a> · <a href="https://www.af.mil/News/Article-Display/Article/109264/x-51a-waverider-achieves-breakthrough-in-final-flight/" rel="noopener">U.S. Air Force, “X-51A Waverider achieves breakthrough in final flight,” 2013-05-03</a> · <a href="https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104467/x-51a-waverider/" rel="noopener">U.S. Air Force Fact Sheet, “X-51A Waverider”</a> · <a href="https://doi.org/10.2514/6.2021-1574" rel="noopener">Y. Choi, M. Yost, E. Lerner, J. F. Driscoll, “Model of a JP-7-Fueled Generic X-51 Vehicle: Effects of Varying Scramjet Flowpath,” AIAA 2021-1574</a> · <a href="https://ntrs.nasa.gov/api/citations/20090037583/downloads/20090037583.pdf" rel="noopener">A. H. Auslender, K. L. Suder, S. R. Thomas, “An Overview of the NASA FAP Hypersonics Project Airbreathing Propulsion Research,” NASA/TM-2009</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8515821/" rel="noopener">S. Dinda et al., “Heat Management in Supersonic/Hypersonic Vehicles Using Endothermic Fuel,” 2021</a> · <a href="https://doi.org/10.2514/1.51399" rel="noopener">F. Zhong et al., “Thermal Cracking and Heat Sink Capacity of Aviation Kerosene,” <em>J. Propulsion and Power</em>, 2011</a> · <a href="https://en.wikipedia.org/wiki/JP-7" rel="noopener">JP-7 물성(위키백과·CRC)</a> · <a href="https://doi.org/10.2514/3.50600" rel="noopener">P. J. Waltrup, F. S. Billig, “Structure of Shock Waves in Cylindrical Ducts,” <em>AIAA Journal</em> 11(10), 1973</a> · <a href="https://ntrs.nasa.gov/api/citations/20110011187/downloads/20110011187.pdf" rel="noopener">K. R. Jackson, M. R. Gruber, S. Buccellato, “HIFiRE Flight 2 Overview and Status Update 2011”</a> · <a href="sup2-ch10.html">4편 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제</a> · <a href="sup2-ch08.html">4편 8장. 컴퓨터 안의 풍동 — CFD와 세 가지 검증 문제</a> · <a href="p4-ch09.html">5편 9장. 터빈 없이 마하를 삼키다 — 램제트·스크램제트와 초음속 흡입구</a> · <a href="appendix2.html#part-g">부록 2 G절 — X-51A · DMRJ 1D 연소기 해석 사용 수식 총정리</a> · <a href="p14-ch07.html">14편 7장. 실제 적용 사례와 정량 슐리렌</a> · <a href="p15-ch07.html">15편 7장. 실제 응용과 15편 완결</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="sup2-ch10.html">
+          <span class="k">이전 글</span>
+          <span class="t">4편 · 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제</span>
+        </a>
+        <a class="next" href="p4-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">5편 프롤로그. 프로펠러에서 스크램제트까지 — 추진기관이라는 한 줄기 실</span>
+        </a>
+      </nav>
+</article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
