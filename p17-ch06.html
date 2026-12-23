@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>17편 6장. 초음속기·전투기 — 면적 법칙·초음속 순항·에너지 기동성 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="13.8 t 전투중량 F-16급 단발 초음속기를 설계한다 — 날개 27.88 m²·AR 3.20·MAC 3.35 m·앞전 후퇴 40°·두께비 4 %, W/S 4,855 N/m²·T/W 0.953(129 kN AB), 매칭 차트(지속선회 9°/s·순간선회 14°/s·상승 250 m/s·Ps 100 m/s·M 1.8 대시·이륙 600 m), 파동항력 대 유도항력과 면적 법칙(M_dd 0.93, C_D0 48~51 % 감소), 비잉여출력 Ps 178 m/s, E-M 도그하우스(지속 10.6°/s·순간 14.6°/s·모서리 M 0.98), 저바이패스 AB(TSFC 1.94)와 슈퍼크루즈(건조 T/W 0.89 필요, AB 항속거리 632 km) — design_supersonic_fighter.py와 CSV, 부록 2 I2-6.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p17-ch06.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="17편 6장. 초음속기·전투기 — 면적 법칙·초음속 순항·에너지 기동성">
+<meta property="og:description" content="13.8 t·W/S 4,855 N/m²·T/W 0.953. 면적 법칙 C_D0 48~51 %↓, Ps 178 m/s, 지속 10.6°/s·순간 14.6°/s, AB 항속거리 632 km.">
+<meta property="og:url" content="https://sangwookjin.github.io/p17-ch06.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p17-ch06-fig7-fighter-anatomy.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="17편 · 항공기·드론·로켓 설계 실전 예제">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "17편 6장. 초음속기·전투기 — 면적 법칙·초음속 순항·에너지 기동성",
+  "description": "13.8 t·W/S 4,855 N/m²·T/W 0.953. 면적 법칙 C_D0 48~51 %↓, Ps 178 m/s, 지속 10.6°/s·순간 14.6°/s, AB 항속거리 632 km.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p17-ch06.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p17-ch06.html",
+  "image": "https://sangwookjin.github.io/assets/img/p17-ch06-fig7-fighter-anatomy.png",
+  "articleSection": "17편 · 항공기·드론·로켓 설계 실전 예제",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p17-outline">17편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">17편 · 항공기·드론·로켓 설계 실전 예제 · 6장</p>
+        <span class="chip">17편 · 6장</span>
+        <h1>초음속기·전투기 — <span style="white-space:nowrap">면적 법칙·초음속 순항·</span><span style="white-space:nowrap">에너지 기동성</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 24분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">여객기가 마하 0.78에서 천음속의 문턱을 겨우 넘나들었다. 이 장은 그 문턱을 지나 <strong>마하 2.0까지 내달리는 13.8톤 전투기</strong>를 설계한다. F-16급 단발 초음속기를 무대로 <strong>날개하중 W/S와 추력/중량비 T/W의 매칭 차트, 파동항력과 면적 법칙(Area Rule), 비잉여출력 Ps와 E-M 도그하우스, 그리고 저바이패스 애프터버너와 슈퍼크루즈의 연료 대가</strong>를 계산한다. 2부의 마지막 장이다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 임무에서 출발한다 — 전투중량 13.8톤, 마하 2.0, 9 g</h2>
+        <p>전투기의 임무 문장은 여객기와 사뭇 다르다. “<strong>단발 저바이패스 터보팬 하나로 마하 2.0 대시, 해면에서 250 m/s 상승, 9 g 기동, 마하 0.9에서 지속선회 10°/s.</strong>” 속도와 기동, 두 마리 토끼를 한 몸에 넣어야 한다.</p>
+        <p>질량 예산을 잡자. 기본운용빈질량(OEW, operating empty weight) 8,600킬로그램(구조 4,600, 발동기 1,800, 계통 2,200), 기내 연료 3,200킬로그램, 임무장비(공대공 미사일·파드 등) 2,000킬로그램 — 여기에 <strong>전투중량 13,800킬로그램</strong>이다. 외부 연료탱크를 달면 최대이륙중량(MTOW, maximum takeoff weight) 19,200킬로그램까지 오르지만, 이 장의 성능 계산은 모두 전투중량 13.8톤을 기준으로 한다.</p>
+        <p>날개와 동체는 ‘<strong>크룹 델타</strong>’(cropped delta — 델타 날개의 끝을 잘라 낸 형상)와 <strong>블렌디드 동체</strong>(날개 뿌리와 동체를 매끄럽게 이어 붙인 형상)다. 날개폭 9.45미터, 뿌리 시위 4.84미터, 끝 시위 1.06미터, 앞전 후퇴각 40°, 두께비 4퍼센트. 동체 밑에는 <strong>복부 흡입구</strong>를 달아 날개와의 간섭을 줄였다. 발동기는 해면 정지에서 건조 76킬로뉴턴, 애프터버너(AB, afterburner)를 켜면 <strong>129킬로뉴턴</strong>을 내는 저바이패스 터보팬 하나다(우회비 0.87).</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch06-photo1-f16.jpg" width="2000" height="1165" loading="lazy" decoding="async" alt="맑은 하늘을 배경으로 날아가는 회색 단발 전투기 사진. 날개 끝에 미사일이 달려 있고 기수 아래 흡입구가 보이며 뒤쪽에 단일 배기 노즐이 있다.">
+          <figcaption>그림 6-1. F-16 파이팅 팰컨(F-16 Fighting Falcon) — 이 장의 설계(13.8 t, 단발 129 kN AB, 크룹 델타, 복부 흡입구)의 원형이다. 날개 끝 미사일과 날개 아래 파일런이 보인다.</figcaption>
+          <span class="credit">사진: Staff Sgt. Cherie A. Thurlby, U.S. Air Force, <a href="https://commons.wikimedia.org/wiki/File:F-16_Fighting_Falcon.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch06-fig7-fighter-anatomy.png" width="1600" height="920" loading="lazy" decoding="async" alt="초음속 전투기 평면도와 질량 예산 도해. 기수가 왼쪽을 향한 크룹 델타 날개 기체에 번호 1~9를 붙여 기수 레이더, 버블 캐노피, 복부 흡입구, 날개, 블렌디드 동체, 수평 꼬리미익, 수직 꼬리날개, 애프터버너 노즐, 날개끝 무장을 표시했다. 오른쪽에 구조 4,600 kg, 발동기 1,800 kg, 계통 2,200 kg, 연료 3,200 kg, 무장 2,000 kg의 질량 막대와 날개하중 4,855 N/m², T/W 0.953, 지속선회 10.6°/s, 순간선회 14.6°/s, 최대 마하수 1.78·2.02 같은 숫자가 적혀 있다.">
+          <figcaption>그림 6-2. 초음속 전투기의 평면도(기수 왼쪽, 공기는 왼쪽→오른쪽)와 질량 예산. 날개 면적 27.88 m², 가로세로비 3.20, 평균 공력 시위 3.35 m, 앞전 후퇴 40°, 두께비 4 %. 질량은 구조 4.6 + 발동기 1.8 + 계통 2.2 + 연료 3.2 + 무장 2.0으로 13.8톤이다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch06-photo3-kf21.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="구름 위를 나는 짙은 회색 쌍발 전투기 사진. 쌍둥이 수직 꼬리날개와 넓은 크룹 델타 날개, 기수 앞쪽 표면에 번호가 보인다.">
+          <figcaption>그림 6-3. KF-21 보라매(KF-21 Boramae) — 우리나라가 개발한 4.5세대 전투기. 이 장의 단발 F-16급 설계와 같은 델타 계열 날개를 쓰되, 발동기는 쌍발 저바이패스 터보팬이다.</figcaption>
+          <span class="credit">사진: 대한민국 국방부, <a href="https://commons.wikimedia.org/wiki/File:KF-21_Boramae_First_Production.jpg" rel="noopener">Wikimedia Commons</a>, KOGL 제1유형 (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. 날개 — 가로세로비 3.20, 두께비 4 %, 날개하중 4,855 N/m²</h2>
+        <p>전투기 날개는 여객기와 정반대의 선택을 한다. 날개폭 9.45미터에 면적 27.88제곱미터 — <strong>가로세로비(AR, aspect ratio) 3.20</strong>으로 짧고 넓다. 여객기의 10.45와 견주면 3분의 1이다. 짧은 날개는 유도항력이 크지만, 뿌리 시위를 길게 해 <strong>연료와 9 g 하중을 견딜 구조 깊이</strong>를 확보하고, 빠른 속도에서 구조·조종면의 부담을 줄인다.</p>
+        <p>두께비(t/c, thickness-to-chord ratio)는 4퍼센트 — 여객기(11퍼센트)의 3분의 1이다. 얇은 날개는 충격파가 서는 문턱, 항력 발산 마하수(M_dd, drag-divergence Mach number)를 뒤로 밀어 <strong>M_dd를 0.93</strong>까지 올린다. 앞전 후퇴각 40°와 함께, 마하 0.9 부근에서는 아직 아음속 흐름이고 마하 1을 넘을 때만 파동항력이 본격적으로 든다.</p>
+        <p>전투중량 13.8톤에서 <strong>날개하중(W/S, wing loading)은 4,855 N/m²(495 kg/m²)</strong>, 해면 정지 <strong>추력/중량비(T/W, thrust-to-weight ratio)는 애프터버너 0.953, 건조 0.562</strong>다. 마하 0.9·고도 5킬로미터의 수평 비행에서 양력계수(C_L, lift coefficient)는 0.158, 항력계수(C_D, drag coefficient)는 0.0193, <strong>양항비(L/D, lift-to-drag ratio)는 8.20</strong>, 항력은 16.5킬로뉴턴이다. 여객기(18.5)의 절반이 안 되는 이유는 속도가 빠를수록 같은 무게를 드는 데 필요한 양력계수가 작아지고, 초음속에서는 파동항력이 더해지기 때문이다.</p>
+
+        <h2 id="sec3">3. 매칭 차트 — 여섯 제약선과 설계점</h2>
+        <p>여객기에서는 W/S와 W/P(추력 일률)를 썼지만, 전투기에서는 세로축에 <strong>T/W</strong>를 둔다. 가로축은 날개하중 W/S(전투중량 13.8톤 고정, 날개 면적이 변한다), 세로축은 <strong>해면 정지 애프터버너 T/W</strong>다. 여섯 개의 요구 조건이 선을 만든다.</p>
+        <p>① <strong>지속선회 9°/s</strong>(마하 0.9, 고도 5 km) — 추력이 항력을 이겨 속도와 고도를 잃지 않으면서 도는 선회. ② <strong>순간선회 14°/s</strong> — 양력계수 최댓값 1.2가 정하는 <strong>W/S 상한 5,065 N/m²</strong>(수직선). ③ <strong>상승률 250 m/s</strong>(해면, 마하 0.9). ④ <strong>가속 Ps 100 m/s</strong>(마하 0.9, 5 km — 비잉여출력 100 m/s 이상). ⑤ <strong>마하 1.8 대시</strong>(11 km, 애프터버너). ⑥ <strong>이륙 600미터</strong>(50피트, 이륙 플랩 C_Lmax 1.4). 여기에 착륙 실속 80 m/s의 W/S 상한 5,880 N/m²가 더해진다.</p>
+        <p>설계점 (4,855, 0.953)을 넣어 보자. 이 지점에서 각 조건이 요구하는 T/W는 <strong>지속선회 0.725, 상승 0.921, 가속 0.606, 대시 0.724, 이륙 0.850</strong>이다. 모든 선 위에 있으니 가능 영역 안이다 — 다만 <strong>상승률 250 m/s(여유 3.5퍼센트)</strong>가 가장 빡빡하다. F-16의 공개 제원에 “해면 상승률이 5만 피트/분(254 m/s)을 넘는다”는 말이 붙는 이유가 이 제약선 하나에 다 들어 있다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch06-fig1-constraint.png" width="1708" height="1177" loading="lazy" decoding="async" alt="전투기 매칭 차트 그래프. 가로축 날개하중 2500~7500 N/m², 세로축 해면 정지 T/W 0.4~1.3. 지속선회 9도/초(파랑), 가속 Ps 100 m/s(보라), 마하 1.8 대시(주황), 이륙 600 m(회색), 상승률 250 m/s(초록) 다섯 곡선과 순간선회 14도/초 수직선(빨강 파선), 착륙 실속 수직선(점선)이 그려져 있고, 초록 가능 영역 안에 별표 설계점이 4855, 0.953에 있다.">
+          <figcaption>그림 6-4. 전투기 매칭 차트. 곡선은 요구 조건을 만족하는 최소 T/W(해면 정지 애프터버너 기준)다. 별표가 설계점(4,855 N/m², T/W 0.953) — 모든 제약선 위, 순간선회 양력 한계(5,065 N/m²) 왼쪽에 있다. 상승률 250 m/s 곡선이 설계점에 가장 가깝다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 전투기 설계점과 제약 여유 (전투중량 13.8 t — <code>design_supersonic_fighter.csv</code>)</caption>
+            <thead>
+              <tr><th>항목</th><th>값</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>전투중량 (OEW + 연료 + 무장)</td><td><strong>13,800 kg</strong></td><td>8.6 t + 3.2 t + 2.0 t · MTOW 19.2 t</td></tr>
+              <tr><td>날개 (b · S · AR · MAC)</td><td><strong>9.45 m · 27.88 m² · 3.20 · 3.35 m</strong></td><td>앞전 후퇴 40° · 두께비 0.04</td></tr>
+              <tr><td>날개하중 W/S</td><td><strong>4,855 N/m²</strong></td><td>495 kg/m²</td></tr>
+              <tr><td>추력/중량비 T/W</td><td><strong>0.953 (AB) / 0.562 (건조)</strong></td><td>129.0 / 76.0 kN</td></tr>
+              <tr><td>M 0.9 · 5 km (수평)</td><td><strong>C_L 0.158 · C_D 0.0193 · L/D 8.20</strong></td><td>항력 16.5 kN</td></tr>
+              <tr><td>비잉여출력 Ps (M 0.9, 5 km)</td><td><strong>178 m/s</strong></td><td>35,065 ft/min</td></tr>
+              <tr><td>지속선회 / 순간선회 (M 0.9, 5 km)</td><td><strong>10.6°/s (n 5.51) / 14.6°/s (n 7.57)</strong></td><td>Ps 0 / 양력 한계</td></tr>
+              <tr><td>모서리 속도 (9 g)</td><td><strong>314.5 m/s · M 0.98</strong></td><td>구조 한계 9 g</td></tr>
+              <tr><td>최대 수평 마하수 (5 km / 11 km)</td><td><strong>1.78 / 2.02</strong></td><td>AB, 전투중량</td></tr>
+              <tr><td>이륙 50 ft 거리</td><td><strong>542 m</strong></td><td>활주 522 m · V_LO 86.5 m/s</td></tr>
+              <tr><td>AB 초음속 항속거리 (M 1.8)</td><td><strong>632 km</strong></td><td>연료 3.2 t · TSFC 1.94</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-2. 제약 조건별 필요 T/W와 설계점 여유 (W/S 4,855 N/m² — <code>design_supersonic_fighter_sweep.csv</code>)</caption>
+            <thead>
+              <tr><th>제약 조건</th><th>요구 T/W</th><th>설계 0.953과 견줌</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>지속선회 9°/s (M 0.9, 5 km)</td><td>0.725</td><td>여유 31 %</td></tr>
+              <tr><td>상승률 250 m/s (해면 M 0.9)</td><td>0.921</td><td><strong>여유 3.5 %</strong></td></tr>
+              <tr><td>가속 Ps 100 m/s (M 0.9, 5 km)</td><td>0.606</td><td>여유 57 %</td></tr>
+              <tr><td>마하 1.8 대시 (11 km, AB)</td><td>0.724</td><td>여유 32 %</td></tr>
+              <tr><td>이륙 600 m (50 ft)</td><td>0.850</td><td>여유 12 %</td></tr>
+              <tr><td>순간선회 14°/s (양력 한계)</td><td>W/S 5,065 N/m² 상한</td><td>설계 4,855 — 여유 4 %</td></tr>
+              <tr><td>착륙 실속 80 m/s</td><td>W/S 5,880 N/m² 상한</td><td>설계 4,855 — 여유 21 %</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec4">4. 파동항력과 면적 법칙 — 4 % 날개와 ‘말벌 허리’</h2>
+        <p>초음속 항력은 두 얼굴을 가진다. 마하 0.9·5 km 수평 비행의 항력 16.5킬로뉴턴은 <strong>마찰·형상 항력 13.7 kN</strong>과 <strong>유도항력 2.8 kN</strong>이 전부이고, 파동항력은 0이다. 그런데 마하 1.2로 올라가면 항력은 35.2 kN — 늘어난 18.7 kN 중 8.8 kN이 <strong>파동항력</strong>이고, 마하 1.6에서는 79.8 kN 중 35.1 kN, 마하 2.0에서는 153.9 kN 중 85.2 kN이 파동항력이다. <strong>초음속에서는 항력의 대부분이 파동항력</strong>이다.</p>
+        <p>반대로 <strong>유도항력</strong>은 기동할 때 주역이 된다. 마하 0.9·5 km에서 6 g로 선회하면(n 6) 항력은 116.0 kN — 그중 유도항력이 102.3 kN이다. “<strong>초음속 직선 비행은 파동항력의 싸움이고, 격렬한 선회는 유도항력의 싸움</strong>”이라는 말이 숫자로 드러난다. 날개가 짧고 넓은(AR 3.20) 것도 그래서다 — 유도항력은 가로세로비에 반비례하므로, 짧은 날개로 선회 중 유도항력을 감수하는 대신 천음속·초음속 파동항력을 구조·형상으로 잡아낸다.</p>
+        <p>파동항력을 잡는 두 번째 무기가 <strong>면적 법칙</strong>(Area Rule)이다. 1952년 리처드 휘트콤(Richard T. Whitcomb)이 찾은 원리로, <strong>기수에서 꼬리까지 단면적의 합을 매끄럽게 만들면 초음속 파동항력이 줄어든다</strong>. 날개가 붙는 곳은 날개 면적만큼 단면적이 갑자기 늘어 봉우리가 되고, 그 급격한 변화가 충격파를 키운다. 해법은 동체의 그 자리를 ‘<strong>말벌 허리</strong>’로 깎아 날개의 면적을 상쇄하는 것 — 단면적 분포를 매끄러운 종 모양으로 만드는 것이다.</p>
+        <p>스크립트는 면적 법칙을 <strong>미적용 형상(M_dd 0.86, 초음속 파동항력 기울기 1.7배)</strong>과 적용 형상(M_dd 0.93)으로 비교한다. 영양력 항력계수 C_D0는 마하 1.6에서 <strong>0.0290 대 0.0428(48퍼센트 증가)</strong>, 마하 2.0에서 <strong>0.0362 대 0.0548(51퍼센트 증가)</strong>다. 같은 엔진으로 마하 2.0에 닿는 데 50퍼센트의 항력 차이는 “되는가, 안 되는가”의 차이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch06-fig3-drag.png" width="1783" height="900" loading="lazy" decoding="async" alt="왼쪽 그래프는 마하수 0.6~2.2에 따른 영양력 항력계수 C_D0. 면적 법칙 적용(파랑)이 M_dd 0.93이고 미적용(빨강)이 0.86으로, 마하 1.6에서 48퍼센트, 마하 2.0에서 51퍼센트 차이가 난다. 오른쪽 그래프는 5 km·13.8톤에서 마찰·형상, 파동항력, 유도항력(n 1)을 쌓은 그래프와 6 g 선회 합계(빨간 파선)로, 6 g 선회 시 유도항력이 크게 는다.">
+          <figcaption>그림 6-5. 파동항력과 유도항력. 왼쪽: 면적 법칙이 M_dd를 0.86에서 0.93으로 올리고 초음속 C_D0를 48~51 % 깎는다. 오른쪽: 수평 비행(13.8 t, 5 km)에서는 마하 1.6 이상에서 파동항력이 주역이고, 6 g 선회에서는 유도항력이 100 kN을 넘는다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch06-fig6-area-rule.png" width="1600" height="920" loading="lazy" decoding="async" alt="면적 법칙 도해. 위에 면적 법칙 전후의 평면도 두 장(기수 왼쪽), 아래에 기수부터 잰 단면적 분포 그래프 두 장. 왼쪽은 날개 뿌리에서 단면적이 1.62로 봉우리를 이루고, 오른쪽은 동체를 깎은 말벌 허리 때문에 합계가 완만한 종형(최대 1.10)을 이룬다. 회색 점선은 매끄러운 이상 분포다.">
+          <figcaption>그림 6-6. 면적 법칙(Area Rule). 왼쪽(적용 전): 날개 뿌리에서 단면적이 1.62로 봉우리 — 급격한 변화가 충격파와 파동항력을 키운다. 오른쪽(적용 후): 동체를 ‘말벌 허리’로 깎아 날개 면적을 상쇄, 합계 단면적이 완만한 종형(최대 1.10)이 된다.</figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 에너지 기동성 — 비잉여출력 Ps와 E-M 도그하우스</h2>
+        <p>전투기의 성능은 “최대 속도” 하나로 재지 않는다. 기동하며 속도와 고도를 얼마나 잘 바꾸는지 — <strong>에너지 기동성</strong>(energy maneuverability) — 가 핵심이다. 그 저울이 <strong>비잉여출력</strong>(Ps, specific excess power)이다. 말로 풀면, <strong>남는 추력(추력 − 항력)에 속도를 곱해 무게로 나눈 값</strong>이다. 단위는 속도(m/s) — “Ps 100 m/s”는 매초 100미터만큼의 에너지(속도든 고도든)를 벌 수 있다는 뜻이다. Ps가 0이면 가진 에너지를 그대로 유지하는 평형, 음수면 속도와 고도를 잃는다.</p>
+        <p>설계점(마하 0.9, 5 km)에서 애프터버너 추력은 100.1킬로뉴턴, 항력은 16.5킬로뉴턴 — 무게로 나눈 남는 비율이 커서 <strong>Ps는 178 m/s(35,065피트/분)</strong>다. T/W를 0.70으로 낮추면 Ps는 121.5 m/s, 1.20으로 올리면 233.4 m/s다. Ps가 0이 되는 곳이 최대 수평 속도 — 5킬로미터에서 <strong>T/W 0.70은 마하 1.59, 설계 0.953은 마하 1.78, 1.20은 마하 1.94</strong>다. 11킬로미터에서는 공기가 얇아 같은 전투중량으로도 마하 2.02까지 닿는다.</p>
+        <p>선회는 Ps로 한 겹 더 들어간다. <strong>지속선회</strong>는 Ps가 0이 되는 선회(추력이 항력을 딱 이기는 선회), <strong>순간선회</strong>는 양력계수 최댓값과 9 g 구조 한계가 정하는 선회다. 가로축 마하수, 세로축 선회율(도/초)로 그린 <strong>E-M 도그하우스</strong>가 그 지도를 담는다. 위쪽 빨간 선이 양력 한계(순간선회), 그 아래 파란 선이 지속선회(Ps 0), 점선들이 Ps 50·100·150·200 m/s의 등고선이다. 빨간 선이 9 g에서 꺾이는 곳이 <strong>모서리 속도</strong>(corner speed) M 0.98(314.5 m/s) — 그 아래에서는 양력이, 그 위에서는 구조가 선회의 한계다.</p>
+        <p>설계점을 도그하우스에서 읽자. 마하 0.9에서 <strong>순간선회 14.6°/s(n 7.57), 지속선회 10.6°/s(n 5.51)</strong>이다. 마하 1.2에서는 순간 13.1°/s(9 g 한계), 지속 8.3°/s로 내려간다. 빠른 속도에서는 같은 하중배수를 내는 데 더 큰 양력계수가 필요해 유도항력이 크게 늘고, Ps 0의 지속선회가 급격히 가라앉는다 — “<strong>초음속으로 빠르게, 그리고 오래 돌기</strong>는 둘 다 어렵다”는 것이 도그하우스의 모양이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch06-fig2-em.png" width="1725" height="1177" loading="lazy" decoding="async" alt="E-M 도그하우스 그래프. 가로축 마하수 0.3~1.3, 세로축 선회율 0~22도/초. 빨간 양력 한계 선이 마하 0.98에서 16.3도/초로 꺾이고, 파란 지속선회 선은 저속에서 양력 한계에 붙었다가 마하 0.66 부근에서 갈라져 마하 0.9에서 10.6도/초를 지난다. 점선이 Ps 50, 100, 150, 200 m/s 등고선이고, 모서리 속도와 M 0.9의 순간·지속선회 점이 표시되어 있다.">
+          <figcaption>그림 6-7. E-M 도그하우스 — 5 km, 전투중량 13.8 t, T/W 0.953. 빨강: 양력 한계(순간선회, C_Lmax 1.2·9 g). 파랑: 지속선회(Ps 0). 점선: Ps 50·100·150·200 m/s 등고선. 모서리 속도 M 0.98에서 9 g에 닿고, M 0.9에서 순간 14.6°/s·지속 10.6°/s다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch06-fig4-ps.png" width="1552" height="944" loading="lazy" decoding="async" alt="Ps 곡선 그래프. 가로축 마하수 0.3~2.2, 세로축 비잉여출력 −150~380 m/s. T/W 0.70(회색), 0.953 설계(파랑), 1.20(초록) 세 곡선이 있고, Ps 0 수평선과 만나는 최대 수평 마하수가 각각 1.59, 1.78, 1.94 부근이다. 마하 0.9 설계점 Ps 178 m/s가 표시되어 있다.">
+          <figcaption>그림 6-8. 비잉여출력 Ps 곡선(5 km, 수평 비행). Ps가 0과 만나는 곳이 최대 수평 속도 — T/W 0.70은 마하 1.59, 설계 0.953은 1.78, 1.20은 1.94다. 설계점은 마하 0.9에서 Ps 178 m/s다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch06-photo2-f22.jpg" width="2000" height="1330" loading="lazy" decoding="async" alt="옅은 구름 위를 옆으로 미끄러지듯 도는 짙은 회색 쌍발 전투기 사진. 쌍둥이 수직 꼬리날개와 마름모꼴 날개, 두 개의 배기 노즐이 보인다.">
+          <figcaption>그림 6-9. F-22 랩터(F-22 Raptor) — 슈퍼크루즈(애프터버너 없이 초음속 순항)를 대표하는 5세대 전투기. 건조 추력의 여유와 얇은 날개, 면적 법칙이 이 장의 계산을 실제로 해낸 사례다.</figcaption>
+          <span class="credit">사진: Master Sgt. Andy Dunaway, U.S. Air Force, <a href="https://commons.wikimedia.org/wiki/File:F-22_Raptor_edit1.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec6">6. 저바이패스 애프터버너와 슈퍼크루즈 — 연료의 대가</h2>
+        <p>전투기 엔진은 여객기의 고바이패스 터보팬과 반대 선택을 한다. <strong>우회비 0.87의 저바이패스</strong> 터보팬 — 코어로 가는 공기가 대부분이어서 제트 속도가 빠르고, 좁은 동체에 들어가며, <strong>애프터버너</strong>로 터빈 뒤에 연료를 더 뿌려 추력을 76 kN에서 129 kN으로 키운다. 대신 연료를 빨아들인다. TSFC는 건조 0.70 lb/(lbf·h), 애프터버너 1.94 lb/(lbf·h) — <strong>애프터버너를 켜면 같은 추력에 연료가 2.8배 든다</strong>.</p>
+        <p>마하 1.8·11킬로미터에서 13.8톤 수평 비행의 항력은 50.0 kN이다. 이때 <strong>건조 추력은 31.4 kN</strong>으로 37퍼센트 모자라고, <strong>애프터버너 추력은 67.1 kN</strong>으로 충분하다. 같은 조건을 건조 추력만으로 평형시키려면 121 kN(건조 T/W 0.89)이 필요하다 — F-16급(건조 T/W 0.56)에는 없는 여유이고, F-22급(건조 T/W 1 안팎)이 슈퍼크루즈를 할 수 있는 까닭이다. 다만 이 모델은 청정 형상만 넣었으므로, 실제 F-16은 외부 무장·흡입구 손실·트림 항력 때문에 건조 최대 마하수가 1.1~1.2에 그친다 — 모델의 “건조 평형 최대 마하 1.50”은 낙관적인 상한으로 읽어야 한다.</p>
+        <p>대가는 숫자로 분명하다. 애프터버너로 마하 1.8을 유지하면 연료소비는 <strong>시간당 9,884킬로그램</strong> — 연료 3.2톤을 19분쯤에 다 쓴다. 브레게 식으로 계산한 <strong>초음속 항속거리는 632킬로미터</strong>다(양항비 2.43, TSFC 1.94). 마하 1.4에서는 955킬로미터, 마하 2.0에서는 522킬로미터로 줄어든다. “<strong>전투기는 연료통이 작아서가 아니라, 초음속에서 연료가 너무 빨리 타서</strong> 짧게 난다”는 말이 이 식 하나로 설명된다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch06-fig5-supercruise.png" width="1914" height="903" loading="lazy" decoding="async" alt="왼쪽 그래프는 마하수 1.4~2.2에서 11 km 항력(빨강)과 AB 추력(파랑), 건조 추력(초록)을 비교한다. 마하 1.5 부근에서 항력이 건조 추력을 넘어, 그 위는 분홍색으로 표시된 애프터버너 필요 구간이다. 오른쪽 그래프는 AB 항속거리(파랑, 마하 1.8에서 632 km)와 연료소비(주황 파선, 마하 1.8에서 9,884 kg/h)를 마하수에 대해 그렸다.">
+          <figcaption>그림 6-10. 11 km에서 건조 추력과 항력 — 슈퍼크루즈의 경계(왼쪽), 그리고 애프터버너의 대가(오른쪽). 마하 1.8에서 항력 50.0 kN > 건조 31.4 kN이라 애프터버너가 필요하고, 연료는 시간당 9,884 kg, 항속거리는 632 km다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch06-photo4-concorde.jpg" width="2000" height="1240" loading="lazy" decoding="async" alt="공항 활주로에 착륙하는 삼각 날개 초음속 여객기 콩코드의 흑백 사진. 길고 뾰족한 기수와 날씬한 동체, 넓은 델타 날개가 보인다.">
+          <figcaption>그림 6-11. 콩코드(Concorde) — 마하 2로 정기 운항한 초음속 여객기. 길쭉한 동체와 삼각 날개는 면적 법칙의 초기 사례 중 하나이며, 연료 효율이 아니라 속도를 사는 설계가 어떤 대가를 치르는지 보여 준다.</figcaption>
+          <span class="credit">사진: IPPA photographer, <a href="https://commons.wikimedia.org/wiki/File:The_Concord,_the_supersonic_airliner_landing_in_Ben_Gurion_Airport_(FL63499538).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 4.0 (축소)</span>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-3. 11 km 초음속 순항 — 항력, 건조·AB 추력, AB 항속거리 (전투중량 13.8 t — <code>design_supersonic_fighter_sweep.csv</code>)</caption>
+            <thead>
+              <tr><th>마하수</th><th>항력 [kN]</th><th>건조 추력 [kN]</th><th>AB 추력 [kN]</th><th>L/D</th><th>AB 연료 [kg/h]</th><th>AB 항속거리 [km]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1.4</td><td>26.3</td><td>30.8</td><td>64.4</td><td>4.72</td><td>5,198</td><td>955</td></tr>
+              <tr><td>1.5</td><td>31.0</td><td>30.9</td><td>65.1</td><td>3.97</td><td>6,137</td><td>860</td></tr>
+              <tr><td>1.6</td><td>36.5</td><td>31.1</td><td>65.7</td><td>3.35</td><td>7,226</td><td>774</td></tr>
+              <tr><td><strong>1.8</strong></td><td><strong>50.0</strong></td><td><strong>31.4</strong></td><td><strong>67.1</strong></td><td><strong>2.43</strong></td><td><strong>9,884</strong></td><td><strong>632</strong></td></tr>
+              <tr><td>2.0</td><td>66.9</td><td>31.7</td><td>68.4</td><td>1.81</td><td>13,240</td><td>522</td></tr>
+              <tr><td>2.1</td><td>76.8</td><td>31.8</td><td>69.1</td><td>1.57</td><td>15,202</td><td>476</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec7">7. 다운로드 — 계산 스크립트와 결과 CSV</h2>
+        <p>이 장의 모든 숫자와 그림은 아래 세 파일에서 나왔다. 표준 라이브러리만 쓰므로 <code>python3 design_supersonic_fighter.py</code> 한 줄이면 CSV 두 개를 다시 쓰고 설계점·E-M 도그하우스·Ps·항력 성분·면적 법칙 비교·초음속 순항을 출력한다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">design_supersonic_fighter.py — 초음속 전투기 설계 전체</span>
+            <span class="dl-card__d">ISA 대기, 날개 기하, 면적 법칙을 반영한 C_D0(M)·유도항력 계수 k(M), 추력 감소(AB·건조), 비잉여출력 Ps, 지속·순간선회와 E-M 도그하우스, 여섯 제약선 매칭 차트(이륙 거리 풀이 포함), 슈퍼크루즈 검사와 브레게 항속거리, 면적 법칙 비교. 머리말 docstring에 식·단위·한계를 적었다.</span>
+            <span class="dl-card__meta">design_supersonic_fighter.py · 27,145 B<br>sha256 423e5dc7…4f75ef</span>
+            <a class="dl-btn" href="assets/downloads/design_supersonic_fighter.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">설계표 CSV · 44행</span>
+            <span class="dl-card__t">design_supersonic_fighter.csv — 설계 한 묶음(대표점)</span>
+            <span class="dl-card__d">OEW·연료·무장·전투중량, 날개 치수·후퇴각·두께비, W/S·T/W, M 0.9·5 km의 C_L·C_D·L/D·항력·AB 추력, 지속·순간선회, 모서리 속도, Ps, 최대 마하수, M 1.8 항력·추력·L/D, AB 항속거리, 면적 법칙 C_D0, 이륙 거리.</span>
+            <span class="dl-card__meta">design_supersonic_fighter.csv · 2,508 B<br>sha256 c715c247…0b99c4</span>
+            <a class="dl-btn" href="assets/downloads/design_supersonic_fighter.csv" download>설계표 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 CSV · 1,062행</span>
+            <span class="dl-card__t">design_supersonic_fighter_sweep.csv — 제약·E-M·Ps·항력·면적·초음속</span>
+            <span class="dl-card__d">group 열: constraint(제약선 21점 × 5조건 + 상한 2, 107행) / em(양력 한계·Ps 등고선, 437행) / ps(T/W 3종 × 마하 0.3~2.2, 303행) / drag(마하 0.6~2.2 × n 1·6, 66행) / area(면적 법칙 C_D0, 130행) / super(11 km AB·건조, 34행).</span>
+            <span class="dl-card__meta">design_supersonic_fighter_sweep.csv · 77,798 B<br>sha256 6bf9cfc1…de871f</span>
+            <a class="dl-btn" href="assets/downloads/design_supersonic_fighter_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">같은 폴더의 <a href="assets/downloads/design_supersonic_fighter.py">원본 스크립트</a>를 텍스트 편집기로 열면 머리말에 각 식과 단위가 적혀 있다. 실행: <code>python3 design_supersonic_fighter.py</code>. 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>의 카드 I2-6에 있다.</p>
+
+        <h2 id="sec8">8. 정리 — 2부를 닫으며</h2>
+        <p>이 장의 13.8톤 전투기는 <strong>날개하중 4,855 N/m², T/W 0.953</strong>에서 마하 0.9·5 km의 <strong>지속선회 10.6°/s, 순간선회 14.6°/s, Ps 178 m/s</strong>를 냈다. 면적 법칙은 초음속 항력을 48~51퍼센트 깎고 M_dd를 0.93으로 밀었으며, 애프터버너는 마하 2.0을 가능하게 한 대신 <strong>초음속 항속거리를 632킬로미터</strong>로 묶었다. 슈퍼크루즈에 필요한 건조 T/W 0.89 — F-16급 0.56과 F-22급 1 안팎 사이의 거리가 이 장의 마지막 숫자다.</p>
+        <p>이로써 <strong>2부(4~6장: 경비행기·여객기·전투기)</strong>가 끝난다. 1부의 5그램 종이비행기에서 13.8톤 전투기까지, 같은 다섯 축(무게·양항비·추진·안정성·열/구조)이 무대마다 다른 주역을 맡는 것을 보았다. <strong>3부(7~9장, 예정)</strong>는 속도의 끝으로 간다 — 초음속·극초음속 흡입구(2D 다단 램프·스파이크·DSI·Busemann·REST), 연소기(가스터빈 라이너·스월러·냉각 + 스크램제트 인젝터·캐비티·스트럿), 그리고 소형 우주발사체다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>design_supersonic_fighter.py</code>에서 <code>CD0_SUB</code>를 0.016에서 0.022로 올리면 마하 1.8의 건조 추력 부족이 얼마나 커지는지, “건조 평형 최대 마하수”가 몇으로 내려가는지 보기. ② <code>M_DD</code>를 0.93에서 0.86으로 낮추면(면적 법칙 없음) 마하 2.0 대시 제약선이 매칭 차트에서 어디로 올라가는지 확인하기. ③ <code>T_AB</code>를 129 kN에서 110 kN으로 줄이면 상승률 250 m/s와 지속선회 9°/s 중 어느 선이 설계점을 먼저 넘는지 말해 보기. ④ 표 6-3에서 마하 1.4와 1.8의 AB 항속거리를 견주어, 마하를 0.4 올리는 데 항속거리 몇 킬로미터를 내주는지 계산하기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/citations/19930082005" rel="noopener">D. P. Raymer, <em>Aircraft Design: A Conceptual Approach</em>, AIAA</a> · <a href="https://ntrs.nasa.gov/search?q=Whitcomb%20area%20rule" rel="noopener">R. T. Whitcomb, <em>A Study of the Zero-Lift Drag-Rise Characteristics of Wing-Body Combinations Near the Speed of Sound</em>, NACA RM L52H08, 1952</a> · <a href="https://www.iso.org/standard/7472.html" rel="noopener">ISO 2533:1975, Standard Atmosphere</a> · <a href="p16-ch01.html">16편 1장. 터보제트(Turbojet) — 브레이튼 사이클·OPR·TIT·애프터버너</a> · <a href="p16-ch02.html">16편 2장. 터보팬(Turbofan) — 바이패스비(BPR)·팬 압력비(FPR)·분리 vs 혼합 배기</a> · <a href="p17-ch05.html">17편 5장. 아음속 여객기 — A320/737급 쌍발기의 후퇴 날개·payload–range</a> · <a href="p2-ch05.html">2편 5장. 정면으로 부딪히고, 비스듬히 꺾인다 — 수직·경사 충격파와 팽창파</a> · <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p17-ch05.html">
+          <span class="k">이전 글</span>
+          <span class="t">17편 5장. 아음속 여객기 — A320/737급 쌍발기의 후퇴 날개·payload–range</span>
+        </a>
+        <a class="next" href="index.html#p17-outline">
+          <span class="k">다음 글</span>
+          <span class="t">17편 전체 목차로 (7 / 10 발행 · 2부 완결) — 3부 예정</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#p17-outline">17편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223f"></script>
+</body>
+</html>

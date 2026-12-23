@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>17편 5장. 아음속 여객기 — A320/737급 쌍발기의 후퇴 날개·payload–range — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="78 t·180석 중거리 쌍발 여객기를 설계한다 — 날개 122.6 m²·AR 10.45·MAC 3.85 m·후퇴 25°·두께비 0.11·초임계 익형으로 M_dd 0.782, 천음속 항력 극선, 순항 11 km·M 0.78에서 C_L 0.637·L/D 18.49·항력 40.7 kN·연료 2,492 kg/h(TSFC 0.60 lb/(lbf·h)), 고바이패스 터보팬 우회비 9 : 1 비교, 브레게 항속거리와 payload–range(최대 탑재 4,154 km·연료통 가득 6,305 km·페리 7,476 km), 3,500 km 임무 21.2 g/seat-km(2.7 L/100 seat-km) — design_airliner.py와 CSV, 부록 2 I2-5.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p17-ch05.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="17편 5장. 아음속 여객기 — A320/737급 쌍발기의 후퇴 날개·payload–range">
+<meta property="og:description" content="78 t·180석·M 0.78·11 km. M_dd 0.782, L/D 18.49, TSFC 0.60, payload–range 4,154/6,305/7,476 km, 좌석·km 21.2 g.">
+<meta property="og:url" content="https://sangwookjin.github.io/p17-ch05.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p17-ch05-fig3-anatomy.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="17편 · 항공기·드론·로켓 설계 실전 예제">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "17편 5장. 아음속 여객기 — A320/737급 쌍발기의 후퇴 날개·payload–range",
+  "description": "78 t·180석·M 0.78·11 km. M_dd 0.782, L/D 18.49, TSFC 0.60, payload–range 4,154/6,305/7,476 km, 좌석·km 21.2 g.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p17-ch05.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p17-ch05.html",
+  "image": "https://sangwookjin.github.io/assets/img/p17-ch05-fig3-anatomy.png",
+  "articleSection": "17편 · 항공기·드론·로켓 설계 실전 예제",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p17-outline">17편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">17편 · 항공기·드론·로켓 설계 실전 예제 · 5장</p>
+        <span class="chip">17편 · 5장</span>
+        <h1>아음속 여객기 — <span style="white-space:nowrap">A320/737급 쌍발기의</span> <span style="white-space:nowrap">후퇴 날개·payload–range</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 24분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">개인용 경비행기에서 70배 무거운 기체로 올라간다. 이 장은 <strong>180석, 78톤, 마하 0.78로 11킬로미터를 나는 중거리 쌍발 여객기</strong>(A320/737급)를 설계한다. <strong>후퇴각 25°와 초임계 익형이 항력 발산 마하수를 어떻게 밀어 올리는지, 고바이패스 터보팬의 우회비와 TSFC가 항속거리를 어떻게 바꾸는지, 그리고 180석을 태운 여객기의 payload–range 곡선이 세 개의 벽에 부딪히는 모습</strong>을 계산한다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 임무에서 출발한다 — 180석, 3,500 km, 마하 0.78</h2>
+        <p>여객기 설계의 임무 문장은 이렇다. “<strong>180석, 승객과 수하물 17톤 남짓에 화물 2톤, 3,500킬로미터를 마하 0.78로 순항하고, 예비 연료를 남긴다.</strong>” 3,500킬로미터는 서울–홍콩이나 로스앤젤레스–뉴욕의 절반쯤 — 좁은 동체(narrow-body) 쌍발기의 전형적인 중거리 항로다.</p>
+        <p>질량 예산을 잡자. 운용빈질량(OEW, operating empty weight) 42톤 — 기체·계통·객실 — 에 최대 탑재하중 20.5톤(180석 승객 17.1톤 + 화물 3.4톤)을 더하면 <strong>최대 무연료중량(MZFW, maximum zero-fuel weight) 62.5톤</strong>이다. 여기에 연료 21톤(약 26,000리터)을 채우면 <strong>최대이륙중량(MTOW, maximum takeoff weight) 78톤</strong>이고, 여유분으로 최대 추력 240킬로뉴턴(2기 × 120 kN)의 <strong>고바이패스 터보팬</strong> 두 대를 달았다. 추력/중량비(T/W, thrust-to-weight ratio)는 0.314, 무게/추력비로는 3.19다.</p>
+        <p>날개하중(W/S, wing loading)은 78톤 × 9.81을 날개 면적으로 나눈 <strong>6,238 N/m²(636 kg/m²)</strong> — 경비행기(663 N/m²)의 9.4배다. 무겁고 빠른 기체는 좁고 길쭉한(가로세로비가 큰) 날개로 실속속도를 참아 낸다. 그리고 마하 0.78은 음속의 78퍼센트 — 현지 속도 초속 230미터(시속 829킬로미터)로, 날개 위 공기는 이미 음속을 넘나드는 <strong>천음속(transonic)</strong> 영역이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch05-photo1-a320neo.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="흐린 하늘을 배경으로 날아오르는 에어버스 A320neo 여객기 사진. 흰 동체와 날개 끝의 샤크렛, 두 개의 엔진이 보인다.">
+          <figcaption>그림 5-1. 에어버스 A320neo(Airbus A320neo) — 이 장의 설계(78 t, 180석, 쌍발 고바이패스 터보팬, 25° 후퇴 날개)와 같은 등급의 대표 기종이다.</figcaption>
+          <span class="credit">사진: Shougissime, <a href="https://commons.wikimedia.org/wiki/File:A320neo_-_F-WNEO_in_flight_near_LFBT_airport.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch05-fig3-anatomy.png" width="1600" height="900" loading="lazy" decoding="async" alt="중거리 쌍발 여객기 평면도와 고바이패스 터보팬 단면 도해. 기수가 왼쪽을 향한 25도 후퇴 날개 기체에 번호 1~7을 붙여 조종석, 날개, 엔진, 날개 연료탱크, 수평 꼬리날개, 수직 꼬리날개, 플랩을 표시했다. 오른쪽 위에 흡입구, 팬, 우회 덕트, 코어를 그린 터보팬 단면이 있고, 아래에 질량·치수·성능 숫자가 있다.">
+          <figcaption>그림 5-2. 중거리 쌍발 여객기의 평면도(기수 왼쪽, 공기는 왼쪽→오른쪽)와 고바이패스 터보팬 단면. 날개폭 35.8 m, 면적 122.6 m², 가로세로비 10.45, 평균 공력 시위 3.85 m, 후퇴각 25°. 우회비 9 : 1이면 바깥으로 9 kg, 코어로 1 kg이 흐른다.</figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 날개 — 122.6 m², 가로세로비 10.45, 25° 후퇴</h2>
+        <p>날개는 후퇴 사다리꼴이다. 날개폭 b 35.80미터, 뿌리 시위 5.52미터, 끝 시위 1.33미터(테이퍼비 0.24)에서 <strong>면적 S 122.6제곱미터, 가로세로비(AR, aspect ratio) 10.45, 평균 공력 시위(MAC, mean aerodynamic chord) 3.85미터</strong>가 나온다. 1/4 시위(앞전에서 시위의 1/4 지점을 이은 선)의 후퇴각은 <strong>25°</strong>, 평균 두께비(t/c, thickness-to-chord ratio)는 0.11이다.</p>
+        <p>왜 후퇴 날개인가. 마하 0.78에서 날개 윗면의 공기는 앞전 뒤에서 날개의 두께를 넘어가며 더 빨라진다. 날개가 직각이면 이 국소 마하수가 일찍 음속을 넘고, 그 순간 <strong>충격파</strong>가 서며 <strong>파동항력</strong>(wave drag)이 솟는다. 날개를 뒤로 재끼면 날개에 수직으로 지나가는 마하 성분이 작아진다 — 같은 230 m/s의 비행 속도라도 날개는 “느린 바람”을 본다. 후퇴는 그만큼 구조 무게와 저속 조종(앞전 슬랫·플랩)의 부담을 늘리므로 <strong>25° 전후가 중거리기 값과 성능의 균형점</strong>이다.</p>
+        <p>가로세로비 10.45는 경비행기(7.43)보다 크다. 길쭉한 날개는 유도항력을 줄여 양항비(L/D, lift-to-drag ratio)를 끌어올린다 — 이 설계의 순항 양항비는 <strong>18.49</strong>로, 경비행기의 9.82의 두 배에 가깝다. 날개 끝의 샤크렛(sharklet)은 날개폭을 늘리지 않고도 유도항력을 깎는 장치로, 스크립트에서는 오즈월드 효율 0.80으로 반영했다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch05-photo2-737max.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="도시 고층 빌딩 배경으로 착륙 직전인 유나이티드 보잉 737-9 MAX 여객기 사진. 주익 아래 두 엔진과 내려온 착륙장치가 보인다.">
+          <figcaption>그림 5-3. 보잉 737-9 MAX(Boeing 737-9 MAX) — A320과 함께 좁은 동체 쌍발기의 양대 계보. 737은 동체 지름이 더 작고 날개가 상대적으로 덜 휘어, 같은 마하에서 뒤에 나온 A320급 설계와 다른 균형점을 쓴다.</figcaption>
+          <span class="credit">사진: 4300streetcar, <a href="https://commons.wikimedia.org/wiki/File:United_Airlines_Boeing_737-9_MAX_N37504_landing_in_Boston_December_2025.jpg" rel="noopener">Wikimedia Commons</a>, CC BY 4.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec3">3. 항력 발산 마하수 M_dd — 후퇴각과 초임계 익형이 소임을 한다</h2>
+        <p>천음속 항력의 문턱이 <strong>항력 발산 마하수</strong>(M_dd, drag-divergence Mach number)다. 자유류 마하수가 이 값을 넘기 시작하면 날개 위에 충격파가 서고, 항력계수(C_D, drag coefficient)가 빠르게 솟는다. 스크립트는 <strong>코른</strong>(Korn)의 간이 관계 — 후퇴각이 커질수록 M_dd가 오르고, 두께비가 얇을수록 M_dd가 오른다 — 로 세 날개의 M_dd를 계산하고, 그 너머에서 항력계수가 (M − M_dd)의 제곱에 비례해 는다고 모형화했다.</p>
+        <p>세 날개를 같은 조건에서 견줘 보자. <strong>직선 날개 + 일반 익형(두께비 0.15)의 M_dd는 0.650</strong> — 마하 0.78은커녕 0.70을 넘기면 항력이 솟는다. <strong>25° 후퇴 + 일반 익형(두께비 0.13)은 M_dd 0.724</strong>, <strong>25° 후퇴 + 초임계 익형(두께비 0.11)은 M_dd 0.782</strong>다. 같은 연료 11.8톤으로 가장 멀리 가는 마하수는 각각 0.70 · 0.76 · 0.80이고, 최대 항속거리는 3,700 · 4,050 · 4,248킬로미터다. 직선 날개의 기체가 무리해 마하 0.78로 날면 항력계수가 0.0446까지 뛰어 양항비가 14.3으로 떨어지지만, 설계 날개는 0.0345에서 멈춘다.</p>
+        <p><strong>초임계 익형</strong>(supercritical airfoil)은 이름과 반대로 “초임계” — 국소 마하수가 음속을 넘어도 충격파를 세우지 않는 영역에서 압력을 매끄럽게 회복하도록 만든 단면이다. 윗면을 평평하게 펴서 양력을 뒤쪽으로 싣고, 가장 두꺼운 곳을 시위의 40퍼센트 부근으로 옮기며, 앞전을 아래로 드롭(droop)하고 꼬리를 살짝 위로 꺾는다(reflex). 그 결과 두께비를 0.11까지 줄이지 않고도 같은 양력에서 M_dd를 0.03가량 올린다 — 그림 5-5에서 25° 후퇴·두께비 0.11일 때 초임계(κ 0.83)는 0.782, 일반(κ 0.80)은 0.749다.</p>
+        <p>스크립트의 후퇴각·두께비 스윕은 이 경향을 표로 보여 준다. 25° 후퇴에서 두께비를 0.14 → 0.11 → 0.09로 줄이면 M_dd는 0.745 → 0.782 → 0.806으로 오른다. 후퇴각을 25° → 40°로 키우면 M_dd는 0.896까지 오르지만, 그만큼 구조가 무겁고 저속에서 앞전 장치가 필요하다. <strong>“마하 0.78을 25°·두께비 0.11·초임계로”</strong> — 그림 5-4의 세 곡선이 이 선택을 한눈에 보여 준다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch05-fig1-mach-drag.png" width="1801" height="900" loading="lazy" decoding="async" alt="왼쪽 그래프는 마하수 0.70~0.86에 따른 항력계수. 직선·일반(회색), 25도 후퇴·일반(주황), 25도 후퇴·초임계(파랑) 세 곡선이 있고, 초임계가 가장 늦게 오른다. 오른쪽 그래프는 같은 마하수에 따른 항속거리(연료 11.8톤)로, 세 날개의 최대 거리가 각각 마하 0.70, 0.76, 0.80 부근에 있다. 설계 마하 0.78 수직 점선이 표시되어 있다.">
+          <figcaption>그림 5-4. 세 날개의 항력 급증(왼쪽)과 항속거리(오른쪽). 직선·일반(M_dd 0.65)은 마하 0.70을 넘으면 항력이 솟고, 25° 후퇴·초임계(M_dd 0.782)는 마하 0.80에서 항속거리가 가장 길다(4,248 km). 설계 순항 마하수 0.78이 점선이다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch05-fig2-mddsweep.png" width="1783" height="902" loading="lazy" decoding="async" alt="왼쪽 그래프는 후퇴각 0~40도에 따른 항력 발산 마하수 M_dd를 두께비 0.09, 0.11, 0.14 세 곡선으로 그렸다. 별표 설계점이 25도·두께비 0.11·M_dd 0.782에 있다. 오른쪽 그래프는 같은 후퇴각에서 두께비 0.11의 초임계 익형과 일반 익형의 M_dd를 비교했고, 초임계가 약 0.03 높다.">
+          <figcaption>그림 5-5. 후퇴각과 두께비에 따른 항력 발산 마하수 M_dd(코른의 간이 관계). 왼쪽: 후퇴각이 커질수록, 두께비가 얇을수록 M_dd가 오른다. 별표가 설계점(25°, 두께비 0.11, M_dd 0.782). 오른쪽: 같은 조건에서 초임계 익형이 일반 익형보다 M_dd를 약 0.03 올린다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch05-fig7-supercritical.png" width="1600" height="880" loading="lazy" decoding="async" alt="일반 익형과 초임계 익형 단면을 나란히 그린 도해. 왼쪽 일반 익형(NACA 2415, M_dd 0.724)은 마하 0.78에서 윗면에 충격파가 서고, 아래 표면 마하수 그래프가 1.3 부근에서 수직으로 떨어진다. 오른쪽 초임계 익형(두께비 0.11, M_dd 0.782)은 충격파 없이 매끄럽게 재압축되고 표면 마하수가 최고 1.12에서 완만히 내려온다.">
+          <figcaption>그림 5-6. 일반 익형과 초임계 익형 — 마하 0.78에서 무엇이 다른가. 왼쪽 일반 익형은 윗면에 충격파가 서고 표면 마하수가 수직으로 떨어진다. 오른쪽 초임계 익형은 윗면이 평평하고 두께가 뒤로 실려, 표면 마하수가 1을 넘어도 충격파 없이 등엔트로피로 재압축된다.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 고바이패스 터보팬 — 우회비 9 : 1, TSFC 0.60</h2>
+        <p>여객기의 추력은 고바이패스 터보팬이 만든다. 큰 팬이 공기를 빨아들여 대부분을 <strong>우회 덕트</strong>(바이패스)로 돌리고, 나머지만 코어(압축기 → 연소실 → 터빈)를 지나게 하는 구조다. <strong>우회비(BPR, bypass ratio)</strong> 9 : 1이면 바깥으로 9킬로그램, 코어로 1킬로그램이 흐른다. 이 장의 설계는 2기 × 120킬로뉴턴 고바이패스 터보팬이고, 순항 <strong>TSFC</strong>(thrust specific fuel consumption, 추력 비연료소비율)를 0.60 lb/(lbf·h) — 국제단위로 1킬로뉴턴당 시간당 0.061킬로그램 — 로 두었다.</p>
+        <p>16편 2장에서 터보팬 사이클을 계산하며 본 것이 이 장의 핵심이다. <strong>같은 추력을 내려면 공기를 “적게, 빠르게” 밀기보다 “많이, 천천히” 미는 것이 언제나 이득이다</strong> — 추진 효율이 오르고, 그만큼 코어가 연료를 덜 쓴다. 우회비를 키우면 제트 속도가 낮아져 TSFC가 내려간다. 스크립트로 TSFC만 바꿔 같은 연료 11.8톤의 항속거리를 견주면, <strong>터보제트(우회비 0) 0.90 lb/(lbf·h) → 2,808 km, 고바이패스(우회비 6) 0.60 → 4,212 km, 고바이패스(우회비 11) 0.55 → 4,595 km</strong>다. 같은 연료로 1.6배를 더 간다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch05-photo3-leap.jpg" width="1800" height="1898" loading="lazy" decoding="async" alt="주황색 띠가 있는 여객기 날개 아래 고바이패스 터보팬 흡입구를 정면으로 찍은 사진. 둥근 흡입구 안에 검은 팬 블레이드가 부채꼴로 늘어서 있고 가운데 회전자 중심이 보인다.">
+          <figcaption>그림 5-7. CFM LEAP 고바이패스 터보팬(에어버스 A320neo 탑재)의 흡입구. 커다란 팬이 공기를 크게 빨아들여 대부분을 우회 덕트로 돌리고, 코어는 작은 공기만으로 압축·연소·팽창을 맡는다.</figcaption>
+          <span class="credit">사진: Actualcpscm, <a href="https://commons.wikimedia.org/wiki/File:CFM_International_LEAP_engine_on_a_2023_Airbus_A320neo_operated_by_EasyJet.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch05-fig6-engine.png" width="1500" height="898" loading="lazy" decoding="async" alt="세 엔진의 항속거리 막대그래프. 터보제트 우회비 0, TSFC 0.90에서 2808 km, 고바이패스 우회비 6, TSFC 0.60에서 4212 km, 고바이패스 우회비 11, TSFC 0.55에서 4595 km로 막대가 높아진다.">
+          <figcaption>그림 5-8. 같은 연료 11.8톤으로 가는 항속거리 — 터보제트(우회비 0) 2,808 km, 고바이패스(우회비 6) 4,212 km, 고바이패스(우회비 11) 4,595 km. TSFC가 0.90에서 0.60으로 내려가는 것만으로 항속거리가 1.5배가 된다.</figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 순항 성능과 브레게 항속거리 — 11 km, 마하 0.78, 양항비 18.5</h2>
+        <p>순항 고도 11킬로미터(대류권계면, FL360)의 공기 밀도는 0.3639 kg/m³ — 해면의 0.3배다. 마하 0.78은 초속 230.2미터(447 kt)이고, 동압은 9,639파스칼이다. 질량 76.8톤(이륙 뒤 활주·상승분 1.2톤을 뺀 값)에서 <strong>양력계수 C_L 0.637, 항력계수 0.0345(영양력 0.019 + 유도 0.0155 + 파동 0), 양항비 18.49, 항력 40.7킬로뉴턴</strong>이다. 이 항력을 내는 연료는 두 엔진 합쳐 <strong>시간당 2,492킬로그램</strong> — TSFC 0.60 lb/(lbf·h)로 항력에 곱한 값이다.</p>
+        <p>이제 <strong>제트기의 브레게 식</strong>을 말로 읽는다. “<strong>항속거리는 비행 속도와 양항비에 비례하고 TSFC에 반비례한다.</strong> 그리고 연료를 태워 기체가 가벼워질수록 같은 연료가 더 긴 거리를 만든다는 몫이 로그(ln)로 들어간다.” 경비행기의 브레게 식(프로펠러 효율 ÷ 연료소비율)과 같은 골격이고, 프로펠러 효율 대신 “속도”가, 연료소비율 대신 “TSFC”가 들어간 셈이다.</p>
+        <p>설계 임무를 넣자. 180석 승객 17.1톤에 화물 2톤을 더한 무연료중량은 61.1톤, 3,500킬로미터를 날 순항 연료는 <strong>9.67톤</strong>이다. 예비 2.5톤과 활주·상승 1.2톤을 더하면 총연료 <strong>13.37톤</strong>, 이륙 질량 74.5톤이다. 이 임무의 연료 효율은 <strong>좌석·km당 21.2그램 — 100좌석·km당 2.7리터, 좌석·km당 이산화탄소 67그램</strong>이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch05-photo4-wing.jpg" width="1800" height="1350" loading="lazy" decoding="async" alt="여객기 객실 창에서 내려다본 날개 사진. 구름 위로 뻗은 날개가 앞전과 뒤전의 흐름을 보여 주고, 뒤쪽에 플랩 트랙 페어링이 여러 개 튀어나와 있다.">
+          <figcaption>그림 5-9. 여객기 창에서 본 날개. 앞전에서 뒤로 갈수록 좁아지는 후퇴 날개와 뒤전의 플랩 트랙 페어링이 보인다. 이 날개의 일이 마하 0.78에서 양항비 18.5를 만든다.</figcaption>
+          <span class="credit">사진: Andy Mitchell, <a href="https://commons.wikimedia.org/wiki/File:A320_wing_(4448038433).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0 (축소)</span>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 여객기 설계점 한 묶음 — <code>design_airliner.csv</code></caption>
+            <thead>
+              <tr><th>항목</th><th>값</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>최대이륙중량 MTOW</td><td><strong>78,000 kg</strong></td><td>OEW 42 t · MZFW 62.5 t · 연료 21 t</td></tr>
+              <tr><td>날개 (b · S · AR · MAC)</td><td><strong>35.80 m · 122.6 m² · 10.45 · 3.85 m</strong></td><td>후퇴각 25° · 두께비 0.11</td></tr>
+              <tr><td>항력 발산 마하수 M_dd</td><td><strong>0.782</strong></td><td>초임계 익형, κ 0.83</td></tr>
+              <tr><td>날개하중 W/S</td><td><strong>6,238 N/m²</strong></td><td>636 kg/m²</td></tr>
+              <tr><td>추력/중량비 T/W</td><td><strong>0.314</strong></td><td>2기 × 120 kN</td></tr>
+              <tr><td>순항 11 km · M 0.78</td><td><strong>C_L 0.637 · C_D 0.0345 · L/D 18.49</strong></td><td>230.2 m/s · 항력 40.7 kN</td></tr>
+              <tr><td>순항 연료소비</td><td><strong>2,492 kg/h</strong></td><td>TSFC 0.60 lb/(lbf·h)</td></tr>
+              <tr><td>설계 임무 3,500 km</td><td><strong>순항연료 9.67 t · 총연료 13.37 t</strong></td><td>W0 74.5 t · ZFW 61.1 t</td></tr>
+              <tr><td>좌석·km 연료 · CO2</td><td><strong>21.2 g · 67 g</strong></td><td>2.7 L/100 seat-km</td></tr>
+              <tr><td>최대 탑재 항속거리</td><td><strong>4,154 km</strong></td><td>탑재 20.5 t · 연료 15.5 t</td></tr>
+              <tr><td>최대 항속거리 (페리)</td><td><strong>7,476 km</strong></td><td>연료 21 t · 탑재 0</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec6">6. Payload–Range — 무연료중량·이륙중량·연료통 세 벽</h2>
+        <p>여객기의 성능을 한 장에 담은 그래프가 <strong>payload–range diagram</strong>(탑재하중–항속거리 곡선)이다. 가로축은 항속거리, 세로축은 탑재하중. 지금까지의 계산을 탑재하중 0~20.5톤에서 반복하면 <strong>세 개의 벽</strong>이 드러난다.</p>
+        <p>첫째, <strong>무연료중량(MZFW)의 벽</strong>: 탑재하중은 20.5톤을 넘지 못한다. 탑재가 20.5톤이면 MTOW 78톤에서 연료는 15.5톤(예비·활주분 포함)으로 묶여 <strong>4,154킬로미터</strong>다. 둘째, <strong>이륙중량(MTOW)의 벽</strong>: 탑재를 조금 줄일 때마다 그만큼 연료를 더 채울 수 있어 거리는 가파르게 는다. 탑재 15톤(약 158석)에서 연료통이 가득 차면 <strong>6,305킬로미터</strong>다. 셋째, <strong>연료통의 벽</strong>: 탑재를 더 줄여도 연료는 21톤을 넘지 못하지만, 기체가 가벼워지므로 거리는 조금씩 더 늘어 <strong>빈 기체로 7,476킬로미터</strong>에서 끝난다.</p>
+        <p>180석을 다 태우고 갈 수 있는 최대 항로거리는 <strong>5,250킬로미터</strong>다(이륙질량 77.3톤에서 MTOW 한계). 3,500킬로미터 설계 임무는 최대 탑재의 4,154킬로미터보다 짧으니, 연료를 덜 싣고 화물을 더 싣거나 예비를 늘릴 여유가 있다 — 항공사가 실제로 하는 “무게와 거리의 저울질”이 이 곡선 위에서 이뤄진다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch05-fig4-payload-range.png" width="1583" height="990" loading="lazy" decoding="async" alt="여객기 탑재하중–항속거리 그래프. 가로축 항속거리 0~8000 km, 세로축 탑재하중 0~23톤. 최대 탑재 20.5톤에서 4154 km, 연료통 가득 21톤·탑재 15톤에서 6305 km, 페리 7476 km로 꺾이는 경계선이 그려져 있고, 설계 임무 3500 km·탑재 19.1톤 점이 표시되어 있다.">
+          <figcaption>그림 5-10. 여객기 payload–range. 무연료중량 20.5톤(4,154 km), 이륙중량 78톤, 연료통 21톤의 세 벽이 곡선의 꺾임을 만든다. 검은 마름모가 3,500 km 설계 임무(탑재 19.1톤, 연료 13.4톤)다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-2. 여객기 탑재하중–항속거리 (MTOW 78 t, OEW 42 t, 연료통 21 t — <code>design_airliner_sweep.csv</code>)</caption>
+            <thead>
+              <tr><th>탑재하중 [t]</th><th>연료 [t]</th><th>L/D</th><th>항속거리 [km]</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>20.5</strong></td><td>15.5</td><td>18.34</td><td><strong>4,154</strong></td><td>최대 탑재 (180석 + 화물 3.4 t)</td></tr>
+              <tr><td>19.1</td><td>17.0</td><td>18.31</td><td>4,726</td><td>설계 임무 탑재 (180석 + 화물 2 t)</td></tr>
+              <tr><td>15.0</td><td>21.0</td><td>18.21</td><td><strong>6,305</strong></td><td>연료통 가득, 약 158석</td></tr>
+              <tr><td>10.0</td><td>21.0</td><td>17.89</td><td>6,681</td><td>연료통 상한</td></tr>
+              <tr><td>5.0</td><td>21.0</td><td>17.44</td><td>7,072</td><td>연료통 상한</td></tr>
+              <tr><td>0.0</td><td>21.0</td><td>16.86</td><td><strong>7,476</strong></td><td>페리(탑재 없음)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec7">7. 항로 거리와 좌석·km 연료 — 짧은 항로가 무거운 까닭</h2>
+        <p>여객기의 연료 효율은 “좌석·km당 연료”로 견준다. 스크립트로 항로 거리를 500~5,250킬로미터에서 쓸어 보면, <strong>3,500킬로미터에서 180석만 태우면 20.9그램(2.6 L/100 seat-km)</strong>, 500킬로미터에서는 <strong>55.4그램(6.9 L/100 seat-km)</strong>까지 치솟는다. 화물 2톤을 더한 설계 임무는 21.2그램이다.</p>
+        <p>왜 짧은 항로가 무거운가. 이륙과 상승에 드는 1.2톤, 예비 2.5톤 — 항로 길이와 상관없이 붙는 <strong>고정 몫 3.7톤</strong>이 있기 때문이다. 500킬로미터(180석 × 500으로 9만 좌석·km)에서는 이 고정 몫만으로 좌석·km당 41그램이 된다. 4,500킬로미터를 넘으면 좌석·km 연료는 19.8그램까지 내려가 평평해지고, 그 아래로는 좀처럼 내려가지 않는다 — <strong>항공사가 장거리 노선을 짧게 끊어 타지 않는 이유</strong>가 이 곡선 하나에 담겨 있다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch05-fig5-stage-fuel.png" width="1760" height="887" loading="lazy" decoding="async" alt="왼쪽 그래프는 항로 거리 500~5250 km에 따른 좌석·km당 연료(파란 곡선, 500 km에서 55 g, 3500 km에서 21 g, 5250 km에서 19 g)와 3500 km 설계점이 표시되어 있다. 오른쪽은 항로당 총연료(초록 직선, 500 km 5톤에서 5250 km 18톤)와 3500 km의 13.4톤 점이다.">
+          <figcaption>그림 5-11. 항로 거리별 연료. 왼쪽: 좌석·km당 연료는 500 km에서 55 g까지 치솟고 3,500 km에서 21 g, 5,250 km에서 19 g으로 평평해진다. 오른쪽: 항로당 총연료는 거의 직선으로 는다.</figcaption>
+        </figure>
+
+        <h2 id="sec8">8. 다운로드 — 계산 스크립트와 결과 CSV</h2>
+        <p>이 장의 모든 숫자와 그림은 아래 세 파일에서 나왔다. 표준 라이브러리만 쓰므로 <code>python3 design_airliner.py</code> 한 줄이면 CSV 두 개를 다시 쓰고 설계점·마하 스윕·payload–range·항로 거리 스윕·엔진 비교를 출력한다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">design_airliner.py — 아음속 여객기 설계 전체</span>
+            <span class="dl-card__d">ISA 대기, 날개 기하(S·AR·MAC), 코른 관계의 M_dd, 천음속 항력 극선(C_D0 + 유도 + 파동), 브레게 항속거리(제트), 순항 이분법, 마하 스윕(날개 3종), 후퇴각·두께비 스윕, payload–range 이분법, 항로 거리별 좌석·km 연료, TSFC 3종 엔진 비교. 머리말 docstring에 식·단위·한계를 적었다.</span>
+            <span class="dl-card__meta">design_airliner.py · 18,164 B<br>sha256 975044ea…d7a3fa</span>
+            <a class="dl-btn" href="assets/downloads/design_airliner.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">설계표 CSV · 31행</span>
+            <span class="dl-card__t">design_airliner.csv — 설계 한 묶음(대표점)</span>
+            <span class="dl-card__d">MTOW·OEW·MZFW·탑재·연료·추력, 날개 치수·후퇴각·두께비·M_dd, W/S·T/W, 순항 11 km의 C_L·C_D·L/D·항력·연료, 설계 임무 연료·좌석·km 연료, 최대 항속거리.</span>
+            <span class="dl-card__meta">design_airliner.csv · 1,605 B<br>sha256 a7e63903…ff9a29</span>
+            <a class="dl-btn" href="assets/downloads/design_airliner.csv" download>설계표 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 CSV · 227행</span>
+            <span class="dl-card__t">design_airliner_sweep.csv — 마하·탑재·항로·익형·엔진</span>
+            <span class="dl-card__d">group 열: mach(날개 3종 × 마하 0.70~0.86, 99행) / payload(탑재 0~20.5 t, 42행) / stage(항로 500~5,250 km, 20행) / tc(후퇴각 7종 × 두께비 9종, 63행) / engine(TSFC 3종, 3행).</span>
+            <span class="dl-card__meta">design_airliner_sweep.csv · 20,126 B<br>sha256 6ae80ee2…2d0bce</span>
+            <a class="dl-btn" href="assets/downloads/design_airliner_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">같은 폴더의 <a href="assets/downloads/design_airliner.py">원본 스크립트</a>를 텍스트 편집기로 열면 머리말에 각 식과 단위가 적혀 있다. 실행: <code>python3 design_airliner.py</code>. 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>의 카드 I2-5에 있다.</p>
+
+        <h2 id="sec9">9. 정리 — 천음속의 문턱을 넘는 설계</h2>
+        <p>이 장의 78톤 쌍발기는 <strong>후퇴각 25° · 두께비 0.11 · 초임계 익형으로 M_dd 0.782</strong>를 만들고, 마하 0.78·11킬로미터에서 <strong>양항비 18.49, 항력 40.7 kN, 시간당 연료 2.49톤</strong>을 냈다. 3,500킬로미터를 180석과 화물 2톤으로 날아 <strong>좌석·km당 21.2그램(2.7 L/100 seat-km, CO2 67그램)</strong>을 썼다. 최대 탑재로는 4,154킬로미터, 연료통을 가득 채우면 6,305킬로미터 — 세 벽이 그린 payload–range가 그 답이다.</p>
+        <p>다음 장은 속도의 벽을 넘는다. <strong>6장 초음속기·전투기</strong>는 13.8톤의 전투중량에 129킬로뉴턴 애프터버너 엔진 하나, 날개하중 4,855 N/m²와 T/W 0.953을 가진 F-16급 기체로, <strong>면적 법칙과 파동항력, 비잉여출력(Ps)과 E-M 도그하우스, 그리고 애프터버너의 연료 대가</strong>를 계산한다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>design_airliner.py</code>에서 <code>TC</code>를 0.11에서 0.13으로 바꾸면 M_dd가 0.782에서 얼마로 내려가고 설계 순항 마하 0.78의 연료·거리가 어떻게 바뀌는지 보기. ② <code>TSFC</code>를 0.60에서 0.55로 낮추면 3,500 km 임무의 총연료가 몇 톤 줄어드는지 계산하기. ③ <code>RESERVE</code>를 2.5톤에서 1.5톤으로 줄이면 180석 최대 항로거리가 얼마나 늘어나는지 확인하기. ④ 표 5-2에서 탑재 20.5톤과 15톤의 연료·거리를 견주어, “탑재 5.5톤을 내주고 연료 5.5톤을 더 채우면 거리가 몇 배가 되는지” 말해 보기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/citations/19930082005" rel="noopener">D. P. Raymer, <em>Aircraft Design: A Conceptual Approach</em>, AIAA</a> · <a href="https://www.iso.org/standard/7472.html" rel="noopener">ISO 2533:1975, Standard Atmosphere</a> · <a href="p16-ch02.html">16편 2장. 터보팬(Turbofan) — 바이패스비(BPR)·팬 압력비(FPR)·분리 vs 혼합 배기</a> · <a href="p17-ch04.html">17편 4장. 개인용 경비행기 — 세스나 172급 4인승의 매칭 차트와 V-n 선도</a> · <a href="p4-ch02.html">5편 2장. 공기를 마시고 불을 뿜다 — 피스톤·터보프롭·터보제트·터보팬</a> · <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p17-ch04.html">
+          <span class="k">이전 글</span>
+          <span class="t">17편 4장. 개인용 경비행기 — 세스나 172급 4인승의 매칭 차트와 V-n 선도</span>
+        </a>
+        <a class="next" href="p17-ch06.html">
+          <span class="k">다음 글</span>
+          <span class="t">17편 6장. 초음속기·전투기 — 면적 법칙·초음속 순항·에너지 기동성</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#p17-outline">17편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223f"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>17편 4장. 개인용 경비행기 — 세스나 172급 4인승의 매칭 차트와 V-n 선도 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="1,100 kg 4인승 경비행기(세스나 172급)를 임무에서 설계한다 — 날개 16.28 m²·AR 7.43·MAC 1.49 m, 날개하중 662.6 N/m², 추력 일률 80.4 N/kW(180 hp), 매칭 차트(W/S 대 W/P: 이륙 500 m·상승 3.0 m/s·순항 115 kt 75 %·실속 670 N/m²), 순항 96.3 kW·C_L 0.387·L/D 9.82, 정지 추력 2,955 N, 이륙 465 m·상승 3.42 m/s, V-n 선도(+3.8/−1.52 g, VA 52.4 m/s, VD 84 m/s, 돌풍), 브레게 항속거리 717 km(4인)·1,496 km, 연료–탑재하중 — design_ga_aircraft.py와 CSV, 부록 2 I2-4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p17-ch04.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="17편 4장. 개인용 경비행기 — 세스나 172급 4인승의 매칭 차트와 V-n 선도">
+<meta property="og:description" content="1,100 kg·날개 16.28 m²·W/S 663 N/m²·W/P 80.4 N/kW. 매칭 차트, 순항 115 kt 72 %, 이륙 465 m, V-n, 4인 717 km·최대 1,496 km.">
+<meta property="og:url" content="https://sangwookjin.github.io/p17-ch04.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p17-ch04-fig1-anatomy.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="17편 · 항공기·드론·로켓 설계 실전 예제">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "17편 4장. 개인용 경비행기 — 세스나 172급 4인승의 매칭 차트와 V-n 선도",
+  "description": "1,100 kg·날개 16.28 m²·W/S 663 N/m²·W/P 80.4 N/kW. 매칭 차트, 순항 115 kt 72 %, 이륙 465 m, V-n, 4인 717 km·최대 1,496 km.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p17-ch04.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p17-ch04.html",
+  "image": "https://sangwookjin.github.io/assets/img/p17-ch04-fig1-anatomy.png",
+  "articleSection": "17편 · 항공기·드론·로켓 설계 실전 예제",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p17-outline">17편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">17편 · 항공기·드론·로켓 설계 실전 예제 · 4장</p>
+        <span class="chip">17편 · 4장</span>
+        <h1>개인용 경비행기 — <span style="white-space:nowrap">세스나 172급 4인승의</span> <span style="white-space:nowrap">매칭 차트와 V-n 선도</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 22분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">1부에서 손바닥만 한 종이비행기와 1킬로그램 드론을 다뤘다. 2부는 규모를 유인 항공기로 키운다 — 첫 무대는 <strong>1,100킬로그램 4인승 개인용 경비행기</strong>(GA, general aviation)다. 이 장은 세스나 172급 기체를 임무에서 출발해 설계하며, <strong>날개하중 W/S와 추력 일률 W/P의 매칭 차트, 브레게 항속거리, V-n 선도, 연료–탑재하중 곡선</strong>을 실제 스크립트로 계산한다. 2부의 문을 여는 장이다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 임무에서 출발한다 — 1,100 kg, 4인, 115 kt</h2>
+        <p>설계는 언제나 임무 문장 하나에서 시작한다. “<strong>4인승, 4명과 수하물을 싣고 순항 115노트(knot, kt)로 600킬로미터 이상, 500미터 활주로에서 뜨고 3 m/s 이상으로 오른다.</strong>” 1노트는 시속 1.852킬로미터이므로 115 kt는 시속 213킬로미터, 초속 59.2미터다.</p>
+        <p>이 무대의 주인공은 세스나 172(Cessna 172)와 파이퍼 PA-28(Piper PA-28)이다. 172는 4만 대가 넘게 만들어진, 역사상 가장 많이 만들어진 항공기로 꼽힌다. 작은 비행 훈련장에서도, 사업가의 출장길에서도, 주말 비행 클럽에서도 같은 기체가 날아다닌다 — 그만큼 <strong>임무와 규격이 정석에 가깝다</strong>.</p>
+        <p>질량 예산은 이렇게 잡았다. 기본운용빈질량(OEW, operating empty weight) 700킬로그램 — 구조 400, 발동기·프로펠러 150, 계통·내장 150 — 에 최대 탑재하중 290킬로그램(4인 4×65 + 수하물 30), 연료 110킬로그램을 더해 <strong>최대이륙중량(MTOW, maximum takeoff weight) 1,100킬로그램</strong>이 된다. 연료통은 250리터, 180킬로그램까지 담을 수 있는데, 4인을 태우면 MTOW 때문에 110킬로그램로 묶인다. 이 사실이 이 장의 뒤에서 연료–탑재하중 곡선의 모양을 만든다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch04-photo1-cessna.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="푸른 하늘 아래를 날아가는 흰색 네바퀴 고정식 경비행기 사진. 날개가 길고 직선에 가까우며, 기수에 프로펠러가 보인다.">
+          <figcaption>그림 4-1. 세스나 172S 스카이호크(Cessna 172S Skyhawk) — 이 장의 설계(1,100 kg, 4인승, 180 hp)와 같은 등급의 4인승 경비행기.</figcaption>
+          <span class="credit">사진: Noah Wulf, <a href="https://commons.wikimedia.org/wiki/File:N714HW_Cessna_172S.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <p>발동기는 180마력(hp) 피스톤 엔진 하나다. 1마력은 0.7457킬로와트이므로 <strong>최대 축동력 134.2킬로와트(kW)</strong> — 프로펠러를 돌리는 축에 전달되는 출력이다. 프로펠러는 직경 1.88미터(74인치) 고정피치 프로펠러이고, 피치와 직경의 비는 0.72다. 2장의 전동 프로펠러와 같은 방법으로 이 프로펠러의 지도(진행률 J에 따른 추력계수·동력계수)를 쓴다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch04-fig1-anatomy.png" width="1600" height="900" loading="lazy" decoding="async" alt="4인승 경비행기 평면도와 질량 예산 도해. 기수가 왼쪽을 향한 사다리꼴 날개 기체에 번호 1~9를 붙여 프로펠러, 엔진, 날개, 객실, 주 바퀴, 플랩, 수평 꼬리날개, 앞 바퀴, 수직 꼬리날개를 표시했다. 오른쪽에 구조 400 kg, 발동기·프로펠러 150 kg, 계통·내장 150 kg, 탑재 290 kg, 연료 110 kg의 질량 막대와 날개하중 662.6 N/m², 순항 96.3 kW, 최대 상승률 3.42 m/s, 이륙 50 ft 거리 465 m, 항속거리 727 km 등의 숫자가 적혀 있다.">
+          <figcaption>그림 4-2. 4인승 경비행기의 평면도(기수 왼쪽, 공기는 왼쪽→오른쪽)와 질량 예산. 날개폭 11.0 m, 날개 면적 16.28 m², 가로세로비 7.43, 평균 공력 시위 1.49 m. 질량은 구조 400 + 발동기·프로펠러 150 + 계통·내장 150 + 탑재 290 + 연료 110으로 1,100 kg이다.</figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 날개 — 16.28 m², 가로세로비 7.43, 날개하중 663 N/m²</h2>
+        <p>날개는 사다리꼴 평면형이다. 날개폭 b 11.00미터, 뿌리 시위 1.72미터, 끝 시위 1.24미터 — 테이퍼비 λ 0.72다. 이 셋에서 <strong>날개 면적 S 16.28제곱미터, 가로세로비(AR, aspect ratio) 7.43, 평균 공력 시위(MAC, mean aerodynamic chord) 1.493미터</strong>가 나온다. 가로세로비는 날개폭의 제곱을 면적으로 나눈 값으로, 길쭉한 날개일수록 유도항력(양력이 만드는 소용돌이 항력)이 작아진다.</p>
+        <p>무게 1,100킬로그램은 10,786뉴턴(N)이다. 이를 날개 면적으로 나눈 <strong>날개하중(W/S, wing loading)은 662.6 N/m²</strong>, 킬로그램 단위로는 67.6 kg/m²다. 날개하중은 “날개 1제곱미터가 몇 뉴턴을 들어 올려야 하는가”를 말한다. 무거울수록 빠르게 날아야 양력이 무게를 받든다 — 그래서 날개하중은 실속속도와 곧장 이어진다.</p>
+        <p>오염 없는 형상의 양력계수 최댓값(C_Lmax)을 1.50, 착륙 플랩을 편 상태를 1.90으로 두면 <strong>실속속도는 청정 26.9 m/s(52 kt), 플랩 23.9 m/s(46 kt)</strong>다. 활공기처럼 가벼운 기체라면 실속속도가 5 m/s여도 되지만, 유인 항공기는 착륙과 접근의 안전 여유를 보고 날개 면적을 정한다.</p>
+        <p>순항 조건(고도 2,400미터, 115 kt, 질량 1,088킬로그램)에서 양력계수(C_L, lift coefficient)는 0.387, 항력계수(C_D, drag coefficient)는 0.0395 — 영양력 항력계수 0.031에 유도항력 몫 0.0085가 더해진 값이다. <strong>양항비(L/D, lift-to-drag ratio)는 9.82</strong>고, 이 속도에서 항력은 1,087뉴턴이다. 속도를 낮춰 42.5 m/s로 날면 양항비는 <strong>11.96</strong>까지 오른다.</p>
+
+        <h2 id="sec3">3. 매칭 차트 — W/S와 W/P가 만나는 곳</h2>
+        <p>날개와 발동기를 함께 고르는 도구가 <strong>매칭 차트</strong>(제약 선도, constraint diagram)다. 가로축은 날개하중 W/S, 세로축은 <strong>추력 일률</strong>(W/P, power loading) — 무게를 최대 축동력으로 나눈 값(N/kW)이다. 세로축은 작을수록 출력이 크다. 설계점은 (W/S 662.6 N/m², W/P 80.4 N/kW), 즉 180 hp다.</p>
+        <p>차트에는 요구 조건 네 개가 선으로 그려진다. <strong>실속</strong>은 W/S의 상한을 정한다 — 플랩 40°의 C_Lmax 1.9로 실속속도 24 m/s를 지키려면 W/S는 670 N/m² 이하여야 한다. 나머지 셋은 W/P의 상한을 정한다. <strong>이륙 거리 500미터 이하, 상승률(ROC, rate of climb) 3.0 m/s 이상, 순항 115 kt를 최대 출력의 75퍼센트 이하로</strong> 내는 조건이다.</p>
+        <p>설계점 (663, 80.4)을 넣어 보자. 이 지점에서 세 곡선이 허락하는 W/P 상한은 이륙 85.7, 상승 87.0, 순항 82.9 N/kW다. 설계점 80.4는 셋 모두보다 작으니 가능 영역 안이다. 여유는 이륙 6퍼센트, 상승 8퍼센트, 순항 3퍼센트 — <strong>순항이 가장 빡빡하다</strong>. 이 장의 설계는 “순항 115 kt를 75퍼센트 출력으로”라는 요구에 맞춰 출력을 고른 셈이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch04-fig2-constraint.png" width="1657" height="1034" loading="lazy" decoding="async" alt="경비행기 매칭 차트 그래프. 가로축 날개하중 400~900 N/m², 세로축 무게 나누기 최대축동력 35~105 N/kW. 이륙 500 m 곡선(파랑, 내려감), 상승률 3.0 m/s 곡선(초록, 완만), 순항 115 kt 75퍼센트 곡선(주황, 올라감), 실속 상한 670 N/m² 수직선(빨강)이 그려져 있고, 그 아래 가능 영역이 초록으로 칠해져 있다. 별표 설계점이 663, 80.4에 있다.">
+          <figcaption>그림 4-3. 경비행기 매칭 차트. 곡선은 W/P의 상한이고, 실속 수직선(670 N/m²) 왼쪽이면서 모든 곡선 아래인 영역이 가능 영역이다. 별표가 설계점(663 N/m², 80.4 N/kW, 180 hp) — 이륙·상승·순항 곡선을 모두 만족한다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 경비행기 설계점 한 묶음 — <code>design_ga_aircraft.csv</code></caption>
+            <thead>
+              <tr><th>항목</th><th>값</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>최대이륙중량 MTOW</td><td><strong>1,100 kg</strong></td><td>OEW 700 + 탑재 290 + 연료 110</td></tr>
+              <tr><td>날개 (b · S · AR · MAC)</td><td><strong>11.00 m · 16.28 m² · 7.43 · 1.49 m</strong></td><td>c_r 1.72 → c_t 1.24 m</td></tr>
+              <tr><td>날개하중 W/S</td><td><strong>662.6 N/m²</strong></td><td>67.6 kg/m²</td></tr>
+              <tr><td>추력 일률 W/P</td><td><strong>80.4 N/kW</strong></td><td>134.2 kW (180 hp)</td></tr>
+              <tr><td>순항 2,400 m · 115 kt</td><td><strong>C_L 0.387 · C_D 0.0395 · L/D 9.82</strong></td><td>항력 1,087 N</td></tr>
+              <tr><td>순항 필요 축동력</td><td><strong>96.3 kW (72 %)</strong></td><td>η_p 0.67 · 24.1 kg/h</td></tr>
+              <tr><td>정지 추력</td><td><strong>2,955 N (T/W 0.27)</strong></td><td>2,578 rpm</td></tr>
+              <tr><td>실속속도 (청정 / 플랩)</td><td><strong>26.9 / 23.9 m/s</strong></td><td>52 / 46 kt</td></tr>
+              <tr><td>최대 상승률</td><td><strong>3.42 m/s</strong></td><td>해면, 39.5 m/s에서</td></tr>
+              <tr><td>이륙 50 ft 거리</td><td><strong>465 m</strong></td><td>지상활주 280 m + 상승 184 m</td></tr>
+              <tr><td>항속거리 (4인 / 최대)</td><td><strong>717 km / 1,496 km</strong></td><td>예비 18 kg 포함</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec4">4. 프로펠러와 순항 — 115 kt에서 96.3 kW, 시간당 24.1 kg</h2>
+        <p>2장과 같은 간이 프로펠러 지도로 순항 운전점을 찾는다. 속도 59.2 m/s에서 <strong>진행률 J는 0.62, 프로펠러 효율 η_p는 0.67, 회전수는 3,027 rpm</strong>이다. 이때 항력 1,087 N을 내는 축동력은 <strong>96.3 kW — 최대의 72퍼센트</strong>다. 연료소비율(BSFC, brake specific fuel consumption)을 0.25 kg/kWh로 두면 연료는 시간당 24.1킬로그램, 휘발유 밀도 0.72로 33.4리터다.</p>
+        <p>스크립트로 속도를 35~85 m/s로 쓸어 보면 세 가지 봉우리가 드러난다. <strong>가장 적은 동력으로 오래 날 수 있는 속도는 37.5 m/s</strong>(59.3 kW), <strong>양항비가 가장 좋은 속도는 42.5 m/s</strong>(L/D 11.96), <strong>같은 연료로 가장 멀리 가는 속도는 45 m/s</strong>(87 kt, 연료 80 kg로 840 km)다. 순항 59.2 m/s는 이 셋보다 빠른, “시간을 아끼는” 지점이다 — 거기서는 항력이 속도의 제곱으로, 필요 동력이 세제곱에 가깝게 는다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch04-fig3-speed.png" width="1896" height="887" loading="lazy" decoding="async" alt="왼쪽 그래프는 순항 속도 35~85 m/s에 따른 필요 축동력(파란 곡선, 60 kW에서 200 kW로 증가), 최대 134.2 kW와 75퍼센트 100.7 kW 수평선, 37.5 m/s 최소 동력점, 115 kt 설계점 96.3 kW가 표시되어 있다. 오른쪽 그래프는 같은 속도에 따른 양항비(주황, 42.5 m/s에서 최대 12)와 항속거리(초록 파선, 45 m/s에서 최대 840 km)이다.">
+          <figcaption>그림 4-4. 순항 속도 스윕. 왼쪽: 필요 축동력은 37.5 m/s에서 최소 59.3 kW, 115 kt(59.2 m/s)에서는 96.3 kW(최대의 72 %)다. 오른쪽: 양항비는 42.5 m/s, 항속거리는 45 m/s에서 최대다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch04-photo2-cockpit.jpg" width="1800" height="1350" loading="lazy" decoding="async" alt="경비행기 조종석 계기판 사진. 여섯 개의 기본 계기(속도계, 자세계, 고도계, 선회계, 방향계, 승강계)와 회전수계, 버튼들이 검은 패널에 둥글게 박혀 있다.">
+          <figcaption>그림 4-5. 고전적인 ‘식스팩’ 계기판 — 속도계·자세계·고도계·선회계·방향계·승강계. 오른쪽 아래 회전수계가 프로펠러 지도의 J를 만드는 숫자를 보여 준다.</figcaption>
+          <span class="credit">사진: PetarM, <a href="https://commons.wikimedia.org/wiki/File:Cessna_172_cockpit.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-2. 속도별 순항 성능 (고도 2,400 m, 질량 1,088 kg — <code>design_ga_aircraft_sweep.csv</code>)</caption>
+            <thead>
+              <tr><th>속도 [m/s]</th><th>C_L</th><th>L/D</th><th>축동력 [kW]</th><th>스로틀</th><th>연료 [kg/h]</th><th>항속거리 [km]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>37.5 (최소 동력)</td><td>0.964</td><td>11.56</td><td>59.3</td><td>44 %</td><td>14.8</td><td>757</td></tr>
+              <tr><td>42.5 (최대 L/D)</td><td>0.751</td><td><strong>11.96</strong></td><td>61.4</td><td>46 %</td><td>15.4</td><td>828</td></tr>
+              <tr><td>45.0 (최대 거리)</td><td>0.670</td><td>11.90</td><td>64.1</td><td>48 %</td><td>16.0</td><td><strong>840</strong></td></tr>
+              <tr><td>50.0</td><td>0.542</td><td>11.40</td><td>72.2</td><td>54 %</td><td>18.1</td><td>828</td></tr>
+              <tr><td><strong>59.2 (115 kt 설계)</strong></td><td><strong>0.387</strong></td><td><strong>9.82</strong></td><td><strong>96.3</strong></td><td><strong>72 %</strong></td><td><strong>24.1</strong></td><td><strong>717</strong></td></tr>
+              <tr><td>65.0</td><td>0.321</td><td>8.72</td><td>117.9</td><td>88 %</td><td>29.5</td><td>660</td></tr>
+              <tr><td>70.0</td><td>0.277</td><td>7.84</td><td>140.5</td><td>105 %</td><td>35.1</td><td>596</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec5">5. 이륙과 상승 — 465 m, 3.42 m/s</h2>
+        <p>이륙은 프로펠러가 가장 힘든 순간을 보여 준다. 정지 상태에서 프로펠러는 2,578 rpm으로 돌며 <strong>정지 추력 2,955 N</strong>을 낸다. 무게의 0.27배다. 이륙 플랩 20°의 C_Lmax 1.7로 실속속도는 25.2 m/s, 들이기(rotation) 속도는 그 1.15배인 29.0 m/s다.</p>
+        <p>스크립트는 지상활주를 속도 격자로 적분한다(마찰계수 0.03). 지상활주는 <strong>280미터, 16.9초</strong>다. 들이기 뒤 50피트(15.24미터)까지 오르는 구간은 184미터 — <strong>합계 465미터</strong>다. 4인승 경비행기의 공개 제원(세스나 172S 안내서 기준, 이륙 50피트 거리 약 497미터·지상활주 약 293미터)과 견주면 다소 낙관적인데, 회전 지연과 실제 플랩 항력 등을 단순화한 탓이다.</p>
+        <p>상승 성능은 해면에서 속도를 25~46 m/s로 쓸어 찾는다. <strong>최대 상승률은 3.42 m/s, 그 속도는 39.5 m/s(77 kt)</strong>다. 29 m/s에서는 2.76 m/s, 34.5 m/s에서는 3.27 m/s다 — 너무 느리면 양력이 모자라(유도항력이 커져) 오르기 어렵고, 너무 빠르면 기생항력이 상승 여유를 먹는다. 공개 제원의 최대 상승률은 약 3.7 m/s로, 이 모델은 그와 같은 범위에 있다.</p>
+
+        <h2 id="sec6">6. V-n 선도 — 속도와 하중배수의 울타리</h2>
+        <p>지금까지의 계산은 “정상 비행”만 봤다. 기체는 하늘에서 조종간을 얼마든지 당길 수 있고, 돌풍이 언제든 때릴 수 있다. 이때의 안전 울타리가 <strong>V-n 선도</strong>(speed–load factor envelope, 속도–하중배수 선도)다. 가로축은 속도, 세로축은 <strong>하중배수</strong>(n, load factor — 날개가 무게의 몇 배를 받드는가)다. 60°로 기울여 선회하면 n은 2, 3.8이면 무게의 3.8배다.</p>
+        <p>선은 다섯 개다. ① <strong>실속 곡선</strong>: 양력계수 최댓값이 정하는 곡선으로, 양력이 속도의 제곱에 비례하므로 n이 속도의 제곱으로 오른다. ② <strong>기동 한계 +3.8 g</strong>: 조종간을 끝까지 당겨도 날개가 견디는 최대 하중배수다. 실속 곡선과 만나는 곳이 <strong>VA 52.4 m/s</strong>(102 kt) — 이 속도 위에서는 양력이 아니라 <strong>구조 강도</strong>가 한계가 된다. ③ <strong>음의 한계 −1.52 g</strong>. ④ <strong>돌풍 선도</strong>: 상승기류가 날개를 때리는 하중으로, 속도가 빠를수록 커진다(15.2 → 7.6 → 3.8 m/s로 설계 돌풍이 낮아진다). ⑤ <strong>플랩 한계 +2.0 g</strong>: 플랩을 폈을 때는 44 m/s(85 kt)를 넘지 않는다.</p>
+        <p>가장 높은 속도는 <strong>VD 84 m/s(163 kt)</strong> — 급강하 설계속도이고, 이 기체의 V_NE(초과 금지 속도)와 같다. 순항 속도 115 kt는 VC로, 돌풍 선도 위의 점을 지난다. 선 안쪽이 안전 영역이고, 설계는 “느린 순항은 돌풍에 약하고 빠른 강하는 구조에 무겁다”는 두 요구 사이의 울타리를 그려 준다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch04-fig4-vn.png" width="1600" height="900" loading="lazy" decoding="async" alt="V-n 선도 도해. 가로축 속도 0~90 m/s, 세로축 하중배수 −2에서 +4.5. 빨간 양의 실속 곡선이 26.9 m/s에서 시작해 VA 52.4 m/s에서 +3.8 g에 닿고, +3.8 g 수평선이 VD 84 m/s까지 이어진다. 파란 돌풍 선도가 위쪽을 지나고, 초록 플랩 한계 +2.0 g가 44 m/s까지 그려져 있다. 아래쪽에 음의 실속과 −1.52 g 선이 있다. 오른쪽에 다섯 선의 해설이 있다.">
+          <figcaption>그림 4-6. 경비행기 V-n 선도(직관). 빨강이 기동·실속 한계, 파랑이 돌풍 선도, 초록이 플랩 한계다. VA 52.4 m/s 위에서는 날개 구조 강도가 한계가 되고, VD 84 m/s(163 kt)가 급강하 설계속도다.</figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 브레게 항속거리와 연료–탑재하중 — 4인을 태우면 연료가 묶인다</h2>
+        <p>항속거리(먼 거리)는 <strong>브레게 식</strong>(Breguet range equation — 루이 샤를 브레게의 이름을 딴 항속거리 식)으로 계산한다. 말로 풀면 이렇다. <strong>멀리 가는 거리는 프로펠러 효율에 비례하고 연료소비율에 반비례하며, 연료 1킬로그램이 지탱하는 질량이 적을수록 · 양항비가 클수록 길어진다.</strong> 그리고 연료를 태울수록 기체가 가벼워져 더 멀리 간다는 몫이 로그(ln)로 들어간다.</p>
+        <p>설계 임무를 넣어 보자. 4인 290킬로그램과 연료 110킬로그램으로 MTOW 1,100킬로그램이 꽉 찬다. 예비 연료 18킬로그램(45분분)과 활주·상승분 12킬로그램을 빼고 나면 순항에 쓸 수 있는 연료는 80킬로그램이고, 평균 질량 1,060킬로그램에서 양항비 9.67·프로펠러 효율 0.68이다. 이때 <strong>항속거리는 717킬로미터</strong>다.</p>
+        <p>탑재하중을 바꿔 가며 같은 계산을 반복하면 <strong>연료–탑재하중 곡선</strong>(payload–range diagram)이 나온다. 탑재가 290킬로그램이면 연료는 110킬로그램로 묶여 717킬로미터. 탑재를 220킬로그램으로 줄이면 연료통을 가득 채워 1,367킬로미터까지 간다. 탑재를 더 줄여도 연료는 180킬로그램(연료통 상한)을 넘을 수 없으니 거리는 조금씩만 늘어 <strong>빈 기체로 1,496킬로미터</strong>에서 끝난다. 4인승 경비행기가 “<strong>4명을 태우면 연료를 반만, 연료를 가득 채우면 2~3명</strong>”이라는 현장의 말을 그대로 계산으로 보여 준다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch04-fig5-payload-range.png" width="1577" height="975" loading="lazy" decoding="async" alt="경비행기 연료–탑재하중 그래프. 가로축 항속거리 0~1650 km, 세로축 탑재하중 0~300 kg. 탑재 290 kg에 717 km인 점에서 시작해 탑재 220 kg·1,367 km까지 완만히 내려가고, 거기서 1,496 km·탑재 0 kg까지 가파르게 떨어진다. 4인 290 kg에서 717 km, 연료통 가득 180 kg에서 1,367 km, 페리 1,496 km가 표시되어 있다.">
+          <figcaption>그림 4-7. 경비행기 연료–탑재하중 곡선. 4인(290 kg)을 태우면 MTOW 1,100 kg 때문에 연료가 110 kg로 묶여 717 km, 탑재를 220 kg까지 줄이면 연료통을 가득 채워 1,367 km다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-3. 연료–탑재하중 스윕 (OEW 700 kg, MTOW 1,100 kg, 연료통 180 kg — <code>design_ga_aircraft_sweep.csv</code>)</caption>
+            <thead>
+              <tr><th>탑재하중 [kg]</th><th>연료 [kg]</th><th>평균 질량 [kg]</th><th>L/D</th><th>항속거리 [km]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>290 (4인)</strong></td><td><strong>110</strong></td><td><strong>1,060</strong></td><td><strong>9.67</strong></td><td><strong>717</strong></td></tr>
+              <tr><td>280</td><td>120</td><td>1,050</td><td>9.64</td><td>809</td></tr>
+              <tr><td>260</td><td>140</td><td>1,030</td><td>9.59</td><td>993</td></tr>
+              <tr><td>240</td><td>160</td><td>1,010</td><td>9.54</td><td>1,179</td></tr>
+              <tr><td><strong>220</strong></td><td><strong>180</strong></td><td><strong>990</strong></td><td><strong>9.48</strong></td><td><strong>1,367</strong></td></tr>
+              <tr><td>100</td><td>180</td><td>880</td><td>8.75</td><td>1,439</td></tr>
+              <tr><td>0 (페리)</td><td>180</td><td>790</td><td>8.05</td><td>1,496</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>비교 삼아 다른 4인승 경비행기 한 대를 보자. 파이퍼 PA-28 체로키 워리어(Piper PA-28-151 Cherokee Warrior)는 같은 등급의 저익(低翼) 경비행기로, 150마력에 4인승 — 이 장의 설계와 거의 같은 질량·속도 무대다. 날개를 어디에 다느냐(고익·저익), 착륙장치를 어떻게 접느냐에 따라 질량 예산과 항력이 조금씩 달라지지만, 매칭 차트의 축과 V-n 선도의 선은 같은 자리에 있다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch04-photo3-piper.jpg" width="2000" height="1009" loading="lazy" decoding="async" alt="활주로를 굴러가는 흰색에 파란 줄무늬가 있는 저익 4인승 경비행기 사진. 날개가 동체 아래에 달려 있고 고정식 앞바퀴가 보인다.">
+          <figcaption>그림 4-8. 파이퍼 PA-28-151 체로키 워리어(Piper PA-28-151 Cherokee Warrior) — 같은 4인승·150마력 등급의 저익 경비행기. 고익 세스나 172와 견주는 단골 비교 대상이다.</figcaption>
+          <span class="credit">사진: Roland Balik, <a href="https://commons.wikimedia.org/wiki/File:Piper_PA-28-151_Cherokee_Warrior_N405DS_at_Delaware_Airpark.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch04-photo4-bristol.jpg" width="2000" height="1494" loading="lazy" decoding="async" alt="잔디밭이 있는 공항 활주로에서 이륙해 오르는 흰색 세스나 172S 경비행기 사진. 세 바퀴가 보이고 등 쪽에 주황색 표식이 있다.">
+          <figcaption>그림 4-9. 세스나 172S 스카이호크(Cessna 172S Skyhawk)가 활주로를 떠오르는 순간. 삼륜식 고정 착륙장치와 180마력 프로펠러 — 이 장의 설계점이 실제로 날아다니는 모습이다.</figcaption>
+          <span class="credit">사진: Adrian Pingstone, <a href="https://commons.wikimedia.org/wiki/File:Cessna_172S_Skyhawk_at_Bristol_Airport_(England)_23Aug2014_arp.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec8">8. 다운로드 — 계산 스크립트와 결과 CSV</h2>
+        <p>이 장의 모든 숫자와 그림은 아래 세 파일에서 나왔다. 표준 라이브러리만 쓰므로 <code>python3 design_ga_aircraft.py</code> 한 줄이면 CSV 두 개를 다시 쓰고 설계점·제약 선도·속도 스윕·연료–탑재하중을 출력한다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">design_ga_aircraft.py — 4인승 경비행기 설계 전체</span>
+            <span class="dl-card__d">ISA 대기, 날개 기하(S·AR·MAC), 항력 극선, 2장과 같은 간이 프로펠러 지도(정지 추력·운전점 J·효율), 순항 필요 동력, 브레게 항속거리, 이륙 지상활주 수치 적분과 50 ft 거리, 최대 상승률, 매칭 차트 제약선(W/S·W/P), 속도 스윕, 연료–탑재하중 스윕, V-n 곡선. 머리말 docstring에 식·단위·한계를 적었다.</span>
+            <span class="dl-card__meta">design_ga_aircraft.py · 23,612 B<br>sha256 c2d9600b…648227</span>
+            <a class="dl-btn" href="assets/downloads/design_ga_aircraft.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">설계표 CSV · 37행</span>
+            <span class="dl-card__t">design_ga_aircraft.csv — 설계 한 묶음(대표점)</span>
+            <span class="dl-card__d">MTOW·OEW·날개 치수·W/S·W/P·순항 C_L·C_D·L/D·필요 동력·정지 추력·실속속도·상승률·이륙 거리·V-n 한계점·항속거리.</span>
+            <span class="dl-card__meta">design_ga_aircraft.csv · 1,930 B<br>sha256 b3c6e656…ada935</span>
+            <a class="dl-btn" href="assets/downloads/design_ga_aircraft.csv" download>설계표 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 CSV · 253행</span>
+            <span class="dl-card__t">design_ga_aircraft_sweep.csv — 제약·속도·상승·탑재·V-n</span>
+            <span class="dl-card__d">group 열: constraint(제약 선도, 21행) / speed(순항 35~85 m/s, 21행) / climb(해면 상승률, 43행) / payload(탑재 0~290 kg, 30행) / vn(실속·돌풍 곡선, 138행).</span>
+            <span class="dl-card__meta">design_ga_aircraft_sweep.csv · 13,025 B<br>sha256 feb6c8fe…ce5c31</span>
+            <a class="dl-btn" href="assets/downloads/design_ga_aircraft_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">같은 폴더의 <a href="assets/downloads/design_ga_aircraft.py">원본 스크립트</a>를 텍스트 편집기로 열면 머리말에 각 식과 단위가 적혀 있다. 실행: <code>python3 design_ga_aircraft.py</code>. 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>의 카드 I2-4에 있다.</p>
+
+        <h2 id="sec9">9. 정리 — 1,100 kg의 네 사람이 매칭 차트와 울타리를 만든다</h2>
+        <p>이 장의 4인승 경비행기는 <strong>날개하중 662.6 N/m², 추력 일률 80.4 N/kW</strong>에서 순항 115 kt에 96.3 kW(72 %), 항력 1,087 N, 양항비 9.82를 냈다. 이륙 465미터, 상승 3.42 m/s, 실속 26.9 m/s. 그리고 4인을 태우면 연료가 110킬로그램로 묶여 717킬로미터 — <strong>연료–탑재하중 곡선이 “4명 아니면 연료를 가득”이라는 현장의 말을 계산으로 보여 줬다</strong>.</p>
+        <p>다음 장은 같은 저울을 70배 무거운 기체에 올린다. <strong>5장 아음속 여객기</strong>는 78톤의 쌍발기로, 마하 0.78에서 양항비 18을 내는 후퇴 날개와 고바이패스 터보팬, 그리고 180석을 태우고 4,000킬로미터를 넘는 payload–range를 다룬다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>design_ga_aircraft.py</code>에서 <code>CD0</code>를 0.031에서 0.026으로 낮추면 순항 필요 동력과 항속거리가 어떻게 바뀌는지 보기(힌트: 항력계수의 영양력 몫이 L/D와 브레게 식에 그대로 들어간다). ② <code>P_MAX</code>를 119 kW(160 hp)로 줄이면 매칭 차트에서 설계점이 어느 곡선을 넘는지 확인하기. ③ <code>CL_MAX_LD</code>를 1.90에서 1.70으로 낮추면 실속 상한 W/S가 670에서 얼마로 내려가는지 계산하기. ④ 표 4-3에서 탑재 290 kg과 220 kg의 연료·거리를 견주어, “4명 아니면 연료를 가득”이 몇 킬로미터의 차이인지 말해 보기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak" rel="noopener">FAA, <em>Pilot's Handbook of Aeronautical Knowledge</em></a> · <a href="https://ntrs.nasa.gov/citations/19930082005" rel="noopener">D. P. Raymer, <em>Aircraft Design: A Conceptual Approach</em>, AIAA</a> · <a href="https://www.iso.org/standard/7472.html" rel="noopener">ISO 2533:1975, Standard Atmosphere</a> · <a href="p17-ch02.html">17편 2장. RC 비행기와 소형 고정익 UAV — 익형·프로펠러·배터리의 삼각 맞춤</a> · <a href="p17-ch03.html">17편 3장. 멀티로터 드론 — 모멘텀 이론·디스크 하중·배터리 무게 역설</a> · <a href="p4-ch01.html">5편 1장. 날개는 어떻게 하늘을 붙드는가</a> · <a href="p5-ch02.html">6편 2장. 영불해협을 건너는 상금 1,000파운드 — 복엽기에서 단엽기로</a> · <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p17-ch03.html">
+          <span class="k">이전 글</span>
+          <span class="t">17편 3장. 멀티로터 드론 — 모멘텀 이론·디스크 하중·배터리 무게 역설</span>
+        </a>
+        <a class="next" href="p17-ch05.html">
+          <span class="k">다음 글</span>
+          <span class="t">17편 5장. 아음속 여객기 — A320/737급 쌍발기·후퇴 날개·payload–range</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#p17-outline">17편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223f"></script>
+</body>
+</html>
