@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>17편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="가스터빈 환형 연소기(25 kg/s, 700→1,700 K, f 0.0283·φ 0.419, 공기 배분 30·25·27·18 %, 구역 φ 1.40·0.76·0.51·0.42, 14.3 L·체류 2.63 ms·2,106 MW/m³, 희석 제트 88 m/s·128개, 막냉각 η 0.60·630 kW/m², 이중벽 1,000 K, PF 0.20)와 스크램제트 연소기(M 6·25 km, M 2.5·126.5 kPa·1,408 m/s·3.14 kg/s, 체류 0.71 ms, 캐비티 L/D 8·22°, Da 14.2·3.6·1.4, 레일리 879 K·폐색 φ 0.35→0.83, 격리부 6.0, JP-7·메탄·수소 열침전 3.21·7.4·11.6 MJ/kg) — design_combustor.py·CSV 다운로드와 도해 4장·그래프 7장·사진 5장·표 3개, 부록 2 I2-8.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p17-ch08.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="17편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지">
+<meta property="og:description" content="가스터빈 체류 2.63 ms·2,106 MW/m³·PF 0.20·막냉각 0.60, 스크램제트 0.71 ms·캐비티 22°·Da 1.4~14.2·격리부 6.0·JP-7 열침전은 0.42 MW에 모자란다.">
+<meta property="og:url" content="https://sangwookjin.github.io/p17-ch08.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p17-ch08-fig1-gt-combustor.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="17편 · 항공기·드론·로켓 설계 실전 예제">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "17편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지",
+  "description": "가스터빈 체류 2.63 ms·2,106 MW/m³·PF 0.20·막냉각 0.60, 스크램제트 0.71 ms·캐비티 22°·Da 1.4~14.2·격리부 6.0·JP-7 열침전은 0.42 MW에 모자란다.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p17-ch08.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p17-ch08.html",
+  "image": "https://sangwookjin.github.io/assets/img/p17-ch08-fig1-gt-combustor.png",
+  "articleSection": "17편 · 항공기·드론·로켓 설계 실전 예제",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p17-outline">17편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">17편 · 항공기·드론·로켓 설계 실전 예제 · 8장</p>
+        <span class="chip">17편 · 8장</span>
+        <h1>연소기 설계 — <span style="white-space:nowrap">가스터빈 라이너·스월러·냉각부터</span><span style="white-space:nowrap"> 스크램제트 캐비티·스트럿까지</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 26분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">흡입구가 공기를 압축해 넘겼다. 이제 그 공기에 연료를 섞어 태운다. 이 장은 두 무대를 나란히 세운다. <strong>700켈빈의 공기에 43메가줄 연료를 뿌려 1,700켈빈으로 올리고, 2.63밀리초 안에 섞고 태우고 식히는 가스터빈 환형 연소기</strong>, 그리고 <strong>마하 2.5의 초음속 공기를 0.71밀리초 만에 통과시키며 3,000켈빈의 벽을 연료로 식히는 스크램제트 연소기</strong>다. 스월러·패턴 팩터·막냉각에서 인젝터·캐비티·격리부 충격파열·재생냉각 채널까지 계산한다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 임무에서 출발한다 — 700 K를 1,700 K로, 30메가와트</h2>
+        <p>설계 문장은 이렇다. “<strong>이륙 중인 120킬로뉴턴급 터보팬 코어에서, 압축기 출구 공기 25킬로그램 매 초를 받아 터빈 입구 평균 온도를 1,700켈빈으로 맞춘다.</strong>” 공기는 700켈빈·2.4메가파스칼(압력비 25)이고, 연료는 제트유(Jet A-1, 저위발열량 43.0메가줄 매 킬로그램)다. 연료–공기비는 <strong>0.0283</strong>(당량비 φ 0.419), 연료 유량 <strong>0.708킬로그램 매 초</strong>, 열방출은 <strong>30.1메가와트</strong>다.</p>
+        <p>연소기가 풀어야 할 문제는 다섯이다. ① <strong>불을 붙이고 붙잡기</strong>(주연소실의 재순환 영역과 스월러), ② <strong>섞기</strong>(희석 공기로 온도를 고르게 — 패턴 팩터), ③ <strong>빨리</strong>(체류시간 2.63밀리초), ④ <strong>벽을 살리기</strong>(라이너 냉각 — 막냉각·이중벽), ⑤ <strong>압력을 덜 잃기</strong>(전체 압력 손실 4퍼센트). 다섯은 서로 당긴다 — 빨리 태우려면 부피가 작아야 하고, 작으면 벽이 뜨겁고, 식히려면 공기를 빼앗아야 한다.</p>
+
+        <h2 id="sec2">2. 가스터빈 환형 연소기 — 주연소실에는 공기의 30 %만</h2>
+        <p>전체 당량비는 0.42 — 아주 묽다. 이 묽은 공기에 연료를 바로 뿌리면 불이 붙지 않는다. 그래서 공기를 <strong>네 갈래</strong>로 나눈다. <strong>주연소실 30 %</strong>(스월러로 소용돌이를 주어 들어오는 공기에 안쪽으로 되돌아오는 재순환 영역을 만든다) — 이 안에서만 국부 당량비가 <strong>φ 1.40</strong>으로 농후해 불꽃이 안정된다. <strong>2차 공기 25 %</strong>로 누적 φ를 0.76으로 낮추며 남은 연소를 마치고, <strong>희석 공기 27 %</strong>로 φ 0.51까지 묽혀 출구 온도를 1,700켈빈으로 맞추고, <strong>냉각 공기 18 %</strong>(φ 0.42)로 라이너 벽을 덮는다.</p>
+        <p>환형(annular) 연소실은 압축기 축 둘레를 고리 모양으로 한 바퀴 감는다. 평균지름 0.46미터, 라이너 높이 0.055미터, 길이 0.18미터로 잡으면 기준 단면적은 0.0795제곱미터, 부피는 <strong>14.3리터</strong>다. 압축기 출구 밀도 11.94킬로그램 매 세제곱미터로 기준 속도는 <strong>26.3미터 매 초</strong> — 연소실 안을 흐르는 공기가 그리 빠르지 않다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch08-photo1-jt9d.jpg" width="2000" height="1368" loading="lazy" decoding="async" alt="제트엔진을 세로로 잘라 연소실을 드러낸 사진. 안쪽 라이너와 바깥 라이너 사이 고리 모양 연소실이 붉은 테두리로 보강되어 있고, 왼쪽에서 공기가 들어와 오른쪽으로 나간다.">
+          <figcaption>그림 8-1. 프랫 앤 휘트니 JT9D 터보팬의 환형 연소실 절개 사진(공기는 왼쪽→오른쪽). 라이너 안쪽에 불꽃이 서고, 바깥 케이싱과 라이너 사이를 냉각 공기가 흐른다. 이 장의 계산(평균지름 0.46 m·길이 0.18 m)이 이 모양이다.</figcaption>
+          <span class="credit">사진: Olivier Cleynen, <a href="https://commons.wikimedia.org/wiki/File:Cannular_combustor_on_a_Pratt_%26_Whitney_JT9D_turbofan.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch08-fig1-gt-combustor.png" width="1600" height="900" loading="lazy" decoding="async" alt="가스터빈 환형 연소기 단면 도해. 왼쪽 압축기 출구에서 공기가 디퓨저를 지나 돔의 스월러로 들어가고, 주연소실의 재순환 영역 두 개(점선 타원)에 불꽃이 서며, 위아래 라이너의 2차 공기 구멍, 희석공 제트, 막냉각 화살표를 지나 오른쪽 터빈 안내깃으로 나간다. 오른쪽에 설계값 카드, 아래에 1~8번 범례.">
+          <figcaption>그림 8-2. 가스터빈 환형 연소기 단면(공기는 왼쪽→오른쪽). ① 압축기 출구 공기 700 K·2.4 MPa ② 디퓨저 ③ 연료 노즐·스월러 ④ 주연소실 재순환 영역(φ 1.40) ⑤ 2차 공기(φ 0.76) ⑥ 희석공(φ 0.51) ⑦ 라이너 막냉각(공기 18 %) ⑧ 터빈 입구(1,700 K).</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch08-fig2-gt-zones.png" width="1911" height="884" loading="lazy" decoding="async" alt="왼쪽 그래프는 공기 배분 막대(주연소 30%, 2차 25%, 희석 27%, 냉각 18%), 오른쪽은 누적 공기 분율에 따른 국부 당량비가 1.40에서 0.76, 0.51, 0.42로 내려가는 꺾은선 그래프이며 화학양론 φ 1.0 선을 지난다.">
+          <figcaption>그림 8-3. 공기 배분과 국부 당량비 — 주연소실에 공기의 30 %만 들어가 φ 1.40(농후)이 되고, 누적 공기가 늘수록 0.76 → 0.51 → 0.42로 묽어진다. 전체 φ는 0.419다.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 체류시간 2.63 ms, 열방출 밀도 2,106 MW/m³</h2>
+        <p>연소실의 부피는 “얼마나 오래 머무는가”로 정한다. 출구 밀도(1,700켈빈·2.3메가파스칼에서 4.7킬로그램 매 세제곱미터)로 부피 유량을 계산하면 체류시간은 <strong>2.63밀리초</strong> — 항공기 연소기에서 흔히 보는 1.5~3밀리초의 한가운데다. 이 14.3리터에서 30.1메가와트를 내므로 열방출 밀도는 <strong>2,106메가와트 매 세제곱미터</strong>, 압력 1기압당으로 환산하면 <strong>88.9메가와트 매 (세제곱미터·기압)</strong>이다. 가정용 보일러와는 차원이 다른, “작은 방에 대형 발전소를 넣은” 숫자다.</p>
+        <p>압력 손실은 전체 4퍼센트(96킬로파스칼)다. 기준 속도 26.3미터의 동압(4.1킬로파스칼)과 견주면 손실 계수 23.2 — 구멍과 냉각 틈을 지나는 공기 저항의 합이다. 4퍼센트를 넘기면 터빈이 낼 일이 그만큼 줄고, 2퍼센트 아래로 줄이면 희석·냉각이 약해져 라이너와 패턴 팩터가 나빠진다.</p>
+
+        <h2 id="sec4">4. 희석 제트와 패턴 팩터 — 평균이 아니라 최댓값이 터빈을 태운다</h2>
+        <p>연소기 출구에는 <strong>패턴 팩터</strong>(PF, pattern factor)라는 잣대가 있다. <strong>(출구 최고 온도 − 평균 온도) ÷ (평균 온도 − 압축기 출구 온도)</strong>다. 평균 1,700켈빈이어도 국부가 1,900켈빈이면 PF 0.20 — 터빈 노즐 한 귀퉁이가 200켈빈 더 뜨겁다는 뜻이고, 그 한 곳이 수명을 정한다. 설계 목표를 0.20으로 두면, 주연소실의 뜨거운 줄기(T_burn 2,250켈빈 가정)를 희석·혼합이 <strong>η_mix 0.64</strong>까지 섞어야 한다.</p>
+        <p>희석 공기는 라이너 구멍으로 분사된다. 라이너 차압을 3퍼센트(72킬로파스칼)로 두면 지름 8밀리미터 구멍에서 제트는 <strong>88미터 매 초</strong>, 필요한 구멍은 <strong>128개</strong>다. 제트와 주류의 운동량비 J는 <strong>4.2</strong>, 침투 깊이를 구멍 지름의 √J배(약 16밀리미터)로 어림하면 덕트 높이 55밀리미터의 30퍼센트 — “높이의 1/3~1/2을 뚫는다”는 희석 설계 관행에 맞다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch08-fig3-cooling-pattern.png" width="2143" height="887" loading="lazy" decoding="async" alt="왼쪽 그래프는 허용 벽 온도 800~1700 K에 따른 필요한 막냉각 효율(파랑 직선)과 벽 열유속(주황 파선), 벽 1100 K에서 효율 0.60이 표시되어 있다. 오른쪽 그래프는 혼합 품질에 따른 패턴 팩터(초록)로, PF 0.20이 η 0.64에서 만난다.">
+          <figcaption>그림 8-4. 필요한 막냉각 효율과 패턴 팩터. 왼쪽 — 벽을 1,100 K로 지키려면 막냉각 효율 0.60(벽 열유속 630 kW/m²). 오른쪽 — 패턴 팩터 0.20을 지키려면 혼합 품질 η_mix 0.64가 필요하다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch08-photo2-cfm56.jpg" width="2000" height="1500" loading="lazy" decoding="async" alt="정비를 위해 꺼낸 환형 연소실 사진. 금속 라이너 고리 표면에 작은 냉각 구멍들이 촘촘히 나 있고 연소로 인한 갈색 자국이 묻어 있다.">
+          <figcaption>그림 8-5. CFM56-3 엔진의 환형 연소실(정비 중 분리). 라이너 표면의 촘촘한 구멍이 2차·희석 공기와 막냉각 공기를 보내는 자리다. 1,700 K의 가스를 1,100 K 금속 벽으로 견디는 것이 이 구멍들의 일이다.</figcaption>
+          <span class="credit">사진: Nubifer, <a href="https://commons.wikimedia.org/wiki/File:CFM56_Annular_Combustion_Chamber.JPG" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec5">5. 라이너 냉각 — 막냉각과 이중벽</h2>
+        <p>라이너는 1,700켈빈 가스와 1,100켈빈 금속 한도 사이에서 산다. 한 번의 열유속은 대류 800와트 매 제곱미터·켈빈 ×(1,700−1,100)에 복사 150킬로와트를 더해 <strong>630킬로와트 매 제곱미터</strong>다. 이 벽을 지키는 두 방법이 <strong>막냉각</strong>과 <strong>이중벽(충돌 임핀지먼트 + 발한 effusion) 냉각</strong>이다.</p>
+        <p><strong>막냉각</strong>은 벽에 난 경사 구멍으로 냉각 공기(700켈빈)를 분사해 벽을 따라 얇은 막을 흘리는 것이다. 벽을 1,100켈빈으로 두려면 막냉각 효율 <strong>η 0.60</strong>이 필요하다. 그런데 냉각 공기 18퍼센트로 막의 온도 상승을 계산하면 0.18미터를 지나는 동안 <strong>5.7켈빈</strong>밖에 오르지 않는다 — 에너지 계산으로는 <strong>0.3퍼센트</strong>만 있어도 된다. 그런데도 18퍼센트를 쓰는 까닭은 <strong>“덮음”</strong>이다. 구멍에서 나온 공기가 벽을 끊김 없이 덮고, 압력이 충분해야 제트가 뜨지 않는다.</p>
+        <p><strong>이중벽</strong>은 한 겹을 더 둔다. 바깥 셸 구멍(충돌구멍)에서 분사된 공기가 안쪽 라이너 뒷면을 때려 열을 빼고, 내벽의 수백 개 작은 구멍(발한홀)으로 스며 나와 고른 막을 만든다. 냉각 효율을 <strong>0.70</strong>으로 가정하면 벽 온도는 <strong>1,000켈빈</strong> — 막냉각보다 100켈빈 낮다. 구멍이 작고 촘촘해 막이 끊기지 않는 것이 장점이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch08-fig4-cooling.png" width="1600" height="900" loading="lazy" decoding="async" alt="두 패널 냉각 도해. 왼쪽은 단일벽 막냉각: 벽에 난 경사 구멍으로 냉각 공기가 분사되어 연소 가스 쪽 벽 위에 파란 공기 막을 만든다. 오른쪽은 이중벽: 외측 셸의 충돌구멍 제트가 내벽 뒷면을 때리고, 내벽의 작은 발한 구멍으로 나온 공기가 고른 막을 만든다.">
+          <figcaption>그림 8-6. 라이너 냉각 두 가지 — 왼쪽: 단일벽 막냉각(구멍 경사 분사, 벽 1,100 K·효율 0.60). 오른쪽: 이중벽 충돌+발한 냉각(외측 셸 충돌구멍 → 내벽 발한홀, 효율 0.70·벽 1,000 K). 냉각 공기 18 % 중 에너지 한도는 0.3 %뿐 — 나머지는 “덮음”에 쓴다.</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 스크램제트 연소기로 — 마하 2.5의 공기를 0.71밀리초 만에</h2>
+        <p>무대를 바꾼다. 비행 마하 6, 고도 25킬로미터. 자유류 정온도 216.7켈빈, 정압 2.49킬로파스칼, 속도 1,770미터 매 초, 전온도 <strong>1,777켈빈</strong>이다. 흡입구가 전압력을 회복률 <strong>0.55</strong>로 압축해 넘긴다(7장 3단 램프 압축계 0.858보다 보수적으로 잡은 값 — 경계층·간섭·3차원 손실을 반영). 연소기(격리부) 입구 마하수 2.5를 설계점으로 잡으면 정온도 790켈빈, 정압 <strong>126.5킬로파스칼</strong>, 밀도 0.558킬로그램 매 세제곱미터, 속도 <strong>1,408미터 매 초</strong>다.</p>
+        <p>단면 0.10 × 0.04미터(0.004제곱미터)를 지나는 질량유량은 <strong>3.14킬로그램 매 초</strong>. 길이 1.0미터 연소기를 지나는 시간은 <strong>0.71밀리초</strong> — 가스터빈(2.63밀리초)의 4분의 1이 안 된다. 이 짧은 시간 안에 연료를 섞고, 증발·분해시키고, 점화하고, 태워야 한다. 그래서 <strong>인젝터(분사기)</strong>와 <strong>캐비티(화염보유기)</strong>, 그리고 <strong>격리부</strong>가 주역이 된다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch08-fig5-scram-combustor.png" width="1600" height="900" loading="lazy" decoding="async" alt="스크램제트 연소기 단면 도해. 왼쪽 격리부 안에 빨간 지그재그 충격파열, 이어서 위벽 경사 인젝터, 가운데 스트럿, 아래벽 램프 인젝터, 아래벽에 수직 앞벽과 22도 경사 뒷벽의 사다리꼴 캐비티, 주황색 화염이 코어를 채우고 뒤쪽 발산부로 이어진다. 오른쪽에 설계값 카드와 아래 범례.">
+          <figcaption>그림 8-7. 스크램제트 연소기 단면(공기는 왼쪽→오른쪽). ① 격리부 충격파열(0.45 m) ② 벽면 경사 인젝터 ③ 스트럿 인젝터 ④ 램프 인젝터 ⑤ 비대칭 사다리꼴 캐비티(앞벽 수직·뒷벽 22°·L/D 8) ⑥ 연소실(초음속, 체류 0.71 ms) ⑦ 발산부(면적비 1.5) ⑧ 노즐로.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch08-photo3-x51.jpg" width="1339" height="2000" loading="lazy" decoding="async" alt="시험 설비 안에서 파란 불꽃을 내뿜는 길쭉한 스크램제트 모델이 지지대 위에 놓인 세로 사진. 뒤쪽에 원형 덕트가 보인다.">
+          <figcaption>그림 8-8. X-51A 웨이브라이더의 SJX61-2 스크램제트 지상 시험(마하 5 조건 모사, NASA 랭글리). 4편 11장에서 JP-7 열수지와 벽면 열전달을 1차원으로 추정했던 그 엔진이다. 2013년 마지막 비행에서 마하 5.1로 210초를 달렸다.</figcaption>
+          <span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:X-51A_Makes_Longest_Scramjet_Flight.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec7">7. 인젝터·캐비티·스트럿 — 0.71밀리초에 불을 붙잡는다</h2>
+        <p>연료를 넣는 방법은 여럿이다. <strong>벽면 인젝터</strong>(위벽·아래벽 구멍에서 수직 또는 30도 경사로 분사)는 간단하지만 경계층과 섞이는 데 시간이 걸린다. <strong>스트럿(strut)</strong>은 유로 한가운데 세우는 날개 모양 기둥으로, 뒤쪽에서 연료를 분사해 코어까지 빠르게 섞는다 — 대신 앞전에 충격파와 열부하가 몰린다. <strong>램프 인젝터</strong>는 벽의 작은 경사 턱으로 소용돌이(와류)를 만들어 혼합을 돕는다.</p>
+        <p>불을 붙잡는 장치는 <strong>캐비티(cavity)</strong>다. 벽에 “비대칭 사다리꼴” 홈을 파는데, <strong>앞벽은 수직(90도), 뒷벽은 22도 경사</strong>다. 수직 앞벽이 주류를 막아 안으로 들어오는 공기로 소용돌이(재순환 영역)를 만들고, 경사 뒷벽이 충격파 손실을 줄이며 주류와 매끄럽게 합류시킨다. 깊이 0.015미터, 길이 0.12미터(L/D 8)로 잡으면 재순환 체류시간은 <strong>약 0.21밀리초</strong>(L_c ÷ 0.4u 가정) — 연소실을 지나는 동안 화염이 한 번 더 머무는 자리다.</p>
+        <p>화학 반응의 속도는 <strong>다므쾰러 수</strong>(Da, Damköhler number — 체류시간 ÷ 화학 반응시간)로 잰다. 대표 화학시간을 수소 0.05밀리초, 메탄 0.20밀리초, JP-7 0.50밀리초로 두면 마하 2.5·길이 1.0미터에서 <strong>Da는 수소 14.2, 메탄 3.6, JP-7 1.4</strong>다. 수소는 여유가 있지만 탄화수소는 Da가 1 언저리 — “불이 붙는 시간과 머무는 시간이 거의 같다”는 뜻이고, 그래서 캐비티와 스트럿이 필수다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch08-fig6-rayleigh.png" width="1621" height="945" loading="lazy" decoding="async" alt="연소기 입구 마하수 0.1~4에 따른 레일리 흐름 T0/T0*(파랑)와 T0*/T0(주황 파선) 그래프. 마하 2.5에서 T0/T0* 0.669, T0*/T0 1.495로 최대 열부가 상승 879 K가 표시되어 있다.">
+          <figcaption>그림 8-9. 레일리 흐름 — 등단면 연소실에서 마하 2.5의 공기는 열 879 K(T0/T0* 0.669 → T0*/T0 1.495)만 더 받으면 목(마하 1)이 된다. 이 한계가 “열적 폐색”이다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch08-fig7-choke.png" width="1966" height="942" loading="lazy" decoding="async" alt="왼쪽 그래프는 연소기 입구 마하수 1.5~4.5에서 등단면 레일리 열적 폐색 당량비(JP-7, CH4, H2)를 보여 주고, 마하 2.5에서 발산 덕트(면적비 1.5)의 폐색 당량비 세 점(H2 0.83, CH4 1.04, JP-7 1.02)이 표시되어 있다. 오른쪽 그래프는 발산 연소기 안의 마하수(φ 0.5)가 2.5에서 1.5~1.8로 내려가는 모습.">
+          <figcaption>그림 8-10. 열적 폐색 당량비(왼쪽)와 발산 연소기 안의 마하수(오른쪽). 등단면이면 마하 2.5에서 φ 0.35(수소)가 한계 — 발산 덕트(면적비 1.5)가 한계를 φ 0.83으로 올린다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch08-fig8-residence.png" width="1914" height="887" loading="lazy" decoding="async" alt="왼쪽 그래프는 연소기 길이에 따른 체류시간(파랑, 1.0 m에서 0.71 ms). 오른쪽은 길이에 따른 다므쾰러 수(로그)로 수소 14, 메탄 3.6, JP-7 1.4가 길이 1.0 m에서 표시되어 있고 Da 1 수평선이 있다.">
+          <figcaption>그림 8-11. 체류시간(왼쪽)과 다므쾰러 수(오른쪽). 길이 1.0 m에서 체류 0.71 ms, Da는 수소 14.2·메탄 3.6·JP-7 1.4 — 탄화수소는 캐비티가 있어야 불이 붙는다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch08-fig9-cavity-channel.png" width="1600" height="900" loading="lazy" decoding="async" alt="왼쪽은 비대칭 사다리꼴 캐비티 확대 도해: 수직 앞벽과 22도 경사 뒷벽, 깊이 0.015 m, 길이 0.12 m, 내부 재순환 화살표와 화염. 오른쪽은 재생냉각 채널 단면: 뜨거운 가스 아래 벽 속 2 mm 정사각 채널 네 개를 연료가 왼쪽(배기 반대 방향)으로 흐른다.">
+          <figcaption>그림 8-12. 캐비티 확대(왼쪽 — 수직 앞벽·22° 경사 뒷벽·L/D 8, 재순환 체류 0.21 ms)와 재생냉각 채널(오른쪽 — 2 mm × 2 mm 66개, 연료는 배기와 반대 방향 ←). 수소 채널: v 44.8 m/s, Re 20,452, h 7,003 W/(m²·K), ΔT 151 K, Δp 49 kPa.</figcaption>
+        </figure>
+
+        <h2 id="sec8">8. 열적 폐색 vs 격리부 충격파열 마진 — 배압을 누가 견디나</h2>
+        <p>초음속 연소에는 치명적인 한계가 있다. <strong>열적 폐색</strong>(thermal choking)이다. 등단면 덕트에 열을 더하면 레일리 흐름을 따라 마하수가 1을 향해 내려가고, 어느 순간 목이 되어 그 이상 열을 받지 못한다. 마하 2.5에서 최대 열부가는 <strong>879켈빈</strong>이다. 수소로는 φ 0.35, 메탄 0.42, JP-7 0.41이 등단면 폐색 한계다. 해법은 덕트를 <strong>발산</strong>시키는 것 — 면적비 1.5로 넓히면 한계가 수소 <strong>φ 0.83</strong>, 메탄 1.04, JP-7 1.02로 올라간다(수소 φ 0.5 설계는 발산 연소기를 마하 1.47로 빠져나가고, 출구 정온도 3,020켈빈·정압비 1.79 — 해리를 무시한 값이라 실제보다 높다).</p>
+        <p>그리고 연소기가 내뱉는 압력(배압)은 거꾸로 흡입구로 밀려 올라간다. 이 배압을 견디는 완충 장치가 <strong>격리부</strong>(isolator)다. 격리부 안에 <strong>충격파열</strong>(shock train — 사선 충격파가 교대로 서는 열)이 서서 압력을 올리며, 그 길이는 월트럽–빌리그(Waltrup–Billig) 상관식으로 어림한다. 높이 0.04미터, 입구 운동량 두께 1밀리미터(레이놀즈 수 21,862)일 때 길이 0.45미터의 격리부는 <strong>압력상승비 6.0</strong>까지 견딘다. 수소 φ 0.5 연소기의 정압비 1.79는 충격파열 길이 <strong>0.19미터</strong> — 0.45미터 격리부에 여유가 두 배 이상 있다. 만약 배압이 6.0을 넘으면 충격파열이 격리부를 뚫고 흡입구 밖으로 밀려 나간다 — <strong>언스타트(unstart)</strong>다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch08-fig11-isolator.png" width="1561" height="931" loading="lazy" decoding="async" alt="충격파열 압력상승비 1~6.5에 따른 월트럽–빌리그 충격파열 길이를 그린 그래프. 길이 0.45 m 수평 파선과 압력상승비 6.0 수직 점선이 만나는 점이 표시되고, 정압비 1.79에서 길이 0.19 m인 점도 표시되어 있다.">
+          <figcaption>그림 8-13. 격리부 충격파열 — 압력상승비에 따른 월트럽–빌리그 길이(마하 2.5, H 0.04 m, θ 1 mm). 격리부 0.45 m가 감당하는 최대 압력상승비는 6.0이고, 수소 φ 0.5 연소기(정압비 1.79)는 0.19 m로 여유가 있다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch08-photo4-sjx61.jpg" width="803" height="535" loading="lazy" decoding="async" alt="시험대 위의 스크램제트 엔진 모델에서 밝은 푸른 불꽃과 배기가 뿜어져 나오는 사진.">
+          <figcaption>그림 8-14. 프랫 앤 휘트니 로켓다인 SJX61 스크램제트 엔진 시험 — JP-7로 연소를 옮겨 붙이는 순간. 4편 11장에서 다룬 “JP-7이 벽을 식히고 불로 돌아오는” 재생냉각 순환이 이 엔진 안에서 일어난다.</figcaption>
+          <span class="credit">사진: Maj Gen Curt Bedke, U.S. Air Force, <a href="https://commons.wikimedia.org/wiki/File:SJX61_1EngineTest20070221_TransitionToJP7.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec9">9. 재생냉각 채널과 연료 열침전 — JP-7 vs 메탄 vs 수소</h2>
+        <p>극초음속 연소기 벽은 1,500~3,000켈빈의 가스에 탄다. 벽 뒤에 <strong>연료를 흘려 열을 빼앗는</strong> 것이 재생냉각(regenerative cooling)이다. 벽 열유속을 1.5메가와트 매 제곱미터, 젖은 면적(상·하·측벽) 0.28제곱미터로 잡으면 <strong>0.42메가와트</strong>를 연료가 감당해야 한다.</p>
+        <p>연료의 <strong>열침전</strong>(heat sink)은 세 가지가 다르다. <strong>JP-7</strong>는 700도·23바에서 물리 열침전 2.22 + 흡열 열분해 0.99로 <strong>3.21메가줄 매 킬로그램</strong>(4편 11장 값). <strong>메탄</strong>은 액체 111켈빈에서 900켈빈까지 현열·잠열에 열분해 4.7을 더해 <strong>7.4메가줄</strong>, <strong>수소</strong>는 20켈빈 액체에서 800켈빈 기체까지 <strong>11.6메가줄</strong>(비열 14.3킬로줄 매 킬로그램·켈빈 가정)이다. φ 0.5의 연료 유량(JP-7 0.107·메탄 0.091·수소 0.046킬로그램 매 초)으로 가용 냉각 동력을 계산하면 <strong>JP-7 0.34(모자람) · 메탄 0.67 · 수소 0.53메가와트</strong> — 열부하 0.42메가와트에 대한 배수는 0.82 · 1.61 · 1.27이다. <strong>JP-7은 이 열부하를 혼자 감당하지 못한다</strong> — X-51A가 마하 5.1·210초에서 멈춘 이유가 이 숫자에 있다.</p>
+        <p>수소로 채널을 설계해 보자. 2밀리미터 정사각 채널 66개, 8메가파스칼·500켈빈에서 유속 44.8미터 매 초, 레이놀즈 수 20,452 — 난류다. 누셀트 수 0.023 Re<sup>0.8</sup>Pr<sup>0.4</sup>로 열전달 계수는 <strong>7,003와트 매 제곱미터·켈빈</strong>, 채널 가열 열유속 1.06메가와트 매 제곱미터에서 벽–유체 온도차는 <strong>151켈빈</strong>, 길이 1.0미터의 압력손실은 <strong>49킬로파스칼</strong>이다. 채널을 2배로 키우면 ΔT는 오르고 Δp는 급감하고, 절반으로 줄이면 반대 — 이 저울이 재생냉각 설계의 전부다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch08-fig10-heatsink.png" width="2075" height="902" loading="lazy" decoding="async" alt="왼쪽 막대 그래프는 JP-7, CH4, H2의 열침전(3.2, 7.4, 11.6 MJ/kg)과 가용 냉각 동력(0.34, 0.67, 0.53 MW)을 보여 주고 0.42 MW 열부하 선이 있다. 오른쪽 그래프는 수소 채널 한 변 길이에 따른 벽–유체 온도차와 압력손실을 이중 축으로 그렸다.">
+          <figcaption>그림 8-15. 연료 열침전과 가용 냉각 동력(왼쪽 — 벽 열부하 0.42 MW 대비 JP-7 0.34는 모자라고 CH4 0.67·H2 0.53은 여유)과 수소 채널 크기 민감도(오른쪽 — 2 mm에서 ΔT 151 K·Δp 49 kPa, 1 mm면 Δp가 1,400 kPa로 치솟는다).</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch08-photo5-raptor.jpg" width="1125" height="2000" loading="lazy" decoding="async" alt="전시장에 세로로 놓인 메탄 로켓 엔진 사진. 위쪽의 배관과 터보펌프, 아래쪽의 큰 종 모양 노즐이 보인다.">
+          <figcaption>그림 8-16. 스페이스X 랩터(Raptor) 해면형 엔진 — 메탄(LOX/LCH4)을 쓰는 전유동 단계식 연소 엔진이다. 액체 메탄은 연료이자 “벽을 식히는 냉각수”로 노즐·연소실 채널을 돈다. 9장의 소형 발사체가 메탄을 고르는 까닭도 이 비추력과 열침전에 있다.</figcaption>
+          <span class="credit">사진: Brandon De Young, <a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_1.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-1. 가스터빈 환형 연소기 설계점 (이륙, 25 kg/s — <code>design_combustor.csv</code>)</caption>
+            <thead><tr><th>항목</th><th>값</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td>공기 · 연료</td><td><strong>25 kg/s · 0.708 kg/s</strong></td><td>f 0.0283 · φ 0.419 · 30.1 MW</td></tr>
+              <tr><td>압축기 출구 → 터빈 입구</td><td><strong>700 K·2.4 MPa → 1,700 K</strong></td><td>4 % 압력 손실(96 kPa)</td></tr>
+              <tr><td>공기 배분 (주·2차·희석·냉각)</td><td><strong>30 · 25 · 27 · 18 %</strong></td><td>구역 φ 1.40 · 0.76 · 0.51 · 0.42</td></tr>
+              <tr><td>부피 · 기준 속도</td><td><strong>14.3 L · 26.3 m/s</strong></td><td>평균지름 0.46·높이 0.055·길이 0.18 m</td></tr>
+              <tr><td>체류시간 · 열방출 밀도</td><td><strong>2.63 ms · 2,106 MW/m³</strong></td><td>88.9 MW/(m³·atm)</td></tr>
+              <tr><td>희석 제트</td><td><strong>88 m/s · 128개(8 mm)</strong></td><td>J 4.2 · 침투 16 mm (H 55 mm)</td></tr>
+              <tr><td>냉각 (막냉각)</td><td><strong>η 0.60 · q 630 kW/m²</strong></td><td>ΔT_f 5.7 K · 최소 분율 0.3 %</td></tr>
+              <tr><td>패턴 팩터</td><td><strong>PF 0.20 ← η_mix 0.64</strong></td><td>이중벽(η 0.70) 벽 1,000 K</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-2. 스크램제트 연소기 설계점 (마하 6·25 km, φ 0.5 — <code>design_combustor.csv</code>)</caption>
+            <thead><tr><th>항목</th><th>값</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td>자유류 → 격리부 입구</td><td><strong>M 6·1,777 K → M 2.5·790 K</strong></td><td>126.5 kPa · 1,408 m/s · 3.14 kg/s</td></tr>
+              <tr><td>연소기 (길이 1.0 m, 발산 1.5)</td><td><strong>체류 0.71 ms</strong></td><td>출구 M 1.47 · 정압비 1.79</td></tr>
+              <tr><td>레일리 한계 (등단면, M 2.5)</td><td><strong>T0*/T0 1.495 · ΔT 879 K</strong></td><td>폐색 φ: H2 0.35 · CH4 0.42 · JP-7 0.41</td></tr>
+              <tr><td>발산 폐색 φ (면적비 1.5)</td><td><strong>H2 0.83 · CH4 1.04 · JP-7 1.02</strong></td><td>수소 φ 0.5가 설계점</td></tr>
+              <tr><td>다므쾰러 수 Da (1.0 m)</td><td><strong>H2 14.2 · CH4 3.6 · JP-7 1.4</strong></td><td>τ_chem 0.05·0.20·0.50 ms</td></tr>
+              <tr><td>캐비티</td><td><strong>L/D 8 · 뒷벽 22°</strong></td><td>τ_cav 0.21 ms · 깊이 0.015 m</td></tr>
+              <tr><td>격리부 (0.45 m)</td><td><strong>r_max 6.0</strong></td><td>정압비 1.79 → 충격파열 0.19 m</td></tr>
+              <tr><td>벽 열부하 · 냉각</td><td><strong>0.42 MW (1.5 MW/m²)</strong></td><td>JP-7 0.34 · CH4 0.67 · H2 0.53 MW</td></tr>
+              <tr><td>수소 채널 (2 mm × 2 mm, 66개)</td><td><strong>h 7,003 · ΔT 151 K · Δp 49 kPa</strong></td><td>v 44.8 m/s · Re 20,452</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-3. 연료 3종 — 열침전·냉각 여유·다므쾰러 수 (스크램제트, 마하 6·φ 0.5)</caption>
+            <thead><tr><th>연료</th><th>저위발열량</th><th>열침전</th><th>φ 0.5 연료 유량</th><th>가용 냉각 (배수)</th><th>Da (1 m)</th><th>발산 폐색 φ</th></tr></thead>
+            <tbody>
+              <tr><td><strong>JP-7</strong></td><td>43.9 MJ/kg</td><td>3.21 MJ/kg</td><td>0.107 kg/s</td><td><strong>0.34 MW (0.82)</strong></td><td>1.4</td><td>1.02</td></tr>
+              <tr><td><strong>CH<sub>4</sub></strong></td><td>50.0 MJ/kg</td><td>7.4 MJ/kg</td><td>0.091 kg/s</td><td>0.67 MW (1.61)</td><td>3.6</td><td>1.04</td></tr>
+              <tr><td><strong>H<sub>2</sub></strong></td><td>120.0 MJ/kg</td><td>11.6 MJ/kg</td><td>0.046 kg/s</td><td>0.53 MW (1.27)</td><td>14.2</td><td>0.83</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>이 장의 모든 숫자와 그림은 아래 세 파일에서 나왔다. 표준 라이브러리만 쓰므로 <code>python3 design_combustor.py</code> 한 줄이면 CSV 두 개를 다시 쓰고 가스터빈·스크램제트 두 설계점을 출력한다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">design_combustor.py — 가스터빈·스크램제트 연소기 설계 전체</span>
+            <span class="dl-card__d">연료–공기비, 공기 배분·국부 당량비, 체적·체류시간·열방출 밀도, 희석 제트·패턴 팩터, 막냉각·이중벽, 레일리 흐름·준1차원 발산 연소기 적분(폐색 φ 탐색), 월트럽–빌리그 격리부, 열침전·채널 열전달. 머리말 docstring에 식·단위·한계를 적었다.</span>
+            <span class="dl-card__meta">design_combustor.py · 30,770 B<br>sha256 18bdc159…1ecd25</span>
+            <a class="dl-btn" href="assets/downloads/design_combustor.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">설계표 CSV · 83행</span>
+            <span class="dl-card__t">design_combustor.csv — 설계 한 묶음(두 무대)</span>
+            <span class="dl-card__d">가스터빈: f·φ·공기 배분·체적·체류시간·열방출·압력 손실·희석 제트·막냉각·패턴 팩터. 스크램제트: 격리부 입구·레일리 한계·폐색 φ·Da·캐비티·격리부 r_max·열침전·수소 채널.</span>
+            <span class="dl-card__meta">design_combustor.csv · 4,694 B · 83행<br>sha256 be09be1c…6e2fe7</span>
+            <a class="dl-btn" href="assets/downloads/design_combustor.csv" download>설계표 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 CSV · 671행</span>
+            <span class="dl-card__t">design_combustor_sweep.csv — 배분·냉각·레일리·폐색·격리부</span>
+            <span class="dl-card__d">group 열: gt_split(4) / pattern(21) / film(37) / rayleigh(79) / choke(39) / residence(19) / scram_x(402) / isolator(60) / heat_sink(3) / channel(7).</span>
+            <span class="dl-card__meta">design_combustor_sweep.csv · 39,436 B · 671행<br>sha256 402d88ac…86f1d7</span>
+            <a class="dl-btn" href="assets/downloads/design_combustor_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">같은 폴더의 <a href="assets/downloads/design_combustor.py">원본 스크립트</a>를 텍스트 편집기로 열면 머리말에 각 식과 단위가 적혀 있다. 실행: <code>python3 design_combustor.py</code>. 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>의 카드 I2-8에 있다.</p>
+
+        <h2 id="sec10">10. 정리 — 두 연소기의 같은 질문</h2>
+        <p>가스터빈 연소기는 <strong>2.63밀리초</strong>에 30메가와트를 묽은 공기 속에 넣고, 라이너를 1,000~1,100켈빈으로 지키며, 출구 온도를 PF 0.20 안에서 고르게 맞춘다. 스크램제트 연소기는 <strong>0.71밀리초</strong>에 수소 0.046킬로그램 매 초를 태우고, 0.21밀리초의 캐비티 재순환과 0.19미터의 충격파열로 불을 붙잡고 배압을 견딘다. 무대는 다르지만 질문은 하나 — <strong>“작은 시간과 뜨거운 벽 안에서, 불을 끄지 않고 공기를 고르게 넘기는 법.”</strong></p>
+        <p>다음 장은 연소기가 만든 뜨거운 가스를 우주까지 밀어 올린다. <strong>소형 우주발사체(9장)</strong> — 2단 액체 로켓으로 400킬로그램을 지구 저궤도 500킬로미터에 올린다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>design_combustor.py</code>에서 <code>GT["split"]["primary"]</code>를 0.30에서 0.26으로 줄이면 주연소실 φ가 1.40에서 얼마로 오르는지, 0.36으로 늘리면 얼마로 내려가는지 확인하기. ② <code>GT["T4"]</code>를 1,700에서 1,600으로 낮추면 연료 유량과 열방출이 각각 얼마나 줄지 계산하기. ③ <code>SC["AR_exit"]</code>를 1.0(등단면)으로 바꾸면 수소 φ_choke가 0.83에서 0.35로 떨어지는지 보기. ④ <code>FUELS["H2"]["h_sink"]</code>를 6.0으로 낮춰 “수소 열침전이 메탄 수준이면” 냉각 여유가 어떻게 되는지 보기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://openlibrary.org/search?q=Lefebvre+Gas+Turbine+Combustion" rel="noopener">A. H. Lefebvre &amp; D. R. Ballal, <em>Gas Turbine Combustion</em>, CRC Press</a> · <a href="https://doi.org/10.2514/3.50512" rel="noopener">P. J. Waltrup &amp; F. S. Billig, <em>Structure of Shock Waves in Cylindrical Ducts</em>, AIAA Journal, 1973</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8515821/" rel="noopener">S. Dinda et al., <em>Heat Management in Supersonic/Hypersonic Vehicles Using Endothermic Fuel</em>, ACS Omega, 2021</a> · <a href="https://www.nasa.gov/aeronautics/x-51a-waverider/" rel="noopener">NASA, X-51A Waverider</a> · <a href="p4-ch09.html">5편 9장. 터빈 없이 마하를 삼키다 — 램제트·스크램제트와 초음속 흡입구</a> · <a href="sup2-ch11.html">4편 11장. 연료가 벽을 식히고 불로 돌아오다 — X-51A 추정 1D 연소기 해석</a> · <a href="p17-ch07.html">17편 7장. 초음속·극초음속 흡입구 설계</a> · <a href="p17-ch09.html">17편 9장. 소형 우주발사체 설계</a> · <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p17-ch07.html">
+          <span class="k">이전 글</span>
+          <span class="t">17편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST</span>
+        </a>
+        <a class="next" href="p17-ch09.html">
+          <span class="k">다음 글</span>
+          <span class="t">17편 9장. 소형 우주발사체 — 2단 액체 로켓의 Δv 배분과 질량비</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#p17-outline">17편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223g"></script>
+</body>
+</html>

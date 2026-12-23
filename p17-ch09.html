@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>17편 9장. 소형 우주발사체 — 2단 액체 로켓의 Δv 배분과 질량비 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="LEO 500 km·탑재 400 kg 2단 액체 발사체를 설계한다 — 원궤도 7,617 m/s + 중력 1,256 + 항력 62 + 조향·진입 250 + 여유 116 = 총 Δv 9.30 km/s, 최적 배분 Δv₁ 3.56(RP-1)/3.68(CH4), GLOW 24.3 t vs 14.9 t(메탄 −39 %·탑재 분율 2.68 %), T/W 1.30·1단 150.5 s·2단 268.7 s·최대동압 32.8 kPa·호만 117+115, 구조계수·비추력 민감도 — design_small_launcher.py·CSV 다운로드와 도해 2장·그래프 5장·사진 5장·표 2개, 17편 완결, 18편 「자연이 먼저 푼 열·유체」 예고, 부록 2 I2-9.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p17-ch09.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="17편 9장. 소형 우주발사체 — 2단 액체 로켓의 Δv 배분과 질량비">
+<meta property="og:description" content="총 Δv 9.30 km/s(궤도 7,617·중력 1,256·항력 62·진입 250). RP-1 GLOW 24.3 t 대 메탄 14.9 t, 최적 Δv₁ 3.68 km/s, T/W 1.30, 1단 150.5 s. 17편 완결.">
+<meta property="og:url" content="https://sangwookjin.github.io/p17-ch09.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p17-ch09-fig1-launcher.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="17편 · 항공기·드론·로켓 설계 실전 예제">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "17편 9장. 소형 우주발사체 — 2단 액체 로켓의 Δv 배분과 질량비",
+  "description": "총 Δv 9.30 km/s(궤도 7,617·중력 1,256·항력 62·진입 250). RP-1 GLOW 24.3 t 대 메탄 14.9 t, 최적 Δv₁ 3.68 km/s, T/W 1.30, 1단 150.5 s. 17편 완결.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p17-ch09.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p17-ch09.html",
+  "image": "https://sangwookjin.github.io/assets/img/p17-ch09-fig1-launcher.png",
+  "articleSection": "17편 · 항공기·드론·로켓 설계 실전 예제",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p17-outline">17편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">17편 · 항공기·드론·로켓 설계 실전 예제 · 9장</p>
+        <span class="chip">17편 · 9장</span>
+        <h1>소형 우주발사체 — <span style="white-space:nowrap">2단 액체 로켓의 Δv 배분과</span><span style="white-space:nowrap"> 질량비</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 24분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">5그램 종이비행기에서 시작한 17편이 마지막 무대에 닿았다. 이 장은 <strong>지구 저궤도(LEO, low Earth orbit) 500킬로미터에 탑재 400킬로그램을 올리는 2단 액체 발사체</strong>를 설계한다. 순수 궤도 속도 7.62킬로미터 매 초 위에 중력 1.26·항력 0.06·원궤도 진입 0.25가 얹혀 <strong>총 Δv(델타 브이, 속도 증가분) 9.30킬로미터 매 초</strong> — 이 예산을 1·2단에 어떻게 나누고, 구조계수와 비추력(I<sub>sp</sub>)이 총이륙질량(GLOW)을 어떻게 흔드는지, LOX/RP-1과 LOX/메탄이 왜 갈라지는지를 계산한다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 임무에서 출발한다 — 400 kg을 500 km 궤도로</h2>
+        <p>설계 문장은 이렇다. “<strong>2단 액체 발사체 하나로, 탑재 400킬로그램을 지구 저궤도 500킬로미터 원궤도에 올린다.</strong>” 지름 1.2미터(단면적 1.13제곱미터), 이륙 추력/중량비(T/W) 1.30. 2단 모두 액체 산소를 산화제로 쓴다. 크기와 목표는 로켓 랩(Rocket Lab)의 <strong>일렉트론(Electron)</strong>급 소형 발사체다 — 일렉트론은 총이륙질량 13톤 규모로 300킬로그램급을 저궤도에 올린다.</p>
+        <p>질량 예산의 뼈대는 이렇다. 2단의 <strong>구조계수</strong>(ε, structure coefficient — 그 단의 “구조 ÷ (구조 + 추진제)”)를 RP-1은 0.085(1단)·0.075(2단), 메탄은 탱크가 조금 커진다고 보고 0.090·0.080으로 둔다. 비추력(I<sub>sp</sub>, specific impulse — 1킬로그램의 추진제로 1킬로그램의 추력을 몇 초 동안 내는가)은 1단 평균(대기 중 지상 추력 포함) RP-1 260초·메탄 300초, 2단 진공 RP-1 320초·메탄 350초. 이 다섯 숫자(ε<sub>1</sub>, ε<sub>2</sub>, I<sub>sp1</sub>, I<sub>sp2</sub>, T/W)와 Δv 9.30킬로미터 매 초가 설계 전체를 정한다.</p>
+        <p>발사체는 <strong>기수(왼쪽)에 페어링과 탑재</strong>, 그 뒤에 2단(액체산소 탱크 + 연료 탱크 + 엔진), 인터스테이지, 1단(긴 산화제·연료 탱크 + 엔진군) 순이다. 질량을 보면 GLOW의 89퍼센트가 추진제, 8~9퍼센트가 구조, 탑재는 1.6~2.7퍼센트뿐이다 — <strong>“태우지 않고 버리는 질량”을 얼마나 줄이느냐가 곧 성능이다.</strong></p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch09-fig1-launcher.png" width="1600" height="900" loading="lazy" decoding="async" alt="2단 소형 발사체 모식도. 기수 왼쪽에 페어링과 탑재 0.4톤, 2단 액체산소·액체메탄 탱크와 엔진, 인터스테이지, 1단 탱크와 엔진군, 배기 화살표. 오른쪽에 RP-1과 CH4 설계 비교 표, 아래에 질량 예산 누적 막대(1단 추진제 71%, 2단 추진제 17%, 구조 9%, 탑재 3%)가 있다.">
+          <figcaption>그림 9-1. 2단 소형 발사체(기수 왼쪽, 배기 오른쪽 — LOX/LCH4 설계, 지름 1.2 m 모식도). ① 페어링·탑재 0.4 t ② 2단(추진제 2.59 + 구조 0.23 t) ③ 2단 엔진 ④ 1단(추진제 10.64 + 구조 1.05 t) ⑤ 1단 엔진군. 오른쪽 표는 RP-1 설계와의 비교, 아래는 질량 예산(1단 추진제 71 %).</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch09-photo1-electron.jpg" width="2000" height="1500" loading="lazy" decoding="async" alt="밤하늘을 가로질러 초록빛과 주황빛을 내며 솟아오르는 소형 로켓 발사 장면의 장노출 사진. 지평선 너머 호주 위로 궤적이 휘어 오른다.">
+          <figcaption>그림 9-2. 로켓 랩 일렉트론의 발사(캡스톤 임무, 뉴질랜드 북섬 마히아 반도). 총이륙질량 13톤급 소형 발사체가 300킬로그램급 달 탐사선을 실어 올렸다 — 이 장의 “400킬로그램·2단” 설계의 현실판이다.</figcaption>
+          <span class="credit">사진: Yourong F. Wang, <a href="https://commons.wikimedia.org/wiki/File:CAPSTONE-LAUNCH.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. Δv 예산 — 7.62 위에 1.56이 얹혀 9.30 km/s</h2>
+        <p>궤도에 오르는 데 필요한 속도는 하나가 아니다. 500킬로미터 원궤도의 <strong>원궤도 속도는 7,617미터 매 초</strong>(지구 중력 매개변수 3.986×10<sup>14</sup> 세제곱미터 매 제곱초, 지구 반지름 6,371킬로미터로 계산). 여기에 상승하며 <strong>중력이 끌어내리는 손실</strong>, <strong>공기가 끌어내리는 손실</strong>, 그리고 <strong>원궤도에 올려놓는 몫</strong>이 얹힌다.</p>
+        <p>상승 궤적을 1차원으로 적분해 보자. 속도·고도·질량을 비행경로각 계획(처음 8초 수직 → 15도까지 선형으로 기울기 → 2단에서 0도)을 따라가며, 추력에서 항력과 중력 성분을 빼며 0.25초씩 전진했다. 결과는 <strong>1단 150.5초 · 2단 268.7초</strong>, 최대 동압 32.8킬로파스칼, <strong>중력 손실 1,256미터 매 초, 항력 손실 62미터 매 초</strong>다. 2단 연소가 끝나는 곳은 고도 100.7킬로미터·속도 7,979미터 매 초 — 500킬로미터 전이 궤도의 근지점 속도 7,965미터 매 초와 거의 같다.</p>
+        <p>그래서 마지막 조각은 호만(Hohmann) 전이다. 연소 종료 고도에서 500킬로미터로 올라가는 전이 궤도에 오르는 데 <strong>117미터</strong>(근지점), 원지점에서 원궤도로 들어가는 데 <strong>115미터</strong> — 합 232미터를 “조향·원궤도 진입 여유 250미터”로 챙긴다. 예산을 다 더하면 7,617 + 1,256 + 62 + 250, 즉 <strong>9,184미터 매 초</strong>다. 산포를 위한 여유 116미터를 더해 설계 총 Δv를 <strong>9,300미터 매 초</strong>로 잡는다. 문헌·실제 소형 발사체의 LEO Δv 9.2~9.4킬로미터 매 초와 같은 범위다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch09-fig2-dv-budget.png" width="1638" height="872" loading="lazy" decoding="async" alt="누적 Δv 수평 막대그래프. 원궤도 속도 7.62 km/s(파랑), 중력 손실 1.26 km/s(주황), 항력 손실 62 m/s(초록), 조향·원궤도 진입 여유 250 m/s(빨강), 여유 116 m/s(회색)가 쌓여 합 9.30 km/s가 된다.">
+          <figcaption>그림 9-3. LEO 500 km·탑재 400 kg의 총 Δv 9.30 km/s 배분 — 원궤도 속도 7,617 + 중력 손실 1,256 + 항력 손실 62 + 조향·원궤도 진입 여유 250 + 여유 116 m/s.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch09-fig4-ascent.png" width="1600" height="900" loading="lazy" decoding="async" alt="상승 궤적 모식도. 왼쪽 아래 발사장에서 1단(파랑)이 솟아 올라 1단 분리점(약 60 km, 3.4 km/s)을 지나고, 2단(주황)이 오른쪽으로 휘어 100.7 km·7,979 m/s에서 연소를 끝낸 뒤, 점선(초록) 호만 전이로 원지점 500 km에 닿는다. 왼쪽 위에 Δv 배분 카드가 있다.">
+          <figcaption>그림 9-4. 상승 궤적과 Δv 손실(모식도). 1단 150.5 s(파랑) → 1단 분리(약 60 km·3.4 km/s) → 2단 268.7 s(주황) → 연소 종료 100.7 km·7,979 m/s → 호만 전이(초록 점선) → 원지점 500 km에서 원궤도 진입 +115 m/s.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 질량 배분 — 치올콥스키로 1·2단을 나눈다</h2>
+        <p>로켓이 낼 수 있는 속도 증가는 <strong>치올콥스키 방정식</strong>이 정한다. “Δv는 비추력×중력가속도×질량비의 자연로그”. 2단이면 각 단의 Δv를 더한다. 문제는 배분이다. 총 9.30킬로미터 매 초를 1단과 2단에 어떻게 나눌까?</p>
+        <p>꼬리부터 푼다. 2단은 “탑재 + 2단 구조 + 2단 추진제”로 시작해 “탑재 + 2단 구조”로 끝나고, 질량비 R<sub>2</sub>는 exp(Δv<sub>2</sub> ÷ (I<sub>sp2</sub>g<sub>0</sub>))다. 구조계수 ε<sub>2</sub>로 구조를 추진제에 묶으면 “탑재 대비 필요한 추진제”가 바로 나온다. 그 질량(2단 전체)이 1단의 “탑재”가 되어 1단을 같은 식으로 푼다. Δv<sub>1</sub>을 1.5~5.0킬로미터 매 초로 훑어 GLOW가 가장 작아지는 자리를 찾으면 — RP-1은 <strong>Δv<sub>1</sub> 3,558미터 매 초(38 %)</strong>, 메탄은 <strong>3,681미터 매 초(40 %)</strong>다. “1단에 40 %, 2단에 60 %”가 최적 분할의 답이다.</p>
+        <p>RP-1 설계를 보자. 2단 질량비 R<sub>2</sub> 6.23, 1단 질량비 R<sub>1</sub> 4.04. 추진제는 1단 18.32톤, 2단 3.64톤, 구조는 1.70톤·0.30톤 — <strong>GLOW 24.3톤, 페이로드 분율 1.64퍼센트</strong>(추진제 90.2퍼센트). 탱크 체적은 1단 18.1세제곱미터, 2단 3.6세제곱미터다.</p>
+        <p>메탄 설계는 훨씬 가볍다. R<sub>1</sub> 3.49, R<sub>2</sub> 5.14 — 1단 추진제 10.64톤, 2단 2.59톤, 구조 1.05·0.23톤. <strong>GLOW 14.9톤, 페이로드 분율 2.68퍼센트</strong>다. 같은 400킬로그램을 올리는 데 GLOW가 <strong>39퍼센트 작아진다</strong>. 탱크 체적도 1단 12.8·2단 3.1세제곱미터로 오히려 줄어든다 — 메탄의 밀도(423킬로그램 매 세제곱미터)가 RP-1(790)보다 낮아도, 비추력이 높아 추진제 질량이 그보다 더 줄기 때문이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch09-fig3-split.png" width="1612" height="983" loading="lazy" decoding="async" alt="가로축 1단 Δv(2.2~4.6 km/s), 세로축 총이륙질량 GLOW(t) 그래프. RP-1(파랑)과 CH4(초록) 곡선이 모두 U자형으로 내려가 최저점에서 다시 올라가며, RP-1 최적 3.56 km/s·24.3톤, CH4 최적 3.68 km/s·14.9톤이 표시되어 있다.">
+          <figcaption>그림 9-5. 단별 Δv 배분 — 총 Δv 9.30 km/s를 1단·2단에 나누는 방식에 따른 GLOW. RP-1은 Δv<sub>1</sub> 3.56 km/s(38 %)에서 24.3 t, 메탄은 3.68 km/s(40 %)에서 14.9 t이 최소다. 너무 1단에 몰아주면(오른쪽) 2단 질량비가 커져 다시 무거워진다.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. LOX/RP-1 vs LOX/메탄 — 비추력 40초가 39 %를 깎는다</h2>
+        <p>왜 메탄인가. 세 가지가 함께 움직인다. ① <strong>비추력</strong>: 액체 메탄의 진공 비추력은 RP-1보다 30~40초 높다(이 계산에서는 1단 300 대 260초, 2단 350 대 320초). ② <strong>구조계수</strong>: 메탄은 밀도가 낮아 탱크가 커지고 구조계수가 0.005씩 나빠진다고 보았다(0.090·0.080 대 0.085·0.075). ③ <strong>발열량·열침전</strong>: 메탄은 단위 질량당 발열량이 50메가줄 매 킬로그램으로 RP-1(43.9)보다 높고, 8장에서 본 대로 열침전(7.4 대 3.21메가줄 매 킬로그램)과 재생냉각에도 유리하다.</p>
+        <p>계산 결과는 <strong>비추력 이득이 구조 부담을 압도한다</strong>는 것이다. 같은 탑재·같은 Δv에서 GLOW 24.3톤이 14.9톤으로, 페이로드 분율은 1.64퍼센트에서 2.68퍼센트로 뛴다. 그래서 소형 발사체의 새 설계들(랩터를 쓰는 스타십 계열, 여러 차세대 메탄 엔진)이 메탄으로 간다. 다만 우리 모델의 2.68퍼센트는 구조계수를 비교적 낮게(가볍게) 잡은 값이다 — 실제 일렉트론(13톤급·300킬로그램)은 탄소섬유 탱크와 전기펌프로 구조를 더 깎아 2.3퍼센트를 낸다. <strong>“구조를 얼마나 가볍게 만드느냐”가 페이로드 분율을 정한다</strong>는 점은 두 추진제 모두에서 같다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch09-photo3-methalox.jpg" width="1800" height="1169" loading="lazy" decoding="async" alt="시험대에서 파란 불꽃을 뿜는 메탄-액체산소 로켓 엔진 시험 사진. 화면에 LOX CH4 RUN 1031 같은 시험 정보 글자가 겹쳐 있다.">
+          <figcaption>그림 9-6. 메탄-액체산소(메탈록스) 엔진 연소 시험 — NASA가 2006년에 시작한 초기 시험에서 파란 불꽃이 보인다. 메탄은 비추력·열침전·재사용(그을음이 적다)에서 두루 항공우주 추진의 차세대 연료로 꼽힌다.</figcaption>
+          <span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:Nasa--methalox-rocket-engine-test-fiiring.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec5">5. 이륙 추력비 T/W — 1.30이 남긴 손실 1,256 m/s</h2>
+        <p>이륙 추력/중량비 T/W는 “처음 얼마나 빠르게 떠오르는가”다. 1.30이면 RP-1 설계의 이륙 추력은 <strong>310킬로뉴턴</strong>(메탄 설계는 190킬로뉴턴), 1단 연소시간 150.5초다. T/W를 1.15로 낮추면 1단 연소가 170초로 길어지고 중력 손실이 1,398미터 매 초로 늘어난다. 1.50으로 올리면 연소 130초·중력 손실 1,111미터로 줄지만 <strong>최대 동압이 28.3에서 40.9킬로파스칼로</strong> 오르고(구조 하중·항력↑), 엔진도 커진다.</p>
+        <p>그래서 T/W 1.25~1.4가 소형 발사체의 황금 구간이다. 우리 설계점 1.30에서 중력 손실은 1,256미터 매 초, 최대 동압 32.8킬로파스칼 — “충분히 빨리 떠서 중력을 덜 싸우고, 구조가 견딜 만큼만 빠르게” 지나가는 자리다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch09-fig6-tw.png" width="1737" height="916" loading="lazy" decoding="async" alt="가로축 이륙 추력/중량비 1.15~1.50에 대해 중력 손실(주황 내림차순)과 1단 연소시간(파랑)·최대 동압(빨강 점선)을 그린 그래프. T/W 1.30에서 중력손실 1,256 m/s, 1단 150.5 s, 최대동압 32.8 kPa가 표시되어 있다.">
+          <figcaption>그림 9-7. 이륙 추력비 T/W의 저울 — 높이면 1단 연소시간과 중력 손실(주황)은 줄지만, 최대 동압(빨강 점선)과 구조 하중은 는다. 설계점 T/W 1.30: 중력 손실 1,256 m/s·1단 150.5 s·최대동압 32.8 kPa.</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 민감도 — 구조계수·비추력·탑재하중이 GLOW를 흔든다</h2>
+        <p>설계는 숫자 하나가 아니고 저울이다. 메탄 설계(GLOW 14.9톤)를 기준으로 두 손잡이를 돌려 보았다. <strong>구조계수를 10퍼센트 낮추면</strong>(배율 0.9) GLOW가 13.6톤으로 9퍼센트 줄고, 30퍼센트 낮추면(0.7) 11.4톤·페이로드 분율 3.51퍼센트까지 내려간다. 반대로 50퍼센트 올리면(1.5) GLOW 26.7톤·1.50퍼센트로 치솟는다. <strong>비추력을 20초 올리면</strong> GLOW가 11.5톤으로 23퍼센트 줄고, 20초 낮추면 20.3톤으로 36퍼센트 는다. <strong>탑재하중</strong>은 250킬로그램에서 600킬로그램까지 거의 선형으로(GLOW 9.3 → 22.4톤, RP-1은 15.2 → 36.5톤) 따라 오른다.</p>
+        <p>여기서 읽는 교훈은 분명하다. 소형 발사체의 성능은 <strong>1) 엔진 비추력(연소실 압력·노즐 팽창비·사이클)</strong>, <strong>2) 구조계수(탱크·인터스테이지·페어링·엔진 무게)</strong>, <strong>3) Δv 손실(중력·항력·진입)</strong> 세 손잡이의 곱이다. 그 셋을 함께 밀어 올린 쪽이 페이로드를 싣는다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch09-fig7-weights.png" width="1906" height="936" loading="lazy" decoding="async" alt="왼쪽은 RP-1과 CH4 설계의 2단 질량 구성을 쌓은 막대 그래프(24.3톤과 14.9톤, 탑재 0.4톤). 오른쪽은 구조계수 배율 0.75~1.45에 따른 CH4 발사체 GLOW 곡선으로 배율 1.0에서 14.9톤이다.">
+          <figcaption>그림 9-8. 2단 질량 구성(왼쪽 — RP-1 24.3 t 대 메탄 14.9 t, 탑재 0.4 t)과 구조계수 민감도(오른쪽 — 메탄 설계, 구조계수 배율에 따른 GLOW). 구조계수 10 % 감소 → GLOW 9 % 감소, 30 % 감소 → 11.4 t.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch09-photo2-electron-pad.jpg" width="1500" height="2000" loading="lazy" decoding="async" alt="전시장에 세로로 서 있는 검은색 소형 로켓 사진. 동체에 랩(Rocket Lab) 로고와 뉴질랜드 국기, 아래로 검은 엔진 노즐들이 보인다.">
+          <figcaption>그림 9-9. 캘리포니아 과학센터에 전시된 일렉트론. 탄소섬유 복합재 탱크와 전기펌프 구동 러더퍼드 엔진 9기(1단)·1기(2단)로 구조를 깎은 소형 발사체의 실제 모습이다.</figcaption>
+          <span class="credit">사진: Blervis, <a href="https://commons.wikimedia.org/wiki/File:RocketLab_Electron_California_Science_Center.jpg" rel="noopener">Wikimedia Commons</a>, CC0 (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch09-photo4-mira.jpg" width="1063" height="2000" loading="lazy" decoding="async" alt="전시대 위에 세운 금속제 메탄-액체산소 로켓 엔진의 사진. 작은 종 모양 노즐과 위쪽 배관·밸브가 보인다.">
+          <figcaption>그림 9-10. 이탈리아의 LOX/LCH4 엔진 미라(MIRA) — 2015년 파리 에어쇼 전시. 유럽이 비행체·소형 발사체용 메탄 엔진을 개발하며 메탄 계열의 선택지가 넓어졌다.</figcaption>
+          <span class="credit">사진: Pline, <a href="https://commons.wikimedia.org/wiki/File:Moteur-fus%C3%A9e_italien_LOX_CH4_Mira_DSC_0023.JPG" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch09-photo5-pegasus.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="전시관에 수평으로 매달린 흰색 공중발사 로켓 사진. 동체에 오비탈 사이언시스와 페가수스 글자가 보이고 끝에 회색 날개가 달려 있다.">
+          <figcaption>그림 9-11. 페가수스 XL — 비행기에서 공중 발사되는 소형 고체 발사체. 같은 “소형 발사체”도 지상 2단 액체(일렉트론·이 설계), 공중 발사 고체(페가수스), 다단 고체 등 여러 꼴로 갈린다.</figcaption>
+          <span class="credit">사진: Mike Peel (www.mikepeel.net), <a href="https://commons.wikimedia.org/wiki/File:Pegasus_XL_Launch_Vehicle_1.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-1. 2단 소형 발사체 설계점 — RP-1 vs 메탄 (LEO 500 km·탑재 400 kg·총 Δv 9.30 km/s — <code>design_small_launcher.csv</code>)</caption>
+            <thead><tr><th>항목</th><th>LOX/RP-1</th><th>LOX/LCH4</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td>비추력 I<sub>sp</sub> (1단 / 2단)</td><td>260 / 320 s</td><td><strong>300 / 350 s</strong></td><td>1단은 대기 중 평균</td></tr>
+              <tr><td>구조계수 ε (1단 / 2단)</td><td>0.085 / 0.075</td><td>0.090 / 0.080</td><td>메탄 탱크가 조금 큼</td></tr>
+              <tr><td>최적 Δv (1단 / 2단)</td><td>3.56 / 5.74 km/s</td><td>3.68 / 5.62 km/s</td><td>38 % / 60 % 분할</td></tr>
+              <tr><td>질량비 R<sub>1</sub> / R<sub>2</sub></td><td>4.04 / 6.23</td><td>3.49 / 5.14</td><td>치올콥스키</td></tr>
+              <tr><td>추진제 (1단 / 2단)</td><td>18.32 / 3.64 t</td><td>10.64 / 2.59 t</td><td>구조 1.70+0.30 / 1.05+0.23 t</td></tr>
+              <tr><td><strong>총이륙질량 GLOW</strong></td><td>24.3 t</td><td><strong>14.9 t</strong></td><td>메탄이 39 % 가볍다</td></tr>
+              <tr><td>페이로드 분율</td><td>1.64 %</td><td><strong>2.68 %</strong></td><td>탑재 0.4 t ÷ GLOW</td></tr>
+              <tr><td>추진제 분율</td><td>90.2 %</td><td>88.7 %</td><td>나머지가 구조·탑재</td></tr>
+              <tr><td>탱크 체적 (1단 / 2단)</td><td>18.1 / 3.6 m³</td><td>12.8 / 3.1 m³</td><td>연료+산화제</td></tr>
+              <tr><td>이륙 추력 (T/W 1.30)</td><td>310 kN</td><td>190 kN</td><td>2단 초기 T/W 1.0 가정</td></tr>
+              <tr><td>1단 연소시간 · 중력 손실</td><td>150.5 s · 1,256 m/s</td><td>—</td><td>RP-1 설계 궤적 적분</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-2. Δv 예산과 민감도 (<code>design_small_launcher_sweep.csv</code>)</caption>
+            <thead><tr><th>항목</th><th>값</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td>원궤도 속도 (500 km)</td><td><strong>7,617 m/s</strong></td><td>√(μ/r)</td></tr>
+              <tr><td>중력 손실 / 항력 손실</td><td><strong>1,256 / 62 m/s</strong></td><td>최대동압 32.8 kPa (1차원 적분)</td></tr>
+              <tr><td>조향·원궤도 진입 여유</td><td><strong>250 m/s</strong></td><td>호만 전이 합 232 m/s (117 + 115)</td></tr>
+              <tr><td>연소 종료 상태</td><td><strong>100.7 km · 7,979 m/s</strong></td><td>전이 근지점 7,965 m/s</td></tr>
+              <tr><td>총 Δv (여유 포함)</td><td><strong>9,300 m/s</strong></td><td>예산 합 9,184 + 여유 116</td></tr>
+              <tr><td>T/W 1.15 → 1.50</td><td>중력 1,398 → 1,111 m/s</td><td>1단 170 → 130 s · 동압 28.3 → 40.9 kPa</td></tr>
+              <tr><td>구조계수 배율 0.7 / 1.0 / 1.5 (CH4)</td><td>GLOW 11.4 / 14.9 / 26.7 t</td><td>탑재 분율 3.51 / 2.68 / 1.50 %</td></tr>
+              <tr><td>비추력 −20 / 0 / +20 s (CH4)</td><td>GLOW 20.3 / 14.9 / 11.5 t</td><td>탑재 분율 1.97 / 2.68 / 3.47 %</td></tr>
+              <tr><td>탑재 250 → 600 kg</td><td>GLOW 9.3 → 22.4 t (CH4)</td><td>RP-1 15.2 → 36.5 t</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>이 장의 모든 숫자와 그림은 아래 세 파일에서 나왔다. 표준 라이브러리만 쓰므로 <code>python3 design_small_launcher.py</code> 한 줄이면 CSV 두 개를 다시 쓰고 두 추진제 설계점을 출력한다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">design_small_launcher.py — 2단 소형 발사체 설계 전체</span>
+            <span class="dl-card__d">원궤도 속도·호만 전이, 1차원 상승 궤적 적분(중력·항력 손실, 최대동압), 치올콥스키 2단 질량 배분과 Δv 분할 최적화, RP-1/메탄 비교, T/W·구조계수·비추력·탑재 스윕, 탱크 체적. 머리말 docstring에 식·단위·한계를 적었다.</span>
+            <span class="dl-card__meta">design_small_launcher.py · 18,453 B<br>sha256 abdea1f7…8434c2</span>
+            <a class="dl-btn" href="assets/downloads/design_small_launcher.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">설계표 CSV · 50행</span>
+            <span class="dl-card__t">design_small_launcher.csv — 설계 한 묶음</span>
+            <span class="dl-card__d">임무·Δv 예산·호만 전이·1단 적분 결과, RP-1·메탄 최적 분할과 단별 질량(추진제·구조·질량비·GLOW·페이로드 분율), 추력·연소시간, 탱크 체적.</span>
+            <span class="dl-card__meta">design_small_launcher.csv · 2,571 B · 50행<br>sha256 4a688541…0950b8</span>
+            <a class="dl-btn" href="assets/downloads/design_small_launcher.csv" download>설계표 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 CSV · 84행</span>
+            <span class="dl-card__t">design_small_launcher_sweep.csv — 분할·탑재·T/W·구조계수·Isp</span>
+            <span class="dl-card__d">group 열: split(Δv<sub>1</sub> 2.2~4.6 km/s × RP-1/CH4, 42행) / payload(250~600 kg, 16행) / tw(T/W 1.15~1.50, 8행) / eps(구조계수 배율, 9행) / isp(비추력 가감, 9행).</span>
+            <span class="dl-card__meta">design_small_launcher_sweep.csv · 6,065 B · 84행<br>sha256 f01b536c…0d21a2</span>
+            <a class="dl-btn" href="assets/downloads/design_small_launcher_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">같은 폴더의 <a href="assets/downloads/design_small_launcher.py">원본 스크립트</a>를 텍스트 편집기로 열면 머리말에 각 식과 단위가 적혀 있다. 실행: <code>python3 design_small_launcher.py</code>. 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>의 카드 I2-9에 있다.</p>
+
+        <h2 id="sec7">7. 정리 — 17편을 닫으며, 그리고 18편</h2>
+        <p>이 장의 발사체는 <strong>총 Δv 9.30킬로미터 매 초를 1단 3.56·2단 5.74(RP-1) 또는 3.68·5.62(메탄)로 나누고, GLOW 24.3톤(RP-1) 또는 14.9톤(메탄)에 탑재 400킬로그램</strong>을 싣는다. 1단 연소 150초·2단 269초, 중력 손실 1,256미터 매 초 — “궤도 속도의 16퍼센트를 중력이 가져간다”는 것이 소형 발사체의 현실이다. 그리고 메탄의 비추력 40초가 GLOW의 39퍼센트를 깎았다.</p>
+        <p>이것으로 <strong>17편 「항공기·드론·로켓 설계 실전 예제」 전 9장(프롤로그 포함 10편)이 완결</strong>된다. 5그램 종이비행기(1장)에서 경비행기(4장), 여객기(5장), 전투기(6장), 마하 5 흡입구(7장), 1,700켈빈 연소기(8장), 그리고 400킬로그램을 궤도에 올리는 14.9톤 발사체(9장)까지 — <strong>무게·양항비·추진·안정성·열/구조 다섯 축</strong>이 무대마다 주역만 바꾸며 같은 질문을 되풀이했다. “임무에서 출발해, 질량을 배분하고, 손실을 세고, 모양을 정한다.”</p>
+        <p>다음 <strong>18편 「자연이 먼저 푼 열·유체」</strong>에서는 시선을 사람의 설계에서 자연으로 돌린다. 새의 날개와 매의 눈, 고래의 가슴지느러미 돌기, 사막의 딱정벌레 등껍질의 물방울, 나무의 물관과 물고기의 아가미 — 수억 년의 시행착오가 먼저 도달한 설계를 오감과 계산으로 다시 읽는다. 17편이 “설계하는 법”이었다면, 18편은 “이미 답을 아는 자연에게 묻는 법”이다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>design_small_launcher.py</code>에서 <code>DV_TOTAL</code>을 9.30에서 9.60으로 올리면 GLOW와 탑재 분율이 어떻게 되는지 보기(중력·항력 손실이 늘면 Δv 0.3이 얼마나 비싼지). ② <code>PROPS["CH4"]["eps1"]</code>을 0.090에서 0.070으로 낮춰, 구조를 20퍼센트 가볍게 하면 GLOW가 어디까지 내려가는지 확인하기. ③ <code>TW_DESIGN</code>을 1.50으로 올려 <code>ascent_sim</code>을 돌리고, 중력 손실이 1,111 m/s로 줄지만 최대 동압이 40.9 kPa로 오르는 것을 견주기. ④ <code>PROPS["RP1"]["isp2"]</code>를 320에서 350으로 올리면 RP-1 설계의 GLOW가 얼마나 줄지 계산해, “엔진 비추력 30초”가 몇 톤의 부담인지 말해 보기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://openlibrary.org/search?q=Sutton+Rocket+Propulsion+Elements" rel="noopener">G. P. Sutton &amp; O. Biblarz, <em>Rocket Propulsion Elements</em>, Wiley</a> · <a href="https://www.rocketlabusa.com/launch/electron/" rel="noopener">Rocket Lab, Electron</a> · <a href="https://openlibrary.org/search?q=Wertz+Puschell+Launch+Vehicle+Design" rel="noopener">J. Wertz et al., <em>Space Mission Engineering</em>, Microcosm</a> · <a href="p11-ch01.html">11편 1장. 액체 우주발사체 총람 — 소형 일렉트론에서 팰컨 9·아리안·누리호까지</a> · <a href="p16-ch04.html">16편 4장. 로켓 엔진 사이클 — 가스발생기·단계식 연소·팽창식·고체</a> · <a href="p4-ch06.html">5편 6장. 작은 집채만 한 힘을 뿜는 펌프 — 액체 로켓 사이클과 재사용 로켓</a> · <a href="p17-ch08.html">17편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지</a> · <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p17-ch08.html">
+          <span class="k">이전 글</span>
+          <span class="t">17편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지</span>
+        </a>
+        <a class="next" href="index.html#p17-outline">
+          <span class="k">다음 글</span>
+          <span class="t">17편 전체 목차로 (10 / 10 발행 · 17편 완결) — 다음 18편 「자연이 먼저 푼 열·유체」 예고</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#p17-outline">17편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223g"></script>
+</body>
+</html>

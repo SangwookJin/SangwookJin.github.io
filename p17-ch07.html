@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>17편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="마하 5·20 km에서 초음속·극초음속 흡입구를 설계한다 — 2D 3단 램프(Oswatitsch 최적 5.7°·6.6°·7.8°, 회복률 0.907·목 포함 0.221), 테일러–매콜 3원추 스파이크(0.958·0.152), DSI, Busemann 내부압축(이상 1.00·수축비 25 vs 칸트로비츠 시동 한계 1.54·절단형 0.094), REST 사각→타원 천이(수축비 1.49·0.60 m·목 144×116 mm), 마하 2~6 스윕 — design_inlet.py·CSV 다운로드와 도해 5장·그래프 6장·사진 5장·표 3개, 부록 2 I2-7.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p17-ch07.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="17편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST">
+<meta property="og:description" content="마하 5: 수직충격파 0.062 → 3단 램프 0.221(압축계 0.907) → 3원추 0.958. 부세만 이상 1.00은 시동 한계 1.54에 묶이고, REST는 수축비 1.49의 사각→타원 천이.">
+<meta property="og:url" content="https://sangwookjin.github.io/p17-ch07.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p17-ch07-fig1-ramp.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="17편 · 항공기·드론·로켓 설계 실전 예제">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "17편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST",
+  "description": "마하 5: 수직충격파 0.062 → 3단 램프 0.221(압축계 0.907) → 3원추 0.958. 부세만 이상 1.00은 시동 한계 1.54에 묶이고, REST는 수축비 1.49의 사각→타원 천이.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p17-ch07.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p17-ch07.html",
+  "image": "https://sangwookjin.github.io/assets/img/p17-ch07-fig1-ramp.png",
+  "articleSection": "17편 · 항공기·드론·로켓 설계 실전 예제",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p17-outline">17편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">17편 · 항공기·드론·로켓 설계 실전 예제 · 7장</p>
+        <span class="chip">17편 · 7장</span>
+        <h1>초음속·극초음속 흡입구 — <span style="white-space:nowrap">2D 다단 램프·스파이크·DSI·</span><span style="white-space:nowrap">Busemann·REST</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 26분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">여객기는 마하 0.78, 전투기는 마하 2.0에서 멈췄다. 이제 속도의 끝으로 간다. <strong>마하 5로 나는 엔진에 공기를 어떻게 삼키고, 어떻게 압축해 넘길 것인가</strong> — 흡입구(inlet) 설계다. <strong>2D 다단 램프(Oswatitsch 최적)에서 스파이크·DSI·Busemann 내부압축·REST 3차원 천이까지</strong> 다섯 가족을 마하 2~6의 숫자로 견주고, 칸트로비츠(Kantrowitz) 시동 한계 앞에서 “좋은 흡입구”의 정의가 뒤집히는 것을 본다. 3부의 첫 장이다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 임무에서 출발한다 — 마하 5, 고도 20 km, 흡입구가 하는 네 가지 일</h2>
+        <p>설계 문장은 이렇다. “<strong>마하 5.0·고도 20킬로미터에서, 회전각 20도 안에서 공기를 압축해 연소기(8장)에 넘긴다.</strong>” 그 자리에서 공기는 정온도 216.65켈빈, 정압 5.47킬로파스칼, 밀도 0.088킬로그램 매 세제곱미터 — 비행 속도는 초속 <strong>1,475미터</strong>(음속 295미터의 5배)이고, 동압은 95.8킬로파스칼이다.</p>
+        <p>흡입구는 네 가지 일을 한다. ① <strong>포획</strong> — 공기를 설계한 양만큼 삼킨다. ② <strong>압축</strong> — 정압을 올린다(압축 없이 연료를 태우면 thrust가 안 나온다). ③ <strong>회복</strong> — 압축하면서 잃은 총압력(정체 압력, stagnation pressure)을 최대한 지킨다. ④ <strong>전달</strong> — 고른 유동을 연소기에 넘긴다. 여기에 다섯째, 살아남기 위한 조건이 하나 붙는다. <strong>시동(starting)</strong> — 흐름이 목(throat)에서 막히지 않고 초음속으로 통과해야 한다.</p>
+        <p>흡입구의 주역은 <strong>충격파</strong>다. 충격파 하나가 공기를 얼마나 압축해 주는지가 압축이 세고(정압 상승), 얼마나 총압력을 깎아 먹는지가 회복률이다. <strong>수직충격파</strong>(흐름에 정면으로 선 충격파)는 압축은 세지만 총압력 손실이 크고, <strong>경사충격파</strong>(비스듬히 선 충격파)는 약하지만 손실이 작다. 2편 5장에서 배운 그 도구를, 이제 설계의 언어로 다시 꺼내 든다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch07-photo1-sr71.jpg" width="2000" height="1567" loading="lazy" decoding="async" alt="눈 덮인 산맥 위를 옆에서 본 검은색 초음속 정찰기의 사진. 날씬한 동체 양옆 엔진 나셀 앞부분에 뾰족한 원추형 스파이크가 달려 있고, 쌍둥이 수직 꼬리날개가 보인다.">
+          <figcaption>그림 7-1. SR-71 블랙버드(SR-71 Blackbird) — 동체 옆 엔진 나셀 앞의 <strong>원추형 스파이크</strong>가 마하 3.2에서 공기를 압축했다. 스파이크를 앞뒤로 움직여 충격파를 카울 입술에 맞췄고, J58 터보램제트가 뒤를 받쳤다. 이 장의 스파이크(4절)와 부세만·REST의 원형이다.</figcaption>
+          <span class="credit">사진: USAF / Judson Brohmer, <a href="https://commons.wikimedia.org/wiki/File:Lockheed_SR-71_Blackbird.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. 충격파 압축의 기본 — 수직충격파는 0.062, 세 번 나누면 0.221</h2>
+        <p>먼저 비교의 기준을 잡자. 마하 5의 공기가 <strong>수직충격파 하나</strong>를 통과하면 정압은 29배로 뛰지만, <strong>총압력 회복률은 0.0617</strong> — 94퍼센트를 잃는다. 마하 2에서도 0.721, 마하 3은 0.328, 마하 6은 0.030이다. “수직충격파 하나로 마하 5를 잡는다”는 것은 공기가 가진 압축 에너지의 대부분을 열로 날린다는 뜻이다.</p>
+        <p>그래서 <strong>비스듬히</strong> 꺾는다. 회전각 θ(세타)만큼 흐름을 꺾으면 충격파는 충격파각 β(베타)로 눕고, 충격파에 수직인 성분만큼만 손실이 난다. 마하 5에서 10도 꺾으면 β는 19.4도, 회복률은 0.872 — 수직충격파(0.062)와는 비교가 안 된다. 문제는 충격파 하나로 20도를 다 꺾으면 약한 충격파가 아니라 “꽤 센” 충격파가 되어 회복률이 0.505까지 떨어진다는 점이다.</p>
+        <p>해법은 나누는 것이다. 20도를 2단·3단으로 나눠 차례로 꺾으면 매번 약한 충격파만 서고, 손실은 조금씩 고르게 난다. <strong>충격파의 강도(정압비)를 서로 같게 나누는 것이 총압력 회복률을 가장 크게 하는 배분</strong> — 1940년대 오스와티츠(Oswatitsch)가 보인 최적 조건이다. 아래 그래프가 마하 2~6에서 수직충격파·1·2·3단 램프를 한 잣대로 견준다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch07-fig2-recovery.png" width="1662" height="1017" loading="lazy" decoding="async" alt="마하수 2에서 6까지 총압력 회복률을 로그 눈금으로 그린 그래프. 수직충격파(회색 점선)는 0.72에서 0.03으로 급락하고, 1단(파랑), 2단(주황), 3단(초록) 램프로 갈수록 위로 올라가며 마하 5에서 0.163·0.208·0.221이다. 초록 파선은 3단 램프 압축계(수직충격파 전)로 0.907이고, 맨 위 보라색 점선이 이상 부세만 1.00이다.">
+          <figcaption>그림 7-2. 총압력 회복률 — 수직충격파 하나 vs 1·2·3단 램프(회전각 합 20° 고정, 목의 수직충격파 포함). 마하 5에서 수직 0.062 → 1단 0.163 → 2단 0.208 → 3단 0.221. 초록 파선은 3단 램프의 압축계(수직충격파 전) 회복률 0.907, 맨 위가 이상 부세만 1.00이다.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 2D 다단 램프 — 5.7°·6.6°·7.8°, 세 충격파를 같은 강도로</h2>
+        <p>가장 고전적인 해법이 <strong>2D 다단 램프</strong>다. 몸체 위에 기울인 판(램프) 셋을 이어 붙이고, 각 판 끝에서 생기는 경사충격파로 공기를 세 번에 걸쳐 꺾는다. 회전각 합 20도를 마하 5에서 나눠 보면 <strong>5.7도 + 6.6도 + 7.8도</strong> — 뒤로 갈수록 조금씩 커진다. 마하가 낮아지면 같은 충격파 강도를 내는 데 더 큰 꺾임이 필요하기 때문이다.</p>
+        <p>계산 결과가 우아하다. 세 충격파의 정압비는 <strong>1.94 · 1.98 · 2.04</strong>로 거의 같고, 총압력 회복률은 <strong>0.971 · 0.968 · 0.964</strong>로 0.3퍼센트씩 고르게 나뉜다. 마하는 5.00 → 4.43 → 3.88 → 3.35로 내려가고, 정압은 1 → 1.94 → 3.84 → 7.84배가 된다. 여기에 목의 수직충격파가 정압을 101배까지 밀어 올리며, 세 램프의 압축계 회복률은 0.907(수직충격파 전), 수직충격파까지 포함하면 0.221이다.</p>
+        <p>왜 3단이 1단을 이기는가. 1단 램프는 20도를 한 번에 꺾어 충격파가 세다(정압비 7.04, 회복률 0.505). 2단(8.8도 + 11.2도)은 0.810, 3단은 0.907이다. 대신 램프가 늘면 면적·무게·냉각이 늘고, 경계층이 두꺼워져 유동이 고르지 않아진다 — “많이 나누면 좋다”도 어디까지나 손실과 복잡함의 저울이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch07-fig1-ramp.png" width="1600" height="900" loading="lazy" decoding="async" alt="2D 3단 램프 흡입구 단면 도해. 기수 왼쪽에서 공기가 오른쪽으로 흐르며 램프 1(5.7도), 램프 2(6.6도), 램프 3(7.8도)의 위를 지나고, 세 충격파가 카울 입술 부근에 모인다. 목에서 수직충격파(붉은 점선)가 서고 연소기로 이어진다. 오른쪽 패널에 각 단의 충격파각, 마하수, 회복률, 정압비가 적혀 있다.">
+          <figcaption>그림 7-3. 2D 3단 램프 흡입구 단면(기수 왼쪽, 공기는 왼쪽→오른쪽). 램프 1·2·3의 회전각 5.7°·6.6°·7.8°, 충격파각 15.6°·17.8°·20.7°. 세 충격파가 카울 입술 부근에 모이고(shock-on-lip), 목 수직충격파 뒤 정압비 101배·회복률 0.221이 된다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch07-fig3-ramp-stages.png" width="1944" height="944" loading="lazy" decoding="async" alt="왼쪽은 마하 5 3단 램프의 단별 마하수(파랑, 5에서 3.35까지)와 정압비(주황, 로그, 1에서 101배까지)를 단계별로 그린 그래프. 오른쪽은 램프 1·2·3의 총압력 회복률 막대(0.971, 0.968, 0.964)와 회전각·충격파각이 적혀 있다.">
+          <figcaption>그림 7-4. 마하 5 3단 램프 — 단별 마하수·정압비(왼쪽)와 충격파 강도의 균등 분배(오른쪽). 정압은 1 → 1.94 → 3.84 → 7.84 → 101배, 회복률은 세 충격파에 0.971·0.968·0.964로 고르게 나뉜다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-1. 마하 5 3단 램프 — 단별 충격파 계산 (<code>design_inlet.csv</code>)</caption>
+            <thead>
+              <tr><th>단</th><th>회전각 θ</th><th>충격파각 β</th><th>충격파 뒤 마하수</th><th>정압비 p<sub>2</sub>/p<sub>1</sub></th><th>총압력 회복률</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>램프 1</td><td>5.7°</td><td>15.6°</td><td>4.43</td><td>1.94</td><td><strong>0.971</strong></td></tr>
+              <tr><td>램프 2</td><td>6.6°</td><td>17.8°</td><td>3.88</td><td>1.98</td><td><strong>0.968</strong></td></tr>
+              <tr><td>램프 3</td><td>7.8°</td><td>20.7°</td><td>3.35</td><td>2.04</td><td><strong>0.964</strong></td></tr>
+              <tr><td>목 수직충격파</td><td>—</td><td>90°</td><td>아음속</td><td>12.9</td><td>0.243</td></tr>
+              <tr><td><strong>합계</strong></td><td><strong>20.0°</strong></td><td>—</td><td>목 전 3.35</td><td><strong>101.1</strong></td><td><strong>0.9066 (압축계) / 0.2205 (수직 포함)</strong></td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-2. 마하 2~6 총압력 회복률 — 수직충격파 vs 다단 램프(회전각 합 20°, 목 수직충격파 포함) (<code>design_inlet_sweep.csv</code>)</caption>
+            <thead>
+              <tr><th>마하수</th><th>수직충격파</th><th>1단 램프</th><th>2단 램프</th><th>3단 램프</th><th>3단 램프 압축계(수직 전)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2.0</td><td>0.721</td><td>0.886</td><td>0.955</td><td><strong>0.968</strong></td><td>0.988</td></tr>
+              <tr><td>3.0</td><td>0.328</td><td>0.576</td><td>0.638</td><td><strong>0.652</strong></td><td>0.973</td></tr>
+              <tr><td>4.0</td><td>0.139</td><td>0.308</td><td>0.364</td><td><strong>0.377</strong></td><td>0.945</td></tr>
+              <tr><td><strong>5.0</strong></td><td><strong>0.062</strong></td><td><strong>0.163</strong></td><td><strong>0.208</strong></td><td><strong>0.221</strong></td><td><strong>0.907</strong></td></tr>
+              <tr><td>6.0</td><td>0.030</td><td>0.089</td><td>0.124</td><td><strong>0.135</strong></td><td>0.858</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec4">4. 축대칭 스파이크 — 원추 충격파와 등엔트로피 압축</h2>
+        <p>2D 램프는 몸체 한쪽에만 면이 있다. 그런데 마하 5의 공기는 사방에서 들어온다. 동체 꼭짓점에 <strong>원추(spike)</strong>를 세우면 원추 둘레 전체에서 같은 압축을 한 번에 얻는다. SR-71 J58의 나셀 앞에 달린 그 뾰족한 원추다.</p>
+        <p>원추 충격파의 해는 평면 충격파보다 오래됐다. 1934년 <strong>테일러(Taylor)와 매콜(Maccoll)</strong>이 원추 주위의 축대칭 흐름을 상미분방정식으로 풀었다. 결과를 평면 쐐기와 견주면 놀랍다. 마하 5에서 20도 꺾을 때 <strong>평면 쐐기의 충격파각은 29.8도, 원추는 24.9도</strong>로 더 눕는다. 충격파 뒤의 회복률은 <strong>0.505 대 0.670</strong> — 원추 충격파가 훨씬 약하다.</p>
+        <p>그런데 원추의 진짜 비밀은 그다음이다. 원추 충격파는 회전각을 다 꺾어 주지 않는다. 충격파 직후 유동은 20도 중 15.6도쯤만 꺾이고, 나머지 꺾임은 <strong>원추면을 따라 흐르며 약한 압축파로 부드럽게(등엔트로피)</strong> 이어진다. 즉 “센 충격파 하나” 대신 “약한 충격파 하나 + 등엔트로피 압축”이 된다. 3원추 최적(반각 3.7°·4.6°·11.8°)의 압축계 회복률은 <strong>0.958</strong>로, 2D 3단 램프(0.907)보다 높다.</p>
+        <p>흥미로운 반전도 있다. 목에 수직충격파를 세우는 램제트식(아음속 연소)으로 가면, 원추는 압축을 덜 해 줘 목 마하수(3.84)가 램프(3.35)보다 높고, 그 뒤 수직충격파 손실이 커져 총 회복률은 0.152로 램프(0.221)에 진다. <strong>스크램제트(초음속 연소)에는 원추·등엔트로피 압축이, 램제트(아음속 연소)에는 램프가 유리하다</strong> — 같은 “효율”도 뒤에 무엇이 오느냐로 뒤집힌다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch07-fig5-conical.png" width="1907" height="951" loading="lazy" decoding="async" alt="왼쪽은 마하 2~6에서 10도와 20도 회전에 대한 평면 쐐기와 원추의 충격파각을 비교한 그래프(원추가 더 낮다). 오른쪽은 같은 조건의 충격파 총압력 회복률 그래프로 원추가 쐐기보다 높고, 마하 5 20도에서 원추 0.670 대 쐐기 0.505가 표시되어 있다.">
+          <figcaption>그림 7-5. 평면 쐐기 vs 원추(테일러–매콜). 같은 회전각에서 원추 충격파가 더 눕고(왼쪽) 손실이 작다(오른쪽 — 마하 5·20°에서 0.670 대 0.505). 원추는 나머지 꺾임을 원추면 위 등엔트로피 압축으로 처리한다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch07-fig4-spike.png" width="1600" height="900" loading="lazy" decoding="async" alt="축대칭 스파이크 흡입구 단면 도해. 기수 왼쪽의 원추형 스파이크 끝에서 원추 충격파가 위아래로 벌어져 카울 입술에 닿고, 원추면을 따라 등엔트로피 압축 화살표가 이어지며, 카울 안쪽 유로와 목, 연소기로 이어진다. 오른쪽 패널에 원추와 쐐기 회복률 비교가 있다.">
+          <figcaption>그림 7-6. 축대칭 스파이크 흡입구(기수 왼쪽, 공기는 왼쪽→오른쪽). 원추 충격파(β 24.9°, 20° 원추 기준)가 카울 입술 위에 서고, 그 뒤 원추면을 따라 등엔트로피 압축이 이어진다. 스파이크를 앞뒤로 옮겨 마하에 맞춘다(SR-71 J58 방식).</figcaption>
+        </figure>
+
+        <h2 id="sec5">5. DSI — 범프 하나로 다이버터를 없앤다</h2>
+        <p>초음속 흡입구의 골칫거리는 <strong>경계층</strong>이다. 동체 표면을 타고 오는 느린 공기층(두께 5~15밀리미터)이 그대로 흡입구로 들어가면 충격파와 만나 박리하고, 유동을 찌그러뜨린다. 그래서 고전 초음속 흡입구는 입술 앞에 <strong>다이버터(분리판)</strong>를 세워 경계층을 아래로 흘려보내고, 그 틈(바이패스·블리드)으로 빼냈다.</p>
+        <p>2000년대에 등장한 <strong>DSI(Diverterless Supersonic Inlet, 다이버터 없는 초음속 흡입구)</strong>는 그 분리판을 없앤다. 대신 입구 앞 동체에 <strong>범프(bump)</strong>라는 매끈한 3차원 혹을 두른다. 범프는 두 가지 일을 한다. ① 경계층을 옆으로 밀어내 흡입구에는 깨끗한 공기만 들어오게 하고, ② 범프 표면을 따라 공기를 미리 압축해(3차원 압축) 수직충격파를 완화한다.</p>
+        <p>덤으로 얻는 것이 크다. 다이버터·바이패스 도어·구동장치가 사라져 부품과 무게가 줄고, 입구 주위가 매끈해져 항력과 <strong>레이더 반사 단면(RCS, radar cross-section)</strong>이 작아진다. F-35(2006년 실전 배치), KF-21, 중국 J-20 등이 DSI 계열을 쓴다. 다만 DSI는 3차원 유동이라 1차원 충격파 계산으로는 닫히지 않는다 — 원리와 이점은 그림으로, 수치는 CFD·풍동으로 읽는다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch07-photo2-kf21.jpg" width="2000" height="1125" loading="lazy" decoding="async" alt="지상에 정면을 향해 서 있는 회색 쌍발 전투기 사진. 기수 옆면 아래쪽 흡입구 앞에 매끈하게 불룩한 범프가 보이고, 각진 인테이크 입구가 동체 옆에 붙어 있다.">
+          <figcaption>그림 7-7. KF-21 보라매 — 기수 옆 흡입구 앞의 매끈한 <strong>범프</strong>가 DSI의 표식이다. 다이버터(분리판)도 바이패스 틈도 없이, 동체 표면 경계층을 범프가 옆으로 흘려보낸다.</figcaption>
+          <span class="credit">사진: dooyeol Choi Music travel, <a href="https://commons.wikimedia.org/wiki/File:The_side_view_of_the_KF-21_Boramae.png" rel="noopener">Wikimedia Commons</a>, CC BY 3.0 (축소)</span>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch07-fig6-dsi.png" width="1600" height="900" loading="lazy" decoding="async" alt="두 패널 DSI 도해. 위는 다이버터가 있는 일반 초음속 흡입구로 동체 경계층을 점으로 그리고 분리판으로 아래로 배출하는 모습. 아래는 DSI로 동체 앞 범프 위로 경계층이 옆으로 흘러가고, 범프 뒤 카울 입구로 깨끗한 공기가 들어가는 모습. 오른쪽에 흡입구 다섯 가족 요약 카드가 있다.">
+          <figcaption>그림 7-8. DSI 원리 — 위(다이버터 방식)와 아래(DSI). 범프가 경계층을 옆으로 흘려보내고 공기를 미리 압축한다. 오른쪽 카드는 이 장에 나오는 다섯 가족(2D 램프·스파이크·DSI·부세만·REST)을 마하 5에서 한눈에 정리한 것이다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch07-photo3-f35.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="사막 활주로에 착륙 직전 내려오는 짙은 회색 단발 전투기 사진. 기수 왼쪽 옆면 흡입구 앞에 둥근 범프 형상이 보이고 쌍둥이 꼬리날개가 서 있다.">
+          <figcaption>그림 7-9. F-35A 라이트닝 II(F-35A Lightning II) — 2006년 첫 배치 이후 DSI를 실전 운용한 대표 기체다. 기수 옆 두 흡입구 앞의 범프가 다이버터 없는 초음속 흡입구의 원형을 보여 준다.</figcaption>
+          <span class="credit">사진: Noah Wulf, <a href="https://commons.wikimedia.org/wiki/File:USAF_F-35A_Lightning_II_Landing_3.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec6">6. Busemann 내부압축 — 이론 회복률 1.00, 그러나 시동 한계가 1.54로 묶는다</h2>
+        <p>지금까지는 압축을 <strong>바깥</strong>(외부압축)에서 했다. 1933년 부세만(Busemann)은 발상을 뒤집었다. <strong>입구 안쪽에서 부드럽게 수축시키며 등엔트로피로 압축</strong>하면, 충격파 손실이 거의 없어 총압력 회복률이 이론적으로 <strong>1.00</strong>이 된다. 압축파를 수없이 얇게 나눠 “충격파 없는 압축”을 만드는 것이다.</p>
+        <p>대가는 면적이다. 마하 5의 공기를 등엔트로피로 목 마하 1까지 압축하려면 <strong>수축비(포획 면적 ÷ 목 면적)가 25.0</strong>이 필요하다. 마하 6이면 53, 마하 8이면 190이다. 흡입구가 입구 25배 작은 목을 가진, 깔때기처럼 긴 관이 된다.</p>
+        <p>그런데 여기서 벽이 하나 막아선다. <strong>칸트로비츠(Kantrowitz) 시동 한계</strong>다. 시동(공기를 삼켜 초음속이 목을 통과하는 것)이 걸리는 순간, 입술 앞에 수직충격파가 서는데(그림 7-10 오른쪽), 그 뒤의 아음속 유동이 목을 지나려면 목이 충분히 커야 한다. “수직충격파를 삼킬 수 있는 최대 수축비”를 계산하면 <strong>마하 5에서 1.54</strong>다(마하 2는 1.22, 마하 4는 1.49, 마하 6은 1.58). 25가 필요한데 1.54까지밖에 못 줄인다 — 16배 부족하다.</p>
+        <p>그래서 <strong>절단 부세만</strong>은 수축비를 1.54에 맞춰 줄이고, 등엔트로피 압축은 목 마하 4.47에서 멈춘 뒤 수직충격파가 선다. 이때 회복률은 <strong>0.094</strong> — “이론 최고”라는 이름값과 정반대다. 실제 내부압축 흡입구는 ① 수축비를 줄여 절단하거나, ② 경계층 흡입·바이패스로 시동을 돕거나, ③ 속도를 더 올려 시동(overspeed)하거나, ④ 앞에 외부압축 램프를 붙인 하이브리드로 간다. <strong>“가장 좋은 이론”은 “시동되는 설계”를 통과해야만 쓸 수 있다.</strong></p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch07-fig7-busemann.png" width="1600" height="900" loading="lazy" decoding="async" alt="왼쪽은 이상 부세만 내부압축 단면: 포획면에서 약한 압축파가 수없이 모여 목 마하 1에 이르는 깔때기 모양, 수축비 25.0, 회복률 1.00. 오른쪽은 칸트로비츠 시동 한계: 입술 앞 수직충격파(붉은 점선)가 선 같은 깔때기에서 최대 수축비 1.54. 아래에 이상 부세만, 칸트로비츠 한계, 절단 부세만, 3단 램프 비교 숫자가 있다.">
+          <figcaption>그림 7-10. 부세만 내부압축(왼쪽)과 칸트로비츠 시동 한계(오른쪽). 이상 부세만은 등엔트로피 압축으로 회복률 1.00이지만 수축비 25.0이 필요하고, 자기시동 한계는 수축비 1.54(마하 5)다. 한계까지 줄인 절단형은 목 마하 4.47에서 수직충격파가 서 회복률 0.094로 떨어진다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch07-fig8-kantrowitz.png" width="2057" height="929" loading="lazy" decoding="async" alt="왼쪽은 마하수에 따른 칸트로비츠 최대 수축비(파랑, 1.2에서 1.6 부근)와 이상 부세만 등엔트로피 수축비(빨강 파선, 로그, 마하 5에서 25)를 비교한 그래프. 오른쪽은 절단 부세만의 목 마하수(주황, 마하 5에서 4.47)와 절단형 회복률(빨강 파선, 0.094)을 그린 그래프.">
+          <figcaption>그림 7-11. 칸트로비츠 시동 한계(왼쪽 — 마하 5에서 1.54 대 25.0)와 절단 부세만의 목 마하수·회복률(오른쪽 — 목 마하 4.47, 회복률 0.094). 수축비를 시동 한계까지 낮추면 압축이 덜 돼, 등엔트로피의 “무손실” 이점이 수직충격파 앞에서 사라진다.</figcaption>
+        </figure>
+
+        <h2 id="sec7">7. REST — 사각 포획면을 타원 목으로, 모서리를 지우는 3차원 천이</h2>
+        <p>부세만의 깔때기는 축대칭이다. 그런데 비행체 동체 옆에 붙는 흡입구의 포획면은 보통 <strong>사각형</strong>이다. 사각을 원으로 급히 바꾸면 네 모서리에서 경계층이 두꺼워지고 박리한다. 이 문제를 정면으로 푼 것이 호주 퀸즐랜드대학교(UQ) 마이클 스마트(Michael Smart) 등의 <strong>REST(Rectangular-to-Elliptical Shape Transition, 사각→타원 형상 천이)</strong> 흡입구다.</p>
+        <p>발상은 이렇다. <strong>포획면은 사각(0.20 × 0.10미터, 가로세로비 2)</strong>으로 두고, 벽면과 지붕을 0.60미터에 걸쳐 매끄럽게 비틀어 <strong>타원 목(0.144 × 0.116미터)</strong>으로 모은다. 단면 형상은 초타원(superellipse) 지수 n으로 8(사각에 가까움)에서 2(완전한 타원)까지 연속으로 변한다 — 모서리가 “점점 둥글어지며 사라진다”. 그 뒤 같은 면적의 <strong>원형 연소기 입구(반지름 0.065미터)</strong>로 그대로 이어진다.</p>
+        <p>이 설계의 수축비는 <strong>1.49</strong> — 마하 5의 칸트로비츠 한계(1.54) 아래로, 고정 형상으로도 자기시동 여유가 있다. 목 수력지름은 0.128미터, 천이 길이는 그 4.7배다. 내부 압축은 벽면을 따라 흐르는 유선을 3차원으로 설계하는 부세만 계열 압축으로 얻고, 모서리를 없앤 덕에 경계층 박리 없이 높은 회복률을 지향한다. 사각은 동체와 잘 붙고, 타원·원은 연소기·노즐과 잘 붙는다 — <strong>양쪽의 장점을 모서리 없는 천이로 잇는 것</strong>이 REST의 핵심이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch07-fig9-rest-duct.png" width="1600" height="900" loading="lazy" decoding="async" alt="REST 흡입구 도해. 위에는 평면도(폭이 200mm에서 144mm로 줄어든다)와 측면도(높이가 100mm에서 116mm로 늘어난다), 오른쪽에 설계값 카드. 아래에는 x/L 0에서 1까지의 단면 형상 다섯 개(모서리가 둥글어지며 타원으로)와 원형 연소기 입구가 놓여 있다.">
+          <figcaption>그림 7-12. REST 덕트 — 사각 포획면(0.20 × 0.10 m)에서 타원 목(0.144 × 0.116 m)을 거쳐 원형 연소기 입구(지름 129 mm)로. 수축비 1.49(칸트로비츠 한계 1.54 이하), 천이 길이 0.60 m. 단면 형상은 초타원 지수 n 8 → 2로 모서리가 둥글어지며 타원이 된다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch07-fig10-rest-curves.png" width="1951" height="953" loading="lazy" decoding="async" alt="왼쪽 그래프는 REST 덕트 축방향 거리에 따른 단면적(파랑, 19.6에서 13.1 제곱센티미터)과 둘레(주황 파선) 변화, 오른쪽은 폭(파랑, 200에서 144mm)과 높이(초록, 100에서 116mm) 변화를 보여 준다.">
+          <figcaption>그림 7-13. REST 덕트의 축방향 변화 — 단면적 19.6 → 13.1 cm², 둘레 56.4 → 41.0 cm(왼쪽), 폭 200 → 144 mm·높이 100 → 116 mm(오른쪽). 둘레/면적비가 원에 가까워지며 마찰 손실도 줄어든다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch07-photo5-x43.jpg" width="1800" height="1438" loading="lazy" decoding="async" alt="어두운 시험실 안에서 주황색으로 달아오른 날개 형상 비행체 모형이 노즐 제트 앞에 놓인 사진. 마하 7 풍동 시험 중이다.">
+          <figcaption>그림 7-14. X-43A 모형의 마하 7 풍동 시험(NASA 랭글리 8피트 고온 풍동). 극초음속 흡입구·연소기 설계는 이런 지상 시험과 비행 시험(X-43A·X-51A)으로 닫힌다 — 계산은 방향을, 시험은 답을 준다.</figcaption>
+          <span class="credit">사진: Jeff Caplan/NASA Langley, <a href="https://commons.wikimedia.org/wiki/File:X-43A_model_at_Mach_7_in_wind_tunnel.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec8">8. 다섯 가족 한눈에 — 그리고 다운로드</h2>
+        <p>마하 5, 회전각 합 20도라는 같은 잣대로 다섯 가족을 세웠다. <strong>2D 3단 램프</strong>는 압축계 0.907·목 포함 0.221(정압 101배), <strong>3원추 스파이크</strong>는 압축계 0.958·목 포함 0.152다. <strong>DSI</strong>는 다이버터를 없앤 3차원 압축, <strong>부세만</strong>은 이상 1.00이지만 시동 한계 1.54가 수축비를 묶고, <strong>REST</strong>는 수축비 1.49의 사각→타원 천이로 시동과 연소기 통합을 함께 노린다. “어느 하나가 최고”가 아니라, <strong>뒤에 오는 연소기(아음속 램제트냐 초음속 스크램제트냐)와 시동 조건이 답을 가른다.</strong></p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch07-fig11-summary.png" width="1789" height="1012" loading="lazy" decoding="async" alt="마하 5에서 아홉 가지 경우의 총압력 회복률을 수평 막대로 그린 그래프. 수직충격파 0.062, 1단 0.163, 2단 0.208, 3단 0.221, 3단 압축계 0.907, 3원추 압축계 0.958, 3원추 수직 포함 0.152, 절단 부세만 0.094, 이상 부세만 1.000.">
+          <figcaption>그림 7-15. 마하 5 흡입구 다섯 가족의 총압력 회복률(회전각 합 20°). “압축계”는 충격파들만의 회복률, “수직 포함”은 목의 수직충격파까지 포함한 값이다. 이상 부세만 1.000은 시동 한계 때문에 실제로는 쓸 수 없다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-3. 흡입구 다섯 가족 비교 (마하 5, 회전각 합 20° — <code>design_inlet.csv</code>)</caption>
+            <thead>
+              <tr><th>가족</th><th>압축 방식</th><th>압축계 회복률</th><th>목 수직충격파 포함</th><th>강점</th><th>약점</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>2D 3단 램프</strong></td><td>외부압축, 경사충격파 3개</td><td>0.907</td><td><strong>0.221</strong></td><td>고전·검증, 램제트에 유리</td><td>면적·무게, 경계층 관리</td></tr>
+              <tr><td><strong>3원추 스파이크</strong></td><td>원추 충격파 + 등엔트로피</td><td><strong>0.958</strong></td><td>0.152</td><td>스크램제트에 유리, 이동식 스파이크</td><td>중심체·구동, 축대칭 통합</td></tr>
+              <tr><td><strong>DSI</strong></td><td>범프 3차원 압축, 다이버터 없음</td><td>3D — 도해로 읽음</td><td>—</td><td>부품·무게↓, RCS↓, 경계층 자동 처리</td><td>1차원 계산 밖(CFD·시험 필요)</td></tr>
+              <tr><td><strong>부세만</strong></td><td>등엔트로피 내부압축</td><td><strong>1.000 (이상)</strong></td><td>0.094 (절단형)</td><td>이론 최고 회복률</td><td>수축비 25 vs 시동 한계 1.54</td></tr>
+              <tr><td><strong>REST</strong></td><td>3D 천이 내부압축(사각→타원)</td><td>수축비 1.49 (한계 이하)</td><td>—</td><td>모서리 박리 억제, 연소기·노즐 통합</td><td>3차원 설계·제작 난이도</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>이 장의 모든 숫자와 그림은 아래 세 파일에서 나왔다. 표준 라이브러리만 쓰므로 <code>python3 design_inlet.py</code> 한 줄이면 CSV 두 개를 다시 쓰고 마하 5 다섯 가족과 마하 2~6 스윕을 출력한다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">design_inlet.py — 초음속·극초음속 흡입구 설계 전체</span>
+            <span class="dl-card__d">θ–β–M 경사충격파, Oswatitsch 최적 다단 램프 분배 탐색(마하 2~6), 테일러–매콜 원추 충격파(RK4, Vθ 0 경계값), 면적–마하·칸트로비츠 시동 한계·절단 부세만, REST 초타원 천이(면적·둘레·수력지름). 머리말 docstring에 식·단위·한계를 적었다.</span>
+            <span class="dl-card__meta">design_inlet.py · 31,823 B<br>sha256 8467c644…900b6a</span>
+            <a class="dl-btn" href="assets/downloads/design_inlet.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">설계표 CSV · 65행</span>
+            <span class="dl-card__t">design_inlet.csv — 설계 한 묶음(마하 5)</span>
+            <span class="dl-card__d">자유류 조건, 1·2·3단 램프 회전각·충격파각·마하·정압비·회복률, 3원추 스파이크, 칸트로비츠 한계·부세만(이상·절단), REST 포획·목 면적·수축비·수력지름.</span>
+            <span class="dl-card__meta">design_inlet.csv · 4,367 B · 65행<br>sha256 91cc6738…3eb896</span>
+            <a class="dl-btn" href="assets/downloads/design_inlet.csv" download>설계표 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 CSV · 248행</span>
+            <span class="dl-card__t">design_inlet_sweep.csv — 램프·원추·칸트로비츠·REST</span>
+            <span class="dl-card__d">group 열: ramps(마하 2~6 × 1·2·3단 최적 분배, 54행) / normal(18) / conical(쐐기·원추, 10°·20°, 68행) / kantrowitz(마하 1.5~8, 66행) / rest(덕트 41점 + 원형 연소기, 42행).</span>
+            <span class="dl-card__meta">design_inlet_sweep.csv · 21,953 B · 248행<br>sha256 e97f6990…32c8b1</span>
+            <a class="dl-btn" href="assets/downloads/design_inlet_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">같은 폴더의 <a href="assets/downloads/design_inlet.py">원본 스크립트</a>를 텍스트 편집기로 열면 머리말에 각 식과 단위가 적혀 있다. 실행: <code>python3 design_inlet.py</code>. 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>의 카드 I2-7에 있다.</p>
+
+        <h2 id="sec9">9. 정리 — 3부의 문을 열며</h2>
+        <p>이 장의 흡입구는 <strong>마하 5·20 km에서 20도의 회전각으로 정압을 101배(목 마하 3.35로) 올리고, 총압력 회복률 0.22(3단 램프) 또는 압축계 0.91~0.96(램프·원추)</strong>을 얻는 기계다. 수직충격파 하나(0.062)보다 세 배 이상 낫고, 이상 부세만(1.00)보다는 시동 한계(1.54)가 낮다. 이 저울 위에서 다섯 가족은 각자 다른 자리를 지킨다.</p>
+        <p>흡입구가 고른 공기를 넘겨받는 곳이 <strong>연소기(8장)</strong>다. 마하 3~4의 초음속 공기는 연소실을 1밀리초도 안 돼 지나가고, 벽은 1,500~3,000켈빈의 가스에 탄다. 다음 장에서 스월러·캐비티·재생냉각으로 그 불을 붙잡는다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>design_inlet.py</code>에서 총 회전각 <code>THETA_TOTAL</code>을 20에서 16으로 낮추면, 3단 램프의 회복률(수직충격파 포함)이 0.221에서 얼마로 내려가는지 보기 — “덜 꺾으면 덜 압축된다”를 숫자로 확인. ② <code>_search_split</code> 결과를 등간격(6.7°·6.7°·6.7°)으로 바꿔 램프 3단을 계산해, 최적 분배(5.7°·6.6°·7.8°)와 회복률 차이를 견주기. ③ <code>kantrowitz_cr</code>로 마하 3·5·8의 시동 한계를 구해, 이상 부세만 수축비(4.2·25·190)와의 격차를 말로 설명하기. ④ REST의 <code>REST_W1, REST_H1</code>을 키워 수축비를 1.54 이상으로 만들면 “자기시동 여유”가 어떻게 되는지 보기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://openlibrary.org/search?q=Modern+Compressible+Flow+Anderson" rel="noopener">J. D. Anderson, <em>Modern Compressible Flow</em>, McGraw-Hill</a> · <a href="https://ntrs.nasa.gov/search?q=Taylor%20Maccoll%20conical%20flow" rel="noopener">G. I. Taylor &amp; J. W. Maccoll, <em>The Air Pressure on a Cone Moving at High Speeds</em>, Proc. R. Soc. A, 1933</a> · <a href="https://doi.org/10.2514/6.1996-2914" rel="noopener">D. M. Van Wie, F. T. Kwok &amp; R. F. Walsh, <em>Starting Characteristics of Supersonic Inlets</em>, AIAA 96-2914, 1996</a> · <a href="https://scholar.google.com/scholar?q=Smart+Design+of+Three-Dimensional+Hypersonic+Inlets+with+Rectangular-to-Elliptical+Shape+Transition" rel="noopener">M. K. Smart, <em>Design of Three-Dimensional Hypersonic Inlets with Rectangular-to-Elliptical Shape Transition</em>, J. Propulsion and Power, 1999</a> · <a href="p2-ch05.html">2편 5장. 정면으로 부딪히고, 비스듬히 꺾인다 — 수직·경사 충격파와 팽창파</a> · <a href="p4-ch09.html">5편 9장. 터빈 없이 마하를 삼키다 — 램제트·스크램제트와 초음속 흡입구</a> · <a href="p17-ch06.html">17편 6장. 초음속기·전투기 — 면적 법칙·초음속 순항·에너지 기동성</a> · <a href="p17-ch08.html">17편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지</a> · <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p17-ch06.html">
+          <span class="k">이전 글</span>
+          <span class="t">17편 6장. 초음속기·전투기 — 면적 법칙·초음속 순항·에너지 기동성</span>
+        </a>
+        <a class="next" href="p17-ch08.html">
+          <span class="k">다음 글</span>
+          <span class="t">17편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#p17-outline">17편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223g"></script>
+</body>
+</html>
