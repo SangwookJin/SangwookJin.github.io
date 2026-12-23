@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>20편 2장. 노즐 윤곽(컨투어) 설계 — 원추형·Rao 포물선·특성선법(MOC) — 바람과 불의 공학</title>
+<meta name="description" content="노즐 윤곽 세 방법 — 원추 15°(L 11.2 mm, λ 0.983), Rao 포물선 80 % 벨(θn·θe 표, 길이 80 %), 특성선법 최소길이 노즐(ν_e 26.38°, θ_max 13.19°, L 48.76 mm, 좌표 CSV 1,891행). 프란틀-마이어 함수·마하각·호환식·특성선 격자·수렴부 3형식·경계층 δ* 보정·CAD 반입 — 수식 카드 6·도해 6장·사진 4장·표 2개·다운로드 3.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p20-ch02.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="20편 2장. 노즐 윤곽(컨투어) 설계 — 원추형·Rao 포물선·특성선법(MOC)">
+<meta property="og:description" content="원추 15° 11.2 mm·λ 0.983, Rao 80 % 벨, 특성선법 최소길이 노즐 48.76 mm(x,y 좌표 CSV) — ν 26.38°, θ_max 13.19°, 특성선 격자, δ* 0.07 mm 보정.">
+<meta property="og:url" content="https://sangwookjin.github.io/p20-ch02.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p20-ch02-fig2-moc-net.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "20편 2장. 노즐 윤곽(컨투어) 설계 — 원추형·Rao 포물선·특성선법(MOC)",
+  "description": "원추 15° 11.2 mm·λ 0.983, Rao 80 % 벨, 특성선법 최소길이 노즐 48.76 mm(x,y 좌표 CSV) — ν 26.38°, θ_max 13.19°, 특성선 격자, δ* 0.07 mm 보정.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p20-ch02.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p20-ch02.html",
+  "image": "https://sangwookjin.github.io/assets/img/p20-ch02-fig2-moc-net.png",
+  "articleSection": "20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p20-outline">20편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p20-outline">20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드</a>
+        </nav>
+        <p class="eyebrow">20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드 · 2장</p>
+        <span class="chip">20편 · 2장</span>
+        <h1>노즐 윤곽(컨투어) 설계 — <span style="white-space:nowrap">원추형·Rao 포물선·</span><span style="white-space:nowrap">특성선법(MOC)</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 28분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">1장은 “면적비 1.6875”까지만 말했다. 같은 면적비라도 원뿔로 만들면 길이 11.2 mm, 특성선법 최소길이 노즐은 48.8 mm다. 이 장은 <strong>노즐 벽의 곡선</strong>을 정하는 세 가지 방법 — <strong>원추 15°</strong>, <strong>Rao 포물선 근사</strong>, <strong>특성선법</strong>(Method of Characteristics, MOC) — 을 같은 1차원 기준 노즐(마하 2.0, D* 20 mm)에 얹어 비교하고, <strong>윤곽 좌표를 만드는 파이썬 스크립트와 (x, y) CSV</strong>를 배포한다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 1차원 계산이 남긴 숙제 — 벽의 모양</h2>
+        <p>1차원 식은 “목에서 출구까지 면적이 1.69배로 커져라”고만 한다. 그 사이를 <strong>직선으로</strong> 키울지, <strong>포물선</strong>으로 휘게 할지, <strong>특성선을 따라</strong> 그을지는 말하지 않는다. 그런데 벽의 모양이 <strong>출구의 균일도</strong>와 <strong>손실</strong>을 정한다.</p>
+        <p>원추형은 만들기 쉽지만 출구 유동이 <strong>15° 바깥으로 기울어</strong> 있어 추력의 1.7 %를 잃는다. Rao 포물선은 출구 기울기를 8~12°로 줄여 같은 길이에서 손실을 0.5 % 수준으로 낮춘다. 특성선법 윤곽은 출구 유동을 <strong>축과 나란하고 균일한 마하 2.0</strong>으로 만들 수 있지만, 그만큼 길고 계산이 필요하다. 셋 다 ‘옳은’ 노즐이다 — <strong>무엇을 우선하는지</strong>가 선택이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch02-fig1-contours.png" width="1600" height="780" loading="lazy" decoding="async" alt="노즐 윤곽 세 패널 비교. (a) 마하 2.0 원추 15도, 길이 11.16 mm, 출구 지름 26.0 mm, 발산손실 0.983. (b) 마하 3.0에서 원추 15도(점선, 39.5 mm)와 Rao 80퍼센트 벨(실선, 31.6 mm, 시작각 24.1도). (c) 마하 2.0 평면 특성선법 최소길이 노즐, 길이 48.8 mm, 출구 반높이 16.92 mm.">
+          <figcaption>그림 2-1. 윤곽 3형제. (a) 기준 노즐(마하 2.0)의 원추 15°: 목 반지름 10 mm → 출구 12.99 mm, 길이 11.16 mm. (b) 면적비가 큰 마하 3.0(ε 4.23)에서 원추 15°(39.5 mm)와 Rao 80 % 벨(31.6 mm, θn 24.1°). (c) 특성선법 평면 최소길이 노즐(마하 2.0): 길이 48.8 mm, 출구 반높이 16.92 mm, 출구는 균일 축방향 마하 2.0.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch02-photo1-flex-jacks.jpg" width="1400" height="1089" loading="lazy" decoding="async" alt="NASA 8x6피트 초음속 풍동의 가변 벽 노즐을 조절하는 수십 개의 잭을 작업자가 점검하는 흑백 사진.">
+          <figcaption>그림 2-2. NASA 8×6피트 초음속 풍동의 <strong>가변 벽(flexible-wall) 노즐</strong>과 잭. 마하 수를 바꿀 때마다 벽을 밀고 당겨 윤곽을 <strong>다시 만든다</strong>. 큰 풍동은 노즐을 통째로 갈아 끼우거나 벽을 휘게 해 마하를 바꾼다.</figcaption>
+          <span class="credit">사진: NASA on The Commons (C-1955-38861), <a href="https://commons.wikimedia.org/wiki/File:8x6-Foot_Supersonic_Wind_Tunnel_(9417209676).jpg" rel="noopener">Wikimedia Commons</a>, No known copyright restrictions (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. 수렴부 — 원호 두 개 · 3차 · 5차 다항식</h2>
+        <p>확산부보다 먼저 <strong>수렴부(contraction)</strong>를 정한다. 전실에서 목까지 공기를 고르게 모아 주는 부분이다. 실무의 황금률은 세 가지다 — <strong>수축비</strong> A<sub>c</sub>/A* = 4~10, <strong>수렴 반각</strong> 30~45°, <strong>목 곡률 반지름</strong> R<sub>t</sub> ≈ 1.5 r* (0.5~2 r*). 수축비가 4보다 작으면 출구 유동이 고르지 않고, 크면 설비만 커진다.</p>
+
+        <section class="formula-card" id="eq-2-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-1</span><h3 class="formula-card__title">수렴부 벽면 — 3차·5차 다항식</h3></div>
+          <p class="formula-card__why">목(x = 0)에서 벽 기울기가 0이어야 곡률이 매끄럽고, 전실 입구(x = −L)에서도 기울기 0이어야 경계층이 떨어지지 않는다. 양 끝에서 기울기 0을 만족하는 가장 간단한 다항식이 3차이고, <strong>곡률까지 0</strong>으로 맞추려면 5차(벨–메타 다항식)다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">3차</span><span class="eq-body"><i>r</i>(<i>s</i>) = <i>r</i><sub>t</sub> + (<i>r</i><sub>c</sub> − <i>r</i><sub>t</sub>) [1 − 3<i>s</i><sup>2</sup> + 2<i>s</i><sup>3</sup>],   <i>s</i> = (<i>x</i> + <i>L</i>)/<i>L</i></span></div>
+            <div class="eq-line"><span class="eq-label">5차</span><span class="eq-body"><i>r</i>(<i>s</i>) = <i>r</i><sub>t</sub> + (<i>r</i><sub>c</sub> − <i>r</i><sub>t</sub>) [1 − 10<i>s</i><sup>3</sup> + 15<i>s</i><sup>4</sup> − 6<i>s</i><sup>5</sup>]</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body"><i>r</i><sub>c</sub> 20 mm, <i>r</i><sub>t</sub> 10 mm, <i>L</i> 25 mm → x −25(20 mm) … x −10.3(14.1 mm) … x 0(10 mm)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>r</i><sub>c</sub> · <i>r</i><sub>t</sub></td><td><span class="sym-term">전실 반지름 · 목 반지름</span> <span class="sym-origin">(chamber radius, throat radius)</span><br><span class="sym-desc">수축비 A<sub>c</sub>/A* = (r<sub>c</sub>/r<sub>t</sub>)² = 4.0 (예)</span></td><td class="sym-unit-cell">mm</td></tr>
+            <tr><td class="sym-cell"><i>s</i></td><td><span class="sym-term">정규화 위치</span> <span class="sym-origin">(normalized axial coordinate)</span><br><span class="sym-desc">전실 입구 0 → 목 1</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>L</i></td><td><span class="sym-term">수렴부 길이</span> <span class="sym-origin">(contraction length)</span><br><span class="sym-desc">예: 25 mm — 원추 반각 ≈ 22°에 해당</span></td><td class="sym-unit-cell">mm</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 다항식은 목에서의 <b>곡률</b>이 (d²r/dx²) = −2(r<sub>c</sub>−r<sub>t</sub>)/L²(3차) 또는 0(5차)이다. 3차는 목에서 벽 곡률이 갑자기 끊기고, 5차는 곡률이 0에서 출발해 부드럽다. 대신 5차는 목 근처가 조금 더 좁게(평평하게) 보인다 — 그림 2-3.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch02-fig4-convergent.png" width="1600" height="780" loading="lazy" decoding="async" alt="수렴부 세 형상 비교 그래프. 전실 반지름 20 mm에서 목 반지름 10 mm까지 길이 25 mm. 5차 다항식(파랑 실선), 3차 다항식(갈색 점선), 원호 두 개(빨강 점선, R1 21.2 mm와 목 호 R2 15 mm)를 겹쳐 그렸다.">
+          <figcaption>그림 2-3. 수렴부 세 형상 — 전실 r 20 mm → 목 r 10 mm, 길이 25 mm. 5차 다항식(실선)은 목 근처가 매끄럽고, 원호 두 개(점선, R1 21.2 mm + 목 호 R2 1.5 r* = 15 mm)는 가공이 쉽다(CNC 선삭에서 원호 보간이 간단). 3차(파선)는 중간이 조금 부푼다.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 확산부 ① 원추 15° — 가장 단순한 기준</h2>
+        <p>목에서 출구까지 벽을 <strong>곧은 원뿔</strong>로 만들고, 반각을 15°로 잡는 것이 가장 흔한 기준이다(12~18° 중 15°). 출구 반지름은 r<sub>e</sub> = r*√(A<sub>e</sub>/A*) = 10×1.299 = 12.99 mm, 길이는 L = (r<sub>e</sub> − r*)/tan 15° = 2.99/0.2679 = <strong>11.16 mm</strong>다. 도면 한 줄이면 끝나고, CNC·선반·프린터 어디서든 만들 수 있다.</p>
+        <p>대가는 <strong>발산 손실</strong>이다. 출구에서 공기가 15°로 비껴 나가므로, 축 방향으로 쓸 수 있는 추력은 cos 15°만큼만 남는다. 손실 계수 λ로 적으면 <strong>0.983</strong> — 1.7 % 손실이다.</p>
+
+        <section class="formula-card" id="eq-2-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-2</span><h3 class="formula-card__title">원추의 발산 손실 — 왜 원뿔은 1.7 %를 잃는가</h3></div>
+          <p class="formula-card__where">원추 노즐 발산 손실(Malina 1940 · Sutton 3장)</p>
+          <p class="formula-card__why">원추 노즐의 출구 속도는 크기 V<sub>e</sub> 그대로지만, 방향이 반각 α만큼 축에서 벗어나 있다. 축 방향 성분은 V<sub>e</sub> cos α이므로 추력은 그 비율만 남는다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">식</span><span class="eq-body">λ = (1 + cos <i>α</i>)/2   (원추 반각 <i>α</i>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body"><i>α</i> 15° → λ = (1 + 0.9659)/2 = <strong>0.9830</strong> (손실 1.70 %) · α 12° → 0.9891 · α 18° → 0.9755</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>α</i></td><td><span class="sym-term">원추 반각</span> <span class="sym-origin">(cone half-angle)</span><br><span class="sym-desc">축과 벽이 이루는 각</span></td><td class="sym-unit-cell">도(°)</td></tr>
+            <tr><td class="sym-cell">λ</td><td><span class="sym-term">발산 손실 계수</span> <span class="sym-origin">(divergence loss factor)</span><br><span class="sym-desc">축 방향 추력 ÷ 1차원 이상 추력</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 기준 노즐의 실제 추력 어림: 1차원 296.7 N × λ 0.983 = <b>291.6 N</b>. 여기서 벽면 마찰(1~2 %)을 더 빼면 286~288 N이 된다 — 3장 CFD가 본격적으로 계산하는 값의 출발점이다.</p>
+        </section>
+
+        <h2 id="sec4">4. 확산부 ② Rao 포물선 근사 — 80 % 벨</h2>
+        <p>원추를 그대로 쓰면 길다(면적비가 클 때 특히). 라오(G. V. R. Rao)는 1958~1960년에 <strong>특성선법으로 구한 최적 윤곽</strong>을 짧은 <strong>포물선(벨)</strong>으로 근사하는 방법을 냈다. 실무에서 ‘Rao 노즐’이라 부르는 것이 이것이다 — <strong>길이는 같은 면적비의 원추 15°의 80 %</strong>로 줄이고, 출구 각을 작게 잡아 손실을 0.5 % 수준으로 낮춘다.</p>
+        <p>구성은 세 조각이다. <strong>① 목 출구 원호</strong>(반지름 0.382 r<sub>t</sub>, 각도 θ<sub>n</sub>까지), <strong>② 포물선(2차 베지어)</strong> N → E, <strong>③ 출구</strong> E에서 각 θ<sub>e</sub>. θ<sub>n</sub>·θ<sub>e</sub>는 면적비와 길이 비(60~100 %)로 도표에서 읽는다(표 2-1).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. Rao 포물선(벨) 80 % 길이의 시작각 θ<sub>n</sub>과 출구각 θ<sub>e</sub> (Sutton &amp; Biblarz 표 3-4, 도(°) — γ 1.2~1.4 공통 근사)</caption>
+            <thead><tr><th>면적비 ε = A<sub>e</sub>/A*</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>8</th><th>10</th><th>20</th><th>50</th><th>100</th></tr></thead>
+            <tbody>
+              <tr><th>θ<sub>n</sub> (시작각)</th><td>17.0</td><td>21.0</td><td>24.0</td><td>24.5</td><td>25.0</td><td>26.0</td><td>26.5</td><td>28.5</td><td>31.0</td><td>33.0</td></tr>
+              <tr><th>θ<sub>e</sub> (출구각)</th><td>8.5</td><td>10.5</td><td>12.5</td><td>12.0</td><td>11.5</td><td>10.5</td><td>10.0</td><td>8.5</td><td>6.5</td><td>5.0</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <section class="formula-card" id="eq-2-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-3</span><h3 class="formula-card__title">Rao 벨 — 길이와 포물선(2차 베지어)</h3></div>
+          <p class="formula-card__why">길이는 원추의 80 %로 정해지고, 시작점 N(목 원호 끝)과 출구점 E를 잇는 곡선은 N·E의 접선(θ<sub>n</sub>, θ<sub>e</sub>)이 만나는 점 Q를 조종점으로 하는 2차 베지어로 그린다. N·E·Q 세 점만 있으면 곡선이 정해진다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">길이</span><span class="eq-body"><i>L</i> = 0.8 · (<i>r</i><sub>e</sub> − <i>r</i><sub>t</sub>)/tan 15°,  <i>r</i><sub>e</sub> = <i>r</i><sub>t</sub> √<i>ε</i></span></div>
+            <div class="eq-line"><span class="eq-label">베지어</span><span class="eq-body"><i>x</i>(<i>t</i>) = (1−<i>t</i>)²<i>x</i><sub>N</sub> + 2<i>t</i>(1−<i>t</i>)<i>x</i><sub>Q</sub> + <i>t</i>²<i>x</i><sub>E</sub>,  <i>y</i>(<i>t</i>)도 같은 꼴 (0 ≤ <i>t</i> ≤ 1)</span></div>
+            <div class="eq-line"><span class="eq-label">Q</span><span class="eq-body"><i>Q</i> = (N에서 기울기 tan θ<sub>n</sub>인 직선) ∩ (E에서 기울기 tan θ<sub>e</sub>인 직선)</span></div>
+            <div class="eq-line"><span class="eq-label">예 (마하 3.0)</span><span class="eq-body">ε 4.23 → θ<sub>n</sub> 24.1°, θ<sub>e</sub> 12.3° → <i>r</i><sub>e</sub> 20.58 mm, <i>L</i> 31.6 mm (원추 39.5 mm의 80 %) · Q (17.6, 17.5) mm</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">ε</td><td><span class="sym-term">면적비</span> <span class="sym-origin">(expansion / area ratio)</span><br><span class="sym-desc">A<sub>e</sub>/A* — 마하 2.0에서 1.6875, 3.0에서 4.2346</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell">θ<sub>n</sub> · θ<sub>e</sub></td><td><span class="sym-term">시작각 · 출구각</span> <span class="sym-origin">(initial angle, exit angle)</span><br><span class="sym-desc">목 원호 끝과 출구에서의 벽 기울기</span></td><td class="sym-unit-cell">도(°)</td></tr>
+            <tr><td class="sym-cell"><i>Q</i></td><td><span class="sym-term">조종점</span> <span class="sym-origin">(Bezier control point)</span><br><span class="sym-desc">두 접선의 교점 — 곡선은 거치지 않는다</span></td><td class="sym-unit-cell">mm</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> <b>주의.</b> 마하 2.0의 면적비 1.6875는 Rao 도표의 범위(ε ≳ 4)보다 작다. 표 2-1의 ε 2.0 행(17°, 8.5°)을 그대로 쓰면 길이 8.9 mm에서 출구 반지름 12.99 mm에 <b>닿지 않는다</b>(시작각 17°의 평균 기울기로는 부족). 그래서 이 장의 Rao 예는 도표가 안전하게 덮는 <b>마하 3.0(ε 4.23)</b>으로 잡았다. 또 Rao 포물선은 축에 대해 <b>기울어진(canted) 포물선</b>이어야 두 점·두 접선을 모두 만족한다는 점이 알려져 있다(NASA SP-8120; RRS 2023). 스크립트는 2차 베지어로 같은 조건을 그린다.</p>
+        </section>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch02-photo2-hyst-nozzle-block.jpg" width="1400" height="1004" loading="lazy" decoding="async" alt="NASA 10x14인치 극초음속 터널의 노즐과 시험부 블록. 한쪽 벽을 떼어 내 안쪽 유로가 보이는 사진.">
+          <figcaption>그림 2-4. NASA <strong>10×14인치 극초음속 터널</strong>의 노즐·시험부 블록(한쪽 벽 제거). 윤곽이 깎인 큰 금속 덩어리 하나가 노즐 전체다 — 좌표를 도면으로 넣고 CNC로 깎는 일(5장)이 실제로는 이런 크기로 이뤄진다.</figcaption>
+          <span class="credit">사진: NASA on The Commons (A-14618.1), <a href="https://commons.wikimedia.org/wiki/File:10-_x_14-Inch_Hypersonic_Tunnel_(9416061794).jpg" rel="noopener">Wikimedia Commons</a>, No known copyright restrictions (축소)</span>
+        </figure>
+
+        <h2 id="sec5">5. 확산부 ③ 특성선법(MOC) — 출구를 균일하게</h2>
+        <p>원추·Rao 모두 출구에서 공기가 비스듬히 나간다. <strong>출구 유동을 축과 나란하고 균일하게</strong> 만들고 싶으면 <strong>특성선법</strong>(Method of Characteristics, MOC)을 쓴다. 초음속 유동의 ‘정보가 달리는 길’인 <strong>특성선</strong>을 격자처럼 이어 붙여 벽을 정하는 방법이다.</p>
+        <p>열쇠는 두 함수다. <strong>프란틀-마이어 함수 ν(M)</strong>는 “마하 1에서 시작해 M까지 팽창하며 <strong>몇 도를 꺾였는가</strong>”를 재는 각이다. 마하 2.0이면 26.38°다. <strong>마하각 μ(M)</strong> = asin(1/M)은 “흐름이 마하 M일 때 <strong>압력 신호가 달리는 선</strong>이 흐름과 이루는 각”이다. 마하 2.0이면 30°다.</p>
+
+        <section class="formula-card" id="eq-2-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-4</span><h3 class="formula-card__title">프란틀-마이어 함수와 마하각</h3></div>
+          <p class="formula-card__where">2차원 정상 등엔트로피 초음속 유동 · Anderson 11장 · Zucrow &amp; Hoffman 2권</p>
+          <p class="formula-card__why">초음속에서는 압력 변화가 <strong>마하각만큼 기울어진 선</strong>을 타고 전달된다. 그 선을 따라 유동 방향 θ와 ν가 짝을 지어 변하므로(호환식), ν와 θ만 알면 격자점의 마하 수와 방향을 모두 알 수 있다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">ν</span><span class="eq-body">ν(<i>M</i>) = √((<i>γ</i>+1)/(<i>γ</i>−1)) · atan √[((<i>γ</i>−1)/(<i>γ</i>+1))(<i>M</i><sup>2</sup>−1)] − atan √(<i>M</i><sup>2</sup>−1)</span></div>
+            <div class="eq-line"><span class="eq-label">μ</span><span class="eq-body">μ(<i>M</i>) = asin(1/<i>M</i>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body"><i>M</i> 2.0 → 2.4495 × atan(0.4082 × √3) − atan(√3) = 2.4495 × 35.264° − 60.00° = 86.38° − 60.00° = <strong>26.38°</strong> · μ = asin(0.5) = 30.00°</span></div>
+            <div class="eq-line"><span class="eq-label">목 모서리</span><span class="eq-body">최소길이 노즐의 초기 벽각 θ<sub>max</sub> = ν<sub>e</sub>/2 = 13.19° (중심선에서 한 번 더 꺾여 2θ<sub>max</sub> = ν<sub>e</sub>가 된다)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">ν</td><td><span class="sym-term">프란틀-마이어 함수</span> <span class="sym-origin">(Prandtl-Meyer function)</span><br><span class="sym-desc">마하 1에서 M까지 등엔트로피 팽창 때 꺾이는 각</span></td><td class="sym-unit-cell">라디안(또는 도)</td></tr>
+            <tr><td class="sym-cell">μ</td><td><span class="sym-term">마하각</span> <span class="sym-origin">(Mach angle)</span><br><span class="sym-desc">특성선(마하선)이 유동 방향과 이루는 각</span></td><td class="sym-unit-cell">라디안(또는 도)</td></tr>
+            <tr><td class="sym-cell">θ</td><td><span class="sym-term">유동 방향각</span> <span class="sym-origin">(flow angle)</span><br><span class="sym-desc">축과 이루는 각, 위쪽 +</span></td><td class="sym-unit-cell">라디안(또는 도)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 대입 줄의 ‘√3’은 M² − 1 = 3에서 왔다. ν(2.0)을 손으로 계산해 26.38°가 나오면 계산기 사용법은 끝이다. 공기(γ 1.4)에서 ν는 마하 3에서 49.76°, 마하 4에서 65.78°다(그림 2-5).</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch02-fig3-pm-mach.png" width="1600" height="800" loading="lazy" decoding="async" alt="프란틀-마이어 함수와 마하각 곡선. 마하 수 1~4에서 ν는 단조 증가해 26.38도(마하 2), μ는 감소해 30도(마하 2), θ_max는 ν/2로 13.19도(마하 2).">
+          <figcaption>그림 2-5. 프란틀-마이어 함수 ν(M)(파랑)와 마하각 μ(M)(빨강), 그리고 최소길이 노즐의 초기 벽각 ν/2(파랑 파선). 마하 2.0에서 ν 26.38°, μ 30.00°, θ<sub>max</sub> 13.19°.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-2-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-5</span><h3 class="formula-card__title">특성선 두 가족과 호환식 — 격자를 잇는 규칙</h3></div>
+          <p class="formula-card__where">2차원 정상 등엔트로피 흐름의 호환식 · Anderson 11장</p>
+          <p class="formula-card__why">특성선은 두 가족이다. <strong>C+</strong>는 흐름 위쪽(오른쪽 위)으로 달리고, <strong>C−</strong>는 아래쪽(오른쪽 아래)으로 달린다. 각 가족 위에서 ‘θ ± ν’가 일정하다. 이 두 규칙이 특성선 격자점의 (x, y, θ, ν, M)을 차례로 정한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">C+</span><span class="eq-body">방향각 = θ + μ,  선 위에서 <strong>θ − ν = 일정</strong></span></div>
+            <div class="eq-line"><span class="eq-label">C−</span><span class="eq-body">방향각 = θ − μ,  선 위에서 <strong>θ + ν = 일정</strong></span></div>
+            <div class="eq-line"><span class="eq-label">격자점</span><span class="eq-body">(i, j) = C+ i와 C− j의 교점 → θ = θ<sub>j</sub> − θ<sub>i</sub>,  ν = θ<sub>j</sub> + θ<sub>i</sub></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">C+ · C−</td><td><span class="sym-term">특성선 두 가족</span> <span class="sym-origin">(right-running / left-running characteristics)</span><br><span class="sym-desc">유동에 대해 시계·반시계 방향으로 기운 마하선</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">i, j</td><td><span class="sym-term">특성선 번호</span> <span class="sym-origin">(characteristic index)</span><br><span class="sym-desc">목 모서리 팽창팬을 N개로 나눈 파 번호(1~N)</span></td><td class="sym-unit-cell">—</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 왜 θ = θ<sub>j</sub> − θ<sub>i</sub>, ν = θ<sub>j</sub> + θ<sub>i</sub>인가. 반사된 C+ i는 중심선에서 ‘θ − ν = −2θ<sub>i</sub>’(중심선에서 θ = 0, ν = 2θ<sub>i</sub>)를 들고 올라오고, 팽창팬 C− j는 ‘θ + ν = 2θ<sub>j</sub>’를 들고 내려온다. 두 식을 더하고 빼면 그대로 나온다.</p>
+        </section>
+
+        <div class="callout">
+          <strong>최소길이 노즐(MNL)을 특성선법으로 만드는 7걸음 — <code>nozzle_moc_contour.py</code>가 하는 일</strong>
+          ① 마하 M<sub>e</sub> 2.0의 ν<sub>e</sub> = 26.38°를 구해 팽창 각을 <strong>θ<sub>max</sub> = ν<sub>e</sub>/2 = 13.19°</strong>로 정한다(목 모서리 A의 벽각).<br>
+          ② 팽창팬을 N = 60개로 나눠 θ<sub>i</sub> = ν<sub>i</sub> = i·Δθ (Δθ = 0.2198°), 마하 M<sub>i</sub>(ν<sub>i</sub>)와 마하각 μ<sub>i</sub>를 구한다.<br>
+          ③ 팽창팬 C− 파 i를 목 모서리 A(0, 10 mm)에서 방향 (θ<sub>i</sub> − μ<sub>i</sub>)로 그어, 중심선 y = 0과의 교점 C<sub>i</sub>를 얻는다(x = r* · cot(μ<sub>i</sub> − θ<sub>i</sub>)). 첫 파는 −76.11°, 마지막 파는 −27.19°.<br>
+          ④ 중심선에서 반사된 C+ 파 i는 θ − ν = −2θ<sub>i</sub>를 들고 방향 μ(ν = 2θ<sub>i</sub>)로 올라가, 뒤따르는 C− 파 j = i+1…N과 차례로 만나며 <strong>격자점 1,770개</strong>를 만든다.<br>
+          ⑤ 마지막 팽창파 N(θ<sub>max</sub> = 13.19°)과 반사파를 지나, 파 i가 벽에 닿는 점 W<sub>i</sub>에서 벽 기울기가 θ<sub>max</sub> − θ<sub>i</sub>로 꺾인다.<br>
+          ⑥ 파 N이 닿는 <strong>W<sub>N</sub> = (48.764 mm, 16.916 mm)</strong>에서 벽 기울기 0 — 출구다. 반높이비 16.916/10 = <strong>1.6916</strong> (이론 1.6875, N 60에서 0.24 % 차이). 마지막 반사파 방향은 정확히 μ<sub>e</sub> = 30.00°, 출구 마하 2.0000.<br>
+          ⑦ 벽면 점 61개를 (x, y)로 내보내고, 중심선 반사점 60개와 격자점 1,770개를 함께 CSV에 담는다(1,891행).
+        </div>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch02-fig2-moc-net.png" width="1600" height="800" loading="lazy" decoding="async" alt="마하 2.0 평면 최소길이 노즐의 특성선 격자. 목 모서리 A에서 뻗는 연한 파란 팽창팬 C− 파, 중심선 C_i에서 반사된 C+ 파, 격자점, 굵은 벽면과 출구 모서리 W_N(48.8 mm, 16.9 mm), 출구 단면.">
+          <figcaption>그림 2-6. 특성선 격자(실제 계산값, 60개 파). 목 모서리 A에서 뻗은 C− 팽창팬(연파랑)이 중심선에서 반사되어 C+ 파(청)가 되고, 격자점(검은 점)을 지나 벽에 닿을 때마다 벽이 조금씩 꺾여 출구 W<sub>N</sub>에서 기울기 0이 된다. 출구(x 48.8 mm)의 유동은 균일한 마하 2.0이다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch02-photo3-fixed-nozzles.jpg" width="1200" height="791" loading="lazy" decoding="async" alt="NASA 1x3피트 초음속 풍동 1호의 고정 노즐이 설치된 시험부를 보여 주는 흑백 사진.">
+          <figcaption>그림 2-7. NASA 1×3피트 초음속 풍동 1호에 설치된 <strong>고정 노즐</strong>. 마하 수마다 전용 윤곽을 따로 만들어 끼운다. 특성선법으로 만든 (x, y) 좌표표는 이렇게 노즐 블록 도면으로 넘어간다.</figcaption>
+          <span class="credit">사진: NASA on The Commons (A-1X3SST-17), <a href="https://commons.wikimedia.org/wiki/File:1-_x_3-Foot_Supersonic_Tunnel_No._1_(9416041272).jpg" rel="noopener">Wikimedia Commons</a>, No known copyright restrictions (축소)</span>
+        </figure>
+
+        <h2 id="sec6">6. 세 방법을 같은 저울에 — 비교표</h2>
+        <p>같은 면적비(마하 2.0, ε 1.6875)에서 원추와 특성선법을 견주고, Rao는 도표가 유효한 마하 3.0(ε 4.23)에서 원추와 견준다. 숫자가 말하는 것은 간단하다 — <strong>짧고 만들기 쉬운 원추는 1.7 %를 잃고, 균일 출구가 필요한 특성선법은 길이가 길다. Rao는 그 사이의 실용 타협점</strong>이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-2. 윤곽 세 방법 비교 (목 반지름 r* 10 mm 기준 · 마하 2.0 평면/축대칭 구분)</caption>
+            <thead><tr><th>방법</th><th>길이</th><th>출구 흐름</th><th>발산 손실 λ</th><th>만들기</th><th>언제 쓰는가</th></tr></thead>
+            <tbody>
+              <tr><th>원추 15° (축대칭, 마하 2.0)</th><td><strong>11.16 mm</strong> (r<sub>e</sub> 12.99 mm)</td><td>15°로 비껴 나감</td><td><strong>0.983</strong> (1.7 % 손실)</td><td>가장 쉬움 — 직선 원뿔</td><td>시험용·소형·예산 우선, 손실 허용</td></tr>
+              <tr><th>Rao 80 % 벨 (축대칭, 마하 3.0 예)</th><td><strong>31.6 mm</strong> (원추 39.5 mm의 80 %)</td><td>θ<sub>e</sub> 12.3°로 비껴 나감</td><td>≈0.99 (손실 ≈1 %)</td><td>보통 — CNC 선삭·원호 보간</td><td>로켓 노즐 실무의 표준(RL10 등)</td></tr>
+              <tr><th>특성선법 최소길이 (평면, 마하 2.0)</th><td><strong>48.76 mm</strong> (반높이 16.92 mm)</td><td><strong>균일·축방향 마하 2.0</strong></td><td><strong>1.000</strong> (이론, 벽 마찰 별도)</td><td>어려움 — 점 61개 곡선·정밀 사상</td><td>풍동·시험 노즐, 균일 유동이 핵심일 때</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>‘특성선법이 48.8 mm로 더 길다’는 말이 의아할 수 있다. 최소길이 노즐의 ‘최소’는 <strong>출구가 균일·평행한 노즐 가운데서</strong> 가장 짧다는 뜻이다. 원추 11.2 mm는 그보다 짧지만 출구 유동이 기울어 있고 균일하지 않다. 그리고 평면(반높이 16.92 mm)과 축대칭(반지름 12.99 mm)은 같은 면적비라도 반지름비가 다르다 — 축대칭으로 같은 특성선법을 하려면 연속방정식에 소스항(ρv/r)이 붙는 <strong>Sauer 방법</strong>이 필요하고, 7장의 <strong>Sivells 방법</strong>이 그 계열이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch02-photo4-aswt-interior.jpg" width="1000" height="1275" loading="lazy" decoding="async" alt="NASA 애이브 실버스타인 초음속 풍동 노즐 내부에서 한쪽 벽이 뚜렷하게 휘고 다른 쪽은 거의 곧은 모습을 보여 주는 흑백 사진.">
+          <figcaption>그림 2-8. NASA <strong>애이브 실버스타인 초음속 풍동</strong>의 노즐 내부(1956년). 한쪽 벽은 뚜렷하게 휘고 다른 쪽은 거의 곧다 — 비대칭 <strong>곡선 윤곽</strong>이 실제로 어떤 모습인지 보여 준다.</figcaption>
+          <span class="credit">사진: NASA on The Commons (C-1956-42059), <a href="https://commons.wikimedia.org/wiki/File:Abe_Silverstein_Supersonic_Wind_Tunnel_(9417273972).jpg" rel="noopener">Wikimedia Commons</a>, No known copyright restrictions (축소)</span>
+        </figure>
+
+        <h2 id="sec7">7. 경계층 배제두께 δ* 보정 — 벽을 조금 넓힌다</h2>
+        <p>지금까지는 <strong>비점성</strong> 윤곽이다. 실제 노즐에는 벽에 붙은 <strong>경계층</strong>이 있어, 유효한 유로는 벽보다 <strong>배제두께</strong>(displacement thickness, δ*)만큼 좁다. 마하 2.0 노즐은 길이가 짧아도 레이놀즈 수가 200만~300만에 이르러 경계층이 난류로 성장한다. 출구에서 δ* ≈ 0.07 mm — 반지름 13 mm의 0.5 %다.</p>
+
+        <section class="formula-card" id="eq-2-6">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-6</span><h3 class="formula-card__title">경계층 배제두께 어림과 유효 윤곽</h3></div>
+          <p class="formula-card__why">난류 평판 경계층의 배제두께 어림식으로 출구 δ*를 잡고, 그만큼 벽을 바깥으로 밀어 유효 면적이 설계 면적비가 되게 한다. 정확한 값은 3장 CFD(벽면 격자)로 확인한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">δ*</span><span class="eq-body">δ* ≈ 0.046 <i>x</i> · <i>Re</i><sub>x</sub><sup>−1/5</sup>,  <i>Re</i><sub>x</sub> = <i>ρ V x</i> / μ</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body"><i>x</i> 0.030 m, ρ 2.1, V 500 m/s, μ 1.13×10<sup>−5</sup> → <i>Re</i> 2.8×10<sup>6</sup> → δ* ≈ 0.046×0.030×(2.8×10<sup>6</sup>)<sup>−0.2</sup> ≈ <strong>0.073 mm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">유효 벽</span><span class="eq-body"><i>r</i><sub>벽</sub>(<i>x</i>) = <i>r</i><sub>설계</sub>(<i>x</i>) + δ*(<i>x</i>) → 출구 12.99 → 13.06 mm, 면적비 +0.5 %</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">δ*</td><td><span class="sym-term">배제두께</span> <span class="sym-origin">(displacement thickness)</span><br><span class="sym-desc">경계층이 유효 유로를 좁히는 만큼의 두께</span></td><td class="sym-unit-cell">mm</td></tr>
+            <tr><td class="sym-cell"><i>Re</i><sub>x</sub></td><td><span class="sym-term">국소 레이놀즈 수</span> <span class="sym-origin">(local Reynolds number)</span><br><span class="sym-desc">ρVx/μ — 목부터 x까지의 길이 기준</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell">μ</td><td><span class="sym-term">점성계수</span> <span class="sym-origin">(dynamic viscosity)</span><br><span class="sym-desc">166.7 K에서 1.13×10<sup>−5</sup> Pa·s (식 3-2)</span></td><td class="sym-unit-cell">Pa·s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 이 어림식은 <b>난류 평판</b> 기준이다. 노즐의 확산부는 압력이 내려가는 순한(순압력구배) 흐름이라 실제 경계층은 평판보다 얇다. 그래서 실무에서는 <b>δ*를 0.5~1배 범위에서 조정</b>하며, 풍동 노즐은 벽에 0.5 % 안팎의 여유(또는 배제두께 보정)를 넣는다. 출구 반지름을 0.07 mm 키우면 면적비는 1.6875 → 1.696(0.5 % ↑).</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch02-fig5-bl-correction.png" width="1600" height="780" loading="lazy" decoding="async" alt="마하 2.0 원추 15도 윤곽에서 벽면(검은 실선)과 배제두께를 더한 유효 윤곽(빨간 파선, 세로 12배 과장)을 비교한 그래프. 출구에서 δ* 0.07 mm, 유효 반지름 12.99에서 13.06 mm, 면적비 0.5 퍼센트 증가.">
+          <figcaption>그림 2-9. 경계층 배제두께 보정(세로 방향 12배 과장). 목에서 거의 0이던 δ*가 출구에서 약 0.07 mm로 자란다 — 벽을 그만큼 바깥으로 밀면 유효 면적비가 설계값 1.6875와 맞는다.</figcaption>
+        </figure>
+
+        <h2 id="sec8">8. CAD로 넘기는 법 — 좌표표를 도면으로</h2>
+        <p>스크립트가 내보내는 <code>nozzle_moc_m2_coords.csv</code>는 <strong>종류(kind)·이름(point)·x·y·θ·M·ν</strong> 일곱 열이다. CAD에서는 <code>kind = wall</code>인 61행만 쓰면 된다. 순서대로 점을 찍고 <strong>스플라인</strong>으로 잇는다.</p>
+        <p><strong>주의 네 가지.</strong> ① 목(W<sub>0</sub>)에서 기울기가 <strong>0이 아니라 13.19°</strong>다(최소길이 노즐은 목 모서리가 날카롭다) — 앞쪽 수렴부 벽과 만나는 각을 그대로 살리고, 모서리를 둥글게 다듬지 말 것(D* 20 mm 기준 모서리 반지름 0.05 mm 이하). ② 출구(W<sub>N</sub>) 기울기는 0 — 축과 나란하다. ③ 좌표는 비점성 윤곽이므로 <strong>δ* 보정</strong>(7절)을 더할지 정한다. ④ 공차는 ±0.01~0.02 mm(지름 기준), 표면 거칠기 Ra 0.8~1.6 µm가 실무 기준이다. 가공은 5장에서 다룬다.</p>
+        <p>같은 스크립트가 <code>nozzle_contour_compare.csv</code>도 만든다 — 원추 15°(80점), Rao 80 % 벨(120점), 특성선법 평면(61점)을 한 파일에 담아 CAD에서 겹쳐 볼 수 있다.</p>
+
+        <h2 id="sec9">9. 다운로드 — MOC 스크립트와 좌표 CSV</h2>
+        <p>아래 스크립트는 <strong>표준 라이브러리만</strong> 쓴다. <code>python3 nozzle_moc_contour.py</code>를 실행하면 특성선 격자를 다시 계산해 좌표 CSV 두 개를 쓰고, 길이·면적비·마지막 파 방향을 출력한다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">nozzle_moc_contour.py — 특성선법 최소길이 노즐 윤곽 생성</span>
+            <span class="dl-card__d">프란틀-마이어 함수·역함수, 마하각, 팽창팬 60개 파, 중심선 반사(C+), 격자점 1,770개, 벽면 점 61개를 계산한다. 원추 15°·Rao 80 % 벨 윤곽도 함께 만들고, 마지막에 길이·면적비를 검산한다(16.916/10 = 1.6916). 머리말에 식·단위·한계.</span>
+            <span class="dl-card__meta">nozzle_moc_contour.py · 13,545 B<br>sha256 d40b2b38…ccb231</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_moc_contour.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">좌표 CSV · 1,891행</span>
+            <span class="dl-card__t">nozzle_moc_m2_coords.csv — 벽면 61점 + 중심선 60점 + 격자점 1,770점</span>
+            <span class="dl-card__d">열: kind(wall / centerline / node) · point(W0…W60, C1…C60, Ni_j) · x_mm · y_mm · theta_deg · Mach · nu_deg. CAD에는 kind = wall만 쓰면 된다(목 (0, 10) → 출구 (48.764, 16.916), 기울기 13.19° → 0°).</span>
+            <span class="dl-card__meta">nozzle_moc_m2_coords.csv · 83,955 B · 1,891행<br>sha256 7259376c…b73199</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_moc_m2_coords.csv" download>좌표 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">비교용 윤곽 CSV · 263행</span>
+            <span class="dl-card__t">nozzle_contour_compare.csv — 원추 15° · Rao 80 % 벨 · MOC 평면</span>
+            <span class="dl-card__d">열: kind(conical15 / rao80 / moc_planar) · x_mm · y_mm · theta_deg. 원추(마하 2.0, r_e 12.99 mm), Rao(마하 3.0, r_e 20.58 mm), MOC 평면(마하 2.0, 출구 반높이 16.92 mm)을 한 파일에 담았다.</span>
+            <span class="dl-card__meta">nozzle_contour_compare.csv · 7,145 B · 263행<br>sha256 af786d97…d92336</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_contour_compare.csv" download>비교 윤곽 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 nozzle_moc_contour.py</code>. 머리말의 상수 <code>M_EXIT·N_CHAR·H_STAR</code>만 바꾸면 다른 마하의 최소길이 노즐을 만든다(예: <code>M_EXIT = 3.0</code>). 평면 유동 기준임을 잊지 말 것 — 축대칭은 7장 Sivells에서 다룬다.</p>
+
+        <h2 id="sec10">10. 정리 — 그리고 3장</h2>
+        <p>이 장의 선택지는 셋이다. <strong>원추 15°</strong>는 11.16 mm·λ 0.983으로 가장 짧고 쉽다. <strong>Rao 80 % 벨</strong>은 같은 면적비에서 길이를 80 %로 줄이고 손실을 1 % 안팎으로 낮춘다(마하 3.0에서 31.6 mm vs 39.5 mm). <strong>특성선법 최소길이 노즐</strong>은 48.76 mm로 길지만 출구가 균일·축방향 마하 2.0이 되고, 좌표 61점이 그대로 CAD로 간다. 어느 쪽이든 <strong>δ* 0.07 mm 보정</strong>으로 유효 면적비를 설계값에 맞춘다.</p>
+        <p>윤곽이 정해졌으니 이제 <strong>공기(CFD)</strong>에 넣는다. 3장에서 해석 영역, 축대칭 격자, k-ω SST 난류 모델, 격자 독립성(GCI), 그리고 과팽창·부족팽창 때 배기에서 보이는 <strong>충격파 다이아몬드</strong>와 <strong>박리 판정</strong>을 다룬다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>nozzle_moc_contour.py</code>에서 <code>N_CHAR</code>를 60 → 20 → 120으로 바꿔 출구 반높이비가 1.6875에 얼마나 가까워지는지 적어 보기(60에서 1.6916). ② <code>M_EXIT = 3.0</code>으로 바꿔 최소길이 노즐 길이가 얼마가 되는지 구하고, 표 2-2의 원추 39.5 mm·Rao 31.6 mm와 비교하기. ③ 엑셀에서 <code>nozzle_moc_m2_coords.csv</code>의 <code>wall</code> 행 61개를 x-y 산점도로 그려 보기 — 목 모서리의 기울기가 13.19°인지 눈으로 확인. ④ 식 2-2로 원추 반각 10°·12°·15°·20°의 λ를 계산해, ‘왜 15°가 기준인지’를 손실-길이 맞바꿈으로 설명해 보기. ⑤ 식 2-6에서 출구 온도 166.7 K의 μ 1.13×10<sup>−5</sup>를 넣어 δ*를 다시 계산하고, 면적비가 몇 % 커지는지 구하기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://openlibrary.org/search?q=Sutton+Rocket+Propulsion+Elements" rel="noopener">G. P. Sutton &amp; O. Biblarz, <em>Rocket Propulsion Elements</em>, 9th ed., Wiley (Rao 표·발산 손실)</a> · <a href="https://openlibrary.org/search?q=Anderson+Modern+Compressible+Flow" rel="noopener">J. D. Anderson Jr., <em>Modern Compressible Flow</em>, 3rd ed., McGraw-Hill (특성선법, 최소길이 노즐)</a> · <a href="https://openlibrary.org/search?q=Zucrow+Hoffman+Gas+Dynamics" rel="noopener">M. J. Zucrow &amp; J. D. Hoffman, <em>Gas Dynamics</em> Vol. 2, Wiley (축대칭 특성선법)</a> · <a href="https://rrs.org/2023/01/28/making-correct-parabolic-nozzles/" rel="noopener">R. Garcia, <em>Making Correct Parabolic Nozzles</em>, Reaction Research Society (2023) (canted parabola)</a> · <a href="https://www.aspirespace.org.uk/downloads/Thrust%20optimised%20parabolic%20nozzle.pdf" rel="noopener">R. Newlands, <em>The Thrust Optimised Parabolic Nozzle</em>, AspireSpace (2004)</a> · <a href="https://www.nasa.gov/wp-content/uploads/2023/04/sp-8120.pdf" rel="noopener">NASA SP-8120, <em>Liquid Rocket Engine Nozzles</em></a> · <a href="p2-ch01.html">3편 1장. 초음속 유동을 만드는 법 — 라발 노즐</a> · <a href="sup2-ch07.html">7편 7장. 엔진 시험의 세 가지 무대 — 자유류 · 준자유류 · 직접 연결 시험</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p20-ch01.html">
+          <span class="k">이전 글</span>
+          <span class="t">20편 1장. 1차원 설계 계산 — 면적비·질량유량·추력과 완전팽창</span>
+        </a>
+        <a class="next" href="p20-ch03.html">
+          <span class="k">다음 글</span>
+          <span class="t">20편 3장. CFD 해석 실전 — 격자·k-ω SST·충격파 다이아몬드와 박리 판정</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224d"></script>
+</body>
+</html>

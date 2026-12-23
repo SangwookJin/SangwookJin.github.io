@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>20편 프롤로그. 목에서 마하 1, 출구에서 마하 2 — 노즐 하나를 설계에서 시험까지 — 바람과 불의 공학</title>
+<meta name="description" content="초음속 노즐 1부(프롤로그+1~3장) — 라발 노즐 원리, 설계→해석→제작→시험 7단계 로드맵, 콜드플로(마하 2.0)·고온 로켓·고엔탈피(Sivells) 세 노즐 비교, 압력·소음·온도 안전 경고, 수식 읽는 법. 도해 3장·사진 3장·표 3개·수식 카드 1개.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p20-prologue.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="20편 프롤로그. 목에서 마하 1, 출구에서 마하 2 — 노즐 하나를 설계에서 시험까지">
+<meta property="og:description" content="라발 노즐 원리, 7단계 로드맵, 콜드플로·고온 로켓·고엔탈피 노즐 비교, 압력·소음·온도 안전, 20편 7장 차례. 1부(프롤로그+1~3장) — 도해 3·사진 3·표 3·수식 1.">
+<meta property="og:url" content="https://sangwookjin.github.io/p20-prologue.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p20-prologue-fig1-laval-principle.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "20편 프롤로그. 목에서 마하 1, 출구에서 마하 2 — 노즐 하나를 설계에서 시험까지",
+  "description": "라발 노즐 원리, 7단계 로드맵, 콜드플로·고온 로켓·고엔탈피 노즐 비교, 압력·소음·온도 안전, 20편 7장 차례. 1부(프롤로그+1~3장) — 도해 3·사진 3·표 3·수식 1.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p20-prologue.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p20-prologue.html",
+  "image": "https://sangwookjin.github.io/assets/img/p20-prologue-fig1-laval-principle.png",
+  "articleSection": "20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p20-outline">20편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p20-outline">20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드</a>
+        </nav>
+        <p class="eyebrow">20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드 · 프롤로그</p>
+        <span class="chip">20편 · 프롤로그</span>
+        <h1>목에서 마하 1, <span style="white-space:nowrap">출구에서 마하 2</span> — <span style="white-space:nowrap">노즐 하나를 설계에서 시험까지</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 15분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">총서의 <strong>제2책 · 제4권(1D 해석과 설계 실전)</strong>에 새 편이 붙는다. <strong>20편 「초음속 노즐 설계 · 제작 · 실험 실전 가이드」</strong>(프롤로그 + 전 7장)다. 이 편만은 다른 편들과 규칙이 다르다 — <strong>본문 안에 수식을 넣고, 손계산을 전부 보이고, 파이썬 스크립트와 CSV를 배포한다.</strong> 이유는 하나다. “<strong>누가 보더라도 그대로 따라 할 수 있게</strong>”라는 요청이 있었다. 1부(프롤로그 + 1~3장)는 <strong>마하 2.0 콜드플로 공기 노즐</strong> 하나를 기준으로 1차원 설계 → 윤곽(특성선법) → CFD까지를 끝까지 간다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 노즐은 압력을 속도로 바꾸는 저울이다</h2>
+        <p>정체실 안의 공기는 아직 느리지만 압력이 높다. 그 공기를 좁은 <strong>목</strong>(throat)으로 보내면 목에서 딱 <strong>마하 1</strong>이 되고, 그 뒤 <strong>확산부</strong>에서 면적을 넓히면 <strong>마하 2, 3, 그 이상</strong>으로 빨라진다. 이 단순한 관이 <strong>라발 노즐</strong>(de Laval nozzle, 드 라발 노즐)이다.</p>
+        <p>왜 좁히면 빨라지고, 넓히면 더 빨라지는가. 아음속에서는 <strong>면적이 줄면 속도가 오르고</strong>, 초음속에서는 반대로 <strong>면적이 늘면 속도가 오른다</strong>. 갈림길이 목이고, 그곳이 마하 1이다. 1880년대 후반 스웨덴의 구스타프 드 라발(Gustaf de Laval, 1845–1913)이 증기 터빈용으로 이 모양을 썼고, 20세기 초 로켓이 이 관을 빌려 쓰면서 ‘로켓 노즐’의 기본형이 됐다.</p>
+        <p>직관 하나만 붙들자. 출구의 낮은 압력을 미리 알려 주는 <strong>‘브레이크 신호’는 음속보다 빨리 거슬러 올라오지 못한다.</strong> 그래서 목에서 유동이 질식(choking, M 1)하고, 확산부는 앞뒤 압력차가 아니라 <strong>면적이 커지며 밀도가 압력보다 먼저 빠지는 기하</strong> 덕분에 가속한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-prologue-fig1-laval-principle.png" width="1600" height="900" loading="lazy" decoding="async" alt="라발 노즐 원리 도해. 왼쪽 정체실에서 수렴부를 지나 목(마하 1, 413 kPa, 250 K)에서 질식하고, 확산부에서 출구 마하 2.0(99.9 kPa, 167 K)으로 가속해 오른쪽으로 배기된다. 아래 상자에 목 대비 출구의 면적비 1.69배, 밀도비 0.36배, 속도비 1.63배와 곱이 1.000임을 보였다.">
+          <figcaption>그림 0-1. 라발 노즐의 원리(유동 왼쪽 → 오른쪽). 목(*) 대비 출구(e)에서 단면은 1.69배, 밀도는 0.36배, 속도는 1.63배 — 곱이 1.000으로 질량유량이 그대로다. 마하 2.0 공기 노즐의 실제 계산값.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-prologue-photo1-sr71-diamonds.jpg" width="1400" height="1116" loading="lazy" decoding="async" alt="이륙하는 SR-71의 두 엔진 배기 뒤로 다이아몬드 모양 충격파가 줄지어 보이는 NASA 사진.">
+          <figcaption>그림 0-2. 이륙하는 SR-71의 애프터버너 배기. 배럴처럼 되풀이되는 밝은 마름모가 <strong>충격파 다이아몬드</strong>(shock diamond)다 — 배기 압력이 주위 압력과 맞지 않을 때 생기는 파동의 흔적이다(3장).</figcaption>
+          <span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:SR-71_Takeoff_with_Afterburner_Showing_Shock_Diamonds_in_Exhaust.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. 이 편의 기준 노즐 — 마하 2.0 콜드플로, 다섯 숫자</h2>
+        <p>1~3장은 <strong>하나의 노즐</strong>을 끝까지 따라간다. <strong>상온 공기(콜드플로, cold-flow)</strong>를 압축한 정체실에서 목 직경 20밀리미터 노즐로 출구 마하 2.0을 만든다. 이 다섯 숫자가 설계의 전부다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 0-1. 1~3장 공통 기준 설계 — 입력 다섯 숫자와 그 결과</caption>
+            <thead><tr><th>입력</th><th>값</th><th>뜻</th></tr></thead>
+            <tbody>
+              <tr><th>P<sub>0</sub></th><td><strong>782 kPa</strong></td><td>정체실 절대압(전압)</td></tr>
+              <tr><th>T<sub>0</sub></th><td><strong>300 K</strong></td><td>정체실 전온도(27 °C)</td></tr>
+              <tr><th>D*</th><td><strong>20 mm</strong></td><td>목 직경 → 목 면적 A* 314.2 mm²</td></tr>
+              <tr><th>기체</th><td><strong>공기</strong> γ 1.4, R 287.05 J/(kg·K)</td><td>이상기체, 비열비 고정</td></tr>
+              <tr><th>P<sub>a</sub></th><td><strong>100 kPa</strong></td><td>주위 배압(대기압) — 설계점에서 완전팽창</td></tr>
+              <tr><th colspan="3" style="text-align:left">결과 (1장에서 손으로, 스크립트로)</th></tr>
+              <tr><th>M<sub>e</sub></th><td><strong>2.00</strong></td><td>출구 마하 수 (면적비 A/A* 1.6875)</td></tr>
+              <tr><th>D<sub>e</sub></th><td><strong>25.98 mm</strong></td><td>출구 직경, 출구 면적 A<sub>e</sub> 530.1 mm²</td></tr>
+              <tr><th>ṁ</th><td><strong>0.573 kg/s</strong></td><td>질량유량(목에서 질식)</td></tr>
+              <tr><th>F</th><td><strong>296.7 N</strong></td><td>추력(진공 349.7 N) ≈ 30 kgf</td></tr>
+              <tr><th>P<sub>e</sub> · T<sub>e</sub></th><td><strong>99.94 kPa · 166.7 K</strong></td><td>출구 압력·온도 — 대기압과 0.06 % 차이로 ‘완전팽창’</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-prologue-photo2-apollo-nozzle.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="1964년 NASA 추진시스템연구소에서 두 기술자가 아폴로 윤곽 로켓 노즐의 설치를 살피는 흑백 사진.">
+          <figcaption>그림 0-3. 1964년 NASA 루이스(현 글렌) 추진시스템연구소의 <strong>아폴로 윤곽 노즐</strong>(contour nozzle). 원추가 아닌 <strong>곡선 윤곽</strong>을 쓴 노즐로, ‘윤곽을 왜 곡선으로 만드는가’가 2장의 주제다.</figcaption>
+          <span class="credit">사진: NASA Glenn Research Center (GRC-1964-C-70929), <a href="https://commons.wikimedia.org/wiki/File:Apollo_Contour_Rocket_Nozzle_in_the_Propulsion_Systems_Laboratory_(GRC-1964-C-70929).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec3">3. 7단계 로드맵 — 설계에서 시험까지</h2>
+        <p>노즐 하나를 손에 넣는 길은 일곱 걸음이다. <strong>설계(1차원) → 윤곽(특성선법) → CFD → 열·구조 연성 → 제작·검사 → 성능 확인 시험 → 고엔탈피 노즐</strong>. 1부(프롤로그 + 1~3장)가 앞의 세 걸음을, 2부(4~7장, 발행 예정)가 뒤의 네 걸음을 맡는다.</p>
+        <p>각 걸음의 <strong>출력물</strong>이 다음 걸음의 입력이 된다. 1장이 주는 것은 면적비와 치수(<code>D_e 26.0 mm</code>), 2장이 주는 것은 <strong>점 60여 개의 (x, y) 좌표</strong>, 3장이 주는 것은 <strong>격자 독립성(GCI 0.17 %)을 통과한 추력과 플룸의 파동 구조</strong>다. 5장 제작은 2장의 좌표를 CNC·EDM·3D프린터에 넘기고, 6장 시험은 1장의 예측값(ṁ 0.573 kg/s, F 296.7 N)과 실제 측정을 맞춰 본다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-prologue-fig2-roadmap.png" width="1600" height="900" loading="lazy" decoding="async" alt="20편 7단계 로드맵 도해. 1장 1차원 설계, 2장 윤곽 설계(특성선법), 3장 CFD 해석은 발행 완료(파랑), 4장 열·구조 연성, 5장 제작·검사, 6장 성능 확인 시험, 7장 고엔탈피 노즐(Sivells)은 발행 예정(회색)으로 이어진다.">
+          <figcaption>그림 0-4. 20편 7단계 로드맵. 파랑이 1부(지금 발행된 프롤로그 + 1~3장), 회색이 2부(4~7장 예정)다. 1장·2장은 파이썬 스크립트와 CSV 다운로드가 붙는다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 0-2. 20편 전체 차례 — 1부(발행 완료)와 2부(예정)</caption>
+            <thead><tr><th>부</th><th>장</th><th>제목</th><th>다루는 것 · 출력물</th></tr></thead>
+            <tbody>
+              <tr><th rowspan="4">1부<br>(발행)</th><td>프롤로그</td><td>목에서 마하 1, 출구에서 마하 2</td><td>원리 · 7단계 로드맵 · 세 노즐 비교 · 안전</td></tr>
+              <tr><td>1장</td><td>1차원 설계 계산</td><td>면적비·질량유량·추력·c*·C<sub>F</sub>·팽창 판정 · <code>nozzle_1d_design.py</code></td></tr>
+              <tr><td>2장</td><td>노즐 윤곽(컨투어) 설계</td><td>원추 15° · Rao 포물선 · 특성선법(MOC) · 수렴부 · δ* 보정 · <code>nozzle_moc_contour.py</code></td></tr>
+              <tr><td>3장</td><td>CFD 해석 실전</td><td>영역·경계조건 · 축대칭 격자(y+ 1) · k-ω SST · GCI · 충격파 다이아몬드·Summerfield 박리 · OpenFOAM/SU2</td></tr>
+              <tr><th rowspan="4">2부<br>(예정)</th><td>4장</td><td>열·구조 연성 해석 (CHT/FSI)</td><td>벽 열전달·재생냉각, 열팽창·열응력, 고온 로켓 노즐과의 비교</td></tr>
+              <tr><td>5장</td><td>제작 · 검사</td><td>CNC 선삭 · EDM · LPBF 적층 · 연마, 3좌표 측정, 압력·기밀 시험</td></tr>
+              <tr><td>6장</td><td>성능 확인 실험</td><td>질량유량·추력·벽압 측정, 슐리렌·TDLAS, 팽창 판정표</td></tr>
+              <tr><td>7장</td><td>고엔탈피 극초음속 노즐과 Sivells 방법</td><td>마하 6 시험 노즐, 축대칭 특성선법(Sauer)으로 균일 출구를 만드는 Sivells 윤곽, 열보호</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec4">4. 세 가지 노즐 — 콜드플로 · 고온 로켓 · 고엔탈피</h2>
+        <p>같은 등엔트로피 식을 쓰지만 무대가 다르면 숫자가 크게 달라진다. <strong>콜드플로</strong>는 상온 공기(300 K)를 몇 기압으로 누른 것이라 벽이 차갑고 재료도 평범하다. <strong>고온 로켓</strong>은 연소가스 3,500 K, 7 MPa — 벽 열부하가 메가와트급이라 재생냉각과 CHT/FSI(4장)가 필요하다. <strong>고엔탈피 시험 노즐</strong>은 가열 공기 2,500 K, 10 MPa, 목 100 mm, 출구 마하 6 — 덩치와 열이 모두 크고, 출구 유동을 균일하게 만들기 위해 축대칭 특성선법(Sivells 방법, 7장)을 쓴다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-prologue-fig3-three-nozzles.png" width="1600" height="900" loading="lazy" decoding="async" alt="세 노즐 비교 도해. 콜드플로 공기 마하 2.0(300 K, 782 kPa, 목 20 mm, c* 429 m/s, 질량유량 0.573 kg/s, 추력 297 N), 고온 로켓(3,500 K, 7 MPa, 면적비 10, c* 1,806 m/s, 1.22 kg/s, 3.58 kN), 고엔탈피 시험 노즐(마하 6, 2,500 K, 10 MPa, 목 100 mm, 면적비 53.2, 63.5 kg/s, 136 kN)의 값을 나란히 비교.">
+          <figcaption>그림 0-5. 세 노즐의 비교. 모든 값은 1장과 같은 1차원 식으로 계산한 예시다. 콜드플로 노즐(1~3장 기준)에서 고온 로켓(4장)·고엔탈피 노즐(7장)로 갈수록 온도·압력·크기가 모두 커진다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-prologue-photo3-mach20-nozzles.jpg" width="1400" height="846" loading="lazy" decoding="async" alt="NASA 글렌연구소 22인치 마하 20 헬륨 터널의 세 가지 교체형 노즐을 펼쳐 놓은 사진.">
+          <figcaption>그림 0-6. NASA 글렌연구소 <strong>22인치 마하 20 헬륨 터널</strong>의 교체형 노즐 셋. 마하 수마다 윤곽이 다른 노즐을 갈아 끼운다 — “노즐 윤곽이 바뀌면 유동이 바뀐다”는 가장 직접적인 증거다(7장에서 다룬다).</figcaption>
+          <span class="credit">사진: NASA on The Commons (L-05233), <a href="https://commons.wikimedia.org/wiki/File:Hypersonic_Facilities_Complex_(9445573668).jpg" rel="noopener">Wikimedia Commons</a>, No known copyright restrictions (축소)</span>
+        </figure>
+
+        <h2 id="sec5">5. 이 편은 수식을 쓴다 — 읽는 법</h2>
+        <p>다른 편과 달리 20편은 본문에 <strong>수식 카드</strong>를 넣는다. 카드마다 <strong>식 · 기호 풀이 표 · 의미 · 대입 예시</strong>가 붙어 있어, 식을 모르는 독자도 대입 줄만 따라가면 숫자를 재현할 수 있다. 예를 하나 보자 — 전압 782 kPa, 마하 2.0일 때 정압(본래 압력)이 얼마인가.</p>
+
+        <section class="formula-card" id="eq-0-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 0-1</span><h3 class="formula-card__title">정압과 전압 — 압력비(등엔트로피)</h3></div>
+          <p class="formula-card__where">1장 식 1-1~1-3의 한 줄 요약 · 부록 2에는 별도 정리 없음(이 편 전용)</p>
+          <p class="formula-card__why">정체실에서 멈춰 있던 공기가 마하 M으로 빨라지면, <strong>전압(총압력) P<sub>0</sub>는 그대로</strong>인데 <strong>정압 P는 내려간다</strong>. 등엔트로피(가역·단열) 흐름에서 그 비율은 마하 수 하나로 정해진다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">식</span><span class="eq-body"><i>P</i> / <i>P</i><sub>0</sub> = [ 1 + ((<i>γ</i> − 1)/2) <i>M</i><sup>2</sup> ]<sup>−<i>γ</i>/(<i>γ</i> − 1)</sup></span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body"><i>γ</i> 1.4, <i>M</i> 2.0 → [1 + 0.2 × 4]<sup>−3.5</sup> = 1.8<sup>−3.5</sup> = 0.1278 → <i>P</i> = 782 × 0.1278 = 99.94 kPa</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>P</i></td><td><span class="sym-term">정압(본래 압력)</span> <span class="sym-origin">(static pressure)</span><br><span class="sym-desc">흐름과 함께 움직이는 압력계가 읽는 압력</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell"><i>P</i><sub>0</sub></td><td><span class="sym-term">전압(정체 압력)</span> <span class="sym-origin">(total / stagnation pressure)</span><br><span class="sym-desc">흐름을 가역단열로 멈췄을 때의 압력</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell"><i>M</i></td><td><span class="sym-term">마하 수</span> <span class="sym-origin">(Mach number)</span><br><span class="sym-desc">속도 ÷ 그 지점의 음속</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>γ</i></td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">정압비열 ÷ 정적비열. 공기 1.4</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 같은 식에서 온도비는 [1 + 0.2 M²]<sup>−1</sup> = 0.5556 → T 166.7 K, 밀도비는 그 2.5제곱 = 0.2300 → ρ 2.09 kg/m³다. <b>압력이 12.8 %로 줄 때 온도는 55.6 %, 밀도는 23.0 %</b> — 압력이 가장 먼저 빠진다.</p>
+        </section>
+
+        <h2 id="sec6">6. 안전 — 압력·소음·온도의 세 가지 경고</h2>
+        <p>이 편의 예시 노즐은 작아 보이지만 ‘장난감’이 아니다. <strong>782 kPa, 0.573 kg/s, 517 m/s, 297 N(≈ 30 kgf)</strong> — 사람을 밀어 넘길 수 있는 제트다. 계산과 제작보다 <strong>안전 확인을 먼저</strong> 한다.</p>
+        <p><strong>① 압력.</strong> 100리터 용기에 0.78 MPa(절대)를 채우면 저장 에너지는 PV ≈ 78 kJ — 1킬로그램을 78미터 들어 올리는 일이다. 압력 용기는 허용압력의 1.5배 이상으로 수압(또는 기밀) 시험을 하고, 릴리프 밸브·파열판·원격 밸브를 둔다. 배관·피팅의 허용압력을 반드시 확인한다(별책 1의 배관·피팅 규격 참고).</p>
+        <p><strong>② 소음과 제트.</strong> 초음속 제트는 수십 센티미터 안에서 <strong>130~160 dB</strong>에 이른다(제트 소음은 속도의 8제곱에 비례한다는 라이트힐(Lighthill) 법칙). 귀마개·방음벽 없이 노즐 정면 1미터 안에 서지 않는다. 배기 방향은 사람·벽·유리에서 멀리 두고, <strong>목 앞 정체실 구간에는 절대 손을 대지 않는다</strong>(정체실 압력이 그대로 걸린다).</p>
+        <p><strong>③ 온도.</strong> 콜드플로 노즐 출구는 <strong>166.7 K(영하 106 °C)</strong> — 동상 위험이 있다. 고엔탈피 노즐(그림 0-5의 7장 예시)은 정체실 2,500 K, 로켓 노즐은 3,500 K로 <strong>금속이 붉게 달아오르고 녹을 수 있다</strong>. 아크 가열·연소 시험은 전기·화재·질식(산소 결핍) 위험이 겹친다. 장비는 지정된 설비·절차·감독 아래에서만 돌린다.</p>
+
+        <div class="callout">
+          <strong>이 편을 읽는 순서 (따라 하기 체크리스트)</strong>
+          ① 프롤로그(이 글)에서 기준 노즐과 7단계를 잡는다 → ② 1장에서 손계산으로 <code>nozzle_1d_design.py</code>의 결과(ṁ 0.573 kg/s, F 296.7 N)를 재현한다 → ③ 2장에서 <code>nozzle_moc_contour.py</code>로 윤곽 좌표를 만들고 원추 15°·Rao와 비교한다 → ④ 3장에서 그 윤곽을 CFD에 넣어 격자 독립성(GCI)과 플룸의 파동을 확인한다. 수식을 먼저 읽지 말고, <strong>카드의 ‘대입’ 줄과 그림</strong>을 먼저 읽어도 좋다.
+        </div>
+
+        <p class="sources"><strong>이 글의 주요 자료</strong> — G. P. Sutton &amp; O. Biblarz, <em>Rocket Propulsion Elements</em>, 9th ed., Wiley (노즐·추력·Rao 근사) · J. D. Anderson Jr., <em>Modern Compressible Flow</em>, 3rd ed., McGraw-Hill (1차원 등엔트로피 흐름, 특성선법) · M. J. Zucrow &amp; J. D. Hoffman, <em>Gas Dynamics</em> Vol. 2, Wiley (축대칭 특성선법) · G. V. R. Rao, <em>Approximation of Optimum Thrust Nozzle Contour</em>, ARS Journal (1960) · A. J. Sivells, <em>A Computer Program for the Aerodynamic Design of Axisymmetric and Planar Nozzles for Supersonic and Hypersonic Wind Tunnels</em>, AEDC-TR-78-63 (1978) · <a href="sup2-ch07.html">7편 7장. 엔진 시험의 세 가지 무대 — 자유류·준자유류·직접 연결</a> · <a href="sup2-ch08.html">7편 8장. 컴퓨터 안의 풍동 — CFD와 세 가지 검증 문제</a> · <a href="p17-ch07.html">11편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST</a> · <a href="p2-ch01.html">3편 1장. 초음속 유동을 만드는 법 — 라발 노즐</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p17-ch09.html">
+          <span class="k">이전 글</span>
+          <span class="t">11편 9장. 소형 우주발사체 — 2단 액체 로켓의 Δv 배분과 질량비</span>
+        </a>
+        <a class="next" href="p20-ch01.html">
+          <span class="k">다음 글</span>
+          <span class="t">20편 1장. 1차원 설계 계산 — 면적비·질량유량·추력과 완전팽창</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224d"></script>
+</body>
+</html>

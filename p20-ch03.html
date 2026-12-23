@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>20편 3장. CFD 해석 실전 — 격자·k-ω SST·충격파 다이아몬드와 박리 판정 — 바람과 불의 공학</title>
+<meta name="description" content="초음속 노즐 CFD 실전 — 해석 영역(5 D*·15 D_e·10 D_e)과 경계조건, 축대칭 격자(y+≈1, 첫 칸 0.23~0.27 µm, 36층), k-ω SST·이상기체·Sutherland, GCI 0.17 %, 충격파 다이아몬드 셀 간격 31~36 mm, Summerfield 박리(Pa 250 kPa), OpenFOAM·SU2 체크리스트 — 수식 카드 5·도해 5장·사진 4장·표 3개.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p20-ch03.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="20편 3장. CFD 해석 실전 — 격자·k-ω SST·충격파 다이아몬드와 박리 판정">
+<meta property="og:description" content="해석 영역·경계조건, y+≈1 격자 0.3 µm, k-ω SST·Sutherland, GCI 0.17 %, 충격파 다이아몬드, Summerfield 박리 0.4, OpenFOAM·SU2 설정.">
+<meta property="og:url" content="https://sangwookjin.github.io/p20-ch03.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p20-ch03-fig1-domain-bc.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "20편 3장. CFD 해석 실전 — 격자·k-ω SST·충격파 다이아몬드와 박리 판정",
+  "description": "해석 영역·경계조건, y+≈1 격자 0.3 µm, k-ω SST·Sutherland, GCI 0.17 %, 충격파 다이아몬드, Summerfield 박리 0.4, OpenFOAM·SU2 설정.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p20-ch03.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p20-ch03.html",
+  "image": "https://sangwookjin.github.io/assets/img/p20-ch03-fig1-domain-bc.png",
+  "articleSection": "20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p20-outline">20편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p20-outline">20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드</a>
+        </nav>
+        <p class="eyebrow">20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드 · 3장</p>
+        <span class="chip">20편 · 3장</span>
+        <h1>CFD 해석 실전 — <span style="white-space:nowrap">격자·k-ω SST ·</span> <span style="white-space:nowrap">충격파 다이아몬드와 박리 판정</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 30분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">1차원 계산은 296.7 N을 주고, 원추 15°의 발산 손실을 빼면 291.6 N이다. 그 사이에 <strong>벽면 경계층</strong>, <strong>목 근처의 곡률</strong>, <strong>배기 플룸의 충격파</strong>가 숨어 있다. 3장은 그 차이를 계산으로 드러내는 절차다 — <strong>해석 영역과 경계조건 → 축대칭 격자(y+ ≈ 1) → k-ω SST 난류 → 격자 독립성(GCI) → 충격파 다이아몬드와 Summerfield 박리 판정 → OpenFOAM·SU2 설정 체크리스트</strong>. 1·2장의 기준 노즐(마하 2.0, D* 20 mm, 782 kPa·300 K)을 그대로 쓴다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. CFD가 1차원·윤곽에 더하는 것</h2>
+        <p>1차원 계산은 <strong>단면 평균</strong>만 안다. 2장 윤곽은 <strong>비점성</strong> 특성선으로 그렸다. CFD는 그 사이를 메운다 — <strong>벽에 붙은 경계층</strong>(점성·마찰·배제두께), <strong>목 근처의 큰 곡률</strong>, <strong>출구 밖으로 뻗는 배기 플룸의 파동</strong>, 그리고 <strong>과팽창 때의 박리</strong>다.</p>
+        <p>이 장의 목표는 ‘이쁜 그림’이 아니라 <strong>검증 가능한 숫자에 정직하게 도달하는 것</strong>이다. 그래서 격자 세 단계로 <strong>격자 독립성</strong>을 확인하고, 1차원·손실 계산과 <strong>교차 확인</strong>한다. 기대되는 답은 대략 이렇다 — 1차원 296.7 N → 원추 발산 손실(×0.983) 291.6 N → 점성 손실(1~2 %) → <strong>286~288 N</strong>.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch03-photo1-overexp-cfd.png" width="712" height="389" loading="lazy" decoding="async" alt="과팽창 제트의 CFD 결과 그림. 노즐 출구에서 나온 제트가 경사 충격파와 마하 디스크를 만들고 Ma>1 구역, 접촉면, 전단층이 색으로 표시되어 있다.">
+          <figcaption>그림 3-1. 과팽창(extremely over-expanded) 제트의 CFD — 마하 디스크(Ma 1 아래), 접촉면(slip line), 전단층을 색으로 보여 준다. 배압이 출구 압력보다 훨씬 높을 때 나타나는 구조며, 이 장 8~9절에서 다루는 ‘과팽창·박리’의 실물이다.</figcaption>
+          <span class="credit">그림: Alberto Taccori (Ansys CFX 19.1), <a href="https://commons.wikimedia.org/wiki/File:Extremely_over-expanded_jet_simulated_through_CFD.png" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. 해석 영역 — 노즐 내부 + 외부 플룸</h2>
+        <p>노즐 <strong>안</strong>만 계산하면 출구에서 ‘배압’이 무엇을 하는지 못 본다. <strong>노즐 안 + 출구 밖 플룸</strong>을 한 영역에 담는다. 축대칭 2차원(위쪽 절반만)으로 계산하면 3차원의 1/360이다.</p>
+        <p>영역 크기는 경험에서 나온 값이다. <strong>전실 쪽 위로 5 D*</strong>, <strong>플룸 쪽 아래로 15 D<sub>e</sub></strong>(마하 2.0 기준 ≈ 390 mm), <strong>반지름 방향 10 D<sub>e</sub></strong>(260 mm). 출구 직경의 10배면 충격파 셀이 5~7개 들어가고 바깥 경계의 간섭이 노즐 안으로 돌아오지 않는다. 영역이 작으면 ‘충격파가 벽에서 되튀어’ 결과를 오염시킨다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch03-fig1-domain-bc.png" width="1600" height="900" loading="lazy" decoding="async" alt="CFD 해석 영역 도해. 왼쪽 압력 입구(782 kPa, 300 K), 위쪽 원방 경계, 오른쪽 압력 출구(배압 100 kPa), 아래 대칭축, 노즐 벽, 목·벽 집중 격자 ①, 플룸 ②, 치수 전실 5 D*, 플룸 15 D_e 390 mm, 높이 10 D_e 260 mm.">
+          <figcaption>그림 3-2. 해석 영역과 경계조건(축대칭 2차원, 위쪽 절반). 노즐은 실제 비율대로 작게 들어간다. ① 목·벽 경계층 집중 격자, ② 플룸(충격파 다이아몬드·확산) 집중 격자.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 경계조건 — 변수와 값 (기준 노즐, 마하 2.0)</caption>
+            <thead><tr><th>경계</th><th>조건</th><th>주는 값</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>입구(왼쪽)</th><td><strong>압력 입구</strong>(정체량)</td><td>P<sub>0</sub> 782 kPa, T<sub>0</sub> 300 K</td><td>또는 질량유량 입구 0.573 kg/s — 둘 중 하나만</td></tr>
+              <tr><th>출구(오른쪽)</th><td><strong>압력 출구</strong>(정압)</td><td>P<sub>a</sub> 100 kPa</td><td>과·부족팽창을 볼 때 이 값만 바꾼다(70·150·300 kPa)</td></tr>
+              <tr><th>원방(위 바깥)</th><td>원방 압력 경계</td><td>P<sub>a</sub> 100 kPa</td><td>경계에서 파동이 반사되지 않게(무반사)</td></tr>
+              <tr><th>벽면(노즐)</th><td><strong>점착</strong>(no-slip) · <strong>단열</strong></td><td>V = 0, 열유속 0</td><td>벽 온도·열전달을 볼 때는 등온/열유속(4장)</td></tr>
+              <tr><th>축(아래)</th><td><strong>축대칭</strong></td><td>반지름 방향 대칭</td><td>SU2: AXISYMMETRIC=YES, OpenFOAM: wedge 5°(1셀)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p><strong>초기값</strong>은 1장의 1차원 해로 준다 — 정체실 782 kPa·300 K, 출구 쪽 99.9 kPa·166.7 K, 유속 517.6 m/s. 0에서 시작하면 천천히 수렴하거나 발산한다. ‘좋은 초기값’은 수렴 시간을 몇 배 줄인다.</p>
+
+        <h2 id="sec3">3. 축대칭 격자 — 벽 쪽에 얼마나 몰아넣을까</h2>
+        <p>초음속 노즐에서 격자가 가장 중요한 곳은 <strong>목 근처 벽면</strong>과 <strong>출구 근처</strong>, 그리고 <strong>플룸의 충격파 셀</strong>이다. <strong>구조 다중 블록</strong>(structured multi-block)으로 전실·수렴부(A), 목·확산부(B), 플룸(C)을 나누고, 벽에는 <strong>인플레이션 층</strong>을 넣는다.</p>
+        <p>벽 격자의 첫 칸 높이는 <strong>y<sup>+</sup> ≈ 1</strong>을 목표로 정한다. y<sup>+</sup>는 “벽에서 첫 격자점까지 거리를 점성 길이로 나눈 수”다. 계산해 보면 목에서 0.23 µm, 출구에서 0.27 µm — 사람 머리카락의 1/300~1/400이다. 그래서 ‘0.3 µm로 잡고 <strong>36층, 성장률 1.15</strong>’가 기준이 된다.</p>
+
+        <section class="formula-card" id="eq-3-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-1</span><h3 class="formula-card__title">첫 칸 높이 — y<sup>+</sup> ≈ 1을 만들려면</h3></div>
+          <p class="formula-card__why">벽 근처 속도는 벽에서 0에서 빠르게 오른다. 그 속도 구배를 ‘마찰 속도’ u<sub>τ</sub>로 재고, 첫 칸 높이 Δy를 점성 길이 μ/(ρu<sub>τ</sub>)의 몇 배로 잡을지가 y<sup>+</sup>다. y<sup>+</sup> ≈ 1이면 첫 칸이 <strong>점성 저층</strong> 안에 들어가 벽 마찰을 직접 푼다(벽 함수 없이).</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">y<sup>+</sup> = ρ <i>u</i><sub>τ</sub> Δ<i>y</i> / μ,   <i>u</i><sub>τ</sub> = <i>V</i> √(C<sub>f</sub>/2)</span></div>
+            <div class="eq-line"><span class="eq-label">목 (250 K)</span><span class="eq-body">ρ 5.757, V 317.0, μ 1.599×10<sup>−5</sup>, C<sub>f</sub> ≈ 0.003 → u<sub>τ</sub> 12.3 m/s → Δy = 1×1.599×10<sup>−5</sup>/(5.757×12.3) = <strong>0.23 µm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">출구 (167 K)</span><span class="eq-body">ρ 2.089, V 517.6, μ 1.132×10<sup>−5</sup> → u<sub>τ</sub> 20.0 m/s → Δy = <strong>0.27 µm</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">y<sup>+</sup></td><td><span class="sym-term">무차원 벽 거리</span> <span class="sym-origin">(non-dimensional wall distance)</span><br><span class="sym-desc">첫 격자점의 벽 거리를 점성 길이로 나눈 값</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>u</i><sub>τ</sub></td><td><span class="sym-term">마찰 속도</span> <span class="sym-origin">(friction velocity)</span><br><span class="sym-desc">벽 전단응력 τ<sub>w</sub> = ρu<sub>τ</sub>²로 정의되는 속도 척도</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell">Δ<i>y</i></td><td><span class="sym-term">첫 칸 높이</span> <span class="sym-origin">(first cell height)</span><br><span class="sym-desc">벽 수직 방향 첫 격자 크기</span></td><td class="sym-unit-cell">µm</td></tr>
+            <tr><td class="sym-cell">C<sub>f</sub></td><td><span class="sym-term">벽 마찰계수</span> <span class="sym-origin">(skin friction coefficient)</span><br><span class="sym-desc">τ<sub>w</sub>/(½ρV²) — 난류 평판 0.002~0.004</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> <b>벽 함수를 쓰는 경우</b>는 반대다 — y<sup>+</sup> 30~100으로 첫 칸을 크게 잡고 경험식으로 벽 전단을 준다. 정확한 벽 마찰·열전달이 필요하면 <b>y<sup>+</sup> ≈ 1로 직접 푼다</b>. 노즐은 목·확산부 모두 순압력구배라 ‘벽 함수’가 부정확해지기 쉽다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch03-fig2-mesh.png" width="1600" height="900" loading="lazy" decoding="async" alt="격자 전략 도해. 왼쪽 구조 다중 블록 A 전실·수렴부(120x48), B 목·확산부(160x80, 벽면 36층 포함), C 플룸(240x166). 세 단계 격자 셀 수와 추력 값 표(58,400 285.40 N, 131,400 286.80 N, 295,650 287.42 N, GCI 0.17퍼센트). 오른쪽 목 벽면 인플레이션 층 확대와 y+ 첫 칸 높이 식.">
+          <figcaption>그림 3-3. 격자 전략(위쪽 절반, 축대칭). 왼쪽: 블록 A·B·C와 세 단계 격자(셀 수·추력 — GCI 절차 예시). 오른쪽: 목 벽면 인플레이션 층 확대(세로 과장)와 첫 칸 높이 0.23~0.27 µm 계산.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 난류 모델과 물성 — k-ω SST, 이상기체, Sutherland</h2>
+        <p>이 노즐은 레이놀즈 수가 200만~300만이라 <strong>난류 모델</strong>이 필요하다. 초음속 노즐·충격파·박리가 섞인 흐름에서 가장 널리 쓰이고 검증된 것이 <strong>k-ω SST</strong>(Shear Stress Transport, 전단응력 수송 — 멘터 Menter 1994)다. 벽 근처는 k-ω, 바깥은 k-ε의 장점을 섞고, 역압력구배에서 <strong>박리</strong>를 비교적 잘 잡는다. 과팽창 박리(9절)를 볼 때 이 점이 중요하다.</p>
+        <p>기체는 <strong>이상기체</strong>(P = ρRT), 비열비 γ 1.4, 기체상수 R 287.05 J/(kg·K), 프란틀 수 0.72로 둔다. 점성계수는 상수로 두지 말고 <strong>온도의 함수</strong>로 — 166.7 K와 300 K에서 μ가 1.6배 가까이 다르다.</p>
+
+        <section class="formula-card" id="eq-3-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-2</span><h3 class="formula-card__title">점성계수 — 서덜랜드(Sutherland) 식</h3></div>
+          <p class="formula-card__why">기체의 점성은 온도가 오르면 커진다(분자 충돌이 잦아져서). 공기에서는 273 K 기준값과 상수 S 하나로 100~1,000 K 범위를 1 % 안쪽으로 맞힌다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">식</span><span class="eq-body">μ(<i>T</i>) = μ<sub>0</sub> (<i>T</i>/<i>T</i><sub>0</sub>)<sup>3/2</sup> · (<i>T</i><sub>0</sub> + <i>S</i>)/(<i>T</i> + <i>S</i>),  μ<sub>0</sub> 1.716×10<sup>−5</sup> Pa·s, <i>T</i><sub>0</sub> 273.15 K, <i>S</i> 110.4 K</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body"><i>T</i> 300 K → 1.846×10<sup>−5</sup> · 250 K → 1.599×10<sup>−5</sup> · 166.7 K → <strong>1.132×10<sup>−5</sup> Pa·s</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">μ, μ<sub>0</sub></td><td><span class="sym-term">점성계수 · 기준값</span> <span class="sym-origin">(dynamic viscosity, reference value)</span><br><span class="sym-desc">273.15 K 공기의 μ<sub>0</sub> = 1.716×10<sup>−5</sup></span></td><td class="sym-unit-cell">Pa·s</td></tr>
+            <tr><td class="sym-cell"><i>S</i></td><td><span class="sym-term">서덜랜드 상수</span> <span class="sym-origin">(Sutherland constant)</span><br><span class="sym-desc">공기 110.4 K — 분자 힘의 온도 척도</span></td><td class="sym-unit-cell">K</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> OpenFOAM은 <code>transport sutherland</code>에 <code>As 1.458e-6; Ts 110.4;</code>를 적는다(μ = 1.458×10<sup>−6</sup> T<sup>1.5</sup>/(T + 110.4)). SU2는 <code>VISCOSITY_MODEL= SUTHERLAND</code>, <code>MU_REF=1.716e-5</code>, <code>MU_T_REF=273.15</code>, <code>SUTHERLAND_CONSTANT=110.4</code>다.</p>
+        </section>
+
+        <h2 id="sec5">5. 풀고 멈추는 기준 — 잔차·모니터·수렴</h2>
+        <p>‘잔차가 내려갔다’만으로는 부족하다. <strong>물리량 모니터</strong>가 흔들리지 않아야 한다. 노즐에서는 세 가지를 본다 — <strong>질량유량</strong>(입구 = 출구?), <strong>추력</strong>(벽 압력·운동량 적분), <strong>출구 마하 수·압력</strong>(1차원 해와 비교).</p>
+        <p>멈추는 기준은 이렇게 잡는다(절차 예시). ① 잔차(continuity·momentum·energy·k·ω)가 <strong>3자릿수 이상</strong> 내려간다. ② 입구·출구 <strong>질량 불균형 1 % 미만</strong>. ③ 추력과 질량유량이 마지막 <strong>500회 반복에서 0.5 % 안쪽</strong>으로 흔들리지 않는다. ④ 출구 단면 평균 마하 수가 1차원 해(2.00)와 2 % 이내. 충격파 다이아몬드가 떠다니면(비정상) <strong>시간 전진(unsteady)</strong>으로 풀고 시간 평균을 낸다 — 이때 정상(steady) 해는 수렴하지 않는다.</p>
+
+        <h2 id="sec6">6. 격자 독립성 검증 — GCI</h2>
+        <p>격자를 바꿔도 답이 변하지 않아야 ‘격자 독립’이다. <strong>격자 수렴 지수</strong>(Grid Convergence Index, GCI — Roache)는 세 단계 격자로 <strong>보이는 차수 p</strong>와 <strong>외삽값</strong>, <strong>불확도(% )</strong>를 계산하는 표준 절차다(ASME V&amp;V 20, 안전계수 F<sub>s</sub> 1.25).</p>
+
+        <section class="formula-card" id="eq-3-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-3</span><h3 class="formula-card__title">GCI — 세 격자로 격자 불확도를 재는 식</h3></div>
+          <p class="formula-card__where">Roache, <em>Verification and Validation in Computational Science and Engineering</em> (1998) · ASME V&amp;V 20 (2009)</p>
+          <p class="formula-card__why">격자 간격 h(2차원이면 h ∝ N<sup>−1/2</sup>)가 작을수록 해는 참값에 수렴한다. 세 격자(거친 1, 중간 2, 고운 3)의 차이로 수렴 차수 p와 외삽값 f<sub>ext</sub>를 구하고, 그 차이를 불확도로 보고한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">차수</span><span class="eq-body"><i>p</i> = ln[ (<i>f</i><sub>1</sub> − <i>f</i><sub>2</sub>)/(<i>f</i><sub>2</sub> − <i>f</i><sub>3</sub>) ] / ln <i>r</i></span></div>
+            <div class="eq-line"><span class="eq-label">외삽</span><span class="eq-body"><i>f</i><sub>ext</sub> = <i>f</i><sub>3</sub> + (<i>f</i><sub>3</sub> − <i>f</i><sub>2</sub>)/(<i>r</i><sup><i>p</i></sup> − 1)</span></div>
+            <div class="eq-line"><span class="eq-label">GCI</span><span class="eq-body">GCI<sub>고운</sub> = <i>F</i><sub>s</sub> · |(<i>f</i><sub>ext</sub> − <i>f</i><sub>3</sub>)/<i>f</i><sub>ext</sub>| / (<i>r</i><sup><i>p</i></sup> − 1),  <i>F</i><sub>s</sub> 1.25</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body"><i>f</i> 285.40 · 286.80 · 287.42 N, <i>r</i> 1.5 → <i>p</i> 2.01, <i>f</i><sub>ext</sub> 287.92 N, GCI<sub>고운</sub> <strong>0.17 %</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>f</i><sub>1</sub>·<i>f</i><sub>2</sub>·<i>f</i><sub>3</sub></td><td><span class="sym-term">거친·중간·고운 격자의 모니터 값</span> <span class="sym-origin">(coarse / medium / fine grid solution)</span><br><span class="sym-desc">여기서는 추력 F [N]</span></td><td class="sym-unit-cell">N</td></tr>
+            <tr><td class="sym-cell"><i>r</i></td><td><span class="sym-term">격자 세분화비</span> <span class="sym-origin">(grid refinement ratio)</span><br><span class="sym-desc">2차원 h 비 = √(셀 수 비) = 1.5</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>p</i></td><td><span class="sym-term">보이는 수렴 차수</span> <span class="sym-origin">(apparent order of convergence)</span><br><span class="sym-desc">2차 이산화면 ≈2 — 1 미만이면 격자 문제</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>F</i><sub>s</sub></td><td><span class="sym-term">안전계수</span> <span class="sym-origin">(safety factor)</span><br><span class="sym-desc">세 격자일 때 1.25 (ASME V&amp;V 20)</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> <b>이 절의 셀 수와 추력 값은 GCI 절차를 보이기 위한 예시 수치다.</b> 여러분의 해석에서는 표 3-2의 <i>f</i><sub>1</sub>·<i>f</i><sub>2</sub>·<i>f</i><sub>3</sub>을 자기 모니터 값으로 바꿔 넣는다. 고운 격자 GCI 0.17 %는 “격자를 더 키워도 추력이 0.2 % 안쪽에서 변한다”는 뜻이다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-2. 격자 세 단계와 추력 모니터 (GCI 절차 예시 — 셀 수 비 2.25배씩, h 비 1.5)</caption>
+            <thead><tr><th>격자</th><th>전실·수렴부</th><th>목·확산부</th><th>플룸</th><th>합계 셀</th><th>h/h<sub>고운</sub></th><th>추력 F [N]</th></tr></thead>
+            <tbody>
+              <tr><td>거친</td><td>5,760</td><td>12,800</td><td>39,840</td><td>58,400</td><td>2.25</td><td>285.40</td></tr>
+              <tr><td>중간</td><td>12,960</td><td>28,800</td><td>89,640</td><td>131,400</td><td>1.50</td><td>286.80</td></tr>
+              <tr><td><strong>고운</strong></td><td>29,160</td><td>64,800</td><td>201,690</td><td>295,650</td><td>1.00</td><td><strong>287.42</strong></td></tr>
+              <tr><td colspan="5">리처드슨 외삽 f<sub>ext</sub></td><td>0</td><td><strong>287.92</strong></td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch03-fig4-gci.png" width="1600" height="820" loading="lazy" decoding="async" alt="격자 독립성 검증 그래프. 격자 간격 h/h_fine 2.25, 1.5, 1.0에서 추력 285.40, 286.80, 287.42 N과 h=0 외삽 287.92 N, 보이는 차수 2.0, GCI_fine 0.17 퍼센트.">
+          <figcaption>그림 3-4. 격자 독립성 검증(GCI 절차 예시). 격자가 고와질수록 추력이 285.40 → 286.80 → 287.42 N으로 오르고, h→0 외삽값은 287.92 N. 보이는 차수 p 2.01, 고운 격자 GCI 0.17 %.</figcaption>
+        </figure>
+        <p><strong>교차 확인.</strong> 287.4 N은 1차원 296.7 N보다 3.1 % 낮고, 원추 발산 손실만 뺀 291.6 N보다 1.4 % 낮다. 이 1.4 %가 <strong>점성(벽 마찰·경계층 배제)</strong>의 몫이다. 만약 CFD가 296.7 N에 가깝게 나오면 격자가 벽을 못 잡았거나(벽 함수 오용) 난류 모델이 꺼진 것이다.</p>
+
+        <h2 id="sec7">7. 플룸의 파동 — 충격파 다이아몬드</h2>
+        <p>출구 압력과 배압이 다르면 <strong>출구에서 파동이 태어난다</strong>. 배압이 낮으면(부족팽창) 출구 가장자리에서 <strong>팽창팬</strong>이 벌어지고, 제트가 부풀었다가 <strong>배럴 충격파</strong>·<strong>마하 디스크</strong>로 다시 조여든다. 배압이 높으면(과팽창) <strong>경사충격파</strong>가 제트를 안쪽으로 꺾는다. 이 두 파동이 되풀이되며 밝고 어두운 <strong>충격파 다이아몬드</strong>를 만든다.</p>
+        <p>충격파 셀의 간격은 <strong>경험 어림</strong>으로 <strong>L ≈ (0.7~0.8)·D<sub>e</sub>·√(M<sub>e</sub>² − 1)</strong>이다. 마하 2.0(D<sub>e</sub> 25.98 mm)이면 1.21~1.39 D<sub>e</sub> ≈ <strong>31~36 mm</strong>다. CFD 격자는 이 간격을 10~15셀 이상으로 푸는 게 좋다 — 셀 길이 2~3 mm가 아니라, 플룸 블록 안에서 셀 크기가 1~2 mm 안쪽이어야 파동 위치가 흔들리지 않는다.</p>
+
+        <section class="formula-card" id="eq-3-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-4</span><h3 class="formula-card__title">충격파 셀 간격 — 경험 어림</h3></div>
+          <p class="formula-card__why">출구 마하 수와 출구 직경만으로 첫 셀 간격을 어림한다. 정확한 값은 압력비(NPR)에 따라 달라지므로 ‘격자 크기와 플룸 길이를 정하는 어림’으로만 쓴다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">식</span><span class="eq-body"><i>L</i><sub>셀</sub> ≈ (0.7~0.8) · <i>D</i><sub>e</sub> · √(<i>M</i><sub>e</sub><sup>2</sup> − 1)</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body"><i>D</i><sub>e</sub> 25.98 mm, <i>M</i><sub>e</sub> 2.0 → √3 = 1.732 → <strong>31.5~36.1 mm</strong> → 플룸 길이 15 D<sub>e</sub>(390 mm)에 셀 약 11~12개</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>L</i><sub>셀</sub></td><td><span class="sym-term">충격파 셀 간격</span> <span class="sym-origin">(shock cell length)</span><br><span class="sym-desc">다이아몬드 하나의 길이</span></td><td class="sym-unit-cell">mm</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>e</sub>, <i>D</i><sub>e</sub></td><td><span class="sym-term">출구 마하 수, 출구 직경</span> <span class="sym-origin">(exit Mach number / diameter)</span><br><span class="sym-desc">1장의 설계값 2.0, 25.98 mm</span></td><td class="sym-unit-cell">— · mm</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 이 식은 <b>어림</b>이다. 셀 간격은 압력비(NPR)와 제트 굴절에도 비례해 커진다. 정확한 간격은 슐리렌 사진(6편 5편=슐리렌)이나 CFD 압력 장으로 직접 잰다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch03-fig3-plume.png" width="1600" height="900" loading="lazy" decoding="async" alt="배기 플룸 세 모습 도해. (a) 완전팽창 Pa 100 kPa: 파동 없이 나란한 제트. (b) 부족팽창 Pa 70 kPa: 팽창팬, 배럴 충격파, 마하 디스크, 충격파 셀 반복. (c) 과팽창 Pa 150 kPa: 경사충격파 다이아몬드, Pa 250 kPa 넘으면 박리.">
+          <figcaption>그림 3-5. 같은 노즐(설계 출구압 99.9 kPa)의 세 배기 모습. (a) 완전팽창(Pa 100 kPa) — 파동 없음. (b) 부족팽창(Pa 70 kPa) — 팽창팬 → 배럴 충격파 → 마하 디스크 → 셀 반복. (c) 과팽창(Pa 150 kPa) — 경사충격파 다이아몬드, Pa 250 kPa 넘으면 벽 박리 위험.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch03-photo2-f100-afterburner.jpg" width="1300" height="789" loading="lazy" decoding="async" alt="점검 후 지상 시운전 중인 F-15의 F100 엔진. 애프터버너 배기 뒤로 밝은 충격파 다이아몬드가 줄지어 보인다.">
+          <figcaption>그림 3-6. F-15의 F100 엔진 지상 시운전. 애프터버너 배기 뒤로 <strong>충격파 다이아몬드</strong>가 또렷하다 — 노즐 출구 압력이 주위와 맞지 않을 때의 파동이다.</figcaption>
+          <span class="credit">사진: Shelley Gill (미 공군), <a href="https://commons.wikimedia.org/wiki/File:F100_F-15_engine.JPG" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch03-photo3-x2-diamonds.jpg" width="1300" height="1017" loading="lazy" decoding="async" alt="비행 중인 X-2 로켓 항공기의 꼬리 뒤로 두 줄의 충격파 다이아몬드가 보이는 NASA 흑백 사진.">
+          <figcaption>그림 3-7. 비행 중인 벨 X-2의 로켓 배기. 두 줄의 <strong>충격파 다이아몬드</strong>가 꼬리 뒤로 길게 이어진다 — 과·부족팽창의 파동이 공기 중에서 어떻게 되풀이되는지 보여 준다.</figcaption>
+          <span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:X-2_in_flight.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec8">8. Summerfield 박리 판정 — 과팽창의 한계</h2>
+        <p>과팽창이 심해지면 벽면 경계층이 <strong>역압력구배</strong>(출구 쪽 압력이 더 높음)에 밀려 벽에서 떨어져 나온다 — <strong>박리</strong>(separation). 박리가 생기면 노즐 안쪽에 경사충격파가 생기고 추력이 급격히 떨어지며, 벽 압력 분포가 비대칭이 되어 구조 하중도 나빠진다.</p>
+        <p>실무 판정은 <strong>Summerfield 기준</strong>(Summerfield, Foster &amp; Swan, 1954)이다 — <strong>벽 압력이 배압의 약 0.4배 이하로 떨어지면 박리</strong>가 시작된다. 등엔트로피 출구압 99.94 kPa인 우리 노즐에 대입하면 배압 250 kPa(P<sub>e</sub>/P<sub>a</sub> = 0.40, NPR 3.13)에서 박리 시작이다. 1장 표 1-3의 ‘과팽창 + 박리 위험’ 줄이 이 기준에서 나왔다.</p>
+
+        <section class="formula-card" id="eq-3-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-5</span><h3 class="formula-card__title">Summerfield 박리 기준 — 벽 압력 / 배압 ≈ 0.4</h3></div>
+          <p class="formula-card__where">Summerfield, Foster &amp; Swan, <em>Jet Propulsion</em> 24 (1954) · Sutton 3장 · 보수적으로 0.35~0.45</p>
+          <p class="formula-card__why">출구 벽 압력이 배압보다 너무 낮으면, 벽 근처 느린 공기가 바깥 압력에 밀려 역류한다. 이때의 압력 비가 경험적으로 0.4 부근이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">기준</span><span class="eq-body"><i>p</i><sub>벽</sub> / <i>P</i><sub>a</sub> ≲ 0.4  → 박리 위험</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body">등엔트로피 <i>p</i><sub>벽</sub>(출구) 99.94 kPa → <i>P</i><sub>a</sub> = 99.94/0.40 = <strong>249.9 kPa</strong> → NPR = 782/249.9 = <strong>3.13</strong></span></div>
+            <div class="eq-line"><span class="eq-label">판정</span><span class="eq-body"><i>P</i><sub>a</sub> &lt; 250 kPa(과팽창) → 박리 전 · <i>P</i><sub>a</sub> ≥ 250 kPa → 박리 의심(CFD·시험으로 확인)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>p</i><sub>벽</sub></td><td><span class="sym-term">벽면 압력</span> <span class="sym-origin">(wall pressure)</span><br><span class="sym-desc">노즐 벽에 걸리는 정압</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell"><i>P</i><sub>a</sub></td><td><span class="sym-term">배압</span> <span class="sym-origin">(back / ambient pressure)</span><br><span class="sym-desc">노즐 밖 주위 압력</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell">NPR</td><td><span class="sym-term">노즐 압력비</span> <span class="sym-origin">(nozzle pressure ratio)</span><br><span class="sym-desc">P<sub>0</sub>/P<sub>a</sub></span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 0.4는 <b>경험 기준</b>이라 노즐 모양·레이놀즈 수·벽 온도에 따라 0.35~0.45로 움직인다. 박리가 시작되면 충격파와 함께 벽 압력이 <b>갑자기 오르는 점</b>(박리점)이 생긴다 — CFD에서는 벽 압력 분포와 역류(벽 근처 속도 부호)로, 시험에서는 벽압 탭으로 확인한다(6장).</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch03-fig5-separation.png" width="1600" height="820" loading="lazy" decoding="async" alt="배압에 대한 출구 벽 압력/배압 비 그래프. 배압 100 kPa에서 비 1(완전팽창), 250 kPa에서 0.40(Summerfield 박리 시작), 그 위는 박리 위험 구간.">
+          <figcaption>그림 3-8. 등엔트로피 출구압 99.94 kPa인 노즐의 벽 압력/배압 비. 배압 100 kPa에서 1(완전팽창), 250 kPa에서 0.40 — Summerfield 기준선과 만나는 곳이 박리 시작 어림이다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch03-photo4-hvof-diamonds.jpg" width="900" height="344" loading="lazy" decoding="async" alt="공랭식 HVOF 열용사 버너의 초음속 제트에서 되풀이되는 충격파 셀(마름모)이 찍힌 사진.">
+          <figcaption>그림 3-9. HVOF(고속 화염 용사) 버너의 초음속 제트에 보이는 <strong>충격파 셀</strong>. 배기 압력과 주위 압력이 다른 모든 초음속 제트에서 되풀이되는 구조다.</figcaption>
+          <span class="credit">사진: Ruppex, <a href="https://commons.wikimedia.org/wiki/File:Verdichtungsstoesse.JPG" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec9">9. OpenFOAM · SU2 설정 체크리스트</h2>
+        <p>어느 코드를 쓰든 설정의 뼈대는 같다. 아래 표는 <strong>핵심 줄만</strong> 뽑았다 — 세부 문법은 버전에 따라 다르니 공식 튜토리얼(<code>tutorials/compressible/rhoCentralFoam/biconical</code> 등)과 대조한다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-3. OpenFOAM과 SU2 — 짧은 노즐 해석의 핵심 설정 비교</caption>
+            <thead><tr><th>항목</th><th>OpenFOAM</th><th>SU2</th></tr></thead>
+            <tbody>
+              <tr><th>해법</th><td><code>rhoCentralFoam</code>(밀도 기반, 시간 전진) · <code>sonicFoam</code>(압력 기반 PISO) · 정상해는 <code>rhoSimpleFoam</code></td><td><code>SOLVER= RANS</code> · <code>AXISYMMETRIC= YES</code></td></tr>
+              <tr><th>난류</th><td><code>RAS { model kOmegaSST; }</code></td><td><code>KIND_TURB_MODEL= SST</code></td></tr>
+              <tr><th>기체·점성</th><td><code>perfectGas</code>, <code>sutherland</code>(<code>As 1.458e-6; Ts 110.4;</code>), Cp 1004.7, molWeight 28.97</td><td><code>FLUID_MODEL= IDEAL_GAS</code>, <code>GAMMA_VALUE= 1.4</code>, <code>GAS_CONSTANT= 287.05</code>, <code>VISCOSITY_MODEL= SUTHERLAND</code>, <code>MU_REF= 1.716e-5</code>, <code>MU_T_REF= 273.15</code>, <code>SUTHERLAND_CONSTANT= 110.4</code></td></tr>
+              <tr><th>입구</th><td><code>totalPressure</code> p<sub>0</sub> 782 kPa, <code>totalTemperature</code> 300 K</td><td><code>MARKER_INLET= ( inlet, 300.0, 782000.0, 1, 0, 0 )</code></td></tr>
+              <tr><th>출구·원방</th><td><code>fixedValue</code> 100 kPa(또는 <code>waveTransmissive</code>)</td><td><code>MARKER_OUTLET= ( outlet, 100000.0 )</code> · 원방 <code>MARKER_FAR</code></td></tr>
+              <tr><th>벽·축</th><td>벽 <code>noSlip</code>·<code>zeroGradient</code>(T); 축은 wedge 5° 1셀</td><td><code>MARKER_HEATFLUX= ( wall, 0.0 )</code> · 축 <code>MARKER_SYM= ( axis )</code></td></tr>
+              <tr><th>차분·시간</th><td>대류 2차 상류(<code>vanLeer</code>·<code>limitedLinear</code>), <code>maxCo 0.3</code>, <code>adjustTimeStep yes</code></td><td><code>NUM_METHOD_GRAD= GREEN_GAUSS</code>, <code>CFL_NUMBER= 5</code>(시간 전진), 2차 공간</td></tr>
+              <tr><th>모니터</th><td><code>surfaceFieldValue</code>(입·출구 질량유량), <code>forceCoeffs</code>·벽 압력 적분</td><td><code>HISTORY_OUTPUT</code>·<code>VOLUME_OUTPUT</code>, <code>SURFACE_OUTPUT</code></td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p><strong>흔한 실수 다섯.</strong> ① 출구를 ‘압력 입구’로 잘못 지정(정체량과 정압을 바꿔 씀) — 출구는 <strong>정압</strong>(100 kPa). ② <code>rhoCentralFoam</code>을 정상(steady)으로 돌리려 함 — 이 솔버는 <strong>시간 전진</strong>이다. ③ 난류 모델을 켜 놓고 벽 함수 격자(y<sup>+</sup> 30~100)에 SST low-Re를 씀 — 둘을 맞춘다. ④ 플룸 영역이 짧아 충격파가 출구 경계에 걸림 — 15 D<sub>e</sub> 이상. ⑤ 초기값을 0으로 둠 — 1차원 해로 시작한다.</p>
+
+        <div class="callout">
+          <strong>따라 하기 — 기준 노즐 CFD 10걸음</strong>
+          ① 2장의 윤곽(<code>nozzle_moc_m2_coords.csv</code>의 wall 61점, 또는 원추 15°)으로 축대칭 2D 도메인을 만든다 — 전실 5 D*, 플룸 15 D<sub>e</sub>, 반지름 10 D<sub>e</sub>.<br>
+          ② 블록 A(전실·수렴)·B(목·확산)·C(플룸)로 나누고, 벽에 36층·성장률 1.15·첫 칸 0.3 µm의 인플레이션을 넣는다.<br>
+          ③ y<sup>+</sup> 분포를 확인한다 — 목·출구에서 0.5~2 사이면 합격(평균이 아니라 최대값을 본다).<br>
+          ④ 경계조건: 입구 P<sub>0</sub> 782 kPa·T<sub>0</sub> 300 K, 출구·원방 P<sub>a</sub> 100 kPa, 벽 no-slip·단열, 축 대칭.<br>
+          ⑤ 1장의 1차원 해로 초기화한다(정체실 782 kPa·300 K, 출구 99.9 kPa·166.7 K, 517.6 m/s).<br>
+          ⑥ k-ω SST, 이상기체, Sutherland, 2차 공간 차분, CFL 0.3으로 시간 전진한다.<br>
+          ⑦ 모니터: 입·출구 질량유량, 벽 압력 적분 추력, 출구 평균 마하 수. 잔차 3자릿수, 질량 불균형 1 % 미만, 마지막 500회 추력 변동 0.5 % 미만이면 멈춘다.<br>
+          ⑧ 격자를 1.5배씩 두 번 키워 세 격자(거친·중간·고운)로 같은 절차를 반복하고, 식 3-3으로 p·f<sub>ext</sub>·GCI를 계산한다(교과서 예시: GCI 0.17 %).<br>
+          ⑨ 교차 확인: 추력이 1차원×λ(291.6 N)보다 1~2 % 낮은가? 출구 마하가 2.0 부근인가? 출구 압력이 99.9 kPa 부근인가?<br>
+          ⑩ 배압을 70·150·300 kPa로 바꿔 다시 돌려 (b) 팽창팬·마하 디스크, (c) 경사충격파·박리를 확인하고, 250 kPa 부근에서 벽 압력이 튀는지(박리) 본다.
+        </div>
+
+        <h2 id="sec10">10. 정리 — 그리고 2부</h2>
+        <p>3장의 결과는 숫자 셋으로 요약된다. <strong>① 격자 독립성</strong>: 세 격자에서 GCI 0.17 %, 외삽 추력 287.9 N(절차 예시). <strong>② 교차 확인</strong>: 1차원 296.7 N → 발산 손실 291.6 N → 점성 287.4 N — 차이의 출처를 하나씩 설명할 수 있다. <strong>③ 판정 기준</strong>: 배압 250 kPa(P<sub>e</sub>/P<sub>a</sub> 0.40)에서 Summerfield 박리, 그 아래 과팽창과 그 위 부족팽창을 플룸 파동으로 구분한다.</p>
+        <p>여기까지가 <strong>1부(프롤로그 + 1~3장)</strong>다. 2부(4~7장, 발행 예정)는 이 노즐을 <strong>열·구조(4장)</strong>로, <strong>제작(5장)</strong>으로, <strong>시험(6장)</strong>으로 옮기고, 마지막 7장에서 <strong>고엔탈피 극초음속 노즐과 Sivells 방법</strong>으로 규모를 키운다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① 식 3-1로 출구 온도 166.7 K의 μ 1.13×10<sup>−5</sup>를 넣어 첫 칸 높이를 다시 계산하고, 목(0.23 µm)보다 출구(0.27 µm)가 큰 까닭을 ‘ρ와 V, μ가 어떻게 바뀌는지’로 설명해 보기. ② 식 3-3에서 <i>f</i><sub>3</sub> = 287.42 N을 287.30 N으로 바꾸면 GCI가 얼마가 되는지 계산해 보기(격자 수렴이 나빠질 때 불확도가 커지는지). ③ 식 3-4로 출구 마하 3.0(D<sub>e</sub> 41.16 mm)의 셀 간격을 어림하고 마하 2.0과 비교하기. ④ 배압 150 kPa에서 Summerfield 비(P<sub>e</sub>/P<sub>a</sub> = 0.67)가 기준 0.4보다 큰지 작은지 판정하고, 그림 3-8에서 어느 구역인지 확인하기. ⑤ 1장 표 1-2의 C<sub>F</sub> 1.2076(진공 1.4234)에 λ 0.983과 점성 손실 1.4 %를 차례로 곱해 287 N이 나오는지 검산하기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://openlibrary.org/search?q=Anderson+Modern+Compressible+Flow" rel="noopener">J. D. Anderson Jr., <em>Modern Compressible Flow</em>, 3rd ed., McGraw-Hill (충격파 다이아몬드·특성선)</a> · <a href="https://turbmodels.larc.nasa.gov/" rel="noopener">NASA Turbulence Modeling Resource (k-ω SST, 검증 사례)</a> · <a href="https://www.asme.org/codes-standards/find-codes-standards/v-v-20-standard-for-verification-and-validation-in-computational-fluid-dynamics-and-heat-transfer" rel="noopener">ASME V&amp;V 20-2009, <em>Standard for Verification and Validation in Computational Fluid Dynamics and Heat Transfer</em></a> · <a href="https://openlibrary.org/search?q=Roache+Verification+and+Validation+in+Computational+Science" rel="noopener">P. J. Roache, <em>Verification and Validation in Computational Science and Engineering</em>, Hermosa (1998)</a> · <a href="https://openlibrary.org/search?q=Sutton+Rocket+Propulsion+Elements" rel="noopener">G. P. Sutton &amp; O. Biblarz, <em>Rocket Propulsion Elements</em>, 9th ed., Wiley (박리·과팽창)</a> · <a href="https://openfoam.org/" rel="noopener">OpenFOAM — rhoCentralFoam, sonicFoam, rhoSimpleFoam</a> · <a href="https://su2code.github.io/" rel="noopener">SU2 — Documentation (AXISYMMETRIC, SST, SUTHERLAND)</a> · <a href="sup2-ch08.html">7편 8장. 컴퓨터 안의 풍동 — CFD와 세 가지 검증 문제</a> · <a href="p14-ch02.html">5편 2장. 섀도우그래프 vs 슐리렌 vs 간섭계</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p20-ch02.html">
+          <span class="k">이전 글</span>
+          <span class="t">20편 2장. 노즐 윤곽(컨투어) 설계 — 원추형·Rao 포물선·특성선법(MOC)</span>
+        </a>
+        <a class="next" href="p5-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">12편 프롤로그. 사건과 사람이 하늘을 밀어 올렸다 — 12편을 여는 이야기</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224d"></script>
+</body>
+</html>

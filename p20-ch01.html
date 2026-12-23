@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>20편 1장. 1차원 설계 계산 — 면적비·질량유량·추력과 완전팽창 — 바람과 불의 공학</title>
+<meta name="description" content="마하 2.0 콜드플로 노즐(782 kPa, 300 K, D* 20 mm)의 등엔트로피 1차원 설계 — A/A* 1.6875, D_e 25.98 mm, ṁ 0.573 kg/s, F 296.7 N, c* 428.6 m/s, C_F 1.2076, 완전·과·부족팽창 판정. 수식 카드 7·대입 예·손계산 10단계·도해 5장·사진 3장·표 3개·파이썬 스크립트와 CSV 다운로드 2.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p20-ch01.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="20편 1장. 1차원 설계 계산 — 면적비·질량유량·추력과 완전팽창">
+<meta property="og:description" content="A/A* 1.6875, D_e 25.98 mm, ṁ 0.573 kg/s, F 296.7 N, c* 428.6 m/s, C_F 1.2076 — 손계산 10단계와 완전·과·부족팽창 판정, 스크립트·CSV 배포.">
+<meta property="og:url" content="https://sangwookjin.github.io/p20-ch01.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p20-ch01-fig1-stations.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "20편 1장. 1차원 설계 계산 — 면적비·질량유량·추력과 완전팽창",
+  "description": "A/A* 1.6875, D_e 25.98 mm, ṁ 0.573 kg/s, F 296.7 N, c* 428.6 m/s, C_F 1.2076 — 손계산 10단계와 완전·과·부족팽창 판정, 스크립트·CSV 배포.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p20-ch01.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p20-ch01.html",
+  "image": "https://sangwookjin.github.io/assets/img/p20-ch01-fig1-stations.png",
+  "articleSection": "20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p20-outline">20편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p20-outline">20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드</a>
+        </nav>
+        <p class="eyebrow">20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드 · 1장</p>
+        <span class="chip">20편 · 1장</span>
+        <h1>1차원 설계 계산 — <span style="white-space:nowrap">면적비·질량유량·추력과</span> <span style="white-space:nowrap">완전팽창</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 26분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">노즐을 만들기 전에 <strong>종이와 계산기</strong>로 할 수 있는 일이 절반이다. 이 장은 <strong>마하 2.0 콜드플로 공기 노즐</strong>(P<sub>0</sub> 782 kPa, T<sub>0</sub> 300 K, D* 20 mm)을 등엔트로피 1차원 식으로 끝까지 계산한다 — 면적비 1.6875, 출구 직경 25.98 mm, 질량유량 0.573 kg/s, 추력 296.7 N. 모든 식에 <strong>기호 풀이 표와 대입 예</strong>를 붙였고, 마지막에 <strong>파이썬 스크립트와 결과 CSV</strong>를 배포한다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 설계 문장 — 다섯 숫자에서 출발한다</h2>
+        <p>설계 문장은 이렇다. “<strong>정체실 공기(전압 782 kPa, 전온도 300 K)를 목 직경 20밀리미터 노즐로 보내, 대기압 100 kPa에서 완전팽창하는 출구 마하 2.0을 만든다.</strong>” 작동 기체는 공기(이상기체 γ 1.4, R 287.05 J/(kg·K))다. 더도 덜도 아니다 — 이 다섯 숫자가 노즐의 모든 치수를 정한다.</p>
+        <p>왜 ‘완전팽창’이라는 말을 붙였는지가 핵심이다. <strong>완전팽창</strong>(perfect expansion)은 <strong>출구 압력이 주위 압력과 같아지는</strong> 운전이다. 이때 배기 제트에 충격파도 팽창파도 생기지 않고, 주어진 전압에서 얻을 수 있는 추력을 가장 효율 좋게 뽑는다. 그래서 “출구 압력 = 100 kPa”가 아니라 “<strong>전압/대기압 = 7.82</strong>”라는 <strong>압력비</strong>가 설계의 출발점이 된다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 설계 입력 다섯 개와 계산 결과 요약 (기준 노즐, γ 1.4)</caption>
+            <thead><tr><th>구분</th><th>기호</th><th>값</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th rowspan="5">입력</th><td>전압 P<sub>0</sub></td><td>782 kPa</td><td>정체실 절대압</td></tr>
+              <tr><td>전온도 T<sub>0</sub></td><td>300 K</td><td>27 °C</td></tr>
+              <tr><td>목 직경 D*</td><td>20 mm</td><td>목 면적 A* = πD*²/4 = 314.16 mm²</td></tr>
+              <tr><td>비열비 γ · 기체상수 R</td><td>1.4 · 287.05 J/(kg·K)</td><td>공기(이상기체)</td></tr>
+              <tr><td>주위 배압 P<sub>a</sub></td><td>100 kPa</td><td>설계점에서 완전팽창</td></tr>
+              <tr><th rowspan="7">결과</th><td>면적비 A<sub>e</sub>/A*</td><td>1.6875</td><td>M<sub>e</sub> 2.0의 면적비</td></tr>
+              <tr><td>출구 직경 D<sub>e</sub></td><td>25.98 mm</td><td>A<sub>e</sub> 530.1 mm²</td></tr>
+              <tr><td>목 상태 (M 1)</td><td>P* 413.1 kPa · T* 250.0 K · V* 317.0 m/s</td><td>ρ* 5.757 kg/m³</td></tr>
+              <tr><td>출구 상태 (M 2)</td><td>P<sub>e</sub> 99.94 kPa · T<sub>e</sub> 166.7 K · V<sub>e</sub> 517.6 m/s</td><td>ρ<sub>e</sub> 2.089 kg/m³</td></tr>
+              <tr><td>질량유량 ṁ</td><td>0.5732 kg/s</td><td>목에서 질식</td></tr>
+              <tr><td>추력 F</td><td>296.7 N (진공 349.7 N)</td><td>≈ 30 kgf</td></tr>
+              <tr><td>특성속도 c* · 추력계수 C<sub>F</sub></td><td>428.6 m/s · 1.2076 (진공 1.4234)</td><td>등가 비추력 52.8 s</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch01-fig1-stations.png" width="1600" height="900" loading="lazy" decoding="async" alt="마하 2.0 노즐 단면과 기준점 0·*·e의 값. 정체실 0(782 kPa, 300 K), 목 *(413 kPa, 250 K, 317 m/s), 출구 e(99.94 kPa, 166.7 K, 517.6 m/s)와 치수 D* 20 mm, D_e 25.98 mm, 15도 원추를 표시.">
+          <figcaption>그림 1-1. 설계 기준 단면과 세 기준점 0(정체실)·*(목)·e(출구). 1차원 계산은 이 세 점만 맞히면 된다. 아래 카드에 각 점의 P·T·ρ·V를 모았다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch01-photo1-conical15.jpg" width="900" height="1128" loading="lazy" decoding="async" alt="NASA 글렌연구소 기록 사진. 타이탄 트랜스테이지용 15도 원추형 로켓 노즐의 금속 단면을 보여 준다.">
+          <figcaption>그림 1-2. <strong>15° 원추형 노즐</strong>(타이탄 트랜스스테이지, NASA 글렌 1964년 기록 사진). 목에서 출구까지 벽이 곧은 원뿔이다. 이 장의 1차원 계산은 ‘면적비 1.6875’라고만 말할 뿐, 윤곽이 원뿔인지 곡선인지는 말하지 않는다 — 그 선택이 2장이다.</figcaption>
+          <span class="credit">사진: NASA Glenn Research Center (GRC-1964-C-69633), <a href="https://commons.wikimedia.org/wiki/File:15_DEGREE_CONICAL_NOZZLE_-_TITAN_TRANSTAGE_CONTOUR_ENGINE_-_APOL_(GRC-1964-C-69633).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. 등엔트로피 세 비 — 온도·압력·밀도</h2>
+        <p>정체실에서 멈춰 있던 공기가 빨라지면 ‘본래’ 상태 값이 내려간다. <strong>전온도 T<sub>0</sub>·전압 P<sub>0</sub>·전밀도 ρ<sub>0</sub></strong>는 그대로이고, <strong>정온도 T·정압 P·정밀도 ρ</strong>가 줄어든다. 줄어드는 비율은 <strong>마하 수 하나</strong>로 정해진다.</p>
+        <p>정체실의 밀도부터 구하자. 이상기체 법칙으로 ρ<sub>0</sub> = P<sub>0</sub>/(R T<sub>0</sub>) = 782,000 ÷ (287.05 × 300) = <strong>9.081 kg/m³</strong>다. 음속이 마하 수의 ‘자’이므로, 음속 a = √(γ R T)도 함께 쓴다.</p>
+
+        <section class="formula-card" id="eq-1-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-1</span><h3 class="formula-card__title">온도비 — 정온도는 전온도의 몇 할인가</h3></div>
+          <p class="formula-card__where">1차원 등엔트로피 흐름의 기본식 · Anderson, <em>Modern Compressible Flow</em> 3장 · 부록 1 수식 카드와 같은 식</p>
+          <p class="formula-card__why">운동 에너지만큼 온도가 ‘먹힌다’. 정체실에서 빠져나온 공기의 정온도는 전온도보다 낮아지고, 마하 2.0에서는 <strong>55.6 %</strong>로 떨어진다. 한 번도 열을 뺏지 않았는데 식는 까닭은 <strong>열에너지가 운동에너지로 바뀌었기 때문</strong>이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">식</span><span class="eq-body"><i>T</i> / <i>T</i><sub>0</sub> = 1 / [ 1 + ((<i>γ</i> − 1)/2) <i>M</i><sup>2</sup> ]</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body"><i>M</i> 2.0 → 1 / (1 + 0.2 × 4) = 1 / 1.8 = 0.5556 → <i>T</i><sub>e</sub> = 300 × 0.5556 = 166.7 K</span></div>
+            <div class="eq-line"><span class="eq-label">음속</span><span class="eq-body"><i>a</i> = √(<i>γ R T</i>) → 출구 a<sub>e</sub> = √(1.4 × 287.05 × 166.7) = 258.8 m/s</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i></td><td><span class="sym-term">정온도(본래 온도)</span> <span class="sym-origin">(static temperature)</span><br><span class="sym-desc">흐름과 함께 움직이는 온도계가 읽는 온도</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>0</sub></td><td><span class="sym-term">전온도(정체 온도)</span> <span class="sym-origin">(total / stagnation temperature)</span><br><span class="sym-desc">흐름을 완전히 멈췄을 때의 온도 — 정체실 온도</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>a</i></td><td><span class="sym-term">음속</span> <span class="sym-origin">(speed of sound)</span><br><span class="sym-desc">압력 신호가 퍼지는 속도. 공기 300 K에서 347 m/s</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>R</i></td><td><span class="sym-term">기체상수</span> <span class="sym-origin">(specific gas constant)</span><br><span class="sym-desc">공기 287.05 J/(kg·K)</span></td><td class="sym-unit-cell">J/(kg·K)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 정체실 음속은 a<sub>0</sub> = √(1.4 × 287.05 × 300) = 347.2 m/s. 출구 속도 V<sub>e</sub> = M<sub>e</sub> a<sub>e</sub> = 2 × 258.8 = <b>517.6 m/s</b> — 정체실 음속의 1.49배다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-1-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-2</span><h3 class="formula-card__title">압력비와 밀도비 — 압력이 가장 먼저 무너진다</h3></div>
+          <p class="formula-card__where">등엔트로피(가역·단열) 과정 — P/ρ<sup>γ</sup> = 일정에서 바로 나온다</p>
+          <p class="formula-card__why">온도비를 알면 압력비와 밀도비가 따라온다. 압력은 온도비의 <strong>3.5제곱</strong>, 밀도는 <strong>2.5제곱</strong>이다. 지수가 큰 쪽이 더 빠르게 줄므로 <strong>압력이 가장 먼저, 밀도가 그 다음, 온도가 마지막</strong>에 떨어진다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">압력비</span><span class="eq-body"><i>P</i> / <i>P</i><sub>0</sub> = (<i>T</i> / <i>T</i><sub>0</sub>)<sup><i>γ</i>/(<i>γ</i> − 1)</sup> = (<i>T</i> / <i>T</i><sub>0</sub>)<sup>3.5</sup> → <i>M</i> 2.0: 0.5556<sup>3.5</sup> = 0.1278 → 782 × 0.1278 = 99.94 kPa</span></div>
+            <div class="eq-line"><span class="eq-label">밀도비</span><span class="eq-body"><i>ρ</i> / <i>ρ</i><sub>0</sub> = (<i>T</i> / <i>T</i><sub>0</sub>)<sup>1/(<i>γ</i> − 1)</sup> = (<i>T</i> / <i>T</i><sub>0</sub>)<sup>2.5</sup> → 0.5556<sup>2.5</sup> = 0.2300 → 9.081 × 0.2300 = 2.089 kg/m³</span></div>
+            <div class="eq-line"><span class="eq-label">정리</span><span class="eq-body"><i>P</i>/<i>P</i><sub>0</sub> = [1 + 0.2<i>M</i><sup>2</sup>]<sup>−3.5</sup>,  <i>ρ</i>/<i>ρ</i><sub>0</sub> = [1 + 0.2<i>M</i><sup>2</sup>]<sup>−2.5</sup></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>ρ</i></td><td><span class="sym-term">정밀도(본래 밀도)</span> <span class="sym-origin">(static density)</span><br><span class="sym-desc">그 지점 공기의 단위 부피 질량</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i><sub>0</sub></td><td><span class="sym-term">전밀도(정체 밀도)</span> <span class="sym-origin">(total density)</span><br><span class="sym-desc">P<sub>0</sub>/(R T<sub>0</sub>) = 9.081 kg/m³</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">γ/(γ−1) = 3.5, 1/(γ−1) = 2.5 (공기)</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 이 세 비(온도 0.556, 압력 0.128, 밀도 0.230)가 그림 1-3의 세 곡선이다. ‘압력·밀도가 먼저 무너진다’는 표현이 숫자로 확인된다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch01-fig2-ratios.png" width="1600" height="780" loading="lazy" decoding="async" alt="두 그래프. (a) 면적비 A/A* 대 마하 수 1~4 곡선에 마하 2.0에서 1.6875 표시. (b) 온도비·압력비·밀도비 대 마하 수 곡선에 마하 2.0에서 0.556, 0.128, 0.230 표시.">
+          <figcaption>그림 1-3. (a) 면적비 A/A*는 마하 1에서 1.0, 마하 2에서 1.6875, 마하 3에서 4.23, 마하 4에서 10.72로 빠르게 커진다. (b) 마하 2에서 온도비 0.556, 압력비 0.128, 밀도비 0.230 — 압력이 가장 먼저 줄어든다.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 면적비 A/A* — 목보다 몇 배 넓어야 하는가</h2>
+        <p>1차원 연속방정식(질량유량이 어디서나 같다)과 등엔트로피 관계를 합치면, <strong>마하 수마다 필요한 면적비</strong>가 하나씩 나온다. 이것이 노즐 설계의 첫 번째 ‘표’다. 마하 2.0을 원하면 면적은 목의 <strong>1.6875배</strong>여야 한다.</p>
+
+        <section class="formula-card" id="eq-1-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-3</span><h3 class="formula-card__title">면적비 — 마하 수에서 면적이 나온다</h3></div>
+          <p class="formula-card__where">1차원 등엔트로피 면적-마하 관계(초음속 가지, M ≥ 1) · Anderson 3장 · Sutton 3장</p>
+          <p class="formula-card__why">목(M 1)에서 질량유량은 ‘밀도 × 속도 × 면적’이 최대(질식)다. 마하가 커지면 밀도가 빠르게 옅어지므로(식 1-2), 같은 질량유량을 통과시키려면 <strong>면적이 커져야</strong> 한다. 그 배율이 아래 식이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">식</span><span class="eq-body"><i>A</i> / <i>A</i>* = (1/<i>M</i>) · [ (2/(<i>γ</i> + 1)) · (1 + ((<i>γ</i> − 1)/2) <i>M</i><sup>2</sup>) ]<sup>(<i>γ</i> + 1)/(2(<i>γ</i> − 1))</sup></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 2.0)</span><span class="eq-body">= (1/2.0) · [ (2/2.4) × 1.8 ]<sup>3</sup> = 0.5 × (1.5)<sup>3</sup> = 0.5 × 3.375 = <strong>1.6875</strong></span></div>
+            <div class="eq-line"><span class="eq-label">치수</span><span class="eq-body"><i>A</i><sub>e</sub> = 1.6875 × 314.16 = 530.1 mm²,  <i>D</i><sub>e</sub> = √(4<i>A</i><sub>e</sub>/π) = √(1.6875) × 20 = 25.98 mm</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>A</i></td><td><span class="sym-term">그 단면의 면적</span> <span class="sym-origin">(cross-sectional area)</span><br><span class="sym-desc">원형이면 πD²/4</span></td><td class="sym-unit-cell">m² 또는 mm²</td></tr>
+            <tr><td class="sym-cell"><i>A</i>*</td><td><span class="sym-term">목 면적</span> <span class="sym-origin">(throat area, sonic area)</span><br><span class="sym-desc">마하 1이 되는 단면 — 별표(*)는 임계(sonic) 표시</span></td><td class="sym-unit-cell">m² 또는 mm²</td></tr>
+            <tr><td class="sym-cell"><i>D</i><sub>e</sub></td><td><span class="sym-term">출구 직경</span> <span class="sym-origin">(exit diameter)</span><br><span class="sym-desc">원형 노즐에서 D/D* = √(A/A*)</span></td><td class="sym-unit-cell">mm</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 같은 면적비라도 <b>원형(축대칭)</b> 노즐은 <i>D</i><sub>e</sub>/<i>D</i>* = 1.299배(√1.6875)이고, <b>2차원 평면</b> 노즐은 반높이비가 1.6875배다 — 2장의 특성선법 스크립트가 평면 기준인 이유다. 아음속 가지(<i>M</i> &lt; 1)에도 같은 식의 다른 해가 있어, 수렴부의 면적 분포를 정할 때 쓴다(그림 1-5).</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-2. 마하별 면적비와 치수·출구 상태 — P<sub>0</sub> 782 kPa, T<sub>0</sub> 300 K, D* 20 mm 고정, 마하만 바꿈 (CSV의 스윕 값)</caption>
+            <thead><tr><th>M</th><th>A/A*</th><th>D<sub>e</sub> [mm]</th><th>P<sub>e</sub> [kPa]</th><th>T<sub>e</sub> [K]</th><th>V<sub>e</sub> [m/s]</th><th>F [N]</th><th>C<sub>F</sub></th><th>판정 (P<sub>a</sub> 100 kPa)</th></tr></thead>
+            <tbody>
+              <tr><td>1.2</td><td>1.0304</td><td>20.30</td><td>322.5</td><td>232.9</td><td>367.1</td><td>282.5</td><td>1.150</td><td>부족팽창</td></tr>
+              <tr><td>1.5</td><td>1.1762</td><td>21.69</td><td>213.0</td><td>206.9</td><td>432.5</td><td>289.7</td><td>1.179</td><td>부족팽창</td></tr>
+              <tr><td><strong>2.0</strong></td><td><strong>1.6875</strong></td><td><strong>25.98</strong></td><td><strong>99.94</strong></td><td><strong>166.7</strong></td><td><strong>517.6</strong></td><td><strong>296.7</strong></td><td><strong>1.208</strong></td><td><strong>완전팽창(설계점)</strong></td></tr>
+              <tr><td>2.5</td><td>2.6367</td><td>32.48</td><td>45.77</td><td>133.3</td><td>578.7</td><td>286.8</td><td>1.168</td><td>과팽창</td></tr>
+              <tr><td>3.0</td><td>4.2346</td><td>41.16</td><td>21.29</td><td>107.1</td><td>622.5</td><td>252.1</td><td>1.026</td><td>과팽창</td></tr>
+              <tr><td>4.0</td><td>10.7188</td><td>65.48</td><td>5.15</td><td>71.4</td><td>677.7</td><td>69.1</td><td>0.281</td><td>과팽창</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>표 1-2에서 눈여겨볼 줄은 마지막 두 칸이다. <strong>전압을 782 kPa로 고정</strong>하고 면적비만 키우면, 마하 2를 넘는 순간 출구 압력이 대기압보다 낮아지고(<strong>과팽창</strong>) 압력 항 (P<sub>e</sub> − P<sub>a</sub>)A<sub>e</sub>가 <strong>음수</strong>가 되어 추력이 뚝 떨어진다 — 마하 4.0 설계는 추력이 69 N까지 내려간다. 반대로 마하 2보다 작으면 출구 압력이 대기압보다 높아(<strong>부족팽창</strong>) 노즐 밖에서 더 팽창한다. <strong>추력은 설계 마하 2.0 부근에서 가장 크다</strong>(그림 1-4).</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch01-fig3-thrust-sweep.png" width="1600" height="780" loading="lazy" decoding="async" alt="두 그래프. (a) 설계 마하 1.2~4.0에 대한 추력(대기압 100 kPa)과 진공 추력. 마하 2.0에서 추력 296.7 N으로 최대. (b) 출구 압력 대 마하, 로그 눈금, 대기압 100 kPa 선과 마하 2.0에서 99.94 kPa.">
+          <figcaption>그림 1-4. 전압·전온도·목 직경을 고정하고 설계 마하만 바꿨을 때. (a) 대기압 추력은 마하 2.0에서 가장 크고(296.7 N), 진공 추력은 마하가 오를수록 커진다(마하 4에서 405.8 N). (b) 출구 압력이 대기압 100 kPa와 만나는 곳이 마하 2.0 — 완전팽창 설계점이다.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 목(임계) 상태 — 마하 1의 값들</h2>
+        <p>목은 노즐에서 가장 좁은 곳이고, 질식하면 그곳의 마하 수는 딱 1이다. 온도비 식에 M 1을 넣으면 <strong>임계비</strong>(critical ratio)가 나온다. 공기(γ 1.4)에서 T*/T<sub>0</sub> = 0.8333, P*/P<sub>0</sub> = 0.5283, ρ*/ρ<sub>0</sub> = 0.6339다. ‘전압의 절반 남짓’이 목에 걸린다.</p>
+
+        <section class="formula-card" id="eq-1-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-4</span><h3 class="formula-card__title">목의 임계비와 목 속도 — 열쇠는 질식 조건</h3></div>
+          <p class="formula-card__where">식 1-1·1-2에 M = 1을 넣은 값 · Sutton 3장</p>
+          <p class="formula-card__why">목에서 마하 1이 되면 유속이 그곳의 음속과 같아진다(V* = a*). 그 상태의 T*·P*·ρ*는 정체실 값의 일정한 비율로 정해지므로, <strong>전압과 전온도만 알면 목의 상태를 바로 계산</strong>할 수 있다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">온도비</span><span class="eq-body"><i>T</i>* / <i>T</i><sub>0</sub> = 2/(<i>γ</i> + 1) = 2/2.4 = 0.8333 → <i>T</i>* = 250.0 K</span></div>
+            <div class="eq-line"><span class="eq-label">압력비</span><span class="eq-body"><i>P</i>* / <i>P</i><sub>0</sub> = (2/(<i>γ</i> + 1))<sup><i>γ</i>/(<i>γ</i> − 1)</sup> = 0.8333<sup>3.5</sup> = 0.5283 → <i>P</i>* = 413.1 kPa</span></div>
+            <div class="eq-line"><span class="eq-label">밀도비</span><span class="eq-body"><i>ρ</i>* / <i>ρ</i><sub>0</sub> = 0.8333<sup>2.5</sup> = 0.6339 → <i>ρ</i>* = 5.757 kg/m³</span></div>
+            <div class="eq-line"><span class="eq-label">목 속도</span><span class="eq-body"><i>V</i>* = <i>a</i>* = √(<i>γ R T</i>*) = √(1.4 × 287.05 × 250.0) = 317.0 m/s</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>P</i>* · <i>T</i>* · <i>ρ</i>*</td><td><span class="sym-term">임계 압력·온도·밀도</span> <span class="sym-origin">(critical / sonic values)</span><br><span class="sym-desc">목(M 1)에서의 값. 별표(*)는 마하 1을 뜻한다</span></td><td class="sym-unit-cell">Pa · K · kg/m³</td></tr>
+            <tr><td class="sym-cell"><i>V</i>*</td><td><span class="sym-term">목 속도</span> <span class="sym-origin">(sonic velocity)</span><br><span class="sym-desc">목에서 유속 = 그곳 음속</span></td><td class="sym-unit-cell">m/s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> <b>질식 조건</b>: 배압이 충분히 낮아야(전압/배압 &gt; ((γ+1)/2)<sup>γ/(γ−1)</sup> = 1.2<sup>3.5</sup> = 1.893) 목에서 마하 1이 된다. 전압 782 kPa이면 배압 413 kPa 미만에서 질식한다. 그보다 배압이 높으면 노즐 전체가 아음속이고, 면적비 식 1-3은 쓰지 않는다.</p>
+        </section>
+
+        <h2 id="sec5">5. 질량유량 ṁ — 목에서 결정된다</h2>
+        <p>질식한 노즐의 질량유량은 <strong>목 면적과 정체실 상태만으로 정해진다</strong>. 출구를 어떻게 만들든(윤곽이 원뿔이든 곡선이든) 질량유량은 변하지 않는다 — 초음속 구간의 정보가 목 너머로 거슬러 올라오지 못하기 때문이다. 그래서 실험에서 질량유량을 재면 <strong>목 치수와 전압을 검산</strong>할 수 있다(6장).</p>
+
+        <section class="formula-card" id="eq-1-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-5</span><h3 class="formula-card__title">질량유량 — 목에서 질식한 유량</h3></div>
+          <p class="formula-card__where">1차원 연속방정식에 목 상태(식 1-4)를 넣은 식 · Sutton 3장</p>
+          <p class="formula-card__why">목에서 ṁ = ρ* V* A*다. ρ*·V*를 정체실 값으로 바꿔 쓰면, 전압에 비례하고 전온도의 제곱근에 반비례하는 간단한 식이 된다. 전압을 2배로 올리면 유량도 2배, 전온도를 4배로 올리면 유량은 절반이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">식</span><span class="eq-body">ṁ = <i>P</i><sub>0</sub> <i>A</i>* / √<i>T</i><sub>0</sub> · √(<i>γ</i>/<i>R</i>) · (2/(<i>γ</i> + 1))<sup>(<i>γ</i> + 1)/(2(<i>γ</i> − 1))</sup></span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body">782,000 × 3.1416×10<sup>−4</sup> / √300 × √(1.4/287.05) × 0.5787 = 14.178 × 0.06982 × 0.5787 = <strong>0.5732 kg/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">검산</span><span class="eq-body">ρ* <i>V</i>* <i>A</i>* = 5.757 × 317.0 × 3.1416×10<sup>−4</sup> = 0.5733 kg/s ✓</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">ṁ</td><td><span class="sym-term">질량유량</span> <span class="sym-origin">(mass flow rate)</span><br><span class="sym-desc">1초에 지나가는 공기의 질량</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">(2/(γ+1))<sup>…</sup></td><td><span class="sym-term">임계 유량 함수</span> <span class="sym-origin">(choked flow function)</span><br><span class="sym-desc">γ 1.4에서 0.5787 — 모양만 기억하면 된다</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 검산 줄의 0.5733과 식의 0.5732는 소수 넷째 자리 반올림 차이다. 같은 값이 나오는지 두 길로 계산해 보는 습관이 좋다 — 어느 한쪽을 잘못 적으면 바로 드러난다.</p>
+        </section>
+
+        <h2 id="sec6">6. 출구 속도·추력·c*·C<sub>F</sub></h2>
+        <p>노즐이 내는 힘은 두 몫이다. <strong>운동량 몫</strong> ṁV<sub>e</sub>와 <strong>압력 몫</strong> (P<sub>e</sub> − P<sub>a</sub>)A<sub>e</sub>. 완전팽창에서는 압력 몫이 0이고, 부족·과팽창에서는 압력 몫이 더해지거나 깎인다. <strong>추력계수 C<sub>F</sub></strong>는 “전압 × 목 면적”당 추력, <strong>특성속도 c*</strong>는 “목 면적당 질량유량”의 역수격인 척도다(단위가 m/s).</p>
+
+        <section class="formula-card" id="eq-1-6">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-6</span><h3 class="formula-card__title">추력 — 운동량 몫과 압력 몫</h3></div>
+          <p class="formula-card__where">로켓 추력식 · Sutton 3장 · 부록 2에서도 다룬 식</p>
+          <p class="formula-card__why">배기 속도가 빠를수록, 질량유량이 클수록 밀어내는 힘이 크다. 출구 압력이 대기압보다 높으면(부족팽창) 출구 면적이 추가로 밀어 주고, 낮으면(과팽창) 대기가 역으로 눌러 깎는다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">식</span><span class="eq-body"><i>F</i> = ṁ <i>V</i><sub>e</sub> + (<i>P</i><sub>e</sub> − <i>P</i><sub>a</sub>) <i>A</i><sub>e</sub></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (설계점)</span><span class="eq-body">0.5732 × 517.6 + (99,940 − 100,000) × 5.301×10<sup>−4</sup> = 296.7 − 0.03 = <strong>296.7 N</strong></span></div>
+            <div class="eq-line"><span class="eq-label">진공</span><span class="eq-body"><i>P</i><sub>a</sub> 0이면 압력 몫 99,940 × 5.301×10<sup>−4</sup> = 53.0 N을 더해 <strong>349.7 N</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>F</i></td><td><span class="sym-term">추력</span> <span class="sym-origin">(thrust)</span><br><span class="sym-desc">노즐이 배기 방향 반대로 받는 힘</span></td><td class="sym-unit-cell">N</td></tr>
+            <tr><td class="sym-cell"><i>V</i><sub>e</sub></td><td><span class="sym-term">출구 속도</span> <span class="sym-origin">(exit velocity)</span><br><span class="sym-desc">M<sub>e</sub> × a<sub>e</sub> = 2 × 258.8 = 517.6 m/s</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>P</i><sub>a</sub></td><td><span class="sym-term">주위(배)압</span> <span class="sym-origin">(ambient back pressure)</span><br><span class="sym-desc">설계점에서 100 kPa</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell"><i>A</i><sub>e</sub></td><td><span class="sym-term">출구 면적</span> <span class="sym-origin">(exit area)</span><br><span class="sym-desc">530.1 mm² = 5.301×10<sup>−4</sup> m²</span></td><td class="sym-unit-cell">m²</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 설계점에서 압력 몫이 오차 0.03 N(0.01 %)밖에 안 되는 까닭은 P<sub>e</sub> 99.94 kPa이 P<sub>a</sub> 100 kPa과 0.06 % 차이이기 때문이다. ‘전압 782 kPa로 마하 2.0을 설계하면 사실상 완전팽창’이라는 말이 숫자로 확인된다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-1-7">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-7</span><h3 class="formula-card__title">특성속도 c*와 추력계수 C<sub>F</sub> — 노즐을 ‘성능 숫자’로</h3></div>
+          <p class="formula-card__where">로켓 성능 척도 · Sutton 3장 · 1장 스크립트가 출력하는 값</p>
+          <p class="formula-card__why">c*는 <strong>연소(정체 상태)의 질</strong>을, C<sub>F</sub>는 <strong>노즐(팽창)의 질</strong>을 재는 숫자다. 추력은 둘의 곱으로 <i>F</i> = C<sub>F</sub> · <i>P</i><sub>0</sub> <i>A</i>*로 나뉜다. 콜드플로 노즐에서는 c*가 ‘목 유량의 거꾸로’로만 쓰이지만, 로켓(4장)에서는 추진제의 성능을 재는 주인공이 된다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">c*</span><span class="eq-body"><i>c</i>* = <i>P</i><sub>0</sub> <i>A</i>* / ṁ = 782,000 × 3.1416×10<sup>−4</sup> / 0.5732 = <strong>428.6 m/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">C<sub>F</sub></span><span class="eq-body"><i>C</i><sub>F</sub> = <i>F</i> / (<i>P</i><sub>0</sub> <i>A</i>*) = 296.7 / (782,000 × 3.1416×10<sup>−4</sup>) = 296.7 / 245.7 = <strong>1.2076</strong></span></div>
+            <div class="eq-line"><span class="eq-label">진공</span><span class="eq-body"><i>C</i><sub>F,진공</sub> = 349.7 / 245.7 = 1.4234,  등가 비추력 <i>F</i>/(ṁ g<sub>0</sub>) = 296.7/(0.5732 × 9.80665) = 52.8 s</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>c</i>*</td><td><span class="sym-term">특성속도</span> <span class="sym-origin">(characteristic velocity)</span><br><span class="sym-desc">P<sub>0</sub>A*/ṁ — 정체 상태와 목 유량을 잇는 속도 척도</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>C</i><sub>F</sub></td><td><span class="sym-term">추력계수</span> <span class="sym-origin">(thrust coefficient)</span><br><span class="sym-desc">F/(P<sub>0</sub>A*) — 팽창이 얼마나 잘했는가</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>g</i><sub>0</sub></td><td><span class="sym-term">표준 중력가속도</span> <span class="sym-origin">(standard gravity)</span><br><span class="sym-desc">비추력의 관례 단위 환산에 쓰는 값</span></td><td class="sym-unit-cell">9.80665 m/s²</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 이상적인 1차원 C<sub>F</sub>는 진공에서 1.4234인데, 실제 원추 15° 노즐은 <b>발산 손실</b>(λ = (1 + cos 15°)/2 = 0.983, 1.7 %)과 벽면 마찰(1~2 %) 때문에 1.18~1.19 수준으로 내려간다. 3장 CFD가 이 차이를 계산한다.</p>
+        </section>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch01-photo2-rl10.jpg" width="1300" height="805" loading="lazy" decoding="async" alt="박물관에 전시된 프랫 앤 휘트니 RL10 로켓 엔진의 종 모양 노즐과 은색 배관 사진.">
+          <figcaption>그림 1-5. 프랫 &amp; 휘트니 <strong>RL10</strong>(1959년 첫 수소/액체산소 엔진, 지금도 쓰인다). 길고 매끈한 종 모양 <strong>벨 노즐</strong>이다 — 1차원 계산이 주는 C<sub>F</sub>(≈1.2)를 실제로 뽑아내는 윤곽이 2장의 주제다.</figcaption>
+          <span class="credit">사진: Steve Jurvetson, <a href="https://commons.wikimedia.org/wiki/File:PRATT_%26_WHITNEY_RL-10_ROCKET_ENGINE_(5003286786).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec7">7. 손계산 노트 — 종이로 10단계</h2>
+        <p>계산기를 옆에 두고 순서대로 따라가면 표 1-1이 그대로 나온다. <strong>괄호 안은 계산기 화면에 찍히는 값</strong>이다.</p>
+        <div class="callout">
+          <strong>마하 2.0 콜드플로 노즐 손계산 — 10단계</strong>
+          ① γ 1.4, R 287.05, P<sub>0</sub> 782,000 Pa, T<sub>0</sub> 300 K, D* 0.020 m를 적는다. A* = πD*²/4 = <strong>3.1416×10<sup>−4</sup> m²</strong>(314.16 mm²).<br>
+          ② ρ<sub>0</sub> = P<sub>0</sub>/(R T<sub>0</sub>) = 782,000/(287.05×300) = <strong>9.081 kg/m³</strong>.<br>
+          ③ M 2.0의 온도비: 1/(1 + 0.2×4) = 1/1.8 = <strong>0.5556</strong> → T<sub>e</sub> = 300×0.5556 = <strong>166.7 K</strong>.<br>
+          ④ 음속 a<sub>e</sub> = √(1.4×287.05×166.7) = <strong>258.8 m/s</strong> → V<sub>e</sub> = 2×258.8 = <strong>517.6 m/s</strong>.<br>
+          ⑤ 압력비 = 0.5556<sup>3.5</sup> = <strong>0.1278</strong> → P<sub>e</sub> = 782×0.1278 = <strong>99.94 kPa</strong>(≈ 대기압 100 kPa → 완전팽창).<br>
+          ⑥ 밀도비 = 0.5556<sup>2.5</sup> = <strong>0.2300</strong> → ρ<sub>e</sub> = 9.081×0.2300 = <strong>2.089 kg/m³</strong>.<br>
+          ⑦ 면적비 = (1/2)[(2/2.4)×1.8]³ = 0.5×1.5³ = <strong>1.6875</strong> → A<sub>e</sub> = 1.6875×314.16 = <strong>530.1 mm²</strong> → D<sub>e</sub> = √(4A<sub>e</sub>/π) = <strong>25.98 mm</strong>.<br>
+          ⑧ 목: T* = 300×0.8333 = <strong>250.0 K</strong>, P* = 782×0.5283 = <strong>413.1 kPa</strong>, ρ* = 9.081×0.6339 = <strong>5.757 kg/m³</strong>, V* = √(1.4×287.05×250) = <strong>317.0 m/s</strong>.<br>
+          ⑨ ṁ = ρ* V* A* = 5.757×317.0×3.1416×10<sup>−4</sup> = <strong>0.5732 kg/s</strong>.<br>
+          ⑩ F = ṁV<sub>e</sub> + (P<sub>e</sub>−P<sub>a</sub>)A<sub>e</sub> = 0.5732×517.6 + (99,940−100,000)×5.301×10<sup>−4</sup> = <strong>296.7 N</strong>. c* = P<sub>0</sub>A*/ṁ = <strong>428.6 m/s</strong>, C<sub>F</sub> = F/(P<sub>0</sub>A*) = <strong>1.2076</strong>.
+        </div>
+
+        <h2 id="sec8">8. 완전팽창 · 부족팽창 · 과팽창 — 운전 지도</h2>
+        <p>설계점은 딱 한 곳이다. 전압 782 kPa인데 대기압이 바뀌면(날씨·고도·실내 시험) 같은 노즐도 완전팽창에서 벗어난다. 판정 기준은 간단하다 — <strong>출구 압력 P<sub>e</sub>(등엔트로피 값)와 배압 P<sub>a</sub>를 비교</strong>한다. P<sub>e</sub> &gt; P<sub>a</sub>이면 부족팽창, P<sub>e</sub> &lt; P<sub>a</sub>이면 과팽창이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-3. 같은 노즐(A<sub>e</sub>/A* 1.6875, P<sub>0</sub> 782 kPa)의 팽창 상태 판정</caption>
+            <thead><tr><th>배압 P<sub>a</sub></th><th>전압/배압 NPR</th><th>P<sub>e</sub>와 P<sub>a</sub></th><th>판정</th><th>일어나는 일</th></tr></thead>
+            <tbody>
+              <tr><td>&lt; 100 kPa</td><td>&gt; 7.82</td><td>P<sub>e</sub> &gt; P<sub>a</sub></td><td><strong>부족팽창</strong> (under-expanded)</td><td>노즐 밖에서 더 팽창 — 배기 가장자리가 바깥으로 벌어지는 팽창팬</td></tr>
+              <tr><td><strong>= 100 kPa</strong></td><td><strong>7.82</strong></td><td>P<sub>e</sub> = P<sub>a</sub></td><td><strong>완전팽창</strong> (설계점)</td><td>파동 없이 나란한 제트, 압력 몫 0</td></tr>
+              <tr><td>100~250 kPa</td><td>3.13~7.82</td><td>P<sub>e</sub> &lt; P<sub>a</sub></td><td><strong>과팽창</strong> (over-expanded)</td><td>노즐 밖·안에 경사충격파, 추력 손실</td></tr>
+              <tr><td>≥ 250 kPa</td><td>≤ 3.13</td><td>P<sub>e</sub>/P<sub>a</sub> ≤ 0.40</td><td><strong>과팽창 + 박리 위험</strong></td><td>벽 경계층이 벽에서 떨어져 나올 수 있다(Summerfield 기준, 3장)</td></tr>
+              <tr><td>≥ 413 kPa</td><td>≤ 1.893</td><td>—</td><td><strong>질식 안 됨</strong></td><td>노즐 전체가 아음속 — 이 장의 식은 쓰지 않는다</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch01-fig5-operating.png" width="1600" height="800" loading="lazy" decoding="async" alt="추력 대 배압 그래프. 배압 0에서 349.7 N, 100 kPa에서 설계점 296.7 N, 배압이 커지면 추력이 곧게 줄어 420 kPa에서 127 N. 100 kPa 아래는 부족팽창, 100~250 kPa는 과팽창, 250 kPa 위는 박리 위험 구간으로 표시.">
+          <figcaption>그림 1-6. 같은 노즐의 추력은 배압 P<sub>a</sub>에 따라 <strong>곧게 줄어든다</strong>(F = 349.7 − 0.5301·P<sub>a</sub> [N], P<sub>a</sub>는 kPa). 설계점 P<sub>a</sub> 100 kPa에서 296.7 N이고, 배압이 250 kPa을 넘으면 과팽창과 함께 박리를 의심해야 한다(3장).</figcaption>
+        </figure>
+
+        <h2 id="sec9">9. 노즐 안의 1차원 분포</h2>
+        <p>지금까지는 세 점(0·*·e)만 봤다. 같은 식을 <strong>노즐 축방향 모든 단면</strong>에 적용하면 단면 안의 마하·압력·온도가 어떻게 흐르는지 볼 수 있다. 수렴부에서는 면적비의 <strong>아음속 해</strong>를, 확산부에서는 <strong>초음속 해</strong>를 쓴다. 목에서 마하 1, 압력은 782 → 413 → 99.9 kPa, 온도는 300 → 250 → 166.7 K로 떨어진다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch01-fig4-axial-profile.png" width="1600" height="1120" loading="lazy" decoding="async" alt="세 단 짜리 그래프. 위: 노즐 단면(전실 반지름 20 mm, 수렴부 5차, 목 10 mm, 15도 원추, 출구 12.99 mm). 가운데: 축방향 마하 수(0에서 1을 거쳐 2.0). 아래: 압력(782, 413, 99.9 kPa)과 온도(300, 250, 166.7 K) 분포.">
+          <figcaption>그림 1-7. 기준 노즐(수렴부 5차 다항식 + 15° 원추) 안의 1차원 분포. 위 단면, 가운데 마하 수, 아래 압력(빨강)·온도(갈색). 목(x 0)에서 마하 1·413 kPa·250 K, 출구(x 11.2 mm)에서 마하 2.0·99.9 kPa·166.7 K.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch01-photo3-ssme-firing.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt="시험 연소 중인 우주왕복선 주엔진(SSME)의 밝은 배기 화염과 노즐을 가까이서 찍은 NASA 사진.">
+          <figcaption>그림 1-8. 우주왕복선 주엔진(SSME) 시험 연소. 같은 1차원 식이 로켓(4장)에서는 전온도 3,500 K·전압 7 MPa의 연소가스로 들어가고, 추력은 수천 배로 커진다. 노즐 출구의 밝은 마름모가 다시 충격파 다이아몬드다.</figcaption>
+          <span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:Shuttle_Main_Engine_Test_Firing.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec10">10. 다운로드 — 스크립트와 결과 CSV</h2>
+        <p>이 장의 모든 숫자·표·그래프는 아래 두 파일에서 나왔다. 스크립트는 <strong>표준 라이브러리만</strong> 쓰므로 받아서 <code>python3 nozzle_1d_design.py</code> 한 줄이면 CSV를 다시 만들고 설계 요약을 출력한다. 머리말 docstring에 식·단위·한계를 모두 적었다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">nozzle_1d_design.py — 마하 2.0 콜드플로 노즐 1차원 설계 전체</span>
+            <span class="dl-card__d">등엔트로피 온도·압력·밀도비, 면적비 A/A*, 목 임계 상태, 질량유량 ṁ, 출구 속도·추력·진공 추력, c*·C<sub>F</sub>, 팽창 판정을 계산하고 마하 1.0~4.0(0.1 간격) 스윕을 CSV로 출력한다. 머리말에 식·단위·한계(1차원 등엔트로피 가정).</span>
+            <span class="dl-card__meta">nozzle_1d_design.py · 8,820 B<br>sha256 f78c6673…346f90</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_1d_design.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 32행</span>
+            <span class="dl-card__t">nozzle_1d_design_results.csv — 설계 1행 + 마하 스윕 31행</span>
+            <span class="dl-card__d">열: case(design/sweep) · Mach · A/A* · D_e · A_e · p_e · T_e · ρ_e · a_e · V_e · ṁ · F · F_vac · c* · C_F · C_F_vac · P0/Pa · 팽창 판정. P0 782 kPa·T0 300 K·D* 20 mm 고정, 마하 1.0~4.0.</span>
+            <span class="dl-card__meta">nozzle_1d_design_results.csv · 4,047 B · 32행<br>sha256 2d0df0b4…2e13ec</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_1d_design_results.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">같은 폴더의 <a href="assets/downloads/nozzle_1d_design.py">원본 스크립트</a>를 열면 머리말에 각 식과 단위가 적혀 있다. 실행: <code>python3 nozzle_1d_design.py</code>. 변수 <code>P0·T0·D_STAR·M_DESIGN·PA</code>만 바꾸면 다른 노즐도 바로 계산된다.</p>
+
+        <h2 id="sec11">11. 정리 — 그리고 2장</h2>
+        <p>이 장의 답은 다섯 숫자다. <strong>면적비 1.6875, 출구 25.98 mm, 질량유량 0.573 kg/s, 추력 296.7 N, 완전팽창 99.94 kPa</strong>. 그리고 판정 규칙 하나 — <strong>출구 압력과 배압을 비교</strong>하면 부족·완전·과팽창이 갈리고, 배압 250 kPa을 넘으면 박리를 의심한다.</p>
+        <p>하지만 1차원 계산은 ‘목 면적’만 말하지 <strong>벽의 모양</strong>은 말하지 않는다. 같은 면적비 1.6875라도 원추 15°(길이 11.2 mm), Rao 포물선, 특성선법 윤곽은 모양이 전혀 다르고 출구 균일도와 손실도 다르다. 다음 2장에서 <strong>윤곽(contour)</strong>을 만든다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>nozzle_1d_design.py</code>에서 <code>P0</code>를 782e3에서 500e3으로 낮추면 같은 노즐의 출구 압력·질량유량·추력이 어떻게 바뀌는지(ṁ은 전압에 비례, 추력은 전압에 거의 비례) 표로 적어 보기. ② <code>M_DESIGN</code>을 2.5로 바꿔 <code>D_e</code>가 32.48 mm로 커지고 <code>F</code>가 286.8 N으로 줄어드는 것을 확인하기(과팽창의 대가). ③ 손계산 10단계를 공책에 그대로 적어 스크립트 출력과 소수 첫째 자리까지 맞춰 보기. ④ <code>D_STAR</code>를 40 mm로 두 배 하면 ṁ과 F가 정확히 두 배가 되는지 — 왜 그런지(면적이 두 배, 질식 유량 밀도는 그대로) 설명해 보기. ⑤ 표 1-3에서 배압 150 kPa일 때 F를 식 1-6으로 직접 계산해 296.7 N에서 얼마나 깎이는지 구하기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://openlibrary.org/search?q=Sutton+Rocket+Propulsion+Elements" rel="noopener">G. P. Sutton &amp; O. Biblarz, <em>Rocket Propulsion Elements</em>, 9th ed., Wiley</a> · <a href="https://openlibrary.org/search?q=Anderson+Modern+Compressible+Flow" rel="noopener">J. D. Anderson Jr., <em>Modern Compressible Flow</em>, 3rd ed., McGraw-Hill</a> · <a href="p2-ch01.html">3편 1장. 초음속 유동을 만드는 법 — 라발 노즐</a> · <a href="sup2-ch08.html">7편 8장. 컴퓨터 안의 풍동 — CFD와 세 가지 검증 문제</a> · <a href="p17-ch07.html">11편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST</a> · <a href="sup1-ch01.html">별책 1 1장. 스텐 배관과 피팅·밸브의 기초 — SUS 튜브 · 더블 페룰 · NPT</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p20-prologue.html">
+          <span class="k">이전 글</span>
+          <span class="t">20편 프롤로그. 목에서 마하 1, 출구에서 마하 2 — 노즐 하나를 설계에서 시험까지</span>
+        </a>
+        <a class="next" href="p20-ch02.html">
+          <span class="k">다음 글</span>
+          <span class="t">20편 2장. 노즐 윤곽(컨투어) 설계 — 원추형·Rao 포물선·특성선법(MOC)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224d"></script>
+</body>
+</html>
