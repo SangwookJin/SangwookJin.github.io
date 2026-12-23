@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>17편 1장. 종이비행기 — 손바닥 위의 글라이더 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="A4 한 장 5그램, 네 가지 접기 형상(다트·화살기 델타·넓은 활공기·직사각 글라이더)의 평면형 기하와 날개하중 4.9 N/m², 저레이놀즈 Re 3만~4만의 드래그 폴라, 최대 활공비 L/D 3.29~5.75와 침하율, 무게중심·중립점과 정적 여유, 유효 높이와 비행거리, 그리고 기네스 공인 기록(98.43 m·31.2 s)의 역산 — design_paper_plane.py와 CSV 다운로드, 부록 2 I절 수식 카드.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p17-ch01.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="17편 1장. 종이비행기 — 손바닥 위의 글라이더">
+<meta property="og:description" content="5 g·날개하중 4.9 N/m²·AR 1.0~1.7·활공비 3.3~5.8. Re 4만에서 무게중심과 유효 높이가 기록 98.43 m를 만드는 법.">
+<meta property="og:url" content="https://sangwookjin.github.io/p17-ch01.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p17-ch01-fig1-four-planforms.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="17편 · 항공기·드론·로켓 설계 실전 예제">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "17편 1장. 종이비행기 — 손바닥 위의 글라이더",
+  "description": "5 g·날개하중 4.9 N/m²·AR 1.0~1.7·활공비 3.3~5.8. Re 4만에서 무게중심과 유효 높이가 기록 98.43 m를 만드는 법.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p17-ch01.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p17-ch01.html",
+  "image": "https://sangwookjin.github.io/assets/img/p17-ch01-fig1-four-planforms.png",
+  "articleSection": "17편 · 항공기·드론·로켓 설계 실전 예제",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p17-outline">17편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">17편 · 항공기·드론·로켓 설계 실전 예제 · 1장</p>
+        <span class="chip">17편 · 1장</span>
+        <h1>종이비행기 — <span style="white-space:nowrap">손바닥 위의 글라이더</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 20분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">A4 종이 한 장, 5그램. 접는 데 30초, 던지는 데 1초. 그런데 이 5그램 안에 비행체 설계의 다섯 축이 모두 들어 있다 — <strong>날개하중 · 가로세로비 · 양항비 · 무게중심과 안정성 · 그리고 유효 높이</strong>. 이 장은 네 가지 접기 형상을 실제 파이썬 스크립트로 계산해, 왜 다트는 14미터를 가고 넓은 글라이더는 25미터를 가는지, 왜 공인 기록기가 98미터를 날았는지를 숫자로 따져 본다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 종이비행기는 가장 작은 설계 문제다 — A4 한 장 5그램</h2>
+        <p>종이비행기는 엔진이 없다. 프로펠러도 없고, 배터리도 없다. 무게를 받드는 것은 오직 날개뿐이고, 앞으로 나아가는 힘은 오직 <strong>던질 때 준 속도</strong>뿐이다. 그래서 다섯 축 가운데 추진을 뺀 나머지 넷 — 무게, 양항비, 안정성, 구조(접힌 종이의 뻣뻣함) — 이 설계의 전부가 된다.</p>
+        <p>재료는 A4 한 장이다. 80 g/m² 종이는 A4(210 mm × 297 mm, 0.0624 m²) 한 장이 약 5.0그램이다. 접어서 겹치는 부분이 늘어도 질량은 그대로 5.0그램이다. 이 장의 스크립트는 질량 5.0~5.4그램(접힌 겹과 보강 테이프를 조금 더한 값)으로 네 형상을 계산한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch01-fig1-four-planforms.png" width="1600" height="792" loading="lazy" decoding="async" alt="네 가지 종이비행기 접기 형상을 같은 축척의 평면도로 나란히 그린 도해. 기수는 왼쪽이고 공기는 왼쪽에서 오른쪽으로 흐른다. 왼쪽부터 교과서 다트(날개폭 100 mm, 면적 100 cm², 가로세로비 1.00), 화살기 델타(115 mm, 115 cm², 1.15), 넓은 활공기(140 mm, 154 cm², 1.27), 직사각 글라이더(160 mm, 152 cm², 1.68)다. 각 평면도에 파란 굵은 막대로 평균 공력 시위(MAC)를 표시했고, 아래 막대에는 MAC 위의 무게중심(빨간 점)과 중립점(초록 X) 위치를 0~50 % 눈금으로 적었다.">
+          <figcaption>그림 1-1. 네 가지 접기 형상 — 평면도(같은 축척). 기수는 왼쪽, 공기는 왼쪽에서 오른쪽으로. 굵은 파란 막대가 평균 공력 시위(MAC), 아래 눈금의 빨간 점이 무게중심(CG), 초록 ×가 중립점(NP)이다. 네 형상 모두 CG가 NP보다 2~4 % MAC 앞에 있어 정적으로 안정하다.</figcaption>
+        </figure>
+
+        <p>그림 1-1의 네 형상은 모두 A4 한 장으로 접을 수 있는 대표적인 접기다. <strong>교과서 다트</strong>는 반으로 접고 양 날개를 삼각으로 접는 기본형, <strong>화살기 델타</strong>는 뿌리 시위가 길고 끝이 뾰족한 크롭 델타(cropped delta, 끝을 잘라 낸 삼각날개), <strong>넓은 활공기</strong>는 날개 끝을 펴고 뒤쪽을 살짝 접어 카나드 같은 캠버(뜬 형상)를 넣은 형, <strong>직사각 글라이더</strong>는 A4의 긴 변을 그대로 날개폭으로 쓰는 직사각 날개다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch01-photo1-record.jpg" width="1600" height="1600" loading="lazy" decoding="async" alt="회색 바닥 위에 놓인 흰 종이비행기의 위에서 내려다본 사진. 뾰족한 기수와 두꺼운 동체, 좁은 삼각 날개가 왼쪽을 향해 놓여 있다.">
+          <figcaption>그림 1-2. 98.43 m 세계 기록을 세운 ‘파이어플라이 5(Firefly 5)’ 종이비행기 (류리원, 2025년 12월). 뾰족한 동체와 좁고 긴 날개 — 이 장의 ‘다트’ 계열을 끝까지 밀어 올린 모양이다.</figcaption>
+          <span class="credit">사진: Manhdeptraipro2114, <a href="https://commons.wikimedia.org/wiki/File:Firefly5-worldrecord-paper-airplane.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. 평면형 기하 — 날개 면적, 가로세로비, 평균 공력 시위</h2>
+        <p>날개를 위에서 내려다본 모양을 <strong>평면형</strong>이라 한다. 평면형을 정하는 숫자는 셋이다. <strong>날개 면적 S</strong>, <strong>가로세로비 AR</strong>(날개폭의 제곱 ÷ 날개 면적), <strong>평균 공력 시위 MAC</strong>(날개를 사다리꼴로 봤을 때의 평균 폭). 사다리꼴 날개에서 MAC은 뿌리 시위와 끝 시위로 계산한다.</p>
+        <p>날개하중은 무게를 날개 면적으로 나눈 값이다. 종이비행기는 5그램이 100제곱센티미터 위에 있으니 <strong>4.9 N/m²</strong>(0.50 kg/m²) 남짓이다. 날개하중이 작을수록 같은 속도에서 더 많은 양력을 낼 수 있고, 그래서 더 느리게 활공할 수 있다. 네 형상 가운데 직사각 글라이더가 3.48 N/m²로 가장 가볍게 깔리고, 화살기 델타가 4.26, 다트가 4.90이다.</p>
+        <p>얇게 펴진 종이 날개의 가로세로비는 1.0~1.7밖에 되지 않는다. 여객기 날개가 8~10, 글라이더가 20을 넘는 것과 비교하면 아주 <strong>짧고 뭉툭한 날개</strong>다. 짧은 날개는 날개 끝에서 공기가 새는 손실(유도항력)이 크다 — 그래서 종이비행기의 양항비는 3~6밖에 안 된다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 네 형상의 기하와 질량 — <code>design_paper_plane.csv</code></caption>
+            <thead>
+              <tr><th>형상</th><th>날개폭 b [mm]</th><th>뿌리/끝 시위 [mm]</th><th>면적 S [cm²]</th><th>가로세로비 AR</th><th>MAC [mm]</th><th>질량 [g]</th><th>날개하중 [N/m²]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>교과서 다트</td><td>100</td><td>150 / 50</td><td>100</td><td>1.00</td><td>108.3</td><td>5.0</td><td>4.90</td></tr>
+              <tr><td>화살기 델타</td><td>115</td><td>160 / 40</td><td>115</td><td>1.15</td><td>112.0</td><td>5.0</td><td>4.26</td></tr>
+              <tr><td>넓은 활공기</td><td>140</td><td>130 / 90</td><td>154</td><td>1.27</td><td>111.2</td><td>5.2</td><td>3.31</td></tr>
+              <tr><td>직사각 글라이더</td><td>160</td><td>95 / 95</td><td>152</td><td>1.68</td><td>95.0</td><td>5.4</td><td>3.48</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec3">3. 저레이놀즈의 공기 — Re 3만~4만에서 일어나는 일</h2>
+        <p>다트가 최적 활공 속도 5.5 m/s로 날 때, 평균 공력 시위 108 mm 위를 지나는 공기의 <strong>레이놀즈 수</strong>(Re, Reynolds number — 관성 힘 ÷ 점성 힘)는 약 4만이다. 직사각 글라이더는 4.1 m/s·95 mm로 2만 6천. 프롤로그의 지도에서 본 왼쪽 아래, <strong>점성이 주역인 영역</strong>이다.</p>
+        <p>Re 3만쯤에서 공기는 ‘끈적이는 물’에 가깝다. 얇은 판의 표면을 따라 흐르는 공기는 금방 층류(laminate, 나란히 흐르는 결)로 붙어 있고, 앞전에서 떨어지면서 뒤에 와류를 남긴다. 그래서 영양력 항력계수 C<sub>D0</sub>는 판 마찰(양면 2×1.328÷√Re로 약 0.013)에 두께·접힘·트림 압력항을 더한 0.03~0.04가 된다.</p>
+        <p>양력계수를 키우면 날개 끝에서 생기는 <strong>유도항력</strong>이 늘어난다. 스크립트는 항력계수를 <strong>드래그 폴라</strong>(영양력 항력 + 양력계수 제곱 ÷ (π·e·AR))로 적는다. 여기서 <strong>e</strong>는 오즈월드 효율로, 짧고 뭉툭한 델타 날개에서는 0.55~0.75다. 이 두 숫자(C<sub>D0</sub>와 e·AR)가 양항비 곡선의 봉우리 높이를 정한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch01-fig3-glide-polar.png" width="1776" height="872" loading="lazy" decoding="async" alt="왼쪽은 네 형상의 드래그 폴라(가로축 양력계수 0.05~0.6, 세로축 항력계수 0.02~0.10)이고, 오른쪽은 양항비 L/D 곡선(세로축 0~7)이다. 네 곡선 모두 포물선처럼 증가하다가 꺾이며, 오른쪽 곡선의 봉우리에 점으로 최대 활공비 지점이 찍혀 있다. 직사각 글라이더 5.75가 가장 높고 다트 3.29가 가장 낮다.">
+          <figcaption>그림 1-3. 네 형상의 드래그 폴라(왼쪽)와 양항비 곡선(오른쪽). 오른쪽 봉우리의 점이 최대 활공비 지점이며, C<sub>L</sub> 0.26~0.35에서 생긴다. 봉우리 높이는 직사각 글라이더 5.75, 넓은 활공기 4.68, 화살기 델타 3.78, 교과서 다트 3.29다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-2. 활공 성능 — 최적 활공과 최소 침하 (<code>design_paper_plane.csv</code>)</caption>
+            <thead>
+              <tr><th>형상</th><th>C<sub>D0</sub></th><th>e</th><th>최대 활공비 L/D</th><th>그때 C<sub>L</sub></th><th>활공각 γ</th><th>최적 활공속도 [m/s]</th><th>침하율 [m/s]</th><th>최소 침하율 [m/s]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>교과서 다트</td><td>0.040</td><td>0.55</td><td>3.29</td><td>0.263</td><td>16.9°</td><td>5.52</td><td>1.61</td><td>1.47</td></tr>
+              <tr><td>화살기 델타</td><td>0.038</td><td>0.60</td><td>3.78</td><td>0.287</td><td>14.8°</td><td>4.92</td><td>1.26</td><td>1.14</td></tr>
+              <tr><td>넓은 활공기</td><td>0.032</td><td>0.70</td><td>4.68</td><td>0.299</td><td>12.1°</td><td>4.25</td><td>0.89</td><td>0.80</td></tr>
+              <tr><td>직사각 글라이더</td><td>0.030</td><td>0.75</td><td>5.75</td><td>0.345</td><td>9.9°</td><td>4.06</td><td>0.70</td><td>0.62</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec4">4. 활공의 물리 — 무게를 양력과 항력이 나눠 든다</h2>
+        <p>엔진이 없으니 종이비행기는 늘 아래로 미끄러진다. 이때 무게는 두 몫으로 나뉜다. <strong>날개가 속도에 수직으로 받드는 양력 L</strong>과 <strong>속도에 반대로 밀리는 항력 D</strong>. 평형 활공에서는 이 두 힘의 합이 무게와 정확히 맞서고, 그 비율이 <strong>활공비 L/D</strong>다 — 수평으로 간 거리를 잃은 높이로 나눈 값이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch01-fig2-glide-forces.png" width="1600" height="760" loading="lazy" decoding="async" alt="왼쪽에 활공하는 종이비행기와 네 힘을 그린 도해. 기수는 왼쪽 아래로 향하고, 속도 V 화살표는 왼쪽 아래 대각선, 양력 L 화살표는 속도에 수직으로 위쪽, 항력 D 화살표는 속도에 반대인 오른쪽 위, 무게 W 화살표는 아래로 향한다. 수평선과 활공 경로 사이에 활공각 감마가 표시되어 있다. 오른쪽 상자에는 양력·항력·무게·활공각·활공비의 말풀이가 적혀 있다.">
+          <figcaption>그림 1-4. 활공의 네 힘. 양력은 속도에 수직, 항력은 속도에 반대, 무게는 늘 아래다. 세 화살표가 이루는 삼각형이 평형을 이룬다. 활공비는 수평 거리 ÷ 잃은 높이이므로, 다트의 3.3은 1 m를 잃으며 3.3 m를 간다는 뜻이다(활공각 16.9°).</figcaption>
+        </figure>
+
+        <p>활공비가 가장 좋은 지점(최대 활공비)은 양력계수가 0.26~0.35일 때다. 속도를 더 올리면 양력계수가 내려가 양력이 떨어지고, 속도를 줄이면 양력계수는 오르지만 항력이 빠르게 커져 급하게 내려앉는다. 다트는 16.9°로 내려오고, 직사각 글라이더는 9.9°로 완만하게 내려온다.</p>
+        <p>잘게 떨어지는 가장 느린 속도(최소 침하 속도)에서의 침하율은 표 1-2의 마지막 열이다. 직사각 글라이더가 0.62 m/s로 가장 느리게 떨어진다 — 같은 2미터 높이에서 3초 넘게 뜬다는 뜻이다. 체공 시간을 노리면 <strong>최소 침하 속도</strong>로, 거리를 노리면 <strong>최적 활공 속도</strong>로 던져야 한다. 두 속도는 다르다.</p>
+
+        <h2 id="sec5">5. 무게중심과 안정성 — 5그램도 자세를 스스로 지킨다</h2>
+        <p>비행체가 앞으로 굴러 떨어지지 않으려면 양력의 기준점(<strong>중립점 NP</strong>, neutral point)보다 <strong>무게중심 CG</strong>(center of gravity)가 앞에 있어야 한다. 그 거리를 MAC으로 나눈 값이 <strong>정적 여유</strong>(static margin)다. 스크립트는 종이비행기의 중립점을 MAC의 32~33 %(델타)에서 28 %(직사각) 사이로 잡고, 무게중심을 그보다 2~4 % 앞에 두었다.</p>
+        <p>종이비행기에서 무게중심은 <strong>접힌 겹이 어디에 쌓이느냐</strong>가 정한다. 뿌리 앞쪽에 여러 번 겹쳐 접히는 다트는 무게중심이 앞으로 가고, 수평한 직사각 글라이더는 겹이 고르게 퍼져 무게중심이 뒤로 간다. 정적 여유가 크면 자세를 잘 되찾지만, 그만큼 뒤쪽 승강타를 꺾어 균형을 맞춰야 해서 항력이 늘어난다. 그래서 종이비행기의 좋은 무게중심은 25~30 % MAC 언저리다.</p>
+        <p>또 하나, 종이 날개는 구부러지지 않는 강체가 아니다. 접힌 종이가 살짝 휘면 날개 뒤쪽이 위로 들려 자세를 스스로 맞춘다 — 이 ‘종이의 캠버’가 아주 작은 정적 여유를 보완한다. 그래서 종이비행기는 이론상 조금 불안정한 지점에서도 실제로는 잘 난다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch01-photo2-fold.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="종이비행기의 날개를 접는 도중을 가까이서 찍은 사진. 두꺼운 종이 겹이 사선으로 쌓여 있고 뒤쪽 날개 끝이 들려 있다.">
+          <figcaption>그림 1-5. 날개를 접어 올리는 순간. 접힌 겹이 뿌리 앞쪽에 쌓이는 만큼 무게중심이 앞으로 가고, 날개 뒤쪽을 살짝 꺾어 올리면 스스로 자세를 맞추는 캠버가 생긴다.</figcaption>
+          <span class="credit">사진: ABF, <a href="https://commons.wikimedia.org/wiki/File:Build_a_paper_Airplane_step_3.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch01-photo3-white.jpg" width="2000" height="1500" loading="lazy" decoding="async" alt="나무 탁자 위에 놓인 흰 종이비행기 사진. 기수는 왼쪽을 향하고 두 날개가 위아래로 펴져 있다.">
+          <figcaption>그림 1-6. 완성된 종이비행기. 날개가 평평해 보여도 뒤쪽 끝을 조금 들면 날개 한 장의 굴곡이 상승(업) 방향으로 바뀌어 자세를 잡아 준다.</figcaption>
+          <span class="credit">사진: Arthurfan828, <a href="https://commons.wikimedia.org/wiki/File:White_paper_airplane.jpg" rel="noopener">Wikimedia Commons</a>, CC BY 3.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec6">6. 던지면 얼마나 가는가 — 유효 높이와 던지는 속도</h2>
+        <p>손을 떠난 종이비행기는 이미 <strong>위치에너지와 운동에너지</strong> 둘 다 갖고 있다. 높이 h에서 던진 속도 V₀를 ‘높이’로 바꿔 보면, 비행 거리는 대략 (활공비) × (h + V₀² ÷ 2g)가 된다. 이 h + V₀² ÷ 2g를 <strong>유효 높이</strong>라 부르자. 1.8 m에서 7 m/s로 던지면 유효 높이는 1.8 + 2.5로 4.3 m다. 다트의 활공비 3.29를 곱하면 14.1 m — 복도에서 다트를 던져 본 사람의 경험과 잘 맞는다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch01-fig4-range-speed.png" width="1747" height="873" loading="lazy" decoding="async" alt="왼쪽은 방출 높이 1.8 m에서 던지는 속도 2~12 m/s에 따른 비행 거리(네 형상 곡선, 최대 직사각 글라이더 54 m)이고, 오른쪽은 비행 시간(최대 13초)이다. 모든 곡선이 위로 볼록하게 증가한다.">
+          <figcaption>그림 1-7. 방출 높이 1.8 m에서 던지는 속도에 따른 비행 거리(왼쪽)와 비행 시간(오른쪽). 거리와 시간 모두 유효 높이(높이 + 속도 제곱 ÷ 2g)에 거의 비례해 늘어나며, 모든 속도에서 직사각 글라이더가 가장 멀리 가고 가장 오래 뜬다.</figcaption>
+        </figure>
+
+        <p>스크립트 결과를 표로 정리하면 이렇다. 같은 손(1.8 m, 7 m/s)에서 다트는 14.1 m·2.7초, 화살기 델타는 16.2 m·3.4초, 넓은 활공기는 20.1 m·4.8초, 직사각 글라이더는 24.7 m·6.2초를 간다. 던지는 속도를 5 m/s에서 10 m/s로 올리면 다트의 거리는 10.1 m에서 22.7 m로 늘어난다 — 속도의 제곱으로 이득이 커지므로 멀리 보내려면 <strong>세게 던지는 것</strong>이 가장 빠르다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-3. 방출 높이 1.8 m에서의 비행 — 던지는 속도별 (<code>design_paper_plane_sweep.csv</code>)</caption>
+            <thead>
+              <tr><th>형상</th><th>V₀ 5 m/s 거리 / 시간</th><th>V₀ 7 m/s 거리 / 시간</th><th>V₀ 10 m/s 거리 / 시간</th><th>유효 높이 (7 m/s)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>교과서 다트</td><td>10.1 m / 1.9 s</td><td>14.1 m / 2.7 s</td><td>22.7 m / 4.3 s</td><td>4.3 m</td></tr>
+              <tr><td>화살기 델타</td><td>11.6 m / 2.4 s</td><td>16.2 m / 3.4 s</td><td>26.0 m / 5.4 s</td><td>4.3 m</td></tr>
+              <tr><td>넓은 활공기</td><td>14.4 m / 3.4 s</td><td>20.1 m / 4.8 s</td><td>32.3 m / 7.7 s</td><td>4.3 m</td></tr>
+              <tr><td>직사각 글라이더</td><td>17.7 m / 4.4 s</td><td>24.7 m / 6.2 s</td><td>39.7 m / 9.9 s</td><td>4.3 m</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec7">7. 공인 기록과 모델의 역산 — 98.43 m는 무엇을 뜻하나</h2>
+        <p>깊이 체감하려면 실측 기록과 견주어 보는 것이 좋다. 기네스 세계기록의 종이비행기 최장 비행거리는 2025년 12월 <strong>류리원(중국)이 98.43 m</strong>로 세웠다(실내 정지 공기, A4 한 장, 가위·풀 없이). 그전 기록은 2022년 12월 딜런 루블의 88.31 m, 2022년 4월 김규태의 77.134 m, 2012년 조 아유브·존 콜린스의 69.14 m다. 최장 체공 기록은 2026년 2월 <strong>31.2초</strong>(중국 팀), 그전은 2010년 도다 다쿠오의 29.2초다.</p>
+        <p>이 기록들을 이 장의 식으로 거꾸로 풀어 보면 재미있는 사실이 보인다. 활공비 5.5짜리 기록기가 1.8 m 높이에서 98.43 m를 가려면 던지는 속도가 <strong>약 17.8 m/s</strong>여야 한다. 성인 남성이 세게 던지면 낼 수 있는 속도다 — 즉 기록의 절반은 활공비가, 절반은 던지는 속도가 만든다. 69.14 m(2012)는 활공비 5.2로 가정하면 15.0 m/s, 88.31 m(2022)는 16.7 m/s다.</p>
+        <p>체공 31.2초는 다르게 풀린다. 평범한 종이비행기의 침하율이 0.7 m/s이므로 2 m 높이에서 3초 남짓밖에 못 버틴다. 31.2초를 버티려면 침하율이 0.2 m/s 안팎인 <strong>초저날개하중 글라이더</strong>를, 어깨 높이(1.8 m)가 아니라 <strong>실효 높이 6.2 m</strong>가 되도록 위로 약 9.3 m/s로 솟구쳐 던져야 한다. 기록기가 얼마나 넓고 가벼운 날개를 가졌는지 짐작할 수 있다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-4. 기네스 공인 기록과 이 모형의 역산 — 실측 기록을 같은 식으로 풀어 본 것</caption>
+            <thead>
+              <tr><th>기록</th><th>값</th><th>가정</th><th>모형이 요구하는 조건</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>최장 거리 (류리원, 2025. 12)</td><td>98.43 m</td><td>활공비 5.5 · 방출 1.8 m</td><td>던지는 속도 약 17.8 m/s</td></tr>
+              <tr><td>이전 최장 거리 (D. Ruble, 2022. 12)</td><td>88.31 m</td><td>활공비 5.5 · 방출 1.8 m</td><td>던지는 속도 약 16.7 m/s</td></tr>
+              <tr><td>2012 기록 (조 아유브 ‘Suzanne’)</td><td>69.14 m</td><td>활공비 5.2 · 방출 1.8 m</td><td>던지는 속도 약 15.0 m/s</td></tr>
+              <tr><td>최장 체공 (중국 팀, 2026. 2)</td><td>31.2 s</td><td>침하율 0.20 m/s</td><td>유효 높이 6.2 m — 위로 약 9.3 m/s</td></tr>
+              <tr><td>2010 체공 (도다 다쿠오)</td><td>29.2 s</td><td>침하율 0.20 m/s</td><td>유효 높이 5.8 m — 위로 약 8.9 m/s</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch01-photo4-design.jpg" width="1600" height="1600" loading="lazy" decoding="async" alt="책상 위에서 정면으로 본 종이비행기 사진. 두 날개가 위로 V 자로 펴져 있고 뾰족한 동체가 앞쪽으로 나와 있다.">
+          <figcaption>그림 1-8. 정면에서 본 종이비행기. 날개는 옆에서 보면 위로 살짝 꺾인 이각(dihedral)을 이루는데, 이 각이 좌우로 기울었을 때 되돌아오는 힘을 만든다.</figcaption>
+          <span class="credit">사진: Manhdeptraipro2114, <a href="https://commons.wikimedia.org/wiki/File:Paper-airplane36529.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <p>모형의 한계도 짚어 둔다. 평형 활공만 계산했으므로 던진 직후의 천이(손을 떠나 자세를 잡는 한두 번의 흔들림)는 뺐다. 실내 정지 공기를 가정했고, 기록기의 실제 활공비·던지는 속도는 영상으로만 짐작할 수 있어 가정값으로 역산했다. 그래도 ‘기록의 규모’를 이 정도로 설명할 수 있다는 점이 이 모형의 쓸모다.</p>
+
+        <h2 id="sec8">8. 다운로드 — 계산 스크립트와 결과 CSV</h2>
+        <p>이 장의 모든 숫자와 그림은 아래 세 파일에서 나왔다. 표준 라이브러리만 쓰므로 받아서 <code>python3 design_paper_plane.py</code> 한 줄이면 CSV를 다시 만들고 요약표와 기록 역산을 출력한다. 산식·단위·가정은 파일 머리말에 모두 적어 두었다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">design_paper_plane.py — 종이비행기 네 형상 설계 계산</span>
+            <span class="dl-card__d">평면형 기하(S·AR·MAC), 날개하중, 드래그 폴라, 정적 여유, 최대 활공비·최소 침하율, 유효 높이와 비행거리·시간, 공인 기록 역산, 속도×높이 스윕까지 출력한다. 머리말 docstring에 방정식·단위·한계를 적었다.</span>
+            <span class="dl-card__meta">design_paper_plane.py · 11,076 B<br>sha256 fd554dc1…88b732</span>
+            <a class="dl-btn" href="assets/downloads/design_paper_plane.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">설계표 CSV · 4행</span>
+            <span class="dl-card__t">design_paper_plane.csv — 네 형상의 기하·질량·성능 한 줄씩</span>
+            <span class="dl-card__d">형상 이름·메모·날개폭·뿌리/끝 시위·면적·AR·MAC·질량·날개하중·Re·CG·NP·정적 여유·C_D0·e·C_L*·L/D·활공각·최적 활공속도·침하율·최소 침하율·유효 높이·거리·시간.</span>
+            <span class="dl-card__meta">design_paper_plane.csv · 1,220 B<br>sha256 a875b337…8dead0</span>
+            <a class="dl-btn" href="assets/downloads/design_paper_plane.csv" download>설계표 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 CSV · 77행</span>
+            <span class="dl-card__t">design_paper_plane_sweep.csv — 던지는 속도 × 방출 높이 스윕</span>
+            <span class="dl-card__d">네 형상 × V₀ 2~12 m/s(1 m/s 간격, 방출 1.8 m) + 다트의 방출 높이 1.0·1.4·2.2 m. 유효 높이·비행 거리·비행 시간.</span>
+            <span class="dl-card__meta">design_paper_plane_sweep.csv · 3,162 B<br>sha256 e06b67c4…ef5999</span>
+            <a class="dl-btn" href="assets/downloads/design_paper_plane_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">같은 폴더의 <a href="assets/downloads/design_paper_plane.py">원본 스크립트</a>를 텍스트 편집기로 열면 머리말에 각 식과 단위가 적혀 있다. 실행: <code>python3 design_paper_plane.py</code> (CSV를 다시 쓰고 요약표·기록 역산을 출력). 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>에 있다.</p>
+
+        <h2 id="sec9">9. 정리 — 종이비행기가 가르쳐 주는 세 가지</h2>
+        <p>첫째, <strong>양항비는 날개폭과 가로세로비가 만든다.</strong> 같은 5그램이라도 넓고 뭉툭한 날개가 활공비를 3.3에서 5.8로 끌어올렸다. 둘째, <strong>무게중심은 질량을 어디에 두느냐로 정해진다.</strong> 접힌 겹의 위치가 곧 무게중심이고, 그 위치가 정적 여유를 만든다. 셋째, <strong>거리는 활공비와 유효 높이의 곱이다.</strong> 세게 던지는 것이 왜 그토록 이득인지, 기록기가 왜 둘 다에 집착하는지 알 수 있다.</p>
+        <p>다음 장에서는 종이비행기에 <strong>프로펠러와 모터, 배터리</strong>를 달아 소형 고정익 UAV를 만든다. 무게가 240배(5 g에서 1.22 kg)로 뛰고, 레이놀즈 수도 5배 커진다. 같은 다섯 축이 어떻게 맞춰지는지 이어서 본다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① A4 한 장으로 그림 1-1의 네 형상을 접어, 1.8 m 높이에서 같은 세기로 던지고 줄자로 재 보기. 모형 예측(14.1·16.2·20.1·24.7 m)과 얼마나 다른가. ② <code>design_paper_plane.py</code>에서 다트의 <code>cd0</code>를 0.040에서 0.030으로 바꾸면 최대 활공비가 3.29에서 얼마가 되는지 확인하기. ③ <code>DESIGNS</code>에 형상을 하나 더 넣어 보기 — 예를 들어 날개폭 0.20 m, 뿌리·끝 시위 0.08 m 직사각 날개(AR 2.5). 최대 활공비가 얼마까지 오르는가. ④ 다트에 테이프 0.3 g을 뿌리 앞에 붙이면 무게중심이 MAC의 몇 %로 가는지 계산해 그림 1-1의 눈금에서 읽어 보기(힌트: <code>xcg</code>를 0.28에서 0.25로 낮춰 정적 여유를 7 %로).
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.guinnessworldrecords.com/news/2026/5/evolution-of-the-paper-plane-flight-and-how-far-its-actually-possible-to-throw-one" rel="noopener">Guinness World Records, Evolution of the paper plane flight (2026)</a> · <a href="https://kids.guinnessworldrecords.com/news/2023/12/paper-plane-records-that-made-history-and-how-you-can-break-one-761876" rel="noopener">Guinness World Records, Paper plane records (2023)</a> · <a href="https://ntrs.nasa.gov/citations/19950004557" rel="noopener">J. D. Anderson, <em>Fundamentals of Aerodynamics</em>, 6th ed., 2017</a> · <a href="p17-prologue.html">17편 프롤로그. 종이비행기부터 우주발사체까지 — 설계의 공통 사슬</a> · <a href="p4-ch01.html">5편 1장. 날개는 어떻게 하늘을 붙드는가</a> · <a href="p3-ch01.html">3편 1장. 흐름의 성격을 가르는 수들 — 마하 · 레이놀즈 · 크누센 수</a> · <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p17-prologue.html">
+          <span class="k">이전 글</span>
+          <span class="t">17편 프롤로그. 종이비행기부터 우주발사체까지 — 설계의 공통 사슬</span>
+        </a>
+        <a class="next" href="p17-ch02.html">
+          <span class="k">다음 글</span>
+          <span class="t">17편 2장. RC 비행기와 소형 고정익 UAV — 익형·프로펠러·배터리의 삼각 맞춤</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#p17-outline">17편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223e"></script>
+</body>
+</html>

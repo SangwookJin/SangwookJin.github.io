@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>17편 3장. 멀티로터 드론 — 모멘텀 이론·디스크 하중·배터리 무게 역설 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="촬영용 쿼드로터(1.15 kg, 10×4.5 in 4로터, KV 920, 4S 5000 mAh)를 모멘텀 이론으로 계산한다 — 로터당 추력 2.82 N, 디스크 하중 55.6 N/m², 유도 속도 4.77 m/s, 이상 53.7 W → 실제 112.5 W(FM 0.50), 호버 4,710 rpm, TWR 3.53, 호버 31.5분. 직경 5~22인치 스윕과 직경–KV 매칭, 질량비 0.68에서 39.1분으로 꺾이는 배터리 무게 역설, 탑재하중 100 g마다 3분 — design_multirotor.py와 CSV 다운로드, 1부 완결, 부록 2 I절.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p17-ch03.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="17편 3장. 멀티로터 드론 — 모멘텀 이론·디스크 하중·배터리 무게 역설">
+<meta property="og:description" content="디스크 하중 55.6 N/m², 호버 112.5 W·31.5분, TWR 3.53. 배터리 질량비 2/3에서 39.1분으로 꺾이는 역설.">
+<meta property="og:url" content="https://sangwookjin.github.io/p17-ch03.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p17-ch03-fig1-quad-topview.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="17편 · 항공기·드론·로켓 설계 실전 예제">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "17편 3장. 멀티로터 드론 — 모멘텀 이론·디스크 하중·배터리 무게 역설",
+  "description": "디스크 하중 55.6 N/m², 호버 112.5 W·31.5분, TWR 3.53. 배터리 질량비 2/3에서 39.1분으로 꺾이는 역설.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p17-ch03.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p17-ch03.html",
+  "image": "https://sangwookjin.github.io/assets/img/p17-ch03-fig1-quad-topview.png",
+  "articleSection": "17편 · 항공기·드론·로켓 설계 실전 예제",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p17-outline">17편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">17편 · 항공기·드론·로켓 설계 실전 예제 · 3장</p>
+        <span class="chip">17편 · 3장</span>
+        <h1>멀티로터 드론 — <span style="white-space:nowrap">모멘텀 이론·디스크 하중·</span><span style="white-space:nowrap">배터리 무게 역설</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 22분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">고정익 UAV는 날개가 양력을 만든다. 멀티로터 드론은 날개 대신 <strong>네 개의 수평 로터</strong>로 공기를 아래로 밀어 그 반동으로 뜬다. 이 장은 200그램 카메라를 단 1.15킬로그램 쿼드로터를 모멘텀 이론으로 계산한다 — <strong>디스크 하중, 추력/중량비 TWR, 프로펠러 크기와 모터 KV, 그리고 ‘배터리를 더 달면 왜 2/3에서 시계가 멈추는가’</strong>라는 배터리 무게 역설까지. 1부(프롤로그 + 1~3장)의 마지막 장이다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 멀티로터는 날개 없이 뜬다 — 로터가 양력을 대신한다</h2>
+        <p>고정익기는 앞으로 나아가야만 양력이 생긴다. 멀티로터는 <strong>제자리(호버)에서도</strong> 뜬다. 로터가 공기를 아래로 밀고, 밀린 공기의 반동이 로터를 위로 들어 올리기 때문이다. 그래서 이착륙 장소를 거의 가리지 않고, 수직으로 오르내릴 수 있다. 대신 <strong>공기를 가속하는 데 에너지가 많이 든다</strong> — 같은 무게를 같은 시간 띄우는 데 고정익보다 몇 배의 동력이 든다.</p>
+        <p>이 장의 설계는 촬영용 쿼드로터(rotor 4개)다. 질량 1.15킬로그램 — 기체 670그램(모터·ESC 4쌍, 프로펠러 4개, 짐벌·카메라 200그램 포함), 배터리 480그램이다. 로터는 4개, 프로펠러는 직경 10인치 × 피치 4.5인치, 모터는 <strong>KV 920</strong>(1볼트당 920 rpm), 배터리는 <strong>4S</strong>(14.8 V) 5000 mAh다.</p>
+        <p>로터의 개수는 무엇이 정할까. 쿼드로터(4개)는 구조가 단순하고 가볍다. 헥사로터(6개)·옥토로터(8개)는 한 로터가 고장 나도 다른 로터의 추력을 키워 계속 날 수 있어 <strong>안전 여유</strong>가 크지만, 무게와 복잡도가 는다. 같은 총 추력을 내려면 로터를 늘리든지 직경을 키우는 것이 유리하다 — 다음 절의 모멘텀 이론이 그 까닭을 알려 준다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch03-photo1-quad.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="푸른 하늘을 배경으로 날아오르는 흰색 촬영용 쿼드로터 사진. 기수 쪽에 카메라 짐벌이 매달려 있고 네 로터가 보인다.">
+          <figcaption>그림 3-1. 촬영용 쿼드로터. 이 장의 설계(1.15 kg, 10인치 4로터)와 같은 규모로, 아래쪽에 카메라 짐벌을 단 모습이다.</figcaption>
+          <span class="credit">사진: Josh Sorenson, <a href="https://commons.wikimedia.org/wiki/File:Quadcopter_camera_drone_in_flight.jpg" rel="noopener">Wikimedia Commons</a>, CC0 (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch03-photo2-agras.jpg" width="2000" height="1500" loading="lazy" decoding="async" alt="구름 낀 하늘을 배경으로 농약을 뿌리며 날아가는 대형 농업용 멀티로터 드론 사진. 여러 개의 긴 로터 암과 약제 탱크가 보인다.">
+          <figcaption>그림 3-2. DJI 아그라스(Agras) T50 농업용 드론. 질량과 탱크 용량이 훨씬 큰 기체지만 원리는 같다 — 디스크 하중을 낮추려고 로터 직경과 개수를 함께 키웠다.</figcaption>
+          <span class="credit">사진: Blervis, 2025, <a href="https://commons.wikimedia.org/wiki/File:DJI_Agras_T50_in_flight.jpg" rel="noopener">Wikimedia Commons</a>, CC0 (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. 모멘텀 이론 — 공기를 아래로 밀어 위로 뜬다</h2>
+        <p>호버의 가장 중요한 식은 <strong>모멘텀 이론</strong>이다. 로터 한 개를 지나는 공기의 흐름을 생각하자. 로터 위 멀리에서는 공기가 정지해 있고(v 0), 로터를 지날 때 속도 v<sub>i</sub>가 되며, 아래 후류에서는 그 두 배(2 v<sub>i</sub>)가 된다. 공기 덩어리에게 준 운동량의 변화가 곧 로터가 받는 <strong>추력 T</strong>이고, 그 추력으로 공기를 가속하는 일이 <strong>유도동력</strong>이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch03-fig2-momentum-theory.png" width="1600" height="820" loading="lazy" decoding="async" alt="호버하는 로터 한 개의 단면 모멘텀 이론 도해. 위에서 아래로 흐르는 공기 기둥이 원판에서 좁아지고 아래 후류에서 더 좁아진다. 멀리 위에서는 속도 0, 원판에서 v_i 4.77 m/s, 후류에서 2 v_i 9.54 m/s가 화살표로 표시되어 있고, 원판에는 위쪽 추력 T 화살표가 있다. 오른쪽에는 압력이 원판을 지날 때 한 번에 뛰는 모양의 압력 곡선이 그려져 있다. 오른쪽 상자에는 모멘텀 이론의 다섯 문장과 성능지수 FM 설명이 있다.">
+          <figcaption>그림 3-3. 제자리 비행의 모멘텀 이론 — 호버 단면. 공기는 위에서 아래로 흐르며(로터 축 방향), 원판에서 v<sub>i</sub>로, 후류에서 2 v<sub>i</sub>로 가속한다. 압력은 원판을 지날 때 한 번에 뛰고, 그 차이가 추력을 만든다.</figcaption>
+        </figure>
+
+        <p>이 그림에서 두 가지를 읽는다. 첫째, <strong>이상 유도동력은 추력 T × 유도 속도 v<sub>i</sub></strong>다. v<sub>i</sub>는 추력을 로터 면적과 공기 밀도의 두 배로 나눈 값의 제곱근이다. 둘째, <strong>같은 추력이면 로터 면적 A가 넓을수록 v<sub>i</sub>가 작아져 동력이 줄어든다</strong> — 작은 공기를 세게 밀기보다 큰 공기를 천천히 미는 것이 언제나 이득이다.</p>
+        <p>이 장의 로터 하나를 넣어 보자. 로터당 추력 2.82 N, 직경 254 mm의 원판 면적 0.0507 m², 유도 속도 4.77 m/s, 이상 유도동력 13.4 W — 네 개 합쳐 <strong>53.7 W</strong>다. 실제 프로펠러·모터·ESC는 이보다 손실이 커서, 실제 전기동력은 <strong>성능지수 FM</strong>(figure of merit — 이상 유도동력 ÷ 실제 프로펠러 축동력) 0.50을 적용해 107.5 W, 여기에 비행제어·영상송신 5 W를 더해 <strong>112.5 W</strong>다.</p>
+        <p>FM 0.50은 작은 멀티로터 프로펠러의 현실적인 값이다. 큰 로터(헬리콥터)는 0.7~0.8까지 간다. 결국 무게 11.3 N을 띄우는 데 드는 전력은 1뉴턴당 9.97 W(효율로는 8.9 g/W)다.</p>
+
+        <h2 id="sec3">3. 디스크 하중 — 로터가 쓸어내는 원판이 전력을 정한다</h2>
+        <p>로터 하나의 추력을 그 로터가 쓸어내는 원판 면적으로 나눈 값이 <strong>디스크 하중</strong>(disk loading, DL)이다. 이 쿼드로터는 로터당 2.82 N을 면적 0.0507 m²로 나눠 <strong>55.6 N/m²</strong>다. 비행기로 치면 날개하중과 같은 자리에 있다.</p>
+        <p>디스크 하중이 낮을수록 같은 추력에 필요한 전력이 줄어든다 — 모멘텀 이론에서 유도동력이 원판 면적의 제곱근에 반비례하기 때문이다. 스크립트로 프로펠러 직경을 5인치에서 22인치로 키우면, 1.15 kg 기체의 호버 전력은 5인치 220.0 W에서 10인치 112.5 W, 15인치 76.7 W, 20인치 58.7 W, 22인치 53.9 W로 떨어진다. 5인치와 10인치의 차이는 2배다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch03-fig3-diameter-power.png" width="1588" height="946" loading="lazy" decoding="async" alt="가로축 프로펠러 직경 5~22인치, 세로축 호버 전기동력 0~500 W인 그래프. 질량 0.60 kg, 1.15 kg, 2.00 kg 세 곡선이 모두 직경이 커질수록 급격히 내려가고, 10인치에 수직 점선이 있다.">
+          <figcaption>그림 3-4. 프로펠러 직경(디스크 하중)에 따른 호버 전기동력 — 질량 0.60·1.15·2.00 kg. 직경이 커지면 전력이 급격히 줄어든다. 1.15 kg은 5인치에서 220.0 W, 10인치에서 112.5 W, 20인치에서 58.7 W다(설계점 10인치 표시).</figcaption>
+        </figure>
+
+        <p>그렇다고 직경을 무한히 키울 수는 없다. 첫째, <strong>프로펠러는 모터 KV가 정하는 회전수 범위에 묶여 있다.</strong> 큰 프로펠러는 낮은 회전수로 돌아야 하는데, KV 920 모터는 4S에서 풀스로틀 8,850 rpm까지 돌기 때문에, 15인치 프로펠러를 달면 추력이 18배로 넘쳐 기체가 뜨기를 거부한다(다음 절의 TWR). 둘째, 큰 로터는 기체 구조를 키우고 무게와 관성을 늘린다. 셋째, 바람과 간섭에 취약해진다. 그래서 실전 설계는 <strong>전체 질량의 절반쯤을 프로펠러가 쓸어내는 원판이 덮도록</strong> 직경을 잡는다 — 이 쿼드로터는 4×0.0507로 0.203 m²다.</p>
+
+        <h2 id="sec4">4. 추력/중량비 TWR과 프로펠러–KV 매칭</h2>
+        <p>호버에 필요한 회전수는 프로펠러의 추력계수로 정해진다. 10×4.5 프로펠러가 로터당 2.82 N을 내려면 <strong>4,710 rpm</strong>이면 된다. 그런데 이 모터(KV 920)는 4S(14.8 V)에서 부하를 받고 65 % 효율로 돌면 풀스로틀 <strong>8,850 rpm</strong>이다. 즉 호버는 풀스로틀의 절반 남짓(rpm 비 0.53, 추력은 rpm 제곱이라 약 28 %)으로 이뤄진다.</p>
+        <p>풀스로틀의 <strong>최대 추력</strong>은 로터당 9.96 N, 네 개 합쳐 39.8 N이다. 무게 11.3 N으로 나눈 <strong>TWR</strong>(thrust-to-weight ratio, 추력/중량비)은 <strong>3.53</strong>이다. 촬영용 기체는 TWR 2 이상이면 충분하고, 3을 넘으면 바람에 맞서거나 빠르게 상승할 여유가 있다. 다만 같은 전력을 쓰므로 호버 시간은 줄어든다(바람·기동을 빼고 계산한 값).</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch03-fig5-diameter-kv.png" width="1911" height="873" loading="lazy" decoding="async" alt="왼쪽 그래프는 프로펠러 직경 5~17인치에 따른 호버 필요 회전수(검은 실선, 내려가는 곡선)와 700·920·1200 KV 모터의 4S 풀스로틀 회전수(수평 점선)를 비교한 것이다. 10인치 920 KV 설계점이 표시되어 있다. 오른쪽 그래프는 직경에 따른 최대 추력/중량비(TWR, 로그 눈금)를 920 KV와 1200 KV로 그린 것이다.">
+          <figcaption>그림 3-5. 직경–KV 매칭(4S). 왼쪽: 프로펠러가 커질수록 호버에 필요한 회전수는 내려가지만(검은 곡선), 모터의 풀스로틀 회전수는 KV로 정해진다(수평 점선). 두 선이 만나는 곳이 그 모터에 맞는 직경이다. 오른쪽: 같은 KV에서 직경만 키우면 TWR이 급격히 오른다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 프로펠러 직경에 따른 호버 성능 (1.15 kg, 4 로터, 4S, KV 920) — <code>design_multirotor_sweep.csv</code></caption>
+            <thead>
+              <tr><th>직경 [in]</th><th>디스크 하중 [N/m²]</th><th>호버 회전수 [rpm]</th><th>호버 전력 [W]</th><th>풀스로틀 최대 추력 [N]</th><th>TWR (920 KV)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5</td><td>222.6</td><td>18,838</td><td>220.0</td><td>2.5</td><td>0.22</td></tr>
+              <tr><td>6</td><td>154.6</td><td>13,082</td><td>184.1</td><td>5.2</td><td>0.46</td></tr>
+              <tr><td>7</td><td>113.6</td><td>9,611</td><td>158.6</td><td>9.6</td><td>0.85</td></tr>
+              <tr><td>8</td><td>86.9</td><td>7,359</td><td>139.4</td><td>16.4</td><td>1.45</td></tr>
+              <tr><td>9</td><td>68.7</td><td>5,814</td><td>124.4</td><td>26.2</td><td>2.32</td></tr>
+              <tr><td><strong>10 (설계)</strong></td><td><strong>55.6</strong></td><td><strong>4,710</strong></td><td><strong>112.5</strong></td><td><strong>39.8</strong></td><td><strong>3.53</strong></td></tr>
+              <tr><td>11</td><td>46.0</td><td>3,892</td><td>102.7</td><td>58.4</td><td>5.17</td></tr>
+              <tr><td>12</td><td>38.6</td><td>3,271</td><td>94.6</td><td>82.7</td><td>7.32</td></tr>
+              <tr><td>15</td><td>24.7</td><td>2,093</td><td>76.7</td><td>202.1</td><td>17.88</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표를 보면 8인치 아래에서는 TWR이 1.5에 못 미쳐 기체를 충분히 띄우지 못하고, 12인치 위부터는 추력이 넘쳐난다. 모터 KV 920에 맞는 직경은 <strong>10~11인치</strong>다. 직경을 12인치로 키우고 싶다면 KV를 낮춰야 한다. 700 KV로 낮추면 풀스로틀 회전수가 8,850에서 6,734 rpm으로 떨어져, 12인치 TWR은 920 KV의 7.32에서 4.2로 가라앉는다 — 그래도 권장치 2는 넉넉히 넘는다.</p>
+
+        <h2 id="sec5">5. 배터리와 호버 시간 — 4S 5000 mAh로 31.5분</h2>
+        <p>배터리는 4S 5000 mAh다. 공칭 전압 14.8 V × 5 Ah로 <strong>73.9 Wh</strong>이고, 질량 480그램을 나누면 <strong>154 Wh/kg</strong> — 고정익의 3S 팩(131 Wh/kg)보다 조금 높다. 셀을 많이 묶을수록 포장재·보호회로 무게가 줄어드는 까닭이다.</p>
+        <p>사용 가능한 에너지는 80 %인 59.1 Wh다. 호버 전력 112.5 W로 나누면 <strong>31.5분</strong>이다. 실제 비행은 이보다 짧다 — 이륙과 착륙, 상승, 바람, 수평 비행(호버보다 조금 더 든다), 그리고 배터리 저온에서 용량이 줄기 때문이다. 그래도 31.5분은 ‘이상적인 실내 호버’의 상한으로 쓸 수 있는 수치다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch03-photo3-motor.jpg" width="1800" height="1033" loading="lazy" decoding="async" alt="소형 쿼드로터의 브러시리스 모터와 프로펠러 허브를 가까이서 찍은 사진. 금속 모터 위에 검은 프로펠러 허브가 올라가 있고 전선이 모터 안쪽으로 들어간다.">
+          <figcaption>그림 3-6. 소형 브러시리스 모터와 프로펠러 허브. KV 920은 1볼트당 920 rpm을 뜻하며, 모터의 권선 수·극 수와 프로펠러 직경·피치가 함께 정해진다.</figcaption>
+          <span class="credit">사진: Ed Schipul, <a href="https://commons.wikimedia.org/wiki/File:Quadshot_drone_brushless_motors_(8107827099).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec6">6. 배터리 무게 역설 — 2/3에서 시계가 멈춘다</h2>
+        <p>“호버 시간을 늘리려면 배터리를 더 달면 되지 않나?” 이 질문이 멀티로터에서 가장 잔인한 함정이다. 배터리를 늘리면 전체 질량이 늘고, 그러면 <strong>호버 전력이 질량의 1.5승으로</strong> 는다(로터는 디스크 면적이 정해져 있으므로 양력을 늘리려면 v<sub>i</sub>가 커지고, 유도동력은 T의 1.5승에 비례한다). 그래서 배터리 질량을 늘린 만큼 동력이 더 빠르게 늘어난다.</p>
+        <p>스크립트로 기체 질량을 670그램에 고정하고 배터리 질량비를 0~85 %로 쓸어 보면, <strong>호버 시간은 질량비 0.68에서 최대 39.1분</strong>(배터리 1,424 g, 전체 2.09 kg, 동력 257 W)이 되고 그 뒤에는 오히려 줄어든다. 80 %(전체 3.35 kg)에서는 36.7분으로 내려간다. 질량비를 2/3로 두면 무게가 3배가 되는데도 시간은 31.5분에서 39.1분으로 겨우 24 % 는다.</p>
+        <p>이것이 <strong>배터리 무게 역설</strong>이다. 고정익(2장 표 2-5)은 질량이 늘어도 날개가 더 큰 양력을 만들어 주므로 항속시간이 거의 직선으로 늘었지만, 멀티로터는 <strong>2/3에서 꺾인다</strong>. 그래서 실전 드론 설계는 배터리를 무한정 키우지 않고, 질량비 0.35~0.50에서 <strong>탑재 장비와 안전 여유</strong>를 챙긴다. 이 쿼드로터의 0.42는 그 범위의 한가운데다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch03-fig4-battery-paradox.png" width="1839" height="873" loading="lazy" decoding="async" alt="왼쪽 그래프는 배터리 질량비 0~85 %에 따른 호버 시간(파란 곡선)으로, 68 %에서 최대 39.1분을 찍고 꺾인다. 설계점 0.42는 31.7분이다. 오른쪽 그래프는 질량비에 따른 호버 전기동력(주황 실선, 0에서 800 W 이상으로 급증)과 전체 질량(초록 파선, 0.67에서 4.5 kg)이다.">
+          <figcaption>그림 3-7. 배터리 무게 역설 — 배터리 질량비에 따른 호버 시간(왼쪽)과 전력·질량(오른쪽). 호버 시간은 질량비 0.68에서 최대 39.1분을 찍고 꺾인다. 기체 질량 0.67 kg 고정, 10인치 프로펠러 4개, FM 0.50 기준.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-2. 배터리 질량비 스윕 (기체 0.67 kg 고정 — <code>design_multirotor_sweep.csv</code>)</caption>
+            <thead>
+              <tr><th>질량비</th><th>전체 질량 [kg]</th><th>배터리 [g]</th><th>호버 전력 [W]</th><th>호버 시간 [분]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0.10</td><td>0.74</td><td>74</td><td>61.0</td><td>9.0</td></tr>
+              <tr><td>0.20</td><td>0.84</td><td>168</td><td>71.8</td><td>17.2</td></tr>
+              <tr><td>0.30</td><td>0.96</td><td>287</td><td>86.6</td><td>24.5</td></tr>
+              <tr><td><strong>0.42 (설계)</strong></td><td><strong>1.16</strong></td><td><strong>485</strong></td><td><strong>113.2</strong></td><td><strong>31.7</strong></td></tr>
+              <tr><td>0.50</td><td>1.34</td><td>670</td><td>140.2</td><td>35.3</td></tr>
+              <tr><td>0.60</td><td>1.68</td><td>1,005</td><td>193.9</td><td>38.3</td></tr>
+              <tr><td><strong>0.68 (최대)</strong></td><td><strong>2.09</strong></td><td><strong>1,424</strong></td><td><strong>257.2</strong></td><td><strong>39.1</strong></td></tr>
+              <tr><td>0.80</td><td>3.35</td><td>2,680</td><td>539.4</td><td>36.7</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec7">7. 탑재하중 — 100그램마다 호버 시간이 3분씩 준다</h2>
+        <p>실전에서는 배터리 대신 <strong>탑재하중</strong>(payload)을 바꾸는 일이 많다. 스크립트로 탑재하중을 0~500그램으로 쓸어 보면 호버 시간은 31.5분에서 18.7분으로 줄고, TWR은 3.53에서 2.46으로 내려간다. 100그램마다 약 3분씩, 대략 <strong>100 g당 10 %</strong>씩 준다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p17-ch03-fig6-payload-sweep.png" width="1729" height="875" loading="lazy" decoding="async" alt="왼쪽은 탑재하중 0~500 g에 따른 호버 시간(31.5분에서 18.7분으로 감소), 오른쪽은 TWR(3.53에서 2.46으로 감소) 그래프다. 오른쪽에 권장 TWR 2 수평 점선이 있다.">
+          <figcaption>그림 3-8. 탑재하중에 따른 호버 시간(왼쪽)과 TWR(오른쪽). 100 g마다 호버 시간이 약 3분씩 준다. 500 g까지 밀어도 TWR 2.46으로 권장치 2를 넘지만, 호버 시간은 18.7분으로 줄어든다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-3. 탑재하중 스윕 (배터리 480 g 고정 — <code>design_multirotor_sweep.csv</code>)</caption>
+            <thead>
+              <tr><th>탑재하중 [g]</th><th>전체 질량 [kg]</th><th>호버 전력 [W]</th><th>호버 시간 [분]</th><th>TWR</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><td>1.15</td><td>112.5</td><td>31.5</td><td>3.53</td></tr>
+              <tr><td>100</td><td>1.25</td><td>126.8</td><td>28.0</td><td>3.25</td></tr>
+              <tr><td>200</td><td>1.35</td><td>141.7</td><td>25.0</td><td>3.01</td></tr>
+              <tr><td>300</td><td>1.45</td><td>157.2</td><td>22.6</td><td>2.80</td></tr>
+              <tr><td>400</td><td>1.55</td><td>173.2</td><td>20.5</td><td>2.62</td></tr>
+              <tr><td>500</td><td>1.65</td><td>189.7</td><td>18.7</td><td>2.46</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p17-ch03-photo4-volo.jpg" width="2000" height="1377" loading="lazy" decoding="async" alt="전시장에 놓인 흰색 볼로콥터 2X 멀티로터 항공기 사진. 둥근 승객 캐빈 위에 흰색 고리 모양 로터 지지대가 있고 여러 개의 로터가 달려 있다.">
+          <figcaption>그림 3-9. 볼로콥터(Volocopter) 2X — 18개 로터를 원형으로 펼친 전기 수직이착륙기(eVTOL). 로터를 늘려 디스크 하중을 낮추고, 한 로터가 멈춰도 안전하게 날도록 설계한 예로 자주 인용된다.</figcaption>
+          <span class="credit">사진: Spielvogel, 2017, <a href="https://commons.wikimedia.org/wiki/File:Volocopter_2X_at_IAA_2017_2.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec8">8. 다운로드 — 계산 스크립트와 결과 CSV</h2>
+        <p>이 장의 모든 숫자와 그림은 아래 세 파일에서 나왔다. 표준 라이브러리만 쓰므로 <code>python3 design_multirotor.py</code> 한 줄이면 CSV를 다시 쓰고 호버 성능·직경 스윕·배터리 질량비 스윕·탑재하중 스윕을 출력한다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">design_multirotor.py — 멀티로터 호버 설계 전체</span>
+            <span class="dl-card__d">모멘텀 이론(유도 속도·유도동력·FM), 디스크 하중, 최대 추력과 TWR, 호버 회전수, 배터리 에너지와 호버 시간, 직경 5~22인치 × 질량 3종 스윕, 배터리 질량비 스윕(0~85 %), 직경–KV 매칭(4S), 탑재하중 스윕. 머리말 docstring에 방정식·단위·한계를 적었다.</span>
+            <span class="dl-card__meta">design_multirotor.py · 12,664 B<br>sha256 94ae5c9a…a8d4c8</span>
+            <a class="dl-btn" href="assets/downloads/design_multirotor.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">설계표 CSV · 17행</span>
+            <span class="dl-card__t">design_multirotor.csv — 설계 한 묶음(대표점)</span>
+            <span class="dl-card__d">전체 질량·로터 수·프로펠러·디스크 하중·유도 속도·이상 유도동력·실제 전기동력·호버 회전수·최대 추력(로터당/전체)·TWR·배터리·호버 시간·최대 호버 시간.</span>
+            <span class="dl-card__meta">design_multirotor.csv · 740 B<br>sha256 9deee05a…28d318</span>
+            <a class="dl-btn" href="assets/downloads/design_multirotor.csv" download>설계표 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 CSV · 228행</span>
+            <span class="dl-card__t">design_multirotor_sweep.csv — 직경·배터리·매칭·탑재 스윕</span>
+            <span class="dl-card__d">group 열: diameter(직경 5~22인치 × 질량 3종, 108행) / battery(질량비 0~85 %, 86행) / match(직경별 호버 rpm·KV 3종 풀스로틀 rpm·TWR, 13행) / payload(0~500 g, 21행).</span>
+            <span class="dl-card__meta">design_multirotor_sweep.csv · 16,078 B<br>sha256 3ab1594b…f3c744</span>
+            <a class="dl-btn" href="assets/downloads/design_multirotor_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">같은 폴더의 <a href="assets/downloads/design_multirotor.py">원본 스크립트</a>를 텍스트 편집기로 열면 머리말에 각 식과 단위가 적혀 있다. 실행: <code>python3 design_multirotor.py</code> (CSV를 다시 쓰고 호버·매칭·역설 요약을 출력). 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>에 있다.</p>
+
+        <h2 id="sec9">9. 정리 — 1부 완결, 그리고 2부로</h2>
+        <p>이 장의 쿼드로터는 <strong>디스크 하중 55.6 N/m²</strong>에서 호버 전력 112.5 W, 호버 회전수 4,710 rpm, TWR 3.53, 호버 시간 31.5분을 냈다. 그리고 계산을 거꾸로 돌리자 <strong>배터리 질량비 0.68에서 39.1분으로 꺾이는 역설</strong>이 드러났다 — 고정익에서는 볼 수 없었던, 로터 비행체만의 저울이다.</p>
+        <p>이로써 <strong>1부(프롤로그 + 1~3장)</strong>가 끝난다. 종이비행기(5 g)에서 RC·소형 UAV(1.22 kg)로, 다시 쿼드로터(1.15 kg)로 이어지며 다섯 축이 무대마다 어떻게 주역을 바꾸는지 보았다. <strong>2부(4~6장, 예정)</strong>에서는 규모를 유인 항공기로 키운다 — 개인용 경비행기, 아음속 여객기, 초음속기·전투기. <strong>3부(7~9장, 예정)</strong>는 초음속·극초음속 흡입구, 연소기, 소형 우주발사체로 이어진다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>design_multirotor.py</code>에서 <code>FM</code>을 0.50에서 0.60으로 올리면 호버 전력이 112.5 W에서 얼마로 줄고 호버 시간이 몇 분이 되는지 보기(힌트: FM은 실제 프로펠러·모터의 몫이다). ② <code>P_AVIONICS</code>를 5에서 10 W로 올리면 호버 시간이 몇 분 줄어드는지 확인하기 — 카메라·영상송신의 전력이 생각보다 큰 몫을 한다. ③ <code>D_IN</code>을 10에서 12로 바꾸고 <code>KV</code>를 700으로 낮춰 보기. TWR과 호버 시간이 어떻게 바뀌는가. ④ 표 3-2에서 질량비 0.42와 0.68의 전력·질량을 견주어, 시간이 24 % 느는 동안 질량이 몇 배 느는지 직접 말해 보기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/citations/19950004557" rel="noopener">J. G. Leishman, <em>Principles of Helicopter Aerodynamics</em>, 2nd ed., Cambridge University Press, 2006</a> · <a href="https://ntrs.nasa.gov/citations/19930082005" rel="noopener">D. P. Raymer, <em>Aircraft Design: A Conceptual Approach</em>, AIAA</a> · <a href="https://www.iso.org/standard/7472.html" rel="noopener">ISO 2533:1975, Standard Atmosphere</a> · <a href="p17-ch02.html">17편 2장. RC 비행기와 소형 고정익 UAV — 익형·프로펠러·배터리의 삼각 맞춤</a> · <a href="p17-prologue.html">17편 프롤로그. 종이비행기부터 우주발사체까지 — 설계의 공통 사슬</a> · <a href="p4-ch01.html">5편 1장. 날개는 어떻게 하늘을 붙드는가</a> · <a href="p16-ch06.html">16편 6장. 복합엔진 사이클 (TBCC·RBCC·예냉각 SABRE)</a> · <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p17-ch02.html">
+          <span class="k">이전 글</span>
+          <span class="t">17편 2장. RC 비행기와 소형 고정익 UAV — 익형·프로펠러·배터리의 삼각 맞춤</span>
+        </a>
+        <a class="next" href="index.html#p17-outline">
+          <span class="k">다음 글</span>
+          <span class="t">17편 전체 목차로 (4 / 10 발행 · 1부 완결) — 2부·3부 예정</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#p17-outline">17편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223e"></script>
+</body>
+</html>
