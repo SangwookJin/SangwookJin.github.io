@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>16편 1장. 터보제트(Turbojet) — 브레이튼 사이클·OPR·TIT·애프터버너 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="터보제트 단면의 다섯 단과 축 일, 실제 계산으로 그린 T–s 선도, 정지 해면·순항 마하 0.85·초음속 마하 2.0에서 OPR 4~40 × TIT 1,200~1,800 K 스윕의 TSFC·추력·세 효율, 애프터버너 ON/OFF(추력 +91%, TSFC +48%), 이상 vs 비이상 사이클 비교 — cycle_turbojet.py와 스윕 CSV 다운로드, 부록 2 H절 수식 카드 연결.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p16-ch01.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="16편 1장. 터보제트(Turbojet) — 브레이튼 사이클·OPR·TIT·애프터버너">
+<meta property="og:description" content="OPR 4~40 × TIT 1,200~1,800 K 스윕으로 본 터보제트의 추력·TSFC·세 효율, T–s 선도, 그리고 애프터버너의 추력 91% 급증과 TSFC 48% 악화.">
+<meta property="og:url" content="https://sangwookjin.github.io/p16-ch01.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p16-ch01-fig1-turbojet-cutaway.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="16편 · 엔진별 1차원·사이클 해석 실전 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "16편 1장. 터보제트(Turbojet) — 브레이튼 사이클·OPR·TIT·애프터버너",
+  "description": "OPR 4~40 × TIT 1,200~1,800 K 스윕으로 본 터보제트의 추력·TSFC·세 효율, T–s 선도, 그리고 애프터버너의 추력 91% 급증과 TSFC 48% 악화.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p16-ch01.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p16-ch01.html",
+  "image": "https://sangwookjin.github.io/assets/img/p16-ch01-fig1-turbojet-cutaway.png",
+  "articleSection": "16편 · 엔진별 1차원·사이클 해석 실전 총람",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p16-outline">16편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">16편 · 엔진별 1차원·사이클 해석 실전 총람 · 1장</p>
+        <span class="chip">16편 · 1장</span>
+        <h1>터보제트(Turbojet) — <span style="white-space:nowrap">브레이튼 사이클·OPR·TIT</span>·<span style="white-space:nowrap">애프터버너</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 22분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">공기를 빨아들여 압축하고, 불을 붙여 뜨겁게 하고, 뒤로 뿜는다. 가장 단순한 가스터빈인 <strong>터보제트</strong>(Turbojet — 터빈으로 압축기를 돌리는 제트 엔진)를 실제 파이썬 스크립트로 계산해 보면, 압력비와 터빈 입구온도가 <strong>추력 · 연료소비 · 세 효율</strong>을 어떻게 움직이는지 숫자로 보인다. 정지 해면과 순항 마하 0.85, 초음속 마하 2.0 세 조건에서 <strong>OPR 4~40 × TIT 1,200~1,800 K</strong>를 쓸고, <strong>애프터버너</strong>를 켜면 추력이 얼마나 뛰고 연료가 얼마나 새는지도 계산한다. 본문에는 등호를 하나도 쓰지 않는다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 터보제트 단면 한 바퀴 — 다섯 단과 하나의 축</h2>
+        <p>터보제트의 몸통을 세로로 잘라 보면 순서가 분명하다. 왼쪽 흡입구로 들어온 공기가 다단 압축기에서 눌리고, 연소기에서 연료와 타서 뜨거워진 뒤, 터빈에서 일을 내주고, 노즐에서 빠른 제트로 바뀌어 오른쪽으로 나간다.</p>
+        <p>핵심은 <strong>터빈이 압축기를 돌린다</strong>는 점이다. 압축기는 공기를 누르는 데 일(에너지)이 들고, 그 일은 연소기 뒤의 터빈이 가스에서 뽑아 축으로 건넨다. 그래서 터빈 앞의 가스는 압축기 앞보다 뜨거워야 한다 — 연소로 더한 열이 이 ‘축 일의 저금통’을 채우는 것이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch01-fig1-turbojet-cutaway.png" width="1600" height="840" loading="lazy" decoding="async" alt="터보제트 단면 개념도. 왼쪽 흡입구에서 오른쪽 노즐 쪽으로 공기가 흐르고, 압축기 블레이드 열, 연소기 불꽃, 터빈 블레이드 열, 점선 상자로 표시한 애프터버너, 가늘어졌다 넓어지는 노즐이 차례로 놓여 있다. 위쪽에 1~7 흐름 단 번호, 아래쪽에 부품 이름과 대표값(압축기 OPR 25, 연소기 TIT 1,600 K, 애프터버너 2,000 K)이 적혀 있다.">
+          <figcaption>그림 1-1. 터보제트 단면 — 흡입구 → 압축기 → 연소기 → 터빈 → (애프터버너) → 노즐. 흐름은 왼쪽 → 오른쪽(기수 왼쪽). 아래쪽 띠는 순항 마하 0.85, 11 km, OPR 25, TIT 1,600 K에서의 총온도이다.</figcaption>
+        </figure>
+
+        <p>그림 1-1의 아래 띠가 이 장의 주인공 숫자다. 순항 조건에서 각 단의 <strong>총온도</strong>(정체 온도, 흐름을 완전히 멈춰 세웠을 때의 온도)는 흡입구 248 K → 압축기 출구 673 K → 터빈 입구 1,600 K → 터빈 출구 1,227 K → 노즐 출구 676 K로 움직인다. 압축기가 올린 온도는 425 K, 연소기가 올린 온도는 927 K, 터빈이 내준 온도는 373 K다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch01-photo1-j33-cutaway.jpg" width="2000" height="1132" loading="lazy" decoding="async" alt="일본 항공자위대 하마마쓰 기지 홍보관에 전시된 앨리슨 J33-A-15 터보제트 엔진 단면 모형의 오른쪽 측면 사진. 앞쪽 압축기와 뒤쪽 터빈·배기구, 원심식 압축기의 둥근 외피가 보인다.">
+          <figcaption>그림 1-2. 앨리슨 J33-A-15 터보제트 단면(1940년대, 원심식 압축기). 현대 축류식 터보제트는 그림 1-1처럼 압축기 날개 열이 여러 단 이어지지만, 다섯 단의 순서는 같다.</figcaption>
+          <span class="credit">사진: Hunini, 2014, <a href="https://commons.wikimedia.org/wiki/File:Allison_J33-A-15_turbojet_engine(cutaway_model)_right_side_view_at_Hamamatsu_Air_Base_Publication_Center_November_24,_2014.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. 이상 브레이튼 사이클 — T–s 선도에 실제 상태점 찍기</h2>
+        <p>프롤로그의 개념 선도에 이제 실제 숫자를 얹어 보자. 이상 브레이튼 사이클의 열효율은 오직 <strong>압력비</strong>가 정한다. 압력비 25면 이상 열효율이 60%쯤이고, 40이면 65%까지 오른다. 터빈 입구온도(TIT)는 열효율이 아니라 <strong>공기 1 kg이 내는 일의 크기</strong>를 키운다.</p>
+        <p>하지만 실제 엔진은 이상과 다르다. 그림 1-3은 스크립트가 계산한 순항(마하 0.85, 11 km, OPR 25, TIT 1,600 K)의 T–s 선도를 이상 등엔트로피 과정과 나란히 보여 준다. 압축기 1→2는 실제로 오른쪽으로 기울며 올라가고(엔트로피 증가), 터빈 3→4는 왼쪽으로 기울며 내려간다. 연소기 2→3은 압력이 조금 떨어진 채 오른쪽 위로 길게 뻗는다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch01-fig2-brayton-ts.png" width="2694" height="1486" loading="lazy" decoding="async" alt="터보제트 사이클의 T–s 선도 두 장. 왼쪽은 마하 0.85 11 km 순항, 오른쪽은 마하 2.0 15 km 초음속 순항. 파란 실선은 애프터버너를 끈 실제 사이클로 0(자유류) 2 3 4 5 e 상태점이 표시되고, 빨간 파선은 노즐 출구 온도 2,000 K까지 재열한 애프터버너 켬 경로다. 회색 점선 등압선 위에 사이클이 그려져 있다.">
+          <figcaption>그림 1-3. 실제 터보제트 사이클의 T–s 선도(OPR 25, TIT 1,600 K). 왼쪽이 마하 0.85 순항, 오른쪽이 마하 2.0 초음속 순항. 파란 실선이 애프터버너를 끈 실제 경로, 빨간 파선이 2,000 K 재열 경로다. 회색 점선은 등압선(p∞, p02, p03, p04)이다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 순항(마하 0.85, 11 km, OPR 25, TIT 1,600 K)의 상태점 — 스크립트 계산값</caption>
+            <thead>
+              <tr><th>상태점</th><th>총온도 [K]</th><th>총압력 [kPa]</th><th>엔트로피 기준값 [kJ/(kg·K)]</th><th>메모</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0 자유류</td><td>216.6</td><td>22.6</td><td>0.144</td><td>15 km보다 낮은 11 km 대기</td></tr>
+              <tr><td>2 압축기 입구</td><td>248.0</td><td>35.6</td><td>0.150</td><td>흡입구에서 비행 속도를 압력으로 바꿈(π<sub>d</sub> 0.98)</td></tr>
+              <tr><td>3 압축기 출구</td><td>673.0</td><td>889</td><td>0.229</td><td>압축기 효율 0.88 — 이상 622 K보다 51 K 높다</td></tr>
+              <tr><td>4 터빈 입구</td><td>1,600</td><td>854</td><td>1.111</td><td>연소기 압력 손실 4%, 연료-공기비 0.0255</td></tr>
+              <tr><td>5 터빈 출구</td><td>1,227</td><td>255</td><td>1.150</td><td>터빈이 축으로 건넨 일 약 431 kJ/kg</td></tr>
+              <tr><td>e 노즐 출구</td><td>676</td><td>22.6</td><td>1.156</td><td>제트 속도 1,129 m/s</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표 1-1에서 눈에 띄는 대목은 <strong>압축기 출구 온도</strong>다. 이상 압축이면 622 K이면 될 것을 효율 0.88로 계산하면 673 K까지 올라간다. 효율이 낮다는 것은 같은 압력비를 얻는 데 일을 더 썼다는 뜻이고, 그 일은 결국 터빈이 가스에서 더 뽑아 가므로 터빈 출구 온도도 1,227 K로 내려간다.</p>
+
+        <h2 id="sec3">3. OPR × TIT 스윕 — 비연료소비율 지도</h2>
+        <p>이제 손잡이를 돌려 보자. <strong>OPR</strong>(Overall Pressure Ratio, 전체 압력비)을 4에서 40까지, <strong>TIT</strong>(Turbine Inlet Temperature, 터빈 입구 온도)를 1,200 K에서 1,800 K까지 바꿔 가며 계산한 결과가 그림 1-4다.</p>
+        <p>세 조건 모두에서 <strong>OPR을 올리면 TSFC가 내려간다</strong> — 같은 추력을 더 적은 연료로 뽑는다는 뜻이다. 반대로 <strong>TIT를 올리면 TSFC가 올라간다.</strong> 온도를 높이면 연료를 더 넣어야 하기 때문인데, 그 대가로 공기 1 kg당 추력은 훨씬 커진다. 그림 1-4의 곡선은 OPR이 올라갈수록 완만해지고, 높은 TIT일수록 더 위에 놓인다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch01-fig3-opr-tit-tsfc.png" width="2833" height="1227" loading="lazy" decoding="async" alt="OPR 4에서 40까지 TSFC 곡선 세 패널. 왼쪽 정지 해면, 가운데 마하 0.85 순항, 오른쪽 마하 2.0 초음속 순항. 각 패널에 TIT 1,200 K(파랑) 1,400 K(주황) 1,600 K(빨강) 1,800 K(초록) 곡선이 있고, 모두 OPR이 오를수록 TSFC가 내려간다.">
+          <figcaption>그림 1-4. OPR과 TIT가 비연료소비율(TSFC)을 움직인다 — 정지 해면 · 순항 마하 0.85, 11 km · 초음속 마하 2.0, 15 km. TSFC 단위는 g/(N·h)이다.</figcaption>
+        </figure>
+
+        <p>스윕 전체에서 TSFC가 가장 낮은 점은 조건마다 다르다. 정지 해면에서는 OPR 24 · TIT 1,200 K에서 64.3 g/(N·h), 순항 마하 0.85에서는 OPR 36 · TIT 1,200 K에서 78.6 g/(N·h), 초음속 마하 2.0에서는 OPR 32 · TIT 1,800 K에서 101.1 g/(N·h)였다. 마하 2.0에서 TIT가 높을수록 TSFC가 낮아지는 것은 추진효율이 좋아지는 몫이 연료 증가를 덮기 때문이다.</p>
+        <p>그렇다고 TIT 1,200 K가 ‘가장 좋은 엔진’은 아니다. 그 점에서 공기 1 kg당 추력은 565 N/(kg/s)에 불과해, 같은 추력을 내려면 공기를 훨씬 많이 빨아들여야 한다. 그래서 실제 엔진은 강한 추력을 위해 TIT를 높게 잡고, 대신 OPR을 올려 연료소비를 눌러 왔다 — 터빈 소재가 버티는 온도가 엔진 세대를 나누는 까닭이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-2. 순항(마하 0.85, 11 km) OPR 스윕 발췌 — TIT 1,600 K, 애프터버너 OFF</caption>
+            <thead>
+              <tr><th>OPR</th><th>F/ṁ [N/(kg/s)]</th><th>TSFC [g/(N·h)]</th><th>η<sub>th</sub> [%]</th><th>η<sub>p</sub> [%]</th><th>η<sub>o</sub> [%]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>4</td><td>793</td><td>151.4</td><td>34.6</td><td>40.1</td><td>13.9</td></tr>
+              <tr><td>8</td><td>879</td><td>126.4</td><td>44.3</td><td>37.5</td><td>16.6</td></tr>
+              <tr><td>12</td><td>904</td><td>116.0</td><td>49.2</td><td>36.8</td><td>18.1</td></tr>
+              <tr><td>16</td><td>911</td><td>109.7</td><td>52.4</td><td>36.5</td><td>19.1</td></tr>
+              <tr><td>20</td><td>912</td><td>105.2</td><td>54.7</td><td>36.5</td><td>20.0</td></tr>
+              <tr><td>25</td><td>907</td><td>101.0</td><td>56.9</td><td>36.6</td><td>20.8</td></tr>
+              <tr><td>30</td><td>900</td><td>97.7</td><td>58.5</td><td>36.7</td><td>21.5</td></tr>
+              <tr><td>35</td><td>891</td><td>95.0</td><td>59.9</td><td>36.9</td><td>22.1</td></tr>
+              <tr><td>40</td><td>881</td><td>92.6</td><td>61.0</td><td>37.2</td><td>22.7</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec4">4. 추력과 세 효율 — 줄다리기의 정체</h2>
+        <p>그림 1-5는 같은 스윕을 추력과 효율로 다시 그린 것이다. 왼쪽 패널에서 <strong>단위 공기유량당 추력 F/ṁ</strong>(공기 1 kg/s당 내는 추력 N)은 OPR 16~20 부근에서 꼭대기(912 N/(kg/s))를 찍고 내려간다. 오른쪽 패널에서는 세 효율의 움직임이 갈린다.</p>
+        <p><strong>열효율 η<sub>th</sub></strong>는 OPR 4에서 34.6%, OPR 40에서 61.0%까지 꾸준히 오른다. 반면 <strong>추진효율 η<sub>p</sub></strong>는 40.1%에서 37.2%로 내려간다 — 압력비를 올리면 노즐 출구 속도가 빨라져 제트가 ‘너무 빠른 뒷바람’이 되기 때문이다. 두 힘의 곱인 <strong>전체효율 η<sub>o</sub></strong>는 13.9%에서 22.7%로 오르지만, 그 상승폭은 열효율만큼 크지 않다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch01-fig4-efficiency-sweep.png" width="2574" height="1227" loading="lazy" decoding="async" alt="두 패널 그래프. 왼쪽은 마하 0.85 11 km에서 단위 공기유량당 추력 F/ṁ 대 OPR 곡선으로 TIT 1,400 K, 1,600 K, 1,800 K 세 곡선이 OPR 16~20 부근에서 최대를 찍는다. 오른쪽은 세 효율 곡선으로 열효율은 OPR과 함께 오르고 추진효율은 완만히 내려가며 전체효율은 천천히 오른다.">
+          <figcaption>그림 1-5. OPR을 올리면 열효율(실선)은 오르지만 배기 속도가 커져 추진효율(파선)은 내려간다. 둘의 곱이 전체효율(점선)이다 — 순항 마하 0.85, 11 km.</figcaption>
+        </figure>
+
+        <p>이 그림이 터보제트의 성격을 한 장에 담고 있다. 지상에서 이륙할 때는 속도가 0이라 추진효율이 정의되지 않아(비행기를 민 일이 0) 전체효율도 0이다 — 정지 상태에서는 오직 추력과 TSFC만 본다. 반대로 마하 2.0, 15 km에서는 비행 속도가 커서 추진효율이 70.0%, 전체효율이 49.8%까지 오른다. 같은 엔진이라도 <strong>빠를수록 제트의 빠른 배기가 아깝지 않다</strong>는 뜻이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-3. 세 비행 조건의 대표값 — OPR 25, TIT 1,600 K, 애프터버너 OFF</caption>
+            <thead>
+              <tr><th>조건</th><th>F/ṁ [N/(kg/s)]</th><th>TSFC [g/(N·h)]</th><th>Isp [s]</th><th>η<sub>th</sub> [%]</th><th>η<sub>p</sub> [%]</th><th>η<sub>o</sub> [%]</th><th>제트 속도 [m/s]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>정지 해면 (SLS)</td><td>984</td><td>82.1</td><td>4,470</td><td>49.1</td><td>—</td><td>—</td><td>963</td></tr>
+              <tr><td>순항 M 0.85, 11 km</td><td>907</td><td>101.0</td><td>3,634</td><td>56.9</td><td>36.6</td><td>20.8</td><td>1,129</td></tr>
+              <tr><td>초음속 M 2.0, 15 km</td><td>540</td><td>99.2</td><td>3,701</td><td>71.1</td><td>70.0</td><td>49.8</td><td>1,113</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec5">5. 애프터버너 — 추력 91% 급증, TSFC 48% 악화</h2>
+        <p><strong>애프터버너</strong>(Afterburner, <strong>AB</strong> — 터빈 뒤에서 연료를 한 번 더 뿌려 태우는 재열 장치)는 터보제트의 비장의 카드다. 터빈이 일을 다 뽑고 난 배기 가스에 연료를 다시 뿌려 온도를 2,000 K로 올리면, 노즐에서 나가는 제트 속도가 확 뛴다.</p>
+        <p>계산 결과는 극적이다. 마하 2.0, 15 km에서 AB를 켜면 추력은 540에서 1,030 N/(kg/s)으로 <strong>91% 늘어나지만</strong>, TSFC는 99.2에서 146.6 g/(N·h)으로 <strong>48% 나빠진다.</strong> 정지 해면에서는 추력이 32% 늘고 TSFC는 53% 나빠진다. 애프터버너 출구 온도를 2,200 K로 올리면 추력 증가는 107%, TSFC 악화는 54%다.</p>
+        <p>왜 마하 2.0에서 증가폭이 큰가. 마하 2.0의 건조(애프터버너를 끈) 터보제트는 순추력이 작다 — 배기 속도가 비행 속도와 비슷해져 밀어내는 차이가 줄기 때문이다. 여기에 재열로 배기 속도를 다시 크게 밀어 올리면, 작은 순추력에 비해 더해지는 몫이 커 보인다. 반대로 정지 해면에서는 이미 배기 속도 963 m/s로 충분히 빨라, 재열의 몫이 32%로 작다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch01-fig5-afterburner.png" width="2646" height="1118" loading="lazy" decoding="async" alt="애프터버너 그래프 두 패널. 왼쪽은 마하 2.0 15 km에서 애프터버너 출구 총온도 1,600~2,200 K에 따른 F/ṁ(빨간 원, 840에서 1,120까지 상승)과 TSFC(주황 사각, 128에서 155까지 상승)를 함께 그린 이중 축 그래프이고 점선 파랑이 애프터버너 끈 기준값(540 N/(kg/s)), 점선 녹색이 TSFC 기준값 99.2이다. 오른쪽은 정지 해면, 순항, 초음속 세 조건의 애프터버너 켬/끔 막대그래프로 +32%, +37%, +91%가 표시된다.">
+          <figcaption>그림 1-6. 애프터버너 재열 — 추력은 급증, TSFC는 악화. 왼쪽: 마하 2.0, 15 km, OPR 25, TIT 1,600 K에서 T<sub>ab</sub>를 올릴 때의 추력과 TSFC. 오른쪽: 세 조건의 추력 증가폭(+32%, +37%, +91%).</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-4. 애프터버너 ON/OFF 비교 — OPR 25, TIT 1,600 K</caption>
+            <thead>
+              <tr><th>조건</th><th>T<sub>ab</sub></th><th>OFF F/ṁ</th><th>ON F/ṁ</th><th>추력 증가</th><th>OFF TSFC</th><th>ON TSFC</th><th>TSFC 변화</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>정지 해면 (SLS)</td><td>2,000 K</td><td>984</td><td>1,301</td><td>+32%</td><td>82.1</td><td>125.4</td><td>+53%</td></tr>
+              <tr><td>순항 M 0.85, 11 km</td><td>2,000 K</td><td>907</td><td>1,246</td><td>+37%</td><td>101.0</td><td>134.8</td><td>+33%</td></tr>
+              <tr><td>초음속 M 2.0, 15 km</td><td>2,000 K</td><td>540</td><td>1,030</td><td>+91%</td><td>99.2</td><td>146.6</td><td>+48%</td></tr>
+              <tr><td>초음속 M 2.0, 15 km</td><td>2,200 K</td><td>540</td><td>1,118</td><td>+107%</td><td>99.2</td><td>152.8</td><td>+54%</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>그래서 실전에서 애프터버너는 <strong>짧은 순간</strong>에만 쓴다 — 이륙, 초음속 돌파, 전투기의 인터셉트. 순항처럼 오래 쓰면 연료가 감당이 안 된다. 그림 1-7과 1-8은 시험대에서 배기 노즐 뒤로 애프터버너 불꽃이 뿜어지는 순간이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch01-photo2-f100-ab-test.jpg" width="2000" height="1214" loading="lazy" decoding="async" alt="2010년 11월 10일 미국 조지아주 로빈스 공군기지 시험대에서 F-15의 F100 엔진을 시험 운전하는 사진. 왼쪽 원형 흡입구 앞쪽으로 밝은 화염이 뿜어 나오고 오른쪽 시험대 구조물이 보인다.">
+          <figcaption>그림 1-7. 2010년 로빈스 공군기지에서 시험 운전 중인 F-15의 F100 엔진. 왼쪽 흡입구 앞으로 애프터버너 불꽃이 뿜어 나온다.</figcaption>
+          <span class="credit">사진: Shelley Gill, U.S. Air Force, 2010, <a href="https://commons.wikimedia.org/wiki/File:F100_F-15_engine.JPG" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch01-photo3-f110-ab.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="2025년 6월 미국 유타주 힐 공군기지에서 F110 제트 엔진의 애프터버너를 분사하며 시험하는 장면. 시험대 위 엔진 뒤쪽에서 밝은 불꽃과 가스의 그림자가 뿜어져 나온다.">
+          <figcaption>그림 1-8. 2025년 힐 공군기지에서 애프터버너를 분사하는 GE F110 엔진. 재열 연소는 터빈 뒤에서 일어나므로 터빈 날개는 내열 부담이 커지지만, 노즐은 고온 가스를 견뎌야 한다.</figcaption>
+          <span class="credit">사진: Micah Garbarino, U.S. Air Force, 2025, <a href="https://commons.wikimedia.org/wiki/File:Afterburner_blasts_from_GE_F110_jet_engine_during_test_at_Hill_Air_Force_Base_-_Utah_-_June_2025.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch01-photo4-f16-ab.jpg" width="1024" height="680" loading="lazy" decoding="async" alt="이스라엘 공군 F-16I 전투기가 활주로에서 애프터버너를 켜고 이륙하는 사진. 꼬리 노즐 뒤로 긴 주황색 불꽃이 뿜어지고 기수는 왼쪽을 향한다.">
+          <figcaption>그림 1-9. 애프터버너를 켜고 이륙하는 F-16I. 이륙처럼 잠깐 최대 추력이 필요한 순간에만 재열을 쓰고, 순항에서는 끈다.</figcaption>
+          <span class="credit">사진: Nehemia Gershuni-Aylho, <a href="https://commons.wikimedia.org/wiki/File:F-16I_Afterburner.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec6">6. 성분 효율 — 이상 사이클과 실제 사이클의 차이</h2>
+        <p>마지막으로 이상 사이클과 실제 사이클을 나란히 놓자. 같은 순항 조건(마하 0.85, 11 km, OPR 25, TIT 1,600 K)에서 이상 사이클은 추력 993 N/(kg/s), TSFC 95.4 g/(N·h), 전체효율 22.0%를 낸다. 실제 사이클은 추력 907, TSFC 101.0, 전체효율 20.8%다.</p>
+        <p>흥미로운 점은 <strong>추력은 8.7% 깎이지만 전체효율은 22.0%에서 20.8%로 겨우 1.2%포인트 내려간다</strong>는 것이다. 그림 1-10은 손실을 부품 하나씩 넣으며 그 까닭을 보여 준다. 압축기 효율 0.88을 넣으면 압축기 출구 온도가 622 K에서 673 K로 올라가고, 그러면 같은 TIT 1,600 K까지 올리는 데 드는 연료가 줄어든다 — 추력은 49 N/(kg/s) 깎이지만 연료도 함께 줄어 효율은 거의 그대로다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch01-fig6-loss-waterfall.png" width="1600" height="800" loading="lazy" decoding="async" alt="손실 폭포 막대 그래프. 아래에서 위로 이상 사이클 F/ṁ 993, 흡입구 총압 회복률 0.98을 넣어 990, 압축기 효율 0.88을 넣어 944, 연소기 손실을 넣어 938, 터빈 효율 0.90을 넣어 915, 노즐과 기계 효율을 넣어 실제 907로 내려가는 막대와 단계별 감소량(-3.2, -45.9, -6.1, -23.2, -7.8)이 표시된다.">
+          <figcaption>그림 1-10. 이상 브레이튼 사이클에서 실제 터보제트까지 — 부품 하나씩 손실을 넣으며 단위 공기유량당 추력이 993에서 907 N/(kg/s)으로 깎이는 과정. 가장 큰 몫은 압축기 효율(−46)과 터빈 효율(−23)이다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-5. 이상 사이클 vs 실제 사이클 — 순항 마하 0.85, 11 km, OPR 25, TIT 1,600 K</caption>
+            <thead>
+              <tr><th>구분</th><th>F/ṁ [N/(kg/s)]</th><th>TSFC [g/(N·h)]</th><th>η<sub>th</sub> [%]</th><th>η<sub>p</sub> [%]</th><th>η<sub>o</sub> [%]</th><th>제트 속도 [m/s]</th><th>터빈 출구 [K]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>이상 (모든 효율 1, 손실 0)</td><td>993</td><td>95.4</td><td>63.8</td><td>34.5</td><td>22.0</td><td>1,212</td><td>1,275</td></tr>
+              <tr><td>실제 (표 3의 기본값)</td><td>907</td><td>101.0</td><td>56.9</td><td>36.6</td><td>20.8</td><td>1,129</td><td>1,227</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec7">7. 다운로드 — 계산 스크립트와 결과 CSV</h2>
+        <p>이 장의 모든 숫자와 그림은 아래 두 파일에서 나왔다. 스크립트는 표준 라이브러리만 쓰므로 받아서 <code>python3 cycle_turbojet.py</code> 한 줄이면 CSV를 다시 만들고 요약표를 출력한다(1초 안팎). 산식·단위·가정은 파일 머리말에 모두 적어 두었다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">cycle_turbojet.py — 터보제트 브레이튼 사이클 해석 전체</span>
+            <span class="dl-card__d">흡입구(π_d 경험식)·압축기(OPR, η_c)·연소기(η_b, π_b)·터빈(η_t, η_m)·애프터버너(π_ab, T_ab)·노즐(π_n)을 차례로 계산하고, 세 비행 조건 스윕(OPR 4~40 × TIT 1,200~1,800 K), 애프터버너 ON/OFF, 이상 vs 비이상 비교, T–s 상태점까지 출력한다. 머리말 docstring에 방정식·단위·한계를 적었다.</span>
+            <span class="dl-card__meta">cycle_turbojet.py · 14,328 B<br>sha256 30de426e…43f991</span>
+            <a class="dl-btn" href="assets/downloads/cycle_turbojet.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 결과 CSV · 407행</span>
+            <span class="dl-card__t">cycle_turbojet_sweep.csv — OPR × TIT × 조건 스윕 표</span>
+            <span class="dl-card__d">SLS · 순항 M 0.85(11 km) · 초음속 M 2.0(15 km) 각각 OPR 4~40(2 간격) × TIT 1,200~1,800 K(100 간격), 애프터버너 4행, 이상/실제 2행. 조건·OPR·TIT·연료-공기비·F/ṁ·TSFC·Isp·η_th·η_p·η_o·제트 속도·T03·T05·터빈 압력비.</span>
+            <span class="dl-card__meta">cycle_turbojet_sweep.csv · 50,824 B<br>sha256 95109008…e24fdb</span>
+            <a class="dl-btn" href="assets/downloads/cycle_turbojet_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">같은 폴더의 <a href="assets/downloads/cycle_turbojet.py">원본 스크립트</a>를 텍스트 편집기로 열면 머리말에 각 단의 계산식과 단위가 적혀 있다. 실행: <code>python3 cycle_turbojet.py</code> (CSV를 다시 쓰고 대표점·애프터버너·이상 비교·최적 OPR 표를 출력). 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-h">부록 2 H절 — 엔진별 사이클 해석 사용 수식 총정리</a>에 있다.</p>
+
+        <h2 id="sec8">8. 정리 — 터보제트는 언제 이기고, 2장은 어디로 가나</h2>
+        <p>터보제트는 빠를수록 빛난다. 마하 2.0, 15 km에서 전체효율 49.8%는 이 시리즈의 세 엔진 가운데 최고다 — 빠른 비행에서는 빠른 제트가 낭비가 아니기 때문이다. 대신 느린 속도에서는 추진효율이 낮아 연료를 많이 먹는다(마하 0.85에서 TSFC 101 g/(N·h), 전체효율 20.8%).</p>
+        <p>그래서 여객기처럼 마하 0.8~0.9로 오래 나는 비행기는 터보제트를 쓰지 않는다. 다음 장에서는 팬이 공기의 대부분을 코어 옆으로 우회시켜 <strong>추진효율을 75%까지 끌어올리는</strong> 터보팬을 다룬다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>cycle_turbojet.py</code>를 실행해 화면 맨 아래 ‘최적 OPR’ 줄을 읽고, 정지 해면에서 TIT 1,200 K가 TSFC 최소로 나오는 까닭을 그림 1-4와 함께 생각해 보기. ② <code>T_AB_DEFAULT</code>를 2,000 K에서 2,300 K로 올려 마하 2.0의 추력이 1,030에서 얼마나 더 오르는지 보기. ③ <code>cycle()</code> 호출에서 <code>eta_c</code>와 <code>eta_t</code>를 1.0으로만 넣어 압축기·터빈 손실만 지우면 추력이 얼마로 회복되는지 확인하기. ④ 표 1-1의 상태점을 직접 T–s 선도(그림 1-3)에 손으로 찍어 보기 — 3→4 터빈 선의 엔트로피 증가가 1→2 압축기보다 왜 작은가.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/citations/19950004557" rel="noopener">P. G. Hill, C. R. Peterson, <em>Mechanics and Thermodynamics of Propulsion</em>, 2nd ed., 1992</a> · <a href="https://www.cambridge.org/core/books/elements-of-propulsion/8A4B8E9C3B4C4E1E9E0E5C9B7B8A8A3B" rel="noopener">J. D. Mattingly, <em>Elements of Propulsion: Gas Turbines and Rockets</em>, AIAA, 2006</a> · <a href="https://www.iso.org/standard/7472.html" rel="noopener">ISO 2533:1975, Standard Atmosphere</a> · <a href="https://en.wikipedia.org/wiki/Pratt_%26_Whitney_F100" rel="noopener">Pratt &amp; Whitney F100 (위키백과 — 공개 제원)</a> · <a href="https://en.wikipedia.org/wiki/General_Electric_F110" rel="noopener">General Electric F110 (위키백과 — 공개 제원)</a> · <a href="p16-prologue.html">16편 프롤로그. 연료 100의 여정 — 세 효율과 사이클 선도</a> · <a href="p4-ch02.html">5편 2장. 공기를 마시고 불을 뿜다</a> · <a href="p4-ch03.html">5편 3장. 여객기와 전투기가 갈라지는 자리 — 우회비와 애프터버너</a> · <a href="sup2-ch11.html">4편 11장. X-51A(SJX61-2) 추정 1D 연소기 해석</a> · <a href="appendix2.html#part-h">부록 2 H절 — 엔진별 사이클 해석 사용 수식 총정리</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p16-prologue.html">
+          <span class="k">이전 글</span>
+          <span class="t">16편 프롤로그. 연료 100의 여정 — 모든 엔진을 꿰뚫는 세 효율과 사이클 선도</span>
+        </a>
+        <a class="next" href="p16-ch02.html">
+          <span class="k">다음 글</span>
+          <span class="t">16편 2장. 터보팬(Turbofan) — 바이패스비(BPR)·팬 압력비(FPR)·분리 vs 혼합 배기</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223c"></script>
+</body>
+</html>

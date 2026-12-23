@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>16편 2장. 터보팬(Turbofan) — 바이패스비(BPR)·팬 압력비(FPR)·분리 vs 혼합 배기 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="터보팬 단면, 순항 마하 0.85에서 BPR 0(터보제트) → 12(고바이패스 여객기) 스윕과 BPR별 최적 FPR, 코어·바이패스 추력 분담, 분리 배기 vs 혼합 배기(드라이에서는 거의 같고 애프터버너에서 혼합이 +36%), F100/F110급 vs CFM56/LEAP급 대표 실례 — cycle_turbofan.py와 스윕 CSV 다운로드, 부록 2 H절 수식 카드 연결.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p16-ch02.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="16편 2장. 터보팬(Turbofan) — 바이패스비(BPR)·팬 압력비(FPR)·분리 vs 혼합 배기">
+<meta property="og:description" content="BPR 0→12 스윕으로 TSFC 98.4 → 59.6 g/(N·h), 추진효율 36.5% → 80.0%. BPR별 최적 FPR, 코어·바이패스 추력 분담, 분리 vs 혼합 배기.">
+<meta property="og:url" content="https://sangwookjin.github.io/p16-ch02.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p16-ch02-fig1-turbofan-cutaway.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="16편 · 엔진별 1차원·사이클 해석 실전 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "16편 2장. 터보팬(Turbofan) — 바이패스비(BPR)·팬 압력비(FPR)·분리 vs 혼합 배기",
+  "description": "BPR 0→12 스윕으로 TSFC 98.4 → 59.6 g/(N·h), 추진효율 36.5% → 80.0%. BPR별 최적 FPR, 코어·바이패스 추력 분담, 분리 vs 혼합 배기.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p16-ch02.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p16-ch02.html",
+  "image": "https://sangwookjin.github.io/assets/img/p16-ch02-fig1-turbofan-cutaway.png",
+  "articleSection": "16편 · 엔진별 1차원·사이클 해석 실전 총람",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p16-outline">16편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">16편 · 엔진별 1차원·사이클 해석 실전 총람 · 2장</p>
+        <span class="chip">16편 · 2장</span>
+        <h1>터보팬(Turbofan) — <span style="white-space:nowrap">바이패스비(BPR)·팬 압력비(FPR)</span>·<span style="white-space:nowrap">분리 vs 혼합 배기</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 22분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">여객기 날개 아래 커다란 엔진 앞에서 공기를 빨아들이는 것은 크게 뻗은 <strong>팬</strong>이다. 그 공기의 대부분은 코어를 거치지 않고 팬 뒤로 우회해, 코어의 뜨거운 제트보다 느리고 넓은 흐름으로 뒤를 민다. 이것이 <strong>터보팬</strong>(Turbofan)이다. 이 장은 우회 공기와 코어 공기의 비 — <strong>바이패스비</strong>(BPR) — 를 0(터보제트)에서 12(고바이패스 여객기)까지 쓸고, BPR마다 <strong>최적 팬 압력비</strong>(FPR)를 찾고, <strong>분리 배기와 혼합 배기</strong>를 견준다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 터보팬 단면 — 코어는 그대로, 팬이 큰 공기를 따로 민다</h2>
+        <p>터보팬은 터보제트의 심장을 그대로 두고, 그 앞에 큰 팬을 붙인 엔진이다. 앞의 팬은 엔진을 지나는 <strong>모든 공기</strong>를 한 번 누르고, 그중 <strong>코어 공기</strong>(1 kg/s라 하자)만 고압 압축기 → 연소기 → 터빈을 지난다. 나머지 <strong>바이패스 공기</strong>는 코어 옆의 환형 덕트를 따라 팬만 거치고 바로 뒤로 나간다.</p>
+        <p>이 두 공기량의 비가 <strong>바이패스비</strong>(Bypass Ratio, <strong>BPR</strong>)다 — 바이패스 공기 질량유량 ÷ 코어 공기 질량유량. BPR 8이면 코어 1 kg마다 바이패스 8 kg이 함께 지나간다. 팬의 압력비는 <strong>FPR</strong>(Fan Pressure Ratio, 팬 압력비)라 부른다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch02-fig1-turbofan-cutaway.png" width="1600" height="1070" loading="lazy" decoding="async" alt="터보팬 단면 개념도와 분리 배기·혼합 배기 비교 삽화. 위쪽 큰 그림에서 왼쪽 팬이 모든 공기를 눌러, 위아래 환형 바이패스 덕트(연한 파랑)로 큰 흐름이, 가운데 코어(고압 압축기·연소기·터빈·코어 노즐)로 작은 흐름이 지나간다. 아래 두 칸은 분리 배기(코어와 바이패스 노즐 두 개)와 혼합 배기(혼합기 뒤 공통 노즐 하나)를 비교한다.">
+          <figcaption>그림 2-1. 터보팬 단면 — 흡입구 → 팬 → (바이패스 덕트) / (고압 압축기 → 연소기 → 터빈) → 코어 노즐. 아래 두 칸은 분리 배기와 혼합 배기의 차이. 흐름은 왼쪽 → 오른쪽(기수 왼쪽)이다.</figcaption>
+        </figure>
+
+        <p>왜 이렇게 나누는가. 프롤로그에서 본 두 힘 — 열효율과 추진효율 — 을 동시에 챙기려는 타협이다. 코어는 터보제트처럼 높은 압력과 온도로 열효율을 챙기고, 팬은 남은 일로 <strong>많은 공기를 조금씩 밀어</strong> 추진효율을 끌어올린다. 이 계산에서 BPR 8의 터보팬은 추진효율 74.6%, 전체효율 34.1%를 낸다(1장의 터보제트는 36.6%, 20.8%였다).</p>
+        <p>중요한 연결 고리는 <strong>저압 터빈</strong>(LPT, Low-Pressure Turbine)이다. 팬을 돌리는 일은 코어 터빈 뒤의 저압 터빈이 맡고, <strong>고압 터빈</strong>(HPT, High-Pressure Turbine)은 <strong>고압 압축기</strong>(HPC, High-Pressure Compressor)를 돌린다. 그래서 팬에 일을 많이 줄수록(고압비·고유량) 터빈에서 뽑아야 할 일도 커진다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch02-photo1-cfm56-core.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="파리 에어쇼에 전시된 CFM56 터보팬 엔진의 코어 부분을 가까이에서 찍은 사진. 주변에 배관과 부속품이 빽빽하고 금속 케이스들이 겹쳐 있다.">
+          <figcaption>그림 2-2. CFM56 터보팬의 코어. 좁은 코어에 압축기·연소기·터빈이 모두 들어가고, 그 둘레의 환형 공간이 바이패스 덕트이다.</figcaption>
+          <span class="credit">사진: Olivier Cleynen, 파리 에어쇼, <a href="https://commons.wikimedia.org/wiki/File:Core_view_of_CFM56_(2).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch02-photo3-pw4077-fan.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="유나이티드 항공 정비 시설에 있는 프랫 앤 휘트니 PW4077 엔진의 커다란 티타늄 팬 사진. 동심원으로 빽빽한 팬 날개와 가운데 원뿔형 스피너가 보인다.">
+          <figcaption>그림 2-3. 프랫 앤 휘트니 PW4077(보잉 777용)의 티타늄 팬. 지름이 수 미터에 이르는 팬이 지나가는 공기의 대부분을 밀며, 코어는 그 안쪽에 조그맣게 들어 있다.</figcaption>
+          <span class="credit">사진: Ian Abbott, <a href="https://commons.wikimedia.org/wiki/File:PW4077_Fan.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. BPR 스윕 — 0(터보제트)에서 12(고바이패스 여객기)까지</h2>
+        <p>순항 조건(마하 0.85, 11 km)에서 전체 압력비(OPR<sub>total</sub>)는 30, TIT는 1,600 K으로 고정하고 BPR만 0에서 12까지 바꿔 보자. BPR 0은 팬이 없는 터보제트와 같아 1장과 직접 이어진다. 각 BPR마다 TSFC가 최소가 되는 FPR을 찾아 계산했다.</p>
+        <p>결과는 1장의 줄다리기를 그대로 잇는다. BPR 0에서 12로 가는 동안 <strong>TSFC는 98.4에서 59.6 g/(N·h)으로 내려가고</strong>, 추진효율은 36.5%에서 80.0%로 뛰며, 전체효율은 21.3%에서 35.2%가 된다. 대신 열효율은 58.5%에서 44.0%로 내려간다 — 팬에 일을 줘 코어의 몫이 줄었기 때문이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch02-fig2-bpr-sweep.png" width="2864" height="1227" loading="lazy" decoding="async" alt="바이패스비 0에서 12까지 순항 조건의 그래프 세 패널. 왼쪽 TSFC는 98.4에서 59.6까지 내려가고, 가운데 추진효율은 37%에서 80%까지 오르며 전체효율은 21%에서 35%까지 오른다. 오른쪽 코어 공기 1 kg당 추력은 894에서 1463 N/(kg/s)까지 오른다.">
+          <figcaption>그림 2-4. 바이패스비(BPR) 스윕 — 순항 마하 0.85, 11 km, 전체 압력비 30, TIT 1,600 K, 각 BPR에서 FPR 최적. 왼쪽 TSFC, 가운데 추진효율 η<sub>p</sub>와 전체효율 η<sub>o</sub>, 오른쪽 코어 공기 1 kg/s당 추력 F/ṁ<sub>core</sub>.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. BPR 스윕 발췌 — 순항 마하 0.85, 11 km, 전체 압력비 30, TIT 1,600 K (분리 배기, FPR 최적)</caption>
+            <thead>
+              <tr><th>BPR</th><th>최적 FPR</th><th>OPR<sub>core</sub></th><th>F/ṁ<sub>core</sub> [N/(kg/s)]</th><th>TSFC [g/(N·h)]</th><th>η<sub>th</sub> [%]</th><th>η<sub>p</sub> [%]</th><th>η<sub>o</sub> [%]</th><th>코어 추력 몫 [%]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0 (터보제트)</td><td>1.00</td><td>30.0</td><td>894</td><td>98.4</td><td>58.5</td><td>36.5</td><td>21.3</td><td>100</td></tr>
+              <tr><td>0.8 (저바이패스)</td><td>3.50*</td><td>8.6</td><td>1,000</td><td>86.5</td><td>55.8</td><td>43.5</td><td>24.3</td><td>77.5</td></tr>
+              <tr><td>2</td><td>3.50*</td><td>8.6</td><td>1,154</td><td>75.0</td><td>52.2</td><td>53.6</td><td>28.0</td><td>51.2</td></tr>
+              <tr><td>3</td><td>3.30</td><td>9.1</td><td>1,237</td><td>69.9</td><td>49.3</td><td>60.9</td><td>30.0</td><td>34.7</td></tr>
+              <tr><td>5</td><td>2.34</td><td>12.8</td><td>1,333</td><td>65.1</td><td>47.4</td><td>68.1</td><td>32.3</td><td>26.1</td></tr>
+              <tr><td>8</td><td>1.81</td><td>16.6</td><td>1,413</td><td>61.6</td><td>45.7</td><td>74.6</td><td>34.1</td><td>20.5</td></tr>
+              <tr><td>12</td><td>1.53</td><td>19.6</td><td>1,463</td><td>59.6</td><td>44.0</td><td>80.0</td><td>35.2</td><td>16.7</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표 2-1에서 별표(*)는 모델의 FPR 탐색 상한 3.5에 닿은 값이다. 그리고 이득은 <strong>체감</strong>한다. BPR 0에서 2로 가면 TSFC가 23 g 깎이지만, 6에서 12로 가면 4 g 남짓만 깎인다. 추진효율이 75%를 넘으면 더 올려도 남은 몫(구매력)이 작아지기 때문이다. 그래서 현대 여객기의 BPR은 10 안팎에서 멈추고, 그다음부터는 팬 지름·무게·기어드 팬 같은 다른 기술로 넘어간다.</p>
+
+        <h2 id="sec3">3. 최적 팬 압력비 — BPR이 낮을수록 높다</h2>
+        <p>그림 2-5는 BPR마다 FPR을 바꿔 가며 TSFC를 그린 것이다. 곡선이 알려 주는 규칙은 분명하다. <strong>BPR이 낮을수록 TSFC를 최소로 하는 FPR이 높다</strong> — BPR 12는 1.53, BPR 8은 1.81, BPR 5는 2.34, BPR 3은 3.30이다.</p>
+        <p>까닭은 속도 맞춤이다. BPR이 낮으면 코어 제트가 대부분의 추력을 내므로 그 속도가 빠르다(BPR 0.8에서 코어 1,007 m/s, 바이패스 532 m/s). 바이패스도 빠르게 밀어야 두 흐름의 속도가 비슷해져 추진효율이 오른다 — 그래서 높은 FPR이 필요하다. 반대로 BPR이 높으면 대부분의 추력이 이미 바이패스에서 나오므로, 팬을 낮은 압력비로 돌려 큰 공기를 천천히 미는 편이 좋다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch02-fig3-fpr-opt.png" width="1825" height="1132" loading="lazy" decoding="async" alt="팬 압력비 1.1에서 3.5까지 BPR 0.8, 2.0, 5.0, 8.0, 12.0 다섯 곡선의 TSFC 그래프. BPR 0.8과 2.0은 오른쪽 끝 3.5에서 최소, BPR 5는 2.3 부근, BPR 8은 1.8 부근, BPR 12는 1.5 부근에서 동그란 점으로 최소가 표시된다.">
+          <figcaption>그림 2-5. BPR마다 TSFC를 최소로 하는 FPR이 다르다 — 마하 0.85, 11 km, 전체 압력비 30, TIT 1,600 K. 점이 각 곡선의 최적 FPR이다. BPR 0.8과 2.0은 탐색 상한 3.5에서 최소가 된다.</figcaption>
+        </figure>
+
+        <p>모델에는 팬 효율이 FPR에 따라 떨어지는 효과(팁 마하수, 다단 팬의 무게)를 넣지 않았다. 그래서 저바이패스 BPR 0.5~2의 최적 FPR이 상한 3.5까지 밀린다. 실제 저바이패스 전투기 엔진은 3~4단 팬으로 FPR 3~3.5 부근에서 멈추는 이유가 여기에 있다 — 이상 사이클만 보면 더 높이고 싶지만, 팬 효율과 무게가 벽이 된다.</p>
+
+        <h2 id="sec4">4. 코어와 바이패스, 누가 얼마나 미는가</h2>
+        <p>그림 2-6은 추력 분담을 막대로 보여 준다. BPR 0.5에서는 코어가 85%를 밀지만, BPR 1에서 73%, BPR 2에서 51%, BPR 3에서 35%, BPR 5에서 26%, BPR 12에서는 17%까지 내려간다. <strong>BPR 3을 넘으면 팬(바이패스)이 추력의 대부분을 진다.</strong></p>
+        <p>이것이 여객기 엔진이 ‘팬 엔진’이라 불리는 까닭이다. 코어는 사실상 팬을 돌리는 발전기 역할이고, 비행기를 미는 일은 커다란 팬이 한 것으로 본다. 반대로 전투기는 속도를 위해 BPR 0.5~1의 저바이패스에 높은 FPR, 그리고 애프터버너를 단다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch02-fig4-thrust-split.png" width="1978" height="1044" loading="lazy" decoding="async" alt="바이패스비별 코어와 바이패스 추력 몫 누적 막대. BPR 0.5에서 코어 85%, 바이패스 15%로 시작해 BPR 3에서 코어 35%, BPR 5에서 26%, BPR 12에서 17%까지 코어 몫이 줄어든다.">
+          <figcaption>그림 2-6. 코어(제트)와 바이패스(팬)의 추력 분담 — 분리 배기, 각 BPR 최적 FPR. BPR 3을 넘으면 바이패스가 추력의 3분의 2 이상을 진다.</figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 분리 배기 vs 혼합 배기</h2>
+        <p>터보팬은 두 흐름을 뒤로 내보내는 방법이 두 가지다. <strong>분리 배기</strong>(separate exhaust)는 코어와 바이패스가 각자의 노즐로 따로 나가고(그림 2-1 위), <strong>혼합 배기</strong>(mixed exhaust)는 두 흐름을 혼합기에서 섞어 공통 노즐 하나로 내보낸다(그림 2-1 아래 오른쪽).</p>
+        <p>계산 결과, <strong>드라이 순항에서는 두 방식이 거의 같다.</strong> BPR 0.8에서 TSFC는 86.5 대 86.6 g/(N·h)으로 차이가 0.1%이고, BPR 5에서 65.1 대 66.0(+1.4%), BPR 12에서 59.6 대 61.9(+3.9%)로 BPR이 높을수록 혼합이 조금 불리해진다. 운동량 보존 때문에 이상적으로 섞으면 추력은 같아지고, 실제 혼합기의 총압 손실(이 모델은 0.98)만큼 손해가 붙기 때문이다.</p>
+        <p>혼합 배기의 진짜 이유는 <strong>애프터버너</strong>다. BPR 0.8, T<sub>ab</sub> 2,000 K에서 코어 흐름만 재열하면 추력이 1,366 N/(kg/s)인데, 혼합 흐름 전체를 재열하면 <strong>1,864 N/(kg/s)로 36% 더</strong> 커진다. 바이패스 공기까지 함께 태워 산소를 다 쓰기 때문이다. 여기에 제트 한 줄기로 속도가 고르게 퍼져 소음이 줄고 노즐이 짧아지는 이점이 더해진다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch02-fig5-separate-vs-mixed.png" width="2539" height="1227" loading="lazy" decoding="async" alt="분리 배기와 혼합 배기 비교 그래프 두 패널. 왼쪽은 BPR 0에서 12까지 분리(파랑 실선)와 혼합(빨강 파선) TSFC 곡선으로 BPR 3 이상에서 혼합이 조금 높다. 오른쪽은 BPR 0.8에서 드라이 분리 1010, 애프터버너 코어만 재열 1366, 애프터버너 혼합 흐름 전체 재열 1864 N/(kg/s) 세 막대그래프다.">
+          <figcaption>그림 2-7. 분리 배기 vs 혼합 배기 — 왼쪽: 드라이 순항 TSFC(혼합이 BPR 3 이상에서 1~4% 불리). 오른쪽: BPR 0.8 애프터버너 비교 — 코어만 재열(분리) 1,366, 혼합 흐름 전체 재열 1,864 N/(kg/s).</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch02-photo2-cfm56-nozzles.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="파리 에어쇼에 전시된 에어버스 A320의 CFM56 터보팬 엔진 뒤쪽 배기 노즐 사진. 가운데 짙은 회색의 코어 노즐과 그 둘레의 밝은 바이패스 노즐이 동심원으로 따로 놓여 있다.">
+          <figcaption>그림 2-8. CFM56의 배기 노즐 — 가운데 뜨거운 코어 노즐과 둘레의 차가운 바이패스 노즐이 따로 놓인 분리 배기. 고바이패스 여객기 엔진의 전형이다.</figcaption>
+          <span class="credit">사진: Olivier Cleynen, 파리 에어쇼, <a href="https://commons.wikimedia.org/wiki/File:Exhaust_nozzles_of_a_CFM56_turbofan.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec6">6. 대표 실례 — 저바이패스 전투기 vs 고바이패스 여객기</h2>
+        <p>공개된 제원을 대표값으로 넣어 두 부류를 견주어 보자. 값은 모두 근사이며(2026년 12월 기준 공개 자료), FPR은 각 BPR·OPR·TIT에서 모델이 찾은 최적값이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-2. 대표 실례 대입 — 순항 마하 0.85, 11 km, 분리 배기 (BPR·OPR·TIT는 공개 제원 기반 근사값)</caption>
+            <thead>
+              <tr><th>부류 (근사)</th><th>BPR</th><th>OPR</th><th>TIT [K]</th><th>최적 FPR</th><th>F/ṁ<sub>core</sub> [N/(kg/s)]</th><th>TSFC [g/(N·h)]</th><th>η<sub>p</sub> [%]</th><th>η<sub>o</sub> [%]</th><th>코어 몫 [%]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>저바이패스 전투기 (F100/F110급)</td><td>0.8</td><td>25</td><td>1,600</td><td>3.50</td><td>1,010</td><td>89.5</td><td>43.2</td><td>23.5</td><td>77.7</td></tr>
+              <tr><td>고바이패스 여객기 (CFM56급)</td><td>5.3</td><td>32.8</td><td>1,600</td><td>2.24</td><td>1,333</td><td>63.7</td><td>69.0</td><td>33.0</td><td>25.4</td></tr>
+              <tr><td>고바이패스 여객기 (LEAP급)</td><td>11</td><td>40</td><td>1,900</td><td>1.84</td><td>1,885</td><td>58.5</td><td>74.9</td><td>35.9</td><td>15.9</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표가 보여 주는 차이는 숫자 그대로다. 같은 순항 조건에서 F100급은 TSFC 89.5 g/(N·h), 전체효율 23.5%이고, LEAP급은 TSFC 58.5, 전체효율 35.9%다 — <strong>연료 3분의 1 이상을 아낀다.</strong> 대신 F100급은 애프터버너(혼합 흐름 전체 재열)로 추력을 1,864 N/(kg/s)까지 올릴 수 있어 마하 2급 기동에 쓴다. 전투기는 효율이 아니라 <strong>필요할 때의 추력</strong>을 사는 엔진이다.</p>
+
+        <figure class="photo" style="max-width:620px;margin-left:auto;margin-right:auto;">
+          <img src="assets/img/p16-ch02-photo4-f100.jpg" width="1600" height="2077" loading="lazy" decoding="async" alt="전시대 위의 프랫 앤 휘트니 F100-PW-220 저바이패스 터보팬 엔진 사진. 앞의 팬과 가운데 코어, 뒤쪽 노즐이 세로로 놓여 있다.">
+          <figcaption>그림 2-9. 프랫 앤 휘트니 F100-PW-220 — F-15·F-16의 저바이패스 터보팬. 바이패스비가 1에 못 미치고, 애프터버너로 최대 추력을 올린다.</figcaption>
+          <span class="credit">사진: U.S. Air Force, <a href="https://commons.wikimedia.org/wiki/File:Pratt_%26_Whitney_F100-PW-220_turbofan_engine.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec7">7. 다운로드 — 계산 스크립트와 결과 CSV</h2>
+        <p>이 장의 모든 그래프는 아래 두 파일에서 나왔다. 스크립트는 표준 라이브러리만 쓰며, 실행하면 CSV를 다시 쓰고 대표 요약표를 출력한다(1초 안팎).</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">cycle_turbofan.py — 터보팬 2스트림 사이클 해석 전체</span>
+            <span class="dl-card__d">팬(FPR, η_f)·고압 압축기(OPR_core, η_c)·연소기·터빈(η_t, η_m)·코어/바이패스 노즐·혼합 배기(정압 완전혼합 + π_mix 0.98)와 애프터버너를 계산한다. BPR 0~12 스윕, BPR별 최적 FPR 탐색, FPR 곡선, 대표 실례(F100·CFM56·LEAP급)와 AB 비교까지 출력한다.</span>
+            <span class="dl-card__meta">cycle_turbofan.py · 17,263 B<br>sha256 6ac7a87f…eb67e3</span>
+            <a class="dl-btn" href="assets/downloads/cycle_turbofan.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 결과 CSV · 127행</span>
+            <span class="dl-card__t">cycle_turbofan_sweep.csv — BPR 스윕 · FPR 곡선 · 실례 비교</span>
+            <span class="dl-card__d">구분(group): BPR 스윕(분리·혼합 각각 최적 FPR), FPR 곡선(BPR 0.8·2·5·8·12), 대표 실례(분리/혼합, 애프터버너 포함). BPR·FPR·OPR_core·TIT·F/ṁ_core·TSFC·Isp·η_th·η_p·η_o·코어 추력 몫·코어/바이패스 속도·T03·T013·T05.</span>
+            <span class="dl-card__meta">cycle_turbofan_sweep.csv · 18,683 B<br>sha256 6394c53a…392b07</span>
+            <a class="dl-btn" href="assets/downloads/cycle_turbofan_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 cycle_turbofan.py</code> (CSV를 다시 쓰고 BPR 스윕·분리/혼합 비교·대표 실례·최적 FPR 표를 출력). 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-h">부록 2 H절 — 엔진별 사이클 해석 사용 수식 총정리</a>에 있다.</p>
+
+        <h2 id="sec8">8. 정리 — 왜 여객기는 모두 터보팬인가</h2>
+        <p>마하 0.85 순항에서 터보팬은 BPR을 키우는 것만으로 터보제트보다 연료를 40% 가까이 아낀다(98.4 → 59.6 g/(N·h)). 같은 브레이튼 사이클을 쓰고도 <strong>팬이 큰 공기를 조금씩 미는</strong> 방식이 추진효율을 80%까지 올렸기 때문이다. 그리고 드라이 순항에서는 분리 배기가 조금 더 낫고, 애프터버너와 소음에서는 혼합 배기가 낫다.</p>
+        <p>다음 장은 더 느린 속도의 주인공 — 축으로 일을 뽑아 <strong>프로펠러</strong>를 돌리는 터보프롭과 터보샤프트다. 추진효율이 86%에 이르는 대신, 마하 0.7을 넘으면 프로펠러 깃 끝이 음속에 가까워져 효율이 무너진다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>cycle_turbofan.py</code>에서 <code>CRUISE_M0</code>를 0.6으로 바꿔 실행하고, 최적 BPR과 최적 FPR이 어떻게 움직이는지 보기. ② <code>PI_MIX</code>를 0.98에서 1.0으로 바꾸면 혼합 배기의 TSFC가 분리 배기와 같아지는지 확인하기. ③ <code>best_fpr()</code>를 BPR 8에 대해 <code>OPR_total</code> 20·30·40으로 바꿔 최적 FPR이 어디로 가는지 보기. ④ 표 2-1에서 BPR 0과 BPR 8의 열효율·추진효율을 곱해 전체효율이 되는지 직접 확인하기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/citations/19950004557" rel="noopener">P. G. Hill, C. R. Peterson, <em>Mechanics and Thermodynamics of Propulsion</em>, 2nd ed., 1992</a> · <a href="https://www.cambridge.org/core/books/elements-of-propulsion/8A4B8E9C3B4C4E1E9E0E5C9B7B8A8A3B" rel="noopener">J. D. Mattingly, <em>Elements of Propulsion: Gas Turbines and Rockets</em>, AIAA, 2006</a> · <a href="https://en.wikipedia.org/wiki/CFM_International_CFM56" rel="noopener">CFM56 (위키백과 — 공개 제원)</a> · <a href="https://en.wikipedia.org/wiki/CFM_International_LEAP" rel="noopener">CFM LEAP (위키백과 — 공개 제원)</a> · <a href="https://en.wikipedia.org/wiki/Pratt_%26_Whitney_F100" rel="noopener">Pratt &amp; Whitney F100 (위키백과 — 공개 제원)</a> · <a href="p16-ch01.html">16편 1장. 터보제트(Turbojet) — 브레이튼 사이클·OPR·TIT·애프터버너</a> · <a href="p4-ch03.html">5편 3장. 여객기와 전투기가 갈라지는 자리 — 우회비와 애프터버너</a> · <a href="p5-ch07.html">6편 7장. 1973년 석유 파동 — 고바이패스 터보팬이 여객기를 바꾼 날</a> · <a href="appendix2.html#part-h">부록 2 H절 — 엔진별 사이클 해석 사용 수식 총정리</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p16-ch01.html">
+          <span class="k">이전 글</span>
+          <span class="t">16편 1장. 터보제트(Turbojet) — 브레이튼 사이클·OPR·TIT·애프터버너</span>
+        </a>
+        <a class="next" href="p16-ch03.html">
+          <span class="k">다음 글</span>
+          <span class="t">16편 3장. 터보프롭·터보샤프트 — 축출력 배분과 프로펠러 추진효율</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223c"></script>
+</body>
+</html>
