@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>14편 7장. 실제 적용 사례와 정량 슐리렌 — 14편 완결 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="보정 렌즈·기준 쐐기·배경 차감·선형 영역으로 밝기를 밀도 기울기 숫자로 되돌리는 정량 슐리렌, CFD 합성 슐리렌과 실제 사진의 비교 검증, 그리고 초음속 풍동·스크램제트 흡입구·로켓 플룸·화염·생활과 의학까지 실제 적용 사례 4선. 14편 전체 핵심 체크리스트와 다음 15편 TDLAS 예고.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p14-ch07.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="14편 7장. 실제 적용 사례와 정량 슐리렌 — 14편 완결">
+<meta property="og:description" content="그림을 숫자로 — 정량 슐리렌과 CFD 합성 슐리렌 비교, 초음속 풍동·스크램제트·로켓 플룸·화염·기침까지의 실제 사례, 그리고 14편을 닫는 핵심 체크리스트.">
+<meta property="og:url" content="https://sangwookjin.github.io/p14-ch07.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p14-ch07-fig1-quant-workflow.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="14편 · 슐리렌 — 보이지 않는 바람을 찍는 기술">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "14편 7장. 실제 적용 사례와 정량 슐리렌 — 14편 완결",
+  "description": "그림을 숫자로 — 정량 슐리렌과 CFD 합성 슐리렌 비교, 초음속 풍동·스크램제트·로켓 플룸·화염·기침까지의 실제 사례, 그리고 14편을 닫는 핵심 체크리스트.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p14-ch07.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p14-ch07.html",
+  "image": "https://sangwookjin.github.io/assets/img/p14-ch07-fig1-quant-workflow.png",
+  "articleSection": "14편 · 슐리렌 — 보이지 않는 바람을 찍는 기술",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p14-outline">14편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">14편 · 슐리렌(Schlieren) — 보이지 않는 바람을 찍는 기술 · 7장</p>
+        <span class="chip">14편 · 7장 · 완결</span>
+        <h1>실제 적용 사례와 정량 슐리렌</h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 17분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">지금까지는 시험부 안의 이야기였다. 이제 카메라를 들고 현장으로 나간다 — 초음속 풍동, 스크램제트, 로켓 플룸, 그리고 기침과 촛불까지. 그리고 그림을 숫자로 되돌리는 마지막 관문, 정량 슐리렌과 CFD 합성 슐리렌의 비교로 14편을 닫는다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 정량 슐리렌 — 그림을 숫자로 되돌리기</h2>
+        <p>슐리렌 사진은 아름답지만, 보통은 ‘보기만 하는 그림’이다. 충격파가 얼마나 강한지, 밀도가 몇 배인지가 아니라 ‘어디에 어떤 모양으로 있는지’를 보여 준다.</p>
+        <p>왜 그럴까. 화면 밝기는 꺾임 각 하나만의 함수가 아니다. 광원 밝기, 칼날의 절단율, 광원 상 폭, 노출, 카메라의 감마와 응답이 모두 곱해져 섞인다. 게다가 한 화소에는 시선이 지나온 모든 깊이의 밀도 기울기가 합쳐져 있다.</p>
+        <p>그래서 숫자로 바꾸려면 네 가지를 묶어야 한다 — ① 기준 영상을 빼고 정규화하기, ② 아는 꺾임으로 감도 계수 재기, ③ 포화·암전을 뺀 회색 구간(선형 영역)만 쓰기, ④ 시선을 따라 합쳐진 값을 창문 통과 깊이로 나누기(또는 3D 단층 촬영).</p>
+        <p>먼저 <strong>기준 영상</strong>이다. 유동이 없는 상태에서 3~10장을 찍어 평균낸다. 시험 영상에서 기준 영상을 빼고 평탄도를 보정하면, 광원의 불균일·렌즈의 가장자리 처짐·창문 먼지 같은 ‘배경 얼룩’이 빠진다.</p>
+        <p>다음은 <strong>감도 계수</strong>다. 초점거리를 아는 <strong>보정 렌즈</strong>(calibration lens)를 시험부 자리에 넣으면, 렌즈 중심에서 높이 h만큼 떨어진 빛이 h/f 만큼 꺾인다. 초점거리 1 m(1000 mm) 렌즈의 중심에서 10 mm 위를 지난 빛은 0.010 라디안(10 mrad, 약 0.57°)만큼 꺾인다.</p>
+        <p>이 ‘아는 꺾임’을 여러 높이에서 넣고 화면 밝기 변화를 읽으면, ‘1 mrad당 밝기 변화’라는 감도 계수가 나온다. 렌즈가 없을 때는 얇은 유리 쐐기나 거울 회전(거울을 각도 α만큼 기울이면 빛은 2α 꺾인다)으로 영점과 방향을 확인한다.</p>
+        <p>세 번째는 <strong>선형 영역</strong>이다. 밝기를 꺾임 각에 대해 그리면 가운데는 직선이지만 양끝은 흰색(포화)과 검정(암전)으로 꺾인다. 회색 구간에서만 밝기 변화가 꺾임에 비례한다. 화소값이 0이나 255에 붙은 곳은 과감히 버리고, 강한 충격파는 절단율을 낮추거나 노출을 줄여 회색 구간 안에 넣는다.</p>
+        <p>마지막으로 시선 적분을 푼다. 2차원 단면이라면 시험부 창문을 지나는 빛의 경로 길이로 나누고, 축대칭이면 아벨 변환(5장)으로, 3차원이면 3D BOS(Background-Oriented Schlieren — 배경 지향 슐리렌) 단층 촬영으로 깊이를 되살린다.</p>
+        <p>여기까지 오면 꺾임 각에서 밀도 기울기로 넘어간다. 굴절률 변화는 밀도 변화에 비례한다(1장의 글래드스턴–데일 관계). 그다음은 가스가 이상 기체에 가깝다는 가정과 등엔트로피 관계로 압력·온도·마하수를 연결하고, 가능하면 벽면 압력계와 열전대로 교차 검증한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p14-ch07-fig1-quant-workflow.png" width="1600" height="970" loading="lazy" decoding="async" alt="정량 슐리렌 도해. 왼쪽 위에는 왜 보통 슐리렌이 정성적인지와 네 가지 준비(기준 빼기, 감도 계수, 선형 구간, 경로 보정)가 있고, 오른쪽 위에는 꺾임 각에 따른 밝기의 S자 곡선과 회색 선형 구간, 아래에는 기준 영상에서 밀도 숫자까지의 6단계 순서도가 있다.">
+          <figcaption>그림 7-1. 정량 슐리렌 — ① 화면 밝기는 꺾임 각만의 함수가 아니다. ② 밝기가 꺾임에 비례하는 회색 선형 구간만 쓴다. ③ 기준 영상 → 감도 계수 → 선형 확인 → 시험 조건 기록 → 경로 보정 → 밀도로, 여섯 단계로 숫자가 된다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p14-ch07-fig2-calibration-lens.png" width="1600" height="780" loading="lazy" decoding="async" alt="보정 렌즈와 기준 쐐기 도해. 왼쪽에는 평행광이 보정 렌즈를 지나 초점에 모이며 중심에서 높이 h만큼 떨어진 빛이 꺾이는 모습, 오른쪽에는 기준 쐐기와 꺾임 각에 따른 화면 밝기 변화 직선 그래프가 있다.">
+          <figcaption>그림 7-2. 보정 렌즈와 기준 쐐기 — ① 초점거리 f를 아는 렌즈는 높이 h에 따라 h/f의 꺾임을 만든다(예: f 1 m, h 10 mm → 10 mrad). ② 기준 쐐기·거울 회전으로 영점과 부호를 확인하고, ③ 꺾임 각 대 밝기 변화의 직선 기울기에서 감도 계수를 얻는다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-1. 정량화 단계별 도구와 주의점</caption>
+            <thead>
+              <tr><th scope="col">단계</th><th scope="col">무엇을 하나</th><th scope="col">도구·방법</th><th scope="col">주의점</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">① 기준 빼기</th><td>배경 얼룩·불균일·먼지를 제거</td><td>wind-off 영상 3~10장 평균 → 차감·평탄 보정</td><td>시험 뒤에도 기준 영상을 한 장 더 — 열팽창·진동 보정</td></tr>
+              <tr><th scope="row">② 감도 계수</th><td>밝기 변화와 꺾임 각의 비</td><td>보정 렌즈(초점거리 f)를 시험부 자리에 눕히고 여러 높이에서 측정</td><td>절단율·노출·f수·광원 상 폭을 바꾸면 다시 잰다</td></tr>
+              <tr><th scope="row">③ 영점·방향</th><td>0 mrad의 밝기와 밝아지는 부호 확인</td><td>기준 영상 · 기준 쐐기 · 거울 회전(α 기울이면 2α 꺾임)</td><td>세로 칼날이면 가로 방향 기울기의 부호를 먼저 확인</td></tr>
+              <tr><th scope="row">④ 선형 확인</th><td>포화·암전 화소 제거</td><td>꺾임 대 밝기 곡선의 직선 구간 · 화소값 0/255 점검</td><td>강한 충격파는 절단율·노출로 선형 구간 안에 넣는다</td></tr>
+              <tr><th scope="row">⑤ 경로 보정</th><td>시선 적분에서 단면·3차원으로</td><td>2D는 창문 깊이로 나눔 · 축대칭은 아벨 변환 · 3D는 3D BOS</td><td>시험부 깊이 방향의 비균일(모델·경계층)도 기록</td></tr>
+              <tr><th scope="row">⑥ 밀도·온도·마하수</th><td>밀도 기울기에서 물리량으로</td><td>글래드스턴–데일 · 이상 기체·등엔트로피 관계 · 압력·온도 교차 검증</td><td>충격파 뒤는 비등엔트로피 — 관계식을 따로 쓴다</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>2. CFD 합성 슐리렌 — 계산이 만든 가짜 사진과 맞대기</h2>
+        <p>이제 반대 방향도 생각해 보자. 풍동 사진이 계산의 정답을 확인하듯, 계산 결과로 ‘사진처럼 보이는 그림’을 만들어 실제 슐리렌과 맞댈 수 있다. 이것이 <strong>합성 슐리렌</strong>(synthetic schlieren)이다.</p>
+        <p>방법은 간단하다. <strong>CFD</strong>(Computational Fluid Dynamics — 전산 유체 역학)로 얻은 밀도장에서 밀도 기울기를 계산하고, 빛이 시험부를 지나며 꺾이는 각을 시선을 따라 합친다. 그다음 실제 장치와 같은 칼날 방향·절단율·회색 구간을 흉내 내어 밝고 어둠으로 바꾼다.</p>
+        <p>그러면 압력계 숫자 몇 개가 아니라 <strong>공간 전체의 기울기 장</strong>을 한 장에서 맞댈 수 있다. 충격파의 각도와 굽힘, 팽창팬의 폭, 박리 거품의 크기, 충격파-경계층 상호작용의 위치가 한눈에 비교된다.</p>
+        <p>아래 그림은 마하 2 흐름 속 반각 18° 쐐기에 대해 이 과정을 직접 해 본 것이다. 경사 충격파 각도 49.8°, 충격파 뒤 밀도 1.91배, 쐐기 어깨의 팽창으로 거의 원래 값(약 0.99배)까지 내려가는 밀도장을 계산하고, 세로 칼날이 보는 가로 방향 밀도 기울기로 합성 슐리렌을 만들었다.</p>
+        <p>실제 펜실베이니아 주립대 풍동의 컬러 슐리렌 사진과 나란히 놓으면, 충격파의 각도와 굽힘, 어깨에서 퍼지는 부챗살 모양의 팽창팬, 뒤쪽 재압축 충격파의 위치가 맞는다. 색은 방향과 세기를 색으로 바꾼 컬러 필터의 몫이고, 합성 그림은 세로 칼날의 밝고 어둠이다.</p>
+        <p>이 비교가 CFD 검증의 한 줄기다. 4편 8장에서 다룬 검증 문제(초음속 노즐·흡입구·열전달)처럼, 슐리렌은 계산과 실험을 ‘공간의 지도’로 맞대는 강력한 눈이 된다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p14-ch07-fig3-synthetic-vs-real.png" width="1600" height="820" loading="lazy" decoding="async" alt="마하 2 흐름 속 반각 18도 쐐기의 세 패널 비교. 왼쪽은 이론으로 계산한 밀도장, 가운데는 밀도 기울기로 만든 합성 슐리렌, 오른쪽은 펜실베이니아 주립대 풍동의 컬러 슐리렌 실제 사진으로, 충격파 각도와 팽창팬이 서로 맞는다.">
+          <figcaption>그림 7-3. CFD 합성 슐리렌 vs 실제 슐리렌 — 마하 2, 반각 18° 쐐기. ① 계산한 밀도장 ② 세로 칼날 방향의 밀도 기울기로 만든 합성 슐리렌 ③ 펜실베이니아 주립대 풍동의 실제 컬러 슐리렌(오른쪽, Settles1 2015, CC BY-SA 4.0). 충격파 각도(약 50°)와 팽창팬, 재압축 충격파의 위치가 맞는다. 흐름은 왼쪽 → 오른쪽.</figcaption>
+        </figure>
+
+        <h2>3. 실제 적용 사례 ① — 초음속 풍동과 충격파 터널</h2>
+        <p>슐리렌의 고향은 초음속 풍동이다. 시험부 창문 너머로 보이지 않던 흐름이, 경사 충격파·활꼴 충격파·팽창팬·박리 거품·경계층으로 한 장에 펼쳐진다.</p>
+        <p>가장 고전적인 응용은 <strong>충격파-경계층 상호작용</strong>(SBLI — Shock Wave–Boundary Layer Interaction: 충격파가 벽면 경계층을 밀어 올려 박리·재부착·충격파 진동을 만드는 현상)이다. 압축랩 모서리나 충격파 반사 지점에서 경계층이 두꺼워지고, 충격파가 흔들리며, 가끔 박리 거품이 진동한다.</p>
+        <p>박리와 재부착을 잡으려면 가는 경계층과 약한 압축파를 함께 담아야 한다. 슐리렌의 칼날 방향과 절단율을 조정해 경계층(수평 구조)과 충격파(수직·경사 구조)를 동시에 보는 이유다.</p>
+        <p>항공기 모델 시험도 마찬가지다. 후퇴각이 다른 두 날개가 마하 1.2에서 만드는 충격파를 비교한 1948년 NACA(미국 항공자문위원회 National Advisory Committee for Aeronautics) 합성 섀도우그래프는, 후퇴익이 충격파를 날개 안쪽으로 눕혀 항력을 줄이는 원리를 그림으로 보여 주었다.</p>
+        <p>1965년 NASA 에임스가 1×3피트 초음속 풍동에서 F11F-1 타이거를 마하 1.4로 찍은 컬러 슐리렌은, 뱃머리·덮개·날개·꼬리 충격파가 온몸을 감싸는 모습을 색 띠로 담았다. 1962년 랭글리의 4×4피트 초음속 압력 풍동에서 찍은 X-15 소형 모델도 같은 시기의 대표 사진이다.</p>
+        <p>경계층 자체를 보는 데는 섀도우그래프도 좋다. 1952년 NACA가 마하 3에서 미사일 몸체 위 경계층을 찍은 섀도우그래프에는 층류(매끈)에서 천이(일렁임)를 지나 난류(거침)로 변하는 구간이 그대로 표시되어 있다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p14-ch07-fig6-f11f-tiger.jpg" width="1500" height="1000" loading="lazy" decoding="async" alt="1965년 NASA 에임스 1x3피트 초음속 풍동에서 마하 1.4의 F11F-1 타이거를 컬러 슐리렌으로 찍은 사진. 항공기가 왼쪽을 향하고 있고, 앞끝과 날개, 꼬리에서 뻗은 충격파가 빨강·노랑·파랑의 색 띠로 나타난다.">
+          <figcaption>
+            그림 7-4. 1×3피트 초음속 풍동의 F11F-1 타이거, 마하 1.4 컬러 슐리렌(1965년 2월 23일). 항공기가 왼쪽을 향하고, 뱃머리·덮개·날개·꼬리의 충격파가 색 띠로 뻗는다. 흐름은 왼쪽 → 오른쪽.
+            <span class="credit">사진: NASA Ames Research Center, 1965, <a href="https://commons.wikimedia.org/wiki/File:Schilieren_of_F11F-1_Tiger_at_Mach_1_(ARC-1965-A-34009-1).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p14-ch07-fig7-sweepback-models.jpg" width="1300" height="922" loading="lazy" decoding="async" alt="1948년 NACA의 합성 섀도우그래프 사진. 위쪽에 EFFECT OF SWEEPBACK ON SHOCK WAVES M=1.2라는 글씨가 있고, 아래 두 원형 패널에 직선 날개 모델과 후퇴 날개 모델 주위의 충격파가 검은 띠로 보인다.">
+          <figcaption>
+            그림 7-5.이 충격파에 미치는 영향(마하 1.2, 1948년 NACA) — 왼쪽 원형 패널은 직선 날개, 오른쪽은 후퇴 날개 모델이다. 후퇴익은 충격파를 뒤로 눕혀 날개 앞전에 걸리는 충격파를 약하게 한다. 사진은 두 섀도우그래프를 합성한 것.
+            <span class="credit">사진: NACA / NASA Ames Research Center, 1948, <a href="https://commons.wikimedia.org/wiki/File:ARC-1948-A-13146-8.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo" style="max-width:480px;margin-left:auto;margin-right:auto;">
+          <img src="assets/img/p14-ch07-fig8-x15-model.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="1962년 NASA 랭글리 4x4피트 초음속 압력 풍동에서 찍은 X-15 소형 모델의 슐리렌 사진. 원형 시야 안에 왼쪽을 향한 X-15 모델이 있고, 앞끝과 날개, 꼬리에서 뻗은 충격파가 밝고 어두운 선으로 그려진다.">
+          <figcaption>
+            그림 7-6. 4×4피트 초음속 압력 풍동의 X-15 소형 모델(1962년 3월 23일). 뱃머리에서 뻗은 충격파와 날개·꼬리 주변의 충격파가 원형 시야 가득 들어차 있다. 모델은 왼쪽을 향한다.
+            <span class="credit">사진: NASA, 1962, <a href="https://commons.wikimedia.org/wiki/File:X-15_Model_in_Supersonic_Tunnel_-_GPN-2000-001272.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p14-ch07-fig9-boundary-layer.jpg" width="1300" height="871" loading="lazy" decoding="async" alt="1952년 NACA가 마하 3에서 미사일 몸체 위 경계층을 찍은 섀도우그래프. 왼쪽의 뾰족한 미사일 몸체 위로 경계층이 자라며, LAMINAR, TRANSITION, TURBULENT라는 글씨가 각 구간을 표시한다.">
+          <figcaption>
+            그림 7-7. 미사일 몸체 위의 경계층 섀도우그래프(1952년 NACA). 앞쪽의 매끈한 층류(LAMINAR)가 중간의 천이(TRANSITION)를 지나 뒤쪽의 거친 난류(TURBULENT)로 변한다 — 경계층의 성격이 바뀌는 자리를 한 장에 보여 준다. 흐름은 왼쪽 → 오른쪽.
+            <span class="credit">사진: NACA / NASA Ames Research Center, 1952, <a href="https://commons.wikimedia.org/wiki/File:ARC-1952-A-17181B.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <h2>4. 실제 적용 사례 ② — 스크램제트·램제트 흡입구·격리부·연소실</h2>
+        <p>초음속 연소 엔진(스크램제트)은 공기를 압축하는 대신, 초음속 흐름의 충격파로 압력을 높인다. 그래서 슐리렌이 보는 충격파의 위치가 곧 엔진의 상태다.</p>
+        <p>흡입구에서는 몸체 압축랩과 카울 앞전에서 경사 충격파가 나오고, 카울 안쪽으로 들어간 충격파가 격리부(일정 단면적의 덕트) 벽에서 번갈아 반사하며 <strong>충격파 열차</strong>(슈도쇼크)를 만든다. 이 열차가 마하수와 압력을 낮춰 연소실에 알맞은 흐름을 넘긴다.</p>
+        <p>흡입구가 제대로 ‘시동’이 걸렸는지 아닌지는 충격파 모양이 바로 알려 준다. 아래 1955년 NASA 글렌의 마하 2 축대칭 콘 흡입구 사진은 왼쪽(언스타트)과 오른쪽(시작)을 나란히 보여 준다 — 시작된 쪽은 충격파가 카울 안에 들어가고, 언스타트는 뱃머리 앞에 활꼴 충격파가 크게 서 있다.</p>
+        <p>연소실에서는 캐비티(오목한 화염홀더) 안의 재순환 영역에 불꽃이 붙는다. 연료를 태워 열을 내보내면 마하수가 줄고, 열적 질식이 다가오면 충격파 열차가 격리부에서 앞으로 밀려 온다. 슐리렌은 그 이동을 실시간으로 보여 준다.</p>
+        <p>2024년 NASA 랭글리의 연구진은 버지니아 대학교 초음속 연소 시험설비의 이중모드 스크램제트 연소실을 <strong>SAFS</strong>(Self-Aligned Focusing Schlieren — 자가정렬 포커싱 슐리렌)로 110 kHz(초당 11만 프레임)에서 찍었다. 같은 순간의 <strong>OH-PLIF</strong>(OH Planar Laser-Induced Fluorescence — 수산기 라디칼 평면 레이저 유도 형광)와 나란히 비교해, 연료 분사·화염·충격파 열차가 캐비티 안팎을 드나드는 비정상을 잡았다.</p>
+        <p>아래의 GLL-AP는 러시아의 극초음속 비행 실험실에 쓰인 스크램제트 기체 모델이다. 실제 비행 시험에서도 지상 풍동에서도, 슐리렌은 ‘충격파 열차가 어디에 서 있는가’를 감시하는 계기 역할을 한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p14-ch07-fig4-scramjet.png" width="1600" height="820" loading="lazy" decoding="async" alt="스크램제트 단면 개념도. 왼쪽 흡입구의 몸체 압축랩과 카울 앞전에서 경사 충격파가 나오고, 격리부에서 충격파 열차가 벽 사이를 번갈아 반사하며, 연소실 바닥의 캐비티 화염홀더와 연료 분사, 열방출, 노즐 팽창으로 이어진다. 열을 더하면 충격파 열차가 앞으로 밀려온다는 화살표가 있다.">
+          <figcaption>그림 7-8. 슐리렌이 보여 주는 것 — ① 흡입구의 경사 충격파와 카울 앞전 충격파, ② 격리부의 반사 충격파 열차(슈도쇼크), ③ 캐비티 화염홀더 주변의 화염·열방출, ④ 노즐 팽창. 열방출이 세지면 충격파 열차가 앞으로 밀려 온다 — 흡입구 언스타트의 신호. 개념도, 흐름은 왼쪽 → 오른쪽.</figcaption>
+        </figure>
+
+        <figure class="photo" style="max-width:640px;margin-left:auto;margin-right:auto;">
+          <img src="assets/img/p14-ch07-fig10-inlet-mach2.jpg" width="761" height="486" loading="lazy" decoding="async" alt="마하 2 축대칭 콘 흡입구의 슐리렌 사진 두 장. 왼쪽은 언스타트로 뱃머리 앞에 활꼴 충격파가 크게 서 있고, 오른쪽은 시작된 흐름으로 충격파가 카울 안에 들어가 있다.">
+          <figcaption>
+            그림 7-9. 마하 2 축대칭 콘 흡입구의 언스타트(왼쪽)와 시작(오른쪽) — 1955년 NASA 글렌(NACA 루이스). 언스타트에서는 활꼴 충격파가 뱃머리 앞에 크게 서고, 시작되면 충격파가 카울 안으로 들어간다. 흐름은 왼쪽 → 오른쪽.
+            <span class="credit">사진: NASA Glenn Research Center (NACA Lewis), 1955, <a href="https://commons.wikimedia.org/wiki/File:Inlet_shock_waves_at_Mach_2.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p14-ch07-fig11-gll-scramjet.jpg" width="1300" height="674" loading="lazy" decoding="async" alt="2009년 모스크바 에어쇼 MAKS에 전시된 러시아 GLL-AP 스크램제트 기체 모델 사진. 길쭉한 회색 몸체 앞쪽에 흡입구와 램프가 있고 전시장 사람들이 뒤에 서 있다.">
+          <figcaption>
+            그림 7-10. 러시아 극초음속 비행 실험실 GLL-AP(ГЛЛ-АП)의 스크램제트 기체 모델(MAKS-2009 전시). 흡입구·격리부·연소실·노즐이 한 몸체에 이어진 배치를 볼 수 있다.
+            <span class="credit">사진: Allocer, 2009, <a href="https://commons.wikimedia.org/wiki/File:GLL_scramjet_maks2009.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <h2>5. 실제 적용 사례 ③ — 로켓 플룸과 노즐</h2>
+        <p>로켓도 슐리렌의 단골손님이다. 노즐 출구를 나온 초음속 배기가 바깥 공기와 압력을 맞추며 팽창·압축을 반복하는 모습 — 마하 다이아몬드가 그 그림이다.</p>
+        <p>노즐 출구 압력이 바깥(배압)보다 높으면 <strong>부족팽창</strong>이다. 출구에서 팽창팬이 퍼지며 플룸이 부풀고, 바깥쪽 경계에서 반사된 경사 충격파가 축으로 모였다가 다시 벽 쪽으로 반사되며 마름모 무늬를 만든다.</p>
+        <p>반대로 출구 압력이 배압보다 낮으면 <strong>과팽창</strong>이다. 바깥 공기가 플룸을 눌러 주어 경사 충격파가 출구 앞끝에서 안쪽으로 꺾이고, 플룸이 잘록해진다. 딱 맞는 <strong>적정팽창</strong>에서는 충격파 없이 평행한 플룸이 나간다.</p>
+        <p>지상 시험은 배압이 대기압이라 과팽창이 흔하고, 고공·진공에서는 부족팽창이 된다. 같은 엔진도 고도에 따라 플룸의 얼굴이 바뀐다 — 그래서 로켓 플룸 슐리렌은 노즐 설계와 고공 성능 예측의 거울이 된다.</p>
+        <p>1955~56년 NASA가 찍은 X-2 로켓 비행기의 사진에는 두 챔버 로켓 엔진(XLR-25) 배기에서 나온 한 쌍의 마하 다이아몬드가 선명하다. NASA가 J58 엔진(SR-71의 터보-램제트)을 지상에서 애프터버너와 함께 연소시킨 사진에도 배기 안의 밝은 마름모가 찍혔다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p14-ch07-fig5-nozzle-diamonds.png" width="1600" height="760" loading="lazy" decoding="async" alt="로켓 노즐의 세 가지 압력 맞춤을 그린 개념도. 왼쪽은 과팽창으로 플룸이 좁아지고 경사 충격파가 모이며, 가운데는 적정팽창으로 평행한 플룸, 오른쪽은 부족팽창으로 팽창팬과 경사 충격파가 번갈아 반사되어 마하 다이아몬드가 생긴다.">
+          <figcaption>그림 7-11. 로켓 노즐의 과팽창·적정팽창·부족팽창 — ① 과팽창(배압이 더 높다): 경사 충격파가 모여 플룸이 좁아진다. ② 적정팽창: 충격파 없는 평행 플룸. ③ 부족팽창(배압이 더 낮다): 팽창팬과 경사 충격파가 번갈아 반사되며 마하 다이아몬드를 만든다. 개념도, 흐름은 왼쪽 → 오른쪽.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p14-ch07-fig12-x2-diamonds.jpg" width="1400" height="1095" loading="lazy" decoding="async" alt="1955~56년 NASA의 X-2 로켓 비행기 비행 사진. 왼쪽을 향해 날고 있는 X-2 꼬리 뒤로 한 쌍의 밝은 마하 다이아몬드가 줄지어 이어진다.">
+          <figcaption>
+            그림 7-12. X-2 로켓 비행기(46-674)의 꼬리 뒤로 이어지는 한 쌍의 마하 다이아몬드(1955~56년, NASA). 커티스-라이트 XLR-25 로켓 엔진의 초음속 배기가 대기와 압력을 맞추며 팽창·압축을 반복한다. 비행기는 왼쪽을 향하고, 상대 흐름은 왼쪽 → 오른쪽.
+            <span class="credit">사진: NASA, 1955~1956, <a href="https://commons.wikimedia.org/wiki/File:X-2_in_flight.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p14-ch07-fig13-j58-afterburner.jpg" width="1200" height="969" loading="lazy" decoding="async" alt="지상 시험대에 고정된 프랫 앤 휘트니 J58 엔진이 애프터버너를 켜고 연소하는 사진. 어두운 배경에서 오른쪽으로 길게 뻗은 배기에 밝은 마하 다이아몬드가 여러 개 보인다.">
+          <figcaption>
+            그림 7-13. 지상 시험대의 프랫 앤 휘트니 J58 엔진(애프터버너 전개, NASA). 배기 안의 밝은 마름모가 마하 다이아몬드 — SR-71의 터보-램제트 엔진도 같은 원리로 플룸을 만든다.
+            <span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:J58_AfterburnerT.jpeg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <h2>6. 실제 적용 사례 ④ — 화염·연소·열전달, 그리고 생활과 의학</h2>
+        <p>슐리렌은 뜨거운 공기라면 무엇이든 본다. 촛불 위로 오르는 공기도, 인두 끝의 열기둥도, 사람이 내쉰 숨도 모두 밀도가 주변과 다르다.</p>
+        <p>아래의 촛불 열기둥 사진은 지름 1 m의 슐리렌 거울로 찍은 것이다. 불꽃 바로 위는 매끈한 <strong>층류</strong> 기둥이고, 위쪽 1/3에서 갑자기 물결치며 <strong>난류</strong>로 변한다 — 부력으로 오르는 기둥이 불안정을 만나는 천이 구간을 그대로 보여 준다.</p>
+        <p>연소 연구에서는 화염면의 주름, 연료와 공기의 혼합층, 압력파가 퍼지는 모습을 슐리렌으로 본다. 열전달 연구에서는 뜨거운 벽 위의 자연 대류와 경계층을 얇은 단면(포커싱 슐리렌)으로 찍는다.</p>
+        <p>생활과 의학 쪽에서도 최근 활약이 크다. 2011년 홍콩 공과대학의 탕(Tang) 연구진은 커다란 슐리렌 거울 앞에 사람을 세우고 기침·재채기·호흡·웃음·말할 때의 기류를 실시간으로 찍었다. 기침 한 번에 내뿜는 공기 덩어리(퍼프)가 얼마나 멀리, 어떤 모양으로 퍼지는지가 보인다.</p>
+        <p>두 사람이 마주 보고 이야기하면 서로의 호흡 기류가 거울 앞에서 어떻게 겹치는지도 찍히고, 마스크를 썼을 때 기류가 가장자리로 새는지도 볼 수 있다. 비말 감염 관리와 환기 설계에 ‘눈으로 보는 근거’를 준 사례다.</p>
+        <p>이처럼 슐리렌은 거대한 풍동에서도, 의료용 체크무늬 간판 하나 없이도 같은 원리로 작동한다 — 보이지 않는 공기를, 밀도가 조금 다르다는 이유 하나로 사진 속에 꺼내는 것이다.</p>
+
+        <figure class="photo" style="max-width:420px;margin-left:auto;margin-right:auto;">
+          <img src="assets/img/p14-ch07-fig14-candle-plume.jpg" width="1100" height="1417" loading="lazy" decoding="async" alt="고요한 공기 중 촛불에서 오르는 열기둥을 컬러 슐리렌으로 찍은 사진. 아래쪽 촛불 끝에서 올라간 공기 기둥이 매끈하다가 위쪽 1/3에서 소용돌이 모양으로 무너지며 난류로 변한다.">
+          <figcaption>
+            그림 7-14. 고요한 공기 중 촛불 열기둥의 컬러 슐리렌(지름 1 m 거울, 게리 세틀스). 아래쪽은 매끈한 층류 기둥이고, 위쪽 1/3에서 난류로 천이한다. 열기둥은 부력으로 아래 → 위로 오른다(사진).
+            <span class="credit">사진: Gary Settles, 2009, <a href="https://commons.wikimedia.org/wiki/File:Laminar-turbulent_transition.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p14-ch07-fig15-cough-person.jpg" width="1200" height="801" loading="lazy" decoding="async" alt="슐리렌 거울 앞에 선 사람의 옆모습 실루엣과 그 앞으로 퍼지는 기침 기류 사진. 흰 바탕의 거울 면 위에 사람의 머리 실루엣이 오른쪽에 있고, 그 앞에 흐린 기류 덩어리가 보인다.">
+          <figcaption>
+            그림 7-15. 슐리렌 거울 앞에서 내쉰 사람의 기류(2011년, 홍콩 공과대학 Tang 등). 사람은 오른쪽에 서서 왼쪽으로 내쉬었고, 머리 앞의 흐린 덩어리가 기침·호흡의 공기 퍼프다. 실시간 영상 한 장면.
+            <span class="credit">사진: Tang JW et al., <em>PLoS ONE</em> 6(6): e21392 (2011), <a href="https://commons.wikimedia.org/wiki/File:Typical_position_of_a_single_subject_in_front_of_the_schlieren_mirror._Figure_3_Journal.pone.0021392.g003(1).png" rel="noopener">Wikimedia Commons</a>, CC BY 4.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p14-ch07-fig16-two-subjects.jpg" width="1200" height="812" loading="lazy" decoding="async" alt="슐리렌 거울 앞에서 두 사람이 마주 보고 서로의 호흡 기류를 주고받는 사진. 양쪽 실루엣 사이 하얀 거울 면 위에 두 기류가 만나 섞이는 모습이 보인다.">
+          <figcaption>
+            그림 7-16. 거울 앞에서 마주 보고 이야기하는 두 사람의 호흡 기류(2011년, Tang 등). 서로 내뱉은 공기가 가운데에서 만나 섞인다 — 말하기·기침이 만드는 기류를 눈으로 보면 환기와 거리 두기의 근거가 된다.
+            <span class="credit">사진: Tang JW et al., <em>PLoS ONE</em> 6(6): e21392 (2011), <a href="https://commons.wikimedia.org/wiki/File:Two_subjects_in_position_in_front_of_the_schlieren_mirror._Figure_4,_Journal.pone.0021392.g004.png" rel="noopener">Wikimedia Commons</a>, CC BY 4.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <h2>7. 14편 전체 핵심 체크리스트</h2>
+        <p>프롤로그부터 7장까지, 14편이 남긴 것을 한 표에 모았다. 장마다의 핵심 한 줄과, 현장에서 다시 꺼내 볼 장을 적었다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-2. 14편 전체 핵심 체크리스트 — 프롤로그부터 7장까지</caption>
+            <thead>
+              <tr><th scope="col">글</th><th scope="col">핵심 한 줄</th><th scope="col">현장에서 기억할 것</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">프롤로그</th><td>압축된 공기는 빛을 더 꺾는다 — 그 작은 꺾임을 초점의 칼날로 밝고 어둠으로 바꾼다</td><td>흐름을 건드리지 않고, 한 장에 전부 담고, 순간을 얼린다</td></tr>
+              <tr><th scope="row">1장</th><td>굴절률은 밀도에 비례한다(글래드스턴–데일) — 온도·조성·충격파가 밀도를 바꾼다</td><td>밀도 차이 → 꺾임 각 → 명암의 순서로 생각한다</td></tr>
+              <tr><th scope="row">2장</th><td>간섭계는 높이, 슐리렌은 경사, 섀도우그래프는 굽음 — 같은 밀도장, 다른 그림</td><td>칼날 방향이 ‘어느 기울기’를 볼지 정한다</td></tr>
+              <tr><th scope="row">3장</th><td>Z자형 두 거울은 코마를 상쇄하고 긴 평행광 구간을 만든다</td><td>두 거울은 반대쪽 같은 오프축 각(5~10°)</td></tr>
+              <tr><th scope="row">4장</th><td>절단율 50%가 기본, 회절이 감도의 끝 — 색 필터는 방향을 색으로, 격자는 얇은 단면을</td><td>절단율·광원 상 폭·칼날 방향 세 손잡이</td></tr>
+              <tr><th scope="row">5장</th><td>BOS는 점무늬 배경의 밀림으로 밀도 기울기를 읽는다 — 거울·칼날이 없다</td><td>Z_D/Z_B·점 크기 2~5 px·기준 영상·상호상관 창</td></tr>
+              <tr><th scope="row">6장</th><td>빛이 순간을 얼리고, 카메라가 프레임을 담고, 정렬이 상을 만든다</td><td>노출 1~2화소 이하 · 정렬 8단계 · 증상에서 원인을 거꾸로</td></tr>
+              <tr><th scope="row">7장</th><td>기준 빼기·감도 계수·선형 구간·경로 보정이면 그림이 숫자가 된다</td><td>보정 렌즈로 감도, CFD 합성 슐리렌으로 검증</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <div class="callout">
+          <strong>현장 10계명 — 슐리렌 앞에 설 때</strong>
+          <br>① 광축 높이 1 mm — 거울·시험부·핀홀을 한 높이에.
+          <br>② 핀홀은 초점보다 1~2 cm 안, 상은 가장 작게.
+          <br>③ 두 거울은 반대쪽 같은 각 — 오프축 각 10° 아래.
+          <br>④ 칼날은 초점면에, 절단율은 50% 중간 회색에서 시작.
+          <br>⑤ 시험부 중앙에 초점 — 창문에 맞추지 않는다.
+          <br>⑥ 노출은 흐름이 1~2화소를 넘지 않게, 글로벌 셔터.
+          <br>⑦ 기준 영상(wind-off)은 시험 전 3~10장, 시험 뒤 한 장 더.
+          <br>⑧ 포화(255)·암전(0) 화소는 버리고 회색 구간만 숫자로.
+          <br>⑨ 감도는 보정 렌즈로 재고, 절단율·노출을 바꾸면 다시 잰다.
+          <br>⑩ 화면이 이상하면 무언가 더하기 전에 증상부터 읽는다.
+        </div>
+
+        <div class="callout">
+          <strong>집에서 해 보기 · 촛불 사진을 ‘합성 슐리렌’으로 바꿔 보기</strong>
+          <br>① <strong>찍기</strong> — 어두운 방에서 촛불을 켜고, 흰 벽을 배경으로 스마트폰을 고정해 사진 두 장을 찍습니다(불을 끈 기준 사진, 켠 사진). 가능하면 색 필터 없이 흑백으로.
+          <br>② <strong>빼고 기울기 구하기</strong> — 무료 이미지 도구(예: ImageJ·Python·스프레드시트)로 두 사진의 밝기 차를 구하고, 가로 방향과 세로 방향의 변화율(기울기)을 계산합니다. 세로 방향 기울기를 밝고 어둠으로 그리면 촛불 위로 오르는 공기 기둥이 슐리렌 사진처럼 나타납니다.
+          <br>③ <strong>실제와 비교</strong> — 그림 7-14의 실제 촛불 슐리렌과 나란히 놓고, 층류 기둥과 난류 천이의 위치가 맞는지 보세요. 이 한 번의 연습이 ‘기준 빼기 → 기울기 → 명암’이라는 정량 슐리렌의 전체 흐름입니다.
+        </div>
+
+        <h2>8. 다음 시리즈 예고 — 15편 TDLAS</h2>
+        <p>14편은 ‘밀도 기울기’를 빛으로 읽는 기술을 다섯 글에 담았다. 슐리렌은 흐름의 모양과 충격파·팽창파·화염의 얼굴을 보여 주지만, 기체가 무엇으로 되어 있는지, 얼마나 뜨거운지, 어떤 분자가 몇 개 있는지는 직접 알려 주지 않는다.</p>
+        <p>다음 <strong>15편</strong>은 그 질문을 붙잡는다. <strong>TDLAS</strong>(Tunable Diode Laser Absorption Spectroscopy — 파장 가변 다이오드 레이저 흡수 분광: 좁은 파장폭의 레이저로 분자가 먹는 빛의 색을 훑어 농도·압력·온도·유속을 읽는다)를 중심으로, 흡수선의 모양과 세기 비에서 온도와 농도를 뽑는 이야기다.</p>
+        <p>기다리는 동안 지금 읽을 수 있는 글이 있다. <a href="p3-ch07.html">3편 7장 「레이저 분광과 순간 팽창 계측 — TDLAS·LITA·LIBS」</a>에서 TDLAS·LITA·LIBS·라만 분광을, <a href="sup1-ch04.html">별책 1 4장 5절</a>에서 창문 재질·기준 셀·레이저 안전 같은 현장 세팅을, <a href="appendix.html">부록 1</a>에서 비어–람베르트 관계를 먼저 만날 수 있다.</p>
+        <p>14편을 읽어 주셔서 고맙습니다. 보이지 않는 바람을 사진으로 꺼내는 이 이야기가, 다음에는 빛으로 분자를 읽는 이야기로 이어집니다.</p>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://link.springer.com/book/10.1007/978-3-642-56640-0" rel="noopener">G. S. Settles, <em>Schlieren and Shadowgraph Techniques</em> (Springer, 2001)</a> · <a href="https://doi.org/10.1088/1361-6501/aa5748" rel="noopener">G. S. Settles &amp; M. J. Hargather, A review of recent developments in schlieren and shadowgraph techniques, <em>Meas. Sci. Technol.</em> 28 (2017)</a> · <a href="https://ntrs.nasa.gov/citations/20240008140" rel="noopener">B. F. Bathel et al., Self-Aligned Focusing Schlieren and OH Planar Laser-Induced Fluorescence Flow Visualization in a Dual-Mode Scramjet (NASA, 2024)</a> · <a href="https://doi.org/10.1371/journal.pone.0021392" rel="noopener">J. W. Tang et al., Qualitative Real-Time Schlieren and Shadowgraph Imaging of Human Exhaled Airflows, <em>PLoS ONE</em> 6(6): e21392 (2011)</a> · <a href="https://commons.wikimedia.org/wiki/File:2D-wedge-oblique-shock-expansion-Mach_2-Penn-State-Gas-Dynamics-Lab.jpg" rel="noopener">Settles1 — 2D wedge oblique shock expansion, Mach 2 (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Schilieren_of_F11F-1_Tiger_at_Mach_1_(ARC-1965-A-34009-1).jpg" rel="noopener">NASA Ames — F11F-1 Tiger color schlieren (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:ARC-1948-A-13146-8.jpg" rel="noopener">NACA — Effect of sweepback on shock waves, M 1.2 (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:X-15_Model_in_Supersonic_Tunnel_-_GPN-2000-001272.jpg" rel="noopener">NASA — X-15 model in supersonic tunnel (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:ARC-1952-A-17181B.jpg" rel="noopener">NACA — Boundary layer on missile body at M 3 (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Inlet_shock_waves_at_Mach_2.jpg" rel="noopener">NASA Glenn — Inlet shock waves at Mach 2 (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:GLL_scramjet_maks2009.jpg" rel="noopener">Allocer — GLL scramjet at MAKS 2009 (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:X-2_in_flight.jpg" rel="noopener">NASA — X-2 in flight (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:J58_AfterburnerT.jpeg" rel="noopener">NASA — J58 afterburner (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Laminar-turbulent_transition.jpg" rel="noopener">Gary Settles — Candle plume laminar-turbulent transition (Wikimedia Commons)</a> · <a href="sup2-ch08.html">4편 8장. 컴퓨터 안의 풍동 — CFD와 세 가지 검증 문제</a> · <a href="p3-ch07.html">3편 7장. 레이저 분광과 순간 팽창 계측 — TDLAS·LITA·LIBS</a> · <a href="p14-prologue.html">14편 프롤로그</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p14-ch06.html">
+          <span class="k">이전 글</span>
+          <span class="t">14편 6장. 광원·고속 카메라·현장 정렬 및 트러블슈팅</span>
+        </a>
+        <a class="next" href="index.html#p14-outline">
+          <span class="k">14편 완결 · 다음은 15편 TDLAS</span>
+          <span class="t">14편 전체 목차로 (8 / 8 발행 · 14편 완결)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>14편 5장. BOS(배경 지향 슐리렌)와 3D 단층 촬영 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="거울·렌즈·칼날 없이 점무늬 배경과 카메라 한 대, 디지털 상호상관만으로 밀도 기울기를 읽는 BOS(배경 지향 슐리렌)의 원리와 배경 설계, 컬러·자연 배경 CBOS·N-BOS, NASA AirBOS의 T-38 초음속 충격파 촬영 사진, 여러 시선을 모아 3차원 밀도장을 되살리는 3D BOS 단층 촬영(아벨 변환·ART·MART), 그리고 거울 슐리렌과 BOS의 정밀 비교.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p14-ch05.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="14편 5장. BOS(배경 지향 슐리렌)와 3D 단층 촬영">
+<meta property="og:description" content="거울도 칼날도 없이 점무늬 배경 하나로 하늘의 T-38 충격파까지 — BOS와 3D BOS 단층 촬영, 그리고 거울 슐리렌과의 정밀 비교.">
+<meta property="og:url" content="https://sangwookjin.github.io/p14-ch05.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p14-ch05-fig1-bos-principle.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="14편 · 슐리렌 — 보이지 않는 바람을 찍는 기술">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "14편 5장. BOS(배경 지향 슐리렌)와 3D 단층 촬영",
+  "description": "거울도 칼날도 없이 점무늬 배경 하나로 하늘의 T-38 충격파까지 — BOS와 3D BOS 단층 촬영, 그리고 거울 슐리렌과의 정밀 비교.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p14-ch05.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p14-ch05.html",
+  "image": "https://sangwookjin.github.io/assets/img/p14-ch05-fig1-bos-principle.png",
+  "articleSection": "14편 · 슐리렌 — 보이지 않는 바람을 찍는 기술",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p14-outline">14편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">14편 · 슐리렌(Schlieren) — 보이지 않는 바람을 찍는 기술 · 5장</p>
+        <span class="chip">14편 · 5장</span>
+        <h1>BOS(배경 지향 슐리렌)와 3D 단층 촬영</h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 15분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">거울도, 렌즈도, 칼날도 없다. 시험부 뒤에 점무늬를 세우고 카메라로 두 장을 찍어 겹쳐 보면 — 공기를 지나며 꺾인 빛이 점을 밀어낸 변위장이 나온다. 2부의 첫 장은 이 ‘배경 지향 슐리렌’이 실험실을 넘어 하늘을 나는 T-38의 충격파까지 찍은 이야기, 그리고 여러 시선을 모아 3차원 밀도장을 되살리는 단층 촬영으로 이어진다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 거울 없는 슐리렌 — 점무늬 배경 하나로</h2>
+        <p>2015년 2월, 캘리포니아 모하비 사막 상공. 비치크래프트 B-200 경비행기의 배 밑에 고속 카메라를 매단 항공기가 T-38C(노스롭 T-38 탤런 Northrop T-38 Talon — 미국 공군의 초음속 제트 훈련기)의 바로 위를 따라간다. T-38이 마하 1을 넘어 지나가는 순간, 카메라에 담긴 사막 바닥의 무늬가 흐물흐물 밀려난다.</p>
+        <p>그 흔들림을 컴퓨터로 처리하면 — T-38의 뱃머리와 동체, 날개, 꼬리에서 뻗은 충격파가 선명한 곡선 지도로 나타난다. 풍동 밖, 진짜 하늘을 나는 항공기의 밀도 기울기를, 거울도 칼날도 없이 찍은 것이다.</p>
+        <p>이 방법이 <strong>BOS</strong>(Background-Oriented Schlieren — 배경 지향 슐리렌: Background 배경, Oriented 지향된, Schlieren 슐리렌)다. 1장에서 배운 「압축된 공기는 빛을 조금 꺾는다」를, 거울로 평행광을 만들지 않고 <strong>배경 무늬의 이동</strong>으로 읽는 것이다.</p>
+        <p>원리는 세 줄로 끝난다. 첫째, 시험부 뒤에 점을 무작위로 뿌린 배경판을 세운다. 둘째, 유동이 없을 때와 있을 때 각각 찍는다. 셋째, 배경 점들이 어느 방향으로 얼마나 밀려났는지 계산하면 그 변위장이 시선을 따라 합쳐진 밀도 기울기가 된다.</p>
+        <p>점을 짝지어 이동량을 찾는 계산은 <strong>상호상관</strong>(cross-correlation)이다. 기준 영상과 유동 영상에서 같은 위치의 작은 창(16~64 px)을 떼어 내고, 한쪽을 몇 화소씩 밀어 보며 가장 잘 겹치는 이동량을 찾는다. 봉우리 위치를 소수점 이하까지 보간하므로 1/10화소 수준의 이동도 읽는다.</p>
+        <p>이 알고리즘은 <strong>PIV</strong>(Particle Image Velocimetry — 입자 영상 유속계: 흐름 속 입자 사진 두 장을 같은 방식으로 짝지어 속도를 잰다)와 <strong>DIC</strong>(Digital Image Correlation — 디지털 이미지 상관: 재료 표면에 뿌린 무늬가 변형하며 움직인 거리를 잰다)가 쓰는 것과 사실상 같은 것이다. BOS에서는 배경의 점 하나하나가 ‘측정 입자’가 된다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p14-ch05-fig1-bos-principle.png" width="1600" height="1000" loading="lazy" decoding="async" alt="BOS의 원리 도해. 왼쪽 배경 점무늬판에서 오른쪽 카메라로 가는 빛이 가운데 시험부의 밀도 기울기에서 아래로 꺾이고, 카메라에는 점이 아래로 밀려 보인다. 아래 왼쪽에는 기준 영상과 유동 영상, 변위 벡터장 세 패널이 있고, 아래 오른쪽에는 이동량에 따른 상호상관 봉우리 그래프가 있다.">
+          <figcaption>그림 5-1. BOS의 원리 — 배경 점무늬가 밀려난 거리로 밀도 기울기를 읽는다. 배경(왼쪽)에서 나온 빛이 시험부의 밀도 기울기를 지나며 꺾이면, 카메라에는 점이 꺾임 방향으로 밀려 보인다(가운데 붉은 빛줄기). 기준 영상과 유동 영상을 창 단위로 상호상관해 변위 벡터장을 얻는다(아래). 흐름과 빛은 모두 왼쪽 → 오른쪽.</figcaption>
+        </figure>
+
+        <h2>2. 배치 기하 — 거리 비 Z_D/Z_B와 초점의 저울</h2>
+        <p>BOS의 감도는 카메라 성능보다 <strong>배치</strong>가 정한다. 빛이 밀도 기울기를 지나며 꺾인 각을 ε이라 하면, 배경 위에서 점이 밀려난 거리는 그 꺾임 각에 ‘시험부에서 배경까지의 거리’를 곱한 만큼 커진다.</p>
+        <p>그 배경이 카메라 화면에 맺히는 비율은 렌즈 초점거리를 ‘카메라에서 배경까지의 거리’로 나눈 값이다. 그래서 화면에서 보이는 화소 이동량은 <strong>Z_D/Z_B</strong>에 비례한다 — 여기서 <strong>Z_D</strong>는 시험부(밀도 요동)에서 배경까지의 거리, <strong>Z_B</strong>는 카메라에서 배경까지의 거리다.</p>
+        <p>Z_D를 키우면(배경을 시험부 뒤로 멀리) 점이 더 많이 밀려 보여 감도가 오른다. 그런데 배경의 점과 시험부의 흐름을 함께 선명하게 담아야 하므로, 조리개를 조여(작은 구멍) 초점 깊이를 깊게 해야 한다. 초점은 <strong>배경</strong>에 맞춘다 — 이동량을 재는 대상이 점이기 때문이다.</p>
+        <p>깊은 초점은 빛과 맞바꿈이다. 조리개를 조이면 들어오는 빛이 줄어 노출이 길어지거나 배경 조명이 세져야 한다. 실험실에서는 <strong>유리알 반사판</strong>(retroreflective sheet — 들어온 빛을 거의 되돌려 보내는 시트)에 점을 인쇄해 밝기를 벌충한다.</p>
+        <p>점의 크기는 화면에서 2~5화소가 기본이다. 너무 작으면(1~2화소) 회색으로 뭉개져 특징이 사라지고, 너무 크면(10화소 이상) 점의 수가 줄어 상호상관이 헛봉우리를 만든다. 점이 배경 면적의 30~50%를 덮을 때 대비와 정보량이 균형을 이룬다.</p>
+        <p>배치는 규칙적이지 않게 <strong>무작위</strong>로 뿌린다. 규칙 격자는 창을 조금만 밀어도 다른 점이 제자리에 맞아떨어져 엉뚱한 봉우리가 많이 생긴다. 또 최대 변위가 점 간격의 1/4을 넘지 않도록 간격을 정한다 — 그보다 크게 밀리면 창 안의 점이 옆 점으로 옮겨 가 짝을 잃는다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p14-ch05-fig2-pattern-design.png" width="1600" height="920" loading="lazy" decoding="async" alt="BOS 배경과 배치 설계 도해. 왼쪽에는 점 크기 1~2화소, 2~5화소, 10화소 이상의 세 패널이 있고, 오른쪽에는 Z_D가 짧을 때와 길 때의 변위 차이를 그린 두 배치, 아래에는 점 간격과 최대 변위, 그리고 설계 체크리스트가 있다.">
+          <figcaption>그림 5-2. 배경과 배치 설계 — 점 크기(2~5 px)·점 간격(최대 변위가 1/4 이하)·거리 비 Z_D/Z_B·조리개와 초점·기준 영상이 다섯 손잡이다. Z_D를 키우면 점이 더 밀려 보이지만 초점 깊이와 빛이 따라줘야 한다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. BOS 배경·배치 설계 트레이드오프</caption>
+            <thead>
+              <tr><th scope="col">손잡이</th><th scope="col">올리면</th><th scope="col">내리면</th><th scope="col">권장·주의</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">점 지름 (화면 기준)</th><td>특징이 또렷하지만 점 수가 줄어드는 방향</td><td>점 수는 많지만 회색으로 뭉갬</td><td>2~5 px — 작으면 변위를 못 읽고 크면 상관이 헛짝</td></tr>
+              <tr><th scope="row">점 간격 (밀도)</th><td>큰 변위까지 견디지만 상관 봉우리가 약함</td><td>작은 변위에 강하지만 짝짓기 실패 위험</td><td>최대 변위가 간격의 1/4 이하 — 충격파가 강할수록 촘촘히</td></tr>
+              <tr><th scope="row">무늬 종류</th><td>컬러(CBOS): 채널별 상호상관으로 정밀도↑</td><td>자연 배경(N-BOS): 야외 큰 규모, 통제가 어려움</td><td>실내는 흑백 점무늬가 기본, 정밀도가 필요하면 컬러</td></tr>
+              <tr><th scope="row">거리 Z_D (시험부~배경)</th><td>변위↑ 감도↑, 그러나 초점 깊이 부담↑</td><td>선명하지만 감도↓</td><td>배경과 시험부가 함께 초점 깊이 안에 드는 가장 먼 거리</td></tr>
+              <tr><th scope="row">거리 Z_B (카메라~배경)</th><td>화면 배율↓ (같은 화각에 더 넓은 시야)</td><td>배율↑, 감도↑, 시야↓</td><td>Z_D/Z_B가 감도를 정한다 — 시야와 맞바꿈</td></tr>
+              <tr><th scope="row">조리개 · 초점</th><td>조리개를 조이면(작은 구경) 초점 깊이↑, 빛↓</td><td>조리개를 열면 밝지만 초점 깊이↓</td><td>초점은 배경에 — 시험부 점이 번지면 변위가 흔들린다</td></tr>
+              <tr><th scope="row">기준 영상</th><td>여러 장 평균 → 잡음↓, 전체 이동 보정↑</td><td>한 장만 쓰면 열팽창·진동 오차가 그대로 남음</td><td>유동 없이 3~10장, 시험 뒤에도 한 장 더</td></tr>
+              <tr><th scope="row">노출 · 조명</th><td>짧은 노출로 흐름을 얼리지만 빛이 부족해짐</td><td>긴 노출은 밝지만 빠른 흐름이 번짐</td><td>배경을 고르게 비추고 창문 반사·난반사를 막는다</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>3. 배경의 네 얼굴 — BOS · CBOS · N-BOS · AirBOS</h2>
+        <p>배경을 무엇으로 삼느냐에 따라 BOS는 실험실을 벗어난다. 실내에서는 인쇄한 점무늬를 쓰지만, 정밀도를 높이려고 색을 쓰거나(CBOS), 밖에서는 나무와 밭을 배경으로 삼거나(N-BOS), 아예 하늘을 나는 항공기 아래에 카메라를 매단다(AirBOS).</p>
+        <p><strong>CBOS</strong>(Colored Background-Oriented Schlieren — 컬러 배경 지향 슐리렌)는 흑백 점 대신 빨강·초록·파랑 원색 점을 무작위로 섞어 깐다. 카메라 센서는 원색을 따로 읽으므로, 한 장의 사진에서 채널과 색 조합을 나눠 여덟 가지 점무늬를 뽑아 각각 상호상관한 뒤 평균낸다. 여러 무늬를 겹쳐 읽는 셈이라 같은 이동량(예: 5화소)에서 오차가 흑백의 1/8 수준으로 줄어든다는 보고가 있다.</p>
+        <p>CBOS의 또 다른 장점은 강한 밀도 기울기에서 번진 점을 읽는 법이다. 충격파 근처에서는 점의 상이 한쪽으로 늘어나 비틀린다(비점수차). 이때 세로 점무늬와 가로로 어긋나게 놓은 다른 색 점무늬를 짝지어, 가로 변위와 세로 변위를 따로 찾아낸다.</p>
+        <p><strong>N-BOS</strong>(Natural Background-Oriented Schlieren — 자연 배경 지향 슐리렌)는 자연에 있는 무늬를 배경으로 쓴다. 펜실베이니아 주립대의 하가더와 세틀스는 햇볕 든 옥수수밭과 나무 숲을 배경으로 폭발 충격파, 소총 발사, 가스 누출, 자동차 엔진 열기둥을 찍었다. 조건은 인쇄 점무늬와 같다 — 가늘고, 무작위하며, 대비가 있어야 한다.</p>
+        <p>가장 넓은 무대는 공중이다. 미국 항공우주국 NASA 암스트롱 비행연구센터의 <strong>AirBOS</strong>(Air-to-Air Background-Oriented Schlieren — 공중 대 공중 배경 지향 슐리렌)는 비치크래프트 B-200의 배 밑에 고속 카메라를 달고, 그 아래를 지나는 T-38의 무늬를 사막 지면에 비추어 찍는다.</p>
+        <p>지면 무늬 자체도 따로 찍어 디지털로 빼 낸 뒤, 항공기 그림자를 합성한다. 2015년에는 T-38C 한 대의 충격파를, 2018년 12월 에드워드 공군기지 근처 블랙마운틴 초음속 회랑의 AirBOS 4에서는 T-38 두 대(마하 1.01~1.02)가 나란히 지나갈 때 충격파가 서로 부딪히는 모습을 처음으로 공중에서 담았다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p14-ch05-fig3-four-backgrounds.png" width="1600" height="980" loading="lazy" decoding="async" alt="네 가지 BOS 배경을 비교한 개념도. 1번 실험실 BOS는 흰 판 위 검은 점무늬와 촛불, 2번 CBOS는 빨강·초록·파랑 점무늬, 3번 N-BOS는 나무와 옥수수밭 같은 자연 배경 앞의 폭발, 4번 AirBOS는 비행기 배 아래 카메라와 지면 무늬, 그리고 T-38이 지나는 모습이다.">
+          <figcaption>그림 5-3. 네 가지 배경 — ① 실험실 BOS(흰 판 + 무작위 검은 점), ② CBOS(RGB 컬러 점무늬), ③ N-BOS(나무·옥수수밭 같은 자연 배경), ④ AirBOS(하늘을 나는 항공기 아래의 지면 무늬). 배경이 달라도 읽는 법은 하나 — 점이 밀려난 변위장이다.</figcaption>
+        </figure>
+
+        <h2>4. 하늘의 T-38 — AirBOS가 찍은 충격파</h2>
+        <p>AirBOS 사진은 BOS가 무엇을 보여 주는지 한눈에 알려 준다. T-38의 앞끝에서 뻗은 뱃머리 충격파, 조종석 덮개와 날개 앞전에서 시작된 충격파, 동체 뒤쪽의 팽창과 꼬리 충격파, 그리고 엔진 배기 희미한 난류까지 한 장에 담긴다.</p>
+        <p>흑백 원본에서는 점이 밀려난 정도가 밝고 어둠으로 나타난다. 2018년 AirBOS 4 합성 사진은 여기에 색을 입히고 항공기 그림자를 잘라 얹어, 앞 기체의 배기와 뒤 기체의 충격파가 부딪혀 반사되는 구조를 보기 쉽게 만들었다.</p>
+        <p>그 전에도 하늘의 충격파를 찍는 시도는 있었다. NASA 랭글리의 레너드 와인스타인은 1990년대에 지상에서 멀리 떨어진 항공기를 향해 커다란 거울 슐리렌 장치를 돌려 찍는 방법(SAF — Schlieren for Aircraft in Flight)을 개발했다.</p>
+        <p>거울식은 거대한 장치와 맑은 대기, 기체의 비행 경로를 맞춰야 했다. AirBOS는 거울 대신 사막 지면의 무늬와 고속 카메라를 써서, 여러 각도와 순간을 훨씬 자유롭게 담는다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p14-ch05-fig5-t38-airbos.jpg" width="1600" height="891" loading="lazy" decoding="async" alt="모하비 사막 상공을 초음속으로 나는 T-38C를 공중 AirBOS로 찍은 흑백 사진. 항공기가 위에서 아래로 비스듬히 보이고, 앞끝과 날개, 꼬리에서 뻗은 충격파가 밝고 어두운 곡선 띠로 나타나며 뒤에는 배기 흔적이 이어진다.">
+          <figcaption>
+            그림 5-4. 모하비 사막 위를 초음속으로 나는 T-38C의 AirBOS 사진(2015년 2월). 항공기 배 아래에 매단 고속 카메라가 지면 무늬의 밀림을 찍어 밀도 변화를 되살렸다. 앞끝·덮개·날개·꼬리에서 뻗은 충격파와 엔진 배기의 난류가 보인다. 상대 흐름은 왼쪽 → 오른쪽(기체는 왼쪽을 향해 날아간다).
+            <span class="credit">사진: NASA &amp; U.S. Air Force — J. T. Heineck / E. Schairer / Maj. J. Orso / Maj. J. Vanderhal, 2015, <a href="https://commons.wikimedia.org/wiki/File:Shockwave_pattern_around_a_T-38C_observed_with_Background-Oriented_Schlieren_photography_(1).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p14-ch05-fig6-airbos4-composite.jpg" width="1500" height="1200" loading="lazy" decoding="async" alt="2018년 AirBOS 4의 컬러 합성 사진. 주황과 노랑, 검정으로 표현된 밀도 기울기 지도 위에 T-38 두 대의 그림자가 잘라져 얹혀 있고, 앞뒤 기체의 충격파가 겹치며 굽은 띠를 이룬다.">
+          <figcaption>
+            그림 5-5. AirBOS 4 합성 사진(2018년 12월, 마하 1.02). 흑백으로 기록한 BOS 밀도 기울기 지도에 색을 입히고 T-38 두 대의 그림자를 얹었다. 앞 기체의 배기와 뒤 기체의 충격파가 만나 반사되는 구조가 보인다.
+            <span class="credit">사진: NASA Ames Research Center / J. T. Heineck (처리: Neal Smith), 2018, <a href="https://commons.wikimedia.org/wiki/File:AirBOS4_(ACD21-0016-003_F4_P4_4-15_12Hprint).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p14-ch05-fig7-t38-weinstein.jpg" width="1300" height="1042" loading="lazy" decoding="async" alt="1993년 NASA 랭글리의 와인스타인이 지상에서 찍은 T-38 충격파 슐리렌 사진. 아래쪽에 작은 항공기 그림자가 있고, 그 위로 굵은 경사 충격파와 팽창파가 사선으로 뻗어 있다.">
+          <figcaption>
+            그림 5-6. 거울 슐리렌으로 지상에서 찍은 T-38의 충격파(1993년 12월, NASA 랭글리 레너드 와인스타인의 SAF 장치). AirBOS가 나오기 전에는 이렇게 먼 거리의 항공기를 커다란 거울로 노려 찍었다 — BOS는 같은 충격파를 거울 없이, 배경 무늬의 밀림으로 얻는다.
+            <span class="credit">사진: Leonard Weinstein / NASA Langley Research Center, 1993, <a href="https://commons.wikimedia.org/wiki/File:Schlieren_photograph_of_T-38_shock_waves.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <h2>5. 3D BOS 단층 촬영 — 여러 시선을 한 덩어리로</h2>
+        <p>BOS의 약점은 2차원이다. 카메라 한 대가 보는 변위는 그 시선을 따라 지나온 모든 밀도 기울기가 합쳐진(적분된) 값이다. 시험부 깊이 어디에서 꺾였는지는 알려 주지 않는다.</p>
+        <p>3차원 흐름을 보려면 시선을 여러 각도에서 모은다. 카메라 8~15대를 유동 둘레 90~180°에 펼치고, 각 카메라에 마주 보는 배경판을 따로 두고, 한 신호로 동시에 찍는다. 시선마다 변위장(투영)이 하나씩 나오고, 그것들을 모아 3차원 밀도장을 되살린다.</p>
+        <p>흐름이 <strong>축대칭</strong>(제트·플룸·폭발 충격파처럼 축을 중심으로 같은 모양)이면 시선이 하나만 있어도 된다. 단면의 같은 반지름 고리는 모두 같은 밀도를 가졌다고 놓고, 한 시선의 합(투영)에서 바깥 고리의 기여를 빼 가며 안쪽으로 들어간다. 이것이 <strong>아벨 변환</strong>(Abel transform — 반지름별 분포와 시선 합을 서로 바꾸는 계산)의 역방향이다.</p>
+        <p>축대칭이 아니면 시선을 여러 개 모아 반복해서 고친다. <strong>ART</strong>(Algebraic Reconstruction Technique — 대수적 재구성 기법)는 3차원 격자를 0으로 채워 두고, 각 시선으로 투영한 값과 측정 변위의 차이(오차)를 그 시선을 따라 3차원 격자에 더해 주기를 반복한다.</p>
+        <p><strong>MART</strong>(Multiplicative Algebraic Reconstruction Technique — 곱셈 대수적 재구성 기법)는 같은 과정을 곱셈으로 한다. 밀도처럼 0보다 큰 값을 다룰 때 수렴이 안정적이다. 시선이 적으면 가장자리에 줄무늬(스트리크) 허상이 생기므로, 화각을 넓게 잡고 카메라를 늘린다.</p>
+        <p>실제 연구는 8대를 135° 호에 놓아 비명 지르는 제트를, 12대를 동기화해 과소팽창 제트를, 15대를 둘레에 놓아 난류 가열 제트를 재구성했다. 재구성한 밀도 기울기장에 푸아송 방정식을 풀어 밀도(굴절률) 자체를 되살리기도 한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p14-ch05-fig4-3d-bos-tomography.png" width="1600" height="1140" loading="lazy" decoding="async" alt="3D BOS 단층 촬영 도해. 위에는 노즐에서 오른쪽으로 나가는 제트와 단면 A-A 주위에 카메라 C1에서 C7까지와 마주 보는 배경판을 그린 그림이 있고, 아래 왼쪽에는 축대칭 단면의 동심 고리와 한 시선을 그린 아벨 변환 설명과 방사형 밀도 그래프, 아래 오른쪽에는 ART와 MART의 반복 순서도가 있다.">
+          <figcaption>그림 5-7. 3D BOS 단층 촬영 — ① 유동 둘레에 동기화한 카메라(예: C1~C7)와 마주 보는 배경판을 두고 시선마다 변위장을 얻는다. ② 축대칭이면 아벨 변환으로 바깥 고리부터 벗겨 내 반지름별 밀도를 푼다. ③ 비축대칭이면 ART·MART로 앞으로 투영 → 측정과 비교 → 오차 되돌리기를 반복한다. 흐름은 왼쪽 → 오른쪽.</figcaption>
+        </figure>
+
+        <h2>6. 거울 슐리렌과 BOS — 정밀 비교</h2>
+        <p>그럼 현장에서 무엇을 골라야 할까. 거울 슐리렌은 얇은 충격파와 약한 기울기를 또렷하게 잡는 정밀 도구이고, BOS는 거울·정렬·창문 크기의 족쇄가 없는 넓은 도구다. 둘은 대체재라기보다 저울의 양 끝이다.</p>
+        <p>옛 거울 슐리렌은 시험부 전체 깊이가 한 장에 겹쳐 흐려진다. 포커싱 슐리렌(4장)이 얇은 단면만 남기는 것도 그 약점을 덜려는 몸부림이다. 반대로 BOS는 원래 시선을 따라 합쳐진 값이라 깊이 구분이 없고, 3D BOS로 여러 시선을 모아야 그 한계를 넘는다.</p>
+        <p>거울 슐리렌의 감도는 광원 상 폭과 칼날 절단율로 조절되어 보통 수 각초 수준까지 간다. BOS의 감도는 Z_D/Z_B, 배경 해상도, 상호상관 정밀도가 정하며, ‘보이는 것’의 선명함보다 ‘재는 숫자’의 편함이 강점이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-2. 거울 슐리렌(Z자형)과 BOS의 정밀 비교</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">거울 슐리렌 (Z자형)</th><th scope="col">BOS (배경 지향 슐리렌)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">민감도</th><td>높다 — 광원 상 폭·절단율로 조절, 얇은 충격파와 약한 기울기까지</td><td>중간 — Z_D/Z_B·배경 해상도·상관 창이 결정. 강한 구조·큰 시야에 강함</td></tr>
+              <tr><th scope="row">공간 분해능</th><td>광학 수차·회절·칼날이 정한다 (수십 µm~mm)</td><td>점 크기와 상관 창(16~64 px)이 정한다 — 보통 화소 몇 개~수십 개</td></tr>
+              <tr><th scope="row">시야 · 창문 크기</th><td>거울 지름이 곧 상한 — m급 큰 시험부는 거울·정렬 부담이 급증</td><td>배경판을 붙이면 끝 — 수 m에서 수십 m, 하늘까지 시야 제한이 작다</td></tr>
+              <tr><th scope="row">설치 시간</th><td>길다 — 거울 높이·평행광·오프축 각·초점·절단율 정렬(6장)</td><td>짧다 — 배경 세우고 카메라 초점·기준 영상이면 시작</td></tr>
+              <tr><th scope="row">비용 · 장비</th><td>오목거울 2장, 광원, 칼날, 정밀 마운트·광학 테이블</td><td>인쇄 배경(또는 자연 배경), 카메라 한 대, 계산 소프트웨어</td></tr>
+              <tr><th scope="row">야외 · 공중 적용</th><td>어렵다 — 거대한 거울과 맑은 대기, 고정된 비행 경로가 필요</td><td>강하다 — 사막·나무·밭을 배경으로 비행기·폭발·총포까지</td></tr>
+              <tr><th scope="row">정량화</th><td>절단율·보정 렌즈·회색 구간으로 수치화 — 얇은 선의 절대값에 강함</td><td>변위장이 바로 계산 결과 — 상호상관의 정밀도·보정에 좌우</td></tr>
+              <tr><th scope="row">깊이 구분</th><td>기본은 시선 적분(겹침), 포커싱 슐리렌으로 얇은 단면 선택</td><td>기본은 시선 적분 — 여러 시선·단층 촬영(3D BOS)으로 3차원 복원</td></tr>
+              <tr><th scope="row">잘 맞는 일</th><td>풍동의 충격파·경계층·약한 팽창파, 정밀 실험실 계측</td><td>큰 유동장, 야외 시험, 공중 항공기, 플룸·폭발·열기둥</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>7. 정리 — 거울의 시대와 점무늬의 시대</h2>
+        <p>BOS는 슐리렌의 원리를 버리지 않았다. 빛이 밀도 기울기에서 꺾인다는 1장의 사실을 그대로 쓴다. 다만 그 꺾임을 초점의 칼날로 명암으로 바꾸는 대신, 배경 점의 밀림으로 바꿔 읽는다.</p>
+        <p>그래서 BOS는 실험실의 정밀한 거울 앞에서도, 모하비 사막 위를 나는 T-38 앞에서도 같은 원리로 작동한다. 시선 하나가 주는 투영을 여러 각도에서 모으면, 2차원 그림에서 3차원 밀도장으로 넘어간다.</p>
+        <p>다음 장은 장치를 실제로 세우는 이야기다. 어떤 빛으로 얼리고, 어떤 카메라로 담고, Z자형 거울을 어떤 순서로 맞추며, 화면이 이상할 때 무엇부터 의심하는지 — 현장의 손끝을 다룬다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기 · 스마트폰과 점무늬로 BOS 놀이</strong>
+          <br>① <strong>점무늬 배경 만들기</strong> — 흰 종이에 검은 점을 무작위로 수백 개 그리거나 인쇄합니다. 점은 5 mm 안팎, 서로 겹치지 않게, 규칙적이지 않게.
+          <br>② <strong>찍기</strong> — 촛불이나 뜨거운 물컵을 점무늬 종이 앞(종이와 10~20 cm)에 두고, 스마트폰을 1~2 m 뒤에서 점무늬에 초점을 맞춰 고정합니다. 촛불을 끈 상태(기준)와 켠 상태(유동)를 같은 위치에서 찍습니다.
+          <br>③ <strong>비교하기</strong> — 두 사진을 나란히 놓고 겹쳐 깜빡이거나, 무료 이미지 상호상관 도구(PIV·BOS 해석 프로그램)로 변위장을 그려 보세요. 촛불 위 공기 기둥 자리에서 점들이 오르내리는 벡터가 보입니다. 뜨거운 물컵 뒤에 체크무늬 천을 세워도 좋아요.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://doi.org/10.1007/s00348-015-1927-5" rel="noopener">M. Raffel, Background-oriented schlieren (BOS) techniques, <em>Experiments in Fluids</em> 56 (2015)</a> · <a href="https://doi.org/10.1088/1361-6501/aa5748" rel="noopener">G. S. Settles &amp; M. J. Hargather, A review of recent developments in schlieren and shadowgraph techniques, <em>Meas. Sci. Technol.</em> 28 (2017)</a> · <a href="https://doi.org/10.1007/s00348-009-0709-3" rel="noopener">M. J. Hargather &amp; G. S. Settles, Natural-background-oriented schlieren imaging, <em>Experiments in Fluids</em> 48 (2010)</a> · <a href="https://doi.org/10.1016/j.optlaseng.2011.07.012" rel="noopener">F. Sourgen, F. Leopold &amp; D. Klatt, Reconstruction of the density field using the Colored Background Oriented Schlieren Technique (CBOS), <em>Optics and Lasers in Engineering</em> (2011)</a> · <a href="https://doi.org/10.4236/jfcmv.2013.12009" rel="noopener">F. Leopold et al., Reconstruction of the Unsteady Supersonic Flow around a Spike Using the Colored BOS Technique, <em>J. Flow Control Meas. Vis.</em> (2013)</a> · <a href="https://doi.org/10.1007/s00348-017-2325-y" rel="noopener">F. Nicolas et al., 3D reconstruction of a compressible flow by synchronized multi-camera BOS, <em>Experiments in Fluids</em> 58 (2017)</a> · <a href="https://doi.org/10.13009/eucass2019-1060" rel="noopener">L. Lanzillotta et al., 3D density reconstruction of a screeching supersonic jet by synchronized multi-camera BOS (EUCASS 2019)</a> · <a href="https://doi.org/10.1088/1361-6501/ab955a" rel="noopener">S. Amjad et al., Assessment of three-dimensional density measurements from tomographic BOS, <em>Meas. Sci. Technol.</em> (2020)</a> · <a href="https://commons.wikimedia.org/wiki/File:Shockwave_pattern_around_a_T-38C_observed_with_Background-Oriented_Schlieren_photography_(1).jpg" rel="noopener">NASA AirBOS — Shockwave pattern around a T-38C (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:AirBOS4_(ACD21-0016-003_F4_P4_4-15_12Hprint).jpg" rel="noopener">NASA AirBOS 4 composite (Wikimedia Commons)</a> · <a href="p3-ch05.html">3편 5장. 빛으로 보는 충격파 — 슐리렌과 섀도우그래프</a> · <a href="sup1-ch04.html">별책 1 4장. 광학·레이저 계측 현장 세팅</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p14-ch04.html">
+          <span class="k">이전 글</span>
+          <span class="t">14편 4장. 칼날·컬러 슐리렌·포커싱 슐리렌</span>
+        </a>
+        <a class="next" href="p14-ch06.html">
+          <span class="k">다음 글</span>
+          <span class="t">14편 6장. 광원·고속 카메라·현장 정렬 및 트러블슈팅</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223"></script>
+</body>
+</html>
