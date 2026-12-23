@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>20편 4장. 열·구조 연성 해석 — CHT·FSI, 벽은 버틸 수 있는가 — 바람과 불의 공학</title>
+<meta name="description" content="초음속 노즐 열·구조 1D 해석 — 콜드플로(목 회복온도 294.8 K, q 3 W/m², σ_vm 1.8 MPa) vs 고온 로켓(3,475 K, q 49.2 MW/m², T_wg 921 K, σ_vm 220 MPa, SF 0.55). Bartz 상관식·회복온도·1D 열저항·냉각 4종·후프·열응력·폰 미제스·소재 7종(Al6061·SUS316L·Inconel 718·OFHC Cu·CuCrZr·흑연·C/C)·비정상 열전도 — 수식 카드 5·도해 5·사진 4·표 4·스크립트·CSV.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p20-ch04.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="20편 4장. 열·구조 연성 해석 — CHT·FSI, 벽은 버틸 수 있는가">
+<meta property="og:description" content="Bartz 49.2 MW/m², T_wg 921 K, ΔT 129 K, σ_vm 220 MPa, SF 0.55 → CuCrZr 0.8 mm·η 0.45 SF 1.49. 냉각 4종·소재 7종·열저항 네트워크 — 수식 카드 5·도해 5·사진 4·표 4·스크립트·CSV.">
+<meta property="og:url" content="https://sangwookjin.github.io/p20-ch04.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p20-ch04-fig4-materials.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "20편 4장. 열·구조 연성 해석 — CHT·FSI, 벽은 버틸 수 있는가",
+  "description": "Bartz 49.2 MW/m², T_wg 921 K, ΔT 129 K, σ_vm 220 MPa, SF 0.55 → CuCrZr 0.8 mm·η 0.45 SF 1.49. 냉각 4종·소재 7종·열저항 네트워크 — 수식 카드 5·도해 5·사진 4·표 4·스크립트·CSV.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p20-ch04.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p20-ch04.html",
+  "image": "https://sangwookjin.github.io/assets/img/p20-ch04-fig4-materials.png",
+  "articleSection": "20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p20-outline">20편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p20-outline">20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드</a>
+        </nav>
+        <p class="eyebrow">20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드 · 4장</p>
+        <span class="chip">20편 · 4장</span>
+        <h1>열·구조 연성 해석 — <span style="white-space:nowrap">CHT · FSI,</span> <span style="white-space:nowrap">벽은 버틸 수 있는가</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 30분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">같은 노즐이라도 공기 300 K와 연소가스 3,500 K는 다른 물건이다. 콜드플로 노즐의 목 열유속은 <strong>3 W/m²</strong>(사실상 0), 고온 로켓 노즐의 목은 <strong>49.2 MW/m²</strong> — 1,600만 배 차이다. 4장은 그 열이 벽을 지나 냉각액으로 가는 길을 <strong>Bartz 상관식 → 회복온도 → 1D 열저항 → 응력·안전율</strong>로 따라가고, <strong>열·구조 연성</strong>(CHT, Conjugate Heat Transfer — 유체와 고체의 열전달을 한 번에 푸는 해석; FSI, Fluid-Structure Interaction — 유체와 구조의 변형·응력을 함께 푸는 해석)이 무엇을 더하는지 밝힌다. 1부의 기준 노즐(마하 2.0, D* 20 mm, 782 kPa·300 K)과 고온 소형 로켓(3,500 K·7 MPa·ε 10)을 그대로 쓴다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 열·구조가 1D·윤곽·CFD에 더하는 것</h2>
+        <p>1~3장은 <strong>기체의 유동</strong>만 다뤘다 — 벽은 ‘유동이 미끄러지지 않는 경계’일 뿐, 온도도 두께도 없었다. 실제 노즐은 <strong>고체</strong>다. 기체가 벽에 열을 밀어 넣고, 열은 벽을 지나 냉각액이나 복사로 빠져나가며, 그 온도 구배가 <strong>팽창·응력</strong>을 만든다. 이것이 CHT(유체–고체 열전달)와 FSI(열팽창–응력)의 자리다.</p>
+        <p>이 장의 질문은 셋이다. <strong>① 벽은 얼마나 뜨거운가?</strong>(열전달) <strong>② 열은 어디로 빠지는가?</strong>(냉각) <strong>③ 벽은 버티는가?</strong>(응력·안전율). 답은 전부 1차원 식으로 먼저 어림할 수 있고, 그 어림이 CFD·구조 해석의 입력과 검산 기준이 된다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch04-fig1-compare.png" width="1600" height="900" loading="lazy" decoding="async" alt="콜드플로 공기 노즐과 고온 로켓 노즐의 열·구조 비교 도해. 콜드플로 목 회복온도 294.8 K, 대류계수 2,949 W/m2K, 열유속 0.003 kW/m2, 출구 벽 286 K, 후프 응력 2.1 MPa, 폰 미제스 1.8 MPa, Al6061-T6 2 mm, 안전율 154. 고온 로켓은 목 회복온도 3,475 K(필름 후 2,522 K), 대류계수 30,712 W/m2K, 열유속 49.2 MW/m2, 벽 921/792 K, 후프 40.2 MPa, 폰 미제스 220 MPa, OFHC 구리 1.0 mm 재생+필름, SF 0.55. 아래에 열유속 로그 눈금 비교.">
+          <figcaption>그림 4-1. 같은 노즐, 다른 열. 왼쪽 콜드플로(300 K)는 벽이 상온에 머물고 응력도 2 MPa 안팎이다. 오른쪽 고온 로켓(3,500 K·7 MPa)은 목 열유속 49.2 MW/m², 벽 921 K — 구리 1.0 mm·재생+필름냉각으로 SF 0.55(탄성 불합격)가 나와 설계를 바꿔야 한다. 모든 값은 <code>nozzle_thermal_stress.py</code>의 1D 계산이다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch04-photo1-regen-engine.jpg" width="1400" height="1301" loading="lazy" decoding="async" alt="1958년 NASA 루이스 연구소의 실험용 재생냉각 로켓 노즐. 구리빛의 벽에 냉각 채널이 둘러 있는 모습.">
+          <figcaption>그림 4-2. 1958년 NASA 루이스 연구소의 <strong>실험용 재생냉각 로켓 노즐</strong>. 벽 안쪽으로 냉각액이 흐르는 채널이 둘러져 있다 — 4장이 계산으로 재현하려는 구조가 이 사진 속에 그대로 있다.<span class="credit">사진: NASA (GRC-1958-C-48173), <a href="https://commons.wikimedia.org/wiki/File:REGENERATIVELY_COOLED_ROCKET_ENGINE_%E2%80%93_20K_(grc-1958-c-48173-d1597c).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 콜드플로 — 차가운 노즐, 진짜 걱정은 결로와 동상</h2>
+        <p>기준 노즐(공기 γ 1.4, T<sub>0</sub> 300 K, P<sub>0</sub> 782 kPa, D* 20 mm)부터 보자. 목 온도는 T* = 250 K, 출구 정온도는 <strong>166.7 K(−106 °C)</strong>다. 그런데 벽 온도는 그렇게 차갑지 않다 — 계산해 보면 목 294.8 K, 출구 <strong>286.2 K</strong>다. 배기(166.7 K)보다 벽이 120 K나 따뜻하다.</p>
+        <p>왜일까? 초음속 유동에서 벽은 <strong>정온도</strong>가 아니라 <strong>회복온도</strong>(recovery temperature)에 가까워진다. 유동이 벽에 닿으며 운동 에너지가 다시 열로 돌아오기 때문이다. 그래서 콜드플로 노즐에서 ‘벽이 어는’ 걱정은 과장이다 — 대신 진짜 문제는 <strong>결로·동상</strong>이다. 습한 공기가 팽창해 166.7 K가 되면 수분은 당연히 얼고, 건조 공기라도 CO<sub>2</sub>(승화점 194.7 K)가 드라이아이스로 나온다.</p>
+        <p>그래서 콜드플로 시험의 전처리는 <strong>건조</strong>다. 압축기 뒤 흡착식 건조기로 이슬점을 −60 °C(약 213 K) 이하, 가능하면 −70 °C 이하로 낮춘다. 출구 외벽에는 서리가 끼어 열전대·슐리렌 창을 가리므로, 시험 전 외벽 건조·제습도 챙긴다. 소재는 Al6061-T6(2 mm)로 충분하다 — 목 후프 응력 2.1 MPa, 폰 미제스 1.8 MPa, 항복 276 MPa 대비 <strong>SF 154</strong>다. 저온 취성은 알루미늄 6061 계열이 166 K에서도 연성이 남아 문제없지만, 탄소강은 더위취성(연성-취성 전이)을 조심한다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 콜드플로와 고온 로켓의 목·출구 — 같은 1D 계산의 결과</caption>
+            <thead><tr><th>항목</th><th>콜드플로 공기 (300 K · 782 kPa)</th><th>고온 로켓 (3,500 K · 7 MPa)</th></tr></thead>
+            <tbody>
+              <tr><th>기체</th><td>공기 γ 1.4, R 287.05</td><td>연소가스 γ 1.15, R 380</td></tr>
+              <tr><th>목 직경 · 면적비</th><td>D* 20 mm · ε 1.6875 (M 2.00)</td><td>D* 20 mm · ε 10 (M 3.14)</td></tr>
+              <tr><th>목 회복온도 T<sub>r</sub></th><td>294.8 K</td><td>3,474.7 K (필름 후 T<sub>rf</sub> 2,522.3 K)</td></tr>
+              <tr><th>목 대류계수 h<sub>g</sub></th><td>2,949 W/m²K</td><td>30,712 W/m²K</td></tr>
+              <tr><th>목 열유속 q</th><td>0.003 kW/m²</td><td><strong>49.2 MW/m²</strong></td></tr>
+              <tr><th>벽온도 T<sub>wg</sub> / T<sub>wc</sub></th><td>294.8 K / 294.8 K (냉각 없음)</td><td>921 K / 792 K</td></tr>
+              <tr><th>출구 열유속 · 벽온도</th><td>≈ 0 · 286.2 K</td><td>7.8 MW/m² · 398 K</td></tr>
+              <tr><th>목 후프 응력 σ<sub>θ</sub></th><td>2.1 MPa</td><td>40.2 MPa</td></tr>
+              <tr><th>폰 미제스 σ<sub>vm</sub> · SF</th><td>1.8 MPa · 154</td><td>220 MPa · <strong>0.55</strong></td></tr>
+              <tr><th>소재 · 벽 두께</th><td>Al6061-T6 · 2.0 mm · 냉각 없음</td><td>OFHC 구리 · 1.0 mm · 재생+필름(η 0.30)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch04-photo2-regen-drawing.jpg" width="1300" height="975" loading="lazy" decoding="async" alt="1958년 NASA 엔지니어가 재생냉각 로켓 엔진의 설계 도면을 들여다보는 흑백 사진.">
+          <figcaption>그림 4-3. 1958년 NASA 루이스 연구소에서 엔지니어가 <strong>재생냉각 로켓 엔진 설계 도면</strong>을 살핀다. 냉각 채널의 배치와 벽 두께는 이 장의 열저항·응력 계산이 정하는 값이다.<span class="credit">사진: NASA Glenn Research Center (GRC-1958-C-49377), <a href="https://commons.wikimedia.org/wiki/File:NASA_Engineer_Examines_the_Design_of_a_Regeneratively-Cooled_Rocket_Engine_(GRC-1958-C-49377).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 회복온도 — 벽은 배기 온도보다 따뜻하다</h2>
+        <p>열전달을 계산하려면 ‘벽이 마주 보는 기체의 온도’가 필요하다. 정지한 벽 근처에서 기체는 마찰로 멈추며 운동 에너지를 열로 바꾸므로, 벽이 보는 온도는 정온도 T<sub>e</sub>보다 높은 <strong>회복온도</strong> T<sub>r</sub>이다. 난류 경계층에서 회복 인자 r은 프란틀 수의 1/3승이다(공기 Pr 0.72 → r 0.896).</p>
+
+        <section class="formula-card" id="eq-4-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-1</span><h3 class="formula-card__title">회복온도와 필름냉각 후 벽 근처 온도</h3></div>
+          <p class="formula-card__where">Sutton &amp; Biblarz, <em>Rocket Propulsion Elements</em> 9th ed. (경계층 열전달) · Schlichting, <em>Boundary-Layer Theory</em></p>
+          <p class="formula-card__why">정온도 T<sub>e</sub>는 ‘유동과 함께 움직이는 온도계’가 보는 온도다. 벽은 정지해 있으므로 그보다 높은 T<sub>r</sub>을 본다. 필름냉각을 쓰면 벽 바로 위에 냉각 막이 깔려, 벽이 보는 온도가 T<sub>rf</sub>로 낮아진다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">회복온도</span><span class="eq-body"><i>T</i><sub>r</sub> = <i>T</i><sub>e</sub> [ 1 + <i>r</i> (γ−1)/2 · <i>M</i>² ],   <i>r</i> = Pr<sup>1/3</sup> ≈ 0.896 (난류, Pr 0.72)</span></div>
+            <div class="eq-line"><span class="eq-label">필름냉각</span><span class="eq-body"><i>T</i><sub>rf</sub> = <i>T</i><sub>r</sub> − η<sub>f</sub> (<i>T</i><sub>r</sub> − <i>T</i><sub>f</sub>),   η<sub>f</sub> = 필름 효율 (0.2~0.5), <i>T</i><sub>f</sub> = 냉각 막 온도</span></div>
+            <div class="eq-line"><span class="eq-label">콜드플로</span><span class="eq-body">목: <i>T</i><sub>e</sub> 250 K → <i>T</i><sub>r</sub> = 250(1+0.896×0.2) = <strong>294.8 K</strong> · 출구: 166.7 K → 166.7(1+0.896×0.2×4) = <strong>286.2 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">고온 로켓</span><span class="eq-body">목: <i>T</i><sub>e</sub> 3,256 K → <i>T</i><sub>r</sub> = <strong>3,474.7 K</strong>; η<sub>f</sub> 0.30 → <i>T</i><sub>rf</sub> = 3,474.7 − 0.30(3,474.7−300) = <strong>2,522.3 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">출구(고온)</span><span class="eq-body"><i>T</i><sub>e</sub> 2,013 K → <i>T</i><sub>r</sub> 3,345.8 K → <i>T</i><sub>rf</sub> 2,432.0 K</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>r</sub></td><td><span class="sym-term">회복온도</span> <span class="sym-origin">(recovery temperature)</span><br><span class="sym-desc">정지한 단열 벽이 마주 보는 기체 온도</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>e</sub></td><td><span class="sym-term">정온도</span> <span class="sym-origin">(static temperature)</span><br><span class="sym-desc">유동과 함께 움직이는 온도계가 보는 온도</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>r</i></td><td><span class="sym-term">회복 인자</span> <span class="sym-origin">(recovery factor)</span><br><span class="sym-desc">난류 경계층 Pr<sup>1/3</sup> ≈ 0.896, 층류 √Pr ≈ 0.85</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell">Pr</td><td><span class="sym-term">프란틀 수</span> <span class="sym-origin">(Prandtl number)</span><br><span class="sym-desc">점성 확산/열 확산 비 μc<sub>p</sub>/k — 공기 0.72</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell">η<sub>f</sub></td><td><span class="sym-term">필름냉각 효율</span> <span class="sym-origin">(film cooling effectiveness)</span><br><span class="sym-desc">0이면 필름 없음, 1이면 벽이 냉각 막 온도</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>rf</sub></td><td><span class="sym-term">필름냉각 후 벽 근처 온도</span> <span class="sym-origin">(film recovery temperature)</span><br><span class="sym-desc">열전달 q = h<sub>g</sub>(T<sub>rf</sub> − T<sub>wg</sub>)의 기준 온도</span></td><td class="sym-unit-cell">K</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> <b>콜드플로 벽이 286 K인 것은 ‘배기가 차갑지 않아서’가 아니다</b> — 배기 정온도는 166.7 K지만 벽이 보는 것은 회복온도 286.2 K다. 벽 열전대(T_w1)도 시험에서 285~286 K를 가리킨다. 거꾸로 고온 로켓에서 T<sub>r</sub>가 3,475 K로 높은 것도 같은 이유다(정온도는 3,256 K).</p>
+        </section>
+
+        <h2 id="sec4">4. Bartz 열전달 상관식 — 목의 열유속 피크</h2>
+        <p>이제 대류 열전달 계수 h<sub>g</sub>가 필요하다. 로켓 노즐에서 가장 널리 쓰이는 것이 <strong>Bartz 상관식</strong>(1957)이다. 경험식이지만 목·확산부·출구의 h 분포를 한 식으로 주고, 실측과 ±20~30 % 안에서 맞는다 — 설계의 출발점으로 충분하다. 핵심은 <strong>(A*/A)<sup>0.9</sup></strong>다: 목에서 단면이 가장 작아 h가 최대로 솟고, 확산부로 갈수록 빨리 줄어든다.</p>
+
+        <section class="formula-card" id="eq-4-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-2</span><h3 class="formula-card__title">Bartz 상관식 — 목 열유속 피크를 손으로 계산</h3></div>
+          <p class="formula-card__where">D. R. Bartz, “A Simple Equation for Rapid Estimation of Rocket Nozzle Convective Heat Transfer Coefficients”, <em>Jet Propulsion</em> 27(1), 1957</p>
+          <p class="formula-card__why">기체의 열전달은 ‘속도·밀도·점성’의 조합으로 커진다. Bartz는 그것을 목 직경 D*, 목 질량속도 P<sub>0</sub>/c*, Prandtl 수, 그리고 벽온도 보정 σ로 정리했다. 유체 물성(μ·c<sub>p</sub>·Pr)은 정체온도 T<sub>0</sub>에서 평가한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">식</span><span class="eq-body"><i>h</i><sub>g</sub> = (0.026 / <i>D</i>*<sup>0.2</sup>) · (μ<sup>0.2</sup> <i>c</i><sub>p</sub> / Pr<sup>0.6</sup>) · (<i>P</i><sub>0</sub>/<i>c</i>*)<sup>0.8</sup> · (<i>A</i>*/<i>A</i>)<sup>0.9</sup> · σ</span></div>
+            <div class="eq-line"><span class="eq-label">벽 보정</span><span class="eq-body">σ = [ 0.5 (<i>T</i><sub>w</sub>/<i>T</i><sub>0</sub>)(1 + (γ−1)/2 · <i>M</i>²) + 0.5 ]<sup>−0.68</sup> · [ 1 + (γ−1)/2 · <i>M</i>² ]<sup>−0.12</sup></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (고온 목)</span><span class="eq-body"><i>D</i>* 0.02 m, μ(3,500 K) 8.36×10<sup>−5</sup>, <i>c</i><sub>p</sub> 2,913 J/kgK, Pr 0.72, <i>P</i><sub>0</sub>/<i>c</i>* 7×10<sup>6</sup>/1,806 = 3,876, <i>T</i><sub>wg</sub> 921 K → σ 1.34 → h<sub>g</sub> <strong>30,712 W/m²K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">열유속</span><span class="eq-body"><i>q</i> = <i>h</i><sub>g</sub> (<i>T</i><sub>rf</sub> − <i>T</i><sub>wg</sub>) = 30,712 × (2,522.3 − 921.1) = <strong>49.2 MW/m²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (콜드 목)</span><span class="eq-body">μ(300 K) 1.846×10<sup>−5</sup>, <i>c</i><sub>p</sub> 1,004.7, <i>P</i><sub>0</sub>/<i>c</i>* 1,824 → h<sub>g</sub> 2,949 W/m²K → q = 2,949 × (294.8 − 294.8) ≈ <strong>3 W/m²</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>h</i><sub>g</sub></td><td><span class="sym-term">기체 쪽 대류 열전달 계수</span> <span class="sym-origin">(gas-side convective heat transfer coefficient)</span><br><span class="sym-desc">벽 1 m²가 1 K 온도차에서 받는 열 [W/m²K]</span></td><td class="sym-unit-cell">W/m²K</td></tr>
+            <tr><td class="sym-cell"><i>D</i>*</td><td><span class="sym-term">목 직경</span> <span class="sym-origin">(throat diameter)</span><br><span class="sym-desc">Bartz 식의 길이 척도 — 20 mm</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell"><i>c</i>*, <i>P</i><sub>0</sub>/<i>c</i>*</td><td><span class="sym-term">특성속도, 목 질량속도</span> <span class="sym-origin">(characteristic velocity, throat mass flux)</span><br><span class="sym-desc">c* = P<sub>0</sub>A*/ṁ — 1장의 428.6 m/s(콜드), 1,806 m/s(로켓)</span></td><td class="sym-unit-cell">m/s, kg/m²s</td></tr>
+            <tr><td class="sym-cell"><i>μ</i>, <i>c</i><sub>p</sub></td><td><span class="sym-term">점성계수, 정압비열</span> <span class="sym-origin">(dynamic viscosity, specific heat at constant pressure)</span><br><span class="sym-desc">정체온도 T<sub>0</sub>에서 평가</span></td><td class="sym-unit-cell">Pa·s, J/kgK</td></tr>
+            <tr><td class="sym-cell">σ</td><td><span class="sym-term">벽온도 보정 계수</span> <span class="sym-origin">(Bartz correction factor)</span><br><span class="sym-desc">벽이 뜨거우면 경계층 물성이 바뀌어 h가 커진다 — T<sub>w</sub>로 반복</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>A</i>*/<i>A</i></td><td><span class="sym-term">목 면적 / 국소 단면적</span> <span class="sym-origin">(throat-to-local area ratio)</span><br><span class="sym-desc">1장의 면적비의 역수</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> Bartz의 상수 0.026과 지수 0.9는 미국 단위계의 실측 자료에서 나온 경험값이다. <b>대류계수는 ‘기체 스스로의 두께’(경계층)를 통한 전도</b>이지, 벽 재질의 함수가 아니다 — 벽 재질은 h<sub>g</sub>가 아니라 벽온도 T<sub>w</sub>를 통해 σ에만 약하게 들어간다. 그래서 스크립트는 T<sub>w</sub>를 넣어 σ를 60번 반복해 수렴시킨다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch04-fig2-profiles.png" width="2520" height="880" loading="lazy" decoding="async" alt="고온 로켓 노즐의 목 근방 온도와 열유속 분포 그래프. 왼쪽: 회복온도 3,475 K, 필름 후 2,522 K, 기체 쪽 벽 963→921 K, 냉각액 쪽 벽 792 K. 오른쪽: 열유속이 목에서 49.2 MW/m²로 피크이고 출구로 7.8 MW/m²로 줄어드는 곡선과 마하수 분포.">
+          <figcaption>그림 4-4. 고온 로켓(3,500 K·7 MPa)의 목 근방 온도(왼쪽)와 열유속·마하수 분포(오른쪽). 열유속 피크는 목의 49.2 MW/m² — 확산부로 가며 (A*/A)<sup>0.9</sup>에 따라 빠르게 꺾인다. 녹색 점선은 구리 융점 1,358 K, 쇠색 점선은 사용 한도 ~700 K.</figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 벽 온도 — 1D 열저항 네트워크와 냉각</h2>
+        <p>열은 <strong>기체 경계층 → 벽 → 냉각액 경계층</strong>을 차례로 지난다. 세 구간을 직렬 저항(1/h<sub>g</sub>, t/k, 1/h<sub>c</sub>)으로 놓으면 벽 온도와 열유속이 한 번에 나온다. <strong>정상 상태</strong>에서 각 구간을 지나는 열은 같다.</p>
+
+        <section class="formula-card" id="eq-4-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-3</span><h3 class="formula-card__title">1D 열저항 네트워크 — 벽의 양면 온도</h3></div>
+          <p class="formula-card__why">전기회로의 옴의 법칙과 같다: 온도차 = 열유속 × 열저항(ΔT = q·R″). 저항이 가장 큰 구간이 온도 강하를 가장 많이 가져간다 — 고온 로켓은 기체 경계층(1/h<sub>g</sub>)이 72 %를 가진다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">열유속</span><span class="eq-body"><i>q</i> = (<i>T</i><sub>rf</sub> − <i>T</i><sub>c</sub>) / ( 1/<i>h</i><sub>g</sub> + <i>t</i>/<i>k</i> + 1/<i>h</i><sub>c</sub> )</span></div>
+            <div class="eq-line"><span class="eq-label">벽 양면</span><span class="eq-body"><i>T</i><sub>wg</sub> = <i>T</i><sub>rf</sub> − <i>q</i>/<i>h</i><sub>g</sub>,   <i>T</i><sub>wc</sub> = <i>T</i><sub>c</sub> + <i>q</i>/<i>h</i><sub>c</sub>,   Δ<i>T</i><sub>wall</sub> = <i>q t</i>/<i>k</i></span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body">고온 목: <i>h</i><sub>g</sub> 30.7 kW/m²K, <i>t</i> 1.0 mm, <i>k</i>(구리) 380 W/mK, <i>h</i><sub>c</sub> 100 kW/m²K, <i>T</i><sub>c</sub> 300 K → R″ = 32.6 + 2.63 + 10.0 = 45.2×10<sup>−6</sup> m²K/W → <i>q</i> = 2,222/45.2×10<sup>−6</sup> = <strong>49.2 MW/m²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">결과</span><span class="eq-body"><i>T</i><sub>wg</sub> 921 K, <i>T</i><sub>wc</sub> 792 K, Δ<i>T</i><sub>wall</sub> 129 K — 강하의 72 %(1,601 K)가 기체 경계층, 22 %(492 K)가 냉각액 경계층, 6 %(129 K)가 벽 전도</span></div>
+            <div class="eq-line"><span class="eq-label">냉각 없음</span><span class="eq-body">복사 평형(ε 0.80): <i>h</i><sub>g</sub>(<i>T</i><sub>r</sub>−<i>T</i><sub>w</sub>) = εσ<sub>SB</sub><i>T</i><sub>w</sub><sup>4</sup> → <i>T</i><sub>w</sub> = <strong>3,252 K</strong>, <i>q</i> 5.07 MW/m² — 구리 융점 1,358 K를 넘는다</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>t</i>, <i>k</i></td><td><span class="sym-term">벽 두께, 열전도율</span> <span class="sym-origin">(wall thickness, thermal conductivity)</span><br><span class="sym-desc">구리 k 380, SUS 16.3, Inconel 11.4 W/mK — 30배 차이</span></td><td class="sym-unit-cell">m, W/mK</td></tr>
+            <tr><td class="sym-cell"><i>h</i><sub>c</sub></td><td><span class="sym-term">냉각액 쪽 대류계수</span> <span class="sym-origin">(coolant-side heat transfer coefficient)</span><br><span class="sym-desc">물 50~150 kW/m²K, 액체수소 80~200 kW/m²K</span></td><td class="sym-unit-cell">W/m²K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>c</sub></td><td><span class="sym-term">냉각액 벌크 온도</span> <span class="sym-origin">(coolant bulk temperature)</span><br><span class="sym-desc">300 K(상온 물) — 냉각수가 데워지면 오른다</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>wg</sub>, <i>T</i><sub>wc</sub></td><td><span class="sym-term">기체 쪽·냉각액 쪽 벽면 온도</span> <span class="sym-origin">(gas-side / coolant-side wall temperature)</span><br><span class="sym-desc">구리 융점 1,358 K·사용 한도 ~700 K와 비교한다</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">ε, σ<sub>SB</sub></td><td><span class="sym-term">복사율, 슈테판-볼츠만 상수</span> <span class="sym-origin">(emissivity, Stefan–Boltzmann constant)</span><br><span class="sym-desc">ε 0.8(산화 금속·흑연), σ<sub>SB</sub> 5.67×10<sup>−8</sup> W/m²K⁴</span></td><td class="sym-unit-cell">무차원, W/m²K⁴</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> <b>저항이 가장 큰 곳이 온도 강하를 가장 많이 가진다.</b> 고온 로켓 목에서 1/h<sub>g</sub> 32.6×10<sup>−6</sup>이 전체 45.2×10<sup>−6</sup>의 72 %다. 벽을 얇게 하는 것(t/k를 줄이는 것)보다 <b>기체 경계층을 얇게·차갑게 하는 것</b>(필름냉각, 고압·고유량)이 벽온도를 더 많이 낮춘다. 그래도 벽 전도가 129 K를 만들므로 구리의 높은 k가 결정적이다 — 같은 열유속을 SUS로 받으면 t/k가 110×10<sup>−6</sup>가 되어 벽이 1,800 K를 넘는다(표 4-3).</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch04-fig5-network.png" width="1600" height="900" loading="lazy" decoding="async" alt="벽 한 점의 열저항 네트워크 도해. T_rf 2,522 K에서 T_wg 921 K, T_wc 792 K, T_c 300 K로 이어지고 기체 대류 ΔT 1,601 K, 벽 전도 129 K, 냉각액 대류 ΔT 492 K. 아래에 온도 구배 그래프와 설계 순서 5단계.">
+          <figcaption>그림 4-5. 벽 한 점의 열저항 네트워크(위)와 온도 구배(아래). 2,522 K에서 300 K까지 2,222 K의 강하 중 1,601 K(72 %)가 기체 경계층에서 일어난다. 오른쪽 상자는 설계 순서 5단계와 선택지(CuCrZr 0.8 mm·η 0.45 → SF 1.49).</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch04-photo3-cece-hotfire.jpg" width="1000" height="1493" loading="lazy" decoding="async" alt="NASA의 공통 확장 극저온 엔진 CECE의 연소 시험 사진. 노즐 출구에서 밝은 화염이 나오고 있다.">
+          <figcaption>그림 4-6. NASA의 <strong>공통 확장 극저온 엔진(CECE)</strong> 연소 시험. 액체 메탄·액체 산소를 쓰는 재생냉각 엔진으로, 벽을 식히는 연료가 먼저 노즐 채널을 돌고 연소실로 들어간다 — 4장의 재생냉각 구조가 실제로 도는 모습이다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:Common_Extensible_Cryogenic_Engine.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 냉각 방식 네 가지 — 열을 어디로 보내는가</h2>
+        <p>고온 노즐을 지키는 방법은 <strong>열을 어디로 보내느냐</strong>로 갈린다. ① <strong>히트싱크</strong>(Heat sink)는 두꺼운 금속에 열을 저장한다 — 짧은 발사에만 성립한다. ② <strong>재생냉각</strong>(Regenerative cooling)은 연료나 산화제를 벽 채널로 흘려 열을 뺏고 그대로 연소실에 넣는다 — RL-10은 360개의 관을 은땜해 노즐을 만들었고, SSME·RD-180도 같은 원리다. ③ <strong>필름냉각</strong>(Film cooling)은 벽 바로 위에 얇은 냉각 막을 깔아 회복온도를 낮춘다 — 이 장의 계산에서 η<sub>f</sub> 0.30만으로 목 열유속이 68.3 → 49.2 MW/m²(−28 %)로 줄었다. ④ <strong>삭마·복사냉각</strong>(Ablative / radiation cooling)은 열을 ‘가져가는’ 대신 복사로 ‘내보낸다’ — 흑연·C/C는 3,200 K에서 복사로 5 MW/m²를 내보낼 수 있어 고체 로켓과 극초음속 시험 노즐에 쓰인다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch04-fig3-cooling.png" width="1600" height="900" loading="lazy" decoding="async" alt="노즐 냉각 네 가지 카드 도해. 히트싱크, 재생냉각, 필름냉각, 삭마·복사냉각의 원리와 대표 수치.">
+          <figcaption>그림 4-7. 노즐을 지키는 네 가지 냉각. 고온 로켓은 보통 ② 재생냉각 + ③ 필름냉각을 겹치고, 고체 로켓·극초음속 시험 노즐은 ④ 삭마·복사냉각을 쓴다.</figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 응력 — 후프·열응력·폰 미제스·안전율</h2>
+        <p>벽은 두 힘을 동시에 받는다. <strong>① 압력</strong>은 원통을 바깥으로 밀어 <strong>후프 응력</strong> σ<sub>θ</sub> = pD/(2t)를 만든다(닫힌 끝의 축 응력은 그 절반 σ<sub>z</sub> = pD/(4t)). <strong>② 온도 구배</strong>는 뜨거운 면을 압축하고 차가운 면을 잡아당기는 <strong>열응력</strong>을 만든다. 얇은 판 양면 구속에서 탄성 열응력은 σ<sub>th</sub> = EαΔT/[2(1−ν)]다.</p>
+        <p>두 응력은 방향이 다르다: 후프·축은 인장(+), 뜨거운 면의 열응력은 압축(−)이다. 합성 응력의 크기는 <strong>폰 미제스</strong>(von Mises) 등가 응력 σ<sub>vm</sub> = √(σ<sub>1</sub>² − σ<sub>1</sub>σ<sub>2</sub> + σ<sub>2</sub>²)으로 보고, 항복강도와 비교해 <strong>안전율 SF = σ<sub>y</sub>/σ<sub>vm</sub></strong>를 낸다. 계산 결과 <strong>목에서 응력은 ‘차가운 면’이 지배</strong>한다 — 뜨거운 면은 압축(–159 MPa)이라 덜 위험하고, 차가운 면이 인장 +220 MPa로 가장 크다.</p>
+
+        <section class="formula-card" id="eq-4-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-4</span><h3 class="formula-card__title">응력과 안전율 — 후프 + 열응력을 폰 미제스로</h3></div>
+          <p class="formula-card__why">원통 압력 용기의 후프 응력은 ‘압력 × 지름 ÷ (2 × 두께)’다. 열응력은 ‘탄성계수 × 열팽창계수 × 온도차’에 비례한다 — 구리는 E가 작고(110 GPa) k가 커 ΔT가 작아 유리하다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">압력</span><span class="eq-body">σ<sub>θ</sub> = <i>p D</i> / (2<i>t</i>),   σ<sub>z</sub> = <i>p D</i> / (4<i>t</i>)   (닫힌 끝 원통)</span></div>
+            <div class="eq-line"><span class="eq-label">열</span><span class="eq-body">σ<sub>th</sub> = <i>E α</i> Δ<i>T</i><sub>wall</sub> / [ 2 (1−ν) ]   (뜨거운 면 −, 차가운 면 +)</span></div>
+            <div class="eq-line"><span class="eq-label">합성·판정</span><span class="eq-body">뜨거운 면: (σ<sub>θ</sub>−σ<sub>th</sub>, σ<sub>z</sub>−σ<sub>th</sub>) · 차가운 면: (σ<sub>θ</sub>+σ<sub>th</sub>, σ<sub>z</sub>+σ<sub>th</sub>) → σ<sub>vm</sub> = √(σ<sub>1</sub>²−σ<sub>1</sub>σ<sub>2</sub>+σ<sub>2</sub>²),  SF = σ<sub>y</sub>/σ<sub>vm</sub></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (고온 목)</span><span class="eq-body"><i>p</i> 4.02 MPa, <i>D</i> 20 mm, <i>t</i> 1.0 mm → σ<sub>θ</sub> 40.2, σ<sub>z</sub> 20.1 MPa; Δ<i>T</i> 129 K, 구리 <i>E</i> 110 GPa, α 17.5×10<sup>−6</sup>, ν 0.34 → σ<sub>th</sub> <strong>188.7 MPa</strong></span></div>
+            <div class="eq-line"><span class="eq-label">결과</span><span class="eq-body">뜨거운 면 σ<sub>vm</sub> 159.5 MPa · 차가운 면 <strong>219.6 MPa</strong> → SF = 120/219.6 = <strong>0.55</strong> (항복 120 MPa 대비)</span></div>
+            <div class="eq-line"><span class="eq-label">출구</span><span class="eq-body">σ<sub>θ</sub> 3.2, σ<sub>th</sub> 29.9 → σ<sub>vm</sub> 32.3 MPa, SF 3.72 — 목이 아니라 <b>목이 결정적</b></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">σ<sub>θ</sub>, σ<sub>z</sub></td><td><span class="sym-term">후프·축 방향 응력</span> <span class="sym-origin">(hoop / axial stress)</span><br><span class="sym-desc">원통 벽의 둘레 방향·축 방향 인장 응력</span></td><td class="sym-unit-cell">MPa</td></tr>
+            <tr><td class="sym-cell"><i>p</i>, <i>D</i></td><td><span class="sym-term">국소 정압, 국소 직경</span> <span class="sym-origin">(local static pressure, local diameter)</span><br><span class="sym-desc">목 4.02 MPa·20 mm(고온), 413 kPa·20 mm(콜드)</span></td><td class="sym-unit-cell">Pa, m</td></tr>
+            <tr><td class="sym-cell">σ<sub>th</sub></td><td><span class="sym-term">열응력</span> <span class="sym-origin">(thermal stress)</span><br><span class="sym-desc">벽 두께 방향 온도 구배의 탄성 구속 응력</span></td><td class="sym-unit-cell">MPa</td></tr>
+            <tr><td class="sym-cell"><i>E</i>, α, ν</td><td><span class="sym-term">탄성계수, 선팽창계수, 푸아송비</span> <span class="sym-origin">(Young's modulus, CTE, Poisson's ratio)</span><br><span class="sym-desc">구리 110 GPa·17.5×10<sup>−6</sup>/K·0.34</span></td><td class="sym-unit-cell">GPa, 1/K, —</td></tr>
+            <tr><td class="sym-cell">σ<sub>vm</sub>, σ<sub>y</sub></td><td><span class="sym-term">폰 미제스 등가응력, 항복강도</span> <span class="sym-origin">(von Mises equivalent stress, yield strength)</span><br><span class="sym-desc">여러 방향 응력을 하나의 ‘항복 비교용’ 숫자로</span></td><td class="sym-unit-cell">MPa</td></tr>
+            <tr><td class="sym-cell">SF</td><td><span class="sym-term">안전율</span> <span class="sym-origin">(safety factor)</span><br><span class="sym-desc">SF ≥ 1.0이면 탄성 합격 — 실제 설계는 1.5 이상을 목표</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> <b>SF 0.55는 ‘틀렸다’가 아니라 ‘탄성으로는 안 된다’는 뜻이다.</b> OFHC 구리는 항복이 120 MPa 안팎(연화 상태)이라 목의 차가운 면 220 MPa에서 소성 변형한다. 실제 소형 재생냉각 노즐은 이 소성 이완을 전제로 <b>저주기 피로(변형률 범위)</b>로 설계하거나, ① 벽을 더 얇게(0.6 mm → SF 0.71) ② 필름냉각 강화(η 0.45 → 0.66) ③ CuCrZr·GRCop-84 같은 고강도 구리 합금(항복 300 MPa → SF 1.24)을 쓴다. 4장 뒤의 선택지 표 4-4가 그 조합이다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-2. 목 조건(고온 로켓)에서 벽 두께·필름 효율을 바꿔 가며 — 구리 1.0 mm·η 0.30이 기준</caption>
+            <thead><tr><th>바꾸는 값</th><th>q [MW/m²]</th><th>T<sub>wg</sub> [K]</th><th>ΔT<sub>wall</sub> [K]</th><th>σ<sub>θ</sub> [MPa]</th><th>σ<sub>th</sub> [MPa]</th><th>σ<sub>vm</sub> [MPa]</th><th>SF</th></tr></thead>
+            <tbody>
+              <tr><td>기준: OFHC 1.0 mm, η 0.30</td><td>49.2</td><td>921</td><td>129</td><td>40.2</td><td>189</td><td>220</td><td><strong>0.55</strong></td></tr>
+              <tr><td>필름 η 0.15</td><td>58.9</td><td>1,044</td><td>155</td><td>40.2</td><td>226</td><td>257</td><td>0.47</td></tr>
+              <tr><td>필름 없음 η 0</td><td>68.3</td><td>1,163</td><td>180</td><td>40.2</td><td>262</td><td>293</td><td>0.41</td></tr>
+              <tr><td>필름 η 0.45</td><td>39.2</td><td>795</td><td>103</td><td>40.2</td><td>151</td><td>182</td><td>0.66</td></tr>
+              <tr><td>벽 두께 0.6 mm</td><td>50.6</td><td>885</td><td>80</td><td>67.0</td><td>116</td><td>169</td><td>0.71</td></tr>
+              <tr><td>벽 두께 0.8 mm</td><td>49.9</td><td>904</td><td>105</td><td>50.3</td><td>153</td><td>192</td><td>0.62</td></tr>
+              <tr><td>벽 두께 1.5 mm</td><td>47.6</td><td>963</td><td>188</td><td>26.8</td><td>274</td><td>294</td><td>0.41</td></tr>
+              <tr><td>벽 두께 2.0 mm</td><td>46.1</td><td>1,003</td><td>242</td><td>20.1</td><td>353</td><td>369</td><td>0.33</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표 4-2는 <strong>두께의 역설</strong>을 보여 준다. 벽을 두껍게 하면 압력 응력(σ<sub>θ</sub>)은 줄지만, 벽 전도 저항(t/k)이 커져 ΔT가 커지고 <strong>열응력이 더 빨리 커진다</strong> — 1.0 → 2.0 mm에서 σ<sub>vm</sub>은 220 → 369 MPa로 오른다. 반대로 얇게 하면 열응력은 줄지만 후프 응력이 커진다(0.6 mm에서 67 MPa). 최적점은 0.8~1.0 mm 부근이며, <strong>필름냉각과 소재 강도</strong>로 나머지를 메운다. 표 4-4의 설계 선택지에서 CuCrZr 0.8 mm·η 0.45가 <strong>SF 1.49</strong>로 처음 ‘탄성 합격’에 들어온다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch04-photo4-rs25-nozzle.jpg" width="900" height="1353" loading="lazy" decoding="async" alt="NASA 스테니스 우주센터에서 RS-25 노즐의 단면을 살펴보는 모습. 노즐 벽의 굵은 냉각 채널 구조가 보인다.">
+          <figcaption>그림 4-8. RS-25(스페이스 셔틀 메인 엔진) 노즐의 벽 구조를 살피는 현장. 큰 노즐일수록 벽은 얇고 냉각 채널은 조밀하다 — 이 장의 1D 계산이 ‘목의 1 mm 벽’에 집중하는 이유다.<span class="credit">사진: NASA Stennis Space Center / Danny Nowlin (24AR-00040-045), <a href="https://commons.wikimedia.org/wiki/File:NASA_Marks_Halfway_Point_for_Artemis_Moon_Rocket_Engine_Certification_Series_(RS-25_nozzle_24AR-00040-045-RS-25_Nozzle-6002-T).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec8">8. 소재 비교 — 항복강도보다 ‘열전도율’이 먼저 갈라놓는다</h2>
+        <p>같은 목 조건(T<sub>rf</sub> 2,522 K, h<sub>g</sub> 30.7 kW/m²K, h<sub>c</sub> 100 kW/m²K, t 1.0 mm, p 4.02 MPa)에서 소재 일곱을 계산했다. 결과는 직관과 다르다. <strong>SUS316L과 Inconel 718은 강도가 아니라 ‘열전도율이 낮아’ 벽이 1,800~1,970 K까지 달아올라 먼저 진다</strong>(사용 한도 1,100 K·980 K 초과). 알루미늄은 k가 좋지만(167) 사용 온도 한도가 430 K로 낮다 — 콜드플로 전용이다. OFHC 구리와 CuCrZr은 k 320~380으로 열을 빨리 퍼뜨려 벽을 920~940 K에 붙들지만, 탄성 응력은 강도가 결정한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch04-fig4-materials.png" width="2520" height="860" loading="lazy" decoding="async" alt="소재별 기체 쪽 벽온도와 사용 한도, 탄성 안전율 비교 막대그래프. SUS316L 1,826 K, Inconel 718 1,967 K, OFHC 구리 921 K, CuCrZr 938 K, 흑연 1,101 K, C/C 1,451 K. 안전율은 OFHC 구리 0.55, CuCrZr 1.07, C/C 1.42.">
+          <figcaption>그림 4-9. 같은 냉각 조건에서 소재별 기체 쪽 벽온도(왼쪽, 초록 마름모 = 사용 한도)와 탄성 안전율(오른쪽). SUS316L·Inconel 718은 한도를 넘고, OFHC 구리는 SF 0.55 — CuCrZr(1.07)과 C/C(1.42)만 탄성 합격이다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-3. 소재 비교 — 목 조건에서 1D 계산한 벽온도와 응력, 그리고 소재 고유 성질</caption>
+            <thead><tr><th>소재</th><th>k [W/mK]</th><th>α [10<sup>−6</sup>/K]</th><th>T<sub>wg</sub> [K]</th><th>ΔT [K]</th><th>σ<sub>th</sub> [MPa]</th><th>σ<sub>vm</sub> [MPa]</th><th>항복(대표) [MPa]</th><th>SF</th><th>사용 한도·특징</th></tr></thead>
+            <tbody>
+              <tr><td>Al6061-T6</td><td>167</td><td>23.6</td><td>1,032</td><td>274</td><td>333</td><td>364</td><td>276</td><td>0.76</td><td>430 K — 콜드플로 전용</td></tr>
+              <tr><td>SUS316L</td><td>16.3</td><td>16.0</td><td><strong>1,826</strong></td><td>1,312</td><td>2,894</td><td>2,924</td><td>170</td><td>0.06</td><td>1,100 K — 벽이 한도 초과</td></tr>
+              <tr><td>Inconel 718</td><td>11.4</td><td>13.0</td><td><strong>1,967</strong></td><td>1,496</td><td>2,740</td><td>2,770</td><td>720</td><td>0.26</td><td>980 K — 고온강도는 좋지만 k가 낮다</td></tr>
+              <tr><td>OFHC 구리</td><td>380</td><td>17.5</td><td>921</td><td>129</td><td>189</td><td>220</td><td>120</td><td>0.55</td><td>700 K — 재생냉각 목·연소실 라이너</td></tr>
+              <tr><td>CuCrZr</td><td>320</td><td>17.0</td><td>938</td><td>152</td><td>251</td><td>281</td><td>300</td><td><strong>1.07</strong></td><td>700 K — 시효경화 구리 합금</td></tr>
+              <tr><td>흑연 (Graphite)</td><td>120</td><td>4.5</td><td>1,101</td><td>364</td><td>10</td><td>44</td><td>40</td><td>0.91</td><td>3,000 K — 삭마/복사, 1회용</td></tr>
+              <tr><td>C/C 복합재</td><td>40</td><td>1.0</td><td>1,451</td><td>822</td><td>31</td><td>63</td><td>90</td><td><strong>1.42</strong></td><td>3,300 K — 극히 낮은 열팽창</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>표 4-3의 흑연·C/C 줄은 <strong>같은 액체냉각을 가정한 비교</strong>다(물리적으로는 복사냉각을 쓴다). 복사냉각으로 계산하면 흑연·C/C의 벽온도는 <strong>3,241 K</strong>(ε 0.85)로 올라가지만, 열유속은 5.3 MW/m²로 떨어지고 열응력은 거의 0이다(낮은 E·α). 탄소의 승화 한도(~3,900 K) 안이므로 <strong>복사냉각이 실제로 성립</strong>한다 — 고체 로켓 노즐이 바로 이 방식으로 버틴다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-4. 설계 선택지 — 벽 두께·필름 효율·소재를 함께 바꿔 SF를 1 위로</caption>
+            <thead><tr><th>선택지</th><th>q [MW/m²]</th><th>T<sub>wg</sub> [K]</th><th>T<sub>wc</sub> [K]</th><th>ΔT [K]</th><th>σ<sub>th</sub> [MPa]</th><th>σ<sub>vm</sub> [MPa]</th><th>SF</th></tr></thead>
+            <tbody>
+              <tr><td>OFHC 1.0 mm, η 0.30 (기준)</td><td>49.2</td><td>921</td><td>792</td><td>129</td><td>189</td><td>220</td><td>0.55</td></tr>
+              <tr><td>OFHC 1.0 mm, η 0.45</td><td>39.2</td><td>795</td><td>692</td><td>103</td><td>151</td><td>182</td><td>0.66</td></tr>
+              <tr><td>OFHC 0.6 mm, η 0.30</td><td>50.6</td><td>885</td><td>806</td><td>80</td><td>116</td><td>169</td><td>0.71</td></tr>
+              <tr><td>OFHC 0.6 mm, η 0.45</td><td>40.3</td><td>767</td><td>703</td><td>64</td><td>93</td><td>146</td><td>0.82</td></tr>
+              <tr><td>CuCrZr 0.8 mm, η 0.30</td><td>49.3</td><td>917</td><td>793</td><td>123</td><td>203</td><td>242</td><td><strong>1.24</strong></td></tr>
+              <tr><td>CuCrZr 0.8 mm, η 0.45</td><td>39.4</td><td>792</td><td>694</td><td>98</td><td>162</td><td>201</td><td><strong>1.49</strong></td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec9">9. 비정상 열전도 — 벽은 얼마나 빨리 뜨거워지는가</h2>
+        <p>지금까지는 <strong>정상 상태</strong>였다. 발사는 수 초~수십 초이고 시동·정지가 있으므로 <strong>비정상</strong> 1D 열전도를 본다. 시간 축이 필요할 때만 식은 간단하다 — 열확산 계수 α<sub>th</sub> = k/(ρc<sub>p</sub>) 하나로 시간 척도가 정해진다.</p>
+
+        <section class="formula-card" id="eq-4-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-5</span><h3 class="formula-card__title">비정상 1D 열전도 — 확산 시간 τ와 침투 깊이</h3></div>
+          <p class="formula-card__why">두께 t의 벽이 오른쪽 온도가 바뀌는 데 걸리는 시간은 t²/α<sub>th</sub> 규모다. 열이 벽을 ‘가로지르는’ 데 걸리는 시간이 발사 시간보다 짧으면 정상 상태로 보고, 길면 벽 표면만 먼저 달아오른다(열충격).</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">식</span><span class="eq-body">∂<i>T</i>/∂<i>t</i> = α<sub>th</sub> ∂²<i>T</i>/∂<i>x</i>²,   α<sub>th</sub> = <i>k</i> / (ρ <i>c</i><sub>p</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">시간 척도</span><span class="eq-body">τ = <i>t</i>² / α<sub>th</sub>   (벽을 가로지르는 확산 시간),   침투 깊이 δ<sub>th</sub> ≈ √(α<sub>th</sub> <i>t</i><sub>burn</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">구리</span><span class="eq-body">α<sub>th</sub> = 380/(8,960×385) = 1.10×10<sup>−4</sup> m²/s → t 1 mm: τ = 9.1 ms, 2 s 발사 침투 깊이 14.8 mm — 벽은 사실상 정상 상태</span></div>
+            <div class="eq-line"><span class="eq-label">SUS316L</span><span class="eq-body">α<sub>th</sub> = 16.3/(7,980×500) = 4.1×10<sup>−6</sup> → τ = 245 ms — 2 s 발사에도 표면 구배가 크다</span></div>
+            <div class="eq-line"><span class="eq-label">Inconel 718</span><span class="eq-body">α<sub>th</sub> = 11.4/(8,190×435) = 3.2×10<sup>−6</sup> → τ = 312 ms — 시동 직후 표면 열충격(thermal shock)이 가장 크다</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">α<sub>th</sub></td><td><span class="sym-term">열확산 계수</span> <span class="sym-origin">(thermal diffusivity)</span><br><span class="sym-desc">k/(ρc<sub>p</sub>) — 열이 퍼지는 속도</span></td><td class="sym-unit-cell">m²/s</td></tr>
+            <tr><td class="sym-cell">ρ, <i>c</i><sub>p</sub></td><td><span class="sym-term">밀도, 비열</span> <span class="sym-origin">(density, specific heat)</span><br><span class="sym-desc">구리 8,960 kg/m³·385 J/kgK</span></td><td class="sym-unit-cell">kg/m³, J/kgK</td></tr>
+            <tr><td class="sym-cell">τ</td><td><span class="sym-term">확산 시간</span> <span class="sym-origin">(diffusion time)</span><br><span class="sym-desc">두께 t를 열이 가로지르는 시간 t²/α<sub>th</sub></span></td><td class="sym-unit-cell">s</td></tr>
+            <tr><td class="sym-cell">δ<sub>th</sub></td><td><span class="sym-term">열 침투 깊이</span> <span class="sym-origin">(thermal penetration depth)</span><br><span class="sym-desc">연소 t초 동안 열이 퍼진 거리 √(α<sub>th</sub>t)</span></td><td class="sym-unit-cell">m</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> <b>구리 목은 시동 10 ms 만에 정상 상태에 도달</b>한다 — 그래서 4장의 정상 계산이 짧은 발사에도 유효하다. 반대로 Inconel·SUS는 0.3 s 정도 걸려 시동 직후 표면이 더 뜨겁다(열충격). FSI 해석에서는 이 시간 축의 온도 구배가 <b>열팽창·간극 변화</b>(목 인서트와 본체의 팽창 차이)로 이어지고, CHT 해석에서는 3장의 CFD 벽면 열유속을 고체 열전도에 넘겨 이 장의 1D 저항을 대체한다. 1D 계산은 그 해석의 <b>초기값과 검산</b>이다.</p>
+        </section>
+
+        <div class="callout">
+          <strong>따라 하기 — 열·구조 1D 검산 10걸음 (고온 로켓)</strong>
+          ① T<sub>0</sub> 3,500 K·P<sub>0</sub> 7 MPa·γ 1.15·R 380으로 c* 1,806 m/s를 확인한다(식 1-6).<br>
+          ② 식 4-1로 목 회복온도 T<sub>r</sub> 3,475 K, 필름 η<sub>f</sub> 0.30으로 T<sub>rf</sub> 2,522 K를 구한다.<br>
+          ③ 식 4-2로 μ(3,500 K) 8.36×10<sup>−5</sup>, c<sub>p</sub> 2,913, P<sub>0</sub>/c* 3,876을 넣고 h<sub>g</sub>를 반복 계산한다 → σ 1.34, h<sub>g</sub> 30,712 W/m²K.<br>
+          ④ 식 4-3으로 R″ = 1/h<sub>g</sub> + t/k + 1/h<sub>c</sub> = 32.6 + 2.63 + 10.0 = 45.2×10<sup>−6</sup> → q 49.2 MW/m², T<sub>wg</sub> 921 K, T<sub>wc</sub> 792 K.<br>
+          ⑤ 식 4-4로 σ<sub>θ</sub> = 4.02 MPa×20 mm/(2×1.0 mm) = 40.2 MPa, σ<sub>z</sub> 20.1 MPa를 구한다.<br>
+          ⑥ ΔT 129 K로 σ<sub>th</sub> = 110 GPa×17.5×10<sup>−6</sup>×129/1.32 = 188.7 MPa.<br>
+          ⑦ 뜨거운 면·차가운 면 각각 폰 미제스 → 최대 220 MPa(차가운 면), SF = 120/220 = 0.55.<br>
+          ⑧ 필름 η 0.45와 벽 0.6 mm로 다시 계산해 SF가 0.82까지 오르는지 확인한다(표 4-2).<br>
+          ⑨ CuCrZr(항복 300 MPa) 0.8 mm·η 0.45로 SF 1.49 — 여기서 ‘탄성 합격’.<br>
+          ⑩ 식 4-5로 구리 τ 9.1 ms·Inconel τ 312 ms를 계산해, 정상 상태 가정이 고온 로켓 시동 0.3 s 안에 성립하는지 판단한다.
+        </div>
+
+        <h2 id="sec10">10. 다운로드 — 열·구조 계산기와 결과 CSV</h2>
+        <p>아래 스크립트는 <strong>표준 라이브러리만</strong> 쓴다. <code>python3 nozzle_thermal_stress.py</code>를 실행하면 윤곽(목 원호 2r* + 15° 원추)을 따라 Bartz·회복온도·1D 열저항·응력을 계산해 콜드/고온 두 경우의 표를 출력하고 CSV를 쓴다. 머리말의 <code>CASES</code>에서 P<sub>0</sub>·T<sub>0</sub>·γ·R·벽 두께·h<sub>c</sub>·η<sub>f</sub>만 바꾸면 다른 엔진을 계산한다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">nozzle_thermal_stress.py — Bartz·회복온도·1D 열저항·응력·소재 비교</span>
+            <span class="dl-card__d">윤곽(수렴부 5차 40 mm → 목 원호 R_c 2r* → 15° 원추)을 따라 M(x) → Bartz h_g(σ 반복) → T_r·T_rf → q·T_wg·T_wc → 후프·열응력·폰 미제스·SF. 콜드(Al 2 mm, 복사 평형)와 고온(OFHC 구리 1 mm, 재생+필름 η 0.30)을 한 번에 계산하고, 필름 효율·벽 두께·소재 선택지 표를 함께 출력한다.</span>
+            <span class="dl-card__meta">nozzle_thermal_stress.py · 17,654 B<br>sha256 87c8abc5…c8c5f</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_thermal_stress.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 130행</span>
+            <span class="dl-card__t">nozzle_thermal_stress.csv — 콜드·고온 두 경우의 단면별 값 65점씩</span>
+            <span class="dl-card__d">열: case(cold/hot) · x_mm · r_mm · t_mm · M · A_over_Astar · P_kPa · T_K · T_r_K · T_rf_K · h_g_W_m2K · q_MW_m2 · T_wg_K · T_wc_K · sigma_hoop_MPa · sigma_axial_MPa · sigma_thermal_MPa · sigma_vm_hot_MPa · sigma_vm_cold_MPa · sigma_vm_MPa · SF_yield. 엑셀에서 q(x)·T_wg(x)를 그대로 그릴 수 있다.</span>
+            <span class="dl-card__meta">nozzle_thermal_stress.csv · 16,967 B · 130행<br>sha256 928775bc…d3e08</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_thermal_stress.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 nozzle_thermal_stress.py</code>. 콜드플로의 q는 W/m² 단위로 보려면 CSV의 q_MW_m2 값에 10<sup>6</sup>을 곱한다(0.00001 MW/m² = 10 W/m²).</p>
+
+        <h2 id="sec11">11. 정리 — 그리고 5장</h2>
+        <p>4장의 답은 세 숫자다. <strong>① 콜드플로</strong>: 목 회복온도 294.8 K, h<sub>g</sub> 2,949 W/m²K, q 3 W/m², σ<sub>vm</sub> 1.8 MPa(SF 154) — 열은 문제가 아니고 결로·동상이 문제다. <strong>② 고온 로켓</strong>: 목 q 49.2 MW/m², T<sub>wg</sub> 921 K, ΔT 129 K, σ<sub>vm</sub> 220 MPa(SF 0.55) — 탄성으로는 안 되고 CuCrZr 0.8 mm·η 0.45로 SF 1.49. <strong>③ 연성</strong>: CHT는 3장의 벽 열유속을 고체로 넘기고, FSI는 그 온도 구배를 열팽창·응력으로 옮긴다. 1D 계산은 그 해석의 입력과 검산이다.</p>
+        <p>열이 정해졌으니 이제 <strong>만든다</strong>. 5장은 CNC 선삭·5축 밀링·와이어·형조 EDM·LPBF 금속 3D·전주도금을 공차·조도·비용·리드타임으로 비교하고, 프라모델 조립 설명서처럼 <strong>목 인서트·O-링 그루브·볼트 토크 순서·정렬 핀·압력포트 탭</strong>의 가공·조립 순서와 <strong>보어 게이지·CMM·조도계·수압 1.5×MEOP</strong> 검사 체크리스트를 다룬다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① 식 4-2에서 목 직경 D*를 20 → 40 mm로 바꾸면 h<sub>g</sub>가 2<sup>0.2</sup> ≈ 1.15배 작아진다 — 큰 노즐의 열유속이 왜 낮은지 설명해 보기. ② 식 4-3에서 h<sub>c</sub>를 100 → 50 kW/m²K로 줄이면 T<sub>wg</sub>가 921 K에서 얼마로 오르는지 계산하기(ΔT<sub>냉각</sub>이 492 → 984 K로 두 배). ③ 표 4-2에서 벽 두께 0.6 mm와 2.0 mm의 σ<sub>vm</sub>(169 vs 369 MPa)을 비교하고, ‘얇을수록 무조건 좋은가’를 후프 응력 67 MPa와 함께 설명하기. ④ 식 4-5로 SUS316L 벽 0.5 mm의 확산 시간 τ를 구해(0.5²/4.1×10<sup>−6</sup> ≈ 61 ms) 2초 발사에서 정상 상태로 볼 수 있는지 판단하기. ⑤ <code>nozzle_thermal_stress.py</code>의 콜드 경우 <code>eps</code>를 4.0(마하 3.0)으로 바꿔 출구 회복온도를 계산하고, 배기 정온도(약 107 K)와 얼마나 다른지 확인하기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://openlibrary.org/search?q=Sutton+Rocket+Propulsion+Elements" rel="noopener">G. P. Sutton &amp; O. Biblarz, <em>Rocket Propulsion Elements</em>, 9th ed., Wiley (경계층 열전달·냉각)</a> · <a href="https://openlibrary.org/search?q=Huzel+Huang+Design+of+Liquid+Propellant+Rocket+Engines" rel="noopener">D. K. Huzel &amp; D. H. Huang, <em>Modern Engineering for Design of Liquid-Propellant Rocket Engines</em>, AIAA (재생냉각·열응력)</a> · <a href="https://ntrs.nasa.gov/search?q=Bartz%20simple%20equation%20rocket%20nozzle%20convective%20heat%20transfer" rel="noopener">D. R. Bartz, “A Simple Equation for Rapid Estimation of Rocket Nozzle Convective Heat Transfer Coefficients”, <em>Jet Propulsion</em> 27(1), 1957 (NASA NTRS)</a> · <a href="https://openlibrary.org/search?q=Schlichting+Boundary-Layer+Theory" rel="noopener">H. Schlichting &amp; K. Gersten, <em>Boundary-Layer Theory</em>, Springer (회복 인자·비정상 열전도)</a> · <a href="https://www.nasa.gov/wp-content/uploads/2023/04/sp-8120.pdf" rel="noopener">NASA SP-8120, <em>Liquid Rocket Engine Nozzles</em></a> · <a href="p20-ch03.html">20편 3장. CFD 해석 실전 — 격자·k-ω SST·충격파 다이아몬드와 박리 판정</a> · <a href="p20-ch05.html">20편 5장. 제작 방법과 치수·조도 검사</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p20-ch03.html">
+          <span class="k">이전 글</span>
+          <span class="t">20편 3장. CFD 해석 실전 — 격자·k-ω SST·충격파 다이아몬드와 박리 판정</span>
+        </a>
+        <a class="next" href="p20-ch05.html">
+          <span class="k">다음 글</span>
+          <span class="t">20편 5장. 제작 방법과 치수·조도 검사 — CNC·EDM·LPBF와 프라모델식 조립 설명서</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224e"></script>
+</body>
+</html>

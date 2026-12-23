@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>20편 6장. 실제 성능 확인 실험 — 콜드플로 &amp; 연소 시험, 센서·불확도·슐리렌 — 바람과 불의 공학</title>
+<meta name="description" content="콜드플로 시험 후처리 — 정상 구간 0.80~4.50 s 평균(369행), c* 428.4 m/s(이론 428.2, +0.05 %), C_F 1.1799(1D 1.2076, −2.29 %), F 289.3 N, I_sp 51.54 s, 벽압 탭 4개(압력 마하 −0.2~−0.3 %), 슐리렌 마하각 30.6° → M 1.964 ± 0.023, 불확도 예산(RSS c* 0.83 %·U 1.65 %, C_F 0.33 %·U 0.66 %), 트러블슈팅 8종 — 수식 카드 3·도해 5·사진 4·표 5·스크립트·CSV 2.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p20-ch06.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="20편 6장. 실제 성능 확인 실험 — 콜드플로 &amp; 연소 시험, 센서·불확도·슐리렌">
+<meta property="og:description" content="c* 428.4 m/s(+0.05 %), C_F 1.1799(−2.29 %), F 289.3 N, 슐리렌 μ 30.6° → M 1.964, 불확도 예산 c* U 1.65 %·C_F U 0.66 %, 인터록 10·트러블슈팅 8 — 스크립트·CSV.">
+<meta property="og:url" content="https://sangwookjin.github.io/p20-ch06.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p20-ch06-fig4-compare.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "20편 6장. 실제 성능 확인 실험 — 콜드플로 &amp; 연소 시험, 센서·불확도·슐리렌",
+  "description": "c* 428.4 m/s(+0.05 %), C_F 1.1799(−2.29 %), F 289.3 N, 슐리렌 μ 30.6° → M 1.964, 불확도 예산 c* U 1.65 %·C_F U 0.66 %, 인터록 10·트러블슈팅 8 — 스크립트·CSV.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p20-ch06.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p20-ch06.html",
+  "image": "https://sangwookjin.github.io/assets/img/p20-ch06-fig4-compare.png",
+  "articleSection": "20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p20-outline">20편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p20-outline">20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드</a>
+        </nav>
+        <p class="eyebrow">20편 · 초음속 노즐 설계 · 제작 · 실험 실전 가이드 · 6장</p>
+        <span class="chip">20편 · 6장</span>
+        <h1>실제 성능 확인 실험 — <span style="white-space:nowrap">콜드플로 &amp; 연소 시험,</span> <span style="white-space:nowrap">센서·불확도·슐리렌</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 32분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">계산은 296.7 N을 말한다. 실제 노즐은 얼마를 낼까? 6장은 노즐을 시험대에 올린다 — <strong>시험장 배치와 인터록(방호벽·원격 밸브·소음 130~160 dB)</strong>, <strong>센서 배치</strong>(정체압·정체온도·벽면 정압 탭 4개·추력 로드셀·고속 압력·열전대·슐리렌), <strong>질량유량·추력·c*·C<sub>F</sub> 실측 계산</strong>과 이론 대비 비교, <strong>불확도 예산</strong>(RSS 전파), 그리고 <strong>슐리렌 마하각</strong>(sin μ = 1/M)으로 출구 마하를 확인하는 법을 다룬다. 예시 데이터는 100 Hz·6초 가상 시험 기록(<code>nozzle_test_sample.csv</code>)이고, 스크립트 한 번으로 후처리·불확도·합격 판정까지 나온다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 시험은 계산을 ‘반박’하는 일</h2>
+        <p>1~5장은 설계(296.7 N), 윤곽(λ 0.983 → 291.6 N), CFD(점성 → 287.4 N), 열·구조, 제작을 거쳤다. 6장은 그 사슬의 마지막 고리다. 확인할 것은 다섯 숫자다 — <strong>목 질량유량 ṁ</strong>, <strong>추력 F</strong>, <strong>특성속도 c*</strong>, <strong>추력계수 C<sub>F</sub></strong>, 그리고 <strong>출구 마하수 M<sub>e</sub></strong>(벽면 압력·슐리렌).</p>
+        <p>각 숫자는 서로 다른 것을 검증한다. <strong>c*</strong>는 연소·전실 조건(P<sub>0</sub>, T<sub>0</sub>, 기체)과 목 면적의 함수다 — ‘가스가 제대로 질식했는가’. <strong>C<sub>F</sub></strong>는 노즐 윤곽·팽창·점성의 함수다 — ‘팽창이 제대로 됐는가’. 이 둘을 갈라 보면 ‘전실 문제’와 ‘노즐 문제’가 구분된다. 그 구분이 이 장의 핵심이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch06-fig1-site.png" width="1600" height="900" loading="lazy" decoding="async" alt="콜드플로 시험장 배치 도해. 압축기·건조기, 저장 탱크, 원격 차단 밸브, 정체실, 노즐, 배기 디퓨저, 방호벽과 원격 조작실, 아래 인터록 체크리스트 10항목.">
+          <figcaption>그림 6-1. 콜드플로 시험장 배치. 공기는 압축기·건조기 → 저장 탱크 → 원격 차단 밸브 → 정체실 → 노즐 → 배기 덕트로 흐른다. 사람은 방호벽 뒤 조작실에서 원격으로 열고, 아래 10줄의 인터록이 모두 ‘예’일 때만 밸브를 연다.</figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 시험장 배치와 시운전 안전</h2>
+        <p>초음속 노즐의 배기는 조용하지 않다. 출구 517.6 m/s의 제트는 소음원으로 <strong>130~160 dB</strong>를 낸다 — 진공 청소기(70 dB)의 100만~1억 배, 귀에 즉시 손상을 주는 수준이다. 소음은 제트 속도의 8제곱에 비례한다(라이트힐 법칙, L ∝ ρV<sup>8</sup>D²) — 속도를 2배로 하면 소음 에너지는 256배다. 그래서 시험장은 <strong>배기 덕트·소음기</strong>로 제트를 밖으로 돌리고, <strong>방호벽</strong>(콘크리트·강판) 뒤에서 원격으로 조작한다.</p>
+        <p><strong>압력</strong>도 위험하다. 저장 탱크 10 bar·수 m³의 공기는 78 kJ(PV) 안팎의 에너지를 품는다 — 밸브가 갑자기 열리면 배관이 튀고 사람이 다친다. 그래서 <strong>원격 차단 밸브</strong>, <strong>비상 정지(E-stop)</strong>, <strong>압력 릴리프 밸브</strong>, <strong>2인 1조</strong>, <strong>청력 보호구(NRR 30 dB 이상)</strong>가 기본이다. <strong>온도</strong>는 콜드플로 출구 166.7 K(동상)·고온 시험 2,500~3,500 K(화상·화재) 둘 다 확인한다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 시험 전 인터록 — 하나라도 ‘아니오’면 밸브를 열지 않는다</caption>
+            <thead><tr><th>#</th><th>확인 항목</th><th>왜</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>방호벽·조작실 밖에 사람 없음(출입 통제)</td><td>파편·소음·제트</td></tr>
+              <tr><td>2</td><td>배기 덕트·소음기 연결, 배기 방향 정리</td><td>제트 반사·소음</td></tr>
+              <tr><td>3</td><td>압축기·탱크 압력 확인, 드레인 닫힘</td><td>과압·물 유입</td></tr>
+              <tr><td>4</td><td>원격 밸브 개폐·비상 정지 동작 시험</td><td>정지 불능 방지</td></tr>
+              <tr><td>5</td><td>P<sub>0</sub>·T<sub>0</sub>·로드셀 영점, DAQ 기록 시작</td><td>데이터 품질</td></tr>
+              <tr><td>6</td><td>누설 냄새·이상음 없음(비눗물)</td><td>조립 누설</td></tr>
+              <tr><td>7</td><td>노즐·플랜지 볼트 토크 표시선 확인</td><td>풀림·불균일</td></tr>
+              <tr><td>8</td><td>건조도(이슬점 −60 °C 이하) 확인</td><td>결로·동상(4장)</td></tr>
+              <tr><td>9</td><td>보호구·교신 채널, 2인 1조</td><td>비상 대응</td></tr>
+              <tr><td>10</td><td>시험 후 블리드·드레인·냉각 순서 확인</td><td>잔압·물기</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec3">3. 센서 배치 — 노즐 한 개에 계측 13점</h2>
+        <p>측정점은 ‘이론과 직접 비교할 수 있는 것’만 고른다. <strong>① 정체압 P<sub>0</sub></strong>(0~1.6 MPa, 0.1 % FS)과 <strong>② 정체온도 T<sub>0</sub></strong>(K형 열전대)는 정체실에, <strong>③ 벽면 정압 탭 4개</strong>는 원추 벽 x = 2.0·4.5·7.5·10.5 mm에, <strong>④ 고속 압력 센서</strong>는 시동 과도(數 ms)를 보려고 정체실에, <strong>⑤ 벽 열전대</strong>는 출구 외벽에, <strong>⑥ 추력 로드셀</strong>은 정체실 전체를 지지하는 구조에 단다. <strong>⑦ 슐리렌</strong>은 출구 제트의 마하각·다이아몬드를 광학으로 본다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch06-fig2-sensors.png" width="1600" height="900" loading="lazy" decoding="async" alt="노즐 센서 배치도. 정체실 P0, T0, 벽면 정압 탭 P_w1~P_w4, 고속 압력, 벽 열전대, 추력 로드셀, 슐리렌 광학 창, DAQ, 센서 사양 표.">
+          <figcaption>그림 6-2. 센서 배치도(계측 13점). 정체실의 P<sub>0</sub>·T<sub>0</sub>, 원추 벽의 정압 탭 4개, 고속 압력·벽 열전대, 정체실을 지지하는 추력 로드셀, 출구의 슐리렌 광학, 그리고 100 kHz DAQ. 아래 표는 각 센서의 사양과 1σ 표준불확도다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-2. 센서 사양과 표준불확도(1σ) — 불확도 예산의 입력</caption>
+            <thead><tr><th>측정량</th><th>센서·방식</th><th>범위·정밀도</th><th>표준불확도 1σ</th><th>기준값 대비</th></tr></thead>
+            <tbody>
+              <tr><th>정체압 P<sub>0</sub></th><td>압전 트랜스듀서</td><td>0~1.6 MPa, 0.1 % FS</td><td>0.8 kPa (보정 후)</td><td>0.10 % (780 kPa)</td></tr>
+              <tr><th>정체온도 T<sub>0</sub></th><td>K형 열전대</td><td>±1.1 K + 전실 불균일 0.3 %</td><td>1.2 K</td><td>0.40 % (299 K)</td></tr>
+              <tr><th>질량유량 ṁ</th><td>벤투리 차압식</td><td>보정곡선 1σ 0.8 %</td><td>—</td><td>0.80 %</td></tr>
+              <tr><th>추력 F</th><td>로드셀 1 kN</td><td>0.1 % FS + 영점 0.15 %</td><td>0.6 N</td><td>0.21 % (289 N)</td></tr>
+              <tr><th>목 직경 D*</th><td>마이크로미터 3점</td><td>±0.010 mm</td><td>0.010 mm</td><td>0.05 % → A* 0.10 %</td></tr>
+              <tr><th>마하각 μ</th><td>슐리렌 눈금 판독</td><td>±0.4°</td><td>0.4°</td><td>M ± 0.023</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec4">4. 콜드플로 시험 데이터 — 정상 구간과 평균</h2>
+        <p>시험 기록은 100 Hz로 6초를 받는다(601행). 시동 0.8초, 정상 3.7초, 정지 0.5초. 분석은 <strong>정상 구간</strong>만 쓴다 — 스크립트는 P<sub>0</sub>가 최대값의 99.5 % 이상인 연속 구간(0.80~4.50 s, 369행)을 자동으로 고른다. 정상 구간 안에서도 P<sub>0</sub>는 탱크가 비며 <strong>−0.8 kPa/s</strong>씩 완만히 떨어지므로, 구간 평균을 쓰고 평균의 표준불확도(소음/√n, 0.006 %)는 계통 불확도보다 작다는 것을 확인한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch06-fig3-series.png" width="2080" height="1320" loading="lazy" decoding="async" alt="콜드플로 시험 시계열 그래프 세 패널. 정체압 782 kPa 시동 0.8초와 블로우다운, 추력 289 N, 질량유량 0.572 kg/s, 정상 구간 음영.">
+          <figcaption>그림 6-3. 콜드플로 시험 기록(가상 100 Hz, 6 s). 위부터 정체압 P<sub>0</sub>( kPa)·추력 F(N)·질량유량 ṁ(kg/s). 노란 음영이 정상 구간 0.80~4.50 s — 이 구간의 평균이 아래의 실측값이 된다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-3. 정상 구간 평균(369행) — 채널별 평균과 표준편차</caption>
+            <thead><tr><th>채널</th><th>평균</th><th>표준편차(점별)</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td>P<sub>0</sub> [kPa]</td><td>780.55</td><td>0.94</td><td>−0.8 kPa/s 블로우다운</td></tr>
+              <tr><td>T<sub>0</sub> [K]</td><td>299.43</td><td>0.39</td><td>상온 공기</td></tr>
+              <tr><td>ṁ [kg/s]</td><td>0.5724</td><td>0.001</td><td>벤투리</td></tr>
+              <tr><td>F [N]</td><td>289.34</td><td>0.62</td><td>로드셀</td></tr>
+              <tr><td>P<sub>w1</sub> [kPa] (x 2.0 mm)</td><td>249.84</td><td>0.62</td><td>M 1.387 (압력)</td></tr>
+              <tr><td>P<sub>w2</sub> [kPa] (x 4.5 mm)</td><td>182.88</td><td>0.43</td><td>M 1.603</td></tr>
+              <tr><td>P<sub>w3</sub> [kPa] (x 7.5 mm)</td><td>135.99</td><td>0.34</td><td>M 1.799</td></tr>
+              <tr><td>P<sub>w4</sub> [kPa] (x 10.5 mm)</td><td>105.63</td><td>0.26</td><td>M 1.963</td></tr>
+              <tr><td>T<sub>w1</sub> [K] (출구 외벽)</td><td>285.5</td><td>0.39</td><td>회복온도 286 K 근처</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec5">5. 질량유량·추력·c*·C<sub>F</sub> — 실측 계산과 이론 비교</h2>
+        <p>실측 성능은 놀랄 만큼 간단한 세 식으로 나온다. <strong>c*</strong>는 ‘전실–목’ 이야기이고, <strong>C<sub>F</sub></strong>는 ‘노즐’ 이야기다. 이 둘을 곱하면 추력이 된다(F = ṁ c* C<sub>F</sub> = P<sub>0</sub>A* C<sub>F</sub>).</p>
+
+        <section class="formula-card" id="eq-6-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-1</span><h3 class="formula-card__title">실측 c*·C<sub>F</sub>·I<sub>sp</sub> — 측정값에서 바로</h3></div>
+          <p class="formula-card__why">P<sub>0</sub>·A*·ṁ만 알면 c*가, F·P<sub>0</sub>·A*만 알면 C<sub>F</sub>가 나온다. 두 값은 서로 다른 물리를 담으므로, 이론과의 차이를 따로 따지면 문제의 출처가 갈린다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body"><i>c</i>* = <i>P</i><sub>0</sub> <i>A</i>* / ṁ,   <i>C</i><sub>F</sub> = <i>F</i> / (<i>P</i><sub>0</sub> <i>A</i>*),   <i>I</i><sub>sp</sub> = <i>F</i> / (ṁ <i>g</i><sub>0</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">이론</span><span class="eq-body"><i>c</i>*<sub>th</sub> = √(<i>R T</i><sub>0</sub>) / Γ,   Γ = √γ (2/(γ+1))<sup>(γ+1)/(2(γ−1))</sup> = 0.6847 (γ 1.4) → 428.2 m/s (T<sub>0</sub> 299.4 K)</span></div>
+            <div class="eq-line"><span class="eq-label">실측</span><span class="eq-body"><i>A</i>* = 314.159 mm² → <i>c</i>* = 780.55×10<sup>3</sup>×3.1416×10<sup>−4</sup>/0.5724 = <strong>428.4 m/s</strong> (+0.05 %)</span></div>
+            <div class="eq-line"><span class="eq-label">C<sub>F</sub>·F</span><span class="eq-body"><i>C</i><sub>F</sub> = 289.34/(780.55×10<sup>3</sup>×3.1416×10<sup>−4</sup>) = <strong>1.1799</strong> (1D 1.2076 대비 −2.29 %);  <i>F</i><sub>1D</sub> = 296.1 N (T<sub>0</sub> 299.4 K 기준)</span></div>
+            <div class="eq-line"><span class="eq-label">손실 분해</span><span class="eq-body">원추 15° 발산 λ 0.983 → 1.7 % (291.1 N), 나머지 <strong>0.60 %</strong>가 벽 마찰·경계층 배제·열손실 → <i>F</i> 289.3 N</span></div>
+            <div class="eq-line"><span class="eq-label">I<sub>sp</sub></span><span class="eq-body">289.34/(0.5724×9.80665) = <strong>51.54 s</strong> (상온 공기 콜드플로 — 화학추력과 비교하지 말 것)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>c</i>*</td><td><span class="sym-term">특성속도</span> <span class="sym-origin">(characteristic velocity)</span><br><span class="sym-desc">전실 조건과 목 면적만의 함수 — ‘가스가 제대로 질식했는가’</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>C</i><sub>F</sub></td><td><span class="sym-term">추력계수</span> <span class="sym-origin">(thrust coefficient)</span><br><span class="sym-desc">F/(P<sub>0</sub>A*) — 노즐 윤곽·팽창·점성의 함수</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>I</i><sub>sp</sub></td><td><span class="sym-term">비추력</span> <span class="sym-origin">(specific impulse)</span><br><span class="sym-desc">F/(ṁg<sub>0</sub>) — 초, ‘1 kg의 추진제가 1 kgf 추력을 내는 시간’</span></td><td class="sym-unit-cell">s</td></tr>
+            <tr><td class="sym-cell">Γ</td><td><span class="sym-term">Vandenkerckhove 함수</span> <span class="sym-origin">(isentropic exponent function)</span><br><span class="sym-desc">√γ·(2/(γ+1))^((γ+1)/(2(γ−1))) — γ 1.4에서 0.6847</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell">λ</td><td><span class="sym-term">발산 손실 계수</span> <span class="sym-origin">(divergence loss factor)</span><br><span class="sym-desc">원추 15°에서 0.983 (2장)</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>g</i><sub>0</sub></td><td><span class="sym-term">표준 중력가속도</span> <span class="sym-origin">(standard gravity)</span><br><span class="sym-desc">9.80665 m/s² — I<sub>sp</sub>의 kgf 단위 정의</span></td><td class="sym-unit-cell">m/s²</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> <b>c*는 이론과 0.05 % 안에서 맞고, C<sub>F</sub>는 2.29 % 낮다.</b> 이 비대칭이 진단의 출발점이다 — 전실·목(질식)은 정상이고, 손실은 노즐 쪽(발산 1.7 % + 점성 0.6 %)에 있다. 3장의 CFD가 예측한 ‘1차원 296.7 → λ 291.6 → 점성 287.4 N’과 같은 방향이며, 실측 289.3 N은 그 사이(점성 손실 0.6 %)로 <b>CFD보다 손실이 조금 작다</b>(격자·난류 모델·실제 표면조도 차이). I<sub>sp</sub> 51.54 s는 상온 공기 콜드플로의 값이다 — 같은 노즐의 화학추력과 숫자만 비교하지 말 것.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch06-fig4-compare.png" width="2680" height="860" loading="lazy" decoding="async" alt="실측 대 이론 비교 세 패널. 왼쪽: c* 428.4 vs 428.2, C_F 1.1799 vs 1.2076, F 289.3 vs 296.1 N 막대. 가운데: 벽면 정압 탭 4개에서 면적 마하와 압력 마하 비교. 오른쪽: 슐리렌 마하각 30.6도에서 M 1.964 ± 0.023과 이론 2.000.">
+          <figcaption>그림 6-4. 실측 대 이론. 왼쪽: c*는 +0.05 %로 일치, C<sub>F</sub>·F는 −2.29 %(λ 0.983 + 점성 0.6 %). 가운데: 벽면 정압 탭 4개에서 압력으로 계산한 마하수는 면적비 마하수보다 0.2~0.3 % 낮다. 오른쪽: 슐리렌 마하각 30.6° → M 1.964 ± 0.023(이론 2.000과 −1.8 %, 불확도 안).</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 벽면 정압 탭 — ‘면적이 말하는 M’과 ‘압력이 말하는 M’</h2>
+        <p>원추 벽의 정압은 등엔트로피 관계로 마하수를 말해 준다. p/P<sub>0</sub> = (1 + 0.2M²)<sup>−3.5</sup> → M = √[5((P<sub>0</sub>/p)<sup>2/7</sup> − 1)]. 같은 위치의 면적비(원추 15° → A/A* = (r/r*)²)가 주는 마하수와 비교하면, 이론이 얼마나 맞는지와 경계층 효과가 얼마인지 보인다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-4. 벽면 정압 탭 4개 — 면적 마하수와 압력 마하수 비교 (P<sub>0</sub> 780.55 kPa)</caption>
+            <thead><tr><th>탭</th><th>x [mm]</th><th>A/A*</th><th>M (면적)</th><th>p 이론 [kPa]</th><th>p 실측 [kPa]</th><th>M (압력)</th><th>차이</th></tr></thead>
+            <tbody>
+              <tr><td>P<sub>w1</sub></td><td>2.0</td><td>1.110</td><td>1.391</td><td>248.4</td><td>249.8</td><td>1.387</td><td>−0.30 %</td></tr>
+              <tr><td>P<sub>w2</sub></td><td>4.5</td><td>1.256</td><td>1.607</td><td>181.8</td><td>182.9</td><td>1.603</td><td>−0.24 %</td></tr>
+              <tr><td>P<sub>w3</sub></td><td>7.5</td><td>1.442</td><td>1.803</td><td>135.2</td><td>136.0</td><td>1.799</td><td>−0.21 %</td></tr>
+              <tr><td>P<sub>w4</sub></td><td>10.5</td><td>1.642</td><td>1.967</td><td>105.0</td><td>105.6</td><td>1.963</td><td>−0.19 %</td></tr>
+              <tr><td>출구</td><td>11.16</td><td>1.687</td><td>2.000</td><td>99.8</td><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>차이가 <strong>−0.2~−0.3 %</strong>로 작지만 일관되게 음수다. 경계층 <strong>배제두께</strong>가 유효 면적을 조금 줄여(목보다 큰 확산부에서 상대적으로 면적비가 커짐) 같은 x에서 마하수가 조금 낮게 나오는 효과다 — 2장의 δ* 0.07 mm 보정과 같은 방향이다. 탭 구멍의 버(Burr)는 압력을 높게 읽히게 하므로, 이 정도 일관된 음의 차이는 ‘탭은 깨끗하다’는 증거이기도 하다.</p>
+
+        <h2 id="sec7">7. 슐리렌 마하각 — sin μ = 1/M 실측 확인</h2>
+        <p>초음속 유동에서 ‘압력 변화의 신호’는 음속으로 전달되므로, 유동에 대해 <strong>마하각</strong> μ만큼 기운 선(마하선)을 따라간다. sin μ = 1/M이다. M 2.0이면 30.0°, M 6.0이면 9.59° — 마하수가 클수록 마하선이 유동에 바짝 달라붙는다. 슐리렌(또는 쉐도우그래프·BOS)으로 이 각을 재면 출구 마하수를 광학으로 독립 확인할 수 있다.</p>
+
+        <section class="formula-card" id="eq-6-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-2</span><h3 class="formula-card__title">마하각 μ = sin<sup>−1</sup>(1/M) — 각도에서 마하수로</h3></div>
+          <p class="formula-card__why">마하선은 ‘음속 원뿔’의 모선이다. 유동 방향과 마하선이 이루는 각이 μ이고, sin μ = (음속)/(유속) = 1/M이다. 각도 오차가 마하수로 얼마나 커지는지는 미분으로 본다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">식</span><span class="eq-body">sin μ = 1/<i>M</i> → <i>M</i> = 1/sin μ</span></div>
+            <div class="eq-line"><span class="eq-label">민감도</span><span class="eq-body">∂<i>M</i>/∂μ = −<i>M</i> cot μ  (rad) → Δμ 0.4°(0.0070 rad) → Δ<i>M</i> = 1.964×1.70×0.0070 = <strong>±0.023</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body">출구 유동 방향 15°(원추) 기준 μ 30.6° → 화면상 축과의 각 45.6° → <i>M</i> = 1/sin 30.6° = <strong>1.964 ± 0.023</strong></span></div>
+            <div class="eq-line"><span class="eq-label">비교</span><span class="eq-body">이론 <i>M</i><sub>e</sub> 2.000 (μ 30.0°) 대비 −1.8 % — 불확도(2σ ±0.046) 안. 원추 유동의 15° 기울기를 빼지 않으면 45.6°를 그대로 넣어 M 1.398로 잘못 나온다</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">μ</td><td><span class="sym-term">마하각</span> <span class="sym-origin">(Mach angle)</span><br><span class="sym-desc">유동 방향과 마하선의 각, sin μ = 1/M</span></td><td class="sym-unit-cell">deg</td></tr>
+            <tr><td class="sym-cell"><i>M</i></td><td><span class="sym-term">마하수</span> <span class="sym-origin">(Mach number)</span><br><span class="sym-desc">V/a — 출구 2.00</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell">θ<sub>flow</sub></td><td><span class="sym-term">출구 유동 방향</span> <span class="sym-origin">(flow angle)</span><br><span class="sym-desc">원추 15° 노즐이면 15° — 화면상 마하선 각에서 빼야 한다</span></td><td class="sym-unit-cell">deg</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> <b>함정: 원추 노즐의 출구 유동은 15° 기울어 있다.</b> 슐리렌 화면에서 마하선은 축과 45.6°를 이루지만, 유동은 15° 기울어 있으므로 μ = 45.6 − 15 = 30.6°다. 유동 방향을 빼지 않으면 M 1.40으로 잘못 읽는다(3장의 경사 충격파 각과 같은 함정). 평면 MOC 노즐(2장, 출구 축방향)은 이 보정이 필요 없다.</p>
+        </section>
+
+        <p><strong>마하각 말고도 슐리렌이 보여 주는 것.</strong> ① <strong>충격파 다이아몬드</strong> — 배압이 출구 압력과 다르면(과·부족팽창) 출구 뒤로 경사 충격파와 마하 디스크가 되풀이된다(3장 7절). 셀 간격은 1장·3장의 식으로 어림한 값과 비교한다. ② <strong>박리</strong> — 과팽창 배압이 Summerfield 기준(벽압/배압 ≈ 0.4, 배압 250 kPa)을 넘으면 벽 근처 유동이 박리되며 경사 충격파가 노즐 안으로 들어온다. ③ <strong>비대칭</strong> — 윗벽과 아랫벽의 마하선이 다르면 목 타원·동축도 오차(5장 검사)를 의심한다. ④ <strong>경계층</strong> — 벽 근처의 희미한 띠가 배제두께 δ*의 존재를 보여 준다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch06-photo2-schlieren-inlet.jpg" width="761" height="486" loading="lazy" decoding="async" alt="NASA 글렌연구소가 1955년에 찍은 마하 2 축대칭 원뿔 흡입구의 충격파 구조 슐리렌 사진. 왼쪽은 시동 불량(unstarted), 오른쪽은 시동된 흐름.">
+          <figcaption>그림 6-5. 마하 2 원뿔 흡입구의 충격파 구조(NASA 글렌, 1955). 왼쪽은 ‘언스타트(unstarted)’ — 충격파가 앞으로 밀려 나와 있다. 오른쪽은 제대로 시동된 흐름으로, 마하선이 원뿔 표면에 바짝 붙는다. 마하각·충격파 위치를 눈으로 읽는 것이 슐리렌의 힘이다.<span class="credit">사진: NASA Glenn Research Center, <a href="https://commons.wikimedia.org/wiki/File:Inlet_shock_waves_at_Mach_2.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec8">8. 불확도 예산 — “그 차이가 진짜인가?”</h2>
+        <p>측정값이 이론과 2 % 다르다고 바로 ‘이론이 틀렸다’고 하면 안 된다. 센서 하나하나의 불확도가 쌓여 있기 때문이다. <strong>불확도 예산</strong>(Uncertainty Budget)은 각 입력의 불확도를 <strong>제곱합(RSS)</strong>으로 전파해 결과의 불확도를 구하고, 이론과의 차이가 그 안에 드는지 판정한다.</p>
+
+        <section class="formula-card" id="eq-6-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-3</span><h3 class="formula-card__title">불확도 전파(RSS)와 확장불확도 U</h3></div>
+          <p class="formula-card__where">JCGM 100:2008 (GUM), <em>Guide to the Expression of Uncertainty in Measurement</em></p>
+          <p class="formula-card__why">곱셈·나눗셈 식에서는 <strong>상대불확도</strong>가 제곱합으로 더해진다. 각 성분을 ‘값의 ±’가 아니라 ‘값의 %’로 적으면 식이 단순해진다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">일반</span><span class="eq-body"><i>u</i><sub>c</sub>²(<i>y</i>) = Σ<sub>i</sub> (∂<i>y</i>/∂<i>x</i><sub>i</sub>)² <i>u</i>²(<i>x</i><sub>i</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">곱셈</span><span class="eq-body">(<i>u</i><sub>c</sub>/<i>y</i>)² = Σ<sub>i</sub> (<i>u</i><sub>i</sub>/<i>x</i><sub>i</sub>)²  — 예: c* = P<sub>0</sub>A*/ṁ → (u<sub>c</sub>/c*)² = (u<sub>P0</sub>/P<sub>0</sub>)² + (2u<sub>D</sub>/D*)² + (u<sub>ṁ</sub>/ṁ)²</span></div>
+            <div class="eq-line"><span class="eq-label">확장</span><span class="eq-body"><i>U</i> = <i>k</i> <i>u</i><sub>c</sub>,  <i>k</i> = 2 (약 95 % 신뢰수준)</span></div>
+            <div class="eq-line"><span class="eq-label">c* 예산</span><span class="eq-body">P<sub>0</sub> 0.182 %, A* 0.100 %, ṁ 0.800 % → u<sub>c</sub> = √(0.182²+0.100²+0.800²) = <strong>0.826 %</strong>, U(k=2) = <strong>1.65 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">C<sub>F</sub> 예산</span><span class="eq-body">F 0.256 %, P<sub>0</sub> 0.182 %, A* 0.100 % → u<sub>c</sub> = √(0.256²+0.182²+0.100²) = <strong>0.329 %</strong>, U(k=2) = <strong>0.66 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">판정</span><span class="eq-body">c* 차이 +0.05 % &lt; U 1.73 %(이론 T<sub>0</sub> 불확도 합산) → 일치 · C<sub>F</sub> 차이 −2.29 % &gt; U 0.66 % → ‘진짜 손실’(λ 1.7 % + 점성 0.6 %)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>u</i><sub>c</sub></td><td><span class="sym-term">합성 표준불확도</span> <span class="sym-origin">(combined standard uncertainty)</span><br><span class="sym-desc">입력들의 1σ 불확도를 제곱합으로 합친 결과의 1σ</span></td><td class="sym-unit-cell">결과와 같은 단위</td></tr>
+            <tr><td class="sym-cell"><i>U</i>, <i>k</i></td><td><span class="sym-term">확장불확도, 포함인자</span> <span class="sym-origin">(expanded uncertainty, coverage factor)</span><br><span class="sym-desc">k=2는 정규분포에서 약 95 % 신뢰수준</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">u<sub>P0</sub>, u<sub>ṁ</sub>, u<sub>F</sub></td><td><span class="sym-term">센서별 표준불확도</span> <span class="sym-origin">(per-sensor standard uncertainty)</span><br><span class="sym-desc">표 6-2의 값 — 보정 성적서에서 온다</span></td><td class="sym-unit-cell">각 단위</td></tr>
+            <tr><td class="sym-cell">A형/A형 성분</td><td><span class="sym-term">통계적(평균 소음) 성분</span> <span class="sym-origin">(Type A uncertainty)</span><br><span class="sym-desc">구간 내 표준편차/√n — P<sub>0</sub> 0.006 %, F 0.011 %, ṁ 0.014 %</span></td><td class="sym-unit-cell">%</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> <b>c* 불확도의 94 %가 질량유량(벤투리)이다.</b> 다른 센서를 아무리 정밀하게 바꿔도 c*는 0.8 % 벽에 막힌다 — 벤투리 보정(또는 코리올리 유량계)이 먼저다. 반대로 C<sub>F</sub> 예산에서는 로드셀 60 %, 정체압 30 %가 지배한다. <b>어느 성분이 결과를 지배하는지 아는 것</b>이 불확도 예산의 목적이다 — 개선할 곳이 바로 보인다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p20-ch06-fig5-budget.png" width="2360" height="840" loading="lazy" decoding="async" alt="불확도 예산 막대그래프 두 패널. c*는 질량유량 0.80 %가 94퍼센트, 합성 0.826 %, U(k=2) 1.653 %. C_F는 추력 0.256 %가 60퍼센트, 정체압 0.182 %가 30퍼센트, 합성 0.329 %, U 0.659 %.">
+          <figcaption>그림 6-6. 불확도 예산. 왼쪽 c*: 질량유량(벤투리)이 94 %를 차지해 합성 1σ 0.826 %, U(k=2) 1.65 %. 오른쪽 C<sub>F</sub>: 추력 로드셀 60 %, 정체압 30 %로 합성 1σ 0.329 %, U(k=2) 0.66 %.</figcaption>
+        </figure>
+
+        <h2 id="sec9">9. 문제 진단 — 트러블슈팅 여덟</h2>
+        <p>시험이 ‘이론과 다르다’고 할 때, 어디부터 볼까. 아래 여덟은 콜드플로 시험에서 가장 자주 만나는 증상이다. 핵심은 <strong>c*·C<sub>F</sub>·벽압·슐리렌을 함께 보며 원인을 좁히는 것</strong>이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-5. 콜드플로 시험 트러블슈팅 — 증상·원인·판별·대책</caption>
+            <thead><tr><th>증상</th><th>가능한 원인</th><th>어떻게 가려내나</th><th>대책</th></tr></thead>
+            <tbody>
+              <tr><th>P<sub>0</sub>가 안 오른다</th><td>누설, 밸브 미개방, 레귤레이터</td><td>탱크 압력·밸브 지시·비눗물</td><td>조립 재확인(5장), 밸브 점검</td></tr>
+              <tr><th>F가 이론보다 5 % 이상 낮다</th><td>박리, 배압 과다, 목 손상</td><td>벽압 분포(박리), NPR, 목 지름</td><td>배압 낮추기, 목 재가공, 메시</td></tr>
+              <tr><th>c*가 낮다</th><td>T<sub>0</sub> 낮음, 결로, 열손실</td><td>T<sub>0</sub>·건조도·P<sub>0</sub> 안정성</td><td>히터·건조기, 단열</td></tr>
+              <tr><th>벽압이 1D보다 1 % 이상 높다</th><td>경계층 배제, 탭 버, 탭 위치 오차</td><td>탭 4개 편차·탭 구멍 육안</td><td>디버링, 탭 x 좌표 재측정</td></tr>
+              <tr><th>압력 신호가 크게 진동</th><td>탭 배관 공진, 배관 진동</td><td>파형 주파수·탭 길이</td><td>탭 길이 단축, 20 kHz 저역통과</td></tr>
+              <tr><th>슐리렌에 마하각이 안 보인다</th><td>나이프 에지 정렬·노출, 창 오염</td><td>정지 영상·창 청결</td><td>광학 재정렬, 창 세척</td></tr>
+              <tr><th>시동 때 추력 스파이크</th><td>밸브 급개방, 워터해머</td><td>고속 압력 파형</td><td>밸브 램프(소프트 스타트)</td></tr>
+              <tr><th>출구에 비대칭 충격파</th><td>목 타원·동축도, 볼트 비틀림</td><td>슐리렌 좌우 비교, CMM 성적서</td><td>5장 검사·재조립(십자 3회)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch06-photo1-rs25-test.jpg" width="1400" height="931" loading="lazy" decoding="async" alt="NASA 스테니스 우주센터에서 RS-25 엔진이 수평 시험대에서 연소 시험을 하는 사진. 노즐에서 밝은 제트가 뻗는다.">
+          <figcaption>그림 6-7. NASA 스테니스 우주센터의 RS-25 엔진 연소 시험(2024-02-23). 연소 시험은 콜드플로에 열·화학·구조의 변수를 더한다 — 그 많은 변수를 한 번에 바꾸지 않으려고 <strong>콜드플로로 유동을 먼저 확인</strong>하고 연소 시험은 그다음에 한다.<span class="credit">사진: NASA Stennis Space Center / Danny Nowlin (SSC-20240223-s00092H), <a href="https://commons.wikimedia.org/wiki/File:NASA_Enters_Second_Half_of_Key_RS-25_Engine_Certification_Series_(SSC-20240223-s00092H).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec10">10. 연소 시험은 무엇이 다른가</h2>
+        <p>콜드플로로 ‘노즐’(윤곽·팽창·점성)을 확인했다면, 연소 시험은 ‘엔진’(연소·냉각·구조)을 확인한다. 달라지는 것은 <strong>① 전실 온도</strong>(300 K → 3,500 K — T<sub>0</sub> 측정이 열전대에서 광학·음향 추정으로), <strong>② 열전달</strong>(4장의 49 MW/m² — 벽 열전대·냉각액 ΔT로 열유속을 역산), <strong>③ 기체 물성</strong>(γ 1.4 → 1.15, c* 428 → 1,806 m/s), <strong>④ 진동·불안정</strong>(연소 불안정, 고속 압력 100 kHz), <strong>⑤ TDLAS</strong>(Tunable Diode Laser Absorption Spectroscopy — 가변 파장 반도체 레이저 흡수 분광으로 배기 또는 전실의 온도·속도·H<sub>2</sub>O 농도를 광학으로 재는 계측) 같은 광학 계측이 더해진다. 불확도 예산의 틀은 같고, 입력만 바뀐다.</p>
+
+        <h2 id="sec11">11. 다운로드 — 시험 데이터 후처리·불확도 스크립트</h2>
+        <p>아래 스크립트는 <strong>표준 라이브러리만</strong> 쓴다. <code>python3 nozzle_test_reduction.py</code>를 실행하면 같은 폴더의 <code>nozzle_test_sample.csv</code>를 읽어 정상 구간 평균 → 실측 c*·C<sub>F</sub>·I<sub>sp</sub> → 이론 비교 → 벽압 탭 마하 → 슐리렌 마하각 → 불확도 예산 → 합격 판정 → 결과 CSV까지 한 번에 한다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">후처리 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">nozzle_test_reduction.py — 정상 구간 자동 선택·실측 성능·불확도 예산</span>
+            <span class="dl-card__d">100 Hz 시계열을 읽어 P<sub>0</sub> ≥ 99.5 % 최대 구간을 자동 선택하고, c* = P<sub>0</sub>A*/ṁ·C<sub>F</sub> = F/(P<sub>0</sub>A*)·I<sub>sp</sub>를 계산한다. 벽압 탭 4개를 등엔트로피로 마하수로 바꾸고, 슐리렌 마하각 μ 30.6° ± 0.4°로 M = 1/sin μ를 구하며, 식 6-3의 RSS 불확도 예산과 k=2 확장불확도, ‘일치/손실’ 판정까지 출력한다.</span>
+            <span class="dl-card__meta">nozzle_test_reduction.py · 12,201 B<br>sha256 cd13b0ed…f256eea</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_test_reduction.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">가상 시험 기록 · 601행</span>
+            <span class="dl-card__t">nozzle_test_sample.csv — 100 Hz · 6초 · 10채널</span>
+            <span class="dl-card__d">열: t_s · P0_kPa · T0_K · mdot_kg_s · F_N · P_w1_kPa · P_w2_kPa · P_w3_kPa · P_w4_kPa · T_w1_K. 시동 0.8 s, 정상 0.80~4.50 s(P<sub>0</sub> 99.5 % 이상), 정지 0.5 s. P<sub>0</sub>는 −0.8 kPa/s로 완만히 떨어진다. 실제 시험 데이터를 같은 열 이름으로 넣으면 그대로 후처리된다.</span>
+            <span class="dl-card__meta">nozzle_test_sample.csv · 39,890 B · 601행<br>sha256 ab8882e0…c59349</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_test_sample.csv" download>예시 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">후처리 결과 CSV · 9행</span>
+            <span class="dl-card__t">nozzle_test_reduction_results.csv — 실측·이론·차이·불확도 한 표</span>
+            <span class="dl-card__d">열: quantity · symbol · unit · measured · theory_1D · diff_pct · u_1sigma_pct · U_k2_pct · note. P<sub>0</sub>·T<sub>0</sub>·ṁ·F·c*·C<sub>F</sub>·I<sub>sp</sub>·M<sub>e</sub>(면적)·M<sub>e</sub>(슐리렌) 아홉 줄.</span>
+            <span class="dl-card__meta">nozzle_test_reduction_results.csv · 687 B · 9행<br>sha256 dc625187…232174</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_test_reduction_results.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 nozzle_test_reduction.py</code> (다른 파일: <code>python3 nozzle_test_reduction.py 시험기록.csv</code>). 머리말의 <code>UNC</code> 사전에서 센서 불확도를 바꾸면 예산이 다시 계산된다.</p>
+
+        <div class="callout">
+          <strong>따라 하기 — 콜드플로 시험·후처리 10걸음</strong>
+          ① 시험 전 인터록 10항목을 점검하고 2인 1조로 원격 조작실에 들어간다.<br>
+          ② P<sub>0</sub>·T<sub>0</sub>·로드셀 영점을 잡고 100 Hz DAQ를 시작한다.<br>
+          ③ 원격 밸브를 부드럽게 열어 P<sub>0</sub> 782 kPa에서 3~4초 유지하고 닫는다.<br>
+          ④ 정상 구간(P<sub>0</sub> ≥ 99.5 % 최대)을 선택해 평균한다 — 본문 예시 0.80~4.50 s, 369행.<br>
+          ⑤ A* = πD*²/4 = 314.159 mm², c* = P<sub>0</sub>A*/ṁ = 428.4 m/s(이론 428.2, +0.05 %).<br>
+          ⑥ C<sub>F</sub> = F/(P<sub>0</sub>A*) = 1.1799(1D 1.2076 대비 −2.29 %), F 289.3 N, I<sub>sp</sub> 51.54 s.<br>
+          ⑦ 손실 분해: λ 0.983 → −1.7 %, 점성·열 0.6 % → 1D 296.1 N(T<sub>0</sub> 299.4 K) 대비 −2.3 %.<br>
+          ⑧ 벽압 탭 4개 → M(압력)이 M(면적)보다 0.2~0.3 % 낮은지 확인한다.<br>
+          ⑨ 슐리렌 마하각 45.6° − 15° = 30.6° → M 1.964 ± 0.023(이론 2.000).<br>
+          ⑩ 불확도 예산: c* U 1.65 %, C<sub>F</sub> U 0.66 % — c* 차이는 불확도 안, C<sub>F</sub> 차이는 ‘진짜 손실’.
+        </div>
+
+        <h2 id="sec12">12. 정리 — 그리고 7장</h2>
+        <p>6장의 결과는 네 숫자다. <strong>① c* 428.4 m/s</strong>(이론 428.2, +0.05 %) — 전실·목 질식은 정상. <strong>② C<sub>F</sub> 1.1799</strong>(1D 1.2076, −2.29 %) — 손실은 발산 1.7 % + 점성 0.6 %, 3장 CFD와 같은 방향. <strong>③ 벽압 탭</strong>이 면적 마하와 0.2~0.3 % 안에서 맞고, <strong>슐리렌 μ 30.6°</strong>가 M 1.964 ± 0.023으로 독립 확인한다. <strong>④ 불확도</strong>: c*의 94 %가 질량유량, C<sub>F</sub>의 60 %가 추력 로드셀 — 개선할 곳이 보인다.</p>
+        <p>이제 마지막이다. 7장은 같은 도구를 <strong>고엔탈피 극초음속 노즐</strong>로 가져간다 — 정체온도 2,500 K, 정체압 10 MPa, 목 100 mm, 출구 마하 6.0. 실제 기체·열화학 동결, 목 열부하, 두꺼운 경계층 때문에 일반 콜드플로 MOC와 달라지고, <strong>Sivells 방법</strong>(천음속 급수 → 반경류 → 중심선 다항식 → 축대칭 특성선법 → 경계층 배제두께 반복)으로 출구를 균일하게 만든다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p20-ch06-photo3-t38-bos.jpg" width="1400" height="780" loading="lazy" decoding="async" alt="NASA와 미 공군이 배경지향 슐리렌(BOS)으로 찍은 T-38C 초음속 비행 사진. 기체 주위로 충격파가 선명하다.">
+          <figcaption>그림 6-8. 배경지향 슐리렌(BOS, Background-Oriented Schlieren)으로 찍은 T-38C의 초음속 비행(2015, NASA·미 공군). 벽과 창이 없는 야외에서도 밀도 구배를 영상으로 재는 시대가 됐다 — 시험 노즐의 마하각 확인에도 같은 원리를 쓸 수 있다.<span class="credit">사진: NASA &amp; US Air Force: J. T. Heineck / E. Schairer / Maj. J. Orso, <a href="https://commons.wikimedia.org/wiki/File:Shockwave_pattern_around_a_T-38C_observed_with_Background-Oriented_Schlieren_photography_(1).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>nozzle_test_sample.csv</code>에서 정상 구간을 1.0~4.0 s로 바꾸면 c*·C<sub>F</sub>가 얼마나 바뀌는지 계산해 보기(구간 선택의 민감도). ② F의 불확도(0.6 N + 0.15 %)를 그대로 두고 P<sub>0</sub> 불확도를 0.182 → 0.05 %로 줄이면 C<sub>F</sub>의 U가 0.66 %에서 얼마로 내려가는지 식 6-3으로 계산하기(0.55 %). ③ 원추 15° 노즐의 슐리렌 마하선을 축과 41°로 잘못 읽으면 μ 26° → M이 얼마로 나오는지(2.28) 확인하고, ‘유동 방향 15°를 빼는’ 이유를 설명하기. ④ P<sub>0</sub> 780.55 kPa에서 P<sub>w1</sub> 249.8 kPa로 M을 계산해 보기(1.387) — 1D 면적 M 1.391과 비교. ⑤ 이론 F 296.7 N에서 λ 0.983과 점성 0.6 %를 차례로 곱해 289.4 N이 되는지 검산하기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://openlibrary.org/search?q=Sutton+Rocket+Propulsion+Elements" rel="noopener">G. P. Sutton &amp; O. Biblarz, <em>Rocket Propulsion Elements</em>, 9th ed., Wiley (c*·C<sub>F</sub>·I<sub>sp</sub>)</a> · <a href="https://www.bipm.org/en/committees/jc/jcgm/publications" rel="noopener">JCGM 100:2008 (GUM), <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em></a> · <a href="https://openlibrary.org/search?q=Anderson+Modern+Compressible+Flow" rel="noopener">J. D. Anderson Jr., <em>Modern Compressible Flow</em>, 3rd ed., McGraw-Hill (마하각·마하선)</a> · <a href="https://ntrs.nasa.gov/search?q=nozzle%20thrust%20coefficient%20cold%20flow%20test" rel="noopener">NASA NTRS, 노즐 콜드플로 시험·추력계수 측정 보고서</a> · <a href="https://www.nasa.gov/wp-content/uploads/2023/04/sp-8120.pdf" rel="noopener">NASA SP-8120, <em>Liquid Rocket Engine Nozzles</em></a> · <a href="p20-ch03.html">20편 3장. CFD 해석 실전 — 격자·k-ω SST·충격파 다이아몬드와 박리 판정</a> · <a href="p14-ch02.html">5편 2장. 섀도우그래프 vs 슐리렌 vs 간섭계</a> · <a href="sup2-ch07.html">7편 7장. 엔진 시험의 세 가지 무대 — 자유류 · 준자유류 · 직접 연결 시험</a> · <a href="p20-ch07.html">20편 7장. 고엔탈피 극초음속 시험 노즐과 Sivells 방법</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p20-ch05.html">
+          <span class="k">이전 글</span>
+          <span class="t">20편 5장. 제작 방법과 치수·조도 검사 — CNC·EDM·LPBF와 프라모델식 조립 설명서</span>
+        </a>
+        <a class="next" href="p20-ch07.html">
+          <span class="k">다음 글</span>
+          <span class="t">20편 7장. 고엔탈피 극초음속 시험 노즐과 Sivells 방법 — 마하 6 축대칭 MOC</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224e"></script>
+</body>
+</html>
