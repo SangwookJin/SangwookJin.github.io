@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>16편 7장. 전 엔진 통합 비교 — 어떤 임무에 어떤 엔진을 고를까 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="1~6장 여섯 CSV를 모은 통합 스크립트로 그린 전 엔진 Isp 대 마하수(M 0~8) 포락선(터보프롭·고/저바이패스 터보팬·터보제트·램제트·스크램제트·로켓·TBCC·RBCC·SABRE), TSFC↔Isp 환산, 브레게·치올콥스키 연결, 임무 선택 매트릭스와 현장 체크리스트 7가지 — cycle_compare_all.py와 요약 CSV 다운로드, 16편 완결, 17편 예고.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p16-ch07.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="16편 7장. 전 엔진 통합 비교 — 어떤 임무에 어떤 엔진을 고를까">
+<meta property="og:description" content="비추력 대 마하수 한 장의 지도 — 임무 선택 매트릭스, TSFC↔Isp 환산, 브레게·치올콥스키, 현장에서 빠뜨리기 쉬운 7가지. 16편 완결.">
+<meta property="og:url" content="https://sangwookjin.github.io/p16-ch07.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p16-ch07-fig1-envelope.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="16편 · 엔진별 1차원·사이클 해석 실전 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "16편 7장. 전 엔진 통합 비교 — 어떤 임무에 어떤 엔진을 고를까",
+  "description": "비추력 대 마하수 한 장의 지도 — 임무 선택 매트릭스, TSFC↔Isp 환산, 브레게·치올콥스키, 현장에서 빠뜨리기 쉬운 7가지. 16편 완결.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p16-ch07.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p16-ch07.html",
+  "image": "https://sangwookjin.github.io/assets/img/p16-ch07-fig1-envelope.png",
+  "articleSection": "16편 · 엔진별 1차원·사이클 해석 실전 총람",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p16-outline">16편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">16편 · 엔진별 1차원·사이클 해석 실전 총람 · 7장</p>
+        <span class="chip">16편 · 7장</span>
+        <h1>전 엔진 통합 비교 — <span style="white-space:nowrap">어떤 임무에</span> <span style="white-space:nowrap">어떤 엔진을 고를까</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 20분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">1~6장의 여섯 스크립트가 남긴 CSV를 한자리에 모았다. 터보프롭·터보팬·터보제트·램제트·스크램제트·로켓·복합엔진(TBCC·RBCC·SABRE)을 <strong>비추력 I<sub>sp</sub> 대 마하수(M 0~8)</strong> 포락선 한 장에 올리고, TSFC↔I<sub>sp</sub> 환산과 브레게·치올콥스키 식으로 임무와 연결한다. 마지막으로 <strong>임무 선택 매트릭스</strong>와 <strong>현장에서 사이클 코드 돌릴 때 빠뜨리기 쉬운 7가지</strong>를 정리하고, 16편을 닫으며 17편을 예고한다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 여섯 스크립트의 CSV를 한자리에 — 통합 스크립트</h2>
+        <p>7장만의 새 스크립트 <code>cycle_compare_all.py</code>는 계산을 새로 하지 않는다. 앞선 여섯 스크립트가 쓴 CSV를 그대로 읽는다 — 터보프롭·터보팬·터보제트(M 0.1~0.9, 8 km)는 <code>cycle_turboprop_sweep.csv</code>의 speed_compare, 램·스크램(JP-7, 25 km)은 <code>cycle_ram_scram_sweep.csv</code>, 로켓(LOX/LH<sub>2</sub>·LOX/RP-1, 진공)은 <code>cycle_rocket_sweep.csv</code>, 복합엔진은 <code>cycle_combined_sweep.csv</code>다.</p>
+        <p>CSV에 없는 두 곡선만 같은 식을 내장해 계산한다 — <strong>고바이패스 터보팬</strong>(BPR 9, FPR 1.6, OPR 40, TIT 1,800 K, 11 km, M 0.2~0.9)과 <strong>저바이패스 터보팬</strong>(BPR 0.8, FPR 3.5, OPR 25, TIT 1,650 K, 애프터버너 2,000 K, M 0.4~2.2), 그리고 <strong>애프터버너 터보제트</strong>(OPR 15, TIT 1,650 K, 15 km, M 0.8~3.0)다. 결과는 <code>cycle_compare_summary.csv</code>(215행)에 engine·category·mach·altitude·fuel·Isp·TSFC·F·source·note 열로 저장된다.</p>
+        <p>모든 공기흡입 엔진은 <strong>TSFC(추력 비연료소비율)를 I<sub>sp</sub>로 환산</strong>해 같은 축에 놓았다 — <strong>I<sub>sp</sub> [s] 는 3600 ÷ (TSFC [kg/(N·h)] × g<sub>0</sub>)</strong>. 예를 들어 TSFC 0.06 kg/(N·h)는 I<sub>sp</sub> 6,118 s이고, 로켓 I<sub>sp</sub> 450 s는 TSFC 0.816 kg/(N·h)에 해당한다. 로켓은 마하수와 무관하므로 진공 I<sub>sp</sub>를 수평선으로 그린다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">통합 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">cycle_compare_all.py — 여섯 CSV를 읽어 포락선 CSV로</span>
+            <span class="dl-card__d">앞선 6개 스윕 CSV를 읽고, 고바이패스·저바이패스 터보팬과 애프터버너 터보제트만 같은 식으로 내장 계산한다. TSFC↔I<sub>sp</sub> 환산, 마하수별 Isp 요약 표, 엔진별 최고·최저 Isp를 출력한다.</span>
+            <span class="dl-card__meta">cycle_compare_all.py · 12,826 B<br>sha256 ab166346…bfe7cf</span>
+            <a class="dl-btn" href="assets/downloads/cycle_compare_all.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">통합 요약 CSV · 215행</span>
+            <span class="dl-card__t">cycle_compare_summary.csv — 전 엔진 Isp·TSFC·F 대 마하수</span>
+            <span class="dl-card__d">engine(13종: turboprop, turbofan_high/mid/low, turbojet, turbojet_AB, ramjet, scramjet, combined_tbcc/rbcc/sabre, rocket_lh2/rp1) × mach. 각 행에 출처(source)와 비고(note)를 남겨 어느 장의 어느 계산인지 추적할 수 있다.</span>
+            <span class="dl-card__meta">cycle_compare_summary.csv · 26,936 B<br>sha256 453e4320…5dd0aa</span>
+            <a class="dl-btn" href="assets/downloads/cycle_compare_summary.csv" download>요약 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 cycle_compare_all.py</code> (같은 폴더에 앞선 6개 CSV가 있어야 한다). 통합 지표의 식은 <a href="appendix2.html#part-h">부록 2 H절</a> — 카드 H2-8에 있다.</p>
+
+        <h2 id="sec2">2. 비추력 대 마하수 — 전 엔진 포락선</h2>
+        <p>그림 7-1이 16편의 결론을 한 장에 담은 포락선이다. 왼쪽은 로그 눈금(200~40,000 s)으로 전 범위, 오른쪽은 선형 눈금(200~4,600 s)으로 고속부를 확대했다. 세로로 읽으면 ‘연료 1 kg이 얼마나 오래 미는가’, 가로로 읽으면 ‘어느 마하수에서 누가 이기는가’다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch07-fig1-envelope.png" width="2762" height="1606" loading="lazy" decoding="async" alt="엔진별 비추력 대 마하수 포락선 두 패널. 왼쪽 로그 눈금에는 터보프롭·터보팬·터보제트·램제트·스크램제트·TBCC·RBCC·SABRE·로켓 곡선이 마하 0에서 8까지 놓이고, 오른쪽 선형 눈금에는 고속부 엔진들이 확대되어 있다.">
+          <figcaption>그림 7-1. 엔진별 비추력(I<sub>sp</sub>) 대 마하수 포락선 — 왼쪽 전 범위(로그), 오른쪽 고속 확대(선형). 색·선 모양은 아래 범례와 같다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-1. 전 엔진 대표점 — 엔진 · 기준 · I<sub>sp</sub> (요약 CSV 발췌)</caption>
+            <thead>
+              <tr><th>엔진</th><th>기준점</th><th>I<sub>sp</sub> [s]</th><th>특징</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>터보프롭</td><td>M 0.4 · 8 km · α 최적</td><td>11,869</td><td>저속 최강(TSFC 31 g/(N·h)); M 0.9에서 3,519 s로 급락</td></tr>
+              <tr><td>고바이패스 터보팬 (BPR 9)</td><td>M 0.85 · 11 km</td><td>5,740</td><td>여객 순항의 주인공; BPR 12는 59.6 g/(N·h) · η<sub>p</sub> 80 %</td></tr>
+              <tr><td>중간 바이패스 터보팬 (BPR 8)</td><td>M 0.85 · 8 km</td><td>5,552</td><td>3장 속도 비교의 기준 엔진</td></tr>
+              <tr><td>저바이패스 터보팬 (BPR 0.8 · AB)</td><td>M 2.0 · 11 km</td><td>—</td><td>초음속 전투기용; M 0.4의 4,366 s에서 M 2.2 2,599 s</td></tr>
+              <tr><td>터보제트 (OPR 25)</td><td>M 0.85 · 8 km</td><td>3,667</td><td>M 0.9의 3,656 s → AB 켜면 2,500 s대</td></tr>
+              <tr><td>터보제트 + AB</td><td>M 1.5 · 15 km</td><td>2,500 s대</td><td>추력은 크지만 연료를 많이 먹는다</td></tr>
+              <tr><td>램제트 (JP-7)</td><td>M 4.0 · 25 km</td><td>1,529</td><td>M 2~5.4 창; 최고 1,543 s (M 4.75)</td></tr>
+              <tr><td>스크램제트 (JP-7)</td><td>M 5.0 · 25 km</td><td>1,195</td><td>M 4~7.6 창; M 6 1,016 s · M 7 468 s</td></tr>
+              <tr><td>TBCC</td><td>M 0 · 0 km</td><td>3,464</td><td>터보제트→램→스크램; M 3.25에서 추력 골짜기</td></tr>
+              <tr><td>RBCC</td><td>M 0 · 0 km</td><td>330</td><td>이젝터→램→스크램→로켓; M 5에서 1,540 s</td></tr>
+              <tr><td>SABRE (예냉각, H<sub>2</sub>)</td><td>M 2.0 · 11 km</td><td>6,829</td><td>수소라 질량 기준 I<sub>sp</sub>가 크다; M 5 2,624 s → 로켓 450 s</td></tr>
+              <tr><td>로켓 (LOX/LH<sub>2</sub>)</td><td>진공 · P<sub>c</sub> 10 MPa · ε 40</td><td>440</td><td>마하수 무관; 실제 RS-25는 452 s (ε 69)</td></tr>
+              <tr><td>로켓 (LOX/RP-1)</td><td>진공 · P<sub>c</sub> 10 MPa · ε 40</td><td>346</td><td>실제 RD-180 338 s · F-1 304 s (ε 16)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>그림을 읽는 세 가지 법. 첫째, <strong>맨 왼쪽 위(저마하)일수록 큰 공기를 조금씩 밀어내는 엔진</strong>이 이긴다 — 터보프롭(27,700 s까지)과 고바이패스 터보팬이 거기에 있다. 둘째, <strong>마하 2를 넘으면 곡선들이 뚝뚝 떨어진다</strong> — 터보프롭은 깃 끝 충격파로, 터보제트는 압축기 온도로, 램·스크램은 전온도와 전압 손실로. 셋째, <strong>로켓만이 마하 8 너머에서도 수평을 유지</strong>한다(440 s) — 값은 낮지만 속도의 벽이 없다. 이 그림의 빈칸(마하 2.5~4의 공기흡입 이점, 마하 5~7의 스크램)을 메우려고 복합엔진이 나온 것이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch07-fig3-tsfc.png" width="1909" height="1507" loading="lazy" decoding="async" alt="비연료소비율 TSFC 대 마하수 로그 그래프. 저속의 터보프롭·터보팬에서 시작해 터보제트, 램제트, 스크램제트, 복합엔진 순으로 오르고, 로켓 Isp 450초 상당선이 816 g/(N·h)에 수평으로 그어져 있다.">
+          <figcaption>그림 7-2. TSFC [g/(N·h)] 대 마하수(로그) — I<sub>sp</sub>와 정확히 반대 모양이다. 점선은 로켓 I<sub>sp</sub> 450 s에 해당하는 816 g/(N·h).</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 임무 선택 매트릭스 — 마하수·고도에서 엔진을 고른다</h2>
+        <p>그림 7-3은 마하수(가로) × 고도(세로) 위에 다섯 임무를 색으로 놓은 지도다. 같은 엔진도 비행점(마하·고도)에 따라 성적이 달라지므로, 표 7-2는 임무마다 ‘왜 그 엔진인가’를 수치로 잇는다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch07-fig2-mission-map.png" width="1978" height="1271" loading="lazy" decoding="async" alt="마하수 0에서 10, 고도 0에서 60 km 평면의 임무 지도. 왼쪽 아래 단거리 저속 터보프롭 영역, 고도 8~13 km 여객 순항 고바이패스 터보팬 영역, 마하 1.3~2.5의 초음속 전투기 영역, 마하 4.5~8 고도 20~30 km 극초음속 순항 스크램·복합엔진 영역, 마하 7.5 이상 우주 발사 로켓 영역이 색칠되어 있다.">
+          <figcaption>그림 7-3. 임무 선택 지도(마하수 × 고도) — 다섯 임무 띠와 대표 비행점(터보제트 M 2 … 램 M 3.5 … X-51A M 5.1 · 18.3 km).</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-2. 임무 선택 매트릭스 — 임무별 추천 엔진과 근거 수치</caption>
+            <thead>
+              <tr><th>임무</th><th>대표 비행점</th><th>1순위 엔진</th><th>대안 / 경계</th><th>근거</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>단거리 저속<br>(지역 항공·드론)</td><td>M 0.2~0.5 · 0~5 km</td><td>터보프롭 · 터보샤프트</td><td>피스톤·전기 (소형)</td><td>I<sub>sp</sub> 11,900~27,700 s, TSFC 13~31 g/(N·h), 최적 배분 α* 0.95~0.98</td></tr>
+              <tr><td>여객 순항<br>(장거리 항공)</td><td>M 0.78~0.85 · 10~12 km</td><td>고바이패스 터보팬 (BPR 9~12)</td><td>개방형 로터 · 터보프롭 (M 0.6 이하)</td><td>TSFC 59.6~66 g/(N·h), I<sub>sp</sub> 5,550~6,110 s, η<sub>p</sub> 80 %</td></tr>
+              <tr><td>초음속 전투기<br>(요격·제공)</td><td>M 1.5~2.2 · 12~18 km</td><td>저바이패스 터보팬 + AB · 터보제트 + AB</td><td>가변 사이클 (J58)</td><td>I<sub>sp</sub> 2,500~4,400 s, 단위 유량당 추력 800~1,200 N/(kg/s)</td></tr>
+              <tr><td>극초음속 순항·미사일</td><td>M 4~7 · 20~30 km</td><td>스크램제트 · 램제트 (DMRJ)</td><td>TBCC · RBCC (가속·전환)</td><td>JP-7 I<sub>sp</sub> 1,000~1,500 s, H<sub>2</sub> 2,500~4,000 s; T<sub>t2</sub> 910~2,340 K</td></tr>
+              <tr><td>우주 발사<br>(궤도 수송)</td><td>M 8~25 · 30~200 km</td><td>다단 액체 로켓 (LOX/LH<sub>2</sub> 상단 · LOX/RP-1·LCH<sub>4</sub> 1단)</td><td>고체 부스터 · 복합엔진(개념)</td><td>진공 I<sub>sp</sub> 346~452 s, Δv 9.3~9.8 km/s (치올콥스키)</td></tr>
+              <tr><td>재사용 우주비행기<br>(개념)</td><td>M 0~25 · 0~100 km</td><td>예냉각 터보로켓 (SABRE · TBCC)</td><td>RBCC · 2단 완전 재사용 로켓</td><td>M 5.4까지 공기흡입 I<sub>sp</sub> 2,624~6,829 s(H<sub>2</sub>), 이후 로켓 450 s</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>임무와 수식을 잇는 두 줄이 있다. 항공기는 <strong>브레게 항속거리</strong>(Breguet range) — <strong>R 은 V × I<sub>sp</sub> × (L/D) × ln(W<sub>0</sub> ÷ W<sub>1</sub>)</strong>다(V: 순항 속도, L/D: 양항비, W<sub>0</sub>/W<sub>1</sub>: 이륙·착륙 무게). 같은 기체라면 항속거리는 <strong>속도 × 비추력 × 양항비</strong>의 곱에 비례한다 — 그래서 고바이패스 터보팬이 ‘속도는 조금 늦추고 I<sub>sp</sub>와 양항비를 크게 올린’ 선택인 것이다. 로켓은 <strong>치올콥스키</strong>(Tsiolkovsky) — <strong>Δv 는 I<sub>sp</sub> g<sub>0</sub> ln(m<sub>0</sub> ÷ m<sub>1</sub>)</strong>다. I<sub>sp</sub>가 346 s(케로신)에서 452 s(수소)로 오르면 같은 Δv에 필요한 질량비가 크게 줄어, 상단에 수소를 쓰는 이유가 여기 있다. 두 식과 단위 환산은 부록 2 카드 H2-8에 모았다.</p>
+
+        <h2 id="sec4">4. 현장에서 사이클 코드 돌릴 때 빠뜨리기 쉬운 7가지</h2>
+        <p>1~6장의 스크립트를 현장 데이터와 맞추다 보면 어김없이 걸리는 곳이 있다. 여섯 스크립트를 쓰며 실제로 부딪힌 것들이다.</p>
+        <p><strong>① 단위 — TSFC와 I<sub>sp</sub>를 섞는다.</strong> TSFC가 kg/(N·h)인지 kg/(N·s)인지, I<sub>sp</sub>가 질량 기준(s)인지 무게 기준인지 먼저 확인한다. 환산은 <strong>I<sub>sp</sub> [s] 는 3600 ÷ (TSFC [kg/(N·h)] × g<sub>0</sub>)</strong> 하나로 통일한다. 3600을 빼먹으면 3600배가 어긋난다.</p>
+        <p><strong>② 기준 유량 — 공기 1 kg/s인가, 코어 1 kg/s인가, 추진제 1 kg/s인가.</strong> 터보팬의 F와 TSFC는 <strong>코어 공기 1 kg/s</strong> 기준이고(2장), 터보제트·램·스크램은 <strong>흡입 공기 1 kg/s</strong>, 로켓은 <strong>추진제(연료＋산화제) 유량</strong> 기준이다. 엔진끼리 비교할 때는 연료 무게유량 기준(I<sub>sp</sub>)으로 바꿔야 공정하다.</p>
+        <p><strong>③ 연료 — 발열량과 질량 추가를 빼먹는다.</strong> 저위발열량 h<sub>PR</sub>는 JP-7 43.1, 메탄 50.0, 수소 120 MJ/kg으로 2.8배 차이다. 또 연료가 섞이면 질량유량이 (1＋f)배가 되고, 연소기 온도는 f h<sub>PR</sub> ÷ ((1＋f) c<sub>p</sub>)로 올라간다. (1＋f)를 빼면 수소의 I<sub>sp</sub>를 과대평가한다.</p>
+        <p><strong>④ 고도 — 표준대기 범위를 넘긴다.</strong> ISA는 11 km(대류권계면)와 20 km에서 식이 바뀐다. 스크립트처럼 32 km까지 등온 216.65 K로 연장해 쓰되, 실제 대기(습도·계절·위도)와는 다르다는 점을 잊지 않는다. 고도는 I<sub>sp</sub>가 아니라 <strong>밀도 × 속도, 곧 단위 면적당 질량유량</strong>으로 추력 크기를 바꾼다(5장 6절: 15 km 215 kN/m² → 30 km 20 kN/m²).</p>
+        <p><strong>⑤ 손실 — 이상 사이클을 그대로 믿는다.</strong> 흡입구 회복률(아음속 0.98, 초음속 경험식), 성분 효율(η<sub>c</sub> 0.88·η<sub>t</sub> 0.90·η<sub>b</sub> 0.98), 총압력비(0.95~0.98), 노즐 효율(0.95)을 하나라도 빼면 10~30 %가 부풀려진다. 로켓도 실제 엔진은 모델보다 3~8 % 낮다(RS-25 452 s vs 모델 ε 69에서 약 455 s).</p>
+        <p><strong>⑥ 상한 — valid 플래그를 안 본다.</strong> T<sub>cap</sub> 2,800 K, T<sub>03</sub> 1,100 K, TIT, φ ≤ 1, 열적 폐색, 노즐 과팽창(Pe/P<sub>a</sub> &lt; 0.4) 같은 상한을 넘긴 점은 ‘숫자가 나왔다’고 유효한 게 아니다. 각 CSV의 <strong>valid·feasible·choked·expansion</strong> 열을 먼저 걸러라. 스크램 M 4~5의 φ 0.17~0.37, 램 M 5.4 창 끝, 로켓 ε 150의 해면 107 s가 그 예다.</p>
+        <p><strong>⑦ 가스 물성 — 냉단과 열단을 같은 값으로 쓴다.</strong> 공기흡입 엔진은 압축기 쪽 γ<sub>c</sub> 1.40(c<sub>p</sub> 1,004.7)과 연소 후 γ<sub>h</sub> 1.33(c<sub>p</sub> 1,157.3)을 나눠 쓰고, 램·스크램 연소는 γ<sub>h</sub> 1.30을 따로 쓴다. 로켓은 추진제마다 R이 다르다(LOX/LH<sub>2</sub> 659, LOX/RP-1 365 J/(kg·K)). 물성을 하나로 고정하면 최대 수십 %가 틀어진다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch07-photo1-cfm56.jpg" width="2000" height="1342" loading="lazy" decoding="async" alt="박물관에 전시된 CFM56-2 터보팬 엔진 절단 모형 사진. 큰 팬과 압축기, 연소기, 터빈 단이 잘려 보인다.">
+          <figcaption>그림 7-4. CFM56-2 터보팬 절단 모형(사프란 박물관) — 여객기의 고바이패스 터보팬. 큰 팬이 만드는 바이패스 추력이 전체의 대부분을 차지한다(2장 3절).</figcaption>
+          <span class="credit">사진: Duch, <a href="https://commons.wikimedia.org/wiki/File:CFM56-2_-_Mus%C3%A9e_Safran.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch07-photo2-leap.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="보잉 737 MAX 항공기 날개 아래 매달린 CFM 인터내셔널 LEAP-1B 터보팬 엔진 사진. 흰색 엔진 커버리에 노란색 띠가 있다.">
+          <figcaption>그림 7-5. CFM LEAP-1B 엔진(보잉 737 MAX) — CFM56의 후속으로, BPR을 더 키우고 팬 깃·재료를 바꿔 TSFC를 더 낮춘 고바이패스 터보팬이다.</figcaption>
+          <span class="credit">사진: Thyrome, <a href="https://commons.wikimedia.org/wiki/File:CFMI_LEAP_1B_engine_from_a_Boeing_737-8_MAX.jpg" rel="noopener">Wikimedia Commons</a>, CC0 (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch07-photo3-f22.jpg" width="2000" height="1330" loading="lazy" decoding="async" alt="하늘을 비스듬히 나는 F-22 랩터 전투기 사진. 회색 쌍발 전투기의 꼬리 날개와 노즐이 보인다.">
+          <figcaption>그림 7-6. F-22 랩터 — 저바이패스 터보팬 두 기(P&amp;W F119)로 초음속 순항과 높은 기동성을 함께 노리는 전투기의 예. 애프터버너 없이도 마하 1.8급 순항이 가능하다.</figcaption>
+          <span class="credit">사진: Master Sgt. Andy Dunaway, U.S. Air Force, <a href="https://commons.wikimedia.org/wiki/File:F-22_Raptor_edit1.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch07-photo4-starship.jpg" width="2000" height="1337" loading="lazy" decoding="async" alt="밤에 발사대에 서 있는 스페이스X 스타십과 슈퍼헤비 사진. 아래쪽에 we are explorers 글자가 보이고 로켓에 조명이 비친다.">
+          <figcaption>그림 7-7. 발사대의 스타십과 슈퍼헤비(5차 비행시험 전) — 1단 33기·상단 6기의 랩터(전유량 단계식 연소, LOX/LCH<sub>4</sub>)를 묶은 초중량급 재사용 발사체다.</figcaption>
+          <span class="credit">사진: Steve Jurvetson, <a href="https://commons.wikimedia.org/wiki/File:SpaceX_Starship_before_IFT-5.jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec5">5. 16편을 닫으며 — 세 효율에서 한 장의 지도까지</h2>
+        <p>16편은 프롤로그에서 ‘연료 100의 여정’을 열효율·추진효율·전체효율 세 관문으로 쪼갰다. 1~3장은 그 여정을 압축기·팬·프로펠러가 있는 엔진에서, 4장은 공기 없이 c*·C<sub>F</sub>로, 5장은 압축기 없는 관에서 레일리 열부가로, 6장은 사이클을 갈아타는 법으로 따라갔다. 마지막 7장은 그 모든 곡선을 I<sub>sp</sub> 대 마하수 한 장에 올렸다.</p>
+        <p>남는 답은 한 문장이다. <strong>“모든 마하수를 덮는 좋은 엔진은 없다 — 임무가 정하는 비행점에서 가장 큰 I<sub>sp</sub>를 주는 사이클을 고르고, 그 사이클이 끝나는 곳에서 다음 사이클로 갈아타는 기술이 복합엔진이다.”</strong> 스크립트 여섯 개는 모두 같은 표준 라이브러리로 돌아가고, 각 장의 다운로드 카드에서 CSV와 함께 내려받을 수 있다.</p>
+
+        <h2 id="sec6">6. 다음 편 예고 — 17편 「항공기·드론·로켓 설계 실전 예제」</h2>
+        <p>16편이 엔진의 ‘사이클’을 다뤘다면, 17편은 그 엔진을 <strong>기체에 얹는 일</strong>을 다룬다. 날개 면적·날개 하중·추력 대 무게비(T/W)를 정하고, 항속거리·상승률·선회율을 계산하며, 드론의 전기 추진(배터리·모터)과 소형터보제트의 크기를 맞추고, 다단 로켓의 질량비와 페이로드 예산을 세운다. 16편의 스크립트와 CSV를 그대로 입력으로 끌어다 쓰는 ‘설계 계산서’ 편이 될 것이다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>cycle_compare_summary.csv</code>를 표 계산기로 열어 M 0.85 행만 골라 엔진별 I<sub>sp</sub>를 정렬해 보기. ② TSFC 0.08 kg/(N·h)를 I<sub>sp</sub>로 환산하고, 그 엔진이 M 0.8에서 3시간 날 때 연료 무게를 브레게 식으로 어림하기. ③ 자기 관심 임무(예: 마하 2 순항기, 마하 6 미사일) 하나를 골라 표 7-2의 근거 수치로 추천 엔진을 뒤집어 검증하기. ④ 7가지 체크리스트를 1장의 <code>cycle_turbojet.py</code>에 적용해 어느 상한과 손실이 어디에 들어 있는지 찾아보기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p16-prologue.html">16편 프롤로그. 연료 100의 여정</a> · <a href="p16-ch01.html">1장. 터보제트</a> · <a href="p16-ch02.html">2장. 터보팬</a> · <a href="p16-ch03.html">3장. 터보프롭·터보샤프트</a> · <a href="p16-ch04.html">4장. 로켓 엔진 사이클</a> · <a href="p16-ch05.html">5장. 램제트·스크램제트</a> · <a href="p16-ch06.html">6장. 복합엔진 사이클</a> · <a href="appendix2.html#part-h">부록 2 H절 — 카드 H2-8</a> · <a href="https://en.wikipedia.org/wiki/Breguet_range_equation" rel="noopener">Breguet range equation (위키백과 — 공개 정의)</a> · <a href="https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation" rel="noopener">Tsiolkovsky rocket equation (위키백과 — 공개 정의)</a> · <a href="index.html#p16-outline">16편 전체 목차</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p16-ch06.html">
+          <span class="k">이전 글</span>
+          <span class="t">16편 6장. 복합엔진 사이클 (TBCC·RBCC·예냉각 SABRE)</span>
+        </a>
+        <a class="next" href="index.html#p16-outline">
+          <span class="k">다음 글</span>
+          <span class="t">16편 전체 목차로 (8 / 8 발행 · 16편 완결) — 다음 편은 17편 항공기·드론·로켓 설계 실전 예제 (예고)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223b"></script>
+</body>
+</html>

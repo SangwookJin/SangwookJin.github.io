@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>16편 4장. 로켓 엔진 사이클 — 가스발생기·단계식 연소·팽창식·고체 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="로켓의 두 숫자 c*와 추력계수 C_F, 추진제 5종(LOX/LH2·LOX/LCH4·LOX/RP-1·N2O4/UDMH·고체 HTPB) 비교, Pc 5~30 MPa·팽창비 10~150·고도 0~40 km 스윕의 과팽창·적정팽창·부족팽창과 적정팽창 고도, 가스발생기·FRSC·ORSC·FFSC·확장식 5사이클과 대표 엔진(F-1·RS-25·RD-180·Raptor·RL10·KRE-075) — cycle_rocket.py와 스윕 CSV 다운로드, 부록 2 H2-5.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p16-ch04.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="16편 4장. 로켓 엔진 사이클 — 가스발생기·단계식 연소·팽창식·고체">
+<meta property="og:description" content="c* 2,288 m/s·진공 Isp 439.6 s(LOX/LH2), Pc 5→30 MPa에서 해면 Isp 250.5→408.0 s, ε 150은 진공 461.3 s지만 해면 106.8 s. 사클 5종과 대표 엔진 공개 제원.">
+<meta property="og:url" content="https://sangwookjin.github.io/p16-ch04.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p16-ch04-fig1-rocket-cycles.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="16편 · 엔진별 1차원·사이클 해석 실전 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "16편 4장. 로켓 엔진 사이클 — 가스발생기·단계식 연소·팽창식·고체",
+  "description": "c* 2,288 m/s·진공 Isp 439.6 s(LOX/LH2), Pc 5→30 MPa에서 해면 Isp 250.5→408.0 s, ε 150은 진공 461.3 s지만 해면 106.8 s. 사클 5종과 대표 엔진 공개 제원.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p16-ch04.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p16-ch04.html",
+  "image": "https://sangwookjin.github.io/assets/img/p16-ch04-fig1-rocket-cycles.png",
+  "articleSection": "16편 · 엔진별 1차원·사이클 해석 실전 총람",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p16-outline">16편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">16편 · 엔진별 1차원·사이클 해석 실전 총람 · 4장</p>
+        <span class="chip">16편 · 4장</span>
+        <h1>로켓 엔진 사이클 — <span style="white-space:nowrap">가스발생기·단계식 연소·</span> <span style="white-space:nowrap">팽창식·고체</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 24분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">여기서부터는 공기를 마시지 않는다. 산화제까지 탱크에 싣고, 챔버 압력 <strong>P<sub>c</sub></strong>와 팽창비 <strong>ε</strong>만으로 목(throat)의 질량 플럭스와 노즐 팽창을 계산한다 — <strong>특성 속도 c*</strong>와 <strong>추력계수 C<sub>F</sub></strong>, 그리고 <strong>비추력 I<sub>sp</sub></strong>다. 대표 추진제 5종(LOX/LH<sub>2</sub>·LOX/LCH<sub>4</sub>·LOX/RP-1·N<sub>2</sub>O<sub>4</sub>/UDMH·고체 HTPB)을 견주고, P<sub>c</sub> 5~30 MPa · ε 10~150 · 해면에서 진공까지 스윕하며 과팽창·적정팽창·부족팽창을 가린다. 마지막으로 터보펌프를 무엇으로 돌리는가 — <strong>가스발생기(GG)</strong>·<strong>연료/산화제 과농 단계식 연소(FRSC/ORSC)</strong>·<strong>전유량 단계식 연소(FFSC)</strong>·<strong>확장식(Expander)</strong> — 다섯 사이클을 견준다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 로켓 사이클의 두 숫자 — 특성 속도 c* 와 추력계수 C<sub>F</sub></h2>
+        <p>로켓은 공기를 밀어내지 않는다. 탱크에서 <strong>연료</strong>(fuel)와 <strong>산화제</strong>(oxidizer)를 펌프로 밀어 넣어 <strong>연소실</strong>(chamber)에서 태우고, 그 뜨거운 고압 가스를 <strong>목</strong>(throat)에서 조여 음속으로 만든 뒤 <strong>노즐</strong>(nozzle)에서 부챗살처럼 넓히며 가속한다. 공기흡입 엔진의 압축기 역할을 <strong>터보펌프</strong>(turbopump)가 대신한다.</p>
+        <p>이 과정은 두 숫자로 요약된다. 첫째는 <strong>특성 속도 c*</strong>(characteristic velocity) — 챔버 압력과 온도, 배기 가스의 <strong>기체상수 R</strong>·<strong>비열비 γ</strong>가 정하는 ‘질량을 밀어내는 능력’이다. 챔버 압력이 높고 가스가 가볍고 뜨거울수록 c*가 크다. 둘째는 <strong>추력계수 C<sub>F</sub></strong>(thrust coefficient) — 노즐이 그 가스를 얼마나 잘 가속하는지를 나타내는 무차원 수다. 이상 특성 속도와 이상 C<sub>F</sub>의 식은 부록 2 카드 <a href="appendix2.html#rocket-nozzle"><strong>H2-5</strong></a>에 그대로 옮겼다.</p>
+        <p>둘을 곱하면 비추력이 나온다. <strong>비추력 I<sub>sp</sub></strong>(specific impulse — 추력 ÷ 연료 무게유량, 초(s))는 <strong>c* × C<sub>F</sub> ÷ g<sub>0</sub></strong>다. 여기서 g<sub>0</sub>는 표준 중력가속도 9.80665 m/s²다. 연소가 얼마나 잘 되는가(c*)와 노즐이 얼마나 잘 팽창시키는가(C<sub>F</sub>)가 곱으로 들어오는 셈이다. 스크립트는 연소 효율 <strong>η<sub>c*</sub></strong>(0.94~0.97)만 실제 c*에 곱하고, 노즐은 이상 1차원 팽창으로 계산한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch04-fig1-rocket-cycles.png" width="1600" height="1270" loading="lazy" decoding="async" alt="로켓 엔진 사이클 5종 흐름도. 위에서부터 가스발생기, 연료 과농 단계식, 산화제 과농 단계식, 전유량 단계식, 확장식. 왼쪽의 연료·산화제 탱크에서 터보펌프를 거쳐 예연소기 또는 가스발생기·터빈을 지나 주연소기와 노즐로 가는 흐름이 왼쪽에서 오른쪽으로 그려져 있다. 각 행 아래에 챔버 압력 한계와 대표 엔진이 적혀 있다.">
+          <figcaption>그림 4-1. 로켓 엔진 사이클 5종 — 탱크(왼쪽) → 터보펌프 → 예연소기·터빈 → 주연소기 → 노즐(오른쪽). 가스발생기(GG)는 구동 가스를 밖으로 버리고, 단계식 연소(FRSC·ORSC·FFSC)는 예연소 가스까지 주연소기에서 태우며, 확장식은 벽면 열로 연료를 기화시켜 터빈을 돌린다. 흐름은 왼쪽 → 오른쪽, 로켓 기수(노즐 출구)는 왼쪽을 향한다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 대표 추진제 5종 — 모델 계산(P<sub>c</sub> 10 MPa, ε 40, 해면 / 진공)</caption>
+            <thead>
+              <tr><th>추진제</th><th>γ</th><th>R [J/(kg·K)]</th><th>T<sub>c</sub> [K]</th><th>η<sub>c*</sub></th><th>c* 이상 / 실제 [m/s]</th><th>C<sub>F</sub> (진공)</th><th>I<sub>sp</sub> 진공 [s]</th><th>I<sub>sp</sub> 해면 [s]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>LOX/LH<sub>2</sub></td><td>1.20</td><td>659</td><td>3,550</td><td>0.970</td><td>2,358 / 2,288</td><td>1.884</td><td>439.6</td><td>345.0</td></tr>
+              <tr><td>LOX/LCH<sub>4</sub></td><td>1.15</td><td>390</td><td>3,520</td><td>0.960</td><td>1,835 / 1,761</td><td>1.942</td><td>348.7</td><td>275.9</td></tr>
+              <tr><td>LOX/RP-1</td><td>1.13</td><td>365</td><td>3,600</td><td>0.955</td><td>1,806 / 1,725</td><td>1.967</td><td>346.0</td><td>274.7</td></tr>
+              <tr><td>N<sub>2</sub>O<sub>4</sub>/UDMH</td><td>1.18</td><td>360</td><td>3,400</td><td>0.950</td><td>1,716 / 1,631</td><td>1.906</td><td>316.9</td><td>249.5</td></tr>
+              <tr><td>HTPB/Al/AP (고체)</td><td>1.18</td><td>340</td><td>3,200</td><td>0.940</td><td>1,618 / 1,521</td><td>1.906</td><td>295.7</td><td>232.8</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch04-fig2-propellant.png" width="2600" height="1220" loading="lazy" decoding="async" alt="왼쪽은 추진제 5종의 진공·해면 비추력 막대그래프로 LOX/LH2가 진공 440초, 해면 345초로 가장 높고 고체가 296초, 233초로 가장 낮다. 오른쪽은 특성 속도 이상값과 실제값 막대그래프로 LOX/LH2가 2,358과 2,288 m/s다.">
+          <figcaption>그림 4-2. 추진제가 정하는 것 — 왼쪽 비추력(진공·해면), 오른쪽 특성 속도 c*(이상·실제). P<sub>c</sub> 10 MPa, ε 40.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch04-photo1-f1-test.jpg" width="2000" height="2723" loading="lazy" decoding="async" alt="에드워즈 공군기지에서 정지 연소 시험 중인 로켓다인 F-1 엔진 사진. 시험대 아래로 불꽃과 연기가 퍼진다.">
+          <figcaption>그림 4-3. 로켓다인 F-1 엔진의 정지 연소 시험 — 새턴 V 1단에 5기, 기당 해면 추력 6,770 kN. 가스발생기 사이클(LOX/RP-1, P<sub>c</sub> 7.0 MPa, 진공 비추력 304 s)이다.</figcaption>
+          <span class="credit">사진: NASA Marshall Space Flight Center, <a href="https://commons.wikimedia.org/wiki/File:F-1_Engine_Test_Firing.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch04-photo2-rs25.jpg" width="2000" height="2486" loading="lazy" decoding="async" alt="스테니스 우주센터 시험대에서 연소 시험 중인 RS-25 엔진 사진. 엔진 주위로 흰 증기가 뿜어져 나온다.">
+          <figcaption>그림 4-4. RS-25 엔진 연소 시험 — 셔틀과 SLS 1단의 엔진. 연료 과농 단계식 연소(LOX/LH<sub>2</sub>, P<sub>c</sub> 20.6 MPa, ε 69, 진공 비추력 452 s).</figcaption>
+          <span class="credit">사진: NASA &amp; Aerojet Rocketdyne, <a href="https://commons.wikimedia.org/wiki/File:RS-25_Engine_Hot_Fire_Test.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. 챔버 압력과 노즐 팽창비 — 과팽창·적정팽창·부족팽창</h2>
+        <p>노즐이 어떤 고도에서 ‘딱 맞는가’는 배기 정압 <strong>P<sub>e</sub></strong>와 주위 대기압 <strong>P<sub>a</sub></strong>의 비교로 정해진다. P<sub>e</sub>가 P<sub>a</sub>보다 낮으면 <strong>과팽창</strong>(overexpanded) — 주위가 더 세게 눌러 압력 항이 추력을 깎는다. 같으면 <strong>적정팽창</strong>(optimum), 높으면 <strong>부족팽창</strong>(underexpanded)이다. 스크립트는 P<sub>e</sub>가 P<sub>a</sub>의 0.4배 밑으로 내려가면 <strong>유동 분리</strong>(flow separation)가 생길 수 있는 영역으로 따로 표시한다.</p>
+        <p><strong>같은 팽창비에서 챔버 압력을 올리면</strong> P<sub>e</sub>가 함께 올라 해면의 과팽창이 덜해진다. ε 40 · LOX/LH<sub>2</sub>에서 P<sub>c</sub> 5 MPa의 해면 비추력은 250.5 s(P<sub>e</sub>/P<sub>a</sub> 0.103, 과팽창·분리)인데, P<sub>c</sub> 30 MPa에서는 408.0 s(P<sub>e</sub>/P<sub>a</sub> 0.618)로 오른다. 진공 비추력은 어느 P<sub>c</sub>에서도 439.6 s로 같다 — 압력 항이 0이기 때문이다. 그래서 <strong>해면 발사체는 P<sub>c</sub>를 높이는 것이 곧 연료 절약</strong>이고, 단계식 연소가 챔버 압력을 올리는 이유가 여기 있다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch04-fig3-eps.png" width="1593" height="1190" loading="lazy" decoding="async" alt="팽창비 10에서 150까지 비추력 곡선 다섯 개. 진공 곡선은 406초에서 461초까지 완만히 오르고, 해면 곡선은 팽창비 15 부근 382초에서 시작해 150에서 107초까지 내려간다. 10 km·20 km·30 km 곡선은 그 사이에 놓인다.">
+          <figcaption>그림 4-5. 팽창비와 고도 — 노즐을 키우면 진공 비추력은 오르지만(406.4 → 461.3 s) 해면은 과팽창으로 내려간다(ε 15의 382.1 s → ε 150의 106.8 s). LOX/LH<sub>2</sub>, P<sub>c</sub> 10 MPa.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch04-fig3b-pe-alt.png" width="1706" height="1160" loading="lazy" decoding="async" alt="왼쪽 축 팽창비에 따른 Pe 대기압 비의 로그 곡선이 팽창비가 커질수록 1에서 0.4 경고선 아래로 떨어진다. 오른쪽 축에는 적정팽창 고도가 팽창비 15의 2.6 km에서 팽창비 150의 22.1 km까지 오르는 곡선이 있다.">
+          <figcaption>그림 4-6. 적정팽창 고도 — P<sub>e</sub>/P<sub>a</sub>가 1이 되는 고도(파란 축)가 ε 15에서 2.6 km, ε 40에서 11.5 km, ε 80에서 17.1 km, ε 150에서 22.1 km다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-2. 팽창비 스윕 — LOX/LH<sub>2</sub>, P<sub>c</sub> 10 MPa. 해면 분류: 과팽창(O)·분리 위험(Δ)·부족팽창(U)</caption>
+            <thead>
+              <tr><th>ε</th><th>P<sub>e</sub> [kPa]</th><th>적정 고도 [km]</th><th>I<sub>sp</sub> 진공 [s]</th><th>I<sub>sp</sub> 해면 [s]</th><th>해면 분류</th><th>I<sub>sp</sub> 20 km [s]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>10</td><td>125.4</td><td>0.0</td><td>406.4</td><td>382.8</td><td>U (1.24)</td><td>405.2</td></tr>
+              <tr><td>15</td><td>73.6</td><td>2.6</td><td>417.6</td><td>382.1</td><td>O (0.73)</td><td>415.7</td></tr>
+              <tr><td>20</td><td>50.7</td><td>5.5</td><td>424.7</td><td>377.4</td><td>O (0.50)</td><td>422.1</td></tr>
+              <tr><td>30</td><td>30.1</td><td>9.1</td><td>433.7</td><td>362.8</td><td>Δ (0.30)</td><td>429.9</td></tr>
+              <tr><td>40</td><td>20.9</td><td>11.5</td><td>439.6</td><td>345.0</td><td>Δ (0.21)</td><td>434.5</td></tr>
+              <tr><td>60</td><td>12.5</td><td>14.8</td><td>447.0</td><td>305.2</td><td>Δ (0.12)</td><td>439.4</td></tr>
+              <tr><td>80</td><td>8.7</td><td>17.1</td><td>451.9</td><td>262.8</td><td>Δ (0.086)</td><td>441.7</td></tr>
+              <tr><td>100</td><td>6.6</td><td>18.8</td><td>455.4</td><td>219.0</td><td>Δ (0.065)</td><td>442.6</td></tr>
+              <tr><td>120</td><td>5.2</td><td>20.3</td><td>458.1</td><td>174.5</td><td>Δ (0.052)</td><td>442.8</td></tr>
+              <tr><td>150</td><td>4.0</td><td>22.1</td><td>461.3</td><td>106.8</td><td>Δ (0.039)</td><td>442.2</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표 4-2를 읽는 법. 진공 비추력은 ε 10에서 150까지 406.4 s에서 461.3 s로 <strong>55 s</strong> 오른다 — 노즐을 키우는 값어치다. 그런데 해면에서는 ε 10(382.8 s)과 ε 15(382.1 s)가 가장 높고, ε 40에서 345.0 s, ε 150에서 106.8 s로 무너진다. 그래서 <strong>해면 1단은 작은 노즐(ε 12~16), 진공 상단은 큰 노즐(ε 80~280)</strong>을 단다. KRE-075도 1단 ε 12(진공 298.6 s)와 2단 ε 35(315.4 s)로 노즐을 달리했다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch04-fig4-pc-altitude.png" width="2697" height="1248" loading="lazy" decoding="async" alt="왼쪽: 챔버 압력 5에서 30 MPa까지 해면 비추력 곡선 세 개가 모두 오르고, 진공 곡선은 440초로 평평하다. 오른쪽: 고도 0에서 40 km까지 추력계수 곡선 네 개가 각자 별표 표시된 적정팽창 고도에서 최대를 찍는다.">
+          <figcaption>그림 4-7. 왼쪽 챔버 압력 스윕(ε 20·40·80, 해면 — 점선은 ε 40 진공), 오른쪽 고도 스윕(ε 15·40·100·150의 C<sub>F</sub>, ★는 적정팽창 고도). LOX/LH<sub>2</sub>.</figcaption>
+        </figure>
+
+        <p>고도 스윕(그림 4-7 오른쪽)은 같은 이야기를 반대로 보여 준다. ε 40 노즐의 C<sub>F</sub>는 해면 1.479에서 적정 고도 11.5 km 부근 1.81을 지나 진공 1.884가 된다. 해면 발사 때는 과팽창을 견디며 뜨고, 고도가 오르면 점점 ‘딱 맞게’ 되며, 그 위로는 부족팽창이 시작된다는 뜻이다. ε 100 노즐은 18.8 km에서, ε 150 노즐은 22.1 km에서야 적정팽창에 닿는다.</p>
+
+        <div class="callout">
+          <strong>이 장에서 처음 나온 약어 다시 보기</strong>
+          <strong>LOX</strong>(Liquid Oxygen, 액체 산소) · <strong>LH<sub>2</sub></strong>(Liquid Hydrogen, 액체 수소) · <strong>LCH<sub>4</sub></strong>(Liquid Methane, 액체 메탄) · <strong>RP-1</strong>(Rocket Propellant-1, 정제 케로신) · <strong>UDMH</strong>(Unsymmetric Dimethylhydrazine, 비대칭 디메틸히드라진) · <strong>N<sub>2</sub>O<sub>4</sub></strong>(사산화이질소) · <strong>HTPB/Al/AP</strong>(Hydroxyl-Terminated Polybutadiene / 알루미늄 / 과염소산암모늄 고체 추진제) · <strong>c*</strong>(특성 속도) · <strong>C<sub>F</sub></strong>(추력계수) · <strong>I<sub>sp</sub></strong>(비추력) · <strong>P<sub>c</sub></strong>(챔버 압력) · <strong>ε</strong>(팽창비 A<sub>e</sub>/A<sub>t</sub>) · <strong>η<sub>c*</sub></strong>(연소 효율).
+        </div>
+
+        <h2 id="sec3">3. 추진제 5종 — 온도·분자량·비열비가 c*를 정한다</h2>
+        <p>표 4-1에서 LOX/LH<sub>2</sub>의 c*가 2,288 m/s로 가장 크다. 두 가지가 겹쳤기 때문이다. 챔버 온도가 3,550 K로 높고, 배기 가스가 물(H<sub>2</sub>O)이라 분자량이 작아 <strong>기체상수 R이 659 J/(kg·K)</strong>로 크다. 같은 온도라도 가벼운 가스는 음속이 빠르고, 그만큼 적은 질량으로 같은 압력 플럭스를 만든다. 메탄(390)과 케로신(365)은 R이 그 절반가량이라 c*가 1,700 m/s대에 머문다.</p>
+        <p>비추력도 같은 순서다(진공, ε 40): LOX/LH<sub>2</sub> 439.6 s, LOX/LCH<sub>4</sub> 348.7 s, LOX/RP-1 346.0 s, N<sub>2</sub>O<sub>4</sub>/UDMH 316.9 s, 고체 295.7 s. 해면에서는 각각 345.0, 275.9, 274.7, 249.5, 232.8 s로 떨어진다. <strong>진공 비추력 차이는 주로 c*가, 해면 손실은 주로 노즐 과팽창이</strong> 만든다.</p>
+        <p>숫자만 보면 수소가 압도적인데, 왜 모든 로켓이 수소를 쓰지 않을까. 액체 수소는 밀도가 약 71 kg/m³로 케로신(약 810 kg/m³)의 11분의 1밖에 안 된다. 같은 질량을 실으려면 탱크가 커지고, −253 °C를 견디는 단열·취급이 어렵다. <strong>비추력은 kg당, 탱크와 중량은 부피당</strong>이므로 부스터는 케로신·메탄, 상단은 수소를 쓰는 절충이 나온다. LOX/LCH<sub>4</sub>는 c*가 케로신과 비슷하면서도 재생냉각·재사용에 유리해 Raptor 같은 새 엔진이 택했다.</p>
+        <p>고체 추진제(HTPB/Al/AP)는 연료 고분자 HTPB에 산화제 과염소산암모늄(AP)과 알루미늄 가루를 섞어 그레인으로 성형한다. 탱크·펌프·분사기가 없어 <strong>연소실 자체가 연소통(case)</strong>이고, 일단 점화하면 끄거나 세기를 바꾸기 어렵다. c* 1,521 m/s, 진공 비추력 295.7 s는 액체 엔진보다 낮지만 구조가 단순하고 수년간 저장할 수 있어 부스터·상단·미사일에 널리 쓰인다.</p>
+
+        <h2 id="sec4">4. 사이클 5종 — 터보펌프를 무엇으로 돌리는가</h2>
+        <p>추진제를 챔버 압력(보통 수~수십 MPa)보다 더 높은 압력으로 밀어 넣으려면 터보펌프가 필요하다. 그 터빈을 무엇으로 돌리는가가 <strong>사이클</strong>(engine cycle)이다. 그림 4-1의 다섯 줄이 전부다. 차이는 오직 하나 — <strong>터빈을 돌린 가스를 노즐 밖으로 버리는가, 아니면 메인 챔버로 돌려보내는가</strong>.</p>
+        <p><strong>가스발생기 사이클(GG, gas generator)</strong>는 연료와 산화제의 2~4 %를 작은 연소실(가스발생기)에서 태워 터빈을 돌리고, 그 배기는 그냥 밖으로 버린다. 버린 몫만큼 비추력이 1~2 % 손실되지만 구조가 단순하고 시동·제어가 쉽다. F-1(7.0 MPa), Merlin 1D(9.7 MPa), KRE-075(7.0 MPa)가 여기에 든다. 누리호 75톤 엔진은 공급 추진제의 약 4 %를 가스발생기에 쓰고, 그 배기가 약 1 %의 추력을 보탠다고 알려져 있다.</p>
+        <p><strong>단계식 연소(staged combustion)</strong>는 터빈 배기를 버리지 않고 주연소기로 돌려보낸다. <strong>연료 과농(FRSC, fuel-rich staged combustion)</strong>은 연소를 일부러 연료가 남도록 태워 <em>연료 과농 예연소기</em> 가스로 터빈을 돌린다(RS-25, NK-33). <strong>산화제 과농(ORSC, oxidizer-rich staged combustion)</strong>은 반대로 산화제가 남는 예연소 가스를 쓴다(RD-180, BE-4). 고온 산소는 금속을 태우기 쉬워 RD-180은 예연소기·배관 금속 표면에 법랑 코팅을 입혔다. <strong>전유량(FFSC, full-flow staged combustion)</strong>은 연료와 산화제를 <em>각각</em> 따로 예연소기·터빈에 통과시킨다 — 100 % 유량이 터빈을 지나므로 같은 터빈 온도로 더 많은 펌프 일을 빼낼 수 있고, 챔버 압력 30 MPa 이상이 가능하다. Raptor가 첫 비행한 FFSC 엔진이다.</p>
+        <p><strong>확장식(Expander)</strong>은 연소를 전혀 쓰지 않는다. 노즐·연소실 벽을 재생냉각하며 데워진(기화된) 연료가 터빈을 돌리고 그대로 주연소기로 들어간다. 손실이 없어 비추력이 가장 높지만, 터빈에 줄 열이 노즐 면적에서 나오므로 <strong>면적은 지름의 제곱, 늘려야 할 유량은 세제곱</strong>으로 커지는 ‘면적-체적 법칙’이 챔버 압력과 추력의 상한을 만든다. RL10(P<sub>c</sub> 4.4 MPa, ε 280, 진공 462 s)과 Vinci(6.1 MPa, ε 240, 457 s)처럼 상단 전용이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-3. 사이클 5종 — 모델 비교(LOX/LH<sub>2</sub> 공통)와 실제 대표 엔진 공개 제원</caption>
+            <thead>
+              <tr><th>사이클</th><th>모델 P<sub>c</sub> [MPa]</th><th>모델 ε</th><th>모델 I<sub>sp</sub> 진공 [s]</th><th>모델 I<sub>sp</sub> 해면 [s]</th><th>대표 엔진 (P<sub>c</sub> · 진공 I<sub>sp</sub>)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>GG</td><td>10</td><td>40</td><td>433.0</td><td>339.8</td><td>F-1 7.0 MPa · 304 s / KRE-075 7.0 MPa · 298.6~315.4 s / Merlin 1D 9.7 MPa · 311 s</td></tr>
+              <tr><td>FRSC</td><td>25</td><td>80</td><td>449.6</td><td>374.4</td><td>RS-25 20.6 MPa · 452 s (ε 69) / NK-33 14.8 MPa</td></tr>
+              <tr><td>ORSC</td><td>26</td><td>60</td><td>444.8</td><td>390.5</td><td>RD-180 25.7 MPa · 338 s (ε 36.9) / BE-4</td></tr>
+              <tr><td>FFSC</td><td>30</td><td>50</td><td>442.9</td><td>403.6</td><td>Raptor 3 30 MPa급 · 350 s (해면 추력 280 tf)</td></tr>
+              <tr><td>Expander</td><td>6</td><td>120</td><td>458.1</td><td>—</td><td>RL10B-2 4.4 MPa · 462 s (ε 280) / Vinci 6.1 MPa · 457 s (ε 240)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표 4-3의 모델 숫자는 진공에서 433~458 s로 25 s 폭에 불과하다. 차이는 주로 <strong>ε에서 온 값</strong>이고(확장식·FRSC는 큰 노즐), 사이클의 진짜 값어치는 <strong>챔버 압력</strong>에 있다. P<sub>c</sub>가 10 MPa에서 20~30 MPa로 오르면 앞서 본 대로 해면 비추력이 339.8 s에서 374~404 s로 크게 오르고, 같은 추력을 더 작은 노즐·엔진으로 낼 수 있다. 단계식 연소는 복잡하고 무겁지만 <strong>해면 비추력과 추력 밀도</strong>로 그 값을 한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch04-fig5-cycle-engines.png" width="2700" height="1249" loading="lazy" decoding="async" alt="왼쪽은 사이클 5종의 모델 진공 비추력 막대(433~458초)와 챔버 압력·팽창비 표시. 오른쪽은 대표 엔진 8종의 진공 비추력 가로 막대(RL10B-2 462초에서 F-1 304초까지)로 색이 사이클을 나타낸다.">
+          <figcaption>그림 4-8. 로켓 사이클 — 왼쪽 모델 계산(사이클별 P<sub>c</sub>·ε·I<sub>sp</sub>), 오른쪽 대표 엔진 공개 제원(색: 회색 GG, 파랑 FRSC, 주황 ORSC, 빨강 FFSC, 초록 Expander).</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch04-photo3-merlin-raptor.jpg" width="2000" height="1487" loading="lazy" decoding="async" alt="스페이스X 호손 본사에 나란히 전시된 멀린 엔진(왼쪽)과 해면용 랩터 엔진(오른쪽). 오른쪽 랩터가 훨씬 크고 배관이 복잡하다.">
+          <figcaption>그림 4-9. 스페이스X의 멀린(왼쪽, 가스발생기 GG)과 해면용 랩터(오른쪽, 전유량 단계식 FFSC)가 호손 본사에 나란히 서 있다 — 같은 회사가 10여 년 사이에 사이클을 얼마나 바꿨는지 보인다.</figcaption>
+          <span class="credit">사진: Brandon De Young, <a href="https://commons.wikimedia.org/wiki/File:SpaceX_Merlin_and_sea-level_Raptor_at_Hawthorne.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch04-photo4-raptor-test.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="밤에 랩터 엔진의 첫 연소 시험을 하는 사진. 오른쪽 벽에서 보라색과 주황색 불꽃과 긴 배기 줄기가 수평으로 뻗는다.">
+          <figcaption>그림 4-10. 랩터 엔진 첫 연소 시험(2016-09-25). 메탄·액체산소를 쓰는 전유량 단계식 연소 엔진으로, 이후 별십의 해면·진공용 엔진으로 발전했다.</figcaption>
+          <span class="credit">사진: Elon Musk / SpaceX, <a href="https://commons.wikimedia.org/wiki/File:Raptor-test-9-25-2016.jpg" rel="noopener">Wikimedia Commons</a>, CC0 (축소)</span>
+        </figure>
+
+        <h2 id="sec5">5. 고체 로켓 — 같은 노즐, 다른 챔버</h2>
+        <p>고체 로켓은 그림 4-1의 다섯 사이클 어디에도 속하지 않는다. 터보펌프도 예연소기도 없이, <strong>그레인</strong>(grain — 성형된 고체 추진제)이 들어 있는 연소통 안에서 표면이 타며 가스를 만든다. 연소 면적 A<sub>b</sub>와 목 면적 A<sub>t</sub>의 비 <strong>K<sub>n</sub></strong>(burning-to-throat area ratio)이 챔버 압력을 정한다 — 면적이 넓을수록 가스가 많이 나와 압력이 오르고, 압력이 오르면 연소 속도가 빨라져 표면이 더 빨리 탄다(연소 속도는 압력의 거듭제곱에 비례).</p>
+        <p>모델에서 HTPB/Al/AP의 c*는 1,521 m/s, 진공 비추력은 295.7 s(ε 40), 해면 232.8 s다. 액체 엔진의 440 s대보다 낮지만, <strong>가스발생기·터보펌프·배관·밸브가 없어</strong> 구조 비율(구조 무게 ÷ 전체 무게)이 좋고 수년간 대기 상태로 보관할 수 있다. 대신 한 번 점화하면 끄기 어렵고 추력 조절이 거의 안 되며, 그레인 안에 균열·기포가 있으면 압력이 튀어 폭발한다. 그래서 X선·초음파로 그레인을 검사하는 것이 고체 모터 품질의 핵심이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch04-photo5-nuri-cluster.jpg" width="2000" height="1125" loading="lazy" decoding="async" alt="나로우주센터 시험대에서 누리호 1단 인증모델 75톤급 엔진 네 기가 함께 연소 시험 중인 사진. 네 엔진에서 분사되는 주황색 불꽃과 물안개가 보인다.">
+          <figcaption>그림 4-11. 누리호 1단 75톤급 액체엔진 4기 클러스터 종합 연소 시험(한국항공우주연구원) — LOX/케로신 가스발생기 사이클, P<sub>c</sub> 7.0 MPa, 1단 ε 12 · 진공 비추력 298.6 s.</figcaption>
+          <span class="credit">사진: 한국항공우주연구원(KARI), <a href="https://commons.wikimedia.org/wiki/File:%EB%88%84%EB%A6%AC%ED%98%B8_1%EB%8B%A8_%EC%97%94%EC%A7%84_%ED%81%B4%EB%9D%BC%EC%8A%A4%ED%84%B0%EB%A7%81_300%ED%86%A4%EA%B8%89_%EC%97%B0%EC%86%8C%EC%8B%9C%ED%97%98_%EC%B4%88%EA%B7%BC%EC%A0%91%EC%B4%AC%EC%98%81_2_(1656).jpeg" rel="noopener">Wikimedia Commons</a>, KOGL Type 1 (축소)</span>
+        </figure>
+
+        <h2 id="sec6">6. 다운로드 — 계산 스크립트와 결과 CSV</h2>
+        <p>이 장의 모든 숫자와 그래프는 아래 두 파일에서 나왔다. 스크립트는 표준 라이브러리만 쓰며, 실행하면 CSV를 다시 쓰고 추진제 5종·P<sub>c</sub> 스윕·팽창비 스윕·사이클 5종 표를 출력한다(1초 안팎).</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">cycle_rocket.py — 로켓 사이클 해석 전체</span>
+            <span class="dl-card__d">추진제 5종의 c*(이상·실제), 팽창비 ε에서 초음속 출구 마하수를 이분법으로 구해 P<sub>e</sub>/P<sub>c</sub>·C<sub>F</sub>·I<sub>sp</sub>를 계산한다. P<sub>c</sub> 5~30 MPa, ε 10~150, 고도 0~40 km·진공, 적정팽창 고도, 사이클 5종 비교까지 출력한다.</span>
+            <span class="dl-card__meta">cycle_rocket.py · 15,461 B<br>sha256 c6edd957…44c6b4</span>
+            <a class="dl-btn" href="assets/downloads/cycle_rocket.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 결과 CSV · 295행</span>
+            <span class="dl-card__t">cycle_rocket_sweep.csv — 추진제·P<sub>c</sub>·ε·고도·사이클</span>
+            <span class="dl-card__d">구분(group): 추진제 5종(해면·진공), P<sub>c</sub> 스윕(LOX/LH2·LCH4·RP-1 × ε 20·40·80), ε 스윕(ε 10~150 × 고도 0·10·20·30 km·진공), 고도 스윕(ε 15·40·100·150, 0~40 km), 사이클 5종(진공·해면). c*·M<sub>e</sub>·C<sub>F</sub>·I<sub>sp</sub>·P<sub>e</sub>/P<sub>a</sub>·분류(over/over_sep/opt/under/vac)·적정 고도.</span>
+            <span class="dl-card__meta">cycle_rocket_sweep.csv · 29,949 B<br>sha256 aee4af0b…8bcdc0</span>
+            <a class="dl-btn" href="assets/downloads/cycle_rocket_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 cycle_rocket.py</code> (CSV를 다시 쓰고 추진제·P<sub>c</sub>·ε·사이클 요약 표를 출력). 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-h">부록 2 H절</a> — 카드 H2-5에 있다.</p>
+
+        <h2 id="sec7">7. 정리 — 로켓의 문법, 그리고 5장으로</h2>
+        <p>로켓 사이클을 한 줄로 묶으면 이렇다. <strong>c*는 연소(추진제·챔버 온도)가, C<sub>F</sub>는 노즐(팽창비·주위 압력)이 정한다.</strong> 챔버 압력을 올리면 해면 과팽창이 줄어 추력이 오르므로, 사이클의 경쟁은 곧 ‘얼마나 높은 P<sub>c</sub>를 견디는가’다. GG는 단순함으로 P<sub>c</sub> 10 MPa를, 단계식 연소는 복잡함으로 25~30 MPa를, 확장식은 손실 없음으로 상단의 460 s대를 가진다.</p>
+        <p>다음 장(5장)은 다시 공기를 마시는 엔진으로 돌아간다. 압축기도 터빈도 없이 속도로 압축하는 램제트와, 속도를 줄이지 않고 초음속으로 태우는 스크램제트다. 로켓에서 배운 레일리 열부가와 열적 폐색이 그 장의 주인공이 된다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>cycle_rocket.py</code>에서 <code>PROPELLANTS</code>의 LOX/LH<sub>2</sub> <code>eta</code>를 0.94로 낮추면 c*와 I<sub>sp</sub>가 각각 몇 % 내려가는지 보기. ② ε 40·P<sub>c</sub> 10 MPa에서 <code>altitude_of_pressure</code>가 알려 주는 적정 고도(11.5 km)를 표 4-2와 맞춰 보기. ③ P<sub>c</sub>를 5 MPa에서 30 MPa로 올릴 때 진공 비추력은 왜 그대로인지 한 줄로 설명하기. ④ 표 4-3에서 같은 LOX/LH<sub>2</sub>로 GG 339.8 s와 FFSC 403.6 s(해면)의 차이가 주로 P<sub>c</sub>와 ε 중 어디서 오는지 따져 보기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/citations/20020046693" rel="noopener">F. H. Jue, <em>Space Shuttle Main Engine — Thirty Years of Innovation</em>, NASA NTRS 20020046693</a> · <a href="https://www.l3harris.com/sites/default/files/2024-07/l3harris-ar-rs-25-spec-sheet.pdf" rel="noopener">L3Harris, <em>RS-25 Propulsion System</em> spec sheet, 2024</a> · <a href="https://www.lpre.de/resources/articles/AIAA-2004-3998.pdf" rel="noopener">B. I. Katorgin et al., <em>RD-180 Engine Production and Flight Experience</em>, AIAA 2004-3998</a> · <a href="https://www.eucass.eu/doi/EUCASS2019-0521.pdf" rel="noopener">B. Lim et al., <em>Development of a Reliable Performance Gas Generator of 75 tonf-class Liquid Rocket Engine for KSLV-II</em>, EUCASS 2019</a> · <a href="https://ko.wikipedia.org/wiki/KRE-075" rel="noopener">KRE-075 공개 제원(위키백과 — 1단·2단 비추력·확장비)</a> · <a href="https://en.wikipedia.org/wiki/Expander_cycle" rel="noopener">Expander cycle — RL10B-2·Vinci 공개 제원(위키백과)</a> · <a href="https://en.wikipedia.org/wiki/SpaceX_Raptor" rel="noopener">SpaceX Raptor 공개 카드(280 tf · 350 s · 1,525 kg, 2024-08)</a> · <a href="appendix2.html#part-h">부록 2 H절 — 카드 H2-5</a> · <a href="p16-ch03.html">16편 3장. 터보프롭·터보샤프트</a> · <a href="p11-ch01.html">11편 1장. 우주발사체</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p16-ch03.html">
+          <span class="k">이전 글</span>
+          <span class="t">16편 3장. 터보프롭·터보샤프트 — 축출력 배분과 프로펠러 추진효율</span>
+        </a>
+        <a class="next" href="p16-ch05.html">
+          <span class="k">다음 글</span>
+          <span class="t">16편 5장. 램제트·스크램제트 — 브레이튼의 날개 없는 변형</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223b"></script>
+</body>
+</html>

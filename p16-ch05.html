@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>16편 5장. 램제트·스크램제트 — 브레이튼의 날개 없는 변형 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="MIL-E-5007D 흡입구 회복률(정상충격파 대비 M 5에서 8배), 전온도 T_t2가 M 5에서 1,300 K·M 8에서 2,990 K, 레일리 열부가 T0/T0*·p0/p0*와 열적 폐색(스크램 M 4~5에서 φ 0.17~0.37), 램 vs 스크램 Isp 대 마하수(M 5~6 교차), JP-7·CH4·H2 연료 비교, X-51A·X-43A — cycle_ram_scram.py와 스윕 CSV 다운로드, 4편 10·11장 연결, 부록 2 H2-6.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p16-ch05.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="16편 5장. 램제트·스크램제트 — 브레이튼의 날개 없는 변형">
+<meta property="og:description" content="흡입구 회복률 0.51(M 5), 전온도 1,300 K의 벽, 레일리 열적 폐색과 램 Isp 1,540 s·스크램 1,195 s — M 5~6에서 갈아타는 까닭.">
+<meta property="og:url" content="https://sangwookjin.github.io/p16-ch05.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p16-ch05-fig1-ram-scram.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="16편 · 엔진별 1차원·사이클 해석 실전 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "16편 5장. 램제트·스크램제트 — 브레이튼의 날개 없는 변형",
+  "description": "흡입구 회복률 0.51(M 5), 전온도 1,300 K의 벽, 레일리 열적 폐색과 램 Isp 1,540 s·스크램 1,195 s — M 5~6에서 갈아타는 까닭.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p16-ch05.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p16-ch05.html",
+  "image": "https://sangwookjin.github.io/assets/img/p16-ch05-fig1-ram-scram.png",
+  "articleSection": "16편 · 엔진별 1차원·사이클 해석 실전 총람",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p16-outline">16편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">16편 · 엔진별 1차원·사이클 해석 실전 총람 · 5장</p>
+        <span class="chip">16편 · 5장</span>
+        <h1>램제트·스크램제트 — <span style="white-space:nowrap">브레이튼의</span> <span style="white-space:nowrap">날개 없는 변형</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 23분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">압축기도 터빈도 없이, 비행 속도로 들어온 공기의 운동에너지를 스스로 압축으로 바꾸는 엔진이 있다. 공기를 마하 0.25까지 늦춰 태우는 <strong>램제트</strong>(Ramjet)와, 속도를 줄이지 않고 마하 2~3에서 그대로 태우는 <strong>스크램제트</strong>(Scramjet)다. 흡입구 압력 회복률(경험식), <strong>레일리 열부가</strong>(등단면 덕트에서의 열 추가), <strong>열적 폐색</strong>(thermal choking)을 1차원으로 계산해 마하 1.5~8.0에서 I<sub>sp</sub>를 쓸고, JP-7·메탄·수소 세 연료를 견준다. 램과 스크램이 M 5~6 부근에서 갈아타는 까닭도 여기서 나온다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 압축기도 터빈도 없이 — 속도가 압축기다</h2>
+        <p>1~3장의 터보 엔진들은 공기를 흡입구에서 조금 압축한 뒤 <strong>압축기</strong>로 수십 배 압력을 올리고, <strong>터빈</strong>이 그 압축기를 돌렸다. 램제트는 그 회전 부품을 통째로 뺀다. 대신 엔진을 마하 2~5로 날려 보내 <strong>흡입구의 경사충격파와 확산부(디퓨저)</strong>가 공기를 아음속까지 감속시키며 압력을 올리게 한다. 길쭉한 관 하나, 안에 연료를 뿌리고 불을 붙이는 장치 — 그것이 램제트의 전부다.</p>
+        <p>사이클로 보면 브레이튼 사이클의 <strong>압축기와 터빈을 떼어 내고, 압축 일은 비행 속도(램 효과)가, 팽창 일은 노즐이</strong> 맡는 꼴이다. 그래서 정지 상태에서는 아무 일도 하지 못하고, 마하가 낮으면 압력비가 낮아 추력이 안 나온다. 반대로 마하가 올라가면 램 압력비가 급하게 커진다 — 마하 5에서 자유류 전압력은 주위 정압의 수백 배다.</p>
+        <p>문제는 온도다. 공기를 아무리 늦춰도 <strong>전온도 T<sub>t2</sub></strong>는 변하지 않는다(단열 감속). 램제트가 공기를 마하 0.25까지 늦추면 연소기 입구의 정온도는 거의 전온도와 같아진다. 따라서 마하가 오를수록 연소기에 들어가는 공기가 이미 뜨겁다. 스크램제트는 이 벽을 우회한다 — 공기를 아음속까지 늦추지 않고 <strong>마하 2~3의 초음속 그대로</strong> 연소실을 통과시키면 정온도가 전온도보다 훨씬 낮아진다. 대신 초음속 유동에 열을 더하는 것은 전압력 손실이 크다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch05-fig1-ram-scram.png" width="1600" height="1090" loading="lazy" decoding="async" alt="위쪽 램제트 단면: 경사충격파로 압축한 공기가 디퓨저에서 마하 0.25로 감속해 연소기를 지나 노즐에서 마하 3.2로 나간다. 아래쪽 스크램제트 단면: 격리부의 충격파열 뒤 초음속 연소기 마하 2.75를 지나 노즐로 나간다. 두 그림 모두 왼쪽에서 오른쪽으로 흐른다.">
+          <figcaption>그림 5-1. 램제트(위)와 스크램제트(아래)의 유로 단면 — 흡입구 → 디퓨저(또는 격리부) → 연소기 → 노즐, 흐름은 왼쪽 → 오른쪽. M 5.0 · 25 km · JP-7 기준.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch05-photo1-x51-b52.jpg" width="2000" height="1428" loading="lazy" decoding="async" alt="B-52 폭격기 날개 아래에 매달린 X-51A 웨이브라이더 초음속/극초음속 시험기 사진. 회색 몸체에 미국 공군 표식이 보인다.">
+          <figcaption>그림 5-2. X-51A 웨이브라이더 — B-52 날개 아래에서 공중 발사되는 스크램제트 시험기. 2013년 5월 1일 4차 비행에서 M 5.1로 약 210초간 스크램제트 추진을 유지했다.</figcaption>
+          <span class="credit">사진: U.S. Air Force / Chad Bellay, <a href="https://commons.wikimedia.org/wiki/File:X-51A_Waverider_on_B-52_2009.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. 흡입구 회복률과 전온도 — 속도의 벽</h2>
+        <p>램·스크램 엔진의 성적은 흡입구가 얼마나 잘 압축하는가에서 절반이 정해진다. 스크립트는 1장과 같은 <strong>MIL-E-5007D 형 경험식</strong>을 쓴다. <strong>총압력 회복률 π<sub>d</sub></strong>는 마하 1 이하에서 0.98, 초음속에서는 <strong>1 − 0.075 (M − 1)<sup>1.35</sup></strong>이고 최소 0.05로 막는다. 마하 3에서 0.81, 마하 5에서 0.51, 마하 6에서 0.34, 마하 7에서 0.16, 마하 8에서 0.05다.</p>
+        <p>비교용으로 <strong>정상충격파 하나만</strong> 통과했을 때의 회복률도 계산한다. 마하 3에서 0.33, 마하 5에서 0.062, 마하 8에서 0.0085로 MIL 식보다 훨씬 낮다. 실제 초음속 흡입구가 경사충격파를 여러 번에 걸쳐 쓰는 까닭이 여기 있다 — 마하 5에서 회복률을 0.06에서 0.51로 <strong>8배</strong> 키운다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch05-fig2-inlet.png" width="2686" height="1117" loading="lazy" decoding="async" alt="왼쪽은 마하수에 따른 흡입구 총압력 회복률 로그 그래프로 MIL 경험식 곡선이 정상충격파 곡선보다 훨씬 위에 있다. 오른쪽은 25 km 고도 전온도가 마하수에 따라 오르는 곡선과 1,300 K, 1,500 K, 2,800 K 기준선, 램과 스크램 모드 창 음영.">
+          <figcaption>그림 5-3. 흡입구 총압력 회복률 π<sub>d</sub>(왼쪽, 로그)과 연소기 입구 전온도 T<sub>t2</sub>(오른쪽, 25 km). M 5에서 T<sub>t2</sub> 1,300 K, M 6에서 1,777 K, M 8에서 2,990 K다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 흡입구와 전온도 — 고도 25 km, 표준대기</caption>
+            <thead>
+              <tr><th>M</th><th>π<sub>d</sub> (MIL)</th><th>π<sub>d</sub> 정상충격파</th><th>비 (MIL ÷ 정상)</th><th>T<sub>t2</sub> [K]</th><th>p<sub>t2</sub> [kPa]</th><th>모드</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2.0</td><td>0.925</td><td>0.721</td><td>1.28</td><td>390</td><td>18.0</td><td>램</td></tr>
+              <tr><td>3.0</td><td>0.809</td><td>0.328</td><td>2.46</td><td>607</td><td>73.9</td><td>램</td></tr>
+              <tr><td>4.0</td><td>0.670</td><td>0.139</td><td>4.82</td><td>910</td><td>253</td><td>램 · 스크램</td></tr>
+              <tr><td>5.0</td><td>0.513</td><td>0.0617</td><td>8.31</td><td>1,300</td><td>675</td><td>램(한계) · 스크램</td></tr>
+              <tr><td>6.0</td><td>0.341</td><td>0.0297</td><td>11.5</td><td>1,777</td><td>1,341</td><td>스크램</td></tr>
+              <tr><td>7.0</td><td>0.158</td><td>0.0154</td><td>10.3</td><td>2,340</td><td>1,623</td><td>스크램(약해짐)</td></tr>
+              <tr><td>8.0</td><td>0.050</td><td>0.0085</td><td>5.89</td><td>2,990</td><td>1,215</td><td>사이클 끝</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표 5-1의 오른쪽 두 열이 이 장의 줄거리다. <strong>T<sub>t2</sub>는 M 5에서 1,300 K, M 6에서 1,777 K, M 7에서 2,340 K, M 8에서 2,990 K</strong>로 오른다. 모델의 챔버 전온도 상한은 2,800 K다. M 8에서는 공기가 연소 전부터 상한을 넘어 <strong>연료를 넣을 수조차 없다</strong>. M 5 부근의 1,300~1,500 K는 아음속 연소 램제트가 재료·냉각·연소 안정에서 실무 한계로 보는 온도이고, 그래서 이 장은 <strong>램 모드의 실무 창을 M 2.0~5.4</strong>(T<sub>t2</sub> 약 1,500 K)로, <strong>스크램 모드의 실무 창을 M 4.0~7.6</strong>으로 본다.</p>
+
+        <h2 id="sec3">3. 레일리 열부가 — 등단면에서 열을 더하면 전압이 준다</h2>
+        <p>연소기는 대충 <strong>등단면 덕트</strong>(constant-area duct)로 본다. 그 안에서 연료를 태워 열을 더하면 질량과 운동량은 보존되지만, 가열로 부피가 늘어 밀도가 줄고 속도가 변한다. 이 흐름이 <strong>레일리 유동</strong>(Rayleigh flow)이다. 스크립트는 연소 전후를 같은 비열비 <strong>γ<sub>h</sub> 1.30</strong>(c<sub>p,h</sub> 1,243.9 J/(kg·K))으로 잡고, 두 비를 쓴다.</p>
+        <p>첫째는 <strong>전온도비 T<sub>0</sub>/T<sub>0</sub>*</strong> — 마하 M에서 목(M 1)까지 더할 수 있는 열의 몫이다. 마하 0.25에서는 0.248, 마하 2.75에서는 0.634, 마하 4.4에서는 0.508이다. 이 비의 역수만큼 전온도를 올리면 유동이 <strong>열적 폐색</strong>(thermal choking)으로 목이 조여 더 이상 열을 받지 못한다. 둘째는 <strong>전압력비 p<sub>0</sub>/p<sub>0</sub>*</strong> — 열을 더할수록 전압력이 줄어드는 양이다. 마하 0.25에서 M 1까지 가열하면 π<sub>b</sub>(레일리 전압력비)가 0.83~0.95로 작은 손실이지만, 마하 2.75에서 M 1까지 가열하면 <strong>0.32</strong> — 전압력의 3분의 2를 잃는다.</p>
+        <p>그래서 <strong>스크램제트는 M 4~5에서 당량비 φ를 크게 못 올린다</strong>. M 4에서 0.17, M 4.5에서 0.26, M 5에서 0.37이 열적 폐색 한계다. M 6 이상에서는 폐색 여유가 생기지만(φ 0.50, 2,800 K 상한이 먼저 걸린다) 이번에는 흡입구 회복률이 0.34까지 떨어져 압력 이득이 줄어든다. 램제트는 마하 0.25에서 열을 받으므로 폐색 한계가 훨씬 너그럽고(M 4에서 φ 0.96까지) 전압 손실도 작다 — 대신 아까 말한 전온도 벽이 M 5~6에서 닫힌다.</p>
+
+        <h2 id="sec4">4. 마하 스윕 — 램과 스크램, M 5~6에서 갈아탄다</h2>
+        <p>이제 마하 1.5~8.0, 고도 25 km에서 JP-7을 태워 본다. 각 점에서 연료는 <strong>화학양론비 φ 1 · 챔버 온도 2,800 K · 열적 폐색</strong> 세 상한 중 가장 낮은 데서 멈춘다. 결과가 그림 5-4와 표 5-2다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch05-fig3-mode.png" width="2814" height="1132" loading="lazy" decoding="async" alt="왼쪽은 램제트와 스크램제트의 비추력 대 마하수 곡선. 램은 마하 2~5.4에서 1,400~1,540초로 높고, 스크램은 마하 4에서 1,273초로 시작해 마하 7에서 468초로 내려간다. 오른쪽은 단위 유량당 추력 곡선과 스크램 당량비.">
+          <figcaption>그림 5-4. 램(주황)과 스크램(빨강) — 왼쪽 비추력, 오른쪽 단위 공기유량당 추력 F와 스크램 당량비 φ. 25 km, JP-7, 이상 1D 계산.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-2. 마하 스윕 — 25 km, JP-7. 램 / 스크램 (괄호 안은 당량비 φ)</caption>
+            <thead>
+              <tr><th>M</th><th>램 I<sub>sp</sub> [s]</th><th>램 F [N/(kg/s)]</th><th>램 φ</th><th>스크램 I<sub>sp</sub> [s]</th><th>스크램 F [N/(kg/s)]</th><th>스크램 φ</th><th>스크램 π<sub>b</sub></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2.0</td><td>1,413</td><td>—</td><td>0.583</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>3.0</td><td>1,488</td><td>—</td><td>0.927</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>4.0</td><td>1,529</td><td>967</td><td>0.956</td><td>1,273</td><td>141</td><td>0.168</td><td>0.546</td></tr>
+              <tr><td>4.5</td><td>1,542</td><td>875</td><td>0.857</td><td>1,250</td><td>213</td><td>0.257</td><td>0.424</td></tr>
+              <tr><td>5.0</td><td>1,540</td><td>763</td><td>0.749</td><td>1,195</td><td>290</td><td>0.367</td><td>0.323</td></tr>
+              <tr><td>5.5</td><td>1,524 (창 밖)</td><td>—</td><td>0.630</td><td>1,125</td><td>372</td><td>0.499</td><td>0.243</td></tr>
+              <tr><td>6.0</td><td>—</td><td>—</td><td>—</td><td>1,016</td><td>338</td><td>0.503</td><td>0.203</td></tr>
+              <tr><td>6.5</td><td>—</td><td>—</td><td>—</td><td>836</td><td>203</td><td>0.366</td><td>0.218</td></tr>
+              <tr><td>7.0</td><td>—</td><td>—</td><td>—</td><td>468</td><td>69</td><td>0.222</td><td>0.297</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표 5-2를 읽는 법. 램제트는 M 2~5에서 I<sub>sp</sub> 1,413~1,542 s로 꾸준히 높고(전압 손실이 작으므로), 마하 5를 넘어 M 5.4에서 <strong>실무 창의 끝</strong>(T<sub>t2</sub> 약 1,500 K)에 닿는다. 스크램제트는 M 4부터 성립하지만 M 4~5에서는 열적 폐색 때문에 <strong>φ 0.17~0.37, I<sub>sp</sub> 1,273→1,195 s</strong>로 램보다 낮다. M 5.5~6에서 스크램은 φ 0.5, I<sub>sp</sub> 1,125→1,016 s로 자기 자리를 잡고, M 7에서는 468 s, M 7.5부터는 흡입구 회복률이 0.07로 떨어져 순추력이 음수가 된다.</p>
+        <p>그래서 <strong>M 4~5.4는 두 모드가 겹치는 이중모드(DMRJ) 구간</strong>이고, 램이 물러나는 M 5.4 부근에서 스크램이 이어받는다. 램을 마하 0.25의 <em>전압 손실이 작은</em> 모드로, 스크램을 마하 2~3의 <em>전온도 벽을 피하는</em> 모드로 이해하면 이 교차가 자연스럽다. 4편 10·11장에서 다룬 X-51A의 준1차원 해석(격리부 충격파열·벽면 열전달·유한 혼합)은 이 이상 사이클의 상한을 실제 형상 조건으로 내려놓은 계산이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch05-photo2-sjx61-test.jpg" width="1600" height="2390" loading="lazy" decoding="async" alt="나사 랭글리 연구센터 고온 터널에서 SJX61-2 스크램제트 엔진이 마하 5 조건의 지상 시험 중인 사진. 시험 섹션 안 터널 위쪽이 밝게 빛난다.">
+          <figcaption>그림 5-5. SJX61-2 스크램제트의 지상 시험(마하 5 조건, NASA 랭글리) — X-51A에 탑재된 엔진으로, JP-7의 흡열 열분해 냉각을 쓴다.</figcaption>
+          <span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:X-51A_Makes_Longest_Scramjet_Flight.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec5">5. 연료 3종 — JP-7 · 메탄 · 수소</h2>
+        <p>같은 챔버 온도까지 올린다고 할 때 연료에 따라 필요한 연료-공기비 f가 다르다. <strong>저위발열량</strong>(h<sub>PR</sub>, J/kg)이 JP-7 43.1 MJ/kg, CH<sub>4</sub> 50.0 MJ/kg, H<sub>2</sub> 120 MJ/kg이기 때문이다. 수소는 같은 열을 <strong>질량의 3분의 1</strong>로 낸다. I<sub>sp</sub>는 추력 ÷ 연료 무게유량이므로, 같은 추력을 내면 수소 쪽 I<sub>sp</sub>가 2~3배 커진다. 다만 수소는 액체 밀도가 71 kg/m³로 JP-7의 11분의 1이라 탱크가 커진다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch05-fig4-fuel.png" width="2747" height="1132" loading="lazy" decoding="async" alt="왼쪽은 JP-7, 메탄, 수소의 Isp 대 마하수 곡선(로그 눈금)으로 수소가 3,000~4,000초대로 가장 위에 있다. 오른쪽은 램과 스크램의 열적 폐색 한계 온도와 실제 전온도를 2,800 K 상한선과 함께 그린 그림.">
+          <figcaption>그림 5-6. 연료 3종 — 왼쪽 I<sub>sp</sub>(연료 질량 기준, 로그 눈금; 실선 스크램, 점선 램), 오른쪽 열적 폐색 한계 T<sub>t3,choke</sub>(실선)와 실제 T<sub>t3</sub>(점선), 2,800 K 상한.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-3. 연료 3종 I<sub>sp</sub> [s] 발췌 — 25 km, 각 점의 상한(φ 1 · 2,800 K · 폐색)까지</caption>
+            <thead>
+              <tr><th>M</th><th>모드</th><th>JP-7</th><th>CH<sub>4</sub></th><th>H<sub>2</sub></th><th>JP-7 φ</th><th>H<sub>2</sub> φ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>3.0</td><td>램</td><td>1,488</td><td>1,712</td><td>3,983</td><td>0.927</td><td>0.738</td></tr>
+              <tr><td>4.0</td><td>램</td><td>1,529</td><td>1,754</td><td>4,041</td><td>0.956</td><td>0.759</td></tr>
+              <tr><td>5.0</td><td>램</td><td>1,540</td><td>1,762</td><td>4,019</td><td>0.749</td><td>0.600</td></tr>
+              <tr><td>4.0</td><td>스크램</td><td>1,273</td><td>1,458</td><td>3,331</td><td>0.168</td><td>0.138</td></tr>
+              <tr><td>5.0</td><td>스크램</td><td>1,195</td><td>1,362</td><td>3,058</td><td>0.367</td><td>0.299</td></tr>
+              <tr><td>6.0</td><td>스크램</td><td>1,016</td><td>1,150</td><td>2,507</td><td>0.503</td><td>0.407</td></tr>
+              <tr><td>7.0</td><td>스크램</td><td>468</td><td>509</td><td>927</td><td>0.222</td><td>0.182</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표 5-3은 연료 선택의 두 얼굴을 보여 준다. M 5 스크램에서 H<sub>2</sub>의 I<sub>sp</sub>는 3,058 s로 JP-7(1,195 s)의 2.6배다. 하지만 <strong>단위 공기유량당 추력 F</strong>는 H<sub>2</sub>가 JP-7보다 겨우 1~2 % 클 뿐이다(연료 질량이 가벼워 (1＋f)V<sub>e</sub> 항이 거의 같다). 즉 수소의 강점은 ‘연료 1 kg이 내는 충격량’이지, 같은 관에서 더 큰 추력이 아니다. 또 연료의 냉각 능력 — X-51A는 JP-7을 700 °C 부근에서 열분해시켜 벽을 식히고 그 연료를 태우는 <strong>흡열 연료</strong>(endothermic fuel) 방식을 썼다 — 은 수소로는 다른 설계가 필요하다. 그래서 극초음속 순항 비행체는 수소(X-43A)와 JP-7(X-51A) 길이 모두 열려 있다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch05-photo3-x43a.jpg" width="2000" height="1600" loading="lazy" decoding="async" alt="나사 X-43A 극초음속 시험기가 푸른 지구 상공을 비행하는 상상도. 날카로운 쐐기형 동체 아래 작은 날개가 보인다.">
+          <figcaption>그림 5-7. NASA X-43A(하이퍼-X) 상상도 — 수소 스크램제트로 2004년 마하 9.6을 기록한 무인 시험기. 이 장의 이상 사이클과 달리 비행 시간은 10초 안팎이었다.</figcaption>
+          <span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:X43a2_nasa_scramjet.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec6">6. 고도와 실제 비행 — 이상 사이클과 X-51A</h2>
+        <p>고도를 바꿔도 이상 사이클의 I<sub>sp</sub>는 변하지 않는다. 노즐을 주위 압력까지 완전팽창시키면 압력비가 고도와 무관하기 때문이다(압축성 유동의 상사성). 고도가 바꾸는 것은 <strong>단위 흡입 면적당 추력</strong>이다. 공기 밀도가 고도와 함께 지수적으로 줄기 때문이다. M 5.1에서 램 모드는 15 km에서 흡입 면적 1 m²당 215 kN, 25 km에서 44.5 kN, 30 km에서 20.2 kN으로 떨어진다(스크램은 각각 89.3, 18.5, 8.4 kN). 그래서 극초음속 비행체는 20~30 km에서 고고도·대면적 흡입구를 쓴다.</p>
+        <p>X-51A의 4차 비행은 M 5.1 · 약 18.3 km(60,000 ft)에서 JP-7로 약 210초 추진했다. 이 장의 이상 사이클은 같은 조건(M 5, 25 km)에서 스크램 I<sub>sp</sub> 1,195 s를 주고, 4편 10·11장의 준1차원 적분은 격리부 충격파열·마찰·벽면 열손실·유한 혼합을 넣어 그보다 낮은 값을 준다. <strong>이상 사이클은 상한</strong>이고, 실제 스크램제트의 순추력·I<sub>sp</sub>는 그 40~70 % 수준으로 봐야 한다. 그 차이를 메우는 계산이 4편 10·11장의 준1차원 모델이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch05-photo4-leduc010.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="박물관에 전시된 르뒤크 010 램제트 시험기. 회색 쐐기형 동체 앞에 동그란 흡입구 테가 있고 뒷부분에 날개가 달려 있다.">
+          <figcaption>그림 5-8. 프랑스 르뒤크(Leduc) 010 램제트 시험기 — 1940년대 후반, 모체기에서 떨어져 램제트로 비행하며 램제트의 가능성을 보여 준 초기 연구기.</figcaption>
+          <span class="credit">사진: Clemens Vasters, <a href="https://commons.wikimedia.org/wiki/File:Leduc_010_Ramjet_Prototype_(11729010226).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span>
+        </figure>
+
+        <div class="callout">
+          <strong>이 장에서 처음 나온 약어 다시 보기</strong>
+          <strong>MIL-E-5007D</strong>(미군 항공기 엔진·추진계통 성능 규격, 흡입구 회복률 경험식의 근거) · <strong>π<sub>d</sub></strong>(흡입구 총압력 회복률) · <strong>π<sub>b</sub></strong>(연소기 총압력비) · <strong>T<sub>t2</sub></strong>(연소기 입구 전온도) · <strong>T<sub>t3</sub></strong>(연소기 출구 전온도) · <strong>M<sub>c</sub></strong>(연소기 입구 마하수) · <strong>φ</strong>(당량비 — 연료-공기비 ÷ 화학양론비) · <strong>f</strong>(연료-공기비) · <strong>f<sub>st</sub></strong>(화학양론 연료-공기비) · <strong>JP-7</strong>(미국 극초음속용 저휘발성 탄화수소 연료) · <strong>DMRJ</strong>(Dual-Mode Ramjet, 이중모드 램제트 — 램·스크램을 한 유로에서) · <strong>X-51A</strong>(미국 스크램제트 시험기) · <strong>X-43A</strong>(NASA 수소 스크램제트 시험기).
+        </div>
+
+        <h2 id="sec7">7. 다운로드 — 계산 스크립트와 결과, 그리고 정리</h2>
+        <p>이 장의 모든 숫자와 그래프는 아래 두 파일에서 나왔다. 스크립트는 표준 라이브러리만 쓰며, 실행하면 CSV를 다시 쓰고 흡입구·마하 스윕·연료 비교·고도 표를 출력한다(1초 안팎).</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">cycle_ram_scram.py — 램제트·스크램제트 1D 사이클 전체</span>
+            <span class="dl-card__d">MIL-E-5007D 회복률과 정상충격파 비교, 연소기 입구 마하수(램 0.25 / 스크램 0.55 M), 레일리 T<sub>0</sub>/T<sub>0</sub>*·p<sub>0</sub>/p<sub>0</sub>* 와 열적 폐색, 연료 3종(JP-7·CH<sub>4</sub>·H<sub>2</sub>), 챔버 온도 상한 2,800 K, 완전팽창 노즐(η<sub>n</sub> 0.95), 마하 1.5~8.0 스윕, 고도 15~30 km를 계산한다.</span>
+            <span class="dl-card__meta">cycle_ram_scram.py · 15,517 B<br>sha256 cde1aca9…7d6260</span>
+            <a class="dl-btn" href="assets/downloads/cycle_ram_scram.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 결과 CSV · 167행</span>
+            <span class="dl-card__t">cycle_ram_scram_sweep.csv — 흡입구 · 램/스크램 마하 스윕 · 연료 3종 · 고도</span>
+            <span class="dl-card__d">구분(group): inlet(M 1.5~8.0 회복률·전온도·전압력), mach_sweep(M 1.5~8.0, 두 모드), fuel_compare(M 2~7.5, 세 연료×두 모드), altitude(M 5.1, 15~30 km). π<sub>d</sub>·π<sub>b</sub>·T<sub>t2</sub>·T<sub>t3</sub>·T<sub>t3,choke</sub>·M<sub>3</sub>·φ·f·F·TSFC·I<sub>sp</sub>·폐색·실무 창·흡입 면적당 추력.</span>
+            <span class="dl-card__meta">cycle_ram_scram_sweep.csv · 26,258 B<br>sha256 e7a9decf…92753a</span>
+            <a class="dl-btn" href="assets/downloads/cycle_ram_scram_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 cycle_ram_scram.py</code> (CSV를 다시 쓰고 흡입구·마하 스윕·연료 3종·고도 요약 표를 출력). 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-h">부록 2 H절</a> — 카드 H2-6에 있다.</p>
+
+        <p>이 장을 한 줄로 묶으면 이렇다. <strong>흡입구가 압력을 만들고(T<sub>t2</sub>가 오른다), 레일리 열부가가 전압을 깎으며, 열적 폐색이 연료를 묶는다.</strong> 램제트는 낮은 마하에서 전압 손실이 작지만 M 5~6에서 전온도 벽에 닿고, 스크램제트는 그 벽을 피하는 대신 초음속 연소의 전압 손실과 폐색을 안고 M 4~7.6을 맡는다. 다음 장(6장)은 이 둘(또는 터보제트·로켓)을 한 엔진에 묶는 복합엔진 — TBCC·RBCC·예냉각 터보로켓(SABRE) — 의 모드 전환을 다룬다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>cycle_ram_scram.py</code>에서 <code>RAM_MC</code>를 0.25에서 0.35로 올리면 램의 I<sub>sp</sub>와 π<sub>b</sub>가 어떻게 변하는지 보기. ② <code>T_CAP</code>을 2,800 K에서 2,400 K로 낮추면 M 6 스크램의 φ와 I<sub>sp</sub>가 얼마나 줄어드는지 확인하기. ③ M 5에서 <code>fuel_compare</code>의 H<sub>2</sub> I<sub>sp</sub>가 JP-7의 2.6배인데 F는 거의 같은 까닭을 식으로 따져 보기. ④ 표 5-2에서 램 M 5.5의 I<sub>sp</sub>(1,524 s)가 숫자로는 높은데 왜 ‘창 밖’으로 표시했는지 T<sub>t2</sub>로 설명하기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/citations/20080023544" rel="noopener">J. M. Hank et al., <em>The X-51A Scramjet Engine Flight Demonstration Program</em>, AIAA 2008-2540</a> · <a href="https://www.afrl.af.mil/X-51A/" rel="noopener">U.S. Air Force, X-51A Waverider 공개 자료(2013-05-03 4차 비행 보도)</a> · <a href="https://www.grc.nasa.gov/www/hypersonics/" rel="noopener">NASA Glenn, Hypersonics — X-43A·스크램제트 개요</a> · <a href="sup2-ch10.html">4편 10장. 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제</a> · <a href="sup2-ch11.html">4편 11장. X-51A(SJX61-2) 추정 1D 연소기 해석</a> · <a href="p4-ch09.html">5편 9장. 터빈 없이 마하를 삼키다 — 램제트·스크램제트와 초음속 흡입구</a> · <a href="appendix2.html#part-h">부록 2 H절 — 카드 H2-6</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p16-ch04.html">
+          <span class="k">이전 글</span>
+          <span class="t">16편 4장. 로켓 엔진 사이클 — 가스발생기·단계식 연소·팽창식·고체</span>
+        </a>
+        <a class="next" href="p16-ch06.html">
+          <span class="k">다음 글</span>
+          <span class="t">16편 6장. 복합엔진 사이클 (TBCC·RBCC·예냉각 SABRE)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223b"></script>
+</body>
+</html>

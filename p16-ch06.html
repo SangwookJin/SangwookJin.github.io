@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>16편 6장. 복합엔진 사이클 (TBCC·RBCC·예냉각 SABRE) — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="마하 0~8 대표 상승 궤적에서 TBCC(터보제트 T03 한계 1,100 K·OPR 조정·천이 손실 12 %·추력 골짜기 M 3.2), RBCC(이젝터 330~605 s → 램 → 스크램 → 로켓 340 s), 예냉각 터보로켓 SABRE(T03 3,025 K → 372 K, M 5.4 전환, Isp 6,829→2,624 s → 로켓 450 s) — cycle_combined.py와 스윕 CSV 다운로드, 10편 복합엔진 개발사 연결, 부록 2 H2-7.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p16-ch06.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="16편 6장. 복합엔진 사이클 (TBCC·RBCC·예냉각 SABRE)">
+<meta property="og:description" content="TBCC 추력 골짜기 M 3.2, RBCC 4모드 전환, SABRE 예냉각으로 T03 3,025 K → 372 K — 세 복합엔진의 1D 비교.">
+<meta property="og:url" content="https://sangwookjin.github.io/p16-ch06.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p16-ch06-fig1-combined-engines.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="16편 · 엔진별 1차원·사이클 해석 실전 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "16편 6장. 복합엔진 사이클 (TBCC·RBCC·예냉각 SABRE)",
+  "description": "TBCC 추력 골짜기 M 3.2, RBCC 4모드 전환, SABRE 예냉각으로 T03 3,025 K → 372 K — 세 복합엔진의 1D 비교.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p16-ch06.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p16-ch06.html",
+  "image": "https://sangwookjin.github.io/assets/img/p16-ch06-fig1-combined-engines.png",
+  "articleSection": "16편 · 엔진별 1차원·사이클 해석 실전 총람",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p16-outline">16편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">16편 · 엔진별 1차원·사이클 해석 실전 총람 · 6장</p>
+        <span class="chip">16편 · 6장</span>
+        <h1>복합엔진 사이클 — <span style="white-space:nowrap">TBCC·RBCC·</span> <span style="white-space:nowrap">예냉각 SABRE</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 23분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">한 엔진으로 마하 0에서 마하 8까지 가려면 속도 영역마다 다른 사이클을 켜고 꺼야 한다. <strong>TBCC</strong>(Turbine-Based Combined Cycle — 터보제트 위에 램·스크램을 얹기), <strong>RBCC</strong>(Rocket-Based Combined Cycle — 로켓을 중심에 두고 램·스크램·로켓 4모드), <strong>예냉각 터보로켓</strong>(SABRE 개념 — 흡입 공기를 −150 °C로 식혀 압축기 입구 온도의 벽을 넘기)을 같은 상승 궤적 위에서 마하 0~8로 계산한다. 모드가 바뀌는 마하수, 단위 유량당 추력이 꺼지는 <strong>추력 골짜기</strong>(thrust pinch), 그리고 압축기 출구 온도 T<sub>03</sub>이 그려 내는 한계가 이 장의 주인공이다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 왜 복합엔진인가 — 한 엔진은 한 속도만 잘한다</h2>
+        <p>4·5장의 결론을 나란히 놓으면 이렇다. 터보프롭·터보팬은 마하 0~2에서 연료를 적게 먹지만 압축기 입구가 뜨거워져 마하 2~3에서 끝난다. 램제트는 마하 2~5에서 I<sub>sp</sub>가 높지만 정지에서 출발하지 못하고 전온도 벽이 M 5~6에서 닫힌다. 스크램제트는 M 5~7.6을 맡지만 그 아래 마하에서는 열적 폐색으로 연료를 넣지 못한다. 로켓은 속도와 무관하게 I<sub>sp</sub> 340~450 s를 내지만 공기를 안 마셔 연료가 무겁다.</p>
+        <p>그래서 <strong>복합엔진</strong>(combined cycle engine)은 비행 마하수에 따라 다른 사이클로 갈아탄다. 갈아타는 방법은 크게 셋이다(그림 6-1). <strong>터보제트·터보팬과 램·스크램을 이어 붙이는 TBCC</strong>, <strong>로켓을 심장으로 두고 이젝터·램·스크램·로켓 네 모드를 오가는 RBCC</strong>, 그리고 <strong>터보제트 자체를 예냉각으로 살려 두는 예냉각 터보로켓</strong>이다. 10편 「복합엔진 개발사」가 이 세 갈래의 역사를 다뤘다면, 이 장은 같은 궤적 위에서 숫자로 견주는 편이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch06-fig1-combined-engines.png" width="1600" height="1250" loading="lazy" decoding="async" alt="복합엔진 3종 구조와 모드 마하수 띠. 위 TBCC는 가변 흡입구에서 터보제트 유로와 램/스크램 덕트로 갈라져 가변 노즐로 합쳐지고, 터보제트 0~3.3, 램 2.5~5.4, 스크램 4~8 띠가 있다. 가운데 RBCC는 이젝터 로켓 0~2.5, 램 2~5.4, 스크램 4~8, 로켓 7~8 띠. 아래 SABRE는 흡입구, 예냉각기, 압축기, 연소기, 터빈, 노즐과 공기흡입 0~5.4, 로켓 5.4~8 띠.">
+          <figcaption>그림 6-1. 복합엔진 3종 — 구조(위)와 각 모드가 켜지는 마하수 구간(아래 띠). 왼쪽 → 오른쪽 흐름, 노란 링은 TBCC 천이 구간(추력 골짜기).</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch06-photo1-j58.jpg" width="2000" height="1500" loading="lazy" decoding="async" alt="박물관에 전시된 프랫 앤 휘트니 J58 터보제트 엔진 사진. 가운데 팬이 보이고 둘레에 배관과 실린더가 둘러싸고 있다.">
+          <figcaption>그림 6-2. 프랫 앤 휘트니 J58 — SR-71 블랙버드의 엔진. 마하 3.2에서 4단 압축기 공기 일부를 바이패스관으로 흘려 애프터버너에서 태우는 ‘터보램제트’ 방식으로, 복합 사이클의 초기 실전 형태다.</figcaption>
+          <span class="credit">사진: Andywebby, <a href="https://commons.wikimedia.org/wiki/File:Pratt_%26_Whitney_J58_Turbojet.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec2">2. TBCC — 터보제트와 램·스크램을 잇는다, 그리고 추력 골짜기</h2>
+        <p>모델은 1장의 터보제트와 5장의 램·스크램 식을 그대로 쓴다. 다만 터보제트는 <strong>압축기 출구 온도 T<sub>03</sub> 한계 1,100 K</strong>를 지키도록 압축비 OPR을 낮춘다. T<sub>02</sub>가 오르면 <strong>OPR<sub>max</sub></strong>가 내려가고, 마하 2.4 부근부터 OPR이 15에서 꺾여 마하 3.0에서 6.6, 마하 3.5에서 3.4가 된다. OPR이 2 밑으로 내려가거나 T<sub>03</sub>이 한계를 넘으면 터보제트 모드는 끝난다. 마하 0.9부터는 <strong>애프터버너</strong>(afterburner, T<sub>ab</sub> 2,200 K)를 켠다.</p>
+        <p>램·스크램 모드는 마하 2.0~5.4와 4.0~7.6에서 계산한다. 낮은 마하의 불완전 연소를 대표 곡선으로 반영해 <strong>연소 효율 η<sub>b</sub>(M)을 0.90 × [(M − 1.5) ÷ 1.5]<sup>0.8</sup></strong>(최대 1)로 잡았다 — 마하 2에서 0.42, 마하 2.5에서 0.72, 마하 3 이상에서 1이다. 여기에 두 유로가 겹치는 M 2.4~3.8에는 <strong>가변 흡입구 천이 손실</strong>을 대표 곡선(마하 3.1에서 최대 12 %)으로 얹었다.</p>
+        <p>결과가 그림 6-3이다. 각 마하에서 <strong>단위 공기유량당 추력 F</strong>가 가장 큰 모드를 고른 포락선(검은 굵은 선)은 마하 1.0에서 1,312 N/(kg/s)로 가장 높고, 마하 2.5에서 1,095, 마하 3.0에서 891, 마하 3.25(램)에서 <strong>887</strong>로 내려앉았다가, 마하 3.5에서 965로 다시 오른다. 이 움푹 꺼진 곳이 <strong>추력 골짜기</strong>(thrust pinch)다 — 터보제트는 압축비를 잃어 힘이 빠지고, 램은 아직 낮은 마하에서 연소 효율이 오르는 중이기 때문이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch06-fig2-tbcc.png" width="2712" height="1132" loading="lazy" decoding="async" alt="왼쪽은 터보제트, 램, 스크램 곡선과 검은 굵은 TBCC 포락선의 단위 유량당 추력 대 마하수 그래프로 마하 3.2 부근에서 움푹 꺼진다. 오른쪽은 세 모드와 포락선의 비추력 대 마하수 그래프.">
+          <figcaption>그림 6-3. TBCC — 왼쪽 단위 공기유량당 추력(굵은 선이 포락선, 음영이 천이 구간), 오른쪽 비추력. 터보제트 → 램 전환 3.25, 램 → 스크램 전환 5.5.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. TBCC 대표점 — 터보제트(AB ON) · 램 · 스크램, 대표 상승 궤적(11~25 km)</caption>
+            <thead>
+              <tr><th>M</th><th>모드</th><th>OPR</th><th>T<sub>03</sub> [K]</th><th>F [N/(kg/s)]</th><th>I<sub>sp</sub> [s]</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0.0</td><td>터보제트 (AB OFF)</td><td>15</td><td>671</td><td>1,133</td><td>3,464</td><td>이륙</td></tr>
+              <tr><td>1.0</td><td>터보제트 (AB ON)</td><td>15</td><td>605</td><td>1,312</td><td>2,415</td><td>최대 F</td></tr>
+              <tr><td>2.0</td><td>터보제트 (AB ON)</td><td>15</td><td>907</td><td>1,198</td><td>2,414</td><td>—</td></tr>
+              <tr><td>2.5</td><td>터보제트 (AB ON)</td><td>13.6</td><td>1,100</td><td>1,095</td><td>2,364</td><td>OPR 꺾임</td></tr>
+              <tr><td>3.0</td><td>터보제트 (AB ON)</td><td>6.6</td><td>1,100</td><td>891</td><td>2,048</td><td>천이 손실 8 %</td></tr>
+              <tr><td>3.25</td><td>램</td><td>—</td><td>—</td><td>887</td><td>1,340</td><td>추력 골짜기</td></tr>
+              <tr><td>4.0</td><td>램</td><td>—</td><td>—</td><td>967</td><td>1,528</td><td>—</td></tr>
+              <tr><td>5.0</td><td>램</td><td>—</td><td>—</td><td>763</td><td>1,540</td><td>램 창 끝</td></tr>
+              <tr><td>5.5</td><td>스크램</td><td>—</td><td>—</td><td>372</td><td>1,125</td><td>전환</td></tr>
+              <tr><td>6.0</td><td>스크램</td><td>—</td><td>—</td><td>338</td><td>1,016</td><td>—</td></tr>
+              <tr><td>7.0</td><td>스크램</td><td>—</td><td>—</td><td>69</td><td>468</td><td>흡입구 회복 약화</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표 6-1을 보면 TBCC의 약점이 분명하다. 비추력은 터보제트 2,300~2,400 s에서 램 1,340~1,540 s로, 다시 스크램 1,125→468 s로 내려간다. 모드마다 장점은 있지만 <strong>전환 구간 M 2.5~3.5에서는 어느 쪽도 만족스럽지 않다</strong> — 천이 손실까지 넣으면 포락선 F가 마하 2.5의 1,095에서 마하 3.25의 887로 19 % 꺼진다. 실제 TBCC는 가변 흡입구·가변 노즐·두 유로의 설치 손실을 어떻게 줄이느냐가 개발의 핵심이다(10편 1·3장의 J58·GTX·Hermeus 이야기). 허미어스(Hermeus)의 쿼터호스(Quarterhorse)와 키메라(Chimera) 엔진도 이 TBCC 계열을 노린다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch06-photo4-hermeus.jpg" width="2000" height="1125" loading="lazy" decoding="async" alt="밤에 조명을 받은 허미어스 쿼터호스 시제기 사진. 길쭉한 검은 동체가 활주로 위에 서 있다.">
+          <figcaption>그림 6-4. 허미어스(Hermeus) 쿼터호스 시제기 — 터보제트와 램제트를 겹쳐 마하 5를 노리는 TBCC 엔진 ‘키메라’를 시험하기 위한 무인기다.</figcaption>
+          <span class="credit">사진: Hermeus, <a href="https://commons.wikimedia.org/wiki/File:Hermeus_Quarterhorse_prototype.jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec3">3. RBCC — 로켓이 공기를 끌어들인다, 4모드</h2>
+        <p>RBCC는 반대로 간다. 심장은 로켓이다. <strong>이젝터 로켓 모드</strong>(M 0~2.5)에서는 로켓 1차 유동의 고속 제트가 주위 공기를 끌어들여 함께 내보낸다 — 정지에서도 바로 추력을 내는 이점이 있다. 대표 모델로 I<sub>sp</sub>를 <strong>330 ＋ 110 M</strong> s로 잡았다(정지 330 s, 마하 2.5에서 605 s). 마하 2.0부터 램 모드(2.0~5.4), 마하 4.0부터 스크램 모드(4.0~7.6)가 켜지고, 마하 7.0 이상은 공기 흡입을 닫고 <strong>로켓 모드</strong>(LOX/RP-1, I<sub>sp</sub> 340 s)로 간다. 램·스크램 식은 5장과 같다(JP-7).</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch06-fig3-rbcc.png" width="2738" height="1132" loading="lazy" decoding="async" alt="왼쪽은 RBCC 이젝터·램·스크램·로켓 네 모드의 Isp 대 마하수 곡선과 검은 포락선. 오른쪽은 램·스크램의 단위 유량당 추력 곡선과 이젝터·로켓 모드 구간 표시.">
+          <figcaption>그림 6-5. RBCC 4모드 — 왼쪽 I<sub>sp</sub>(이젝터 330→605 s, 램 682→1,540 s, 스크램 1,125→468 s, 로켓 340 s), 오른쪽 공기흡입 모드의 단위 유량당 추력.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-2. RBCC 4모드 — 포락선이 고른 모드와 I<sub>sp</sub> [s] (대표 상승 궤적, JP-7 · 로켓은 LOX/RP-1)</caption>
+            <thead>
+              <tr><th>M</th><th>0.0</th><th>1.0</th><th>2.0</th><th>2.5</th><th>3.0</th><th>4.0</th><th>5.0</th><th>5.5</th><th>6.0</th><th>7.0</th><th>8.0</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>모드</td><td>이젝터</td><td>이젝터</td><td>램</td><td>램</td><td>램</td><td>램</td><td>램</td><td>스크램</td><td>스크램</td><td>스크램</td><td>로켓</td></tr>
+              <tr><td>I<sub>sp</sub></td><td>330</td><td>440</td><td>682</td><td>1,106</td><td>1,488</td><td>1,529</td><td>1,540</td><td>1,125</td><td>1,016</td><td>468</td><td>340</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>RBCC의 강점은 <strong>정지에서 출발해 마하 8까지 한 유로로</strong> 간다는 점이다. 단점은 이젝터 모드의 I<sub>sp</sub>가 330~605 s로 낮아 초기에 연료를 많이 쓴다는 것이다. 그래서 RBCC는 ‘비행기처럼 이륙하는 우주발사체’보다는 ‘로켓 부스터의 속도를 램·스크램으로 이어 주는’ 1~2단 또는 극초음속 미사일·시험기에 어울린다(10편 3·4장의 Strutjet·HRBCC 계보).</p>
+
+        <h2 id="sec4">4. 예냉각 터보로켓(SABRE 개념) — 압축기 입구 온도를 되돌린다</h2>
+        <p>세 번째 길은 터보제트를 버리지 않는 것이다. 터보제트가 마하 3에서 멈추는 까닭은 압축기 출구 온도 T<sub>03</sub>이다. 마하 5 · 25 km에서 흡입구 전온도 T<sub>02</sub>는 1,300 K이고, OPR 15 압축기를 지나면 T<sub>03</sub>이 <strong>3,025 K</strong>가 된다 — 터빈도 금속도 버티지 못한다. 그렇다면 압축기 <em>앞에서</em> 공기를 식히면 어떨까. <strong>예냉각기</strong>(precooler)로 공기를 160 K까지 식히면(<strong>M 2 이상</strong>) T<sub>03</sub>은 <strong>372 K</strong>로 고정되고, 마하 5에서도 OPR 15의 터보제트가 그대로 돌아간다. 수소 연료(h<sub>PR</sub> 120 MJ/kg)를 쓰고, TIT 1,800 K, 애프터버너 없음으로 계산했다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch06-fig4-sabre.png" width="2745" height="1245" loading="lazy" decoding="async" alt="왼쪽은 마하수에 따른 압축기 출구 온도 로그 그래프로 예냉각 없음 곡선은 1,100 K 한계선을 마하 3에서 넘고, 예냉각 곡선은 372 K로 평평하다. 오른쪽은 TBCC, RBCC, SABRE 세 복합엔진 포락선 Isp 대 마하수 로그 그래프.">
+          <figcaption>그림 6-6. 왼쪽 예냉각 유무에 따른 압축기 출구 온도 T<sub>03</sub>(로그 눈금) — 예냉각 없음은 M 3에서 1,412 K, M 5에서 3,025 K, 예냉각은 372 K로 일정. 오른쪽 세 복합엔진 포락선 I<sub>sp</sub>(로그).</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-3. 예냉각 터보로켓(SABRE 개념) — 수소 연료, OPR 15, TIT 1,800 K, 예냉각 160 K (M ≥ 2)</caption>
+            <thead>
+              <tr><th>M</th><th>T<sub>02</sub> [K] (예냉각 후)</th><th>T<sub>03</sub> [K]</th><th>T<sub>03</sub> 예냉각 없음 [K]</th><th>F [N/(kg/s)]</th><th>I<sub>sp</sub> [s]</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0.0</td><td>288 (예냉각 없음)</td><td>671</td><td>671</td><td>—</td><td>9,467</td><td>정지</td></tr>
+              <tr><td>2.0</td><td>160</td><td>372</td><td>907</td><td>1,011</td><td>6,829</td><td>예냉각 시작</td></tr>
+              <tr><td>3.0</td><td>160</td><td>372</td><td>1,412 (한계 초과)</td><td>850</td><td>5,740</td><td>—</td></tr>
+              <tr><td>4.0</td><td>160</td><td>372</td><td>2,117 (한계 초과)</td><td>636</td><td>4,292</td><td>—</td></tr>
+              <tr><td>5.0</td><td>160</td><td>372</td><td>3,025 (한계 초과)</td><td>389</td><td>2,624</td><td>—</td></tr>
+              <tr><td>5.4</td><td>160</td><td>372</td><td>3,444 (한계 초과)</td><td>284</td><td>1,915</td><td>공기흡입 끝</td></tr>
+              <tr><td>6.0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>450</td><td>LOX/LH<sub>2</sub> 로켓 모드</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표 6-3이 보여 주는 것은 <strong>‘압축기 입구 온도의 벽’을 예냉각이 어떻게 지우는가</strong>다. 예냉각이 없으면 T<sub>03</sub>은 마하 2에서 이미 907 K, 마하 3에서 1,412 K로 한계(1,100 K)를 넘는다. 예냉각을 켜면 마하 5.4까지 T<sub>03</sub> 372 K을 유지한다. I<sub>sp</sub>는 마하 2 6,829 s에서 마하 5 2,624 s로 내려가지만, 수소 연료라 질량 기준으로는 지금까지 본 어떤 공기흡입 엔진보다 높다. 마하 5.4(약 26 km)에서 공기흡입을 닫고 LOX/LH<sub>2</sub> 로켓 모드(450 s)로 바꾸면 궤도까지 이어진다.</p>
+        <p>실제 예냉각기는 영국 리액션 엔진스(Reaction Engines)가 SABRE(‘Synergetic Air-Breathing Rocket Engine’, 시너지 공기흡입 로켓 엔진)를 위해 개발했다. ESA는 2019년 시험에서 <strong>1,000 °C 넘는 공기를 20분의 1초 안에 −150 °C로 식히는 데 성공</strong>했다고 발표했다. 다만 리액션 엔진스는 2024년 10월 행정관리에 들어갔고, 예냉각 기술은 2025년 ESA의 극초음속 연구 프로그램 INVICTUS로 이어졌다. SABRE는 아직 비행하지 않은 개념이며, 이 장의 수치는 그 개념을 1차원으로 옮긴 대표 모델이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch06-photo2-sabre-model.jpg" width="1216" height="912" loading="lazy" decoding="async" alt="스카이런 우주비행기용 SABRE 엔진의 단면 모형 사진. 검은 받침대 위에 놓인 원뿔형 노즐과 내부 터보기계가 보인다.">
+          <figcaption>그림 6-7. SABRE 엔진 단면 모형(과학박물관 소장) — 가운데 원뿔형 노즐과 주위의 예냉각기·터보기계가 보인다. 공기흡입 모드와 로켓 모드의 같은 엔진이다.</figcaption>
+          <span class="credit">사진: Science Museum London / Science and Society Picture Library, <a href="https://commons.wikimedia.org/wiki/File:SABRE_engine_designed_for_Skylon_spaceplane,_1990s._(9660572897).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0 (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch06-photo3-sabre-nozzle.png" width="1400" height="1916" loading="lazy" decoding="async" alt="SABRE 엔진의 로켓 노즐 모드 개념도. 위쪽에 큰 종 모양 노즐이 있고 아래에 터보기계와 연소실, 노즐 이동 방향을 나타내는 영어 설명이 있다.">
+          <figcaption>그림 6-8. SABRE의 로켓 노즐 모드 개념도(리액션 엔진스 자료) — 공기흡입 모드에서 쓰던 노즐 벨을 앞으로 옮겨 로켓 모드용 큰 팽창비를 만든다. 그림 속 글씨는 원자료의 영어 라벨이다.</figcaption>
+          <span class="credit">그림: Reaction Engines Limited, <a href="https://commons.wikimedia.org/wiki/File:SABRE_Rocket_nozzle_mode.png" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <h2 id="sec5">5. 세 복합엔진 비교 — 전환 마하수와 그 대가</h2>
+        <p>그림 6-6 오른쪽은 세 복합엔진 포락선의 I<sub>sp</sub>를 로그 눈금으로 견준 것이다. 주의할 점은 <strong>연료가 다르다</strong>는 것 — TBCC·RBCC는 JP-7, SABRE는 수소다. 수소의 질량 기준 I<sub>sp</sub>는 같은 사이클에서도 2~3배 크므로, SABRE의 6,829~2,624 s를 ‘사이클만의 차이’로 읽으면 안 된다. 사이클의 차이는 <strong>어느 마하수까지 공기흡입으로 버티는가</strong>, 그리고 <strong>정지에서 얼마의 추력을 내는가</strong>에 있다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-4. 세 복합엔진 — 모드 전환 마하수와 대표 성적(모델)</caption>
+            <thead>
+              <tr><th>엔진</th><th>연료</th><th>모드</th><th>전환 마하수</th><th>M 0 I<sub>sp</sub> [s]</th><th>최고 I<sub>sp</sub> [s]</th><th>공기흡입 끝</th><th>약점</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>TBCC</td><td>JP-7</td><td>터보제트 → 램 → 스크램</td><td>3.25 · 5.5</td><td>3,464</td><td>3,464 (M 0)</td><td>M 7.0 부근</td><td>M 2.5~3.5 추력 골짜기(최대 12 % 천이 손실)</td></tr>
+              <tr><td>RBCC</td><td>JP-7 · 로켓 LOX/RP-1</td><td>이젝터 → 램 → 스크램 → 로켓</td><td>2.0 · 5.5 · 7.8</td><td>330</td><td>1,540 (M 5)</td><td>M 7.8</td><td>이젝터 모드 I<sub>sp</sub> 낮음(330~605 s)</td></tr>
+              <tr><td>예냉각 터보로켓(SABRE)</td><td>H<sub>2</sub> · 로켓 LOX/LH<sub>2</sub></td><td>예냉각 터보제트 → 로켓</td><td>5.4</td><td>9,467</td><td>9,467 (M 0)</td><td>M 5.4</td><td>예냉각기 무게·헬륨 루프·수소 탱크</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>표 6-4를 임무로 바꾸면 이렇다. <strong>정지에서 출발해 대기권을 빠져나가는</strong> 단일단 궤도기에는 예냉각 터보로켓(높은 I<sub>sp</sub>·연속된 추력), <strong>로켓 부스터에 얹어 극초음속을 길게 유지</strong>하려면 RBCC(낮은 정지 I<sub>sp</sub>를 감수), <strong>마하 2~3에서 가속하는</strong> 극초음속 순항기·미사일에는 TBCC(터보제트의 I<sub>sp</sub>와 램의 속도)가 어울린다. 어느 쪽이든 <strong>전환 구간의 추력과 열</strong>이 실전의 문턱이라는 점은 같다.</p>
+
+        <div class="callout">
+          <strong>이 장에서 처음 나온 약어 다시 보기</strong>
+          <strong>TBCC</strong>(Turbine-Based Combined Cycle, 터빈 기반 복합 사이클) · <strong>RBCC</strong>(Rocket-Based Combined Cycle, 로켓 기반 복합 사이클) · <strong>SABRE</strong>(Synergetic Air-Breathing Rocket Engine, 예냉각 공기흡입 로켓 엔진) · <strong>DMRJ</strong>(Dual-Mode Ramjet, 이중모드 램제트) · <strong>T<sub>02</sub></strong>(압축기 입구 총온도) · <strong>T<sub>03</sub></strong>(압축기 출구 총온도) · <strong>OPR</strong>(Overall Pressure Ratio, 전체 압력비) · <strong>T<sub>ab</sub></strong>(애프터버너 출구 총온도) · <strong>TIT</strong>(Turbine Inlet Temperature, 터빈 입구 온도) · <strong>LOX/LH<sub>2</sub></strong>(액체산소/액체수소) · <strong>LOX/RP-1</strong>(액체산소/케로신) · <strong>INVICTUS</strong>(ESA의 마하 5 극초음속 연구 프로그램) · <strong>Skylon</strong>(리액션 엔진스가 SABRE로 구상한 재사용 우주비행기 개념).
+        </div>
+
+        <h2 id="sec6">6. 다운로드 — 계산 스크립트와 결과 CSV</h2>
+        <p>이 장의 모든 숫자와 그래프는 아래 두 파일에서 나왔다. 스크립트는 표준 라이브러리만 쓰며, 실행하면 CSV를 다시 쓰고 TBCC·RBCC·SABRE 표와 모드 전환 마하수를 출력한다(1초 안팎).</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">cycle_combined.py — 복합엔진 3종 1차원 사이클</span>
+            <span class="dl-card__d">대표 상승 궤적(0→11 km→25 km) 위에서 터보제트(T<sub>03</sub> 한계 1,100 K, OPR 조정, 애프터버너), 램·스크램(5장 식 + 저마하 연소효율 램프), TBCC 천이 손실, RBCC 이젝터·로켓 모드, SABRE 예냉각(160 K)·로켓 모드를 계산한다.</span>
+            <span class="dl-card__meta">cycle_combined.py · 22,856 B<br>sha256 15981a19…081071</span>
+            <a class="dl-btn" href="assets/downloads/cycle_combined.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 결과 CSV · 323행</span>
+            <span class="dl-card__t">cycle_combined_sweep.csv — TBCC·RBCC·SABRE 모드별 + 포락선</span>
+            <span class="dl-card__d">구분(group): tbcc_turbojet·tbcc_ram·tbcc_scram·tbcc_envelope, rbcc_ejector·rbcc_ram·rbcc_scram·rbcc_rocket·rbcc_envelope, sabre_airbreathing·sabre_rocket·sabre_no_precool, compare(세 엔진 포락선). 마하 0~8(0.25 간격), T<sub>02</sub>·T<sub>03</sub>·T<sub>t3</sub>·M<sub>c</sub>·f·F·F/m²·I<sub>sp</sub>·TSFC·폐색·유효.</span>
+            <span class="dl-card__meta">cycle_combined_sweep.csv · 31,264 B<br>sha256 99e29a6b…99995e</span>
+            <a class="dl-btn" href="assets/downloads/cycle_combined_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 cycle_combined.py</code> (CSV를 다시 쓰고 TBCC 모드·포락선, RBCC 4모드, SABRE 예냉각 유무 표를 출력). 이 장에 쓰인 식 전체의 수식 카드는 <a href="appendix2.html#part-h">부록 2 H절</a> — 카드 H2-7에 있다.</p>
+
+        <h2 id="sec7">7. 정리 — 복합엔진의 세 갈래, 그리고 7장으로</h2>
+        <p>복합엔진은 ‘좋은 엔진 하나’가 아니라 <strong>전환의 기술</strong>이다. TBCC는 높은 저속 I<sub>sp</sub>를 얻는 대신 M 2.5~3.5의 추력 골짜기를 넘어야 하고, RBCC는 정지에서 바로 출발하는 대신 초기 I<sub>sp</sub>가 낮고, SABRE는 압축기 온도 벽을 예냉각으로 지우는 대신 무겁고 복잡한 예냉각·헬륨 계통을 진다. 세 갈래 모두 ‘어느 속도에서 어느 사이클로 바꾸는가’가 설계의 중심이다.</p>
+        <p>다음 장(7장)은 16편의 마지막 장이다. 1~6장의 여섯 스크립트가 남긴 CSV를 모아 전 엔진의 I<sub>sp</sub> 대 마하수 포락선을 그리고, 임무별 선택표와 현장 체크리스트로 16편을 닫는다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>cycle_combined.py</code>의 <code>transition_eta()</code>에서 0.12를 0.06으로 줄이면 추력 골짜기가 얼마나 얕아지는지 보기. ② <code>T03_LIMIT</code>을 1,100 K에서 1,300 K로 올리면 TBCC의 터보제트 모드가 어느 마하수까지 늘어나는지 확인하기. ③ RBCC <code>rbcc_ejector</code>의 I<sub>sp</sub> 식에서 110을 80으로 바꾸면 모드 전환점이 어디로 옮겨 가는지 보기. ④ SABRE의 <code>T_PRECOOL</code>을 160 K에서 250 K로 올려 M 5의 T<sub>03</sub>과 I<sub>sp</sub>가 어떻게 변하는지 확인하기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.esa.int/articles/air-breathing-engine-precooler-achieves-record-breaking-mach-5-performance" rel="noopener">ESA, <em>Air-breathing engine precooler achieves record-breaking Mach 5 performance</em>, 2019-10-23</a> · <a href="https://www.aerospacetestinginternational.com/news/reaction-achieves-hypersonic-milestone-in-ground-engine-tests.html" rel="noopener">Aerospace Testing International, <em>Reaction achieves hypersonic milestone in ground engine tests</em>, 2024-08-16</a> · <a href="https://committees.parliament.uk/writtenevidence/141203/html" rel="noopener">R. Varvill, written evidence to the UK Parliament, 2025-04-25 (Reaction Engines 행정관리·SABRE 변형)</a> · <a href="https://en.wikipedia.org/wiki/Skylon_(spacecraft)" rel="noopener">Skylon·SABRE 공개 개요(위키백과 — M 5.4·26 km 전환, INVICTUS)</a> · <a href="p10-prologue.html">10편 프롤로그. 왜 엔진 하나로 마하 0에서 마하 5＋까지 못 갈까</a> · <a href="p10-ch01.html">10편 1장. 복합엔진의 전신 — 초음속 터보램제트와 SR-71 J58</a> · <a href="p10-ch03.html">10편 3장. 미국 ② 현대 RBCC·TBCC — NASA GTX·Strutjet에서 Hermeus Chimera까지</a> · <a href="p10-ch04.html">10편 4장. 프랑스·영국·유럽 — 르뒤크에서 SABRE와 HyPrSpace HRBCC까지</a> · <a href="appendix2.html#part-h">부록 2 H절 — 카드 H2-7</a> · <a href="p16-ch05.html">16편 5장. 램제트·스크램제트</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p16-ch05.html">
+          <span class="k">이전 글</span>
+          <span class="t">16편 5장. 램제트·스크램제트 — 브레이튼의 날개 없는 변형</span>
+        </a>
+        <a class="next" href="p16-ch07.html">
+          <span class="k">다음 글</span>
+          <span class="t">16편 7장. 전 엔진 통합 비교 — 어떤 임무에 어떤 엔진을 고를까</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223b"></script>
+</body>
+</html>
