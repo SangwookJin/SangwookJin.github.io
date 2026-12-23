@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15편 6장. HITRAN 데이터베이스·스펙트럼 피팅·불확도 분석 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="HITRAN과 HITEMP(뜨거워지면 깨어나는 고온선), 흡수선 선정 여섯 관문, Voigt·Rautian·Galatry·SDV 선 모양 피팅과 잔차 읽는 법, 잔차 병 진단 4종, 불확도 예산(경로 불균일·충돌 폭·선 세기·기준선), 선형 시선 적분(LOS)의 한계와 2D TDLAS 단층 촬영(TDLAT). 수식 0줄, 도해 6장·사진 4장·표 3개.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p15-ch06.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="15편 6장. HITRAN 데이터베이스·스펙트럼 피팅·불확도 분석">
+<meta property="og:description" content="HITRAN·HITEMP에서 선을 고르고, Voigt·Rautian으로 맞추고, 잔차와 불확도 예산으로 숫자를 검증한다 — LOS의 한계와 TDLAT까지.">
+<meta property="og:url" content="https://sangwookjin.github.io/p15-ch06.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p15-ch06-fig1-hitran-hitemp.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="15편 · TDLAS — 레이저 파장으로 온도·농도·속도를 읽는 기술">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "15편 6장. HITRAN 데이터베이스·스펙트럼 피팅·불확도 분석",
+  "description": "HITRAN·HITEMP에서 선을 고르고, Voigt·Rautian으로 맞추고, 잔차와 불확도 예산으로 숫자를 검증한다 — LOS의 한계와 TDLAT까지.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p15-ch06.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p15-ch06.html",
+  "image": "https://sangwookjin.github.io/assets/img/p15-ch06-fig1-hitran-hitemp.png",
+  "articleSection": "15편 · TDLAS — 레이저 파장으로 온도·농도·속도를 읽는 기술",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p15-outline">15편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">15편 · TDLAS — 레이저 파장으로 온도·농도·속도를 읽는 기술 · 6장</p>
+        <span class="chip">15편 · 6장</span>
+        <h1>HITRAN 데이터베이스·스펙트럼 피팅·불확도 분석</h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 16분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">흡수선 모양 하나를 얻었다고 숫자가 나오는 것은 아니다. 그 선이 <em>어느 분자의 몇 번째 선</em>인지 알려 주는 사전(<strong>HITRAN</strong>·<strong>HITEMP</strong>), 그 선에 모델을 맞추는 <strong>스펙트럼 피팅</strong>, 맞춘 값이 얼마나 틀릴 수 있는지 적는 <strong>불확도 예산</strong>이 필요하다. 이 장은 데이터베이스에서 선을 고르는 법부터 잔차 읽는 법, 경로 평균의 한계와 2차원 단층 촬영까지 이어 간다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 골 모양 하나로는 숫자가 안 된다</h2>
+        <p>시험부를 지난 빛에서 흡수 골 하나를 얻었다고 하자. 골의 깊이·폭·중심·면적을 재면 온도·압력·농도·속도가 나온다 — 4장까지의 이야기다. 그런데 그 골이 무엇을 뜻하는지 알려면 세 가지를 채워 넣어야 한다.</p>
+        <p>첫째, 그 파장에 <em>어느 분자의 어느 전이</em>가 있고 선 세기·출발 준위 에너지가 얼마인지다. 둘째, 그 모양을 어떤 선 모양 함수로 맞추는지다. 셋째, 그 숫자가 얼마나 틀릴 수 있는지를 항목별로 따져 적는 일이다.</p>
+        <p>이 장은 <strong>TDLAS</strong>(Tunable Diode Laser Absorption Spectroscopy — 파장 가변 다이오드 레이저 흡수 분광)의 ‘책상 쪽 절반’을 다룬다. 현장에서 얻은 선을 숫자로 바꾸는 사람의 작업대다.</p>
+
+        <h2>2. HITRAN — 1970년대부터 쌓아 온 분자의 지문 사전</h2>
+        <p><strong>HITRAN</strong>(HIgh-resolution TRANsmission molecular absorption database — 고분해 투과 분자 흡수 데이터베이스)은 1970년대 초부터 미국 스미스소니언 천체물리학 관측소를 중심으로 쌓아 온 분광 데이터베이스다. 대기·행성 원격 탐사에서 ‘이 파장에서 빛이 얼마나 먹히는가’를 계산하는 표준 사전이다.</p>
+        <p>판은 네 해마다 갱신된다. HITRAN2020판은 55개 분자였고, HITRAN2024판(2026년 논문 발표)은 61개 분자로 늘었다. 흡수 단면(선 하나하나로는 다루기 어려운 분자)은 600종 이상으로 두 배 넘게 늘었다. 선 파일은 분자·동위원소마다 수백만 줄의 표다.</p>
+        <p>선 하나에는 여러 숫자가 붙는다. 파수(선의 위치), 선 세기(296 K·1기압 기준), 충돌 넓어짐 계수(공기·자기 충돌), 온도 의존 지수, 압력 이동, 아래 준위 에너지 E″, 식은 A 계수, 양자수 배정, 그리고 불확도 등급과 출처다. 이 중 TDLAS가 자주 쓰는 것이 선 세기 S, 아래 준위 에너지 E″, 공기 충돌 폭 γ와 온도 지수 n이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. HITRAN 선 파일에서 자주 쓰는 열 — 기호와 뜻</caption>
+            <thead>
+              <tr><th scope="col">기호</th><th scope="col">뜻</th><th scope="col">TDLAS에서 쓰임</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">ν₀</th><td>선의 중심 파수 (cm⁻¹)</td><td>레이저 파장 고르기, 파수 축 기준</td></tr>
+              <tr><th scope="row">S</th><td>선 세기 (296 K 기준)</td><td>면적에서 농도·면적 밀도로 갈 때</td></tr>
+              <tr><th scope="row">E″</th><td>아래(출발) 준위 에너지 (cm⁻¹)</td><td>2선 온도계의 온도 민감도</td></tr>
+              <tr><th scope="row">γ_air · γ_self</th><td>공기·자기 충돌 넓어짐 계수 (cm⁻¹/atm)</td><td>선폭에서 압력 읽기</td></tr>
+              <tr><th scope="row">n_air</th><td>충돌 폭의 온도 의존 지수</td><td>고온에서 선폭 보정</td></tr>
+              <tr><th scope="row">δ_air</th><td>공기 압력에 의한 선 위치 이동</td><td>중심 이동 보정(속도 측정에서 주의)</td></tr>
+              <tr><th scope="row">불확도 코드</th><td>0~8 등급, 0.1% 이하~20% 이상</td><td>불확도 예산에 그대로 넣는다</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="photo" style="max-width:300px;margin-left:auto;margin-right:auto;">
+          <img src="assets/img/p15-ch06-photo1-hitran-logo.jpg" width="513" height="462" loading="lazy" decoding="async" alt="HITRAN 로고. 여러 분자 모형이 깔때기를 지나 원판(CD)으로 들어가는 그림.">
+          <figcaption>
+            그림 6-1. HITRAN 로고 — 여러 분자(왼쪽)가 깔때기를 지나 데이터베이스(오른쪽 원판)로 모인다는 뜻이다. HITRAN은 1970년대 초부터 판을 거듭해 온 분광 데이터베이스다.
+            <span class="credit">그림: Dr. Larry Rothman (Harvard-Smithsonian CfA), <a href="https://commons.wikimedia.org/wiki/File:HITRAN_Logo.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p15-ch06-photo2-hitran-lines.jpg" width="1600" height="1226" loading="lazy" decoding="async" alt="HITRAN 데이터베이스의 연도별 선 전이 수를 그린 막대·선 그래프. 해가 지날수록 수가 커진다.">
+          <figcaption>
+            그림 6-2. HITRAN2024판까지 쌓인 선별 전이(transition) 수의 변화. 판마다 선이 수백만 개씩 늘었고, 고온용 HITEMP까지 합치면 수억 개가 된다.
+            <span class="credit">그림: Sarasam Mcnealious, 2026, <a href="https://commons.wikimedia.org/wiki/File:Number_of_lines_HITRAN2024.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <h2>3. HITEMP — 뜨거워지면 숨어 있던 고온선이 떼로 깨어난다</h2>
+        <p>HITRAN의 선 세기는 상온(296 K) 기준이다. 상온에서는 분자 대부분이 낮은 진동·회전 준위에 있으므로, 낮은 준위에서 출발하는 선만 세다. 그런데 연소실 1500 K, 스크램제트 2500 K가 되면 높은 준위에 올라앉은 분자가 많아진다.</p>
+        <p>그 순간 전에는 거의 보이지 않던 <strong>고온선</strong>(hot bands)이 줄줄이 세진다. 뿐만 아니라 높은 아래 준위 에너지 E″를 가진 선은 온도가 오를수록 상대적으로 더 빨리 커진다. 상온에서 본 선 목록만으로 고온 스펙트럼을 계산하면 실제보다 흡수가 작게 나온다.</p>
+        <p>그래서 고온용으로 따로 만든 데이터베이스가 <strong>HITEMP</strong>(HIgh-TEMPerature molecular spectroscopic database — 고온 분자 분광 데이터베이스)다. 2010년판은 H₂O·CO₂·CO·NO·OH 다섯 종이었고, 지금은 여덟 종이다. H₂O는 1억 1,424만 개, CO₂는 2024년 갱신으로 3억 2,626만 개, CH₄ 3,188만 개, NO 114만 개, CO 75만 개, N₂O 363만 개, NO₂ 111만 개, OH 5.7만 개다.</p>
+        <p>주의할 점도 있다. HITEMP는 선 수가 많은 만큼 선폭·이동 자료가 비는 고온선이 있고, 정확도도 HITRAN보다 낮다. 1000 K를 넘으면 HITEMP로 선을 다시 고르고, 가능하면 기준 셀이나 문헌값으로 확인하는 것이 정직한 순서다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch06-fig1-hitran-hitemp.png" width="1600" height="1030" loading="lazy" decoding="async" alt="HITRAN과 HITEMP 개념도. 왼쪽에는 1.4 µm 부근 파수 창의 합성 스펙트럼 세 개가 위에서 아래로 300 K, 1500 K, 2500 K 순으로 있고, 300 K에서 12개, 1500 K에서 40개, 2500 K에서 56개로 두드러진 선이 늘어난다. 오른쪽에는 HITRAN과 HITEMP 카드가 있어 분자 수, 선 수, 주의점을 적는다.">
+          <figcaption>그림 6-3. HITRAN에서 HITEMP로 — 온도가 오르면 높은 준위에서 출발하는 약한 선(고온선)이 떼로 세져 숲을 이룬다. 왼쪽 그래프는 개념을 위한 합성 예(세로 눈금은 각 온도에서 가장 큰 선을 1로 맞춤)다.</figcaption>
+        </figure>
+
+        <h2>4. 흡수선 고르기 — 좋은 ‘과녁’을 찾는 여섯 관문</h2>
+        <p>데이터베이스에서 수만 개 선 중 하나를 고른다. 처음에는 온도 민감도다. 2선 온도계는 두 선의 출발 준위 에너지 차 ΔE가 커야 온도에 민감하다. ΔE가 수백~1000 cm⁻¹ 이상인 쌍이 좋다.</p>
+        <p>다음은 간섭선이다. 다른 종의 선, 같은 분자의 다른 동위원소 선, 자기 다른 선이 0.1~0.5 cm⁻¹ 안에 겹치면 면적·중심·폭이 모두 틀어진다. 고온에서는 HITEMP로 고온선까지 확인해야 한다. 그다음이 광학 깊이다 — 흡수 골이 5~70% 정도로 고르게 꺼지는 선이 좋고, 바닥까지 꺼진 선은 정보를 잃는다.</p>
+        <p>대기 중 수증기도 걸러야 한다. 레이저와 창문 사이의 열린 공기에는 상온 H₂O가 있고, 1.4 µm 대역의 H₂O 선과 겹치면 배경 흡수가 생긴다. 광로를 건조 N₂로 퍼지하거나, 짧은 경로를 쓰거나, 겹치지 않는 선을 고른다. 마지막으로 그 파장대의 레이저·검출기가 있는지, 기준 셀로 실제 선을 확인할 수 있는지 본다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch06-fig2-line-selection.png" width="1600" height="930" loading="lazy" decoding="async" alt="흡수선 선정 체크리스트 도해. 왼쪽에 온도 민감도, 인접 간섭선, 광학 깊이, 대기 수증기, 레이저·검출기, 기준 셀 검증 여섯 관문이 있고, 오른쪽에 좋은 선(혼자, 적당한 깊이), 이웃과 겹친 선, 바닥까지 꺼진 포화선의 미니 스펙트럼이 있다.">
+          <figcaption>그림 6-4. 흡수선 고르기 여섯 관문과 세 가지 선 모양 — 좋은 선(혼자, 5~70% 깊이), 겹친 선, 포화된 선. 깊이는 농도·경로 길이·선 세기의 곱으로 정해지므로, 농도를 모르는 현장에서는 경로 길이로 맞춘다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-2. 흡수선 선정 체크리스트 — 질문과 도구</caption>
+            <thead>
+              <tr><th scope="col">관문</th><th scope="col">질문</th><th scope="col">도구·확인</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">① 온도 민감도</th><td>ΔE가 수백~1000 cm⁻¹ 이상인 선 쌍인가?</td><td>HITRAN E″, 2선 온도계 민감도 계산</td></tr>
+              <tr><th scope="row">② 간섭선</th><td>0.1~0.5 cm⁻¹ 안에 다른 선이 없는가?</td><td>HITEMP로 고온선까지 확인</td></tr>
+              <tr><th scope="row">③ 광학 깊이</th><td>흡수 골이 5~70% 범위인가?</td><td>S·농도·경로 길이로 계산</td></tr>
+              <tr><th scope="row">④ 대기 수증기</th><td>개방 경로의 상온 H₂O 선과 겹치지 않는가?</td><td>퍼지, 짧은 경로, 기준 채널</td></tr>
+              <tr><th scope="row">⑤ 레이저·검출기</th><td>그 파장대 광원·검출기가 있는가?</td><td>DFB·QCL, InGaAs·MCT</td></tr>
+              <tr><th scope="row">⑥ 기준 셀 검증</th><td>아는 기체의 기준 선과 위치·모양이 맞는가?</td><td>스캔마다 기준 셀·에탈론 확인</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>5. 스펙트럼 피팅 — Voigt에서 Rautian·Galatry까지</h2>
+        <p>측정한 흡수선에 이론 모양을 맞추는 일이 피팅이다. 가장 기본은 <strong>포크트</strong>(Voigt) 형상이다. 분자 열운동이 만드는 가우스(도플러)와 충돌이 만드는 로렌츠를 겹친 모양으로, 1기압 안팎의 연소실·대기 조건에서 대개 충분하다.</p>
+        <p>압력이 낮아지면 사정이 달라진다. 충돌파관·저압 흡수관·성층권처럼 압력이 0.1기압 아래면 분자가 충돌 사이에 멀리 움직이며 선이 좁아진다(딕 좁아짐, Dicke narrowing). 이때는 <strong>라우티안</strong>(Rautian, 단단한 충돌)이나 <strong>갈라트리</strong>(Galatry, 부드러운 충돌) 함수를 쓴다. 또 충돌 상대의 속도가 달라 생기는 비대칭은 <strong>속도 의존 포크트</strong>(SDV — Speed-Dependent Voigt)나 이를 아우르는 <strong>하르트만–트란</strong>(Hartmann–Tran profile, HTP)으로 다룬다.</p>
+        <p>피팅은 비선형 최소제곱(대개 레벤버그–마커트)으로 한다. 흡수선 양옆의 기준선을 다항식으로 함께 맞추고, 선 중심·폭·면적·기울기 같은 변수를 조정해 잔차 제곱합을 줄인다. 두 선이 가까우면 두 선을 함께, 고온에서는 알려진 간섭선까지 함께 넣어야 한다.</p>
+
+        <h2>6. 잔차(residual) 읽는 법 — 피팅이 잘 됐는지 보는 창</h2>
+        <p>잔차는 ‘측정값 − 피팅값’이다. 좋은 피팅의 잔차는 흰 잡음처럼 평평하다. 0 근처에 고르게 흩어지고, 휘어짐·물결·뾰족함 같은 구조가 없다. 잔차의 표준편차가 측정 잡음과 같아지면, 피팅이 데이터를 다 설명했다고 본다.</p>
+        <p>잔차에 구조가 남으면 모델이나 기준선이 틀렸다는 뜻이다. 잔차의 모양이 곧 병명이다 — 중앙이 우묵하면 포화, 사인 물결이면 에탈론 간섭, 좁은 뾰족함이면 빠뜨린 간섭선, 기울어진 바탕이면 기준선 오차, 날개가 한쪽으로 남으면 선 모양 함수 오차다.</p>
+        <p>그래서 보고서에는 피팅 곡선만이 아니라 잔차 그림을 함께 싣는다. 잔차가 깨끗하면 숫자를 믿을 근거가 생기고, 구조가 보이면 그 숫자 옆에 반드시 이유를 적어야 한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch06-fig3-fit-residual.png" width="1600" height="900" loading="lazy" decoding="async" alt="좋은 피팅과 나쁜 피팅의 잔차 비교 도해. 왼쪽은 데이터에 포크트 곡선이 잘 맞고 아래 잔차가 흰 잡음처럼 평평하다. 오른쪽은 날개가 안 맞아 아래 잔차에 체계적인 골이 남는다.">
+          <figcaption>그림 6-5. 좋은 피팅과 나쁜 피팅 — 답은 잔차에 있다. 왼쪽은 잔차가 흰 잡음, 오른쪽은 날개가 안 맞아 체계적인 골이 남는다. 잔차 세로 눈금은 확대한 것이다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch06-fig4-residual-diagnosis.png" width="1600" height="960" loading="lazy" decoding="async" alt="잔차 병 진단 네 가지 도해. ① 중앙이 우묵한 포화, ② 사인 물결인 에탈론 간섭, ③ 좁은 뾰족함인 빠뜨린 간섭선, ④ 기울어진 바탕인 기준선 오차를 잔차 모양과 원인·처방으로 보여 준다.">
+          <figcaption>그림 6-6. 잔차로 병 진단하기 — 네 가지 전형적인 모양(포화·에탈론·빠뜨린 선·기준선 오차)과 원인·처방. 날개가 비대칭이면 Rautian·Galatry·SDV 선 모양을 시도한다.</figcaption>
+        </figure>
+
+        <h2>7. 불확도 예산 — 어디서 오차가 제일 크게 터지는가</h2>
+        <p>숫자 하나 옆에는 반드시 ±가 붙는다. <strong>불확도 예산</strong>(uncertainty budget)은 오차의 원인을 항목별로 나누고 각각 이만큼이라고 적는 표다. 정밀도(반복 측정의 흔들림)와 정확도(참값과의 차이)는 다른 말이라는 것도 함께 기억한다.</p>
+        <p>계측 인자별 대표 범위를 보자. 충돌 넓어짐 계수 γ와 온도 지수 n은 미지의 충돌 상대·온도 외삽 때문에 5~15%가 흔하다. 선 세기 S의 HITRAN/HITEMP 불확도는 1~5%다(같은 띠 두 선의 비에서는 대부분 상쇄된다). 경로 길이 L은 1~3%, 기준선 추정은 0.5~2%, 파수 축·검출기 비선형은 0.5~2%다.</p>
+        <p>그런데 눈금 밖에 더 큰 항목이 있다. 연소실의 <strong>경로 불균일</strong>이다. 빔이 지나는 길에 찬 경계층과 뜨거운 중심이 섞여 있으면 겉보기 온도가 50~150 K까지 틀어진다. 불확도를 줄이는 순서는 이렇다 — 불균일을 아는 등류 구역으로 옮기거나 여러 시선으로 나누고, γ를 문헌·실측으로 고정하고, 기준선·에탈론을 정리한다.</p>
+        <p>온도 오차가 얼마나 커지는지 예로 보자. ΔE 1500 cm⁻¹ 선 쌍에서 두 선의 비 R이 1% 틀리면, 온도 오차는 1500 K에서 약 10 K, 2500 K에서 약 30 K다. 온도가 높을수록 오차가 제곱으로 커지므로, 2500 K에서는 ΔE가 큰 선 쌍이 더 중요하다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch06-fig5-uncertainty-budget.png" width="1600" height="930" loading="lazy" decoding="async" alt="불확도 예산 도해. 왼쪽은 충돌 넓어짐 계수 5~15%, 선 세기 1~5%, 에탈론 잔류 1~5%, 경로 길이 1~3%, 기준선 0.5~2%, 파수 축 0.5~2%의 대표 범위 막대그래프. 오른쪽 위는 경로 불균일 50~150 K, 오른쪽 아래는 2선 비 오차 1%일 때 온도 오차가 1500 K에서 약 10 K, 2500 K에서 약 30 K로 커지는 곡선이다.">
+          <figcaption>그림 6-7. 불확도 예산 — 항목별 대표 범위(조건 따라 크게 다름). 가장 큰 항목은 막대그래프 밖에 있는 경로 불균일이고, 그다음이 충돌 폭 계수와 선 세기다. 2선 비 오차 1%가 1500 K에서 약 10 K, 2500 K에서 약 30 K의 온도 오차가 된다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-3. 불확도 예산 예시 — 1.4 µm H₂O 2선 측정, 1기압·1500 K·경로 30 cm 가정</caption>
+            <thead>
+              <tr><th scope="col">오차 원인</th><th scope="col">영향</th><th scope="col">대표 크기</th><th scope="col">줄이는 법</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">경로 불균일(온도·압력)</th><td>온도·농도·속도</td><td>50~150 K, 수 %~수십 %</td><td>등류 구역 선택, 시선 이동, TDLAT</td></tr>
+              <tr><th scope="row">충돌 폭 계수 γ·n</th><td>압력·농도</td><td>5~15%</td><td>문헌·실측 계수, 선폭으로 압력 함께 읽기</td></tr>
+              <tr><th scope="row">선 세기 S</th><td>농도(비에서는 상쇄)</td><td>1~5%</td><td>같은 띠 선 쌍, HITRAN 불확도 코드 확인</td></tr>
+              <tr><th scope="row">에탈론·빔 스티어링 잔류</th><td>모든 값</td><td>1~5%</td><td>2f/1f, 창문 기울임·쐐기, 기준선</td></tr>
+              <tr><th scope="row">경로 길이 L</th><td>농도</td><td>1~3%</td><td>창문 간격 실측, 열팽창 보정</td></tr>
+              <tr><th scope="row">기준선 추정</th><td>면적·폭</td><td>0.5~2%</td><td>양옆 넓은 구간, 다항식 차수 검토</td></tr>
+              <tr><th scope="row">파수 축·검출기 비선형</th><td>폭·중심</td><td>0.5~2%</td><td>기준 셀·에탈론 매 스캔, 검출기 선형 구간</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="photo" style="max-width:520px;margin-left:auto;margin-right:auto;">
+          <img src="assets/img/p15-ch06-photo3-fp-interferometer.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="레이저 파장 스캔용 파브리–페로 간섭계(에탈론) 실물 사진. 금속 원통형 마운트 안에 광학 부품이 들어 있고 케이블이 연결되어 있다.">
+          <figcaption>
+            그림 6-8. 레이저 파장 스캔용 파브리–페로 간섭계(에탈론). 고체 에탈론의 일정한 빗살 간격으로 파수 축을 보정하면, 선 위치·폭의 불확도를 줄일 수 있다.
+            <span class="credit">사진: Geek3, 2016, <a href="https://commons.wikimedia.org/wiki/File:Fabry-perot-interferometer.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <h2>8. 선형 시선 적분(LOS)의 한계 — ‘겉보기 온도’라는 함정</h2>
+        <p>TDLAS는 빔이 지나간 길 전체를 합쳐 읽는 <strong>경로 적분</strong>(LOS — Line-of-Sight: 시선) 측정이다. 그래서 얻는 온도·농도는 원칙적으로 경로 평균이다. 연소실에 찬 경계층과 뜨거운 중심이 함께 있으면, 하나의 선 모양은 서로 다른 조건의 흡수선이 겹친 결과다.</p>
+        <p>여기서 방향이 한쪽으로 쏠린다. 차가운 경계층에서는 낮은 준위 선이 특히 세다. 그 선이 더 많이 먹히면 2선 비가 낮아지고, 겉보기 온도는 실제 중심 온도보다 낮게 나온다. 압력과 속도도 마찬가지로 경로 평균이 된다.</p>
+        <p>대응은 세 가지다. 경로가 짧고 균일한 곳(격리부·노즐 목·직선관)을 고르거나, 레이저 시선을 높이 방향으로 옮겨 여러 경로를 재거나(스크램제트 6단면 × 24시선 같은 시험), 여러 시선을 한꺼번에 놓아 단층 촬영으로 간다.</p>
+
+        <h2>9. 2D TDLAS 단층 촬영(LAT·TDLAT) — 여러 시선으로 단면을 되살린다</h2>
+        <p>빛이 지나는 경로마다 흡광도의 합(경로 적분)을 얻었다면, 여러 경로의 합을 풀어 2차원 분포를 되살릴 수 있다. 이것이 <strong>레이저 흡수 단층 촬영</strong>(LAT — Laser Absorption Tomography; 레이저로 할 때 TDLAT — Tunable Diode Laser Absorption Tomography, 파장 가변 다이오드 레이저 흡수 단층 촬영)이다.</p>
+        <p>방식은 의료 CT의 역투영과 닮았다. 시선을 여러 각도·여러 높이로 놓아 경로 적분을 모으고, ART(Algebraic Reconstruction Technique — 대수적 재구성 기법)나 MART(Multiplicative ART — 곱셈적 대수 재구성 기법) 같은 반복 역산으로 격자 위의 값을 맞춘다. 시선 수가 적으면 답이 하나로 정해지지 않으므로, ‘분포가 매끄럽다’ 같은 가정을 더한다.</p>
+        <p>현장 예가 있다. NASA 랭글리 연구팀은 2012년 스크램제트 직접 연결 시험 시설의 연소실 출구에서 TDLAT로 온도·수증기 분포를 복원했다. HIFiRE 2 비행용 TDLAS는 연소실 출구에 8개 시선을 두도록 설계됐다. 아직 상시 계측이 아니라 시험·연구 단계이고, 시선 수·창문 개구부·시간 분해능이 계속 발전 중이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch06-fig6-los-tomography.png" width="1600" height="930" loading="lazy" decoding="async" alt="시선 적분과 단층 촬영 비교 도해. 왼쪽은 찬 경계층과 뜨거운 중심이 있는 덕트를 빔 하나가 지나 경로 평균 겉보기 온도가 낮게 나오는 모습과 실제 온도 분포 곡선. 오른쪽은 가로 5개·세로 5개 시선 격자로 경로 적분을 모아 TDLAT 역산으로 2차원 단면을 복원하는 단계를 보여 준다.">
+          <figcaption>그림 6-9. 시선 적분(LOS)의 한계와 2D 단층 촬영(TDLAT) — 빔 하나는 경로 평균 하나를 주고, 여러 시선의 경로 적분을 풀면 2차원 단면을 되살릴 수 있다. 시선 수·창문 개구부가 해상도를 정한다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p15-ch06-photo4-dualcomb-field.jpg" width="1600" height="1212" loading="lazy" decoding="async" alt="미국 NIST의 이동식 쌍광주파수빗 분광기로 야외에서 미량 기체를 탐지하는 개념 그림. 가운데 장비에서 나온 빛이 원을 그리며 놓인 반사 거울들을 돌아 다시 돌아온다.">
+          <figcaption>
+            그림 6-10. 미국 NIST(국립표준기술연구소)가 그린 이동식 쌍광주파수빗 분광기의 야외 미량 기체 탐지 개념도. 넓은 대역을 한 번에 읽는 ‘광주파수빗’은 TDLAS의 한 선 읽기와 서로 채우는 다음 세대 기술이다.
+            <span class="credit">그림: Stephanie Sizemore and Ian Coddington / NIST, 2018, <a href="https://commons.wikimedia.org/wiki/File:Dual-Comb_Spectroscopy_Detection_of_Trace_Gases_in_the_Field.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <h2>10. 한눈에 정리</h2>
+        <p><strong>사전</strong> — 상온은 HITRAN(2024판 61종), 고온(1000~3000 K)은 HITEMP(8종, H₂O 1.14억·CO₂ 3.26억 선). <strong>선 고르기</strong> — 온도 민감도(ΔE)·간섭선·광학 깊이(5~70%)·대기 수증기·레이저·기준 셀. <strong>피팅</strong> — 기본은 포크트, 저압은 Rautian·Galatry, 비대칭은 SDV·HTP. <strong>잔차</strong> — 흰 잡음이면 성공, 구조가 보이면 병명.</p>
+        <p><strong>불확도</strong> — 경로 불균일(50~150 K)이 단연 크고, 충돌 폭 계수(5~15%)·선 세기(1~5%)·기준선·경로 길이가 뒤를 잇는다. <strong>경로 평균</strong> — 찬 경계층이 겉보기 온도를 낮춘다 → 등류 구역·시선 이동·단층 촬영(TDLAT).</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기 · 데이터베이스를 직접 열어 보기</strong>
+          <br>① <strong>HITRANonline 구경하기</strong> — 스마트폰이나 컴퓨터로 hitran.org에 들어가 H₂O(물)를 고르고 1.4 µm 부근(파수 7000~7200 cm⁻¹)의 선을 검색해 보세요. 선마다 파수·세기·아래 준위 에너지가 표로 나옵니다. 이 장에서 말한 E″와 S가 바로 그 열입니다.
+          <br>② <strong>두 곡선의 차이를 눈으로</strong> — 모눈종이에 종 모양 곡선(가우스)과 꼬리가 긴 곡선(로렌츠)을 같은 폭으로 겹쳐 그려 보세요. 가운데는 비슷하지만 양옆 날개에서 차이가 큽니다. 포크트는 이 둘을 겹친 모양입니다.
+          <br>③ <strong>잔차를 손으로</strong> — 종이에 직선을 긋고 그 위에 곡선을 그린 다음, ‘곡선 − 직선’을 따로 그려 보세요. 남는 모양이 잔차이고, 그 모양이 왜 그런지 생각해 보는 것이 피팅 진단의 시작입니다.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://doi.org/10.1016/j.jqsrt.2026.109807" rel="noopener">I. E. Gordon et al., The HITRAN2024 molecular spectroscopic database, <em>JQSRT</em> 353 (2026)</a> · <a href="https://doi.org/10.1016/j.jqsrt.2021.107949" rel="noopener">I. E. Gordon et al., The HITRAN2020 molecular spectroscopic database, <em>JQSRT</em> 277 (2022)</a> · <a href="https://doi.org/10.1016/j.jqsrt.2010.05.001" rel="noopener">L. S. Rothman et al., HITEMP, the high-temperature molecular spectroscopic database, <em>JQSRT</em> 111 (2010)</a> · <a href="https://www.hitran.org/hitemp/" rel="noopener">HITRANonline — HITEMP 목록</a> · <a href="https://doi.org/10.1016/j.pecs.2017.04.002" rel="noopener">C. S. Goldenstein et al., Infrared laser-absorption sensing for combustion gases, <em>PECS</em> 60 (2017)</a> · <a href="https://ntrs.nasa.gov/citations/20130001729" rel="noopener">K. M. Busa et al., Spatially Resolved Temperature and Water Vapor Concentration Distributions by TDLAT (NASA, 2012)</a> · <a href="https://doi.org/10.2514/1.b35219" rel="noopener">I. A. Schultz et al., Spatially Resolved Water Measurements in a Scramjet Combustor Using Diode Laser Absorption, <em>J. Propulsion and Power</em> (2014)</a> · <a href="https://commons.wikimedia.org/wiki/File:HITRAN_Logo.jpg" rel="noopener">Larry Rothman — HITRAN Logo (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Number_of_lines_HITRAN2024.jpg" rel="noopener">Sarasam Mcnealious — Number of lines HITRAN2024 (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Fabry-perot-interferometer.jpg" rel="noopener">Geek3 — Fabry–Pérot interferometer (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Dual-Comb_Spectroscopy_Detection_of_Trace_Gases_in_the_Field.jpg" rel="noopener">NIST — Dual-Comb Spectroscopy (Wikimedia Commons)</a> · <a href="p15-ch04.html">15편 4장. 온도·압력·농도·속도 동시 측정</a> · <a href="p15-ch05.html">15편 5장. 광학계·창문·기준 셀·신호 처리 현장 세팅</a> · <a href="p15-ch07.html">15편 7장. 실제 응용과 15편 완결</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p15-ch05.html">
+          <span class="k">이전 글</span>
+          <span class="t">15편 5장. 광학계·창문·기준 셀·신호 처리 현장 세팅</span>
+        </a>
+        <a class="next" href="p15-ch07.html">
+          <span class="k">다음 글</span>
+          <span class="t">15편 7장. 실제 응용과 15편 완결 — 스크램제트에서 반도체·환경까지</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223b"></script>
+</body>
+</html>
