@@ -1549,3 +1549,123 @@ details[open] > summary .tree-ico--folder .ico-open { display: block; }
 .tree-planned { display: flex; align-items: center; gap: 7px; padding: 6px 8px 6px 10px; border-radius: 6px; color: var(--ink-muted); font-size: 12.5px; cursor: default; }
 .tree-planned .tree-file-name { flex: 1 1 auto; min-width: 0; }
 .tree-badge { flex: 0 0 auto; font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--ink-soft); background: var(--surface-soft); border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; }
+
+/* ---------- 총서 계층: 4책 · 8권 · 19편 + 별책 ---------- */
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 0;
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--ink-faint);
+  word-break: keep-all;
+}
+.breadcrumb a { color: var(--ink-muted); text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.breadcrumb .sep { color: var(--ink-faint); margin: 0 4px; opacity: 0.7; }
+
+.library { margin: 30px 0 6px; }
+.shelf { display: grid; gap: 14px; }
+.shelf__book {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.shelf__k {
+  margin: 0 0 3px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.shelf__n { margin-left: 6px; color: var(--ink-faint); font-weight: 600; letter-spacing: 0; }
+.shelf__title {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+}
+.shelf__title a { color: var(--ink); }
+.shelf__title a:hover { color: var(--accent); text-decoration: none; }
+.shelf__sub { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-muted); }
+.shelf__vol { border-top: 1px dashed var(--border); padding: 9px 0 3px; }
+.shelf__vk {
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.shelf__vk a { color: inherit; }
+.shelf__vk a:hover { color: var(--accent); text-decoration: none; }
+.shelf__vk span { margin-left: 6px; font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--ink-faint); }
+.shelf__vol ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.shelf__vol li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.shelf__vol li a { color: var(--ink-soft); }
+.shelf__vol li a:hover { color: var(--accent); }
+.shelf__cnt { flex: 0 0 auto; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); }
+
+.book-head {
+  margin: 46px 0 2px;
+  padding: 20px 0 0;
+  border-top: 2px solid var(--border-strong);
+}
+.book-head .eyebrow { margin-bottom: 8px; }
+.book-head__title {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: clamp(21px, 3.6vw, 26px);
+  font-weight: 700;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.book-head__sub { margin: 0; font-size: 14px; color: var(--ink-muted); }
+.vol-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 26px 0 4px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface-soft);
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+.vol-head__n { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--ink-faint); }
+
+/* 탐색기 트리의 책·권 단계 */
+.tree-book > summary .tree-name { font-size: 13.5px; font-weight: 800; }
+.tree-volume > summary { font-size: 12.5px; }
+.tree-volume > summary .tree-name { font-weight: 700; color: var(--ink-soft); }
+.tree-children .tree-children { margin-left: 6px; padding-left: 7px; }
+.tree-files { margin-left: 4px; }
+
+@media (max-width: 560px) {
+  .shelf__book { padding: 14px 14px 10px; }
+  .shelf__title { font-size: 16.5px; }
+  .book-head { margin-top: 34px; }
+  .vol-head { font-size: 15.5px; padding: 7px 10px; }
+}

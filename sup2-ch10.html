@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>4편 · 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제 — 오감으로 느끼는 열·유체 이야기</title>
-<meta name="description" content="비행 마하수 4.0~7.5, 일정 동압 50 kPa에서 수소 이중모드 램제트(DMRJ) 연소기를 준1차원(quasi-1D) 모델로 푸는 실전 예제. 월트럽–빌리그 충격파열 상관식과 열적 폐색으로 램↔스크램 모드 천이와 언스타트 경계를 계산하고, 축방향 정압·마하수·온도 분포와 모드 천이 지도를 실제 파이썬 스크립트·CSV와 함께 제공한다. 3D CFD 체크리스트, 14편 슐리렌·15편 TDLAS 비교 검증, 다운로드까지.">
+<title>9편 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제 — 바람과 불의 공학</title>
+<meta name="description" content="비행 마하수 4.0~7.5, 일정 동압 50 kPa에서 수소 이중모드 램제트(DMRJ) 연소기를 준1차원(quasi-1D) 모델로 푸는 실전 예제. 월트럽–빌리그 충격파열 상관식과 열적 폐색으로 램↔스크램 모드 천이와 언스타트 경계를 계산하고, 축방향 정압·마하수·온도 분포와 모드 천이 지도를 실제 파이썬 스크립트·CSV와 함께 제공한다. 3D CFD 체크리스트, 5편 슐리렌·6편 TDLAS 비교 검증, 다운로드까지.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://sangwookjin.github.io/sup2-ch10.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:site_name" content="바람과 불의 공학">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="4편 · 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제">
-<meta property="og:description" content="비행 마하수 4.0~7.5, 일정 동압 50 kPa에서 수소 이중모드 램제트(DMRJ) 연소기를 준1차원(quasi-1D) 모델로 푸는 실전 예제. 월트럽–빌리그 충격파열 상관식과 열적 폐색으로 램↔스크램 모드 천이와 언스타트 경계를 계산하고, 축방향 정압·마하수·온도 분포와 모드 천이 지도를 실제 파이썬 스크립트·CSV와 함께 제공한다. 3D CFD 체크리스트, 14편 슐리렌·15편 TDLAS 비교 검증, 다운로드까지.">
+<meta property="og:title" content="9편 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제">
+<meta property="og:description" content="비행 마하수 4.0~7.5, 일정 동압 50 kPa에서 수소 이중모드 램제트(DMRJ) 연소기를 준1차원(quasi-1D) 모델로 푸는 실전 예제. 월트럽–빌리그 충격파열 상관식과 열적 폐색으로 램↔스크램 모드 천이와 언스타트 경계를 계산하고, 축방향 정압·마하수·온도 분포와 모드 천이 지도를 실제 파이썬 스크립트·CSV와 함께 제공한다. 3D CFD 체크리스트, 5편 슐리렌·6편 TDLAS 비교 검증, 다운로드까지.">
 <meta property="og:url" content="https://sangwookjin.github.io/sup2-ch10.html">
 <meta property="og:image" content="https://sangwookjin.github.io/assets/img/sup2-ch10-fig4-mode-map.png">
 <meta property="article:published_time" content="2026-12-23">
-<meta property="article:section" content="4편 · 바람을 만드는 시험 시설과 CFD">
+<meta property="article:section" content="9편 · DMRJ·X-51A 1D 연소기 해석">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -29,17 +29,17 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "4편 · 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제",
-  "description": "비행 마하수 4.0~7.5, 일정 동압 50 kPa에서 수소 이중모드 램제트(DMRJ) 연소기를 준1차원(quasi-1D) 모델로 푸는 실전 예제. 월트럽–빌리그 충격파열 상관식과 열적 폐색으로 램↔스크램 모드 천이와 언스타트 경계를 계산하고, 축방향 정압·마하수·온도 분포와 모드 천이 지도를 실제 파이썬 스크립트·CSV와 함께 제공한다. 3D CFD 체크리스트, 14편 슐리렌·15편 TDLAS 비교 검증, 다운로드까지.",
+  "headline": "9편 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제",
+  "description": "비행 마하수 4.0~7.5, 일정 동압 50 kPa에서 수소 이중모드 램제트(DMRJ) 연소기를 준1차원(quasi-1D) 모델로 푸는 실전 예제. 월트럽–빌리그 충격파열 상관식과 열적 폐색으로 램↔스크램 모드 천이와 언스타트 경계를 계산하고, 축방향 정압·마하수·온도 분포와 모드 천이 지도를 실제 파이썬 스크립트·CSV와 함께 제공한다. 3D CFD 체크리스트, 5편 슐리렌·6편 TDLAS 비교 검증, 다운로드까지.",
   "inLanguage": "ko",
   "datePublished": "2026-12-23",
   "dateModified": "2026-12-23",
   "url": "https://sangwookjin.github.io/sup2-ch10.html",
   "mainEntityOfPage": "https://sangwookjin.github.io/sup2-ch10.html",
   "image": "https://sangwookjin.github.io/assets/img/sup2-ch10-fig4-mode-map.png",
-  "articleSection": "4편 · 바람을 만드는 시험 시설과 CFD",
+  "articleSection": "9편 · DMRJ·X-51A 1D 연소기 해석",
   "author": { "@type": "Person", "name": "진상욱", "url": "https://sangwookjin.github.io/sup2-ch10.html" },
-  "isPartOf": { "@type": "Blog", "name": "오감으로 느끼는 열·유체 이야기", "url": "https://sangwookjin.github.io/sup2-ch10.html" }
+  "isPartOf": { "@type": "Blog", "name": "바람과 불의 공학", "url": "https://sangwookjin.github.io/sup2-ch10.html" }
 }
 </script>
 </head>
@@ -49,13 +49,13 @@
 <header class="site-header">
   <div class="site-header__inner">
     <a class="brand" href="./">
-      <span class="brand__mark">5 SENSES</span>
-      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="./">홈</a>
       <a href="prologue.html">프롤로그</a>
-      <a href="index.html#sup2-outline">4편 목차</a>
+      <a href="index.html#p9-outline">9편 목차</a>
       <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
       <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
@@ -69,8 +69,11 @@
   <div class="wrap">
     <article>
       <header class="article-head">
-        <p class="eyebrow">4편 · 바람을 만드는 시험 시설과 CFD</p>
-        <span class="chip">4편 · 10장</span>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p9-outline">9편 · DMRJ·X-51A 1D 연소기 해석</a>
+        </nav>
+        <p class="eyebrow">9편 · DMRJ·X-51A 1D 연소기 해석 · 10장</p>
+        <span class="chip">9편 · 10장</span>
         <h1>연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) <span style="white-space:nowrap">연소기 1D 해석 실전 예제</span></h1>
         <div class="article-meta">
           <span>2026. 12. 23.</span>
@@ -82,7 +85,7 @@
 
       <div class="prose">
         <h2>1. 무엇을 풀고 왜 1D부터 시작하는가</h2>
-        <p>5편 9장에서 램제트와 스크램제트를 만났다. 그 사촌뻘인 <strong>이중모드 램제트</strong>(DMRJ, Dual-Mode Ramjet — Dual 「둘」, Mode 「모드」, Ramjet 「램제트」)는 연소기 하나로 두 엔진을 겸한다. 느린 구간에서는 공기를 아음속으로 늦춰 태우고(램 모드), 빨라지면 충격파를 밀어내고 초음속 그대로 태운다(스크램 모드). 어느 쪽으로 갈지는 <strong>연료량과 비행 속도</strong>가 정한다.</p>
+        <p>8편 9장에서 램제트와 스크램제트를 만났다. 그 사촌뻘인 <strong>이중모드 램제트</strong>(DMRJ, Dual-Mode Ramjet — Dual 「둘」, Mode 「모드」, Ramjet 「램제트」)는 연소기 하나로 두 엔진을 겸한다. 느린 구간에서는 공기를 아음속으로 늦춰 태우고(램 모드), 빨라지면 충격파를 밀어내고 초음속 그대로 태운다(스크램 모드). 어느 쪽으로 갈지는 <strong>연료량과 비행 속도</strong>가 정한다.</p>
         <p>이 장은 그 갈림길을 실제 숫자로 계산한다. 대상은 마하 4.0~7.5를 날며 동압 50킬로파스칼을 일정하게 유지하는 가상의 엔진이다. 유로는 네 마디 — 흡입구(수축·압축), 격리부(등단면), 연소기(발산, H₂ 연소), 노즐(발산)이다. 그림 10-1이 그 뼈대와 유동 방향을 왼쪽에서 오른쪽으로 그린 것이다.</p>
 
         <figure class="diagram">
@@ -216,7 +219,7 @@
           </table>
         </figure>
 
-        <p>한계를 한 줄 더 적자. 마하 7.0 이상의 전압력 회복률은 경험식의 신뢰 범위를 벗어나 급격히 낮아진다(0.16 → 0.06). 그래서 마하 7.0~7.5의 추력·비추력은 “경향”으로만 읽어야 한다. 정확한 수치는 3D CFD와 14·15편의 계측, 그리고 실제 시험 데이터가 채울 몫이다.</p>
+        <p>한계를 한 줄 더 적자. 마하 7.0 이상의 전압력 회복률은 경험식의 신뢰 범위를 벗어나 급격히 낮아진다(0.16 → 0.06). 그래서 마하 7.0~7.5의 추력·비추력은 “경향”으로만 읽어야 한다. 정확한 수치는 3D CFD와 5·6편의 계측, 그리고 실제 시험 데이터가 채울 몫이다.</p>
 
         <h2>3. 격리부 충격파열과 열적 폐색 — 두 가지 직관</h2>
         <p>초음속 흐름은 뒤에서 오는 소식을 듣지 못한다. 연소기가 열을 내면 압력이 오르는데, 그 배압이 거꾸로 흡입구까지 전해져야 한다. 그 일을 하는 것이 <strong>격리부의 충격파열</strong>(shock train)이다. 벽면 경계층이 박리하며 만드는 경사 충격파의 무리가 등단면 통로 안에 줄지어 서서, 압력을 몇 높이(H)에 걸쳐 계단처럼 올린다.</p>
@@ -369,7 +372,7 @@
         <p><strong>② 격자와 y+.</strong> 난류 모델 k-ω SST(전단응력 수송, Shear Stress Transport)를 쓰면 벽면 첫 칸의 무차원 거리(y+)를 1 이하로 두는 저레이놀즈 격자가 기본이다. 격리부에는 단면 방향으로 100칸 이상, 충격파열과 열적 목이 설 자리에 격자를 몰아넣는다. 격자 성장률은 1.2 이하로. 세 단계의 격자로 격자 수렴 지수(GCI, Grid Convergence Index)를 재서 2% 안에 들면 그때 결과를 믿는다.</p>
         <p><strong>③ 난류·연소 모델.</strong> 압축성 보정을 켠 k-ω SST 또는 SA(스팔라트–올마라스)를 쓴다. 연소는 와소산 개념(EDC, Eddy Dissipation Concept)이나 화염편 생성 매니폴드(FGM, Flamelet Generated Manifold), 또는 수소 축약 메커니즘을 넣은 유한속도 반응으로 푼다. 난류 운동에너지(TKE, Turbulent Kinetic Energy) 수송이 비정상인지 정상인지에 따라 시간 전진(URANS·LES)을 고를지 정한다.</p>
         <p><strong>④ 경계조건.</strong> 격리부 입구에 1D에서 구한 상태를 그대로 앉힌다 — 마하 2.5, 정압·정온도(예: 마하 4.5 램이면 35.4 kPa·493 K). 실제 3D라면 흡입구 램프·카울을 포함해 자유류에서 시작한다. 벽은 등온(800~1,200 K) 또는 단열, 출구는 배압을 바꿔 가며 스윕한다.</p>
-        <p><strong>⑤ 1D와 계측으로 검증.</strong> 3D 결과의 벽면 압력 분포를 1D의 충격파열 시작점(이 예제에서 x 0.13 m)과 압력비(6.83)에 겹쳐 본다. 열적 목의 위치(연소기 출구)와 마하 1 등치선이 맞는지 확인한다. 그리고 <strong>14편 슐리렌</strong>(BOS, Background Oriented Schlieren, 배경 지향 슐리렌)으로 밀도 구배 — 충격파열의 지그재그와 화염 형상 — 을, <strong>15편 TDLAS</strong>(Tunable Diode Laser Absorption Spectroscopy, 파장 가변 다이오드 레이저 흡수 분광)로 연소기 안의 온도·H₂O 농도·속도를 견준다. 8장의 V&amp;V(검증·확인) 질문이 여기서 다시 나온다.</p>
+        <p><strong>⑤ 1D와 계측으로 검증.</strong> 3D 결과의 벽면 압력 분포를 1D의 충격파열 시작점(이 예제에서 x 0.13 m)과 압력비(6.83)에 겹쳐 본다. 열적 목의 위치(연소기 출구)와 마하 1 등치선이 맞는지 확인한다. 그리고 <strong>5편 슐리렌</strong>(BOS, Background Oriented Schlieren, 배경 지향 슐리렌)으로 밀도 구배 — 충격파열의 지그재그와 화염 형상 — 을, <strong>6편 TDLAS</strong>(Tunable Diode Laser Absorption Spectroscopy, 파장 가변 다이오드 레이저 흡수 분광)로 연소기 안의 온도·H₂O 농도·속도를 견준다. 8장의 V&amp;V(검증·확인) 질문이 여기서 다시 나온다.</p>
 
         <figure class="table-figure">
           <table class="data-table">
@@ -382,7 +385,7 @@
               <tr><th scope="row">연소기 출구 전온도</th><td>2,534~2,906 K</td><td>단면 평균 전온도, 벽면 열유속</td><td>±10 % (해리 포함 모델 기준)</td></tr>
               <tr><th scope="row">격자 설정</th><td>—</td><td>y+ 1 이하, 격리부 단면 100칸 이상, 성장률 1.2 이하</td><td>GCI 2 % 이하</td></tr>
               <tr><th scope="row">추력·비추력</th><td>391 N · 4,064 s (완전팽창 이상)</td><td>노즐 추력 적분 + 외부 항력</td><td>경향·순위 일치, 절댓값은 손실 반영 후 비교</td></tr>
-              <tr><th scope="row">계측 대조</th><td>벽면 압력·마하·온도 분포</td><td>14편 슐리렌(밀도 구배), 15편 TDLAS(T·H₂O·속도)</td><td>충격파열 위치·화염 형상 일치</td></tr>
+              <tr><th scope="row">계측 대조</th><td>벽면 압력·마하·온도 분포</td><td>5편 슐리렌(밀도 구배), 6편 TDLAS(T·H₂O·속도)</td><td>충격파열 위치·화염 형상 일치</td></tr>
             </tbody>
           </table>
         </figure>
@@ -398,7 +401,7 @@
         <figure class="photo">
           <img src="assets/img/sup2-ch10-photo1-x51-sjx61.jpg" width="760" height="1135" loading="lazy" decoding="async" alt="NASA 랭글리 연구센터의 지상 시험 설비 안에 비스듬히 놓인 X-51A의 스크램제트 엔진(SJX61-2) 사진. 엔진 위쪽으로 푸른 빛이 번지고 뒤쪽에 커다란 원형 덕트 입구가 보인다.">
           <figcaption>
-            그림 10-7. NASA 랭글리 연구센터에서 마하 5 비행 조건을 모사한 지상 시험을 마친 X-51A의 스크램제트 엔진 SJX61-2. X-51A는 실전용 항공유(JP-7)로 마하 5.1을 210초간 날았다(5편 9장).
+            그림 10-7. NASA 랭글리 연구센터에서 마하 5 비행 조건을 모사한 지상 시험을 마친 X-51A의 스크램제트 엔진 SJX61-2. X-51A는 실전용 항공유(JP-7)로 마하 5.1을 210초간 날았다(8편 9장).
             <span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:X-51A_Makes_Longest_Scramjet_Flight.jpg" rel="noopener">Wikimedia Commons</a>(NASA Image of the Day), 퍼블릭 도메인</span>
           </figcaption>
         </figure>
@@ -467,18 +470,18 @@
           <strong>집에서 해 보기 — 스크립트 한 줄로 세 가지 실험</strong>
           ① <code>dmrj_1d_model.py</code>를 내려받아 <code>python3 dmrj_1d_model.py</code>로 실행하고, 화면에 찍히는 경계 표(φ_scram,max·φ_unstart)를 이 장의 그림 10-4와 비교해 보기. ② 맨 위 <code>Q_FLIGHT</code>를 50 kPa에서 30 kPa나 80 kPa로 바꿔 다시 돌려 보기 — 고도와 격리부 입구 압력이 어떻게 변하는지, 경계 곡선이 얼마나 움직이는지 관찰하기. ③ <code>AR</code>(연소기 면적비)을 1.8에서 2.4로 바꾸면 천이 경계가 어떻게 움직일까 — 초음속 연소 쪽은 쉬워지고 아음속 연소 쪽은 어려워질 것이다. ④ <code>dmrj_1d_axial_profile.csv</code>를 Excel에서 열어 램 모드의 p(x)로 충격파열 압력비와 길이를 직접 읽어 보고, 그림 10-2 왼쪽의 곡선 위에 그 점을 찍어 보기. ⑤ 격리부 입구의 상태(M 2.5, 정압, 정온도)를 3D CFD 입구 경계조건에 그대로 넣어, 벽면 압력 분포가 1D의 충격파열 시작점과 만나는지 확인하기.</div>
 
-        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://doi.org/10.2514/3.50600" rel="noopener">P. J. Waltrup, F. S. Billig, “Structure of Shock Waves in Cylindrical Ducts,” <em>AIAA Journal</em> 11(10), 1973</a> · <a href="https://doi.org/10.2514/3.11531" rel="noopener">F. S. Billig, “Research on Supersonic Combustion,” <em>Journal of Propulsion and Power</em> 9(4), 1993</a> · <a href="https://doi.org/10.2514/1.B34496" rel="noopener">S. M. Torrez, D. J. Dalle, J. F. Driscoll, “New Method for Computing Performance of Choked Reacting Flows and Ram-to-Scram Transition,” <em>J. Propulsion and Power</em>, 2013</a> · <a href="https://arxiv.org/abs/2407.16287" rel="noopener">N. Ananthkrishnan, K. Sreesankar, “Zero-dimensional Analysis of Thermal Choking in Arbitrary Duct with Application to Dual-mode Ramjet Combustor,” arXiv:2407.16287, 2024</a> · <a href="https://arc.aiaa.org/doi/book/10.2514/4.862465" rel="noopener">W. H. Heiser, D. T. Pratt, <em>Hypersonic Airbreathing Propulsion</em>, AIAA, 1994</a> · <a href="https://sup2-ch08.html">4편 8장. 컴퓨터 안의 풍동 — CFD와 세 가지 검증 문제</a> · <a href="p4-ch09.html">5편 9장. 터빈 없이 마하를 삼키다 — 램제트·스크램제트와 초음속 흡입구</a> · <a href="p14-ch07.html">14편 7장. 실제 적용 사례와 정량 슐리렌</a> · <a href="p15-ch07.html">15편 7장. 실제 응용과 15편 완결</a>.</p>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://doi.org/10.2514/3.50600" rel="noopener">P. J. Waltrup, F. S. Billig, “Structure of Shock Waves in Cylindrical Ducts,” <em>AIAA Journal</em> 11(10), 1973</a> · <a href="https://doi.org/10.2514/3.11531" rel="noopener">F. S. Billig, “Research on Supersonic Combustion,” <em>Journal of Propulsion and Power</em> 9(4), 1993</a> · <a href="https://doi.org/10.2514/1.B34496" rel="noopener">S. M. Torrez, D. J. Dalle, J. F. Driscoll, “New Method for Computing Performance of Choked Reacting Flows and Ram-to-Scram Transition,” <em>J. Propulsion and Power</em>, 2013</a> · <a href="https://arxiv.org/abs/2407.16287" rel="noopener">N. Ananthkrishnan, K. Sreesankar, “Zero-dimensional Analysis of Thermal Choking in Arbitrary Duct with Application to Dual-mode Ramjet Combustor,” arXiv:2407.16287, 2024</a> · <a href="https://arc.aiaa.org/doi/book/10.2514/4.862465" rel="noopener">W. H. Heiser, D. T. Pratt, <em>Hypersonic Airbreathing Propulsion</em>, AIAA, 1994</a> · <a href="https://sup2-ch08.html">7편 8장. 컴퓨터 안의 풍동 — CFD와 세 가지 검증 문제</a> · <a href="p4-ch09.html">8편 9장. 터빈 없이 마하를 삼키다 — 램제트·스크램제트와 초음속 흡입구</a> · <a href="p14-ch07.html">5편 7장. 실제 적용 사례와 정량 슐리렌</a> · <a href="p15-ch07.html">6편 7장. 실제 응용과 6편 완결</a>.</p>
 
       </div>
 
       <nav class="pager" aria-label="글 이동">
-        <a class="prev" href="sup2-ch09.html">
+        <a class="prev" href="p4-ch10.html">
           <span class="k">이전 글</span>
-          <span class="t">4편 · 9장. 손계산 홀에서 GPU까지 — CFD의 역사와 결정적 변곡점</span>
+          <span class="t">8편 10장. 공기에서 우주로 엔진을 갈아탄다 — 터보-램제트(TBCC)·로켓-램제트(RBCC) 복합엔진</span>
         </a>
         <a class="next" href="sup2-ch11.html">
           <span class="k">다음 글</span>
-          <span class="t">4편 · 11장. 연료가 벽을 식히고 불로 돌아오다 — X-51A(SJX61-2) 추정 1D 연소기 해석: JP-7·벽면 열전달·혼합 모델</span>
+          <span class="t">9편 11장. 연료가 벽을 식히고 불로 돌아오다 — X-51A(SJX61-2) 추정 1D 연소기 해석: JP-7·벽면 열전달·혼합 모델</span>
         </a>
       </nav>
 </article>
@@ -487,8 +490,8 @@
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
-    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 

@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>4편 · 11장. 연료가 벽을 식히고 불로 돌아오다 — X-51A(SJX61-2) 추정 1D 연소기 해석: JP-7·벽면 열전달·혼합 모델 — 오감으로 느끼는 열·유체 이야기</title>
+<title>9편 11장. 연료가 벽을 식히고 불로 돌아오다 — X-51A(SJX61-2) 추정 1D 연소기 해석: JP-7·벽면 열전달·혼합 모델 — 바람과 불의 공학</title>
 <meta name="description" content="2013년 5월 1일 X-51A 4차 비행(M 4.8 → 5.1, 60,000 ft, 210초)을 공개 자료로 재구성한 준1차원 연소기 해석. JP-7 액체연료 3단계 열역학(가열·기화·흡열 열분해·연소, 열침전 3.21 MJ/kg), 회복 온도와 콜번–레이놀즈 상사로 구한 국부 벽면 열유속 q_w(x)·총 열부하 Q_w 674 kW, 유한 혼합 효율 η_m(x)과 열적 폐색 경계, 마하 4.5~6.0 스윕의 냉각비·비추력, 3D 반응유동 CFD 주의점과 파이썬 스크립트·CSV 다운로드. 모든 수치는 공개 자료 기반 추정임을 표로 구분한다.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://sangwookjin.github.io/sup2-ch11.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:site_name" content="바람과 불의 공학">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="4편 · 11장. 연료가 벽을 식히고 불로 돌아오다 — X-51A(SJX61-2) 추정 1D 연소기 해석: JP-7·벽면 열전달·혼합 모델">
+<meta property="og:title" content="9편 11장. 연료가 벽을 식히고 불로 돌아오다 — X-51A(SJX61-2) 추정 1D 연소기 해석: JP-7·벽면 열전달·혼합 모델">
 <meta property="og:description" content="2013년 5월 1일 X-51A 4차 비행(M 4.8 → 5.1, 60,000 ft, 210초)을 공개 자료로 재구성한 준1차원 연소기 해석. JP-7 액체연료 3단계 열역학, 회복 온도와 콜번–레이놀즈 상사로 구한 국부 벽면 열유속 q_w(x)·총 열부하 Q_w 674 kW, 유한 혼합 효율 η_m(x)과 열적 폐색 경계, 마하 4.5~6.0 스윕의 냉각비·비추력, 3D 반응유동 CFD 주의점과 파이썬 스크립트·CSV 다운로드.">
 <meta property="og:url" content="https://sangwookjin.github.io/sup2-ch11.html">
 <meta property="og:image" content="https://sangwookjin.github.io/assets/img/sup2-ch11-fig5-heat-transfer.png">
 <meta property="article:published_time" content="2026-12-23">
-<meta property="article:section" content="4편 · 바람을 만드는 시험 시설과 CFD">
+<meta property="article:section" content="9편 · DMRJ·X-51A 1D 연소기 해석">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -29,7 +29,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "4편 · 11장. 연료가 벽을 식히고 불로 돌아오다 — X-51A(SJX61-2) 추정 1D 연소기 해석: JP-7·벽면 열전달·혼합 모델",
+  "headline": "9편 11장. 연료가 벽을 식히고 불로 돌아오다 — X-51A(SJX61-2) 추정 1D 연소기 해석: JP-7·벽면 열전달·혼합 모델",
   "description": "2013년 5월 1일 X-51A 4차 비행(M 4.8 → 5.1, 60,000 ft, 210초)을 공개 자료로 재구성한 준1차원 연소기 해석. JP-7 액체연료 3단계 열역학, 회복 온도와 콜번–레이놀즈 상사로 구한 국부 벽면 열유속 q_w(x)·총 열부하 Q_w 674 kW, 유한 혼합 효율 η_m(x)과 열적 폐색 경계, 마하 4.5~6.0 스윕의 냉각비·비추력, 3D 반응유동 CFD 주의점과 파이썬 스크립트·CSV 다운로드.",
   "inLanguage": "ko",
   "datePublished": "2026-12-23",
@@ -37,9 +37,9 @@
   "url": "https://sangwookjin.github.io/sup2-ch11.html",
   "mainEntityOfPage": "https://sangwookjin.github.io/sup2-ch11.html",
   "image": "https://sangwookjin.github.io/assets/img/sup2-ch11-fig5-heat-transfer.png",
-  "articleSection": "4편 · 바람을 만드는 시험 시설과 CFD",
+  "articleSection": "9편 · DMRJ·X-51A 1D 연소기 해석",
   "author": { "@type": "Person", "name": "진상욱", "url": "https://sangwookjin.github.io/sup2-ch11.html" },
-  "isPartOf": { "@type": "Blog", "name": "오감으로 느끼는 열·유체 이야기", "url": "https://sangwookjin.github.io/sup2-ch11.html" }
+  "isPartOf": { "@type": "Blog", "name": "바람과 불의 공학", "url": "https://sangwookjin.github.io/sup2-ch11.html" }
 }
 </script>
 </head>
@@ -49,13 +49,13 @@
 <header class="site-header">
   <div class="site-header__inner">
     <a class="brand" href="./">
-      <span class="brand__mark">5 SENSES</span>
-      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="./">홈</a>
       <a href="prologue.html">프롤로그</a>
-      <a href="index.html#sup2-outline">4편 목차</a>
+      <a href="index.html#p9-outline">9편 목차</a>
       <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
       <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
@@ -69,8 +69,11 @@
   <div class="wrap">
     <article>
       <header class="article-head">
-        <p class="eyebrow">4편 · 바람을 만드는 시험 시설과 CFD</p>
-        <span class="chip">4편 · 11장</span>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p9-outline">9편 · DMRJ·X-51A 1D 연소기 해석</a>
+        </nav>
+        <p class="eyebrow">9편 · DMRJ·X-51A 1D 연소기 해석 · 11장</p>
+        <span class="chip">9편 · 11장</span>
         <h1>연료가 벽을 식히고 불로 돌아오다 — <span style="white-space:nowrap">X-51A(SJX61-2)</span> <span style="white-space:nowrap">추정 1D 연소기 해석:</span> <span style="white-space:nowrap">JP-7·벽면 열전달·혼합 모델</span></h1>
         <div class="article-meta">
           <span>2026. 12. 23.</span>
@@ -274,7 +277,7 @@
         <figure class="table-figure">
           <table class="data-table">
             <caption>표 11-4. 수소(10장) vs JP-7(11장) — 왜 X-51A가 JP-7을 택했는가</caption>
-            <thead><tr><th scope="col">항목</th><th scope="col">수소 H₂ (4편 10장 DMRJ)</th><th scope="col">JP-7 (4편 11장 X-51A)</th></tr></thead>
+            <thead><tr><th scope="col">항목</th><th scope="col">수소 H₂ (9편 10장 DMRJ)</th><th scope="col">JP-7 (9편 11장 X-51A)</th></tr></thead>
             <tbody>
               <tr><th scope="row">저장 상태 · 온도</th><td>극저온 액체(20 K), 단열 탱크 필요</td><td>상온 액체(20 °C), 일반 항공유처럼 저장</td></tr>
               <tr><th scope="row">밀도</th><td>액체 70.8 kg/m³</td><td>790 kg/m³</td></tr>
@@ -551,7 +554,7 @@
 
         <figure class="table-figure">
           <table class="data-table">
-            <caption>표 11-8. 4편 10장(H₂ DMRJ)과 11장(X-51A JP-7)의 비교</caption>
+            <caption>표 11-8. 9편 10장(H₂ DMRJ)과 11장(X-51A JP-7)의 비교</caption>
             <thead><tr><th scope="col">항목</th><th scope="col">10장 — H₂ DMRJ</th><th scope="col">11장 — X-51A(SJX61-2) JP-7</th></tr></thead>
             <tbody>
               <tr><th scope="row">비행점</th><td>M 4.0~7.5, 일정 동압 50 kPa(고도 21.3~29.5 km)</td><td>M 4.5~6.0, 고도 18.288 km(60,000 ft) 고정</td></tr>
@@ -580,7 +583,7 @@
               <tr><th scope="row">캐비티·화염 고정</th><td>없음(1D는 열방출률만)</td><td>캐비티 안 소용돌이, 화염 고정·재부착, 국부 열유속 피크</td></tr>
               <tr><th scope="row">벽면 열전달·재생냉각</th><td>q_w 피크 1,006 kW/m², T_w 1,000 K 고정</td><td>유체–고체 결합(CHT), 냉각 채널 유량 분배, 국부 벽온</td></tr>
               <tr><th scope="row">기체 모델</th><td>γ(T) 가변, 해리 없음</td><td>고온 해리·실기체 물성, 전온도 과대평가 보정</td></tr>
-              <tr><th scope="row">검증 계측</th><td>벽면 압력·마하·온도·열유속 분포</td><td>14편 슐리렌(BOS)·15편 TDLAS(T·H₂O·속도), 벽면 열전대·열유속 센서</td></tr>
+              <tr><th scope="row">검증 계측</th><td>벽면 압력·마하·온도·열유속 분포</td><td>5편 슐리렌(BOS)·6편 TDLAS(T·H₂O·속도), 벽면 열전대·열유속 센서</td></tr>
             </tbody>
           </table>
         </figure>
@@ -589,18 +592,18 @@
           <strong>집에서 해 보기 — 스크립트 한 줄로 다섯 가지 실험</strong>
           ① <code>x51a_jp7_1d_model.py</code>를 내려받아 <code>python3 x51a_jp7_1d_model.py</code>로 실행하고, 화면에 찍히는 열적 폐색 경계 표(네 가지 혼합 설정)를 그림 11-8(c)와 비교해 보기. ② 맨 위 <code>TW_K</code>를 1,000 K에서 900 K나 1,100 K로 바꿔 다시 돌려 보기 — 벽을 더 차갑게 하면 q_w와 Q_w가 어떻게 변하는가(냉각비가 움직인다). ③ <code>L_MIX_BASE</code>를 0.25 m에서 0.18 m나 0.35 m로 바꾸면 압력 피크 위치와 연소기 출구 η_m이 어떻게 움직이는가 — 빠른 혼합과 열적 폐색의 맞바꿈을 직접 확인. ④ <code>M_INLET_EXIT</code>를 2.8에서 2.5나 3.2로 바꿔 대표점 M 5.1 · φ 0.70이 아직 버티는지 보기(φ_choke가 크게 움직인다). ⑤ <code>x51a_1d_axial_profile.csv</code>를 펼쳐 C(기준)와 D(느린)의 <code>p_kPa</code>·<code>eta_m</code>·<code>T0_K</code>를 같은 x에서 견주어, 그림 11-7의 세 패널을 직접 숫자로 확인하기.</div>
 
-        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://boeing.mediaroom.com/2013-05-03-Boeing-X-51A-WaveRider-Sets-Record-with-Successful-4th-Flight" rel="noopener">Boeing, “Boeing X-51A WaveRider Sets Record with Successful 4th Flight,” 2013-05-03</a> · <a href="https://www.af.mil/News/Article-Display/Article/109264/x-51a-waverider-achieves-breakthrough-in-final-flight/" rel="noopener">U.S. Air Force, “X-51A Waverider achieves breakthrough in final flight,” 2013-05-03</a> · <a href="https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104467/x-51a-waverider/" rel="noopener">U.S. Air Force Fact Sheet, “X-51A Waverider”</a> · <a href="https://doi.org/10.2514/6.2021-1574" rel="noopener">Y. Choi, M. Yost, E. Lerner, J. F. Driscoll, “Model of a JP-7-Fueled Generic X-51 Vehicle: Effects of Varying Scramjet Flowpath,” AIAA 2021-1574</a> · <a href="https://ntrs.nasa.gov/api/citations/20090037583/downloads/20090037583.pdf" rel="noopener">A. H. Auslender, K. L. Suder, S. R. Thomas, “An Overview of the NASA FAP Hypersonics Project Airbreathing Propulsion Research,” NASA/TM-2009</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8515821/" rel="noopener">S. Dinda et al., “Heat Management in Supersonic/Hypersonic Vehicles Using Endothermic Fuel,” 2021</a> · <a href="https://doi.org/10.2514/1.51399" rel="noopener">F. Zhong et al., “Thermal Cracking and Heat Sink Capacity of Aviation Kerosene,” <em>J. Propulsion and Power</em>, 2011</a> · <a href="https://en.wikipedia.org/wiki/JP-7" rel="noopener">JP-7 물성(위키백과·CRC)</a> · <a href="https://doi.org/10.2514/3.50600" rel="noopener">P. J. Waltrup, F. S. Billig, “Structure of Shock Waves in Cylindrical Ducts,” <em>AIAA Journal</em> 11(10), 1973</a> · <a href="https://ntrs.nasa.gov/api/citations/20110011187/downloads/20110011187.pdf" rel="noopener">K. R. Jackson, M. R. Gruber, S. Buccellato, “HIFiRE Flight 2 Overview and Status Update 2011”</a> · <a href="sup2-ch10.html">4편 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제</a> · <a href="sup2-ch08.html">4편 8장. 컴퓨터 안의 풍동 — CFD와 세 가지 검증 문제</a> · <a href="p4-ch09.html">5편 9장. 터빈 없이 마하를 삼키다 — 램제트·스크램제트와 초음속 흡입구</a> · <a href="appendix2.html#part-g">부록 2 G절 — X-51A · DMRJ 1D 연소기 해석 사용 수식 총정리</a> · <a href="p14-ch07.html">14편 7장. 실제 적용 사례와 정량 슐리렌</a> · <a href="p15-ch07.html">15편 7장. 실제 응용과 15편 완결</a>.</p>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://boeing.mediaroom.com/2013-05-03-Boeing-X-51A-WaveRider-Sets-Record-with-Successful-4th-Flight" rel="noopener">Boeing, “Boeing X-51A WaveRider Sets Record with Successful 4th Flight,” 2013-05-03</a> · <a href="https://www.af.mil/News/Article-Display/Article/109264/x-51a-waverider-achieves-breakthrough-in-final-flight/" rel="noopener">U.S. Air Force, “X-51A Waverider achieves breakthrough in final flight,” 2013-05-03</a> · <a href="https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104467/x-51a-waverider/" rel="noopener">U.S. Air Force Fact Sheet, “X-51A Waverider”</a> · <a href="https://doi.org/10.2514/6.2021-1574" rel="noopener">Y. Choi, M. Yost, E. Lerner, J. F. Driscoll, “Model of a JP-7-Fueled Generic X-51 Vehicle: Effects of Varying Scramjet Flowpath,” AIAA 2021-1574</a> · <a href="https://ntrs.nasa.gov/api/citations/20090037583/downloads/20090037583.pdf" rel="noopener">A. H. Auslender, K. L. Suder, S. R. Thomas, “An Overview of the NASA FAP Hypersonics Project Airbreathing Propulsion Research,” NASA/TM-2009</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8515821/" rel="noopener">S. Dinda et al., “Heat Management in Supersonic/Hypersonic Vehicles Using Endothermic Fuel,” 2021</a> · <a href="https://doi.org/10.2514/1.51399" rel="noopener">F. Zhong et al., “Thermal Cracking and Heat Sink Capacity of Aviation Kerosene,” <em>J. Propulsion and Power</em>, 2011</a> · <a href="https://en.wikipedia.org/wiki/JP-7" rel="noopener">JP-7 물성(위키백과·CRC)</a> · <a href="https://doi.org/10.2514/3.50600" rel="noopener">P. J. Waltrup, F. S. Billig, “Structure of Shock Waves in Cylindrical Ducts,” <em>AIAA Journal</em> 11(10), 1973</a> · <a href="https://ntrs.nasa.gov/api/citations/20110011187/downloads/20110011187.pdf" rel="noopener">K. R. Jackson, M. R. Gruber, S. Buccellato, “HIFiRE Flight 2 Overview and Status Update 2011”</a> · <a href="sup2-ch10.html">9편 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제</a> · <a href="sup2-ch08.html">7편 8장. 컴퓨터 안의 풍동 — CFD와 세 가지 검증 문제</a> · <a href="p4-ch09.html">8편 9장. 터빈 없이 마하를 삼키다 — 램제트·스크램제트와 초음속 흡입구</a> · <a href="appendix2.html#part-g">부록 2 G절 — X-51A · DMRJ 1D 연소기 해석 사용 수식 총정리</a> · <a href="p14-ch07.html">5편 7장. 실제 적용 사례와 정량 슐리렌</a> · <a href="p15-ch07.html">6편 7장. 실제 응용과 6편 완결</a>.</p>
 
       </div>
 
       <nav class="pager" aria-label="글 이동">
         <a class="prev" href="sup2-ch10.html">
           <span class="k">이전 글</span>
-          <span class="t">4편 · 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제</span>
+          <span class="t">9편 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제</span>
         </a>
         <a class="next" href="p16-prologue.html">
           <span class="k">다음 글</span>
-          <span class="t">16편 프롤로그. 연료 100의 여정 — 모든 엔진을 꿰뚫는 세 효율과 사이클 선도</span>
+          <span class="t">10편 프롤로그. 연료 100의 여정 — 모든 엔진을 꿰뚫는 세 효율과 사이클 선도</span>
         </a>
       </nav>
 </article>
@@ -609,8 +612,8 @@
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
-    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 

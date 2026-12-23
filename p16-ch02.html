@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>16편 2장. 터보팬(Turbofan) — 바이패스비(BPR)·팬 압력비(FPR)·분리 vs 혼합 배기 — 오감으로 느끼는 열·유체 이야기</title>
+<title>10편 2장. 터보팬(Turbofan) — 바이패스비(BPR)·팬 압력비(FPR)·분리 vs 혼합 배기 — 바람과 불의 공학</title>
 <meta name="description" content="터보팬 단면, 순항 마하 0.85에서 BPR 0(터보제트) → 12(고바이패스 여객기) 스윕과 BPR별 최적 FPR, 코어·바이패스 추력 분담, 분리 배기 vs 혼합 배기(드라이에서는 거의 같고 애프터버너에서 혼합이 +36%), F100/F110급 vs CFM56/LEAP급 대표 실례 — cycle_turbofan.py와 스윕 CSV 다운로드, 부록 2 H절 수식 카드 연결.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://sangwookjin.github.io/p16-ch02.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:site_name" content="바람과 불의 공학">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="16편 2장. 터보팬(Turbofan) — 바이패스비(BPR)·팬 압력비(FPR)·분리 vs 혼합 배기">
+<meta property="og:title" content="10편 2장. 터보팬(Turbofan) — 바이패스비(BPR)·팬 압력비(FPR)·분리 vs 혼합 배기">
 <meta property="og:description" content="BPR 0→12 스윕으로 TSFC 98.4 → 59.6 g/(N·h), 추진효율 36.5% → 80.0%. BPR별 최적 FPR, 코어·바이패스 추력 분담, 분리 vs 혼합 배기.">
 <meta property="og:url" content="https://sangwookjin.github.io/p16-ch02.html">
 <meta property="og:image" content="https://sangwookjin.github.io/assets/img/p16-ch02-fig1-turbofan-cutaway.png">
 <meta property="article:published_time" content="2026-12-23">
-<meta property="article:section" content="16편 · 엔진별 1차원·사이클 해석 실전 총람">
+<meta property="article:section" content="10편 · 엔진별 1차원·사이클 해석 실전 총람">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -29,7 +29,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "16편 2장. 터보팬(Turbofan) — 바이패스비(BPR)·팬 압력비(FPR)·분리 vs 혼합 배기",
+  "headline": "10편 2장. 터보팬(Turbofan) — 바이패스비(BPR)·팬 압력비(FPR)·분리 vs 혼합 배기",
   "description": "BPR 0→12 스윕으로 TSFC 98.4 → 59.6 g/(N·h), 추진효율 36.5% → 80.0%. BPR별 최적 FPR, 코어·바이패스 추력 분담, 분리 vs 혼합 배기.",
   "inLanguage": "ko",
   "datePublished": "2026-12-23",
@@ -37,7 +37,7 @@
   "url": "https://sangwookjin.github.io/p16-ch02.html",
   "mainEntityOfPage": "https://sangwookjin.github.io/p16-ch02.html",
   "image": "https://sangwookjin.github.io/assets/img/p16-ch02-fig1-turbofan-cutaway.png",
-  "articleSection": "16편 · 엔진별 1차원·사이클 해석 실전 총람",
+  "articleSection": "10편 · 엔진별 1차원·사이클 해석 실전 총람",
   "author": {
     "@type": "Person",
     "name": "진상욱",
@@ -45,7 +45,7 @@
   },
   "isPartOf": {
     "@type": "Blog",
-    "name": "오감으로 느끼는 열·유체 이야기",
+    "name": "바람과 불의 공학",
     "url": "https://sangwookjin.github.io/"
   }
 }
@@ -57,13 +57,13 @@
 <header class="site-header">
   <div class="site-header__inner">
     <a class="brand" href="./">
-      <span class="brand__mark">5 SENSES</span>
-      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="./">홈</a>
       <a href="prologue.html">프롤로그</a>
-      <a href="index.html#p16-outline">16편 목차</a>
+      <a href="index.html#p16-outline">10편 목차</a>
       <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
       <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
@@ -77,8 +77,11 @@
   <div class="wrap">
     <article>
       <header class="article-head">
-        <p class="eyebrow">16편 · 엔진별 1차원·사이클 해석 실전 총람 · 2장</p>
-        <span class="chip">16편 · 2장</span>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p16-outline">10편 · 엔진별 1차원·사이클 해석 실전 총람</a>
+        </nav>
+        <p class="eyebrow">10편 · 엔진별 1차원·사이클 해석 실전 총람 · 2장</p>
+        <span class="chip">10편 · 2장</span>
         <h1>터보팬(Turbofan) — <span style="white-space:nowrap">바이패스비(BPR)·팬 압력비(FPR)</span>·<span style="white-space:nowrap">분리 vs 혼합 배기</span></h1>
         <div class="article-meta">
           <span>2026. 12. 23.</span>
@@ -233,18 +236,18 @@
           ① <code>cycle_turbofan.py</code>에서 <code>CRUISE_M0</code>를 0.6으로 바꿔 실행하고, 최적 BPR과 최적 FPR이 어떻게 움직이는지 보기. ② <code>PI_MIX</code>를 0.98에서 1.0으로 바꾸면 혼합 배기의 TSFC가 분리 배기와 같아지는지 확인하기. ③ <code>best_fpr()</code>를 BPR 8에 대해 <code>OPR_total</code> 20·30·40으로 바꿔 최적 FPR이 어디로 가는지 보기. ④ 표 2-1에서 BPR 0과 BPR 8의 열효율·추진효율을 곱해 전체효율이 되는지 직접 확인하기.
         </div>
 
-        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/citations/19950004557" rel="noopener">P. G. Hill, C. R. Peterson, <em>Mechanics and Thermodynamics of Propulsion</em>, 2nd ed., 1992</a> · <a href="https://www.cambridge.org/core/books/elements-of-propulsion/8A4B8E9C3B4C4E1E9E0E5C9B7B8A8A3B" rel="noopener">J. D. Mattingly, <em>Elements of Propulsion: Gas Turbines and Rockets</em>, AIAA, 2006</a> · <a href="https://en.wikipedia.org/wiki/CFM_International_CFM56" rel="noopener">CFM56 (위키백과 — 공개 제원)</a> · <a href="https://en.wikipedia.org/wiki/CFM_International_LEAP" rel="noopener">CFM LEAP (위키백과 — 공개 제원)</a> · <a href="https://en.wikipedia.org/wiki/Pratt_%26_Whitney_F100" rel="noopener">Pratt &amp; Whitney F100 (위키백과 — 공개 제원)</a> · <a href="p16-ch01.html">16편 1장. 터보제트(Turbojet) — 브레이튼 사이클·OPR·TIT·애프터버너</a> · <a href="p4-ch03.html">5편 3장. 여객기와 전투기가 갈라지는 자리 — 우회비와 애프터버너</a> · <a href="p5-ch07.html">6편 7장. 1973년 석유 파동 — 고바이패스 터보팬이 여객기를 바꾼 날</a> · <a href="appendix2.html#part-h">부록 2 H절 — 엔진별 사이클 해석 사용 수식 총정리</a>.</p>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/citations/19950004557" rel="noopener">P. G. Hill, C. R. Peterson, <em>Mechanics and Thermodynamics of Propulsion</em>, 2nd ed., 1992</a> · <a href="https://www.cambridge.org/core/books/elements-of-propulsion/8A4B8E9C3B4C4E1E9E0E5C9B7B8A8A3B" rel="noopener">J. D. Mattingly, <em>Elements of Propulsion: Gas Turbines and Rockets</em>, AIAA, 2006</a> · <a href="https://en.wikipedia.org/wiki/CFM_International_CFM56" rel="noopener">CFM56 (위키백과 — 공개 제원)</a> · <a href="https://en.wikipedia.org/wiki/CFM_International_LEAP" rel="noopener">CFM LEAP (위키백과 — 공개 제원)</a> · <a href="https://en.wikipedia.org/wiki/Pratt_%26_Whitney_F100" rel="noopener">Pratt &amp; Whitney F100 (위키백과 — 공개 제원)</a> · <a href="p16-ch01.html">10편 1장. 터보제트(Turbojet) — 브레이튼 사이클·OPR·TIT·애프터버너</a> · <a href="p4-ch03.html">8편 3장. 여객기와 전투기가 갈라지는 자리 — 우회비와 애프터버너</a> · <a href="p5-ch07.html">12편 7장. 1973년 석유 파동 — 고바이패스 터보팬이 여객기를 바꾼 날</a> · <a href="appendix2.html#part-h">부록 2 H절 — 엔진별 사이클 해석 사용 수식 총정리</a>.</p>
 
       </div>
 
       <nav class="pager" aria-label="글 이동">
         <a class="prev" href="p16-ch01.html">
           <span class="k">이전 글</span>
-          <span class="t">16편 1장. 터보제트(Turbojet) — 브레이튼 사이클·OPR·TIT·애프터버너</span>
+          <span class="t">10편 1장. 터보제트(Turbojet) — 브레이튼 사이클·OPR·TIT·애프터버너</span>
         </a>
         <a class="next" href="p16-ch03.html">
           <span class="k">다음 글</span>
-          <span class="t">16편 3장. 터보프롭·터보샤프트 — 축출력 배분과 프로펠러 추진효율</span>
+          <span class="t">10편 3장. 터보프롭·터보샤프트 — 축출력 배분과 프로펠러 추진효율</span>
         </a>
       </nav>
     </article>
@@ -253,11 +256,11 @@
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
-    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 
-<script src="assets/app.js?v=20261223b"></script>
+<script src="assets/app.js?v=20261224c"></script>
 </body>
 </html>

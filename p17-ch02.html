@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>17편 2장. RC 비행기와 소형 고정익 UAV — 익형·프로펠러·배터리의 삼각 맞춤 — 오감으로 느끼는 열·유체 이야기</title>
+<title>11편 2장. RC 비행기와 소형 고정익 UAV — 익형·프로펠러·배터리의 삼각 맞춤 — 바람과 불의 공학</title>
 <meta name="description" content="손던지기 소형 고정익 UAV(1.222 kg, 날개 0.328 m², AR 7.8, 날개하중 36.5 N/m²)를 임무에서 출발해 설계한다 — Re 21만에서 익형 5종 견주기(E387 L/D 13.62), 평형 비행의 양력계수 0.36·항력 0.88 N, 프로펠러 7종 × 모터 KV 4종 매칭(10×6·920 KV: η_p 0.63, 스로틀 69 %, T/W 0.61), LiPo 3S 3300 mAh(36.6 Wh·131 Wh/kg)로 61.6분·48.0 km, 속도별 최소 동력 9 m/s·최대 거리 11 m/s, 배터리 용량 스윕 — design_rc_uav.py와 CSV 다운로드, 부록 2 I절.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://sangwookjin.github.io/p17-ch02.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:site_name" content="바람과 불의 공학">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="17편 2장. RC 비행기와 소형 고정익 UAV — 익형·프로펠러·배터리의 삼각 맞춤">
+<meta property="og:title" content="11편 2장. RC 비행기와 소형 고정익 UAV — 익형·프로펠러·배터리의 삼각 맞춤">
 <meta property="og:description" content="1.22 kg·E387 익형 L/D 13.6·10×6 920 KV·스로틀 69 %·3S 3300 mAh로 61.6분 48 km. 프로펠러 28조합 매칭과 배터리 스윕.">
 <meta property="og:url" content="https://sangwookjin.github.io/p17-ch02.html">
 <meta property="og:image" content="https://sangwookjin.github.io/assets/img/p17-ch02-fig1-uav-anatomy.png">
 <meta property="article:published_time" content="2026-12-23">
-<meta property="article:section" content="17편 · 항공기·드론·로켓 설계 실전 예제">
+<meta property="article:section" content="11편 · 항공기·드론·로켓 설계 실전 예제">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -29,7 +29,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "17편 2장. RC 비행기와 소형 고정익 UAV — 익형·프로펠러·배터리의 삼각 맞춤",
+  "headline": "11편 2장. RC 비행기와 소형 고정익 UAV — 익형·프로펠러·배터리의 삼각 맞춤",
   "description": "1.22 kg·E387 익형 L/D 13.6·10×6 920 KV·스로틀 69 %·3S 3300 mAh로 61.6분 48 km. 프로펠러 28조합 매칭과 배터리 스윕.",
   "inLanguage": "ko",
   "datePublished": "2026-12-23",
@@ -37,7 +37,7 @@
   "url": "https://sangwookjin.github.io/p17-ch02.html",
   "mainEntityOfPage": "https://sangwookjin.github.io/p17-ch02.html",
   "image": "https://sangwookjin.github.io/assets/img/p17-ch02-fig1-uav-anatomy.png",
-  "articleSection": "17편 · 항공기·드론·로켓 설계 실전 예제",
+  "articleSection": "11편 · 항공기·드론·로켓 설계 실전 예제",
   "author": {
     "@type": "Person",
     "name": "진상욱",
@@ -45,7 +45,7 @@
   },
   "isPartOf": {
     "@type": "Blog",
-    "name": "오감으로 느끼는 열·유체 이야기",
+    "name": "바람과 불의 공학",
     "url": "https://sangwookjin.github.io/"
   }
 }
@@ -57,13 +57,13 @@
 <header class="site-header">
   <div class="site-header__inner">
     <a class="brand" href="./">
-      <span class="brand__mark">5 SENSES</span>
-      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="./">홈</a>
       <a href="prologue.html">프롤로그</a>
-      <a href="index.html#p17-outline">17편 목차</a>
+      <a href="index.html#p17-outline">11편 목차</a>
       <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
       <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
@@ -77,8 +77,11 @@
   <div class="wrap">
     <article>
       <header class="article-head">
-        <p class="eyebrow">17편 · 항공기·드론·로켓 설계 실전 예제 · 2장</p>
-        <span class="chip">17편 · 2장</span>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p17-outline">11편 · 항공기·드론·로켓 설계 실전 예제</a>
+        </nav>
+        <p class="eyebrow">11편 · 항공기·드론·로켓 설계 실전 예제 · 2장</p>
+        <span class="chip">11편 · 2장</span>
         <h1>RC 비행기와 소형 고정익 UAV — <span style="white-space:nowrap">익형·프로펠러·배터리의 삼각 맞춤</span></h1>
         <div class="article-meta">
           <span>2026. 12. 23.</span>
@@ -302,18 +305,18 @@
           ① <code>design_rc_uav.py</code>에서 <code>V_CRUISE</code>를 13에서 11로 바꾸면 항속시간이 61.6분에서 79.2분으로 늘고 항속거리가 48.0에서 52.3 km로 는다. 그 대신 비행 속도가 느려져 바람에 약해진다 — 장단점을 적어 보기. ② <code>AIRFOILS</code>의 E387 <code>cd0</code>를 0.008에서 0.010으로(표면 거칠어짐) 바꾸면 순항 L/D가 13.6에서 얼마로 떨어지는지 보기. ③ <code>match_prop(10, 6, 920, 13.0, drag)</code>에서 KV를 1200으로 바꾸면 스로틀과 T/W가 어떻게 바뀌는가. ④ 표 2-5에서 6500 mAh(질량 약 1.49 kg)의 항속시간을 계산해, 용량은 약 2배인데 시간은 몇 배인지 말해 보기.
         </div>
 
-        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/citations/19950004557" rel="noopener">J. D. Anderson, <em>Fundamentals of Aerodynamics</em>, 6th ed., 2017</a> · <a href="https://ntrs.nasa.gov/citations/19930082005" rel="noopener">D. P. Raymer, <em>Aircraft Design: A Conceptual Approach</em>, AIAA</a> · <a href="https://m-selig.ae.illinois.edu/ads/coord_database.html" rel="noopener">UIUC Airfoil Coordinates Database (Selig)</a> · <a href="https://ntrs.nasa.gov/citations/19800012756" rel="noopener">I. H. Abbott, A. E. von Doenhoff, <em>Theory of Wing Sections</em>, Dover</a> · <a href="p17-ch01.html">17편 1장. 종이비행기 — 손바닥 위의 글라이더</a> · <a href="p17-prologue.html">17편 프롤로그. 설계의 공통 사슬</a> · <a href="p4-ch01.html">5편 1장. 날개는 어떻게 하늘을 붙드는가</a> · <a href="p4-ch02.html">5편 2장. 공기를 마시고 불을 뿜다</a> · <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>.</p>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/citations/19950004557" rel="noopener">J. D. Anderson, <em>Fundamentals of Aerodynamics</em>, 6th ed., 2017</a> · <a href="https://ntrs.nasa.gov/citations/19930082005" rel="noopener">D. P. Raymer, <em>Aircraft Design: A Conceptual Approach</em>, AIAA</a> · <a href="https://m-selig.ae.illinois.edu/ads/coord_database.html" rel="noopener">UIUC Airfoil Coordinates Database (Selig)</a> · <a href="https://ntrs.nasa.gov/citations/19800012756" rel="noopener">I. H. Abbott, A. E. von Doenhoff, <em>Theory of Wing Sections</em>, Dover</a> · <a href="p17-ch01.html">11편 1장. 종이비행기 — 손바닥 위의 글라이더</a> · <a href="p17-prologue.html">11편 프롤로그. 설계의 공통 사슬</a> · <a href="p4-ch01.html">8편 1장. 날개는 어떻게 하늘을 붙드는가</a> · <a href="p4-ch02.html">8편 2장. 공기를 마시고 불을 뿜다</a> · <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>.</p>
 
       </div>
 
       <nav class="pager" aria-label="글 이동">
         <a class="prev" href="p17-ch01.html">
           <span class="k">이전 글</span>
-          <span class="t">17편 1장. 종이비행기 — 손바닥 위의 글라이더</span>
+          <span class="t">11편 1장. 종이비행기 — 손바닥 위의 글라이더</span>
         </a>
         <a class="next" href="p17-ch03.html">
           <span class="k">다음 글</span>
-          <span class="t">17편 3장. 멀티로터 드론 — 모멘텀 이론·디스크 하중·배터리 무게 역설</span>
+          <span class="t">11편 3장. 멀티로터 드론 — 모멘텀 이론·디스크 하중·배터리 무게 역설</span>
         </a>
       </nav>
     </article>
@@ -322,11 +325,11 @@
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
-    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#p17-outline">17편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 
-<script src="assets/app.js?v=20261224b"></script>
+<script src="assets/app.js?v=20261224c"></script>
 </body>
 </html>

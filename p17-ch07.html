@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>17편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST — 오감으로 느끼는 열·유체 이야기</title>
+<title>11편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST — 바람과 불의 공학</title>
 <meta name="description" content="마하 5·20 km에서 초음속·극초음속 흡입구를 설계한다 — 2D 3단 램프(Oswatitsch 최적 5.7°·6.6°·7.8°, 회복률 0.907·목 포함 0.221), 테일러–매콜 3원추 스파이크(0.958·0.152), DSI, Busemann 내부압축(이상 1.00·수축비 25 vs 칸트로비츠 시동 한계 1.54·절단형 0.094), REST 사각→타원 천이(수축비 1.49·0.60 m·목 144×116 mm), 마하 2~6 스윕 — design_inlet.py·CSV 다운로드와 도해 5장·그래프 6장·사진 5장·표 3개, 부록 2 I2-7.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://sangwookjin.github.io/p17-ch07.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:site_name" content="바람과 불의 공학">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="17편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST">
+<meta property="og:title" content="11편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST">
 <meta property="og:description" content="마하 5: 수직충격파 0.062 → 3단 램프 0.221(압축계 0.907) → 3원추 0.958. 부세만 이상 1.00은 시동 한계 1.54에 묶이고, REST는 수축비 1.49의 사각→타원 천이.">
 <meta property="og:url" content="https://sangwookjin.github.io/p17-ch07.html">
 <meta property="og:image" content="https://sangwookjin.github.io/assets/img/p17-ch07-fig1-ramp.png">
 <meta property="article:published_time" content="2026-12-23">
-<meta property="article:section" content="17편 · 항공기·드론·로켓 설계 실전 예제">
+<meta property="article:section" content="11편 · 항공기·드론·로켓 설계 실전 예제">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -29,7 +29,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "17편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST",
+  "headline": "11편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST",
   "description": "마하 5: 수직충격파 0.062 → 3단 램프 0.221(압축계 0.907) → 3원추 0.958. 부세만 이상 1.00은 시동 한계 1.54에 묶이고, REST는 수축비 1.49의 사각→타원 천이.",
   "inLanguage": "ko",
   "datePublished": "2026-12-23",
@@ -37,7 +37,7 @@
   "url": "https://sangwookjin.github.io/p17-ch07.html",
   "mainEntityOfPage": "https://sangwookjin.github.io/p17-ch07.html",
   "image": "https://sangwookjin.github.io/assets/img/p17-ch07-fig1-ramp.png",
-  "articleSection": "17편 · 항공기·드론·로켓 설계 실전 예제",
+  "articleSection": "11편 · 항공기·드론·로켓 설계 실전 예제",
   "author": {
     "@type": "Person",
     "name": "진상욱",
@@ -45,7 +45,7 @@
   },
   "isPartOf": {
     "@type": "Blog",
-    "name": "오감으로 느끼는 열·유체 이야기",
+    "name": "바람과 불의 공학",
     "url": "https://sangwookjin.github.io/"
   }
 }
@@ -57,13 +57,13 @@
 <header class="site-header">
   <div class="site-header__inner">
     <a class="brand" href="./">
-      <span class="brand__mark">5 SENSES</span>
-      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="./">홈</a>
       <a href="prologue.html">프롤로그</a>
-      <a href="index.html#p17-outline">17편 목차</a>
+      <a href="index.html#p17-outline">11편 목차</a>
       <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
       <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
@@ -77,8 +77,11 @@
   <div class="wrap">
     <article>
       <header class="article-head">
-        <p class="eyebrow">17편 · 항공기·드론·로켓 설계 실전 예제 · 7장</p>
-        <span class="chip">17편 · 7장</span>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p17-outline">11편 · 항공기·드론·로켓 설계 실전 예제</a>
+        </nav>
+        <p class="eyebrow">11편 · 항공기·드론·로켓 설계 실전 예제 · 7장</p>
+        <span class="chip">11편 · 7장</span>
         <h1>초음속·극초음속 흡입구 — <span style="white-space:nowrap">2D 다단 램프·스파이크·DSI·</span><span style="white-space:nowrap">Busemann·REST</span></h1>
         <div class="article-meta">
           <span>2026. 12. 23.</span>
@@ -92,7 +95,7 @@
         <h2 id="sec1">1. 임무에서 출발한다 — 마하 5, 고도 20 km, 흡입구가 하는 네 가지 일</h2>
         <p>설계 문장은 이렇다. “<strong>마하 5.0·고도 20킬로미터에서, 회전각 20도 안에서 공기를 압축해 연소기(8장)에 넘긴다.</strong>” 그 자리에서 공기는 정온도 216.65켈빈, 정압 5.47킬로파스칼, 밀도 0.088킬로그램 매 세제곱미터 — 비행 속도는 초속 <strong>1,475미터</strong>(음속 295미터의 5배)이고, 동압은 95.8킬로파스칼이다.</p>
         <p>흡입구는 네 가지 일을 한다. ① <strong>포획</strong> — 공기를 설계한 양만큼 삼킨다. ② <strong>압축</strong> — 정압을 올린다(압축 없이 연료를 태우면 thrust가 안 나온다). ③ <strong>회복</strong> — 압축하면서 잃은 총압력(정체 압력, stagnation pressure)을 최대한 지킨다. ④ <strong>전달</strong> — 고른 유동을 연소기에 넘긴다. 여기에 다섯째, 살아남기 위한 조건이 하나 붙는다. <strong>시동(starting)</strong> — 흐름이 목(throat)에서 막히지 않고 초음속으로 통과해야 한다.</p>
-        <p>흡입구의 주역은 <strong>충격파</strong>다. 충격파 하나가 공기를 얼마나 압축해 주는지가 압축이 세고(정압 상승), 얼마나 총압력을 깎아 먹는지가 회복률이다. <strong>수직충격파</strong>(흐름에 정면으로 선 충격파)는 압축은 세지만 총압력 손실이 크고, <strong>경사충격파</strong>(비스듬히 선 충격파)는 약하지만 손실이 작다. 2편 5장에서 배운 그 도구를, 이제 설계의 언어로 다시 꺼내 든다.</p>
+        <p>흡입구의 주역은 <strong>충격파</strong>다. 충격파 하나가 공기를 얼마나 압축해 주는지가 압축이 세고(정압 상승), 얼마나 총압력을 깎아 먹는지가 회복률이다. <strong>수직충격파</strong>(흐름에 정면으로 선 충격파)는 압축은 세지만 총압력 손실이 크고, <strong>경사충격파</strong>(비스듬히 선 충격파)는 약하지만 손실이 작다. 3편 5장에서 배운 그 도구를, 이제 설계의 언어로 다시 꺼내 든다.</p>
 
         <figure class="photo">
           <img src="assets/img/p17-ch07-photo1-sr71.jpg" width="2000" height="1567" loading="lazy" decoding="async" alt="눈 덮인 산맥 위를 옆에서 본 검은색 초음속 정찰기의 사진. 날씬한 동체 양옆 엔진 나셀 앞부분에 뾰족한 원추형 스파이크가 달려 있고, 쌍둥이 수직 꼬리날개가 보인다.">
@@ -292,18 +295,18 @@
           ① <code>design_inlet.py</code>에서 총 회전각 <code>THETA_TOTAL</code>을 20에서 16으로 낮추면, 3단 램프의 회복률(수직충격파 포함)이 0.221에서 얼마로 내려가는지 보기 — “덜 꺾으면 덜 압축된다”를 숫자로 확인. ② <code>_search_split</code> 결과를 등간격(6.7°·6.7°·6.7°)으로 바꿔 램프 3단을 계산해, 최적 분배(5.7°·6.6°·7.8°)와 회복률 차이를 견주기. ③ <code>kantrowitz_cr</code>로 마하 3·5·8의 시동 한계를 구해, 이상 부세만 수축비(4.2·25·190)와의 격차를 말로 설명하기. ④ REST의 <code>REST_W1, REST_H1</code>을 키워 수축비를 1.54 이상으로 만들면 “자기시동 여유”가 어떻게 되는지 보기.
         </div>
 
-        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://openlibrary.org/search?q=Modern+Compressible+Flow+Anderson" rel="noopener">J. D. Anderson, <em>Modern Compressible Flow</em>, McGraw-Hill</a> · <a href="https://ntrs.nasa.gov/search?q=Taylor%20Maccoll%20conical%20flow" rel="noopener">G. I. Taylor &amp; J. W. Maccoll, <em>The Air Pressure on a Cone Moving at High Speeds</em>, Proc. R. Soc. A, 1933</a> · <a href="https://doi.org/10.2514/6.1996-2914" rel="noopener">D. M. Van Wie, F. T. Kwok &amp; R. F. Walsh, <em>Starting Characteristics of Supersonic Inlets</em>, AIAA 96-2914, 1996</a> · <a href="https://scholar.google.com/scholar?q=Smart+Design+of+Three-Dimensional+Hypersonic+Inlets+with+Rectangular-to-Elliptical+Shape+Transition" rel="noopener">M. K. Smart, <em>Design of Three-Dimensional Hypersonic Inlets with Rectangular-to-Elliptical Shape Transition</em>, J. Propulsion and Power, 1999</a> · <a href="p2-ch05.html">2편 5장. 정면으로 부딪히고, 비스듬히 꺾인다 — 수직·경사 충격파와 팽창파</a> · <a href="p4-ch09.html">5편 9장. 터빈 없이 마하를 삼키다 — 램제트·스크램제트와 초음속 흡입구</a> · <a href="p17-ch06.html">17편 6장. 초음속기·전투기 — 면적 법칙·초음속 순항·에너지 기동성</a> · <a href="p17-ch08.html">17편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지</a> · <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>.</p>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://openlibrary.org/search?q=Modern+Compressible+Flow+Anderson" rel="noopener">J. D. Anderson, <em>Modern Compressible Flow</em>, McGraw-Hill</a> · <a href="https://ntrs.nasa.gov/search?q=Taylor%20Maccoll%20conical%20flow" rel="noopener">G. I. Taylor &amp; J. W. Maccoll, <em>The Air Pressure on a Cone Moving at High Speeds</em>, Proc. R. Soc. A, 1933</a> · <a href="https://doi.org/10.2514/6.1996-2914" rel="noopener">D. M. Van Wie, F. T. Kwok &amp; R. F. Walsh, <em>Starting Characteristics of Supersonic Inlets</em>, AIAA 96-2914, 1996</a> · <a href="https://scholar.google.com/scholar?q=Smart+Design+of+Three-Dimensional+Hypersonic+Inlets+with+Rectangular-to-Elliptical+Shape+Transition" rel="noopener">M. K. Smart, <em>Design of Three-Dimensional Hypersonic Inlets with Rectangular-to-Elliptical Shape Transition</em>, J. Propulsion and Power, 1999</a> · <a href="p2-ch05.html">3편 5장. 정면으로 부딪히고, 비스듬히 꺾인다 — 수직·경사 충격파와 팽창파</a> · <a href="p4-ch09.html">8편 9장. 터빈 없이 마하를 삼키다 — 램제트·스크램제트와 초음속 흡입구</a> · <a href="p17-ch06.html">11편 6장. 초음속기·전투기 — 면적 법칙·초음속 순항·에너지 기동성</a> · <a href="p17-ch08.html">11편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지</a> · <a href="appendix2.html#part-i">부록 2 I절 — 항공기·드론·로켓 설계 기초 수식</a>.</p>
 
       </div>
 
       <nav class="pager" aria-label="글 이동">
         <a class="prev" href="p17-ch06.html">
           <span class="k">이전 글</span>
-          <span class="t">17편 6장. 초음속기·전투기 — 면적 법칙·초음속 순항·에너지 기동성</span>
+          <span class="t">11편 6장. 초음속기·전투기 — 면적 법칙·초음속 순항·에너지 기동성</span>
         </a>
         <a class="next" href="p17-ch08.html">
           <span class="k">다음 글</span>
-          <span class="t">17편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지</span>
+          <span class="t">11편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지</span>
         </a>
       </nav>
     </article>
@@ -312,11 +315,11 @@
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
-    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#p16-outline">16편 목차</a> · <a href="index.html#p17-outline">17편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 
-<script src="assets/app.js?v=20261224b"></script>
+<script src="assets/app.js?v=20261224c"></script>
 </body>
 </html>
