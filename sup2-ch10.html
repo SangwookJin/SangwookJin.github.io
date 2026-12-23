@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4편 · 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="비행 마하수 4.0~7.5, 일정 동압 50 kPa에서 수소 이중모드 램제트(DMRJ) 연소기를 준1차원(quasi-1D) 모델로 푸는 실전 예제. 월트럽–빌리그 충격파열 상관식과 열적 폐색으로 램↔스크램 모드 천이와 언스타트 경계를 계산하고, 축방향 정압·마하수·온도 분포와 모드 천이 지도를 실제 파이썬 스크립트·CSV와 함께 제공한다. 3D CFD 체크리스트, 14편 슐리렌·15편 TDLAS 비교 검증, 다운로드까지.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/sup2-ch10.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="4편 · 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제">
+<meta property="og:description" content="비행 마하수 4.0~7.5, 일정 동압 50 kPa에서 수소 이중모드 램제트(DMRJ) 연소기를 준1차원(quasi-1D) 모델로 푸는 실전 예제. 월트럽–빌리그 충격파열 상관식과 열적 폐색으로 램↔스크램 모드 천이와 언스타트 경계를 계산하고, 축방향 정압·마하수·온도 분포와 모드 천이 지도를 실제 파이썬 스크립트·CSV와 함께 제공한다. 3D CFD 체크리스트, 14편 슐리렌·15편 TDLAS 비교 검증, 다운로드까지.">
+<meta property="og:url" content="https://sangwookjin.github.io/sup2-ch10.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/sup2-ch10-fig4-mode-map.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="4편 · 바람을 만드는 시험 시설과 CFD">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "4편 · 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제",
+  "description": "비행 마하수 4.0~7.5, 일정 동압 50 kPa에서 수소 이중모드 램제트(DMRJ) 연소기를 준1차원(quasi-1D) 모델로 푸는 실전 예제. 월트럽–빌리그 충격파열 상관식과 열적 폐색으로 램↔스크램 모드 천이와 언스타트 경계를 계산하고, 축방향 정압·마하수·온도 분포와 모드 천이 지도를 실제 파이썬 스크립트·CSV와 함께 제공한다. 3D CFD 체크리스트, 14편 슐리렌·15편 TDLAS 비교 검증, 다운로드까지.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/sup2-ch10.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/sup2-ch10.html",
+  "image": "https://sangwookjin.github.io/assets/img/sup2-ch10-fig4-mode-map.png",
+  "articleSection": "4편 · 바람을 만드는 시험 시설과 CFD",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://sangwookjin.github.io/sup2-ch10.html" },
+  "isPartOf": { "@type": "Blog", "name": "오감으로 느끼는 열·유체 이야기", "url": "https://sangwookjin.github.io/sup2-ch10.html" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2-outline">4편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">4편 · 바람을 만드는 시험 시설과 CFD</p>
+        <span class="chip">4편 · 10장</span>
+        <h1>연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) <span style="white-space:nowrap">연소기 1D 해석 실전 예제</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 24분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">8·9장에서 컴퓨터 안의 풍동(CFD, Computational Fluid Dynamics, 전산유체역학)의 원리와 역사를 보았다. 이번 장은 그 도구를 손으로 돌려 보는 <strong>실전 예제</strong>다. 마하 4.0~7.5를 나는 이중모드 램제트(DMRJ) 연소기를 준1차원 모델로 풀고, 그 계산을 파이썬 스크립트로 직접 돌려 그림과 표로 정리한다. <strong>월트럽–빌리그 충격파열 상관식</strong>, <strong>열적 폐색</strong>, <strong>램↔스크램 모드 천이 지도</strong>, 그리고 3D CFD로 넘어갈 때의 체크리스트까지 — 스크립트와 두 CSV 파일도 함께 올린다. 본문에는 등호를 하나도 쓰지 않는다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 무엇을 풀고 왜 1D부터 시작하는가</h2>
+        <p>5편 9장에서 램제트와 스크램제트를 만났다. 그 사촌뻘인 <strong>이중모드 램제트</strong>(DMRJ, Dual-Mode Ramjet — Dual 「둘」, Mode 「모드」, Ramjet 「램제트」)는 연소기 하나로 두 엔진을 겸한다. 느린 구간에서는 공기를 아음속으로 늦춰 태우고(램 모드), 빨라지면 충격파를 밀어내고 초음속 그대로 태운다(스크램 모드). 어느 쪽으로 갈지는 <strong>연료량과 비행 속도</strong>가 정한다.</p>
+        <p>이 장은 그 갈림길을 실제 숫자로 계산한다. 대상은 마하 4.0~7.5를 날며 동압 50킬로파스칼을 일정하게 유지하는 가상의 엔진이다. 유로는 네 마디 — 흡입구(수축·압축), 격리부(등단면), 연소기(발산, H₂ 연소), 노즐(발산)이다. 그림 10-1이 그 뼈대와 유동 방향을 왼쪽에서 오른쪽으로 그린 것이다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="이중모드 램제트(DMRJ) 유로 도해. 왼쪽부터 흡입구(수축·압축), 격리부(등단면, 충격파열), 연소기(발산, H2 연소), 노즐(발산, 팽창)이 이어지고 유동은 왼쪽에서 오른쪽으로 흐른다. 램 모드에서는 격리부 첫머리에 충격파열이 서서 유동을 아음속으로 바꾸고 연소기 출구에 열적 목(마하 1)이 생기며, 스크램 모드에서는 충격파열 없이 초음속 그대로 연소기를 통과한다.">
+<defs><marker id="d10-ink" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker><marker id="d10-hot" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-hot)"/></marker><marker id="d10-cool" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-cool)"/></marker><marker id="d10-green" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-green)"/></marker></defs>
+<text x="20" y="21" font-size="11.8" fill="var(--ink)" font-weight="700">그림 10-1 — 이중모드 램제트(DMRJ)의 유로: 흡입구 → 격리부 → 연소기 → 노즐</text>
+<text x="20" y="37" font-size="8.4" fill="var(--ink-muted)">유동은 왼쪽 → 오른쪽. 같은 유로가 속도에 따라 램 모드(충격파열 + 아음속 연소)와 스크램 모드(초음속 연소)로 나뉜다.</text>
+<rect x="24" y="56" width="100" height="268" rx="5" fill="var(--dg-cool)" opacity="0.055"/>
+<rect x="24" y="56" width="100" height="268" rx="5" fill="none" stroke="var(--dg-cool)" stroke-width="0.9" opacity="0.42"/>
+<rect x="124" y="56" width="128" height="268" rx="5" fill="var(--dg-warm)" opacity="0.055"/>
+<rect x="124" y="56" width="128" height="268" rx="5" fill="none" stroke="var(--dg-warm)" stroke-width="0.9" opacity="0.42"/>
+<rect x="252" y="56" width="140" height="268" rx="5" fill="var(--dg-hot)" opacity="0.055"/>
+<rect x="252" y="56" width="140" height="268" rx="5" fill="none" stroke="var(--dg-hot)" stroke-width="0.9" opacity="0.42"/>
+<rect x="392" y="56" width="140" height="268" rx="5" fill="var(--dg-green)" opacity="0.055"/>
+<rect x="392" y="56" width="140" height="268" rx="5" fill="none" stroke="var(--dg-green)" stroke-width="0.9" opacity="0.42"/>
+<text x="74" y="78" font-size="10.2" fill="var(--dg-cool)" font-weight="700" text-anchor="middle">① 흡입구</text>
+<text x="74" y="91" font-size="7.6" fill="var(--ink-muted)" text-anchor="middle">수축 · 압축</text>
+<text x="188" y="78" font-size="10.2" fill="var(--dg-warm)" font-weight="700" text-anchor="middle">② 격리부</text>
+<text x="188" y="91" font-size="7.6" fill="var(--ink-muted)" text-anchor="middle">등단면 · 충격파열</text>
+<text x="322" y="78" font-size="10.2" fill="var(--dg-hot)" font-weight="700" text-anchor="middle">③ 연소기</text>
+<text x="322" y="91" font-size="7.6" fill="var(--ink-muted)" text-anchor="middle">발산 · H₂ 연소</text>
+<text x="462" y="78" font-size="10.2" fill="var(--dg-green)" font-weight="700" text-anchor="middle">④ 노즐</text>
+<text x="462" y="91" font-size="7.6" fill="var(--ink-muted)" text-anchor="middle">발산 · 팽창</text>
+<polyline points="24,152 124,194 252,194 392,172 532,134" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linejoin="round"/>
+<polyline points="24,292 124,250 252,250 392,272 532,310" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="3" y1="207" x2="20" y2="207" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#d10-ink)"/>
+<line x1="3" y1="222" x2="20" y2="222" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#d10-ink)"/>
+<line x1="3" y1="237" x2="20" y2="237" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#d10-ink)"/>
+<text x="2" y="270" font-size="7.4" fill="var(--ink-muted)">자유류</text>
+<text x="2" y="281" font-size="7.4" fill="var(--ink-muted)">M∞</text>
+<line x1="46" y1="164" x2="120" y2="212" stroke="var(--dg-cool)" stroke-width="1.4" opacity="0.85"/>
+<line x1="70" y1="177" x2="121" y2="221" stroke="var(--dg-cool)" stroke-width="1.4" opacity="0.85"/>
+<line x1="44" y1="282" x2="120" y2="224" stroke="var(--dg-cool)" stroke-width="1.4" opacity="0.85"/>
+<text x="74" y="238" font-size="7.2" fill="var(--dg-cool)" text-anchor="middle">경사 충격파</text>
+<text x="74" y="248" font-size="7.2" fill="var(--dg-cool)" text-anchor="middle">(압축)</text>
+<polyline points="128,194 151,250 175,194 198,250 219,194 238,250 251,222" fill="none" stroke="var(--dg-hot)" stroke-width="1.5" opacity="0.95"/>
+<text x="188" y="176" font-size="7.4" fill="var(--dg-hot)" text-anchor="middle" font-weight="700">충격파열</text>
+<line x1="128" y1="271" x2="251" y2="271" stroke="var(--dg-warm)" stroke-width="1.1"/>
+<line x1="128" y1="265" x2="128" y2="277" stroke="var(--dg-warm)" stroke-width="1.1"/>
+<line x1="251" y1="265" x2="251" y2="277" stroke="var(--dg-warm)" stroke-width="1.1"/>
+<text x="189" y="285" font-size="7.6" fill="var(--dg-warm)" text-anchor="middle">충격파열 길이 L_ST (약 18 H)</text>
+<text x="189" y="296" font-size="7.0" fill="var(--ink-muted)" text-anchor="middle">월트럽–빌리그 상관식</text>
+<line x1="268" y1="192.5" x2="268" y2="205.5" stroke="var(--dg-hot)" stroke-width="1.2" marker-end="url(#d10-hot)"/>
+<line x1="290" y1="189" x2="290" y2="202" stroke="var(--dg-hot)" stroke-width="1.2" marker-end="url(#d10-hot)"/>
+<line x1="312" y1="185.6" x2="312" y2="198.6" stroke="var(--dg-hot)" stroke-width="1.2" marker-end="url(#d10-hot)"/>
+<line x1="280" y1="253.4" x2="280" y2="240.4" stroke="var(--dg-hot)" stroke-width="1.2" marker-end="url(#d10-hot)"/>
+<line x1="302" y1="256.9" x2="302" y2="243.9" stroke="var(--dg-hot)" stroke-width="1.2" marker-end="url(#d10-hot)"/>
+<line x1="324" y1="260.3" x2="324" y2="247.3" stroke="var(--dg-hot)" stroke-width="1.2" marker-end="url(#d10-hot)"/>
+<text x="300" y="160" font-size="7.6" fill="var(--dg-hot)" text-anchor="middle" font-weight="700">H₂ 연료 분사</text>
+<text x="322" y="226" font-size="7.8" fill="var(--ink)" text-anchor="middle">연소 · 열 추가 q</text>
+<text x="322" y="237" font-size="6.8" fill="var(--ink-muted)" text-anchor="middle">(당량비 φ)</text>
+<path d="M392,216 L398,222 L392,228 L386,222 Z" fill="var(--dg-hot)"/>
+<text x="394" y="188" font-size="7.0" fill="var(--dg-hot)" text-anchor="middle">열적 목</text>
+<line x1="402" y1="222" x2="524" y2="222" stroke="var(--dg-green)" stroke-width="1.6" marker-end="url(#d10-green)"/>
+<text x="462" y="212" font-size="7.8" fill="var(--dg-green)" text-anchor="middle" font-weight="700">초음속 배기 M_e</text>
+<text x="462" y="242" font-size="7.0" fill="var(--ink-muted)" text-anchor="middle">발산으로 압력 ↓, 속도 ↑</text>
+<text x="124" y="316" font-size="7.2" fill="var(--ink-muted)" text-anchor="middle">M 2.5</text>
+<text x="252" y="316" font-size="7.2" fill="var(--ink-muted)" text-anchor="middle">램 0.5 / 스크램 초음속</text>
+<text x="392" y="316" font-size="7.2" fill="var(--ink-muted)" text-anchor="middle">램: 마하 1</text>
+<text x="512" y="326" font-size="7.2" fill="var(--ink-muted)" text-anchor="middle">M_e</text>
+<line x1="124" y1="250" x2="124" y2="306" stroke="var(--ink-muted)" stroke-width="0.7" stroke-dasharray="2 2"/>
+<line x1="252" y1="250" x2="252" y2="306" stroke="var(--ink-muted)" stroke-width="0.7" stroke-dasharray="2 2"/>
+<line x1="392" y1="272" x2="392" y2="306" stroke="var(--ink-muted)" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="20" y="345" font-size="7.4" fill="var(--ink-muted)">· 흡입구: 자유류를 압축해 격리부 입구 마하 2.5로 — 전압력 회복률 π_d 로 손실을 계산한다.</text>
+<text x="20" y="360" font-size="7.4" fill="var(--ink-muted)">· 격리부: 연소기 배압을 충격파열이 견딘다. 램이면 충격파열이 앞에 서서 아음속으로, 스크램이면 초음속 그대로.</text>
+<text x="20" y="375" font-size="7.4" fill="var(--ink-muted)">· 연소기: H₂를 태워 열을 더한다. 열은 초음속을 느리게, 아음속을 빠르게 만들어 마하 1로 몰아간다.</text>
+<text x="20" y="390" font-size="7.4" fill="var(--ink-muted)">· 노즐: 열적 목(마하 1)이나 초음속 출구를 지난 기체를 발산 노즐에서 초음속으로 팽창시켜 추력을 낸다.</text>
+</svg>
+          <figcaption>그림 10-1. 이중모드 램제트(DMRJ)의 유로와 네 구간. 왼쪽부터 흡입구(수축·압축) → 격리부(등단면, 충격파열) → 연소기(발산, H₂ 연소) → 노즐(발산, 팽창)이며 유동은 왼쪽에서 오른쪽으로 흐른다. 램 모드에서는 격리부 앞쪽에 충격파열이 서서 유동을 아음속으로 바꾸고 연소기 출구에 열적 목(마하 1)이 생기며, 스크램 모드에서는 충격파열 없이 초음속 그대로 연소기를 통과한다. 이 장의 계산에서 격리부 입구 마하는 2.5, 격리부 길이는 0.85 m(높이의 21배)다.</figcaption>
+        </figure>
+
+        <p>왜 3차원 전산유체역학(CFD, Computational Fluid Dynamics, 전산유체역학)이 아니라 1D부터일까. 첫째, 3D 계산은 한 경우에 몇 시간에서 며칠이 걸리고, 격자·모델·경계조건 가운데 무엇이 틀렸는지 가려내기 어렵다. 이 장의 준1차원(quasi-1D) 모델은 연료량과 마하를 150가지로 바꿔도 40초면 답한다.</p>
+        <p>둘째, 유로의 어디가 병목인지가 한눈에 보인다. 충격파열이 격리부보다 긴가(언스타트), 연소기가 열적 폐색에 걸리는가, 스크램으로 버틸 수 있는 연료량은 얼마인가 — 1D는 이 질문에 바로 답한다. 셋째, 3D CFD를 돌릴 때 입구 경계조건과 초기 유동장을 앉힐 기준값이 필요하다.</p>
+        <p>물론 1D는 정답이 아니라 지도다. 단면 평균, 이상기체, 경험 상관식 위에 서 있다. 이 지도가 말할 수 있는 것과 없는 것을 2절의 표 10-2와 6절의 체크리스트에 분명히 적어 둔다.</p>
+
+        <h2>2. 대표 계산 조건과 가정·한계</h2>
+        <p>입력은 표 10-1 한 장에 모았다. 비행 조건은 “동압 50 kPa” 하나로 정해진다. 국제표준대기(ISA, International Standard Atmosphere)에서 압력이 정해지면 고도가 나오고, 마하가 오를수록 고도도 오른다 — 마하 4.0에서 21.3 km, 마하 7.5에서 29.5 km다.</p>
+        <p>흡입구는 자유류를 등엔트로피로 압축하되 전압력(총압력)의 일부를 잃는 것으로 단순화했다. 회복률은 널리 쓰이는 경험식(1 빼기 0.075 곱하기 (마하 빼기 1)의 1.35제곱)을 쓴다. 마하 4.0에서 0.67, 마하 6.5에서 0.25, 마하 7.5에서 0.06까지 내려간다.</p>
+        <p>격리부·연소기·노즐 안의 유동은 정상 준1차원 방정식 — 질량·운동량·에너지 보존과 상태방정식 — 을 축방향으로 전진 적분해 푼다. 면적 변화, 벽면 마찰(Fanning 계수 0.0025), 열추가 세 가지를 한꺼번에 넣는다. 열은 수소 연소로 보고 당량비 φ에 비례해 연소기 0.60 m에 균일하게 더한다.</p>
+        <p>연료는 수소(H₂)다. 저위발열량(LHV, Lower Heating Value) 120 MJ/kg, 화학양론 연료-공기비 0.0293, 연소효율 0.90을 쓴다. 수치는 모두 <code>dmrj_1d_model.py</code> 맨 위 “1. 상수와 형상” 절에 모아 두어 한 줄만 바꾸면 다른 엔진을 계산할 수 있다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-1. 대표 계산 조건과 형상 — 1D 스윕(<code>dmrj_1d_model.py</code>)의 입력</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">값</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">비행 마하 M∞</th><td>4.0 ~ 7.5 (0.25 간격, 15개)</td><td>1D 스윕 축</td></tr>
+              <tr><th scope="row">동압 q</th><td>50 kPa 일정</td><td>ISA 표준대기: 고도 21.3~29.5 km, 자유류 온도 218~226 K</td></tr>
+              <tr><th scope="row">흡입구 출구 마하</th><td>2.5 (고정)</td><td>격리부 입구. 실제 설계는 속도에 따라 달라진다</td></tr>
+              <tr><th scope="row">흡입구 전압력 회복률 π_d</th><td>0.67 (M 4.0) → 0.25 (M 6.5) → 0.06 (M 7.5)</td><td>경험식 1 − 0.075 (M∞ − 1)^1.35. 신뢰 범위는 대략 마하 5까지</td></tr>
+              <tr><th scope="row">격리부</th><td>길이 0.85 m (≈21 H), 등단면</td><td>높이 0.04 m × 폭 0.06 m, 면적 0.0024 m², 수력직경 0.048 m</td></tr>
+              <tr><th scope="row">연소기</th><td>길이 0.60 m (등단면 0.10 m + 발산 0.50 m)</td><td>면적비 1.8. 열은 0.60 m에 균일 분포</td></tr>
+              <tr><th scope="row">노즐</th><td>길이 0.50 m 발산, 면적비 1.8 → 3.6</td><td>1D 적분(축방향 분포)용. 추력은 주위 압력까지 완전팽창시킨 이상값</td></tr>
+              <tr><th scope="row">연료 · 당량비</th><td>H₂, φ 0.1 ~ 1.0</td><td>LHV 120 MJ/kg, 화학양론비 0.0293, 연소효율 0.90</td></tr>
+              <tr><th scope="row">마찰 · 경계층</th><td>Fanning 계수 0.0025, 운동량 두께 1 mm</td><td>운동량 두께 레이놀즈 수(Re_θ)는 비행조건마다 계산: 3,100 ~ 11,000</td></tr>
+              <tr><th scope="row">기체 모델</th><td>비열비 1.4 일정, 기체상수 287 J/(kg·K)</td><td>해리·실제기체·가변 비열 무시</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-2. 이 1D 모델이 말할 수 있는 것과 말할 수 없는 것</caption>
+            <thead><tr><th scope="col">말할 수 있는 것 (이 장이 계산한 것)</th><th scope="col">말할 수 없는 것 (3D CFD·시험이 할 몫)</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>비행 마하·당량비에 따른 <strong>모드 경계</strong> — 순수 스크램 / 램(열적 폐색) / 언스타트</td>
+                <td>측벽·코너 유동, 3차원 충격파–경계층 상호작용(SBLI, Shock Wave–Boundary Layer Interaction)</td>
+              </tr>
+              <tr>
+                <td>충격파열의 <strong>정압상승비와 길이</strong>(H 단위), 격리부 길이 여유</td>
+                <td>경계층 박리·천이, 난류 구조, 캐비티 소용돌이와 연료 혼합·점화 지연</td>
+              </tr>
+              <tr>
+                <td>축방향 정압·마하수·온도의 <strong>1차 구조</strong>, 열적 목의 위치</td>
+                <td>상세 화학반응(해리·라디칼): 고온에서 전온도를 과대평가</td>
+              </tr>
+              <tr>
+                <td>열적 폐색 임계 연료량, 언스타트 연료 한계</td>
+                <td>실기체·가변 비열, 벽면 열손실·재생 냉각</td>
+              </tr>
+              <tr>
+                <td>이상 완전팽창 기준 <strong>비추력·순추력</strong>의 경향과 최댓값 위치</td>
+                <td>노즐 손실, 흡입구 외부(첨가) 항력, 연료 질량·분사 손실</td>
+              </tr>
+              <tr>
+                <td>연료를 늘릴 때 언스타트로 가는 <strong>방향과 순서</strong></td>
+                <td>연소 불안정(스크리치·버즈), 시험·비행 데이터와의 직접 비교</td>
+              </tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p>한계를 한 줄 더 적자. 마하 7.0 이상의 전압력 회복률은 경험식의 신뢰 범위를 벗어나 급격히 낮아진다(0.16 → 0.06). 그래서 마하 7.0~7.5의 추력·비추력은 “경향”으로만 읽어야 한다. 정확한 수치는 3D CFD와 14·15편의 계측, 그리고 실제 시험 데이터가 채울 몫이다.</p>
+
+        <h2>3. 격리부 충격파열과 열적 폐색 — 두 가지 직관</h2>
+        <p>초음속 흐름은 뒤에서 오는 소식을 듣지 못한다. 연소기가 열을 내면 압력이 오르는데, 그 배압이 거꾸로 흡입구까지 전해져야 한다. 그 일을 하는 것이 <strong>격리부의 충격파열</strong>(shock train)이다. 벽면 경계층이 박리하며 만드는 경사 충격파의 무리가 등단면 통로 안에 줄지어 서서, 압력을 몇 높이(H)에 걸쳐 계단처럼 올린다.</p>
+        <p>그 길이를 정리한 것이 1973년 월트럽(Paul J. Waltrup)과 빌리그(Fred S. Billig)의 상관식이다. 실험 데이터(마하 1.53~2.72, 운동량 두께 레이놀즈 수 5천~60만)를 하나의 이차식으로 묶었다. 말로 옮기면 이렇다 — 압력비에서 1을 뺀 것에 50을 곱한 항과, 그 제곱에 170을 곱한 항을 더한 값이 길이를 정한다. 뒤 항이 앞 항보다 세 배 넘게 크므로, <strong>압력비가 조금만 커져도 길이는 제곱으로 늘어난다</strong>.</p>
+        <p>우리 조건에서 확인해 보자. 격리부 입구 마하 2.5, 운동량 두께 1 mm, 높이 0.04 m, 레이놀즈 수 약 1만이면 — 압력비 5.5에서 11.1 H(0.45 m), 6.2에서 14.3 H(0.57 m), 6.8에서 18.0 H(0.72 m), 7.4에서 21.9 H(0.87 m)다. 격리부는 0.85 m(21.3 H)이니, 압력비가 7.3을 넘으면 충격파열의 앞머리가 격리부 입구를 넘어 <strong>흡입구로 밀려 나간다</strong>. 이것이 언스타트다.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 560 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="격리부 충격파열과 열적 폐색의 직관을 보여 주는 두 그래프. 왼쪽은 월트럽–빌리그 상관식에 따른 압력비와 충격파열 길이의 관계로, 압력비가 커질수록 길이가 제곱에 가깝게 늘어 18H에서 압력비 약 6.8에 이른다. 오른쪽은 레일리 유동의 두 가지(초음속에서 출발하는 스크램 가지와 아음속에서 출발하는 램 가지)가 연료를 더할수록 모두 마하 1로 모이는 열적 폐색을 보여 준다.">
+<defs><marker id="e10-ink" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/></marker><marker id="e10-hot" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-hot)"/></marker><marker id="e10-cool" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dg-cool)"/></marker></defs>
+<text x="20" y="21" font-size="11.8" fill="var(--ink)" font-weight="700">그림 10-2 — 격리부 충격파열과 열적 폐색: 두 상관식이 말하는 것</text>
+<text x="20" y="37" font-size="8.4" fill="var(--ink-muted)">왼쪽 — 충격파열은 압력이 오를수록 급격히 길어진다. 오른쪽 — 연료를 더 넣으면 초음속·아음속 양쪽 가지가 모두 마하 1로 모인다.</text>
+<rect x="14" y="50" width="260" height="318" rx="7" fill="var(--dg-warm)" opacity="0.05"/>
+<rect x="14" y="50" width="260" height="318" rx="7" fill="none" stroke="var(--dg-warm)" stroke-width="1.0" opacity="0.55"/>
+<text x="26" y="67" font-size="9.6" fill="var(--dg-warm)" font-weight="700">① 격리부 충격파열 — 압력이 오르는 데 걸리는 거리</text>
+<line x1="36" y1="286" x2="252" y2="286" stroke="var(--ink-muted)" stroke-width="1.0"/>
+<line x1="36" y1="286" x2="36" y2="88" stroke="var(--ink-muted)" stroke-width="1.0"/>
+<line x1="36.0" y1="286" x2="36.0" y2="290" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="36.0" y="300" font-size="6.8" fill="var(--ink-muted)" text-anchor="middle">0</text>
+<line x1="85.1" y1="286" x2="85.1" y2="290" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="85.1" y="300" font-size="6.8" fill="var(--ink-muted)" text-anchor="middle">5</text>
+<line x1="134.2" y1="286" x2="134.2" y2="290" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="134.2" y="300" font-size="6.8" fill="var(--ink-muted)" text-anchor="middle">10</text>
+<line x1="183.3" y1="286" x2="183.3" y2="290" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="183.3" y="300" font-size="6.8" fill="var(--ink-muted)" text-anchor="middle">15</text>
+<line x1="232.4" y1="286" x2="232.4" y2="290" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="232.4" y="300" font-size="6.8" fill="var(--ink-muted)" text-anchor="middle">20</text>
+<line x1="32" y1="286.0" x2="36" y2="286.0" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="29" y="288.4" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">1</text>
+<line x1="32" y1="257.7" x2="36" y2="257.7" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="29" y="260.1" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">2</text>
+<line x1="32" y1="229.4" x2="36" y2="229.4" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="29" y="231.8" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">3</text>
+<line x1="32" y1="201.1" x2="36" y2="201.1" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="29" y="203.5" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">4</text>
+<line x1="32" y1="172.9" x2="36" y2="172.9" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="29" y="175.3" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">5</text>
+<line x1="32" y1="144.6" x2="36" y2="144.6" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="29" y="147.0" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">6</text>
+<line x1="32" y1="116.3" x2="36" y2="116.3" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="29" y="118.7" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">7</text>
+<line x1="32" y1="88.0" x2="36" y2="88.0" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="29" y="90.4" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">8</text>
+<text x="144" y="316" font-size="7.4" fill="var(--ink-muted)" text-anchor="middle">격리부 입구로부터의 거리 x/H</text>
+<text x="36" y="82" font-size="7.6" fill="var(--ink-muted)">압력비 p₂/p₁</text>
+<polyline points="36.0,286.0 37.0,276.9 38.0,271.9 38.9,268.0 39.9,264.7 40.9,261.7 41.9,259.1 42.9,256.6 43.9,254.3 44.8,252.2 45.8,250.1 46.8,248.2 47.8,246.4 48.8,244.6 49.7,242.9 50.7,241.2 51.7,239.7 52.7,238.1 53.7,236.6 54.7,235.1 55.6,233.7 56.6,232.3 57.6,231.0 58.6,229.7 59.6,228.4 60.5,227.1 61.5,225.9 62.5,224.6 63.5,223.4 64.5,222.3 65.5,221.1 66.4,220.0 67.4,218.9 68.4,217.8 69.4,216.7 70.4,215.6 71.3,214.5 72.3,213.5 73.3,212.5 74.3,211.5 75.3,210.5 76.3,209.5 77.2,208.5 78.2,207.5 79.2,206.6 80.2,205.6 81.2,204.7 82.1,203.8 83.1,202.9 84.1,202.0 85.1,201.1 86.1,200.2 87.1,199.3 88.0,198.5 89.0,197.6 90.0,196.7 91.0,195.9 92.0,195.1 92.9,194.2 93.9,193.4 94.9,192.6 95.9,191.8 96.9,191.0 97.9,190.2 98.8,189.4 99.8,188.6 100.8,187.8 101.8,187.1 102.8,186.3 103.7,185.5 104.7,184.8 105.7,184.0 106.7,183.3 107.7,182.6 108.7,181.8 109.6,181.1 110.6,180.4 111.6,179.7 112.6,178.9 113.6,178.2 114.5,177.5 115.5,176.8 116.5,176.1 117.5,175.4 118.5,174.8 119.5,174.1 120.4,173.4 121.4,172.7 122.4,172.0 123.4,171.4 124.4,170.7 125.3,170.0 126.3,169.4 127.3,168.7 128.3,168.1 129.3,167.4 130.3,166.8 131.2,166.2 132.2,165.5 133.2,164.9 134.2,164.3 135.2,163.6 136.1,163.0 137.1,162.4 138.1,161.8 139.1,161.1 140.1,160.5 141.1,159.9 142.0,159.3 143.0,158.7 144.0,158.1 145.0,157.5 146.0,156.9 146.9,156.3 147.9,155.7 148.9,155.1 149.9,154.6 150.9,154.0 151.9,153.4 152.8,152.8 153.8,152.2 154.8,151.7 155.8,151.1 156.8,150.5 157.7,150.0 158.7,149.4 159.7,148.8 160.7,148.3 161.7,147.7 162.7,147.2 163.6,146.6 164.6,146.1 165.6,145.5 166.6,145.0 167.6,144.4 168.5,143.9 169.5,143.3 170.5,142.8 171.5,142.3 172.5,141.7 173.5,141.2 174.4,140.7 175.4,140.1 176.4,139.6 177.4,139.1 178.4,138.6 179.3,138.0 180.3,137.5 181.3,137.0 182.3,136.5 183.3,136.0 184.3,135.5 185.2,135.0 186.2,134.4 187.2,133.9 188.2,133.4 189.2,132.9 190.1,132.4 191.1,131.9 192.1,131.4 193.1,130.9 194.1,130.4 195.1,129.9 196.0,129.4 197.0,129.0 198.0,128.5 199.0,128.0 200.0,127.5 200.9,127.0 201.9,126.5 202.9,126.0 203.9,125.6 204.9,125.1 205.9,124.6 206.8,124.1 207.8,123.6 208.8,123.2 209.8,122.7 210.8,122.2 211.7,121.7 212.7,121.3 213.7,120.8 214.7,120.3 215.7,119.9 216.7,119.4 217.6,118.9 218.6,118.5 219.6,118.0 220.6,117.6 221.6,117.1 222.5,116.7 223.5,116.2 224.5,115.7 225.5,115.3 226.5,114.8 227.5,114.4 228.4,113.9 229.4,113.5 230.4,113.0 231.4,112.6 232.4,112.1 233.3,111.7 234.3,111.3 235.3,110.8 236.3,110.4 237.3,109.9 238.3,109.5 239.2,109.1 240.2,108.6 241.2,108.2 242.2,107.8 243.2,107.3 244.1,106.9 245.1,106.5 246.1,106.0 247.1,105.6 248.1,105.2 249.1,104.7 250.0,104.3 251.0,103.9 252.0,103.5" fill="none" stroke="var(--dg-warm)" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="212.7" cy="121.1" r="3.4" fill="var(--dg-hot)"/>
+<text x="206.7" y="101.1" font-size="7.2" fill="var(--dg-hot)" font-weight="700" text-anchor="end">램 모드 M 4.5 · φ 0.5</text>
+<text x="206.7" y="112.1" font-size="7.0" fill="var(--ink-muted)" text-anchor="end">L 18H, 압력비 6.8</text>
+<circle cx="57.6" cy="232.3" r="2.6" fill="none" stroke="var(--dg-warm)" stroke-width="1.2"/>
+<text x="71.3" y="229.4" font-size="6.8" fill="var(--dg-warm)">압력비 3 → 2H</text>
+<text x="24" y="338" font-size="7.2" fill="var(--ink-muted)">50(r−1) + 170(r−1)² 에 비례 — 상승폭이 커질수록 길이가</text>
+<text x="24" y="350" font-size="7.2" fill="var(--ink-muted)">제곱으로 늘어, 압력비 7이면 격리부 20H가 필요하다.</text>
+<rect x="286" y="50" width="260" height="318" rx="7" fill="var(--dg-cool)" opacity="0.05"/>
+<rect x="286" y="50" width="260" height="318" rx="7" fill="none" stroke="var(--dg-cool)" stroke-width="1.0" opacity="0.55"/>
+<text x="298" y="67" font-size="9.6" fill="var(--dg-cool)" font-weight="700">② 열적 폐색 — 연료를 더 넣으면 마하 1로 모인다</text>
+<line x1="316" y1="286" x2="534" y2="286" stroke="var(--ink-muted)" stroke-width="1.0"/>
+<line x1="316" y1="286" x2="316" y2="92" stroke="var(--ink-muted)" stroke-width="1.0"/>
+<line x1="316.0" y1="286" x2="316.0" y2="290" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="316.0" y="300" font-size="6.8" fill="var(--ink-muted)" text-anchor="middle">0</text>
+<line x1="425.0" y1="286" x2="425.0" y2="290" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="425.0" y="300" font-size="6.8" fill="var(--ink-muted)" text-anchor="middle">0.5</text>
+<line x1="534.0" y1="286" x2="534.0" y2="290" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="534.0" y="300" font-size="6.8" fill="var(--ink-muted)" text-anchor="middle">1.0</text>
+<line x1="312" y1="248.7" x2="316" y2="248.7" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="309" y="251.1" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">0.5</text>
+<line x1="312" y1="211.4" x2="316" y2="211.4" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="309" y="213.8" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">1.0</text>
+<line x1="312" y1="174.1" x2="316" y2="174.1" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="309" y="176.5" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">1.5</text>
+<line x1="312" y1="136.8" x2="316" y2="136.8" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="309" y="139.2" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">2.0</text>
+<line x1="312" y1="99.5" x2="316" y2="99.5" stroke="var(--ink-muted)" stroke-width="0.8"/>
+<text x="309" y="101.9" font-size="6.8" fill="var(--ink-muted)" text-anchor="end">2.5</text>
+<text x="425" y="316" font-size="7.4" fill="var(--ink-muted)" text-anchor="middle">더한 열 / 폐색까지의 열</text>
+<text x="316" y="82" font-size="7.6" fill="var(--ink-muted)">마하수 M</text>
+<line x1="316" y1="211.4" x2="534" y2="211.4" stroke="var(--ink-muted)" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="319" y="207.4" font-size="6.8" fill="var(--ink-muted)">마하 1</text>
+<polyline points="316.0,99.5 318.2,101.0 320.4,102.6 322.5,104.1 324.7,105.6 326.9,107.1 329.1,108.6 331.3,110.0 333.4,111.4 335.6,112.8 337.8,114.2 340.0,115.5 342.2,116.8 344.3,118.1 346.5,119.4 348.7,120.7 350.9,122.0 353.1,123.2 355.2,124.5 357.4,125.7 359.6,126.9 361.8,128.1 364.0,129.2 366.1,130.4 368.3,131.5 370.5,132.6 372.7,133.8 374.9,134.9 377.0,136.0 379.2,137.0 381.4,138.1 383.6,139.2 385.8,140.2 387.9,141.3 390.1,142.3 392.3,143.3 394.5,144.3 396.7,145.3 398.8,146.3 401.0,147.3 403.2,148.3 405.4,149.3 407.6,150.2 409.7,151.2 411.9,152.1 414.1,153.1 416.3,154.0 418.5,154.9 420.6,155.9 422.8,156.8 425.0,157.7 427.2,158.6 429.4,159.5 431.5,160.4 433.7,161.3 435.9,162.2 438.1,163.1 440.3,163.9 442.4,164.8 444.6,165.7 446.8,166.6 449.0,167.4 451.2,168.3 453.3,169.2 455.5,170.0 457.7,170.9 459.9,171.7 462.1,172.6 464.2,173.5 466.4,174.3 468.6,175.2 470.8,176.0 473.0,176.9 475.1,177.8 477.3,178.6 479.5,179.5 481.7,180.4 483.9,181.3 486.0,182.1 488.2,183.0 490.4,183.9 492.6,184.8 494.8,185.7 496.9,186.6 499.1,187.6 501.3,188.5 503.5,189.5 505.7,190.4 507.8,191.4 510.0,192.5 512.2,193.5 514.4,194.6 516.6,195.7 518.7,196.9 520.9,198.1 523.1,199.4 525.3,200.8 527.5,202.3 529.6,204.1 531.8,206.3 534.0,211.4" fill="none" stroke="var(--dg-cool)" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="316.0,246.5 318.2,246.3 320.4,246.2 322.5,246.0 324.7,245.9 326.9,245.7 329.1,245.6 331.3,245.4 333.4,245.3 335.6,245.1 337.8,244.9 340.0,244.8 342.2,244.6 344.3,244.5 346.5,244.3 348.7,244.1 350.9,244.0 353.1,243.8 355.2,243.7 357.4,243.5 359.6,243.3 361.8,243.2 364.0,243.0 366.1,242.8 368.3,242.7 370.5,242.5 372.7,242.3 374.9,242.1 377.0,242.0 379.2,241.8 381.4,241.6 383.6,241.4 385.8,241.2 387.9,241.1 390.1,240.9 392.3,240.7 394.5,240.5 396.7,240.3 398.8,240.1 401.0,239.9 403.2,239.7 405.4,239.5 407.6,239.3 409.7,239.1 411.9,238.9 414.1,238.7 416.3,238.5 418.5,238.3 420.6,238.1 422.8,237.8 425.0,237.6 427.2,237.4 429.4,237.2 431.5,237.0 433.7,236.7 435.9,236.5 438.1,236.2 440.3,236.0 442.4,235.8 444.6,235.5 446.8,235.3 449.0,235.0 451.2,234.8 453.3,234.5 455.5,234.2 457.7,233.9 459.9,233.7 462.1,233.4 464.2,233.1 466.4,232.8 468.6,232.5 470.8,232.2 473.0,231.9 475.1,231.6 477.3,231.2 479.5,230.9 481.7,230.6 483.9,230.2 486.0,229.9 488.2,229.5 490.4,229.1 492.6,228.7 494.8,228.3 496.9,227.9 499.1,227.5 501.3,227.0 503.5,226.5 505.7,226.0 507.8,225.5 510.0,225.0 512.2,224.4 514.4,223.8 516.6,223.2 518.7,222.5 520.9,221.7 523.1,220.9 525.3,220.0 527.5,218.9 529.6,217.6 531.8,215.8 534.0,211.4" fill="none" stroke="var(--dg-hot)" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="534.0" cy="211.4" r="3.4" fill="var(--ink)"/>
+<text x="372.7" y="200.2" font-size="7.2" fill="var(--ink)" font-weight="700">열적 목 (M 1): 더는 못 넣는다</text>
+<text x="353.1" y="105.5" font-size="7.2" fill="var(--dg-cool)">스크램 가지 (M 2.5)</text>
+<text x="326.9" y="265.1" font-size="7.2" fill="var(--dg-hot)">램 가지 (M 0.53)</text>
+<text x="298" y="338" font-size="7.2" fill="var(--ink-muted)">면적이 넓어지는 발산 연소기는 아음속을 늦춰 폐색을</text>
+<text x="298" y="350" font-size="7.2" fill="var(--ink-muted)">미루고, 초음속을 더 가속해 초음속 연소를 살려 준다.</text>
+</svg>
+          <figcaption>그림 10-2. 왼쪽 — 월트럽–빌리그 상관식으로 그린 충격파열 압력비와 길이(높이 H 단위). 마하 2.5, Re_θ 10,545(마하 4.5), 운동량 두께 1 mm, 높이 0.04 m 조건이다. 압력비 3이면 2 H면 되지만 압력비 6.8이면 18 H, 20 H가 필요하다. 오른쪽 — 레일리 유동의 두 가지. 초음속에서 출발하는 스크램 가지는 열을 받으면 마하가 내려가고, 아음속에서 출발하는 램 가지는 열을 받으면 마하가 올라가며, 두 가지 모두 마하 1(열적 목)로 모인다. 연소기의 면적 발산은 이 한계를 바깥으로 밀어 준다.</figcaption>
+        </figure>
+
+        <p>두 번째 직관은 <strong>열적 폐색</strong>(thermal choking)이다. 관에 열을 더하면 등엔트로피가 아니라 레일리 유동(Rayleigh flow)을 따른다. 초음속 흐름에 열을 더하면 흐름은 느려져 마하 1로 다가가고, 아음속 흐름에 열을 더하면 빨라져 역시 마하 1로 다가간다. 두 길이 만나는 곳이 마하 1 — <strong>열적 목</strong>(thermal throat)이다. 그 이상 열을 넣으면 흐름은 그 자리를 넘지 못한다.</p>
+        <p>연소기의 발산은 이 한계를 양쪽에서 밀어 준다. 아음속 흐름은 발산에서 늦춰지므로 열이 더 들어가도 마하 1에 덜 닿고, 초음속 흐름은 발산에서 가속되므로 열에 버틸 폭이 넓어진다. 그래서 “열적 폐색을 미루는 장치”로서 발산 연소기가 DMRJ의 기본형이 된다.</p>
+        <p>이제 “연료를 더 넣으면 왜 언스타트로 치닫는가”가 한 줄로 이어진다. ① 연료를 늘리면 연소기가 더 많은 압력을 격리부에 밀어낸다. ② 그 압력을 견디려면 충격파열이 더 강해져야 한다(압력비 ↑, 그 뒤 마하 ↓). ③ 그러면 충격파열이 길어진다. ④ 길이가 격리부(0.85 m)를 넘는 순간, 충격파열이 흡입구 밖으로 밀려 나가 언스타트다.</p>
+
+        <h2>4. 실제 계산 결과 ① — 축방향 정압·마하수·온도</h2>
+        <p>대표 세 조건을 골랐다. <strong>램 모드</strong>(M 4.5, φ 0.50), <strong>천이 경계</strong>(M 5.5, φ 0.308 — 초음속 연소가 연소기 출구에서 딱 마하 1에 닿는 한계), <strong>스크램 모드</strong>(M 6.5, φ 0.25)다. 그림 10-3이 세 조건의 축방향 분포를 같은 유로 위에 겹쳐 그린 것이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/sup2-ch10-fig3-axial.png" width="1860" height="1890" loading="lazy" decoding="async" alt="대표 3조건(램 모드 M4.5 φ0.50, 천이 경계 M5.5 φ0.308, 스크램 모드 M6.5 φ0.25)의 축방향 정압·마하수·온도 분포 3단 그래프. 격리부 0~0.85 m, 연소기 0.85~1.45 m, 노즐 1.45~1.95 m 구간이 배경색으로 나뉘어 있고, 램 모드 곡선은 격리부 앞쪽 0.13 m에서 시작하는 충격파열로 압력이 35에서 242 kPa로 오르며 마하가 2.5에서 0.53으로 떨어지고, 연소기에서 마하가 1로 올라가며 정온도가 1108에서 2683 K로 오른다. 천이 경계는 초음속 그대로 연소기 출구에서 마하 1에 닿고, 스크램 모드는 연소기를 마하 1.38로 빠져나가 노즐에서 가속된다.">
+          <figcaption>그림 10-3. 대표 3조건의 축방향 분포 — (a) 정압(로그 눈금), (b) 마하수, (c) 온도(실선 정온도 T, 점선 전온도 T₀). 배경 띠는 유로 구간(격리부 0~0.85 m, 연소기 0.85~1.45 m, 노즐 1.45~1.95 m)이다. 램 모드는 격리부 앞쪽 0.13 m에서 충격파열이 시작되어 0.72 m에 걸쳐 압력을 6.8배로 올리고 마하를 0.53까지 떨어뜨린 뒤, 연소기에서 다시 마하 1에 이른다. 천이 경계는 초음속 그대로 연소기 출구에서 마하 1에 닿고, 스크램 모드는 마하 1.38로 연소기를 빠져나간다.</figcaption>
+        </figure>
+
+        <p>먼저 <strong>램 모드</strong>부터. 마하 4.5(고도 22.8 km)에서 격리부 입구는 압력 35.4 kPa, 온도 493 K, 전온도 1,108 K다. x 0.13 m에서 충격파열이 시작되어 0.72 m에 걸쳐 압력을 35.4에서 241.9 kPa로 올린다(압력비 6.83). 그 사이 마하는 2.5에서 0.534로 내려가고, 정온도는 그대로다.</p>
+        <p>연소기(0.85~1.45 m)에 들어간 아음속 흐름은 열을 받아 가속한다. 마하 0.534에서 출구의 1.000까지 — 정확히 연소기 출구에서 마하 1에 닿는다. 정온도는 1,108 K에서 2,683 K까지 오르고, 정압은 242에서 109 kPa로 내려간다. 노즐에서는 마하 1에서 출발해 면적비 3.6의 출구에서 마하 2.2가 된다.</p>
+        <p><strong>천이 경계</strong>(마하 5.5, φ 0.308)는 격리부를 초음속 그대로 지난다. 격리부 입구의 마하 2.5는 마찰로 1.84까지 내려가고, 연소기에서 열을 받으며 1.84 → 1.00으로 떨어진다. 초음속 연소가 버틸 수 있는 마지막 연료량이다. 여기서 φ를 0.01만 더 올리면 초음속 가지는 연소기 안에서 열적 폐색에 걸리고, 그 압력은 충격파열을 격리부로 밀어 넣는다.</p>
+        <p><strong>스크램 모드</strong>(마하 6.5, φ 0.25)는 연소기를 마하 1.38로 빠져나간다. 정온도는 2,119 K에서 2,906 K로 오르고, 노즐 출구에서 마하 2.0이 된다. 세 곡선을 나란히 보면, 램 모드의 충격파열이 “압력의 계단”이고 열적 목이 “마하 1의 목”이라는 말이 그림 그대로 읽힌다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-3. 대표 3조건 계산 결과 요약 (H₂, q 50 kPa, 1D 계산)</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">램 모드<br>M 4.5 · φ 0.50</th><th scope="col">천이 경계<br>M 5.5 · φ 0.308</th><th scope="col">스크램 모드<br>M 6.5 · φ 0.25</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">고도 · 격리부 입구 압력</th><td>22.8 km · 35.4 kPa</td><td>25.4 km · 55.1 kPa</td><td>27.6 km · 64.4 kPa</td></tr>
+              <tr><th scope="row">전온도 T₀</th><td>1,108 K</td><td>1,565 K</td><td>2,119 K</td></tr>
+              <tr><th scope="row">격리부 입구 마하</th><td>2.5</td><td>2.5</td><td>2.5</td></tr>
+              <tr><th scope="row">충격파열 압력비 · 길이</th><td>6.83 · 0.721 m (18.0 H)</td><td>없음 (초음속 유지)</td><td>없음 (초음속 유지)</td></tr>
+              <tr><th scope="row">연소기 입구 → 출구 마하</th><td>0.534 → 1.000 (열적 목)</td><td>1.838 → 1.000 (한계)</td><td>1.839 → 1.384</td></tr>
+              <tr><th scope="row">연소기 출구 전온도</th><td>2,683 K</td><td>2,536 K</td><td>2,906 K</td></tr>
+              <tr><th scope="row">노즐 출구 마하 (면적비 3.6)</th><td>2.20</td><td>2.20</td><td>2.03</td></tr>
+              <tr><th scope="row">완전팽창 이상 출구 속도</th><td>1,920 m/s</td><td>1,927 m/s</td><td>2,068 m/s</td></tr>
+              <tr><th scope="row">순추력 (흡입 공기 유량 기준)</th><td>391 N</td><td>249 N</td><td>103 N</td></tr>
+              <tr><th scope="row">비추력 (완전팽창 이상)</th><td>4,064 s</td><td>3,297 s</td><td>2,034 s</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>5. 실제 계산 결과 ② — 비행 마하수·당량비 모드 천이 지도</h2>
+        <p>이제 150개 점(마하 15개 × 당량비 10개)을 모두 계산해 “어디서 어느 모드인가”를 그린다. 그림 10-4가 그 지도다. 파란 띠가 순수 스크램, 주황 띠가 램 모드(열적 폐색), 붉은 띠가 언스타트 위험 구역이다.</p>
+        <p>두 경계 곡선이 이 지도의 뼈다. 아래쪽 <strong>천이 경계</strong>는 초음속 연소가 열적 폐색에 닿는 연료량 φ_scram,max다. 마하 4.0에서 0.180, 5.5에서 0.308, 6.5에서 0.417, 7.5에서 0.544로 커진다. 이유는 전온도다. 전온도가 마하의 제곱으로 커지면(915 → 2,770 K) 같은 열을 넣어도 전온도 상승의 비율이 작아져, 초음속 흐름이 마하 1까지 내려가는 데 더 많은 연료가 필요하다.</p>
+        <p>위쪽 <strong>언스타트 한계</strong>는 충격파열 길이가 격리부 0.85 m와 같아지는 연료량 φ_unstart다. 마하 4.0에서 0.476, 5.5에서 0.834, 6.5에서 1.081, 7.0에서 최대 1.156까지 오른 뒤 마하 7.5에서는 1.091로 조금 내려간다. 마지막 내리막은 고도 탓이다 — 마하 7.5의 고도 29.5 km에서는 공기가 얇아 운동량 두께 레이놀즈 수가 3,110까지 떨어지고, 상관식의 1/4제곱 항이 충격파열을 길게 만든다.</p>
+        <p>150점을 세어 보면 순수 스크램 44점, 램 모드 75점, 언스타트 31점이다. 언스타트 31점은 모두 마하 6.0 이하에 몰려 있다. 고속에서는 같은 연료량이 전온도에 비해 “옅어서” 좀처럼 언스타트로 가지 않는다는 뜻이다.</p>
+        <p>대표 3조건을 지도 위에 별·마름모·점으로 표시했다. 마하 4.5·φ 0.50은 램 모드 한가운데, 마하 5.5·φ 0.308은 천이 경계 위, 마하 6.5·φ 0.25는 순수 스크램 구역에 든다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/sup2-ch10-fig4-mode-map.png" width="1860" height="1320" loading="lazy" decoding="async" alt="비행 마하수 4.0~7.5와 수소 당량비 0~1.2 평면에 그린 DMRJ 모드 천이 지도. 아래 파란 구역은 순수 스크램 모드, 가운데 주황 구역은 램 모드(열적 폐색, 충격파열이 격리부 안에 있음), 위 붉은 구역은 언스타트 위험 구역이다. 아래 경계선은 φ_scram,max로 0.18에서 0.54로 오르고, 위 경계선은 언스타트 한계 L_ST = L_iso로 마하 4.0에서 0.48, 마하 7.0에서 1.16까지 오르다 마하 7.5에서 1.09로 내려간다. 램 모드 M4.5 φ0.50, 천이 경계 M5.5 φ0.308, 스크램 M6.5 φ0.25 세 점이 표시되어 있다.">
+          <figcaption>그림 10-4. 비행 마하수와 당량비로 본 DMRJ 모드 천이 지도(수소, 1D 계산, q 50 kPa). 아래 파란 구역이 순수 스크램(초음속 연소, 충격파열 없음), 가운데 주황 구역이 램 모드(충격파열이 격리부 안에 있고 연소기 출구에 열적 목), 위 붉은 구역이 언스타트 위험(충격파열이 격리부 밖으로)이다. 세 표시점은 대표 3조건 — ★ 램 모드 M 4.5·φ 0.50, ◆ 천이 경계 M 5.5·φ 0.308, ● 스크램 M 6.5·φ 0.25. 마하가 높을수록 스크램으로 버틸 수 있는 연료량(φ_scram,max)이 커진다.</figcaption>
+        </figure>
+
+        <p>성능은 어떨까. 그림 10-5가 당량비 0.30과 0.50 두 줄로 비행 마하수에 따른 비추력과 순추력을 그렸다. 점은 완전팽창 이상값이고, 노즐·외부 항력 손실을 뺀 값이라 실제보다 높다.</p>
+        <p>비추력은 1,000~4,200초 범위다. 가장 높은 곳은 마하 4.0·φ 0.20의 4,185초 — 연료를 적게 넣고 아음속 램 모드로 태울 때다. 마하가 높아질수록 비추력은 내려간다(마하 7.5·φ 0.50에서 1,901초). 반대로 <strong>순추력은 연료를 더 넣을수록 커져</strong> 마하 5.5·φ 0.80에서 740 N, 마하 6.25·φ 1.00에서 878 N에 이른다.</p>
+        <p>그림에서 점이 하나 빠진 자리가 있다. φ 0.50은 마하 4.0에서 언스타트다(언스타트 조건은 점으로 그리지 않았다). 또 마하 7.0 이상의 아주 낮은 당량비(φ 0.1)에서는 비추력이 음수로 나온다 — 흡입구 전압력 손실을 이길 만큼 열이 크지 않아 순추력이 생기지 않는다는 뜻이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/sup2-ch10-fig5-performance.png" width="1890" height="840" loading="lazy" decoding="async" alt="당량비 0.30과 0.50 두 경우의 비행 마하수에 따른 비추력(왼쪽)과 순추력(오른쪽) 그래프. 비추력은 마하 4 부근의 4000초 안팎에서 마하 7.5의 1000~1900초로 내려가고, 순추력은 마하 5.5~6.5에서 400~500 N(φ0.5)으로 최대에 이른다. 점은 램 모드, 빈 삼각은 스크램 모드를 뜻한다.">
+          <figcaption>그림 10-5. 비행 마하수에 따른 비추력(왼쪽)과 순추력(오른쪽) — 당량비 φ 0.30과 0.50. 둘 다 완전팽창 이상값(노즐·외부 항력 제외)이다. 속이 찬 점은 램 모드(열적 폐색), 빈 삼각은 스크램 모드다. 언스타트 조건은 점으로 그리지 않았다. 마하가 높아질수록 비추력은 내려가고, 연료를 더 넣을수록 추력은 커진다.</figcaption>
+        </figure>
+
+        <h2>6. 3D CFD로 넘어갈 때의 실전 체크리스트</h2>
+        <p>1D로 경계를 그렸으니 이제 3D로 간다. 이 장의 계산값을 출발점으로 삼아, 실무에서 자주 걸리는 순서대로 점검 항목을 정리했다(표 10-4).</p>
+        <p><strong>① 형상 단순화.</strong> 처음부터 3D 전체를 잡지 않는다. 폭 방향으로 균일한 2D 단면부터 계산한다. 캐비티 화염 고정기는 2D로도 충분히 재현되고, 연료 분사공들은 1D에서 가져온 질량유량 경계로 바꿔 넣는다.</p>
+        <p><strong>② 격자와 y+.</strong> 난류 모델 k-ω SST(전단응력 수송, Shear Stress Transport)를 쓰면 벽면 첫 칸의 무차원 거리(y+)를 1 이하로 두는 저레이놀즈 격자가 기본이다. 격리부에는 단면 방향으로 100칸 이상, 충격파열과 열적 목이 설 자리에 격자를 몰아넣는다. 격자 성장률은 1.2 이하로. 세 단계의 격자로 격자 수렴 지수(GCI, Grid Convergence Index)를 재서 2% 안에 들면 그때 결과를 믿는다.</p>
+        <p><strong>③ 난류·연소 모델.</strong> 압축성 보정을 켠 k-ω SST 또는 SA(스팔라트–올마라스)를 쓴다. 연소는 와소산 개념(EDC, Eddy Dissipation Concept)이나 화염편 생성 매니폴드(FGM, Flamelet Generated Manifold), 또는 수소 축약 메커니즘을 넣은 유한속도 반응으로 푼다. 난류 운동에너지(TKE, Turbulent Kinetic Energy) 수송이 비정상인지 정상인지에 따라 시간 전진(URANS·LES)을 고를지 정한다.</p>
+        <p><strong>④ 경계조건.</strong> 격리부 입구에 1D에서 구한 상태를 그대로 앉힌다 — 마하 2.5, 정압·정온도(예: 마하 4.5 램이면 35.4 kPa·493 K). 실제 3D라면 흡입구 램프·카울을 포함해 자유류에서 시작한다. 벽은 등온(800~1,200 K) 또는 단열, 출구는 배압을 바꿔 가며 스윕한다.</p>
+        <p><strong>⑤ 1D와 계측으로 검증.</strong> 3D 결과의 벽면 압력 분포를 1D의 충격파열 시작점(이 예제에서 x 0.13 m)과 압력비(6.83)에 겹쳐 본다. 열적 목의 위치(연소기 출구)와 마하 1 등치선이 맞는지 확인한다. 그리고 <strong>14편 슐리렌</strong>(BOS, Background Oriented Schlieren, 배경 지향 슐리렌)으로 밀도 구배 — 충격파열의 지그재그와 화염 형상 — 을, <strong>15편 TDLAS</strong>(Tunable Diode Laser Absorption Spectroscopy, 파장 가변 다이오드 레이저 흡수 분광)로 연소기 안의 온도·H₂O 농도·속도를 견준다. 8장의 V&amp;V(검증·확인) 질문이 여기서 다시 나온다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-4. 1D 결과를 3D CFD로 넘길 때의 실전 체크리스트</caption>
+            <thead><tr><th scope="col">점검 항목</th><th scope="col">1D 결과값 (대표 조건)</th><th scope="col">3D에서 확인할 것</th><th scope="col">합격 기준 예</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">격리부 충격파열</th><td>압력비 6.83, 길이 0.72 m(18 H), 시작 x 0.13 m</td><td>벽면 정압 상승 시작점과 압력비, 충격파열 구조</td><td>시작점 ±1 H, 압력비 ±10 %</td></tr>
+              <tr><th scope="row">연소기 입구 마하</th><td>0.534 (램) / 1.84 (스크램)</td><td>중심선·단면 평균 마하</td><td>±5 %</td></tr>
+              <tr><th scope="row">열적 목 위치</th><td>연소기 출구 (x 1.45 m)</td><td>마하 1 등치선 위치, 벽면 압력 최소점</td><td>±0.05 m</td></tr>
+              <tr><th scope="row">연소기 출구 전온도</th><td>2,536~2,906 K</td><td>단면 평균 전온도, 벽면 열유속</td><td>±10 % (해리 포함 모델 기준)</td></tr>
+              <tr><th scope="row">격자 설정</th><td>—</td><td>y+ 1 이하, 격리부 단면 100칸 이상, 성장률 1.2 이하</td><td>GCI 2 % 이하</td></tr>
+              <tr><th scope="row">추력·비추력</th><td>391 N · 4,064 s (완전팽창 이상)</td><td>노즐 추력 적분 + 외부 항력</td><td>경향·순위 일치, 절댓값은 손실 반영 후 비교</td></tr>
+              <tr><th scope="row">계측 대조</th><td>벽면 압력·마하·온도 분포</td><td>14편 슐리렌(밀도 구배), 15편 TDLAS(T·H₂O·속도)</td><td>충격파열 위치·화염 형상 일치</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/sup2-ch10-photo2-cde-8ft-htt.jpg" width="820" height="1009" loading="lazy" decoding="async" alt="NASA 랭글리 8피트 고온 풍동 시험부에 설치된 대형 스크램제트 시험 엔진(Concept Demonstration Engine) 사진. 구리빛 금속 엔진이 길게 놓여 있고 옆에 흰 셔츠를 입은 연구자가 서서 엔진을 살피고 있다. 아래에 NASA 로고와 촬영 정보 띠가 붙어 있다.">
+          <figcaption>
+            그림 10-6. NASA 랭글리 연구센터의 8피트 고온 풍동(8-Ft HTT)에 설치된 대형 스크램제트 — 개념 시범 엔진(Concept Demonstration Engine). 1994년 7월 15일 촬영(EL-1996-00096). 1D로 예측한 충격파열·열적 목을 실제로 확인하는 곳이 이런 지상 시험 설비다.
+            <span class="credit">사진: NASA Langley Research Center, <a href="https://commons.wikimedia.org/wiki/File:Large_Scale_Scramjet_in_8_Foot_High_Temperature_Tunnel_DVIDS698139.jpg" rel="noopener">Wikimedia Commons</a>, 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/sup2-ch10-photo1-x51-sjx61.jpg" width="760" height="1135" loading="lazy" decoding="async" alt="NASA 랭글리 연구센터의 지상 시험 설비 안에 비스듬히 놓인 X-51A의 스크램제트 엔진(SJX61-2) 사진. 엔진 위쪽으로 푸른 빛이 번지고 뒤쪽에 커다란 원형 덕트 입구가 보인다.">
+          <figcaption>
+            그림 10-7. NASA 랭글리 연구센터에서 마하 5 비행 조건을 모사한 지상 시험을 마친 X-51A의 스크램제트 엔진 SJX61-2. X-51A는 실전용 항공유(JP-7)로 마하 5.1을 210초간 날았다(5편 9장).
+            <span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:X-51A_Makes_Longest_Scramjet_Flight.jpg" rel="noopener">Wikimedia Commons</a>(NASA Image of the Day), 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/sup2-ch10-photo3-hre-htf.jpg" width="1024" height="724" loading="lazy" decoding="async" alt="1973년 NASA 플럼브룩 극초음속 터널 시설 시험부에 매달린 축대칭 극초음속 연구용 엔진(Hypersonic Research Engine) 사진. 뾰족한 중심체가 달린 은빛 원통형 엔진 아래로 노란 안전모를 쓴 두 연구자가 서서 엔진을 올려다보고 있다.">
+          <figcaption>
+            그림 10-8. 1973년 NASA 플럼브룩 극초음속 터널 시설(Hypersonic Tunnel Facility) 시험부에 설치된 극초음속 연구용 엔진(HRE, Hypersonic Research Engine) — 축대칭 램제트·스크램제트 시험기(grc-1973-c-02625-2). 1D 해석이 말하는 유로의 뼈대는 반세기 전 이 엔진에서도 그대로다.
+            <span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:Hypersonic_Research_Engine_in_the_Hypersonic_Tunnel_Facility_(grc-1973-c-02625-2).jpg" rel="noopener">Wikimedia Commons</a>, 퍼블릭 도메인</span>
+          </figcaption>
+        </figure>
+
+        <h2>7. 다운로드 — 계산 스크립트와 결과 CSV</h2>
+        <p>이 장의 모든 숫자와 그림은 아래 세 파일에서 나왔다. 스크립트는 표준 라이브러리만 쓰므로 받아서 <code>python3 dmrj_1d_model.py</code> 한 줄이면 두 CSV를 다시 만들고 요약표를 출력한다(약 40초). 숫자를 바꿔 보는 일은 파일 맨 위 “1. 상수와 형상” 절에서 하면 된다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">dmrj_1d_model.py — 준1차원 해석 코드 전체</span>
+            <span class="dl-card__d">연속·운동량·에너지 지배방정식(RK4), 월트럽–빌리그 충격파열 상관식, 열적 폐색 판정, 램↔스크램 모드 분류, 완전팽창 이상 추력까지 주석과 함께. 머리말 docstring에 방정식과 단위를 모두 적었다.</span>
+            <span class="dl-card__meta">dmrj_1d_model.py · 34,258 B<br>sha256 15437b59…bf59c</span>
+            <a class="dl-btn" href="assets/downloads/dmrj_1d_model.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">마하 · 당량비 스윕</span>
+            <span class="dl-card__t">dmrj_1d_results_mach_sweep.csv — 150행</span>
+            <span class="dl-card__d">M∞ 4.0~7.5(0.25 간격) × φ 0.1~1.0. 입구 정온·전온·정압, 충격파열 압력비·길이, 연소기 입출구 마하, 열적 폐색, 모드, 이상 추력·비추력.</span>
+            <span class="dl-card__meta">dmrj_1d_results_mach_sweep.csv · 32,242 B<br>sha256 79e97829…545d</span>
+            <a class="dl-btn" href="assets/downloads/dmrj_1d_results_mach_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">대표 3조건 축방향 분포</span>
+            <span class="dl-card__t">dmrj_1d_axial_profile.csv — 2,287행</span>
+            <span class="dl-card__d">램(M 4.5, φ 0.50)·천이 경계(M 5.5, φ 0.308)·스크램(M 6.5, φ 0.25)의 x별 마하·정압·정온도·전온도·속도·면적비. 충격파열 구간은 상관식으로 펼쳐 담았다.</span>
+            <span class="dl-card__meta">dmrj_1d_axial_profile.csv · 190,191 B<br>sha256 90b604a8…10aa</span>
+            <a class="dl-btn" href="assets/downloads/dmrj_1d_axial_profile.csv" download>분포 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">같은 폴더의 <a href="assets/downloads/dmrj_1d_model.py">원본 스크립트</a>를 텍스트 편집기로 열면 머리말에 지배방정식·충격파열 상관식·가정과 한계가 모두 적혀 있다. 실행: <code>python3 dmrj_1d_model.py</code> (CSV 두 개를 다시 쓰고 경계 표를 출력).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-5. 스윕 CSV 주요 열과 뜻 (열 이름에 단위를 붙임)</caption>
+            <thead><tr><th scope="col">열 이름</th><th scope="col">뜻</th><th scope="col">예 (M 4.5, φ 0.50)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>flight_mach</code> · <code>altitude_km</code></th><td>비행 마하, 표준대기 고도</td><td>4.5 · 22.81</td></tr>
+              <tr><th scope="row"><code>T0_inflow_K</code> · <code>p0_inflow_kPa</code></th><td>자유류 전온도, 전압력</td><td>1,108.3 K · 1,020.9 kPa</td></tr>
+              <tr><th scope="row"><code>inlet_recovery</code></th><td>흡입구 전압력 회복률 π_d</td><td>0.593</td></tr>
+              <tr><th scope="row"><code>p_isolator_in_kPa</code> · <code>T_isolator_in_K</code></th><td>격리부 입구 정압·정온도 (마하 2.5)</td><td>35.43 kPa · 492.6 K</td></tr>
+              <tr><th scope="row"><code>regime</code></th><td>모드 — scram / ram / unstart</td><td>ram</td></tr>
+              <tr><th scope="row"><code>shock_train_ratio</code> · <code>shock_train_M3</code></th><td>충격파열 정압상승비, 출구 마하</td><td>6.83 · 0.534</td></tr>
+              <tr><th scope="row"><code>shock_train_length_m</code> · <code>…_over_H</code></th><td>충격파열 길이 [m], 높이의 배수</td><td>0.721 m · 18.0 H</td></tr>
+              <tr><th scope="row"><code>M_combustor_in</code> · <code>M_combustor_out</code></th><td>연소기 입구·출구 마하</td><td>0.534 · 1.000</td></tr>
+              <tr><th scope="row"><code>thermal_choke</code> · <code>choke_x_m</code></th><td>열적 폐색 여부, 위치</td><td>yes (combustor exit) · 1.45 m</td></tr>
+              <tr><th scope="row"><code>M_exit_ideal</code> · <code>u_exit_ideal_m_s</code></th><td>완전팽창 이상 출구 마하·속도</td><td>3.29 · 1,920 m/s</td></tr>
+              <tr><th scope="row"><code>thrust_N</code> · <code>Isp_s</code></th><td>순추력 [N], 비추력 [s]</td><td>390.6 N · 4,064 s</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>8. 정리 — 1D가 말해 주는 것</h2>
+        <p>이 장의 계산을 다섯 문장으로 줄이면 이렇다. <strong>첫째</strong>, 이중모드 램제트는 하나의 발산 연소기로 아음속 램 모드와 초음속 스크램 모드를 겸하며, 어느 쪽으로 갈지는 연료량과 비행 속도가 정한다. <strong>둘째</strong>, 램 모드에서는 격리부의 충격파열이 배압을 견디고 연소기 출구에 열적 목이 생긴다. <strong>셋째</strong>, 연료를 더 넣으면 충격파열이 길어져 격리부를 다 채우면 언스타트다 — 마하 4.0에서 φ 0.48, 5.5에서 0.83, 6.5에서 1.08이 그 한계다. <strong>넷째</strong>, 초음속 연소가 버틸 수 있는 연료량은 마하가 높을수록 커져 0.18(마하 4.0)에서 0.54(마하 7.5)까지 오른다. <strong>다섯째</strong>, 비추력은 저마하·저연료에서 높고(최대 4,185초), 순추력은 중간 마하·고연료에서 가장 크다(최대 878 N).</p>
+        <p>이 숫자들은 1D 지도다. 3D CFD와 슐리렌·TDLAS가 그 지도 위에 실제의 뒤틀림을 그려 넣는다. 8장에서 세운 세 기둥 — 격자, 지배방정식, 수치기법 — 과 9장의 역사가, 여기서는 “연료를 한 숟갈 더 넣으면 엔진이 어떻게 되는가”라는 현장의 질문으로 만난다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기 — 스크립트 한 줄로 세 가지 실험</strong>
+          ① <code>dmrj_1d_model.py</code>를 내려받아 <code>python3 dmrj_1d_model.py</code>로 실행하고, 화면에 찍히는 경계 표(φ_scram,max·φ_unstart)를 이 장의 그림 10-4와 비교해 보기. ② 맨 위 <code>Q_FLIGHT</code>를 50 kPa에서 30 kPa나 80 kPa로 바꿔 다시 돌려 보기 — 고도와 격리부 입구 압력이 어떻게 변하는지, 경계 곡선이 얼마나 움직이는지 관찰하기. ③ <code>AR</code>(연소기 면적비)을 1.8에서 2.4로 바꾸면 천이 경계가 어떻게 움직일까 — 초음속 연소 쪽은 쉬워지고 아음속 연소 쪽은 어려워질 것이다. ④ <code>dmrj_1d_axial_profile.csv</code>를 Excel에서 열어 램 모드의 p(x)로 충격파열 압력비와 길이를 직접 읽어 보고, 그림 10-2 왼쪽의 곡선 위에 그 점을 찍어 보기. ⑤ 격리부 입구의 상태(M 2.5, 정압, 정온도)를 3D CFD 입구 경계조건에 그대로 넣어, 벽면 압력 분포가 1D의 충격파열 시작점과 만나는지 확인하기.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://doi.org/10.2514/3.50600" rel="noopener">P. J. Waltrup, F. S. Billig, “Structure of Shock Waves in Cylindrical Ducts,” <em>AIAA Journal</em> 11(10), 1973</a> · <a href="https://doi.org/10.2514/3.11531" rel="noopener">F. S. Billig, “Research on Supersonic Combustion,” <em>Journal of Propulsion and Power</em> 9(4), 1993</a> · <a href="https://doi.org/10.2514/1.B34496" rel="noopener">S. M. Torrez, D. J. Dalle, J. F. Driscoll, “New Method for Computing Performance of Choked Reacting Flows and Ram-to-Scram Transition,” <em>J. Propulsion and Power</em>, 2013</a> · <a href="https://arxiv.org/abs/2407.16287" rel="noopener">N. Ananthkrishnan, K. Sreesankar, “Zero-dimensional Analysis of Thermal Choking in Arbitrary Duct with Application to Dual-mode Ramjet Combustor,” arXiv:2407.16287, 2024</a> · <a href="https://arc.aiaa.org/doi/book/10.2514/4.862465" rel="noopener">W. H. Heiser, D. T. Pratt, <em>Hypersonic Airbreathing Propulsion</em>, AIAA, 1994</a> · <a href="https://sup2-ch08.html">4편 8장. 컴퓨터 안의 풍동 — CFD와 세 가지 검증 문제</a> · <a href="p4-ch09.html">5편 9장. 터빈 없이 마하를 삼키다 — 램제트·스크램제트와 초음속 흡입구</a> · <a href="p14-ch07.html">14편 7장. 실제 적용 사례와 정량 슐리렌</a> · <a href="p15-ch07.html">15편 7장. 실제 응용과 15편 완결</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="sup2-ch09.html">
+          <span class="k">이전 글</span>
+          <span class="t">4편 · 9장. 손계산 홀에서 GPU까지 — CFD의 역사와 결정적 변곡점</span>
+        </a>
+        <a class="next" href="p4-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">5편 프롤로그. 프로펠러에서 스크램제트까지 — 추진기관이라는 한 줄기 실</span>
+        </a>
+      </nav>
+</article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
