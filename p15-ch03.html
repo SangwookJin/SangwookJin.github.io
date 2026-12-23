@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15편 3장. 직접 흡수(DAS) vs 파장 변조(WMS) — 1f·2f와 노이즈 싸움 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="직접 흡수 분광(DAS)의 베이스라인·면적·교정 없는 측정과 한계, 파장 변조 분광(WMS)의 3단 원리(느린 램프+빠른 사인파, 락인 앰프, 1f·2f 고조파), 2f/1f 정규화가 레이저 세기 표류·창문 그을음·빔 스티어링을 지우는 이유, 변조 지수 2.2의 정점, 스캔 WMS와 고정 파장 WMS까지.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p15-ch03.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="15편 3장. 직접 흡수(DAS) vs 파장 변조(WMS) — 1f·2f">
+<meta property="og:description" content="베이스라인을 그리는 DAS, 변조 주파수의 배음만 꺼내는 WMS — 락인 앰프와 2f/1f 정규화, 변조 지수 2.2.">
+<meta property="og:url" content="https://sangwookjin.github.io/p15-ch03.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p15-ch03-fig2-wms-three-stage.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="15편 · TDLAS — 레이저 파장으로 온도·농도·속도를 읽는 기술">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "15편 3장. 직접 흡수(DAS) vs 파장 변조(WMS) — 1f·2f",
+  "description": "베이스라인을 그리는 DAS, 변조 주파수의 배음만 꺼내는 WMS — 락인 앰프와 2f/1f 정규화, 변조 지수 2.2.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p15-ch03.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p15-ch03.html",
+  "image": "https://sangwookjin.github.io/assets/img/p15-ch03-fig2-wms-three-stage.png",
+  "articleSection": "15편 · TDLAS — 레이저 파장으로 온도·농도·속도를 읽는 기술",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p15-outline">15편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">15편 · TDLAS — 레이저 파장으로 온도·농도·속도를 읽는 기술 · 3장</p>
+        <span class="chip">15편 · 3장</span>
+        <h1>직접 흡수(DAS) vs 파장 변조(WMS) — 1f·2f와 노이즈 싸움</h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 14분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">연소실에서 1%의 흡수를 재려면 레이저 세기 표류, 창문 그을음, 화염이 내는 빛, 진동까지 싸워야 한다. 직접 흡수(DAS — Direct Absorption Spectroscopy, 직접 흡수 분광)는 정직하게 기준선을 그리고 면적을 잰다. 파장 변조(WMS — Wavelength Modulation Spectroscopy, 파장 변조 분광)는 흡수선 위를 빠른 사인파로 흔들어, 락인 앰프로 변조 주파수의 배음(1f·2f)만 꺼낸다. 두 방법의 원리와 한계를 나란히 놓는다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 두 가지 무기 — 보이는 그대로 vs 골라서 꺼내기</h2>
+        <p>TDLAS의 목표는 ‘투과한 빛의 세기 변화에서 흡수선을 얻는 것’이다. 방법은 크게 둘로 나뉜다. 레이저 파장을 흡수선 위로 천천히 한 번 훑어 투과 세기를 그대로 기록하는 <strong>DAS</strong>(Direct Absorption Spectroscopy — 직접 흡수 분광: Direct 직접, Absorption 흡수, Spectroscopy 분광), 그리고 파장을 빠른 사인파로 흔들면서 그 변조 주파수의 배음 성분만 꺼내는 <strong>WMS</strong>(Wavelength Modulation Spectroscopy — 파장 변조 분광: Wavelength 파장, Modulation 변조)다.</p>
+        <p>DAS는 ‘정직한 기준’이다. 골의 모양과 면적이 그대로 눈에 보여 원리를 이해하기 쉽고, 기준선만 깨끗하면 교정 표준가스 없이도 분자 수를 읽는다. WMS는 ‘골라 꺼내는 무기’다. 기준선을 아예 쓰지 않고, 변조 주파수에서만 신호를 읽어 느린 표류와 잡음을 피한다. 대신 신호의 절대 크기가 레이저 세기와 검출기 이득에 좌우되어, 비율을 쓰는 정규화가 필요하다.</p>
+        <p>이 장의 결론을 미리 말하면 이렇다. 깨끗한 실험실·고속 스캔에는 DAS가, 그을음·진동·약한 흡수의 현장에는 WMS가 어울린다. 그리고 WMS의 완성형은 2f를 1f로 나눈 <strong>2f/1f</strong>다.</p>
+
+        <h2>2. 직접 흡수 분광(DAS) — 베이스라인에서 면적까지</h2>
+        <p>DAS의 절차는 네 단계다. ① 레이저 전류를 톱니파로 흔들어 파장이 흡수선을 지나가게 한다. ② 검출 신호에서 흡수선을 벗어난 구간을 이어 <strong>베이스라인</strong>(I₀ — 흡수 없는 상태의 세기)을 그린다. ③ 측정 신호를 베이스라인으로 나누어 <strong>흡광도</strong>로 바꾼다. ④ 흡수선 아래 넓이를 적분한다(적분 흡광도).</p>
+        <p>이 넓이는 ‘선 세기 × 분자 수 밀도 × 경로 길이’에 비례한다(1장 4절). 선 세기 S(T)는 분자 종류와 온도만 알면 HITRAN(고분해 분자 분광 데이터베이스) 같은 분광 데이터베이스에서 계산되므로, 표준가스로 감도를 맞추지 않아도 된다. 이것을 <strong>교정 없음(calibration-free)</strong>이라 부른다. NDIR(비분산 적외선) 가스 센서가 표준가스로 매번 영점·스팬을 맞추는 것과 대비된다.</p>
+        <p>한 번의 스캔은 1~10 kHz, 즉 100 µs~1 ms면 끝난다. 화염은 100 Hz~수 kHz로 일렁이므로, 스캔이 빠르면 순간순간의 온도·농도를 잡을 수 있다. 스캔 여러 장을 겹쳐 평균하면 잡음이 줄어든다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch03-fig1-das-workflow.png" width="1600" height="840" loading="lazy" decoding="async" alt="직접 흡수 분광(DAS) 흐름 도해. 왼쪽 위에는 완만히 기울다 흡수 골이 하나 파인 투과 세기 곡선과 점선 베이스라인 I0, 아래에는 골을 뒤집어 봉우리로 만든 흡광도 곡선에 빗금 친 면적이 있다. 오른쪽 위에는 적분 흡광도가 선 세기·분자 수 밀도·경로 길이의 곱이라고 적힌 상자와 세 요인 카드, 아래에는 DAS의 약점 상자가 있다.">
+          <figcaption>그림 3-1. 직접 흡수 분광(DAS) — 흡수선 하나가 만든 골(위)을 베이스라인 I₀로 나누어 봉우리(아래)로 뒤집고, 빗금 친 면적을 적분한다. 면적은 선 세기 S(T)·분자 수 밀도 N·경로 길이 L의 곱이다.</figcaption>
+        </figure>
+
+        <h2>3. DAS의 약점 — 기준선이 흔들리면 면적도 흔들린다</h2>
+        <p>첫째, <strong>베이스라인을 찾기가 어렵다</strong>. 흡수선 양옆에 흡수가 없는 깨끗한 구간이 있어야 I₀를 그린다. 그런데 빔이 진동하며 검출기 위를 살짝 흔들리면(빔 스티어링) 세기가 툭툭 바뀌고, 창문이 그을음으로 더러워지면 투과율이 서서히 내려간다. 평행 창문의 앞뒤 면 반사가 만드는 에탈론 무늬(별책 1 4장 5절)는 매끈한 물결을 기준선에 얹는다. 화염이 스스로 내는 빛도 바탕을 밀어 올린다.</p>
+        <p>둘째, <strong>약한 흡수는 잡음에 묻힌다</strong>. 1% 이하의 골은 레이저의 1/f 잡음(낮은 주파수에서 큰 세기 흔들림)과 검출기 잡음에 파묻힌다. 스캔을 아무리 빠르게 해도, 한 스펙트럼 안의 골 깊이가 잡음 폭보다 작으면 못 본다.</p>
+        <p>셋째, <strong>광학적으로 두꺼우면 면적이 포화된다</strong>(1장 5절). 고압·긴 경로·강한 선에서 골이 바닥에 붙으면, 면적이 분자 수에 비례하지 않는다. 고압 연소실에서는 약한 선을 고르거나 아주 짧은 경로를 써야 한다.</p>
+        <p>이 약점을 정면으로 다루는 방법이 WMS다. “베이스라인을 잘 그리는 일”을 포기하고, “베이스라인이 거의 0인 주파수에서 신호를 꺼내는” 쪽으로 발상을 바꾼다.</p>
+
+        <h2>4. 파장 변조 분광(WMS) — 락인 앰프와 고조파</h2>
+        <p>WMS의 입력 파장은 두 겹이다. 느린 톱니파로 ‘어느 선’을 고르고, 그 위에 빠른 사인파(주파수 f, 보통 5~50 kHz)를 얹어 파장을 흡수선 위에서 ±δ만큼 빠르게 왕복시킨다. 변조 진폭 δ는 흡수선 반값 폭의 1~2배, 보통 0.02~0.06 cm⁻¹다.</p>
+        <p>흡수선은 종 모양으로 비선형이다. 사인파가 그 곡선을 오가며 통과하면, 흡수 정도가 사인파와 똑같이 변하지 않는다. 곡선의 굽음 때문에 검출 신호에는 f의 1배(1f), 2배(2f), 3배(3f) 성분이 함께 생긴다. 1f는 선 중심에서 0을 지나는 S자(분산형), 2f는 선 중심에서 최대인 봉우리 모양이다.</p>
+        <p>여기서 <strong>락인 앰프</strong>(lock-in amplifier — 동기 검출 증폭기: 신호를 기준 사인파와 곱해 저역 통과시키는 장치)가 등장한다. 검출 신호에 기준 사인파(f 또는 2f)를 곱하면, 같은 주파수 성분은 직류(DC)로 내려앉고 다른 주파수 성분은 빠르게 진동해 저역 통과 필터에 걸러진다. 결과는 2f 봉우리의 높이(봉투)다.</p>
+        <p>이 ‘주파수 골라내기’가 잡음을 이기는 까닭은 <strong>등가 잡음 대역폭</strong>이 좁아지기 때문이다. f를 10 kHz로 변조하고 대역폭 10 Hz로 검출하면, 잡음이 퍼진 10 kHz 폭 가운데 10 Hz만 통과한다. 느린 표류, 1/f 잡음, 화염 빛(광대역), 빔 스티어링의 흔들림은 대부분 f와 무관한 낮은 주파수라 걸러진다.</p>
+        <p>2f 봉우리의 높이는 작은 흡수에서 흡광도에 비례한다. 신호 모양은 흡수선 모양의 2차 도함수와 닮았고, 선 중심에서 최대다. 그래서 2f/1f의 봉우리 높이를 읽으면 흡광도가 된다 — 다음 절의 이야기다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch03-fig2-wms-three-stage.png" width="1600" height="1000" loading="lazy" decoding="async" alt="파장 변조 분광 3단 도해. 왼쪽 위는 느린 램프 위에 빠른 사인파가 얹힌 입력 파장과 확대 그림, 오른쪽 위는 흡수선 위를 사인파가 왕복하는 그림, 아래 왼쪽은 선 중심에서 0을 지나는 1f 신호와 선 중심에서 최대인 2f 신호, 아래 오른쪽은 검출 신호에 기준 사인파를 곱해 저역 통과시키는 락인 앰프 흐름도와 숫자 감각이 있다.">
+          <figcaption>그림 3-2. 파장 변조 분광(WMS) 3단 — ① 느린 램프 위에 빠른 사인파(f)를 얹고, ② 흡수선 위를 사인파가 오가게 하면, ③ 1f(분산형)와 2f(선 중심에서 최대) 고조파가 생긴다. 락인 앰프로 f·2f만 DC로 꺼내면 느린 잡음은 걸러진다.</figcaption>
+        </figure>
+
+        <h2>5. WMS-2f/1f 정규화 — 흔들림이 양쪽에 똑같이 실린다</h2>
+        <p>WMS의 약점은 2f 봉우리의 절대 크기가 흡광도만의 함수가 아니라는 점이다. 레이저 세기가 20% 오르면 2f도 20% 커진다. 창문에 그을음이 앉아 투과율이 30% 떨어지면 2f도 30% 작아진다. 빔이 흔들려 검출기에 드는 빛이 바뀌어도 2f가 따라 흔들린다.</p>
+        <p>그런데 1f 신호도 같은 흔들림에 똑같은 배율로 반응한다. 1f는 흡수선과 무관하게 ‘레이저 세기의 변조(RAM)’가 만드는 성분이 크고, 레이저 세기·검출기 이득·창문 투과율이 모두 1f에 곱해지기 때문이다. 2f 역시 그 배율과 흡광도의 곱이다. 그래서 <strong>2f를 1f로 나누면</strong> 배율이 약분되고, 흡광도만 남는다.</p>
+        <p>이것이 <strong>2f/1f 정규화</strong>이고, 이를 이론 선 모양과 맞추어 절대 흡광도를 읽는 방법이 <strong>교정 없는 WMS-2f/1f</strong>(Rieker 등, 2009)다. 레이저 세기 표류, 창문 오염·그을음, 빔 스티어링, 검출기 이득 변화가 한꺼번에 사라진다. 그을음·진동이 심한 스크램제트 연소실과 충격파관에서 2f/1f가 표준이 된 이유다.</p>
+        <p>한계도 분명하다. 흡수가 아주 강하면(광학 깊이 0.1을 넘으면) 2f 모양이 찌그러지고 1f에 흡수 성분이 섞여 정규화가 어긋난다. 그때는 약한 선이나 짧은 경로를 고른다. 또 1f의 기준 크기를 정확히 알아야 하므로, 변조 진폭과 검출기 응답의 선형성이 중요하다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch03-fig3-2f-1f-normalization.png" width="1600" height="860" loading="lazy" decoding="async" alt="2f/1f 정규화 도해. 세 칸에 각각 레이저 세기 표류, 창문 오염·그을음, 빔 스티어링·진동이 놓여 있다. 위쪽 막대그래프는 그대로 잰 2f 봉우리 크기가 흔들리는 모습, 아래쪽은 1f로 나눈 2f/1f 비가 평탄하게 유지되는 모습이다.">
+          <figcaption>그림 3-3. 2f/1f 정규화 — 레이저 세기 표류, 창문 오염·그을음, 빔 스티어링은 2f와 1f를 같은 배율로 바꾼다. 그래서 그대로 잰 2f(위)는 흔들리지만, 1f로 나눈 2f/1f(아래)는 평탄하게 흡광도만 남긴다.</figcaption>
+        </figure>
+
+        <h2>6. 변조 지수 m — 2f를 가장 키우는 흔들림 폭은 약 2.2</h2>
+        <p>변조 진폭 δ를 얼마로 할지가 2f의 크기를 정한다. 이 비율을 <strong>변조 지수</strong>(modulation index, m)라 부른다. 흡수선의 반값 폭(HWHM — Half Width at Half Maximum: 선 중심에서 세기가 절반이 되는 거리)으로 나눈 값이다. δ가 반값 폭의 두 배쯤이면 m은 2.2쯤 된다.</p>
+        <p>m이 너무 작으면(0.5) 사인파가 선의 꼭대기만 살짝 건드려, 흡수 정도가 거의 변하지 않는다. 2f도 작다. m이 너무 크면(4~5) 사인파가 선의 양쪽 날개를 한참 넘나들어, 2f 봉우리가 번지고 찌그러지며 신호 에너지가 1f로 샌다.</p>
+        <p>가운데에 정점이 있다. 선 모양을 계산해 보면 2f 봉우리 높이는 m이 약 2.2일 때 가장 크다(가우스·로렌츠·포크트에 따라 2.0~2.4 사이에서 조금씩 움직인다). 그래서 현장의 출발값은 m 2.2다. 실제로는 모델 곡선으로 2.2 근처에서 시작해, 스캔한 2f/1f 모양이 가장 깨끗한 값을 고른다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch03-fig4-modulation-index.png" width="1600" height="820" loading="lazy" decoding="async" alt="변조 지수 도해. 왼쪽은 변조 지수 0에서 5까지에 대한 정규화한 2f 봉우리 높이 곡선으로, 2.2 부근에서 정점을 이룬다. 오른쪽은 변조 지수가 작을 때 흡수선 꼭대기만 살짝 흔드는 그림과 클 때 선을 한참 넘어서는 그림, 아래에는 정리 상자가 있다.">
+          <figcaption>그림 3-4. 변조 지수 m — ‘파장 변조 진폭 ÷ 흡수선 반값 폭(HWHM)’. 2f 봉우리 높이는 m이 약 2.2일 때 정점이다. 너무 작으면 선을 못 헤엄치고, 너무 크면 곡선이 찌그러져 1f로 샌다.</figcaption>
+        </figure>
+
+        <h2>7. 스캔 WMS와 고정 파장 WMS — 현장의 두 모드</h2>
+        <p>WMS는 파장을 어디에 두고 쓰느냐에 따라 둘로 나뉜다. <strong>스캔 WMS</strong>는 느린 램프로 선 전체를 넘으며 2f를 모은다. 선 모양이 완전히 남아 DAS처럼 면적을 적분할 수 있고, 베이스라인은 쓰지 않는다. 온도·농도를 함께 뽑는 연소실 진단의 기본 모드다. 2014년에는 반사 충격파관에서 스캔 WMS로 스크램제트 연소실의 수증기 선을 얻은 연구가 발표되었다.</p>
+        <p><strong>고정 파장 WMS</strong>는 레이저 파장을 흡수선 중심에 고정하고 사인파만 계속 흔든다. 2f 봉우리 높이의 시간 변화를 kHz로 읽어, 연소의 일렁임·압력 맥동·유속 변화를 빠르게 따라간다. 온도는 두 선을 시분할(번갈아) 보거나 레이저 두 개를 동시에 쏘아 두 선의 2f 비로 읽는다. NASA 랭글리의 HIFiRE 2 스크램제트 시험도 1.4 µm 수증기 두 선을 2f/1f로 읽는 방식이었다.</p>
+        <p>현장의 조언은 이렇다. 먼저 스캔 WMS로 선을 찾고, 그 선의 변조 지수·위상을 맞춘 뒤, 고정 파장 WMS로 시간 추이를 따라간다. 화염 빛이 강하면 검출기 앞에 좁은 대역 필터를 두고, 빔 스티어링이 심하면 1f 정규화와 함께 빔을 가능한 한 짧게, 광섬유로 시험부 가까이 보낸다(별책 1 4장).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. DAS vs WMS-2f vs 교정 없는 WMS-2f/1f</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">직접 흡수 DAS</th><th scope="col">WMS-2f</th><th scope="col">교정 없는 WMS-2f/1f</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">읽는 신호</th><td>투과 세기 그대로 → 흡광도 → 면적</td><td>락인 앰프의 2f 봉우리</td><td>2f ÷ 1f 비</td></tr>
+              <tr><th scope="row">베이스라인</th><td>있다(흡수 없는 구간을 이어야 함)</td><td>거의 없음(2f)</td><td>없음</td></tr>
+              <tr><th scope="row">강점</th><td>정직·이해 쉬움·절대 면적·교정 불필요</td><td>느린 표류·1/f 잡음 회피, 약한 흡수에 강함</td><td>세기 표류·그을음·빔 스티어링까지 상쇄, 절대 농도</td></tr>
+              <tr><th scope="row">약점</th><td>베이스라인·화염 빛·두꺼운 흡수에 약함</td><td>절대 크기가 세기·이득에 좌우</td><td>모델 선 모양과 변조 진폭 정확도가 필요</td></tr>
+              <tr><th scope="row">잘 맞는 곳</th><td>깨끗한 실험실·고속 스캔·충격파관(짧은 시험)</td><td>그을음·진동 있는 연소실, 빠른 고정 파장</td><td>스크램제트·가스터빈 등 가혹한 현장</td></tr>
+              <tr><th scope="row">광학 깊이</th><td>0.01~0.1 (1~10%)</td><td>0.001~0.1 (선택적)</td><td>0.001~0.1 (두꺼우면 왜곡)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>8. 한눈에 정리</h2>
+        <p><strong>DAS</strong> — 투과 세기에서 베이스라인을 빼고 흡광도·면적을 읽는다. 표준가스 교정 없이 분자 수를 주지만, 베이스라인·1/f 잡음·포화에 약하다. <strong>WMS</strong> — 느린 램프 위에 빠른 사인파(f)를 얹어 락인 앰프로 1f·2f만 꺼낸다. 1f는 S자, 2f는 선 중심 봉우리. 등가 잡음 대역을 좁힌다.</p>
+        <p><strong>2f/1f</strong> — 2f와 1f에 같이 실리는 흔들림(세기 표류·그을음·빔 스티어링)을 나눗셈으로 지운다. <strong>변조 지수</strong> — m이 약 2.2일 때 2f가 정점이다. <strong>현장 순서</strong> — 스캔 WMS로 선을 찾고 → 변조 지수·위상을 맞추고 → 고정 파장 WMS로 시간 추이를 따라간다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기 · 소음 속에서 ‘한 주파수만’ 골라 듣기 (락인의 원리)</strong>
+          <br>① <strong>준비</strong> — 스마트폰에 무료 소리 분석 앱(스펙트럼 분석기, FFT 분석기 — FFT는 Fast Fourier Transform, 고속 푸리에 변환)을 설치합니다. TV나 스피커로 1 kHz 정도의 소리(유튜브 ‘1000 Hz tone’)를 작게 틀어 놓고, 주변에서 말소리나 물소리를 냅니다.
+          <br>② <strong>보기</strong> — 앱의 스펙트럼 화면에서 1 kHz에 뾰족한 봉우리가 서 있고, 말소리·물소리는 넓은 바탕으로 깔리는 것을 봅니다. 락인 앰프가 ‘변조 주파수의 봉우리만 꺼내는’ 것과 같은 그림입니다.
+          <br>③ <strong>흔들어 보기</strong> — 1 kHz 소리를 끄고 다시 켜 보세요. 봉우리만 나타났다 사라지고, 바탕 소음은 그대로입니다. ‘바탕은 그대로 두고 봉우리만 읽는다’ — 2f/1f 정규화의 직관입니다.
+        </div>
+
+        <figure class="photo">
+          <img src="assets/img/p15-ch03-photo1-lockin-mfli.jpg" width="2000" height="1069" loading="lazy" decoding="async" alt="데스크 위에 놓인 하얀색 락인 앰프 장비. 앞면에 작은 화면과 노란색 표시가 있고, 컴퓨터 옆에 케이블이 연결되어 있다.">
+          <figcaption>
+            그림 3-5. 최신 디지털 락인 앰프(동기 검출 증폭기) 한 대. 검출 신호에 기준 사인파(f 또는 2f)를 곱하고 저역 통과시켜, 위상까지 맞춰 봉우리 높이를 읽는다. 느린 표류와 1/f 잡음을 거부하는 것이 이 장비의 일이다.
+            <span class="credit">사진: Kara A, 2019, <a href="https://commons.wikimedia.org/wiki/File:Un_amplificateur_%C3%A0_d%C3%A9tections_synchrones.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo" style="max-width:560px;margin-left:auto;margin-right:auto;">
+          <img src="assets/img/p15-ch03-photo2-lockin-sr7270.jpg" width="797" height="445" loading="lazy" decoding="async" alt="회색 책상 위에 놓인 검은색 락인 앰프 장비의 앞면. 여러 개의 회전 손잡이와 표시창, 버튼이 있다.">
+          <figcaption>
+            그림 3-6. 연구실에서 오래 써 온 락인 앰프(Signal Recovery 7270 DSP). 1980년대 2f WMS 이론이 자리 잡은 뒤, 이 장비들이 흡수선의 배음을 꺼내는 표준 도구가 되었다.
+            <span class="credit">사진: RMBurdett, 2009, <a href="https://commons.wikimedia.org/wiki/File:SR7270_DSP_Lock-in_Amplifier.jpg" rel="noopener">Wikimedia Commons</a>, CC BY 3.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p15-ch03-photo3-laser-align.jpg" width="1319" height="1627" loading="lazy" decoding="async" alt="실험실에서 광학 엔지니어가 여러 레이저 빛줄기가 지나가는 광학 기구를 점검하는 세로 사진. 책상 위에 렌즈와 거울, 계측 장비가 늘어서 있다.">
+          <figcaption>
+            그림 3-7. 미국 공군연구소(AFRL)의 광학 엔지니어가 여러 레이저의 상호작용을 점검하는 모습(2005년). 레이저 앞에서 빔 정렬과 검출기 정렬을 손으로 잡는 일 — TDLAS에서도 ‘신호가 아니라 정렬이 결과를 정한다’.
+            <span class="credit">사진: U.S. Air Force Research Laboratory, Directed Energy Directorate, 2005, <a href="https://commons.wikimedia.org/wiki/File:Lasertests.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://doi.org/10.1364/AO.48.005546" rel="noopener">G. B. Rieker, J. B. Jeffries &amp; R. K. Hanson, Calibration-free wavelength-modulation spectroscopy for measurements of gas temperature and concentration in harsh environments, <em>Applied Optics</em> 48 (2009)</a> · <a href="https://doi.org/10.1364/AO.38.005803" rel="noopener">P. Kluczynski &amp; O. Axner, Theoretical description based on Fourier analysis of wavelength-modulation spectrometry, <em>Applied Optics</em> 38 (1999)</a> · <a href="https://ui.adsabs.harvard.edu/abs/1981ApPhB..26..203R" rel="noopener">J. Reid et al., Second-harmonic detection with tunable diode lasers — comparison of experiment and theory, <em>Appl. Phys. B</em> 26 (1981)</a> · <a href="https://doi.org/10.1016/j.pecs.2017.04.002" rel="noopener">C. S. Goldenstein et al., Infrared laser-absorption sensing for combustion gases, <em>PECS</em> 60 (2017)</a> · <a href="https://doi.org/10.2514/6.2014-0389" rel="noopener">I. A. Schultz et al., Hypersonic scramjet testing via TDLAS measurements in a reflected shock tunnel, AIAA 2014-0389</a> · <a href="https://ntrs.nasa.gov/citations/20120008833" rel="noopener">M. S. Brown et al., Optical Measurements at the Combustor Exit of the HIFiRE 2 Ground Test Engine (NASA, 2012)</a> · <a href="https://commons.wikimedia.org/wiki/File:Un_amplificateur_%C3%A0_d%C3%A9tections_synchrones.jpg" rel="noopener">Kara A — Lock-in amplifier (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:SR7270_DSP_Lock-in_Amplifier.jpg" rel="noopener">RMBurdett — SR7270 DSP Lock-in Amplifier (Wikimedia Commons)</a> · <a href="sup1-ch04.html">별책 1 4장. 광학·레이저 계측 현장 세팅</a> · <a href="p15-ch04.html">15편 4장. 온도·압력·농도·속도 동시 측정</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p15-ch02.html">
+          <span class="k">이전 글</span>
+          <span class="t">15편 2장. 레이저 광원 해부 — DFB·VCSEL·ECDL·QCL</span>
+        </a>
+        <a class="next" href="p15-ch04.html">
+          <span class="k">다음 글</span>
+          <span class="t">15편 4장. 온도·압력·농도·속도 동시 측정</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223b"></script>
+</body>
+</html>

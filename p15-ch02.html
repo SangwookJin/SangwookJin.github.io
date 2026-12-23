@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15편 2장. 레이저 광원 해부 — DFB·VCSEL·ECDL·QCL — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="파장을 살짝 흔들 수 있는 좁은 선폭 레이저가 왜 필요한가. DFB(분포 귀환형)·VCSEL(수직 공진기 표면 발광)·ECDL(외부 공진기)·QCL(양자 폭포) 네 광원의 구조와 파장대·선폭·튜닝 폭·값을 비교하고, 온도 튜닝과 전류 튜닝, 톱니·삼각 램프와 반복 주파수, 모드 홉, RAM(잔류 진폭 변조)을 도해로 풀어낸다.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p15-ch02.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="15편 2장. 레이저 광원 해부 — DFB·VCSEL·ECDL·QCL">
+<meta property="og:description" content="온도로 선을 고르고 전류로 선을 훑는다 — DFB·VCSEL·ECDL·QCL 네 레이저의 구조와 손잡이, 모드 홉과 RAM.">
+<meta property="og:url" content="https://sangwookjin.github.io/p15-ch02.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p15-ch02-fig2-four-lasers.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="15편 · TDLAS — 레이저 파장으로 온도·농도·속도를 읽는 기술">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "15편 2장. 레이저 광원 해부 — DFB·VCSEL·ECDL·QCL",
+  "description": "온도로 선을 고르고 전류로 선을 훑는다 — DFB·VCSEL·ECDL·QCL 네 레이저의 구조와 손잡이, 모드 홉과 RAM.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p15-ch02.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p15-ch02.html",
+  "image": "https://sangwookjin.github.io/assets/img/p15-ch02-fig2-four-lasers.png",
+  "articleSection": "15편 · TDLAS — 레이저 파장으로 온도·농도·속도를 읽는 기술",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p15-outline">15편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">15편 · TDLAS — 레이저 파장으로 온도·농도·속도를 읽는 기술 · 2장</p>
+        <span class="chip">15편 · 2장</span>
+        <h1>레이저 광원 해부 — DFB·VCSEL·ECDL·QCL</h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 13분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">TDLAS(Tunable Diode Laser Absorption Spectroscopy — 파장 가변 다이오드 레이저 흡수 분광)의 심장은 ‘살짝 흔들 수 있는’ 레이저다. 흡수선 폭은 수백 MHz~수 GHz인데, 레이저 선폭은 그보다 100~1000배 좁아야 하고, 파장은 선폭의 몇 배 범위를 1초에 수백 번 매끄럽게 오가야 한다. 이 조건을 만드는 네 가지 레이저 — DFB·VCSEL·ECDL·QCL — 의 구조와 손잡이를 뜯어 본다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 고정 파장 레이저 vs 파장 가변 레이저</h2>
+        <p>포인터나 CD 드라이브의 레이저는 늘 같은 파장을 낸다. 그런데 TDLAS가 보려는 흡수선은 아주 좁다. 1.4 µm 언저리에서 물의 선 하나는 0.0004 nm, 즉 0.02 cm⁻¹ 폭이다. 고정 파장 레이저를 아무리 잘 골라도 그 가는 선 위에 정확히 얹기 어렵고, 온도·압력으로 유리와 레이저가 조금만 틀어져도 선을 벗어난다.</p>
+        <p>그래서 파장을 ‘살짝 흔들 수 있는’ 레이저가 필요하다. 흡수선 폭의 몇 배 범위(보통 0.5~2 cm⁻¹)를 천천히 훑으면서, 선의 왼쪽 날개·중심·오른쪽 날개를 차례로 지나게 한다. 이렇게 얻은 투과 세기의 골에서 선의 모양 전체를 읽는다.</p>
+        <p>좋은 TDL(파장 가변 다이오드 레이저) 광원의 조건은 세 가지다. <strong>① 선폭</strong>이 흡수선보다 훨씬 좁을 것. <strong>② 튜닝</strong>이 흡수선 폭의 몇 배 범위에서 매끄럽고 빠를 것. <strong>③ 안정성</strong> — 파장과 세기가 수 분~수 시간에 흔들리지 않을 것. 이 세 조건이 네 가지 레이저를 갈라 놓는다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch02-fig1-fixed-vs-tunable.png" width="1600" height="780" loading="lazy" decoding="async" alt="고정 파장 레이저와 파장 가변 레이저 비교 도해. 왼쪽 고정 파장은 흡수선에서 멀리 떨어진 파란 막대로 그려져 투과 세기가 평평하고, 오른쪽 파장 가변은 흡수선 위를 1, 2, 3 순서로 지나가며 아래 투과 그래프에 뚜렷한 흡수 골이 생긴다.">
+          <figcaption>그림 2-1. 고정 파장 레이저(왼쪽)는 흡수선을 벗어나면 아무것도 못 본다. 파장 가변 레이저(오른쪽)는 전류 램프로 흡수선 위를 1→2→3 순서로 훑어, 검출기에 선의 모양이 그대로 나타난다. 빛·스캔 방향은 왼쪽 → 오른쪽.</figcaption>
+        </figure>
+
+        <h2>2. DFB — 분포 귀환형, 현장의 표준</h2>
+        <p><strong>DFB</strong>(Distributed Feedback — 분포 귀환형: Distributed 분포된, Feedback 되돌림) 레이저는 활성층 옆에 아주 촘촘한 주기적 격자(회절 격자)를 새긴다. 격자의 간격이 빛의 위상을 고르게 맞춰, 여러 파장 중 딱 하나만 공진하게 한다. 이것이 ‘분포되어 되돌아오는’ 귀환이다.</p>
+        <p>결과는 가느다란 단일 모드 빛이다. 선폭은 1~10 MHz. 흡수선 폭(수백 MHz~수 GHz)보다 100~1000배 좁다. 파장대는 0.76~2.3 µm로 넓고, 특히 InP(인화인듐) 계열이 1.3~2.1 µm를 덮어 물·이산화탄소·일산화탄소·메탄의 근적외선 배음선과 잘 맞는다.</p>
+        <p>파장은 두 손잡이로 흔든다. 전류를 바꾸면 1~2 cm⁻¹, 온도를 바꾸면 3~5 cm⁻¹ 정도 움직인다. 출력은 수 mW~수십 mW. 칩은 TO-can(원통형 금속 캔)이나 버터플라이 패키지에 들어가고, 버터플라이에는 열전 냉각기(TEC)와 광섬유 꼬리가 함께 들어가 시험실 밖에서도 파장을 잡아 준다.</p>
+        <p>가격은 제품과 파장에 따라 다르지만, 연구용 한 채에 수백만 원 수준을 생각하면 된다. 값이 감당되고, 광섬유로 빛을 멀리 보낼 수 있고, 온도·전류 제어기와 함께 쓰기 쉬워 — 풍동·연소실·충격파관의 TDLAS는 대부분 DFB로 시작한다.</p>
+
+        <h2>3. VCSEL — 수직 공진기 표면 발광, 빠른 스캔의 일꾼</h2>
+        <p><strong>VCSEL</strong>(Vertical-Cavity Surface-Emitting Laser — 수직 공진기 표면 발광 레이저: Vertical 수직의, Cavity 공진기, Surface-Emitting 표면 발광)은 빛이 칩 위쪽(표면)으로 나온다. DFB가 칩 옆면에서 가로로 빛을 내는 것과 대비된다.</p>
+        <p>구조는 얇은 활성층 하나를 위아래에 번갈아 쌓은 거울층(DBR — Distributed Bragg Reflector, 분포 브래그 반사기)이 감싼 모양이다. 공진기가 수 µm로 아주 짧아 모드 간격이 넓고, 그래서 한 모드 안에서 전류로 파장을 빠르게, 넓게 흔들기 쉽다. 문턱 전류가 작고, 빔이 원형이며, 칩을 2차원 배열로 대량 생산할 수 있어 값이 싸다.</p>
+        <p>파장은 760 nm(산소 A-대역)에서 시작해 850 nm, 통신용 1.3~1.6 µm, 2 µm까지 있다. 선폭은 수십 MHz 수준(단일 모드 제품), 전류·온도로 수 cm⁻¹를 튜닝한다. MEMS(미세 전기기계) 거울을 넣은 스캔형은 수십~100 nm를 수십 kHz로 훑어, 의료 영상(OCT — Optical Coherence Tomography, 광 간섭 단층 촬영)이나 빠른 분광에 쓰인다. 연소실 산소 측정, 항공기·드론의 소형 가스 센서, 빠른 시간 분해 TDLAS가 VCSEL의 무대다.</p>
+
+        <h2>4. ECDL — 외부 공진기, 실험실의 초광대역 도구</h2>
+        <p><strong>ECDL</strong>(External-Cavity Diode Laser — 외부 공진기 다이오드 레이저: External 바깥의, Cavity 공진기)은 다이오드 칩 한쪽 면에 무반사 코팅을 하고, 칩 바깥에 렌즈와 회절 격자를 두어 공진기를 만든다. 격자의 각도를 조금 돌리면 되돌아오는 파장이 바뀌어, 수십~수백 cm⁻¹(수십~100 nm)을 넓게 훑을 수 있다.</p>
+        <p>외부 공진기가 길고 정밀해 선폭은 100 kHz~1 MHz로 가장 좁다. 한 번에 여러 선을 훑거나, 선 중심을 아주 정밀하게 재거나, 기준 셀·패브리-페로 에탈론으로 파장 눈금을 세울 때 쓴다. 대신 격자를 기계적으로 돌려야 해 느리고(수 Hz~수십 Hz), 진동과 충격에 약하며 부피가 크고 값이 비싸다. 그래서 현장보다는 실험실·표준기·고분해 분광의 도구다.</p>
+
+        <h2>5. QCL — 양자 폭포 레이저, 중적외선의 초고감도</h2>
+        <p><strong>QCL</strong>(Quantum Cascade Laser — 양자 폭포 레이저: Quantum 양자, Cascade 폭포)은 발광 원리가 다르다. 나노미터 두께의 반도체 층(양자 우물)을 수십 단계 쌓고, 전자가 한 단계씩 내려가며 빛 한 알씩을 낸다. ‘폭포’라는 이름이 여기서 왔다.</p>
+        <p>파장은 우물 두께가 정하므로, 같은 재료로 4~12 µm(일부는 테라헤르츠)를 덮는다. 이 중적외선은 분자의 기본 진동 대역이라 흡수가 근적외선의 100~1000배 강하다. 선폭은 수 MHz, 전류·온도로 1~5 cm⁻¹를 튜닝한다. 출력은 mW~W급이지만, 대개 냉각(극저온 또는 열전)이 필요하고 값이 비싸다. 그래서 ppm~ppb 초미량, 대기·행성 탐사, 실험실 정밀 측정의 무기다.</p>
+        <p>중간 다리도 있다. <strong>ICL</strong>(Interband Cascade Laser — 밴드간 폭포 레이저)은 3~6 µm를 상온에서 더 낮은 전력으로 낸다. CO(4.6 µm)·메탄(3.3 µm)처럼 그 대역에 강한 선을 가진 분자를 현장에서 보려는 시도가 ICL과 QCL로 이어진다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch02-fig2-four-lasers.png" width="1600" height="1010" loading="lazy" decoding="async" alt="네 가지 레이저 구조 비교 도해. 왼쪽 위 DFB는 활성층 옆 주기적 격자와 옆면으로 나오는 빛, 오른쪽 위 VCSEL은 위아래 DBR 거울 사이 활성층과 위로 나오는 빛, 왼쪽 아래 ECDL은 다이오드 칩·렌즈·회절 격자와 되돌아오는 빛, 오른쪽 아래 QCL은 양자 우물 계단을 전자가 내려가며 옆면으로 중적외선을 내는 구조를 각각 파장·선폭·튜닝·값과 함께 보여 준다.">
+          <figcaption>그림 2-2. TDLAS에 쓰는 네 가지 레이저 — 구조가 다르면 파장대·선폭·튜닝 폭·속도·값이 달라진다. DFB(왼쪽 위)와 VCSEL(오른쪽 위)이 현장의 일꾼, ECDL(왼쪽 아래)과 QCL(오른쪽 아래)이 정밀·중적외선의 도구다. 빛은 모두 왼쪽 → 오른쪽(또는 위)으로 그렸다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. TDLAS용 레이저 네 가지 비교 (대표값 — 제품마다 다르다)</caption>
+            <thead>
+              <tr><th scope="col">광원</th><th scope="col">파장대</th><th scope="col">선폭</th><th scope="col">튜닝 폭 · 속도</th><th scope="col">특징 · 값</th><th scope="col">대표 용도</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">DFB<br><span class="region">분포 귀환형</span></th><td>0.76~2.3 µm</td><td>1~10 MHz</td><td>전류 1~2 · 온도 3~5 cm⁻¹ · kHz</td><td>단일 모드·광섬유 결합·버터플라이(TEC) · 중간값</td><td>풍동·연소실 현장 표준</td></tr>
+              <tr><th scope="row">VCSEL<br><span class="region">수직 공진기 표면 발광</span></th><td>0.76~2 µm</td><td>수십 MHz~</td><td>전류·온도 수 cm⁻¹ · 아주 빠름 · MEMS형 수십 nm</td><td>원형 빔·낮은 전력·양산 저가·2차원 배열</td><td>산소 A-대역, 빠른 스캔, 소형 센서</td></tr>
+              <tr><th scope="row">ECDL<br><span class="region">외부 공진기 다이오드</span></th><td>0.6~2.5 µm</td><td>100 kHz~1 MHz</td><td>수십~수백 cm⁻¹ · 기계식(느림)</td><td>가장 좁은 선폭·진동에 약함·고가</td><td>실험실 고분해 분광·파장 표준</td></tr>
+              <tr><th scope="row">QCL<br><span class="region">양자 폭포 레이저</span></th><td>4~12 µm (일부 THz)</td><td>수 MHz</td><td>전류·온도 1~5 cm⁻¹ · kHz</td><td>중적외선·냉각 필요·고가</td><td>ppm~ppb 초미량, 행성·대기 탐사</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>6. 두 개의 손잡이 — 온도 튜닝과 전류 튜닝</h2>
+        <p>다이오드 레이저의 파장은 온도와 전류에 따라 움직인다. <strong>온도</strong>를 바꾸면 반도체의 굴절률과 이득 피크가 움직여 파장이 넓게 이동한다. 1.4 µm DFB에서 0.1 nm/K, 파수로 0.5 cm⁻¹/K 정도다. 대신 열이 퍼지는 시간이 있어 느리다(ms~s). 10 K를 바꾸면 5 cm⁻¹, 즉 ‘어느 흡수선 근처에 설지’를 고르는 손잡이다.</p>
+        <p><strong>전류</strong>를 바꾸면 주울 열과 전하 밀도가 함께 변해 파장이 조금 움직인다. 0.01 nm/mA, 0.05 cm⁻¹/mA 정도로 좁지만 전자적으로 아주 빠르다(µs~ns). 1~2 cm⁻¹ 폭이면 흡수선 하나를 훑기에 충분하다. 즉 ‘온도로 선을 고르고, 전류로 그 선의 모양을 그린다’.</p>
+        <p>실제 순서는 이렇다. ① 데이터시트의 튜닝 계수와 HITRAN의 선 위치를 보고, 온도를 목표 선 근처로 맞춘다. ② 전류를 램프로 흔들어 스캔하고, 검출 신호에서 선 가운데가 화면 중앙에 오도록 온도를 미세 조정한다. ③ 측정 중에는 온도를 ±0.01 °C로 잡아 둔다.</p>
+        <p>한 가지 중요한 성질. 전류를 올리면 파장만 변하는 것이 아니라 출력 세기도 같이 커진다. 그래서 스캔한 투과 신호에는 ‘흡수선 골’과 ‘기울어진 기준선’이 함께 담긴다. 이 기준선을 맞추는 일(DAS)이나, 세기 변조를 없애는 일(파장 변조 분광 WMS·RAM)이 3장의 주제다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch02-fig3-tuning-knobs.png" width="1600" height="840" loading="lazy" decoding="async" alt="온도·전류 튜닝 도해. 왼쪽은 온도와 전류 평면 위에 파장 등고선과 목표 흡수선(1.40 µm)이 그어져 있고, 넓고 느린 온도 튜닝 화살표와 좁고 빠른 전류 튜닝 화살표가 있다. 오른쪽은 시간에 따라 한 번 맞추는 온도 설정, kHz로 반복되는 전류 톱니파 램프, 램프마다 반복되는 흡수 골 검출 신호를 보여 준다.">
+          <figcaption>그림 2-3. 두 개의 손잡이 — 온도는 ‘선 고르기’(넓게 0.5 cm⁻¹/K, 느리게), 전류는 ‘선 훑기’(좁게 0.05 cm⁻¹/mA, 빠르게). 온도로 목표 흡수선 가까이 간 뒤, 전류 램프로 그 선 위만 반복해서 지나간다.</figcaption>
+        </figure>
+
+        <h2>7. 램프 파형 — 톱니, 삼각, 그리고 반복 주파수</h2>
+        <p>전류를 흔드는 파형은 보통 두 가지다. <strong>톱니파</strong>는 한쪽으로 천천히 올라가다가 아주 짧게 처음으로 되돌아온다(빠른 복귀). <strong>삼각파</strong>는 올라갔다가 같은 속도로 내려오며, 한 주기에 스펙트럼을 두 번 기록한다. 내려갈 때의 파동을 거꾸로 뒤집어 겹치면 평균이 좋아진다.</p>
+        <p>반복 주파수 f는 시간 분해능과 잡음을 정한다. 1 kHz면 1 ms마다 스펙트럼 한 장, 10 kHz면 100 µs마다 한 장, 100 kHz면 10 µs마다 한 장이다. 1 kHz로 1 ms 동안 얻은 스펙트럼을 100번 평균하면, 마치 10 Hz의 느린 스캔과 같은 시간 분해능을 얻으면서 잡음을 줄인다(스캔 평균).</p>
+        <p>주파수를 올리면 대가가 따른다. 레이저의 파장 응답이 고주파에서 선형을 벗어나고, 증폭기와 검출기의 위상 지연이 생기며, 광검출기 바닥 잡음이 커진다. 그래서 현장의 선택은 보통 ‘선 모양 전체가 필요하면 1~10 kHz 스캔’, ‘특정 선 중심만 빠르게 보면 고정 파장 + 고주파 변조(WMS)’로 갈린다.</p>
+
+        <h2>8. 모드 홉과 RAM — 스캔을 망치는 두 가지</h2>
+        <p><strong>모드 홉</strong>(mode hop)은 레이저가 다른 공진 모드로 ‘툭’ 건너뛰는 현상이다. 전류나 온도를 너무 넓게 흔들면, 격자가 고른 모드 대신 옆 모드가 이득을 얻는 순간이 온다. 파장과 세기가 동시에 계단처럼 뛰고, 그 순간 흡수선이 지나가던 중이었다면 골이 찢어지거나 두 토막으로 겹쳐 보인다.</p>
+        <p>피하는 법은 다섯 가지다. 흡수선을 이득 피크 가운데 근처에 둔다. 전류 스캔 폭을 홉 없는 범위(보통 1~2 cm⁻¹)로 묶는다. TEC로 온도를 일정하게 잡는다. 스펙트럼을 매번 기록해 홉을 스스로 검출한다. 넓은 스캔이 꼭 필요하면 ECDL이나 스캔 WMS를 쓴다.</p>
+        <p><strong>RAM</strong>(Residual Amplitude Modulation — 잔류 진폭 변조)은 파장을 흔들 때 세기도 함께 흔들리는 효과다. 2장 6절에서 본 대로 전류를 올리면 출력도 커진다. WMS(파장 변조 분광)에서는 파장을 사인파로 빠르게 흔드는데, 이때 세기도 같은 주파수로 흔들린다. 검출 신호에는 흡수선이 만든 2f 신호 위에 ‘세기 변조가 만든 2f 베이스라인’이 얹힌다.</p>
+        <p>작은 흡수(1%)를 재는 현장에서는 이 베이스라인이 신호만큼 커서 골을 못 읽게 한다. 대응은 네 가지다. 1f 신호로 2f를 나누기(2f/1f, 3장), 변조 진폭을 줄여 RAM을 작게 하기, 레이저 온도를 낮춰 세기 기울기를 완화하기, 광검출기 앞에 기준 채널을 두어 보정하기.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch02-fig4-ramp-modehop-ram.png" width="1600" height="880" loading="lazy" decoding="async" alt="램프 파형, 모드 홉, RAM 도해. 왼쪽에는 톱니파와 삼각파 전류 램프와 반복 주파수의 의미, 가운데에는 전류를 올리다 모드가 바뀌며 파장이 툭 떨어지고 흡수 골이 찢어지는 그림과 피하는 법, 오른쪽에는 전류에 따라 출력 세기가 오르고 2f 신호 베이스라인이 기우는 RAM과 대응 네 가지가 있다.">
+          <figcaption>그림 2-4. 램프 파형·모드 홉·RAM — 톱니파와 삼각파로 전류를 흔들다가 파장이 ‘툭’ 튀거나(가운데) 세기가 같이 흔들린다(오른쪽). 모드 홉은 이득 피크 근처·좁은 스캔·TEC로 피하고, RAM은 1f로 나누기(2f/1f)로 지운다.</figcaption>
+        </figure>
+
+        <h2>9. 한눈에 정리</h2>
+        <p><strong>세 조건</strong> — 선폭이 흡수선보다 100~1000배 좁고, 흡수선 폭의 몇 배를 매끄럽게 훑고, 파장·세기가 안정적일 것. <strong>네 광원</strong> — DFB는 현장 표준(1~10 MHz, 0.76~2.3 µm, 중간값), VCSEL은 빠른 스캔·저가(0.76~2 µm, 배열), ECDL은 실험실 초광대역(수십~수백 cm⁻¹, 가장 좁음), QCL은 중적외선 초고감도(4~12 µm, 냉각·고가).</p>
+        <p><strong>두 손잡이</strong> — 온도로 선을 고르고(0.5 cm⁻¹/K, 느림), 전류로 선을 훑는다(0.05 cm⁻¹/mA, 빠름). <strong>두 함정</strong> — 모드 홉(파장이 툭 튐)과 RAM(세기도 같이 흔들림). 모드 홉은 스캔 범위·온도 안정으로, RAM은 2f/1f로 이긴다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기 · 온도가 ‘빛의 파장’을 바꾼다는 느낌 잡기</strong>
+          <br>① <strong>백열 전구와 디머</strong> — 집에 디머(조광기)가 달린 백열등이나 필라멘트 전구가 있다면 밝기를 낮춰 보세요. 전구가 어두워지면서 점점 붉고 노랗게 됩니다. 필라멘트의 온도가 내려가면 피크 파장이 긴 쪽(빨강)으로 옮겨 가기 때문입니다. 레이저의 온도 튜닝과 뿌리가 같은 ‘열복사’ 현상입니다.
+          <br>② <strong>리모컨 LED</strong> — 스마트폰 카메라로 리모컨 앞끝의 LED를 보면서 버튼을 눌러 보세요. 버튼마다 LED가 깜빡이며, 어떤 리모컨은 누르는 시간 동안 신호가 아주 빠르게 깜빡이는 것이 보입니다. 좁은 파장의 빛을 ‘켜고 끄며’ 정보를 싣는 모습입니다.
+          <br>③ <strong>스마트폰 손전등 색온도</strong> — 손전등 앱의 밝기 슬라이더를 낮추면 색이 약간 따뜻해지는 제품이 많습니다. 밝기(전류)를 바꾸면 세기와 색(파장)이 함께 변한다는 것 — 레이저의 RAM이 일상에서 보이는 얼굴입니다.
+        </div>
+
+        <figure class="photo">
+          <img src="assets/img/p15-ch02-photo1-butterfly-dfb.jpg" width="1673" height="1147" loading="lazy" decoding="async" alt="금속 버터플라이 패키지의 뚜껑을 연 레이저 다이오드 사진. 양쪽에 나사 구멍이 있는 금속 몸체 위에 열전 냉각기와 레이저 칩이 보인다.">
+          <figcaption>
+            그림 2-5. 다이오드 레이저의 버터플라이 패키지(뚜껑을 연 모습). DFB 레이저 칩과 열전 냉각기(TEC), 광섬유 꼬리가 한 금속 상자에 들어가 파장을 잡아 준다 — TDLAS 현장 장비에서 가장 흔히 만나는 모양이다.
+            <span class="credit">사진: Alexanderdanichev, 2017, <a href="https://commons.wikimedia.org/wiki/File:Butterfly-diode.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p15-ch02-photo2-dbr-chip.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="동전 옆에 놓인 세 개의 작은 금색 서브마운트 위에 올라간 레이저 칩 매크로 사진. 칩에 금색 본딩 와이어가 연결되어 있다.">
+          <figcaption>
+            그림 2-6. 서브마운트 위에 올라간 DBR(분포 브래그 반사기) 레이저 칩 세 개와 50유로센트 동전(오른쪽). DFB와 같은 격자 계열로, 격자 간격이 파장을 고르고 전류·온도로 좁게 튜닝한다. 실제 칩은 동전 무늬보다 작다.
+            <span class="credit">사진: FBH/P.Immerz (Ferdinand-Braun-Institut), 2019, <a href="https://commons.wikimedia.org/wiki/File:FBH_DBR_Trapezlaser.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo" style="max-width:480px;margin-left:auto;margin-right:auto;">
+          <img src="assets/img/p15-ch02-photo3-vcsel.jpg" width="800" height="600" loading="lazy" decoding="async" alt="VCSEL 2차원 배열 개념을 그린 그림. 기판 위에 원형 발광 소자가 격자처럼 놓여 있고 위아래로 빛이 나간다.">
+          <figcaption>
+            그림 2-7. VCSEL 2차원 배열 개념 그림(표면 발광 레이저를 처음 제안·발명한 이가 겐이치의 그림). 빛이 표면에서 위로 나오므로 소자를 격자처럼 배열해 한꺼번에 만들 수 있다.
+            <span class="credit">그림: Kenichi Iga, 2018, <a href="https://commons.wikimedia.org/wiki/File:VCSELimage.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo" style="max-width:560px;margin-left:auto;margin-right:auto;">
+          <img src="assets/img/p15-ch02-photo4-qcl-cavity.jpg" width="788" height="483" loading="lazy" decoding="async" alt="QCL을 외부 링 공진기에 넣은 광학 배치 개념도. QCL 칩, 렌즈 두 개, 거울 여러 개, 회절 격자, 빔 스플리터, 검출기 두 개가 원형 경로를 따라 그려져 있다.">
+          <figcaption>
+            그림 2-8. QCL(양자 폭포 레이저)을 외부 링 공진기에 넣은 광학 배치 개념도(Revin 등, <em>Nature Communications</em> 2016). QCL에서 나온 중적외선이 거울(M)·렌즈(L)·회절 격자(DG)를 돌며 되돌아오고, 빔 스플리터(BS)가 감지기(MCT)로 일부를 보낸다.
+            <span class="credit">그림: D. G. Revin et al., <em>Nature Communications</em> 7 (2016), <a href="https://commons.wikimedia.org/wiki/File:Optical-set-up-of-free-space-external-ring-cavity-quantum-cascade-laser.jpg" rel="noopener">Wikimedia Commons</a>, CC BY 4.0 (축소)</span>
+          </figcaption>
+        </figure>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://en.wikipedia.org/wiki/Distributed_feedback_laser" rel="noopener">Wikipedia — Distributed feedback laser</a> · <a href="https://en.wikipedia.org/wiki/Vertical-cavity_surface-emitting_laser" rel="noopener">Wikipedia — Vertical-cavity surface-emitting laser</a> · <a href="https://en.wikipedia.org/wiki/External_cavity_diode_laser" rel="noopener">Wikipedia — External cavity diode laser</a> · <a href="https://en.wikipedia.org/wiki/Quantum_cascade_laser" rel="noopener">Wikipedia — Quantum cascade laser</a> · <a href="https://en.wikipedia.org/wiki/Tunable_diode_laser_absorption_spectroscopy" rel="noopener">Wikipedia — Tunable diode laser absorption spectroscopy</a> · <a href="https://doi.org/10.1016/j.pecs.2017.04.002" rel="noopener">C. S. Goldenstein et al., Infrared laser-absorption sensing for combustion gases, <em>PECS</em> 60 (2017)</a> · <a href="https://link.springer.com/book/10.1007/978-1-4939-2547-6" rel="noopener">R. K. Hanson, R. M. Spearrin &amp; C. S. Goldenstein, <em>Spectroscopy and Optical Diagnostics for Gases</em> (Springer, 2016)</a> · <a href="https://commons.wikimedia.org/wiki/File:Butterfly-diode.jpg" rel="noopener">Alexanderdanichev — Butterfly-diode (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:FBH_DBR_Trapezlaser.jpg" rel="noopener">FBH/P.Immerz — DBR Trapezlaser (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:VCSELimage.jpg" rel="noopener">Kenichi Iga — VCSELimage (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Optical-set-up-of-free-space-external-ring-cavity-quantum-cascade-laser.jpg" rel="noopener">Revin et al. — QCL external ring cavity (Wikimedia Commons)</a> · <a href="sup1-ch04.html">별책 1 4장. 광학·레이저 계측 현장 세팅</a> · <a href="p15-ch03.html">15편 3장. 직접 흡수(DAS) vs 파장 변조(WMS) — 1f·2f</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p15-ch01.html">
+          <span class="k">이전 글</span>
+          <span class="t">15편 1장. 분자의 지문과 비어–람베르트 직관</span>
+        </a>
+        <a class="next" href="p15-ch03.html">
+          <span class="k">다음 글</span>
+          <span class="t">15편 3장. 직접 흡수(DAS) vs 파장 변조(WMS) — 1f·2f와 노이즈 싸움</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223b"></script>
+</body>
+</html>

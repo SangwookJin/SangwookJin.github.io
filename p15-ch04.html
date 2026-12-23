@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15편 4장. 온도·압력·농도·속도 동시 측정 — 오감으로 느끼는 열·유체 이야기</title>
+<meta name="description" content="2선 온도계(두 봉우리 비 R과 좋은 선 쌍의 세 조건), 도플러(가우스)·충돌(로렌츠) 넓어짐과 포크트 형상으로 압력·온도 읽기, 면적에서 몰분율까지의 역산 순서, 상류·하류 교차 빔 도플러 유속계로 초음속 측정 — TDLAS의 네 가지 숫자를 도해 4장·사진 3장·표 1개로 정리한다.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p15-ch04.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="오감으로 느끼는 열·유체 이야기" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오감으로 느끼는 열·유체 이야기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="15편 4장. 온도·압력·농도·속도 동시 측정">
+<meta property="og:description" content="두 선의 비는 온도, 선의 폭은 압력, 면적은 농도, 중심 이동은 속도 — 교차 빔 도플러 유속계까지.">
+<meta property="og:url" content="https://sangwookjin.github.io/p15-ch04.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p15-ch04-fig1-two-line-thermometry.png">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="15편 · TDLAS — 레이저 파장으로 온도·농도·속도를 읽는 기술">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "15편 4장. 온도·압력·농도·속도 동시 측정",
+  "description": "두 선의 비는 온도, 선의 폭은 압력, 면적은 농도, 중심 이동은 속도 — 교차 빔 도플러 유속계까지.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://sangwookjin.github.io/p15-ch04.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p15-ch04.html",
+  "image": "https://sangwookjin.github.io/assets/img/p15-ch04-fig1-two-line-thermometry.png",
+  "articleSection": "15편 · TDLAS — 레이저 파장으로 온도·농도·속도를 읽는 기술",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "오감으로 느끼는 열·유체 이야기",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">5 SENSES</span>
+      <span class="brand__title">오감으로 느끼는 열·유체 이야기</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p15-outline">15편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">15편 · TDLAS — 레이저 파장으로 온도·농도·속도를 읽는 기술 · 4장</p>
+        <span class="chip">15편 · 4장</span>
+        <h1>온도·압력·농도·속도 동시 측정</h1>
+        <div class="article-meta">
+          <span>2026. 12. 23.</span>
+          <span>약 15분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">흡수선 하나에는 네 가지 숫자가 숨어 있다. 두 선의 높이 비는 온도를, 선의 폭은 압력을, 선 아래 면적은 농도를, 선 중심의 이동은 속도를 말한다. 이 장은 2선 온도계, 도플러·충돌 넓어짐과 포크트, 농도 역산의 순서, 그리고 상류·하류로 교차한 두 빔으로 초음속을 읽는 도플러 유속계를 차례로 세운다.</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. 흡수선 하나에서 네 숫자를 뽑는다</h2>
+        <p>앞 장까지는 ‘어떻게 선 모양을 얻는가’였다. 이제 얻은 선에서 무엇을 읽는지 차례다. 하나의 흡수선은 높이(또는 면적), 폭, 모양, 중심 위치를 갖는다. 각각이 다른 정보를 담는다.</p>
+        <p>면적은 경로 위의 분자 수를 말한다. 폭은 분자의 속도 분포(온도)와 충돌 빈도(압력)가 정한다. 중심 위치는 분자가 빔을 향해 오는지 멀어지는지(속도)에 따라 옮겨 간다. 그리고 선의 세기 자체가 온도에 따라 변하므로, 출발 준위가 다른 두 선의 비를 재면 온도가 나온다.</p>
+        <p>순서가 중요하다. 두 선의 비로 온도를 먼저 정하고, 선폭(또는 압력이 알려진 경우)으로 압력을 정한 다음, 그 두 값으로 농도(몰분율)를 계산한다. 속도는 두 빔의 중심 차이에서 따로 읽는다.</p>
+
+        <h2>2. 2선 온도계 — 두 봉우리의 높이 비가 온도를 말한다</h2>
+        <p>1장에서 “선 세기는 온도의 함수”라고 했다. 분자가 낮은 에너지 준위에 서 있는 비율은 낮은 온도에서 거의 100%이고, 온도가 오르면 높은 준위로 퍼진다(볼츠만 분포). 그래서 <strong>낮은 준위에서 출발하는 선</strong>과 <strong>높은 준위에서 출발하는 선</strong>을 함께 재면, 온도가 오를수록 높은 준위 선이 급격히 세지고 낮은 준위 선은 완만하게 약해진다.</p>
+        <p>이 두 선의 면적 비가 <strong>2선 온도계</strong>(two-line thermometry)의 눈금이다. 높은 준위 선의 면적을 낮은 준위 선의 면적으로 나눈 비 R을 쓰면, R은 온도가 오를 때 커진다. 예를 들어 우리 계산(에너지 차 1500 cm⁻¹)에서 R은 300 K에 0.001, 1500 K에 0.24, 2500 K에 0.42다. 낮은 온도에서 거의 0이지만, 불꽃 영역에서는 뚜렷하게 변한다.</p>
+        <p>왜 비가 온도만의 함수인가. 두 선의 면적은 각각 S₁(T)·N·L, S₂(T)·N·L이다. 비를 취하면 N(분자 수)도 L(경로 길이)도 약분되어, S₂(T)÷S₁(T) — 온도의 함수만 남는다. 농도가 얼마든, 경로가 얼마든, 두 선이 같은 경로를 지나기만 하면 온도가 나온다. 이것이 2선 온도계가 강력한 이유다.</p>
+        <p>좋은 선 쌍의 조건은 세 가지다. ① <strong>에너지 차 ΔE가 크다</strong> — 출발 준위의 높이 차이가 수백~1000 cm⁻¹ 이상이어야 R이 온도에 민감하다. 차이가 작으면 온도가 조금 틀려도 R이 거의 안 변해, 온도 오차가 커진다. ② <strong>파장이 가깝다</strong> — 한 번의 레이저 스캔(또는 한 쌍의 레이저)으로 함께 잡고, 같은 창문·빔 경로·검출기 응답을 쓴다. 보통 같은 진동 띠 안의 두 선을 고른다. ③ <strong>간섭이 없다</strong> — 다른 종의 선이나 자기 다른 선과 겹치지 않고, 세기가 충분해 잡음에 묻히지 않아야 한다. HITRAN(고분해 분자 분광 데이터베이스)에서 선 위치·세기·방해 여부를 미리 뽑아 둔다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch04-fig1-two-line-thermometry.png" width="1600" height="880" loading="lazy" decoding="async" alt="2선 온도계 도해. 왼쪽은 에너지 준위 그림으로 낮은 출발 준위 E1에서 세로 화살표 선 1, 높은 출발 준위 E2에서 선 2가 공통 위 준위로 올라가며, 아래에 300 K와 1500 K의 준위별 분자 비율 막대가 있다. 오른쪽은 온도에 따른 두 선의 세기 곡선과 높이 비 R이 오르는 곡선, 좋은 선 쌍의 세 조건 상자가 있다.">
+          <figcaption>그림 4-1. 2선 온도계 — 낮은 준위(E1)에서 출발하는 선 1은 온도에 따라 완만하고, 높은 준위(E2)에서 출발하는 선 2는 급격히 커진다. 두 선의 높이 비 R(선 2 ÷ 선 1)은 온도만의 함수다. 300 K에서 0.001, 1500 K에서 0.24, 2500 K에서 0.42(에너지 차 1500 cm⁻¹ 예).</figcaption>
+        </figure>
+
+        <h2>3. 선폭으로 압력과 온도 읽기 — 도플러, 충돌, 포크트</h2>
+        <p>선이 퍼지는 까닭은 둘이다. 첫째, 분자는 제각각 다른 속도로 움직인다. 빛을 향해 오는 분자는 높은 쪽으로, 멀어지는 분자는 낮은 쪽으로 흡수 주파수가 옮겨 가, 전체적으로 선이 퍼진다. 이것이 <strong>도플러 넓어짐</strong>(Doppler broadening)이다. 모양은 종 모양인 가우스이고, 폭은 √(온도 ÷ 분자 질량)에 비례한다. 압력과는 무관하다.</p>
+        <p>둘째, 분자는 서로 부딪힌다. 부딪히면 빛의 위상이 끊겨 선이 퍼진다. 이것이 <strong>충돌 넓어짐</strong>(collisional broadening — 압력 넓어짐)이다. 모양은 꼬리가 긴 로렌츠이고, 폭은 압력에 비례한다. 온도가 오르면 충돌이 줄어 폭이 조금 좁아지며, 충돌 상대(공기·질소·수증기·연료)에 따라 계수가 다르다.</p>
+        <p>숫자로 감을 잡자. H₂O 1.4 µm 선의 도플러 반값 폭(FWHM — Full Width at Half Maximum: 세기가 절반이 되는 전체 폭)은 300 K에서 0.021 cm⁻¹, 1500 K에서 0.047 cm⁻¹다. 충돌 폭은 1기압 공기 중에서 FWHM 약 0.1 cm⁻¹(3 GHz)이고, 압력을 10배로 하면 약 10배가 된다. 낮은 압력(진공·성층권·충돌파관 뒤)에서는 도플러가, 높은 압력에서는 충돌이 지배한다.</p>
+        <p>둘을 합친 모양이 <strong>포크트</strong>(Voigt) 형상이다. 가우스와 로렌츠를 겹쳐 만든 모양으로, 가운데는 가우스처럼 둥글고 날개는 로렌츠처럼 길다. 연소실처럼 1기압 안팎, 1000~2000 K에서는 두 폭이 비슷해, 포크트로 피팅해야 한다.</p>
+        <p>여기서 압력을 읽는다. 측정한 선폭에서 도플러 성분(또는 이론값)을 빼면 충돌 폭이 남고, 충돌 계수를 알면 압력이 나온다. 반대로 압력을 알고 낮은 압력이면, 도플러 폭에서 온도를 읽을 수 있다. 압력이 높으면 도플러 폭은 충돌 폭에 묻히므로 2선 온도계를 쓴다. 그래서 실전에서는 “2선 비로 온도, 선폭(포크트 피팅)으로 압력”이 기본 조합이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch04-fig2-lineshape-voigt.png" width="1600" height="880" loading="lazy" decoding="async" alt="선 모양 도해. 왼쪽은 같은 자리에 그린 가우스(파란 점선), 로렌츠(빨간 점선), 포크트(검은 실선) 곡선과 반값 폭 표시, 아래에 도플러 넓어짐과 충돌 넓어짐 설명이 있다. 오른쪽 위에는 낮은 압력에서 온도가 오르며 넓어지는 세 곡선과 높은 압력에서 압력이 오르며 넓어지는 세 곡선이 있고, 아래에는 선 모양에서 온도·압력을 읽는 표가 있다.">
+          <figcaption>그림 4-2. 선폭과 선 모양 — 도플러(가우스, 온도·질량) + 충돌(로렌츠, 압력·충돌 상대) → 포크트. 낮은 압력에서는 온도가(왼쪽 위), 높은 압력에서는 압력이(오른쪽 위) 선을 넓힌다. H₂O 1.4 µm 도플러 폭은 300 K 0.021, 1500 K 0.047 cm⁻¹, 1기압 공기 중 충돌 폭은 약 0.1 cm⁻¹(3 GHz).</figcaption>
+        </figure>
+
+        <h2>4. 농도(몰분율) — 온도와 압력이 있어야 숫자가 된다</h2>
+        <p>적분 흡광도(선 아래 면적)는 ‘선 세기 × 분자 수 밀도 × 경로 길이’에서 온다(1장 4절). 그래서 면적을 선 세기 S(T)로 나누면 <strong>면적 밀도</strong>(column density — 경로 단면 위에 쌓인 분자 수)가 나온다. 여기까지는 온도 T만 알면 되고, 압력은 필요 없다. 스크램제트·충격파관 논문이 자주 보고하는 값이 이 면적 밀도다.</p>
+        <p>면적 밀도를 경로 길이 L로 나누면 단위 부피당 분자 수(수 밀도)가 된다. 이것을 <strong>몰분율</strong>(mole fraction, X — 전체 분자 중 그 종의 비율)로 바꾸려면 총 밀도로 나눠야 한다. 총 밀도는 압력에 비례하고 온도에 반비례한다(이상 기체: 압력 ÷ 온도). 그래서 몰분율은 <strong>면적 → S(T) → T(2선 비), P(선폭) → X</strong>의 순서로 나온다.</p>
+        <p>흔한 오해가 있다. “흡수선이 크면 농도가 높다”는 아니다. 온도가 다르면 같은 농도라도 선 세기가 달라진다. “면적을 그대로 농도로” — 경로 길이와 압력을 모르면 몰분율이 아니라 면적 밀도뿐이다. 또 광학적으로 두꺼우면 면적이 포화되므로, 약한 선·짧은 경로로 ‘얇은’ 상태에서 잰다(1장 5절).</p>
+        <p>혼합 기체에서는 H₂O와 CO₂가 서로 다른 종이지만 같은 T·P를 공유한다. 물의 2선 비로 구한 온도를 이산화탄소 선의 S(T)에 넣어 볼 수 있고, 두 종의 농도를 함께 읽어 연소의 화학양론을 가늠한다. 서로 다른 분자를 같은 온도계로 묶는 것이 TDLAS의 쓸모다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch04-fig3-concentration-chain.png" width="1600" height="820" loading="lazy" decoding="async" alt="농도 역산 흐름 도해. 적분 흡광도, 면적 밀도, 수 밀도, 몰분율 X 네 상자가 왼쪽에서 오른쪽으로 이어지고, 면적 밀도에는 온도 T가, 몰분율에는 압력 P와 T가 화살표로 들어간다. 아래에는 면적 밀도는 T만 알면 된다는 설명과 흔한 오해 상자가 있다.">
+          <figcaption>그림 4-3. 농도(몰분율)까지 가는 길 — 적분 흡광도 → 선 세기 S(T)로 나눠 면적 밀도 → 경로 L로 나눠 수 밀도 → 총 밀도(압력÷온도)로 나눠 몰분율 X. 면적 밀도까지는 T만 필요하고, 몰분율로 가려면 P와 T가 있어야 한다.</figcaption>
+        </figure>
+
+        <h2>5. 도플러 시프트 유속계 — 교차 빔 두 개로 초음속을 읽는다</h2>
+        <p>분자가 빛을 향해 오면 흡수할 때 더 높은 주파수가 필요하다. 재료가 아니라 분자가 움직이기 때문에 흡수선 전체가 옮겨 간다. 기차가 지나갈 때 사이렌 높낮이가 변하는 그 도플러 효과다. 흡수선 중심의 이동은 ‘속도 × cosθ × 파수 ÷ 광속’에 비례한다. θ는 빛의 진행 방향과 유동 방향이 이루는 각이다.</p>
+        <p>빔 하나만 쓰면 중심 이동이 속도 때문인지, 압력이나 온도로 생긴 공통 이동 때문인지 구분하기 어렵다. 그래서 <strong>교차 빔</strong>(crossed-beam)을 쓴다. 같은 측정점에 두 빔을 유동 축에 대해 +θ와 −θ로 엇갈려 통과시킨다. 유동과 같은 방향으로 가는 빔은 높은 파수 쪽(파랑)으로, 반대 방향으로 가는 빔은 낮은 쪽(빨강)으로 이동한다. 두 중심의 차이는 2Δν가 되어 공통 이동이 상쇄되고, 온도·압력이 한 일은 사라진다.</p>
+        <p>숫자 감각을 잡아 보자. 파수 7143 cm⁻¹(1.4 µm) 선, 속도 2000 m/s, θ 45°라면 이동량 Δν는 약 0.034 cm⁻¹(1.0 GHz)다. 두 빔의 중심 차이는 약 0.067 cm⁻¹(2.0 GHz). 1500 K에서 물 선의 도플러 폭 0.047 cm⁻¹와 비슷한 크기라 선 안에서 충분히 읽힌다. 이 때문에 도플러 유속계는 초음속(수백~수천 m/s)에 잘 맞는다. 반대로 수십 m/s의 저속이면 이동량이 0.001 cm⁻¹ 수준으로 선폭보다 훨씬 작아 어렵다.</p>
+        <p>측정은 이렇게 한다. ① 두 빔을 같은 점에 ±θ로 교차하고 θ를 정확히 잰다(θ 1° 오차면 45° 기준 속도 약 1.7% 오차). 2f WMS(파장 변조 분광)로 두 빔의 흡수선 중심을 정밀하게 읽는다. ② 같은 시각에 두 중심을 기록해 차이를 구한다. ③ 차이를 ‘2 × 파수 ÷ 광속 × cosθ’로 나누면 속도가 나온다. 빔 정렬과 진동, 그리고 두 빔이 지나는 경로의 길이를 맞추는 일이 정확도를 좌우한다.</p>
+        <p>실제 현장 예가 있다. 스탠퍼드 연구팀은 2009년 NASA 랭글리 직접 연결 초음속 연소 시험 시설의 스크램제트 격리부에서, 마하 7 조건의 질량 유속을 TDLAS로 쟀다. 2014년에는 직접 연결 스크램제트 연소실에서 1.4 µm 물 선의 온도·면적 밀도·속도를 시선별로 읽어, CFD(Computational Fluid Dynamics — 전산 유체 역학)와 비교한 연구가 나왔다. 수증기 선 두 개와 교차 빔이면 온도·농도·속도를 한 측정점에서 동시에 얻는다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p15-ch04-fig4-doppler-velocimetry.png" width="1600" height="960" loading="lazy" decoding="async" alt="도플러 시프트 유속계 도해. 위에는 유동이 왼쪽에서 오른쪽으로 가는 덕트와 측정점에서 엇갈리는 두 빔(레이저 A와 B), 창문과 각도 θ가 그려져 있다. 아래 왼쪽에는 상류 빔이 낮은 쪽, 하류 빔이 높은 쪽으로 이동한 두 흡수 골과 중심 차이 2Δν가, 오른쪽에는 2000 m/s·45도 예시와 측정 순서가 있다.">
+          <figcaption>그림 4-4. 도플러 시프트 유속계 — 유동(왼쪽 → 오른쪽)에 대해 +θ와 −θ로 교차한 두 빔. 유동과 같은 방향 빔 A는 높은 파수 쪽(파랑)으로, 반대 방향 빔 B는 낮은 쪽(빨강)으로 흡수선 중심이 이동한다. 두 중심의 차이 2Δν가 속도에 비례하며, 압력·온도에 의한 공통 이동은 상쇄된다.</figcaption>
+        </figure>
+
+        <h2>6. 네 숫자를 한 번에 — 어떤 선과 빔을 고를까</h2>
+        <p>현장에서 가장 많이 쓰는 조합은 ‘물(H₂O) 1.4 µm 두 선 + 교차 빔’이다. 연소 생성물인 물은 거의 어디에나 있고, 1.4 µm 대역에 적당한 세기의 선이 많으며, InGaAs 검출기와 DFB 레이저가 싸다. 물의 두 선으로 온도를, 선폭(포크트)으로 압력을, 면적과 S(T)·총 밀도로 농도를, 교차 빔의 중심 차이로 속도를 얻는다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 무엇을 재려면 어디를 읽고 무엇이 필요한가</caption>
+            <thead>
+              <tr><th scope="col">측정량</th><th scope="col">어디서 읽나</th><th scope="col">필요한 것 · 조건</th><th scope="col">주의</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">온도 T</th><td>2선의 면적 비 R (또는 낮은 압력에서 도플러 폭)</td><td>에너지 차 큰 선 쌍, HITRAN 선 세기, 같은 경로</td><td>간섭 선·포화·온도 불균일(경로 평균)</td></tr>
+              <tr><th scope="row">압력 P</th><td>충돌(로렌츠) 선폭, 포크트 피팅</td><td>충돌 계수(충돌 상대·온도 의존), 도플러 보정</td><td>충돌 상대를 모르면 수 % 오차</td></tr>
+              <tr><th scope="row">농도 X</th><td>적분 흡광도 → S(T) → 총 밀도(압력÷온도)</td><td>T와 P(면적 밀도까지는 T만)</td><td>두꺼운 흡수·베이스라인·S(T) 정확도</td></tr>
+              <tr><th scope="row">속도 U</th><td>교차 빔 두 흡수선 중심의 차이 2Δν</td><td>±θ 교차 빔, 정확한 θ, 2f 중심 정밀도</td><td>θ 오차·진동·빔 스티어링, 저속에는 약함</td></tr>
+              <tr><th scope="row">면적 밀도</th><td>적분 흡광도 ÷ S(T)</td><td>온도 T, 경로 L</td><td>P 없이 보고 가능 — 논문의 단골 값</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2>7. 한계와 정직한 말 — 경로 평균이라는 것</h2>
+        <p>TDLAS는 빔이 지나간 길 전체를 합쳐 읽는다. 그래서 온도와 농도는 원칙적으로 ‘경로 평균’이다. 연소실 안에서 물이 한쪽에만 몰려 있거나 온도가 축 방향으로 크게 다르면, 하나의 선 모양은 서로 다른 조건의 흡수선이 겹쳐 넓어진 결과다. 이때 2선 비와 선폭은 ‘겉보기 온도·압력’이 된다.</p>
+        <p>대응은 세 가지다. 여러 시선(수직·수평)으로 경로를 나눠 재고 단층 촬영으로 2차원 단면을 되살린다(2부 5장 TDLAT — Tunable Diode Laser Absorption Tomography, 파장 가변 다이오드 레이저 흡수 단층 촬영). 또는 레이저를 이동시켜 여러 점을 순차적으로 잰다. 경로가 짧고 균일한 곳(격리부, 노즐 목, 직선관)을 고르는 것도 방법이다.</p>
+        <p>또 하나. 압력을 따로 재지 않고 ‘압력은 알고 있다’고 가정하는 현장이 많다. 플리넘(정압실) 압력이나 벽면 정압공으로 압력을 알면 선폭 피팅을 생략할 수 있어 계산이 단순해진다. 하지만 충격파가 지나가거나 연소로 압력이 오르면 그 가정이 틀어지므로, 가능하면 선폭에서 압력을 함께 읽는 것이 좋다.</p>
+
+        <h2>8. 한눈에 정리</h2>
+        <p><strong>온도</strong> — 낮은 준위 선과 높은 준위 선의 면적 비. R은 온도만의 함수(농도·경로 약분). ΔE 크고, 파장 가깝고, 간섭 없는 선 쌍. <strong>압력</strong> — 충돌(로렌츠) 선폭. 도플러(가우스)는 온도·질량, 충돌은 압력·충돌 상대. 합쳐진 것이 포크트. <strong>농도</strong> — 면적 → S(T) → 면적 밀도 → 경로 L → 수 밀도 → 총 밀도(압력÷온도) → 몰분율.</p>
+        <p><strong>속도</strong> — 유동 축에 ±θ로 교차한 두 빔. 유동과 같은 방향 빔은 파랑(높은 파수), 반대 빔은 빨강(낮은 파수)으로 이동. 두 중심 차이 2Δν가 속도에 비례하고 공통 이동은 상쇄된다. 2000 m/s·45°면 Δν 0.034 cm⁻¹(1 GHz).</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기 · 소리로 도플러 효과와 ‘비의 힘’ 느끼기</strong>
+          <br>① <strong>구급차·기차 지나가기</strong> — 큰길이나 철길 옆에 서서 사이렌이나 기적이 가까워졌다 멀어질 때의 높낮이 변화를 들어 보세요. 다가올 때 높고, 지나간 뒤 낮아집니다. 흡수선 중심이 옮겨 가는 것과 같은 도플러 효과입니다.
+          <br>② <strong>스마트폰으로 재 보기</strong> — 소리 분석 앱(스펙트럼 분석기)으로 지나가는 소리를 녹음해 보세요. 시간에 따라 봉우리 주파수가 높은 쪽에서 낮은 쪽으로 미끄러지는 것이 보입니다. ‘중심 위치의 이동을 읽는다’는 점이 TDLAS 유속계와 같습니다.
+          <br>③ <strong>비가 약분된다는 생각</strong> — 같은 크기의 두 봉우리 중 하나만 2배로 키우면 비는 0.5에서 1로 두 배가 됩니다. 하지만 두 봉우리를 함께 3배로 키우면 비는 그대로 0.5입니다. 2선 온도계가 농도·경로를 약분하는 것도 같은 셈입니다.
+        </div>
+
+        <figure class="photo">
+          <img src="assets/img/p15-ch04-photo1-x51-htt.jpg" width="2000" height="2987" loading="lazy" decoding="async" alt="NASA 랭글리 8피트 고온 풍동에서 마하 5 조건을 모사한 지상 시험 중인 X-51A 스크램제트 엔진 SJX61-2의 모습. 파란빛 조명 아래 긴 금속 엔진이 원형 시험부 안에 놓여 있다.">
+          <figcaption>
+            그림 4-5. 마하 5 비행 조건을 모사한 NASA 랭글리 8피트 고온 풍동 지상 시험의 X-51A 스크램제트 엔진(SJX61-2). 이 덕트 안으로 레이저 빔을 통과시켜 물의 두 선으로 온도·농도·속도를 읽는다 — 슐리렌 사진으로 볼 수 없는 숫자다.
+            <span class="credit">사진: NASA, 2010, <a href="https://commons.wikimedia.org/wiki/File:X-51A_Makes_Longest_Scramjet_Flight.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo" style="max-width:460px;margin-left:auto;margin-right:auto;">
+          <img src="assets/img/p15-ch04-photo2-arc-scramjet.jpg" width="1228" height="1536" loading="lazy" decoding="async" alt="NASA 랭글리 아크 가열 스크램제트 시험 시설 뒤편에 서 있는 거대한 100피트 지름 진공 구체의 흑백 사진.">
+          <figcaption>
+            그림 4-6. NASA 랭글리 아크 가열 스크램제트 시험 시설 뒤편의 100피트(약 30 m) 지름 진공 구체(1963년 촬영). 아크 가열로 데운 고온 공기를 스크램제트에 흘리고 진공 구체로 받아내는 설비로, TDLAS가 시험하는 마하 5~7의 조건이 여기서 만들어진다.
+            <span class="credit">사진: NASA Langley Research Center, 1963, <a href="https://commons.wikimedia.org/wiki/File:NASA_Langley_Arc-Heated_Scramjet_Test_Facility_(5278071270).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo" style="max-width:500px;margin-left:auto;margin-right:auto;">
+          <img src="assets/img/p15-ch04-photo3-scramjet-complex.jpg" width="543" height="433" loading="lazy" decoding="async" alt="NASA 랭글리 스크램제트 시험 단지의 아크 히터와 노즐에 연결된 많은 냉각수 배관이 얽힌 모습과 오른쪽에 문이 열린 원통형 시험부.">
+          <figcaption>
+            그림 4-7. 스크램제트 시험 단지의 아크 히터·노즐 냉각수 배관(1998년). 오른쪽 문이 열린 원통형 시험부가 측정 구역이다 — 이 안에 창문과 광섬유, 검출기를 두고 시험부 밖에서 격리된 레이저로 빛을 보낸다.
+            <span class="credit">사진: NASA Langley Research Center, 1998, <a href="https://commons.wikimedia.org/wiki/File:Scramjet_Test_Complex_(9443226599).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+          </figcaption>
+        </figure>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://doi.org/10.1016/j.pecs.2017.04.002" rel="noopener">C. S. Goldenstein et al., Infrared laser-absorption sensing for combustion gases, <em>PECS</em> 60 (2017)</a> · <a href="https://link.springer.com/book/10.1007/978-1-4939-2547-6" rel="noopener">R. K. Hanson, R. M. Spearrin &amp; C. S. Goldenstein, <em>Spectroscopy and Optical Diagnostics for Gases</em> (Springer, 2016)</a> · <a href="https://doi.org/10.2514/6.2014-1241" rel="noopener">I. A. Schultz et al., Spatially-resolved TDLAS measurements of temperature, H2O column density, and velocity in a direct-connect scramjet combustor, AIAA 2014-1241</a> · <a href="https://ntrs.nasa.gov/citations/20205010451" rel="noopener">NASA Langley — DCSCTF Test Capabilities and Historical Perspective (2020)</a> · <a href="https://ntrs.nasa.gov/citations/20120008833" rel="noopener">M. S. Brown et al., Optical Measurements at the Combustor Exit of the HIFiRE 2 Ground Test Engine (NASA, 2012)</a> · <a href="https://ntrs.nasa.gov/citations/20130001729" rel="noopener">K. M. Busa et al., Spatially Resolved Temperature and Water Vapor Concentration Distributions by TDLAT (NASA, 2012)</a> · <a href="https://doi.org/10.1016/j.jqsrt.2021.107949" rel="noopener">I. E. Gordon et al., The HITRAN2020 molecular spectroscopic database, <em>JQSRT</em> 277 (2022)</a> · <a href="https://commons.wikimedia.org/wiki/File:X-51A_Makes_Longest_Scramjet_Flight.jpg" rel="noopener">NASA — X-51A SJX61-2 ground test (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:NASA_Langley_Arc-Heated_Scramjet_Test_Facility_(5278071270).jpg" rel="noopener">NASA — Arc-Heated Scramjet Test Facility (Wikimedia Commons)</a> · <a href="p15-ch03.html">15편 3장. 직접 흡수(DAS) vs 파장 변조(WMS) — 1f·2f</a> · <a href="p14-ch07.html">14편 7장. 실제 적용 사례와 정량 슐리렌</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p15-ch03.html">
+          <span class="k">이전 글</span>
+          <span class="t">15편 3장. 직접 흡수(DAS) vs 파장 변조(WMS) — 1f·2f와 노이즈 싸움</span>
+        </a>
+        <a class="next" href="index.html#p15-outline">
+          <span class="k">15편 1부 완결 · 2부 예정</span>
+          <span class="t">15편 전체 목차로 (5 / 8 발행 · 1부 완결)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>오감으로 느끼는 열·유체 이야기</em></span>
+    <span><a href="index.html#outline">1편 목차</a> · <a href="index.html#p2-outline">2편 목차</a> · <a href="index.html#p3-outline">3편 목차</a> · <a href="index.html#sup2-outline">4편 목차</a> · <a href="index.html#p4-outline">5편 목차</a> · <a href="index.html#p5-outline">6편 목차</a> · <a href="index.html#p6-outline">7편 목차</a> · <a href="index.html#p7-outline">8편 목차</a> · <a href="index.html#sup3-outline">9편 목차</a> · <a href="index.html#p10-outline">10편 목차</a> · <a href="index.html#p11-outline">11편 목차</a> · <a href="index.html#p12-outline">12편 목차</a> · <a href="index.html#p13-outline">13편 목차</a> · <a href="index.html#p14-outline">14편 목차</a> · <a href="index.html#p15-outline">15편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261223b"></script>
+</body>
+</html>
