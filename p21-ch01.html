@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21편 1장(초안). 지상연소 시험 — 직접연결식으로 터보·램·로켓·DMRJ 천이를 검증한다 — 바람과 불의 공학</title>
+<meta name="description" content="21편 1장(초안) — 챌린지 규모(250 N급 RC 터보, 공기 0.5 kg/s) 직접연결식 지상연소 시험 셀: 비티에이티드 히터 열부하 0.03~0.87 MW, CH₄/O₂ 보충, 200 bar 공기 뱅크 30 s 64.6 L(정격)/80.7 L(블로다운), RC 터보 고온 격리, 3단계 로드맵, 준자유류 확장 2.62~4.36 MW, 인터록 10항목, 손계산 2문항. 도해 3·사진 5·표 9·수식 카드 5·스크립트·CSV.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-ch01.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="21편 1장(초안). 지상연소 시험 — 직접연결식으로 터보·램·로켓·DMRJ 천이를 검증한다">
+<meta property="og:description" content="공기 0.5 kg/s 직접연결식 시험 셀 — T₀ 360~1,800 K, 히터 0.03~0.87 MW, CH₄ 0.6~18.4 g/s, 공기 뱅크 64.6/80.7 L(30 s), D* 146~15.5 mm, 준자유류 3~5배(2.62~4.36 MW). 초안.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-ch01.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch01-fig1-testcell.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="21편 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "21편 1장(초안). 지상연소 시험 — 직접연결식으로 터보·램·로켓·DMRJ 천이를 검증한다",
+  "description": "공기 0.5 kg/s 직접연결식 시험 셀 — T₀ 360~1,800 K, 히터 0.03~0.87 MW, CH₄ 0.6~18.4 g/s, 공기 뱅크 64.6/80.7 L(30 s), D* 146~15.5 mm, 준자유류 3~5배(2.62~4.36 MW). 초안.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p21-ch01.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch01.html",
+  "image": "https://sangwookjin.github.io/assets/img/p21-ch01-fig1-testcell.png",
+  "articleSection": "21편 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">21편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">21편 · 다중복합 사이클 챌린지 (초안)</a>
+        </nav>
+        <p class="eyebrow">21편 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험 · 1장 (초안)</p>
+        <span class="chip">21편 · 1장 · 초안</span>
+        <h1>지상연소 시험 — <span style="white-space:nowrap">직접연결식으로</span> <span style="white-space:nowrap">터보·램·로켓·DMRJ 천이를</span> 검증한다</h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 28분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead"><strong>초안(Draft)이다.</strong> 새 편 <strong>21편 「다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험」</strong>의 첫 장으로, 챌린지 규모(200~300 N급 RC 터보제트, 공기 유량 약 0.5 kg/s)에서 <strong>직접연결식(Direct-Connect) 지상연소 시험 셀</strong>을 만들 수 있는지 1차 계산으로 따져 본다. 기준 유량 0.5 kg/s에서 마하 1~5를 흉내 낼 때 히터 열부하는 <strong>0.03~0.87 MW</strong>, 30초 런 공기 뱅크는 200 bar에서 <strong>64.6 L(정격) / 80.7 L(200→40 bar 블로다운)</strong>이다. RC 터보 고온 격리, 3단계 로드맵, 준자유류 확장(열부하 2.62~4.36 MW), 인터록 초안 10항목, 손계산 예제 2문항까지 담았다. 숫자는 모두 1차 계산이고, 기종·치수·예산은 2~5장에서 확정한다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 초안이라는 말 — 질문 하나에서 출발한다</h2>
+        <p>질문은 이랬다. “<strong>챌린지에서 터보·램·로켓·이중램 천이를, 가스터빈은 RC 것을 적용하는 것을 기준으로 한 지상연소 시험을 해볼 수 있을까? 직접연결식을 기본으로 하고 확장해서는 준자유류 시험으로.</strong>”</p>
+        <p>답을 먼저 적으면 이렇다. <strong>직접연결식(Direct-Connect) 지상연소 시험은 챌린지 규모에서 충분히 가능하다.</strong> 다만 <strong>RC 터보까지 한 덕트에 통째로 묶어 전 구간을 한 번에 돌리는 것은 어렵다.</strong> 상온용 RC 터보는 마하 2를 넘는 가열 공기를 버티지 못하므로, 고온 구간에서는 터보를 완전히 떼어 내고 돌려야 한다. 역할을 나누면 설비도 값도 훨씬 작아진다.</p>
+        <p>이 장은 <strong>초안</strong>이다. 21편 「다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험」의 전체 구상(프롤로그 + 5장) 가운데 첫 장을 먼저 정리한 것이고, 확정본이 아니다. 그래서 이 장의 목표는 “완성된 설계서”가 아니라 <strong>다음 장들이 딛고 설 숫자와 질문</strong>을 깔아 두는 일이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch01-photo1-x51a-ground.jpg" width="1000" height="1494" loading="lazy" decoding="async" alt="NASA 랭글리의 고온 시험 설비 안에서 마하 5 비행 조건을 흉내 내는 지상 시험을 마친 SJX61-2 스크램제트 엔진. 뒤쪽의 검은 원형 노즐에서 밝은 배기가 보인다.">
+          <figcaption>그림 1-1. 미국 공군 X-51A의 추진기관 <strong>SJX61-2</strong>가 NASA 랭글리연구소에서 <strong>마하 5 비행 조건을 흉내 내는 지상 시험</strong>을 마친 모습. 이 장이 하려는 일이 바로 이런 시험의 ‘아주 작은 사촌’ — 비행기를 띄우지 않고, 땅 위에서 흡입구·연소기·노즐만 고온 유동에 물려 보는 것이다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:X-51A_Makes_Longest_Scramjet_Flight.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <p>이 장이 답하려는 질문은 다섯이다. ① 챌린지 규모(재활용 추진기관, 200~300 N급 RC 터보)가 정확히 무엇을 요구하는가(2절) ② 직접연결식 시험 셀은 무엇으로 이루어지고 설비는 얼마나 커지는가(3절) ③ 상온용 RC 터보를 고온 유동에서 어떻게 지키는가(4절) ④ 어떤 순서로 시험하고(5절), 준자유류로 확장하면 설비가 얼마나 커지는가(6절) ⑤ 천이·역류를 무엇으로 막고(7절), 손으로 계산이 맞는지(8절).</p>
+
+        <div class="callout">
+          <strong>이 글은 초안(Draft)입니다</strong>
+          ① 이 장의 모든 수치는 <strong>1차 계산</strong>이다. 공기 유량 0.5 kg/s, 자유류 기준 온도 300 K, 등엔트로피 압축(회복률 1.0), 연소효율 0.95 같은 가정을 세워 두고 계산했다. ② 챌린지의 앞선 검토(2절의 표 2-1·2-2)는 <strong>1D ΔV·질량 예산 수준의 1차 타당성</strong>이므로, 설계 정본으로 쓰려면 공력·열·구조 해석이 더 필요하다. ③ <strong>실제 선정할 RC 터보 모델, 시험 시간, 연소기 단면 치수, 예산 범위</strong>는 아직 정해지지 않았다(9절의 열린 결정 목록). ④ 이 장은 21편의 나머지 장(2~5장)이 이어질 것을 전제로 한 <code>p21-ch01.html</code>이다.
+        </div>
+
+        <h2 id="sec2">2. 챌린지 전제 — 재활용 추진기관과 ‘천음속 골짜기’</h2>
+        <p>21편의 목표는 <strong>재활용 추진기관</strong>을 기반으로 한 다중복합 사이클 시현이다. 일회용 고체 부스터는 쓰지 않는다. 단발 최고 속도보다 <strong>반복 점화·출력 조절·빠른 정비(턴어라운드)</strong>가 1순위이므로, 네 모드를 차례로 넘기는 릴레이를 기준 그림으로 둔다 — <strong>RC 터보제트(대략 마하 0~2) → 램제트(2~4) → 이중모드 램제트 DMRJ(4~7) → 로켓(7~10, 고도 60 km)</strong>.</p>
+        <p>여기서 ‘가스터빈’은 <strong>200~300 N급 소형 RC 터보제트</strong>다. 공기 유량은 약 <strong>0.4~0.6 kg/s</strong>, 정지 상태 기준 전온도 한계는 약 <strong>288~330 K</strong>(상온 공기)다. 이 장은 그 가운데 <strong>0.5 kg/s</strong>를 기준 유량으로 잡는다 — 대표값의 한가운데다.</p>
+        <p>앞선 1차 검토에서, 한 기체에 네 모드를 모두 넣는 <strong>단일 4모드 통합</strong>은 무게 예산에서 바로 벽에 부딪혔다. 민감도 세 수준을 표로 묶으면 이렇다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. 단일 기체 4모드 통합의 1차 타당성 민감도 — M 0~10 · 고도 60 km · 250 N RC 터보 1기 기준 (앞선 Python 1차 모델)</caption>
+            <thead><tr><th>조건</th><th>건조중량</th><th>연료비</th><th>총중량 M<sub>0</sub></th><th>정지 T/W</th><th>천음속 여유</th></tr></thead>
+            <tbody>
+              <tr><th>① 낙관 (1차)</th><td>26.6 kg</td><td>49.3 %</td><td>52.5 kg</td><td>0.49</td><td><strong>−120 N</strong></td></tr>
+              <tr><th>② 현실 (중간)</th><td>42.0 kg</td><td>59.4 %</td><td>103.4 kg</td><td>0.25</td><td><strong>−332 N</strong></td></tr>
+              <tr><th>③ 보수 (비관)</th><td>58.0 kg</td><td>67.9 %</td><td>180.8 kg</td><td>0.14</td><td><strong>−595 N</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-1의 가정: 네 모드 비추력 <em>I</em><sub>sp</sub>를 낙관·현실·보수로 나누고, 소형 스케일의 스크램 이득 감소(1,000 → 550 s)와 열보호재(TPS) 중량 증가를 반영했다. 천음속 여유는 마하 1.1·동압 25 kPa·<em>C</em><sub>d</sub> 0.085의 단순 항력(<em>F</em> = <em>C</em><sub>d</sub> <em>q</em> <em>S</em>) 추정치다. 낙관 조건조차 천음속 항력 370 N &gt; RC 터보 250 N이라 1기로는 음속 돌파가 안 된다.</figcaption>
+        </figure>
+
+        <p>표 2-1을 읽는 법은 한 줄이다. <strong>250 N RC 터보 1기가 버티는 천음속 돌파 한계는 총중량 약 25 kg 이하뿐</strong>이고, 현실 조건에서는 연료만 60 kg 가까이 필요해 총중량이 두 배(103.4 kg)로 뛴다. 그래서 “터보 하나로 4모드를 다 밀어 올린다”는 그림은 종이 위에서도 닫힌다.</p>
+        <p>그 대신 앞선 검토가 찾아낸 해법이 <strong>‘천음속과 점화 골짜기만 로켓으로 메우기’</strong>다. 로켓을 주 추진기관이 아니라 <strong>CH₄/GOX 펄스 보강기</strong>로만 쓴다. 이때의 추진제 양은 이렇게 작다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-2. CH₄/GOX 펄스 보강의 추진제 소요 — <em>I</em><sub>sp</sub> 300 s · O/F 3.2 · 35 kg 기체 기준 1차 추정</caption>
+            <thead><tr><th>맡기는 구간</th><th>추력 × 시간</th><th>충격량</th><th>추진제</th><th>35 kg 기체 대비</th></tr></thead>
+            <tbody>
+              <tr><th>천음속만</th><td>300 N × 15 s</td><td>4,500 N·s</td><td>1.53 kg</td><td>4.4 %</td></tr>
+              <tr><th>천음속 + 램 점화</th><td>400 N × 25 s</td><td>10,000 N·s</td><td><strong>3.40 kg</strong> (CH₄ 0.81 + O₂ 2.59)</td><td><strong>9.7 %</strong></td></tr>
+              <tr><th>M 7→10 + 60 km 본격 가속</th><td>1,000 N × 50 s</td><td>50,000 N·s</td><td>17.0 kg</td><td>48.6 %</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-2의 35 kg 기체 기준은 21편 앞선 검토의 가정이다. ‘천음속 + 램 점화’ 구간이 3.40 kg으로 가장 효율이 좋다 — 로켓을 주 추진기관이 아니라 ‘골짜기 메우기’로만 쓰면 추진제가 10 % 안쪽으로 줄어든다.</figcaption>
+        </figure>
+
+        <p>이 표가 지상연소 시험에 주는 메시지는 세 가지다. 첫째, <strong>시험의 핵심은 최고 속도가 아니라 천이(transition)와 역류</strong>다 — 터보→램, 램→DMRJ, 그리고 로켓 펄스가 합류하는 순간. 둘째, <strong>400 N급 CH₄/GOX 펄스 로켓</strong>이 지상 시험 셀에서도 주인공이다. 셋째, 천음속 골짜기용 펄스 보강이 실제로 항력을 넘는지 보려면 <strong>추력 핸드오프</strong>(터보가 줄이고 로켓이 받는 겹침 구간)를 땅 위에서 먼저 재 봐야 한다.</p>
+        <p>그래서 이 시험 셀이 재현해야 할 ‘천이 3+1’은 이렇게 정리된다 — ① 터보→램(대략 마하 2 전후), ② 램→DMRJ(마하 4~5), ③ 로켓 펄스 합류(천음속·점화 골짜기), 그리고 확장 단계에서 ④ 흡입구 시동·언스타트 마진(준자유류).</p>
+
+        <h2 id="sec3">3. 직접연결식 시험 셀 — 공기 뱅크에서 배기까지 9개 블록</h2>
+        <p><strong>직접연결식(Direct-Connect)</strong>은 비행 흡입구를 떼어 내고, 시험 설비가 만든 고온·고압 공기를 <strong>흡입구 면에 직접</strong> 물려 주는 방식이다. 비행 마하수를 흉내 내려면 세 가지만 맞히면 된다 — <strong>전압 P<sub>0</sub>·전온도 T<sub>0</sub>·질량유량 ṁ</strong>. 대신 흡입구 앞의 충격파, 흡입구 밖으로 새는 유출(spillage), 흡입구 시동/언스타트는 <strong>직접연결식이 재현하지 못한다</strong>. 그것까지 보려면 6절의 준자유류(Semi-Freejet)로 확장해야 한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch01-fig1-testcell.png" width="1600" height="980" loading="lazy" decoding="async" alt="직접연결식 다중복합 사이클 지상연소 시험 셀 개념도. 왼쪽부터 고압 공기 뱅크(200 bar, 300 K), 조압 밸브, 비티에이티드 히터(CH4/O2 버너+O2 보충, T0 360~1,800 K), 직접연결 노즐(M 1~5)을 지나 분기 매니폴드에서 위쪽 고온 바이패스 덕트(수냉 댐퍼)와 아래쪽 RC 터보 분기(격리 밸브 2개)로 갈라져 격리부(압력 탭 p1~p4), 램/DMRJ 연소기(CH4/GOX 펄스 로켓 400 N급), 수냉 배기 디퓨저로 이어진다. 유동은 왼쪽에서 오른쪽.">
+          <figcaption>그림 1-2. 직접연결식(Direct-Connect) 다중복합 사이클 지상연소 시험 셀 개념도(초안). 위쪽 <strong>모드 B(고온 천이)</strong>에서는 RC 터보 분기를 격리 밸브 2개로 닫고 바이패스 댐퍼를 연다. 아래쪽 <strong>모드 A(상온~저속 통합)</strong>에서는 바이패스를 닫고 RC 터보로 흘린다. ① 공기 뱅크 ② 조압 밸브 ③ 비티에이티드 히터 ④ 직접연결 노즐 ⑤ 바이패스 댐퍼 ⑥ RC 터보 분기 ⑦ 격리부 ⑧ CH₄/GOX 펄스 로켓 + 램/DMRJ 연소기 ⑨ 수냉 배기. 모든 수치는 3절의 계산값이다.</figcaption>
+        </figure>
+
+        <p>블록을 왼쪽부터 하나씩 짚는다.</p>
+        <p><strong>① 고압 공기 뱅크.</strong> 200 bar·300 K 공기를 저장한다. 30초 런이면 64.6 L(정격 200 bar 기준) 또는 200→40 bar로 블로다운하며 쓰면 80.7 L다 — 50 L 실린더 한두 병 규모다.</p>
+        <p><strong>② 조압 밸브.</strong> 뱅크의 200 bar를 히터가 요구하는 전압 P<sub>0</sub>로 낮춰 준다. 마하 4(18 km)면 1.14 MPa, 마하 5(18 km)면 3.97 MPa다. 10 km 기준 마하 5는 14.0 MPa(140 bar)라 200 bar 뱅크로는 조압 여유가 거의 없다 — 그래서 고온 시험은 <strong>18~25 km 기준</strong>으로 잡는다.</p>
+        <p><strong>③ 비티에이티드 히터(Vitiated Heater).</strong> CH₄와 O₂를 태워 공기를 전온도 T<sub>0</sub>까지 올린다. 연소로 O₂가 줄기 때문에, 시험 기체의 O₂ 몰분율이 21 %가 되도록 <strong>O₂를 보충</strong>한다. T<sub>0</sub> 360~1,800 K에서 열부하는 0.03~0.87 MW다.</p>
+        <p><strong>④ 직접연결 노즐.</strong> 전압 P<sub>0</sub>·전온도 T<sub>0</sub>의 시험 기체를 마하 M까지 가속한다. 18 km·시험 기체 유량 기준 목 지름 D*는 마하 1에서 146 mm, 마하 4에서 24.9 mm, 마하 5에서 15.5 mm다.</p>
+        <p><strong>⑤ 바이패스 댐퍼(수냉).</strong> 고온 구간(M ≥ 2)에서만 연다. 닫힌 상태에서도 고온 유동이 터보 쪽으로 새지 않도록 수랭 시트로 막는다.</p>
+        <p><strong>⑥ RC 터보 분기.</strong> 250 N급 RC 터보제트를 넣는 가지다. 입구·출구 <strong>격리 밸브 2개</strong>와 <strong>N₂ 퍼지</strong>로 고온 구간에서 완전히 떼어 낸다(4절).</p>
+        <p><strong>⑦ 격리부(Isolator).</strong> 등단면(면적이 커지지 않는) 덕트다. 위벽에 압력 탭 <strong>p1~p4</strong>를 두어 이중모드 연소기의 충격파열 위치와 역류(언스타트)를 감시한다.</p>
+        <p><strong>⑧ 램/DMRJ 연소기 + CH₄/GOX 펄스 로켓.</strong> 400 N급 CH₄/GOX 펄스 로켓이 점화·천이 순간의 ‘골짜기’를 메운다. 램(아음속 연소)과 DMRJ(초음속 연소)는 같은 연소기에서 연료 분사로 모드를 바꾼다.</p>
+        <p><strong>⑨ 수냉 배기 디퓨저·이젝터.</strong> 고온 배기를 식히고 배압을 대기 쪽으로 낮춘다. 배압이 높으면 격리부가 밀려 올라가 언스타트가 난다.</p>
+
+        <p>이제 이 셀의 크기를 정하는 다섯 식을 차례로 세운다. 모든 식에 <strong>기호 풀이 표와 대입 예</strong>를 붙였다.</p>
+
+        <section class="formula-card" id="eq-1-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-1</span><h3 class="formula-card__title">전온도와 전압 — 비행 마하가 요구하는 시험 기체 상태</h3></div>
+          <p class="formula-card__where">등엔트로피 총·정 관계 · 20편 1장 식 1-1과 같은 식 · γ = 1.4</p>
+          <p class="formula-card__why">정지해 있던 공기를 마하 M으로 달리게 하고 다시 멈추면 그만큼 온도와 압력이 ‘올라’ 있다. 이 올라간 값이 시험 기체가 가져야 할 <strong>전온도 T<sub>0</sub>·전압 P<sub>0</sub></strong>다. 공기가 빠를수록 T<sub>0</sub>는 마하의 제곱으로, P<sub>0</sub>는 3.5제곱으로 커진다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">전온도</span><span class="eq-body"><i>T</i><sub>0</sub> = <i>T</i><sub>∞</sub> [ 1 + ((<i>γ</i> − 1)/2) <i>M</i><sup>2</sup> ] = <i>T</i><sub>∞</sub> [ 1 + 0.2 <i>M</i><sup>2</sup> ]</span></div>
+            <div class="eq-line"><span class="eq-label">전압</span><span class="eq-body"><i>P</i><sub>0</sub> = <i>p</i><sub>∞</sub> [ 1 + 0.2 <i>M</i><sup>2</sup> ]<sup><i>γ</i>/(<i>γ</i> − 1)</sup> = <i>p</i><sub>∞</sub> [ 1 + 0.2 <i>M</i><sup>2</sup> ]<sup>3.5</sup></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 4.0)</span><span class="eq-body"><i>T</i><sub>0</sub> = 300 × (1 + 0.2 × 16) = 300 × 4.2 = <strong>1,260 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (18 km)</span><span class="eq-body"><i>p</i><sub>∞</sub> 7.565 kPa → <i>P</i><sub>0</sub> = 7.565 × 4.2<sup>3.5</sup> = 7.565 × 151.8 = <strong>1,139 kPa</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>0</sub></td><td><span class="sym-term">전온도(정체 온도)</span> <span class="sym-origin">(total / stagnation temperature)</span><br><span class="sym-desc">흐름을 완전히 멈췄을 때의 온도 — 히터가 맞춰야 할 시험 기체 온도</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>P</i><sub>0</sub></td><td><span class="sym-term">전압(정체 압력)</span> <span class="sym-origin">(total / stagnation pressure)</span><br><span class="sym-desc">흐름을 등엔트로피로 멈췄을 때의 압력 — 조압 밸브·노즐이 맞춰야 할 압력</span></td><td class="sym-unit-cell">kPa</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>∞</sub>, <i>p</i><sub>∞</sub></td><td><span class="sym-term">자유류 정온도·정압</span> <span class="sym-origin">(freestream static temperature, pressure)</span><br><span class="sym-desc">고도·표준대기 값. 10/18/25 km에서 각각 223.3/216.7/221.7 K, 26.5/7.565/2.527 kPa</span></td><td class="sym-unit-cell">K, kPa</td></tr>
+            <tr><td class="sym-cell"><i>M</i></td><td><span class="sym-term">마하 수</span> <span class="sym-origin">(Mach number)</span><br><span class="sym-desc">흐름 속도 ÷ 그 지점 음속 — 1.0~5.0을 시험한다</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">공기 1.4 → (γ−1)/2 = 0.2, γ/(γ−1) = 3.5</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 이 장은 자유류 온도를 <b>300 K로 고정</b>해 계산한다(보수적). 실제 18 km 자유류 216.7 K로 잡으면 마하 4에서 T<sub>0</sub>는 910 K로 내려가고 히터 열부하는 0.55 → 0.32 MW로 약 41 % 줄어든다(8절 예제 1).</p>
+        </section>
+
+        <section class="formula-card" id="eq-1-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-2</span><h3 class="formula-card__title">비티에이티드 히터의 열부하 — 공기를 300 K에서 T<sub>0</sub>까지 올리는 데 드는 열</h3></div>
+          <p class="formula-card__where">정압 가열의 에너지 수지 · 공기 엔탈피는 NASA 7계수 cp(T) 적분</p>
+          <p class="formula-card__why">히터는 공기의 엔탈피를 h(T<sub>in</sub>)에서 h(T<sub>0</sub>)까지 올린다. 온도 구간이 넓어 cp가 1.006(300 K)에서 1.163 kJ/(kg·K)(1,800 K)까지 변하므로, <strong>구간 평균 비열</strong>로 적분을 대신한 것이 아래 둘째 줄이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">엄밀</span><span class="eq-body"><i>Q̇</i> = <i>ṁ</i><sub>air</sub> [ <i>h</i>(<i>T</i><sub>0</sub>) − <i>h</i>(<i>T</i><sub>in</sub>) ]</span></div>
+            <div class="eq-line"><span class="eq-label">근사</span><span class="eq-body"><i>Q̇</i> ≈ <i>ṁ</i><sub>air</sub> <i>c</i><sub>p,avg</sub> (<i>T</i><sub>0</sub> − <i>T</i><sub>in</sub>),  <i>c</i><sub>p,avg</sub> = Δ<i>h</i>/(<i>T</i><sub>0</sub> − <i>T</i><sub>in</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 4.0)</span><span class="eq-body"><i>c</i><sub>p,avg</sub> = 1.141 kJ/(kg·K) → <i>Q̇</i> = 0.5 × 1.141 × (1,260 − 300) = 548 kW = <strong>0.548 MW</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 5.0)</span><span class="eq-body"><i>Q̇</i> = 0.5 × 1.163 × (1,800 − 300) = 872 kW = <strong>0.872 MW</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>Q̇</i></td><td><span class="sym-term">히터 열부하</span> <span class="sym-origin">(heater heat load / rate)</span><br><span class="sym-desc">공기 1초에 넣어야 하는 열. CH₄ 유량을 정하는 기준</span></td><td class="sym-unit-cell">MW</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>air</sub></td><td><span class="sym-term">공기 질량유량</span> <span class="sym-origin">(air mass flow rate)</span><br><span class="sym-desc">공기 뱅크에서 나오는 건조 공기. 기준 0.5 kg/s</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>h</i></td><td><span class="sym-term">비엔탈피</span> <span class="sym-origin">(specific enthalpy)</span><br><span class="sym-desc">온도 T에서의 공기 1 kg의 열 함량</span></td><td class="sym-unit-cell">kJ/kg</td></tr>
+            <tr><td class="sym-cell"><i>c</i><sub>p,avg</sub></td><td><span class="sym-term">구간 평균 정압 비열</span> <span class="sym-origin">(mean specific heat at constant pressure)</span><br><span class="sym-desc">300 K→T₀ 구간의 Δh/ΔT. 마하 1~5에서 1.006~1.163</span></td><td class="sym-unit-cell">kJ/(kg·K)</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>in</sub></td><td><span class="sym-term">히터 입구 공기 온도</span> <span class="sym-origin">(heater inlet temperature)</span><br><span class="sym-desc">공기 뱅크에서 나오는 300 K</span></td><td class="sym-unit-cell">K</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 마하 1~3에서는 열부하가 0.03~0.28 MW로 아주 작다. <b>0.5~1 MW급 소형 버너</b> 하나로 마하 5까지 닿는다는 뜻이다 — 챌린지 규모에서 히터는 가장 값싼 블록이다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 마하별 히터 열부하·연료·산소 유량 — 공기 0.5 kg/s, T<sub>in</sub> 300 K, T<sub>0</sub> = 300×(1+0.2 M²), CH₄ LHV 50.0 MJ/kg, η<sub>b</sub> 0.95</caption>
+            <thead><tr><th>M</th><th>T<sub>0</sub> [K]</th><th>c<sub>p,avg</sub> [kJ/(kg·K)]</th><th>Q̇ [MW]</th><th>CH₄ [g/s]</th><th>O₂ 연소 [g/s]</th><th>O₂ 보충 [g/s]</th><th>O₂ 합계 [g/s]</th><th>시험 기체 [kg/s]</th></tr></thead>
+            <tbody>
+              <tr><td>1.0</td><td>360</td><td>1.006</td><td>0.030</td><td>0.6</td><td>2.5</td><td>4.2</td><td>6.8</td><td>0.507</td></tr>
+              <tr><td>2.0</td><td>540</td><td>1.018</td><td>0.122</td><td>2.6</td><td>10.3</td><td>17.1</td><td>27.4</td><td>0.530</td></tr>
+              <tr><td>3.0</td><td>840</td><td>1.048</td><td>0.283</td><td>6.0</td><td>23.8</td><td>39.5</td><td>63.4</td><td>0.569</td></tr>
+              <tr><td><strong>4.0</strong></td><td><strong>1,260</strong></td><td><strong>1.141</strong></td><td><strong>0.548</strong></td><td><strong>11.5</strong></td><td><strong>46.1</strong></td><td><strong>76.6</strong></td><td><strong>122.7</strong></td><td><strong>0.634</strong></td></tr>
+              <tr><td>4.5</td><td>1,515</td><td>1.151</td><td>0.699</td><td>14.7</td><td>58.9</td><td>97.7</td><td>156.6</td><td>0.671</td></tr>
+              <tr><td>5.0</td><td>1,800</td><td>1.163</td><td>0.872</td><td>18.4</td><td>73.5</td><td>121.9</td><td>195.4</td><td>0.714</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-1. 배포 CSV(<code>hybrid_ground_test_matrix.csv</code>)의 첫 묶음. ‘O₂ 연소’는 CH₄+2O₂ 반응에 드는 화학양론 산소(4.0 × CH₄), ‘O₂ 보충’은 시험 기체의 O₂ 몰분율을 21 %로 되돌리는 산소(6.64 × CH₄, 식 1-3)다. 시험 기체 유량은 공기 + CH₄ + O₂ 합계다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-1-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-3</span><h3 class="formula-card__title">비티에이티드 시험 기체 — CH₄ 연소와 O₂ 보충의 질량 수지</h3></div>
+          <p class="formula-card__where">CH₄ 완전연소 화학양론 · 시험 기체 O₂ 몰분율 21 % 복원</p>
+          <p class="formula-card__why">비티에이티드 히터는 공기에 <strong>연소 가스(CO₂·H₂O)</strong>를 섞는다. 그대로 두면 O₂ 몰분율이 21 %에서 떨어져 실제 공기와 다른 기체가 된다. 그래서 <strong>연소에 쓰는 O₂와 따로, 몰분율을 되돌리는 O₂를 더 넣는다</strong>. 공기 1 kg(34.66 mol, O₂ 7.28 mol)에 CH₄ <i>n</i> mol을 태우면 O₂ 잔량 7.28 − 2<i>n</i>, 전체 몰수 34.66 + 3<i>n</i>이 되고, 보충 <i>x</i> mol을 더해 (7.28 − 2<i>n</i> + <i>x</i>)/(34.66 + 3<i>n</i> + <i>x</i>) = 0.21로 놓으면 <i>x</i> = 3.33<i>n</i> mol — CH₄ 1 kg당 O₂ 6.64 kg이 나온다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">반응</span><span class="eq-body">CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O</span></div>
+            <div class="eq-line"><span class="eq-label">연료</span><span class="eq-body"><i>ṁ</i><sub>CH4</sub> = <i>Q̇</i> / (LHV<sub>CH4</sub> · <i>η</i><sub>b</sub>)  → M 4.0: 0.548 / (50.0 × 0.95) = <strong>11.5 g/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">화학양론 O₂</span><span class="eq-body"><i>ṁ</i><sub>O2,st</sub> = 4.0 <i>ṁ</i><sub>CH4</sub>  → 4.0 × 11.5 = <strong>46.1 g/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">보충 O₂</span><span class="eq-body"><i>ṁ</i><sub>O2,mk</sub> = 6.64 <i>ṁ</i><sub>CH4</sub>  → 6.64 × 11.5 = <strong>76.6 g/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">시험 기체</span><span class="eq-body"><i>ṁ</i><sub>test</sub> = <i>ṁ</i><sub>air</sub> + <i>ṁ</i><sub>CH4</sub> + <i>ṁ</i><sub>O2,st</sub> + <i>ṁ</i><sub>O2,mk</sub> = 0.5 + 0.0115 + 0.0461 + 0.0766 = <strong>0.634 kg/s</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>CH4</sub></td><td><span class="sym-term">메탄 질량유량</span> <span class="sym-origin">(methane mass flow rate)</span><br><span class="sym-desc">히터 버너에 넣는 연료</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">LHV<sub>CH4</sub></td><td><span class="sym-term">메탄 저위발열량</span> <span class="sym-origin">(lower heating value)</span><br><span class="sym-desc">50.0 MJ/kg — 물이 수증기로 남는 기준</span></td><td class="sym-unit-cell">MJ/kg</td></tr>
+            <tr><td class="sym-cell"><i>η</i><sub>b</sub></td><td><span class="sym-term">연소효율</span> <span class="sym-origin">(combustion efficiency)</span><br><span class="sym-desc">0.95로 가정(보수적). 손실 5 %는 벽 열손실·미연</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>O2,st</sub></td><td><span class="sym-term">화학양론 산소 유량</span> <span class="sym-origin">(stoichiometric oxygen flow)</span><br><span class="sym-desc">CH₄ 1 kg당 4.0 kg(O/F 4.0)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>O2,mk</sub></td><td><span class="sym-term">보충 산소 유량</span> <span class="sym-origin">(make-up oxygen flow)</span><br><span class="sym-desc">O₂ 21 %(몰) 복원용. CH₄ 1 kg당 6.64 kg</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>test</sub></td><td><span class="sym-term">시험 기체 질량유량</span> <span class="sym-origin">(test-gas mass flow)</span><br><span class="sym-desc">직접연결 노즐을 지나는 실제 유량 — 목 면적 계산에 쓴다</span></td><td class="sym-unit-cell">kg/s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 마하 4.0의 시험 기체 조성(몰)은 <b>O₂ 21.0 % · N₂ 62.6 % · CO₂ 3.3 % · H₂O 6.6 %</b>다(표 3-3). 실제 공기와 다른 CO₂·H₂O 희석분은 점화 지연·화염 안정에 영향을 준다 — DMRJ 점화 시험이면 이 차이를 데이터 해석에 함께 적어 두어야 한다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-2. 마하별 전압 P<sub>0</sub>(10/18/25 km), 직접연결 노즐 목 지름, 공기 뱅크 체적 — T<sub>0</sub>는 300 K 기준, D*는 18 km·시험 기체 유량 기준, 공기 뱅크는 공기 0.5 kg/s</caption>
+            <thead><tr><th>M</th><th>P<sub>0</sub> 10 km [kPa]</th><th>P<sub>0</sub> 18 km [kPa]</th><th>P<sub>0</sub> 25 km [kPa]</th><th>D* (18 km) [mm]</th><th>10 s 정격 [L]</th><th>30 s 정격 [L]</th><th>10 s 블로다운 [L]</th><th>30 s 블로다운 [L]</th></tr></thead>
+            <tbody>
+              <tr><td>1.0</td><td>50</td><td>14</td><td>4.8</td><td>146</td><td>21.5</td><td>64.6</td><td>26.9</td><td>80.7</td></tr>
+              <tr><td>2.0</td><td>207</td><td>59</td><td>20</td><td>81.3</td><td>21.5</td><td>64.6</td><td>26.9</td><td>80.7</td></tr>
+              <tr><td>3.0</td><td>971</td><td>276</td><td>92</td><td>43.4</td><td>21.5</td><td>64.6</td><td>26.9</td><td>80.7</td></tr>
+              <tr><td>4.0</td><td>4,014</td><td>1,139</td><td>381</td><td>24.9</td><td>21.5</td><td>64.6</td><td>26.9</td><td>80.7</td></tr>
+              <tr><td>4.5</td><td>7,651</td><td>2,172</td><td>727</td><td>19.5</td><td>21.5</td><td>64.6</td><td>26.9</td><td>80.7</td></tr>
+              <tr><td>5.0</td><td><strong>13,987</strong></td><td>3,971</td><td>1,329</td><td>15.5</td><td>21.5</td><td>64.6</td><td>26.9</td><td>80.7</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-2. ‘정격’은 200 bar·300 K 이상기체로 V = m R T / P를 그대로 쓴 값, ‘블로다운’은 200→40 bar로 낮추며 쓰는 값 V/(1 − 40/200)이다. 공기 뱅크 체적은 마하 수와 무관하고 <strong>유량 × 시간</strong>에만 비례한다. <strong>10 km·마하 5의 P<sub>0</sub> 13,987 kPa(≈140 bar)</strong>는 200 bar 뱅크로 조압하기에 여유가 없어, 고온 시험은 18 km(3,971 kPa)이나 25 km(1,329 kPa) 기준으로 잡는다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-1-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-4</span><h3 class="formula-card__title">직접연결 노즐의 목 면적 — 유량·전압·전온도에서 D*를 얻는다</h3></div>
+          <p class="formula-card__where">1차원 질식 유량식 · 20편 1장의 질식 질량유량과 같은 식</p>
+          <p class="formula-card__why">노즐 목에서 마하 1로 질식하면 질량유량은 전압 P<sub>0</sub>와 목 면적 A*에 비례하고 √T<sub>0</sub>에 반비례한다. 시험 기체 유량 ṁ<sub>test</sub>를 통과시키는 목 면적은 곧바로 하나로 정해진다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">질식 유량</span><span class="eq-body"><i>ṁ</i><sub>test</sub> = (P<sub>0</sub> A* / √T<sub>0</sub>) · √(γ/R) · [2/(γ+1)]<sup>(γ+1)/(2(γ−1))</sup> = 0.0404 · P<sub>0</sub> A* / √T<sub>0</sub></span></div>
+            <div class="eq-line"><span class="eq-label">목 면적</span><span class="eq-body">A* = <i>ṁ</i><sub>test</sub> √T<sub>0</sub> / (0.0404 · P<sub>0</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 4.0, 18 km)</span><span class="eq-body">A* = 0.634 × √1,260 / (0.0404 × 1.139×10<sup>6</sup>) = 4.89×10<sup>−4</sup> m² = 489 mm² → D* = √(4A*/π) = <strong>24.9 mm</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">A*</td><td><span class="sym-term">목 면적</span> <span class="sym-origin">(throat area)</span><br><span class="sym-desc">마하 1이 되는 단면. 별표(*)는 음속(sonic) 표시</span></td><td class="sym-unit-cell">mm²</td></tr>
+            <tr><td class="sym-cell">D*</td><td><span class="sym-term">목 지름</span> <span class="sym-origin">(throat diameter)</span><br><span class="sym-desc">원형 노즐이면 D* = √(4A*/π)</span></td><td class="sym-unit-cell">mm</td></tr>
+            <tr><td class="sym-cell">R</td><td><span class="sym-term">기체상수</span> <span class="sym-origin">(specific gas constant)</span><br><span class="sym-desc">공기 287.05 J/(kg·K) — 시험 기체도 공기로 근사</span></td><td class="sym-unit-cell">J/(kg·K)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 유량 계수 0.0404는 γ 1.4·R 287.05의 공기 값이다. 실제 시험 기체는 CO₂·H₂O가 섞여 γ≈1.34, R≈287 J/(kg·K) 쪽으로 움직이므로, D*는 <b>최종 설계에서 ±3 % 수준 보정</b>이 필요하다. 이 장은 공기 근사를 1차 값으로 쓴다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-1-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-5</span><h3 class="formula-card__title">공기 뱅크 체적 — 200 bar에 몇 리터를 담아야 하는가</h3></div>
+          <p class="formula-card__where">이상기체 상태방정식 · 정격 200 bar 기준과 200→40 bar 블로다운 기준</p>
+          <p class="formula-card__why">런 시간 동안 공기 뱅크는 <i>ṁ</i><sub>air</sub> · <i>t</i><sub>run</sub> kg을 내보낸다. 이를 200 bar·300 K에 저장하려면 몇 리터가 필요한지가 이상기체 법칙 하나로 나온다. 실제로는 200 bar를 다 쓸 수 없고 40 bar쯤 남기므로, 사용 가능한 질량이 <strong>1 − P<sub>min</sub>/P<sub>bank</sub></strong>이라고 보고 체적을 그만큼 키운다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">공기 질량</span><span class="eq-body"><i>m</i><sub>air</sub> = <i>ṁ</i><sub>air</sub> · <i>t</i><sub>run</sub></span></div>
+            <div class="eq-line"><span class="eq-label">정격 체적</span><span class="eq-body"><i>V</i><sub>200</sub> = <i>m</i><sub>air</sub> <i>R</i> <i>T</i><sub>bank</sub> / <i>P</i><sub>bank</sub></span></div>
+            <div class="eq-line"><span class="eq-label">블로다운</span><span class="eq-body"><i>V</i><sub>bd</sub> = <i>V</i><sub>200</sub> / (1 − <i>P</i><sub>min</sub>/<i>P</i><sub>bank</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (30 s)</span><span class="eq-body"><i>m</i><sub>air</sub> = 0.5 × 30 = 15 kg → <i>V</i><sub>200</sub> = 15 × 287.05 × 300 / (200×10<sup>5</sup>) = 0.0646 m³ = <strong>64.6 L</strong></span></div>
+            <div class="eq-line"><span class="eq-label">블로다운</span><span class="eq-body"><i>V</i><sub>bd</sub> = 64.6 / (1 − 40/200) = 64.6 / 0.8 = <strong>80.7 L</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>V</i><sub>200</sub>, <i>V</i><sub>bd</sub></td><td><span class="sym-term">공기 뱅크 체적</span> <span class="sym-origin">(air bank volume)</span><br><span class="sym-desc">200 bar 정격 / 40 bar까지 블로다운 포함</span></td><td class="sym-unit-cell">L</td></tr>
+            <tr><td class="sym-cell"><i>m</i><sub>air</sub></td><td><span class="sym-term">사용 공기 질량</span> <span class="sym-origin">(air mass)</span><br><span class="sym-desc">런 시간 동안 내보내는 질량</span></td><td class="sym-unit-cell">kg</td></tr>
+            <tr><td class="sym-cell"><i>t</i><sub>run</sub></td><td><span class="sym-term">런 시간</span> <span class="sym-origin">(run time)</span><br><span class="sym-desc">1단계 5~10 s, 2단계 10~30 s</span></td><td class="sym-unit-cell">s</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>bank</sub></td><td><span class="sym-term">뱅크 내 공기 온도</span> <span class="sym-origin">(bank air temperature)</span><br><span class="sym-desc">300 K 가정(충전 후 주위 온도)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>P</i><sub>bank</sub>, <i>P</i><sub>min</sub></td><td><span class="sym-term">뱅크 정격압·사용 하한압</span> <span class="sym-origin">(bank pressure, minimum usable pressure)</span><br><span class="sym-desc">200 bar, 40 bar 가정</span></td><td class="sym-unit-cell">Pa</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 15 s 런이면 <b>32.3 L(정격) / 40.4 L(블로다운)</b> — 50 L·200 bar 실린더 한 병으로 충분하다. 30 s 런이면 80.7 L → 50 L 두 병(또는 80 L 용기). 5 s 런은 13.5 L(블로다운)다. (8절 예제 2)</p>
+        </section>
+
+        <p>표 3-1~3-3을 한꺼번에 읽으면 셀의 성격이 보인다. 히터는 <strong>1 MW 미만</strong>, 공기 뱅크는 <strong>50 L 실린더 한두 병</strong>, 시험 기체는 <strong>0.51~0.71 kg/s</strong>. 대학 실험실이나 소규모 시험장에서 감당할 수 있는 규모다. 병목은 열원이 아니라 <strong>RC 터보의 고온 보호(4절)</strong>와 <strong>역류(7절)</strong>다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-3. 비티에이티드 시험 기체의 조성(몰분율 %) — O₂는 21.0 %로 복원, 나머지는 N₂·CO₂·H₂O</caption>
+            <thead><tr><th>M</th><th>O₂</th><th>N₂</th><th>CO₂</th><th>H₂O</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td>1.0</td><td>21.0</td><td>77.9</td><td>0.23</td><td>0.45</td><td>실제 공기와 거의 같다</td></tr>
+              <tr><td>2.0</td><td>21.0</td><td>74.6</td><td>0.87</td><td>1.75</td><td>—</td></tr>
+              <tr><td>3.0</td><td>21.0</td><td>69.6</td><td>1.89</td><td>3.77</td><td>—</td></tr>
+              <tr><td>4.0</td><td>21.0</td><td>62.6</td><td>3.29</td><td>6.57</td><td>DMRJ 점화 시험 기준</td></tr>
+              <tr><td>4.5</td><td>21.0</td><td>59.2</td><td>3.97</td><td>7.93</td><td>—</td></tr>
+              <tr><td>5.0</td><td>21.0</td><td>55.7</td><td>4.66</td><td>9.32</td><td>H₂O 9 % — 희석 영향 최대</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-3. 건조 공기를 O₂ 21 % / N₂ 79 %(몰)로 단순화한 1차 계산이다. 실제 공기의 Ar 약 0.9 %는 N₂에 포함해 셈했다. 마하 4에서 CO₂ 3.3 %·H₂O 6.6 %가 섞이므로, 실제 공기와 같은 점화·연소 데이터로 해석하려면 이 희석분을 기록해 두어야 한다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch01-photo3-bottle-field.jpg" width="1300" height="975" loading="lazy" decoding="async" alt="NASA 랭글리연구소 9×6피트 열구조 풍동의 흑백 항공 사진. 오른쪽에 고압 공기 저장 병군이 빽빽이 서 있고, 가운데에 열교환기와 시험부 건물, 왼쪽에 배기 디퓨저가 있다.">
+          <figcaption>그림 1-3. NASA 랭글리의 <strong>9×6피트 열구조 풍동</strong>(1971년경 항공 사진). 오른쪽의 <strong>고압 공기 저장 병군(air storage bottle field)</strong>이 이 장의 ‘공기 뱅크’다. 큰 풍동은 이렇게 병을 수십~수백 개 묶어 쓴다. 챌린지 규모의 직접연결식은 그중 한두 병 분량(64.6~80.7 L)으로 충분하다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:9x6-Foot_Thermal_Structures_Tunnel_(9445790554).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec4">4. RC 터보 고온 격리 — 상온용 압축기를 지킨다</h2>
+        <p>RC 터보제트는 <strong>상온 공기</strong>를 전제로 설계된 기계다. 그런데 시험 기체의 전온도는 마하와 함께 이렇게 오른다 — 마하 1에서 360 K, 마하 1.5에서 435 K(162 °C), 마하 2에서 540 K(267 °C), 마하 3에서 840 K(567 °C), 마하 4에서 1,260 K. 알루미늄 압축기와 베어링 오일, 전선 피복, 씰, 시동 모터 어느 것도 400 K를 한참 넘는 입구 공기를 오래 견디지 못한다. 터빈 입구 온도가 원래 1,000 K 안팎이므로, 들어오는 공기부터 540 K면 엔진 전체가 설계점에서 벗어나고 압축기 여유도 사라진다.</p>
+        <p>그래서 경계를 <strong>마하 1.5(T<sub>0</sub> ≤ 435 K)</strong>로 그은다. 마하 1.5까지는 터보 분기를 열고, <strong>마하 2 이상에서는 터보를 바이패스 덕트 밖으로 완전히 격리</strong>한다. “바이패스 댐퍼를 닫는다”가 아니라 “<strong>터보 쪽 밸브 두 개를 모두 닫고 N₂로 씻어 낸다</strong>”가 격리의 정의다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch01-photo2-x48c-turbojet.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="NASA X-48C 실험기의 흰 날개 위 나셀에 장착된 소형 터보제트 2기. 보라색 링이 있는 작은 엔진이 흰 덕트 안에 들어 있다.">
+          <figcaption>그림 1-4. NASA X-48C 실험기의 나셀에 들어 있는 <strong>89 lbf(약 400 N)급 소형 터보제트</strong> 2기. 200~300 N급 RC 터보제트와 같은 ‘상온 공기용 소형 터보제트’ 규모다 — 이 크기의 엔진은 입구 공기가 400 K를 넘기 시작하면 바로 위험해진다.<span class="credit">사진: NASA/Carla Thomas (ED12-0255-17), <a href="https://commons.wikimedia.org/wiki/File:Boeing_X-48C_engine_detail_(ED12-0255-17).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <p>격리 설계는 일곱 가지로 정리된다.</p>
+        <p><strong>① 2경로 분기.</strong> 직접연결 노즐 뒤에 분기 매니폴드를 두고, 위쪽에 <strong>고온 바이패스 덕트(수냉 댐퍼)</strong>, 아래쪽에 <strong>RC 터보 분기</strong>를 나란히 둔다(그림 1-2).</p>
+        <p><strong>② 격리 밸브 2개.</strong> 터보 입구와 출구에 각각 둔다. <strong>전원이 끊기면 닫히는(fail-closed)</strong> 공압식으로 하고, 밸브 위치 피드백을 인터록에 넣는다. 고온 구간에서는 두 밸브가 <strong>모두 닫혀 있어야</strong> 노즐·연소기 점화를 허용한다.</p>
+        <p><strong>③ 출구 체크 플랩.</strong> 연소기 점화나 펄스 로켓 발사 순간의 압력 스파이크가 터보 쪽으로 올라가지 못하게 한 방향으로만 열리는 플랩을 둔다.</p>
+        <p><strong>④ N₂ 퍼지.</strong> 격리 중에도 터보 케이싱 안에 <strong>질소를 조금씩 흘려</strong> 케이싱을 식히고 잔류 산소·연료를 밀어낸다. 퍼지 압력은 분기 압력보다 약간 높게 유지한다.</p>
+        <p><strong>⑤ 온도 감시.</strong> 베어링 하우징·윤활유·케이싱 표면 온도를 본다. 임계값(예: 오일 150 °C, 케이싱 200 °C — 기종 매뉴얼로 확정)을 넘으면 격리 밸브를 닫고 N₂ 퍼지를 건다.</p>
+        <p><strong>⑥ 압력 균형.</strong> 터보 분기 압력이 케이스 허용압을 넘지 않게 하고, <strong>연소기 압력 &gt; 터보 출구 압력</strong>이 되는 순간을 역류 위험으로 본다(체크 플랩 + 인터록).</p>
+        <p><strong>⑦ 열차폐·열팽창.</strong> 터보 지지대와 배관에 단열재(thermal blanket)를 두르고, 1,800 K까지 오르는 바이패스 덕트와 터보 분기 사이의 열팽창을 흡수하는 슬립 조인트를 둔다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 모드별 밸브·경로 상태 — 터보 분기는 마하 1.5 이하에서만 연다</caption>
+            <thead><tr><th>모드</th><th>마하</th><th>T<sub>0</sub></th><th>바이패스 댐퍼</th><th>격리 밸브 ①·②</th><th>터보</th><th>N₂ 퍼지</th><th>히터</th></tr></thead>
+            <tbody>
+              <tr><th>상온 이륙·저속</th><td>0~1.0</td><td>300~360 K</td><td>닫힘</td><td>열림</td><td>가동</td><td>저유량</td><td>꺼짐(또는 360 K)</td></tr>
+              <tr><th>천음속</th><td>1.0~1.5</td><td>360~435 K</td><td>닫힘</td><td>열림</td><td>가동</td><td>저유량</td><td>저온 가열</td></tr>
+              <tr><th>고온 천이</th><td>2.0~5.0</td><td>540~1,800 K</td><td><strong>열림</strong></td><td><strong>닫힘(격리)</strong></td><td>정지·잠금</td><td><strong>켜짐</strong></td><td>가열</td></tr>
+              <tr><th>펄스 발사</th><td>천이 구간</td><td>—</td><td>열림(또는 닫힘)</td><td>닫힘 유지</td><td>정지</td><td>켜짐</td><td>유지</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. 1단계(고온 천이)에서는 RC 터보를 아예 달지 않으므로 격리 밸브·퍼지만 작동 확인한다. 2단계에서 실제 터보를 붙이면, 마하 1.5→2.0 전환 시퀀스는 “① 히터 승온 → ② 바이패스 개방 → ③ 터보 스풀다운(회전수 30 % 이하 확인) → ④ 격리 밸브 ①→② 닫힘 → ⑤ N₂ 퍼지 ON → ⑥ 격리부 압력 안정 확인 → ⑦ 노즐·연소기 점화” 순으로 인터록을 건다.</figcaption>
+        </figure>
+
+        <p>이 격리 장치가 없으면 어떤 일이 생기는지도 적어 둔다. 마하 2 조건에서 터보를 그냥 열어 두면, 540 K 공기가 압축기로 들어가 케이싱이 먼저 뜨거워지고, 오일이 타고, 보어센서(회전수 센서)가 이상 신호를 낸다. ECU가 과열을 감지해 연료를 끊어도 <strong>히터 쪽 고온 유동은 계속 밀려오므로</strong> 터보는 여전히 고온 공기에 노출된다. 격리는 ‘ECU가 알아서 한다’가 아니라 <strong>배관으로 물리적으로 떼어 내는 것</strong>이다.</p>
+
+        <h2 id="sec5">5. 3단계 로드맵 — 1단계만으로도 핵심 질문에 답한다</h2>
+        <p>설비를 한 번에 다 짓지 않는다. 각 단계의 <strong>합격 기준(exit criteria)</strong>을 통과한 뒤에만 다음 설비를 산다. 순서는 <strong>① 고온 천이(터보 제외) → ② 상온~저속 RC 터보 통합 → ③ 준자유류 확장</strong>이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch01-fig2-roadmap.png" width="1600" height="952" loading="lazy" decoding="async" alt="지상연소 시험 3단계 로드맵 카드 세 장. 1단계 직접연결 고온 핵심 검증(RC 터보 제외, 0.5 kg/s, M 2.5~5.0, T0 675~1,800 K, 히터 0.19~0.87 MW, 5~10 s 런, 공기 뱅크 13.5~26.9 L), 2단계 상온~저속 통합 검증(RC 터보+바이패스 도어+펄스 합류, M 0~1.5, T0 300~435 K, 10~30 s, 공기 뱅크 26.9~80.7 L), 3단계 준자유류 확장(1.5~2.5 kg/s, M 2.5~4.0, 히터 1.6~4.4 MW, 공기 뱅크 242~404 L).">
+          <figcaption>그림 1-5. 3단계 지상연소 시험 로드맵(초안). 각 카드에 목표·운전 조건·하드웨어·합격 기준·주요 리스크를 넣었다. 1단계는 터보를 빼고 고온 천이·펄스 보강·역류만 검증하고, 2단계에서 RC 터보와 핸드오프를 붙이며, 3단계에서 준자유류로 흡입구 시동·언스타트까지 확장한다.</figcaption>
+        </figure>
+
+        <p><strong>1단계 — 직접연결 · 고온 핵심 검증.</strong> RC 터보는 제외하고 <strong>램 ↔ DMRJ 천이 + CH₄/GOX 펄스 보강</strong>만 먼저 돌린다. 조건은 <strong>0.5 kg/s · 마하 2.5~5.0 · T<sub>0</sub> 675~1,800 K · 히터 0.19~0.87 MW · 5~10초 런</strong>이다. 10초 런의 공기 뱅크는 26.9 L(블로다운)뿐이라 <strong>50 L·200 bar 실린더 한 병</strong>으로 된다. 합격 기준은 ① 펄스 유무에 따른 점화 지연·천이 시간 비교 ② 400 N 펄스에서 추력 상승 확인·역류 0 ③ 격리부 p1~p4로 언스타트 경계 확보 ④ 10초 동안 T<sub>0</sub>·P<sub>0</sub> 변동 ±3 % 이내다.</p>
+        <p><strong>2단계 — 상온~저속 통합 검증.</strong> 실제 <strong>RC 터보 + 바이패스 도어 + CH₄/GOX 펄스 합류</strong>로 <strong>마하 0~1.5</strong>를 돌린다. T<sub>0</sub>는 300~435 K로 낮고(히터 저온 또는 무가열), 10~30초 런, 공기 뱅크는 26.9~80.7 L다. 합격 기준은 ① 터보→펄스 <strong>추력 핸드오프 겹침 구간 ≥ 0.5초</strong>, 추력 손실 ≤ 10 % ② 터보 분기 역류 0 ③ 자동 시퀀스·인터록(≤50 ms) 10회 연속 성공 ④ 30초 연속 운전 후 터보·오일 정상이다.</p>
+        <p><strong>3단계 — 준자유류 확장.</strong> 자유류 충격파·흡입구 유출(spillage)·시동/언스타트 마진을 보려면 <strong>마하 2.5~4.0의 소형 축대칭/2D 준자유류 노즐</strong>로 넓힌다. 유량이 1.5~2.5 kg/s(×3~5)로 뛰어 히터 1.6~2.7 MW(마하 4 기준), 공기 뱅크 242~404 L, 배기 디퓨저·이젝터가 필수다(6절).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 3단계 로드맵 요약 — 단계별 조건과 합격 기준</caption>
+            <thead><tr><th>단계</th><th>목표</th><th>유량</th><th>마하</th><th>히터 열부하</th><th>런 시간</th><th>공기 뱅크<br>(200→40 bar)</th><th>핵심 하드웨어</th></tr></thead>
+            <tbody>
+              <tr><th>1단계<br>고온 천이</th><td>램↔DMRJ 천이, 펄스 보강, 역류 경계</td><td>0.5 kg/s</td><td>2.5~5.0</td><td>0.19~0.87 MW</td><td>5~10 s</td><td>13.5~26.9 L</td><td>히터·노즐 M 2.5~5·격리부·연소기·400 N 펄스 로켓</td></tr>
+              <tr><th>2단계<br>터보 통합</th><td>터보→펄스 핸드오프, 역류 방지, 시퀀스</td><td>0.5 kg/s</td><td>0~1.5</td><td>저온(≤0.03 MW)</td><td>10~30 s</td><td>26.9~80.7 L</td><td>RC 터보 250 N·바이패스 댐퍼·격리 밸브 2·N₂ 퍼지</td></tr>
+              <tr><th>3단계<br>준자유류</th><td>흡입구 시동·언스타트, spillage</td><td>1.5~2.5 kg/s</td><td>2.5~4.0</td><td>1.6~2.7 MW (M 4)</td><td>10~30 s</td><td>242~404 L</td><td>준자유류 노즐(면적 2~4×)·대형 히터·이젝터</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1. 1단계의 히터 열부하 하한 0.19 MW는 마하 2.5(T<sub>0</sub> 675 K) 값이다. 3단계는 마하 4·유량 1.5~2.5 kg/s 기준이고, 마하 5까지 가면 2.62~4.36 MW다(표 6-1).</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch01-photo4-sjx61-jp7.jpg" width="803" height="535" loading="lazy" decoding="async" alt="시험 설비 안의 SJX61 스크램제트 엔진. 왼쪽의 원형 노즐에서 밝은 고온 유동이 나와 구리색 엔진을 지나 오른쪽으로 빠져나간다.">
+          <figcaption>그림 1-6. SJX61 스크램제트의 지상시험(2007년, JP-7 연료로 전환하는 시험). 왼쪽 시험 노즐에서 나온 고온 유동이 엔진을 지나 오른쪽으로 나간다 — <strong>‘천이’는 이렇게 땅 위에서 먼저 재는 것</strong>이다. 챌린지의 지상연소 시험 셀도 같은 그림을 0.5 kg/s 규모로 줄여 만든 것이다.<span class="credit">사진: U.S. Air Force / Maj Gen Curt Bedke, <a href="https://commons.wikimedia.org/wiki/File:SJX61_1EngineTest20070221_TransitionToJP7.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 준자유류 확장 — 설비가 3~5배로 뛴다</h2>
+        <p>직접연결식은 흡입구 앞의 흐름을 재현하지 못한다. 그래서 확장 단계에서는 엔진 모형 앞에 <strong>자유류 노즐</strong>을 하나 더 두고, 모형이 흡입하는 유량보다 훨씬 많은 유동을 노즐로 뿌린다 — 엔진 앞 충격파, 흡입구를 벗어나는 유출(spillage), 경계층을 모두 포함하기 위해서다. 이때 노즐 출구 면적은 <strong>흡입구 면적의 2~4배</strong>가 되고, 시험 기체 유량은 직접연결식의 <strong>3~5배(1.5~3.0 kg/s)</strong>로 뛴다.</p>
+        <p>같은 마하·같은 온도라면 히터 열부하와 공기 뱅크 체적은 <strong>유량에 정비례</strong>한다(식 1-2, 식 1-5). 그래서 비율 하나면 확장이 얼마나 커지는지 바로 계산된다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch01-fig3-dc-vs-freejet.png" width="1720" height="780" loading="lazy" decoding="async" alt="두 패널 비교 그래프. (a) 히터 열부하 대 마하 수: 직접연결 0.5 kg/s는 마하 5에서 0.87 MW, 준자유류 1.5·2.0·2.5 kg/s는 각각 2.62·3.49·4.36 MW. (b) 30초 런 공기 뱅크 체적(200→40 bar 블로다운): 0.5 kg/s 81 L, 1.5 kg/s 242 L, 2.0 kg/s 323 L, 2.5 kg/s 404 L, 3.0 kg/s 484 L.">
+          <figcaption>그림 1-7. 직접연결식(0.5 kg/s)과 준자유류(1.5~2.5 kg/s)의 설비 규모 비교 — (a) 히터 열부하 Q̇는 유량에 비례하고 마하에 급증한다. (b) 공기 뱅크 체적(30초 런, 200→40 bar 블로다운)은 마하 수와 무관하고 유량 × 시간에 비례한다. 마하 5에서 직접연결 0.87 MW가 준자유류 ×5에서 4.36 MW로, 30초 공기 뱅크가 81 L에서 404 L로 뛴다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 직접연결식 vs 준자유류 — 유량 배수에 따른 히터 열부하·CH₄ 유량·공기 뱅크 체적 (300 K 기준 T<sub>0</sub>, 200→40 bar 블로다운)</caption>
+            <thead><tr><th>시험 기체 유량</th><th>배수</th><th>Q̇ (M 4) [MW]</th><th>Q̇ (M 5) [MW]</th><th>CH₄ (M 5) [g/s]</th><th>공기 뱅크 30 s [L]</th><th>판정</th></tr></thead>
+            <tbody>
+              <tr><td><strong>0.5 kg/s</strong></td><td>×1</td><td>0.55</td><td>0.87</td><td>18.4</td><td>80.7</td><td>직접연결 기준</td></tr>
+              <tr><td>1.5 kg/s</td><td>×3</td><td>1.64</td><td>2.62</td><td>55.1</td><td>242</td><td>준자유류 하한</td></tr>
+              <tr><td>2.0 kg/s</td><td>×4</td><td>2.19</td><td>3.49</td><td>73.5</td><td>323</td><td>준자유류 중간</td></tr>
+              <tr><td>2.5 kg/s</td><td>×5</td><td>2.74</td><td>4.36</td><td>91.8</td><td>404</td><td>준자유류 상한</td></tr>
+              <tr><td>3.0 kg/s</td><td>×6</td><td>3.29</td><td>5.23</td><td>110.2</td><td>484</td><td>보수적 상한</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-1. 준자유류의 노즐 출구 면적은 흡입구 면적의 2~4배, 유량은 3~5배(1.5~3.0 kg/s)로 잡았다. 마하 5·2.5 kg/s면 열부하 4.36 MW·공기 뱅크 404 L — 50 L 실린더로 8병, 히터는 3~4 MW급 수냉 라이너로 커진다. 배기 디퓨저·이젝터가 없으면 배압이 높아져 시동/언스타트 경계가 왜곡된다.</figcaption>
+        </figure>
+
+        <p>표 6-1을 보면 확장의 ‘벽’이 어디인지 분명하다. 직접연결식은 1 MW 미만 히터·50 L 실린더 한두 병이면 됐지만, 준자유류 ×5는 <strong>4 MW급 히터·400 L급 공기 뱅크·대형 배기 이젝터</strong>가 필요하다. 게다가 표 3-2에서 본 대로 <strong>고도 10 km·마하 5는 전압이 140 bar</strong>라 200 bar 뱅크로는 조압 여유가 없다. 준자유류를 하더라도 시험 고도는 18~25 km 기준으로 잡거나, 별도 부스터 압축기를 붙여야 한다. 그래서 준자유류는 <strong>3단계 확장</strong>으로 미룬다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch01-photo5-cde-htt.jpg" width="900" height="1041" loading="lazy" decoding="async" alt="NASA 랭글리 8피트 고온 터널 안에 설치된 Concept Demonstration Engine. 구리색의 대형 스크램제트 엔진 옆에 연구원이 서 있다.">
+          <figcaption>그림 1-8. NASA 랭글리 <strong>8피트 고온 터널(8-Ft. HTT)</strong>에 들어간 Concept Demonstration Engine(CDE, 1994년). 랭글리의 8피트 고온 터널은 연소 가열식(비티에이티드) 대형 고온 시설로, 실물급 스크램제트 시험에 쓰인다. 준자유류로 확장하면 시설이 이 방향(큰 히터·큰 노즐·큰 배기)으로 커진다.<span class="credit">사진: NASA 랭글리연구소 (EL-1996-00096), <a href="https://commons.wikimedia.org/wiki/File:Large_Scale_Scramjet_in_8_Foot_High_Temperature_Tunnel_DVIDS698139.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 천이·역류(언스타트) 안전 — 인터록 초안 체크리스트</h2>
+        <p>천이 순간이 가장 위험하다. 램→DMRJ 천이에서 연료를 더 넣으면 열적 폐색이 일어나고, 펄스 로켓이 터지는 순간에는 압력 스파이크가 생긴다. 그 압력이 <strong>격리부의 충격파열(shock train)을 상류로 밀어내면</strong> 그것이 <strong>언스타트(unstart)</strong>이고, 뒤따르는 고온 가스가 히터·노즐·터보 쪽으로 <strong>역류</strong>한다. 직접연결식은 유량이 작아 사고 에너지 자체는 크지 않지만, 1,800 K 가스가 역류하면 설비를 태우고 사람을 다치게 한다.</p>
+        <p>감시의 중심은 <strong>격리부 벽 압력 탭 p1~p4</strong>(그림 1-2의 ⑦)다. 유동 방향 순서로 깔고, <strong>p4가 p1보다 비정상적으로 커지는 순간</strong>(또는 p4가 설계 최대 정압을 넘는 순간)을 언스타트 의심으로 본다. 아래 표의 임계값은 <strong>초안 값</strong>이며, 1단계 시험에서 실측으로 재조정한다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-1. 인터록 초안 체크리스트 10항목 — 조건·감지·동작·목표 응답시간</caption>
+            <thead><tr><th>ID</th><th>무엇을 막나</th><th>감지(센서)</th><th>트리거 조건(초안)</th><th>동작</th><th>응답</th></tr></thead>
+            <tbody>
+              <tr><th>I-01</th><td>히터 과열</td><td>히터 출구 T<sub>0</sub></td><td>T<sub>0</sub> &gt; 설정 상한(예: 1,850 K) + 50 K</td><td>CH₄·O₂ 급차단, N₂ 퍼지</td><td>≤ 50 ms</td></tr>
+              <tr><th>I-02</th><td>격리부 역류·언스타트</td><td>p1~p4 (벽 압력)</td><td>p4 &gt; 2.0 p1 또는 p4 &gt; p4,max</td><td>펄스 로켓 차단, 바이패스 블리드, 뱅크 차단</td><td>≤ 50 ms</td></tr>
+              <tr><th>I-03</th><td>CH₄/GOX 체크밸브 역전</td><td>밸브 전후 차압</td><td>p<sub>하류</sub> &gt; p<sub>상류</sub> + 0.5 bar</td><td>급차단 밸브 닫힘(이중 체크밸브)</td><td>≤ 50 ms</td></tr>
+              <tr><th>I-04</th><td>터보 분기 과열</td><td>케이싱·오일 온도</td><td>T<sub>casing</sub> &gt; 200 °C 또는 T<sub>oil</sub> &gt; 150 °C</td><td>격리 밸브 ①·② 닫힘, N₂ 퍼지 강화</td><td>≤ 200 ms</td></tr>
+              <tr><th>I-05</th><td>연소기 과압</td><td>연소실 정압</td><td>p<sub>comb</sub> &gt; 설계 최대 1.2배</td><td>연료 차단, 안전 밸브 벤트</td><td>≤ 50 ms</td></tr>
+              <tr><th>I-06</th><td>공기 뱅크 저압</td><td>뱅크·조압 출구 압력</td><td>p<sub>bank</sub> &lt; P<sub>min</sub>(40 bar)</td><td>시퀀스 정지, 모든 공급 밸브 닫힘</td><td>≤ 100 ms</td></tr>
+              <tr><th>I-07</th><td>점화 실패</td><td>불꽃 감지(광·이온)</td><td>연료 공급 후 100 ms 동안 불꽃 없음</td><td>연료 차단</td><td>≤ 100 ms</td></tr>
+              <tr><th>I-08</th><td>화재·배기 이상</td><td>열·연기·UV/IR 감지</td><td>시험장 온도 &gt; 80 °C 또는 화염 감지</td><td>전체 정지, N₂ 퍼지</td><td>자동</td></tr>
+              <tr><th>I-09</th><td>비상정지</td><td>E-stop 버튼</td><td>수동 누름(소프트웨어 우회 불가)</td><td>모든 밸브 닫힘, 퍼지, 경보</td><td>≤ 100 ms</td></tr>
+              <tr><th>I-10</th><td>제어·계측 이탈</td><td>DAQ·제어기 watchdog</td><td>하트비트 100 ms 끊김</td><td>fail-safe 정지(밸브 닫힘)</td><td>≤ 200 ms</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 7-1. ‘≤ 50 ms’ 항목(I-01·I-02·I-03·I-05)은 소구경(1/4인치 이하) 배관의 공압 직동 급차단 밸브로 맞히는 목표다. 임계값·응답시간은 1단계 시험에서 실측 응답을 재어 확정한다 — 초안 수치다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>인터록 하드웨어 체크 8항목 (초안)</strong>
+          ① <strong>CH₄/GOX 라인</strong>: 이중 체크밸브 + 급차단 밸브(fail-closed, ≤50 ms), 배관은 가능한 짧게. ② <strong>격리부 압력 탭 4개 이상</strong>: 등단면 벽과 같은 면(flush), 유동 방향 순서 p1→p4, 1 kHz 이상 샘플링. ③ <strong>온도 감시</strong>: 히터 출구·노즐 목·터보 케이싱·오일. ④ <strong>터보 격리 밸브 2개</strong>: 위치 피드백이 ‘닫힘’일 때만 고온 점화 허용. ⑤ <strong>N₂ 퍼지</strong>: 분기 압력보다 약간 높은 압력, 잔류 산소·연료 배출. ⑥ <strong>E-stop은 하드와이어드</strong> — 소프트웨어가 멈춰도 밸브가 닫히게. ⑦ <strong>DAQ watchdog</strong>: 통신이 끊기면 fail-safe 정지. ⑧ <strong>압력 센서 이중화</strong>(I-02와 I-05는 서로 다른 센서로 교차 확인).
+        </div>
+
+        <p>역류 차단 조건은 세 문장으로 줄일 수 있다. ㉠ <strong>p4/p1이 임계(초안 2.0)를 넘으면</strong> 언스타트로 보고 펄스 로켓과 뱅크를 끊는다. ㉡ <strong>연소기 압력이 터보 출구 압력보다 커지는 순간</strong>은 터보 역류로 보고 격리 밸브·체크 플랩을 닫는다. ㉢ <strong>격리 밸브 위치 피드백이 ‘닫힘’이 아닌데</strong> 히터 출구가 500 K를 넘으면 고온 점화를 거부한다.</p>
+
+        <h2 id="sec8">8. 손계산 예제 — 두 문항</h2>
+        <p>계산기만 옆에 두고도 3절의 표가 따라 나오는지 확인하는 두 문항이다. 초안이므로 답을 접지 않고 과정을 그대로 보인다.</p>
+        <div class="callout">
+          <strong>예제 1. 마하 4.0 직접연결식의 히터 열부하와 투입량</strong>
+          공기 <i>ṁ</i><sub>air</sub> 0.5 kg/s, 히터 입구 <i>T</i><sub>in</sub> 300 K, 자유류 300 K 기준 마하 4.0을 흉내 낸다. (1) 전온도 T<sub>0</sub> (2) 평균 비열 1.141 kJ/(kg·K)를 써서 열부하 Q̇ (3) CH₄·O₂ 유량과 시험 기체 유량을 구하라. (4) 만약 실제 18 km 자유류(216.7 K) 기준이라면 T<sub>0</sub>와 Q̇는 얼마인가?
+        </div>
+        <p><strong>풀이.</strong> (1) <i>T</i><sub>0</sub> = 300 × (1 + 0.2 × 4<sup>2</sup>) = 300 × 4.2 = <strong>1,260 K</strong>. (2) <i>Q̇</i> = 0.5 × 1.141 × (1,260 − 300) = 0.5 × 1.141 × 960 = 547.7 kW = <strong>0.548 MW</strong>. (3) <i>ṁ</i><sub>CH4</sub> = 0.548 / (50.0 × 0.95) = 0.01153 kg/s = <strong>11.5 g/s</strong>; <i>ṁ</i><sub>O2,st</sub> = 4.0 × 11.5 = <strong>46.1 g/s</strong>; <i>ṁ</i><sub>O2,mk</sub> = 6.64 × 11.5 = <strong>76.6 g/s</strong>; O₂ 합계 122.7 g/s; <i>ṁ</i><sub>test</sub> = 0.5 + 0.0115 + 0.1227 = <strong>0.634 kg/s</strong>. (4) <i>T</i><sub>0</sub> = 216.7 × 4.2 = <strong>910 K</strong>, <i>Q̇</i> ≈ 0.5 × 1.055 × (910 − 300) = <strong>0.32 MW</strong> — 300 K 기준보다 약 41 % 작다. 300 K 기준이 <strong>보수적</strong>임을 확인한다.</p>
+        <div class="callout">
+          <strong>예제 2. 200 bar 공기 뱅크 15초 런의 체적</strong>
+          공기 0.5 kg/s로 15초 런한다. (1) 필요한 공기 질량 (2) 200 bar·300 K 정격 체적 (3) 40 bar까지 블로다운한다고 볼 때 체적 (4) 10초·30초 런이면 각각 얼마인가 (5) 이 런에 드는 CH₄·O₂ 질량은(마하 4.0)?
+        </div>
+        <p><strong>풀이.</strong> (1) <i>m</i> = 0.5 × 15 = <strong>7.5 kg</strong>. (2) <i>V</i> = 7.5 × 287.05 × 300 / (200 × 10<sup>5</sup>) = 0.03229 m³ = <strong>32.3 L</strong>. (3) <i>V</i><sub>bd</sub> = 32.3 / (1 − 40/200) = 32.3 / 0.8 = <strong>40.4 L</strong> — 50 L·200 bar 실린더 한 병이면 된다. (4) 10초: 21.5 L 정격 / 26.9 L 블로다운, 30초: 64.6 L / 80.7 L. (5) 마하 4.0에서 15초면 CH₄ 11.5 g/s × 15 = <strong>0.17 kg</strong>, O₂ 122.7 g/s × 15 = <strong>1.84 kg</strong>(연소용 0.69 kg + 보충 1.15 kg)이다.</p>
+
+        <h2 id="sec9">9. 초안이 남긴 열린 결정 — 2~5장에서 정할 것</h2>
+        <p>이 장은 초안이므로, 여기서 정하지 못한 것과 다음 장에서 정할 기준을 분명히 남긴다.</p>
+        <div class="callout">
+          <strong>미결·추후 확정 항목 (열린 결정)</strong>
+          ① <strong>실제 선정 RC 터보 모델</strong> — 250 N급 후보의 실측 공기 유량(0.45~0.55 kg/s)·압력비·최대 EGT·허용 입구 온도를 제조사 자료로 확인한 뒤 기준 유량 0.5 kg/s를 확정.<br>
+          ② <strong>시험 시간과 반복 횟수</strong> — 1단계 5~10 s, 2단계 10~30 s 가안. 반복(예: 10회/런 시리즈)과 턴어라운드 목표는 2장.<br>
+          ③ <strong>연소기 단면 치수</strong> — 격리부 길이(L/D), 등단면 높이 D<sub>iso</sub>, 연소기 길이, 노즐 목. 2장에서 1D 해석으로 정한다.<br>
+          ④ <strong>직접연결 노즐 형상</strong> — 2D 평면 vs 축대칭, MOC/Sivells 윤곽(20편 2·7장 재사용). 18 km 기준 D* 15.5~146 mm.<br>
+          ⑤ <strong>히터 방식·소재</strong> — CH₄/O₂ 버너의 라이너(수냉 구리·Inconel 후보), O₂ 보충 제어 방식, 점화기.<br>
+          ⑥ <strong>예산 범위</strong> — 히터·노즐·격리부·연소기·버너·DAQ·가스 용기·안전 설비 항목별 상한.<br>
+          ⑦ <strong>배기·소음</strong> — 디퓨저/이젝터 사양, 시험장 소음·배기 허용 기준.<br>
+          ⑧ <strong>인터록·계측 사양</strong> — 응답시간 확정, 채널 수, 압력 탭·온도 센서 목록, DAQ 샘플링.<br>
+          ⑨ <strong>안전·법규</strong> — 고압가스 허가, 산소·메탄 취급, 폭발 위험, 시험 장소.<br>
+          ⑩ <strong>21편 2~5장 구성과 확정본 전환 시점</strong> — 이 초안을 언제 확정본으로 바꿀지.
+        </div>
+
+        <h2 id="sec10">10. 다운로드 — 스크립트와 결과 CSV</h2>
+        <p>이 장의 표·그래프는 모두 아래 두 파일에서 나왔다. 스크립트는 표준 라이브러리만 쓰므로 <code>python3 hybrid_ground_test_sizing.py</code> 한 줄이면 CSV를 다시 만들고 요약표를 출력한다. 머리말 docstring에 가정·식·단위를 모두 적었다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">hybrid_ground_test_sizing.py — 직접연결식 지상연소 시험 셀 1차 설계 계산기</span>
+            <span class="dl-card__d">표준대기(10/18/25 km), NASA 7계수 공기 엔탈피, 전온도·전압(식 1-1), 히터 열부하(식 1-2), CH₄/O₂ 보충(식 1-3), 시험 기체 조성, 직접연결 노즐 목 지름(식 1-4), 공기 뱅크 체적(식 1-5), 준자유류 유량 배수 확장을 계산한다. 마하 1.0~5.0(6값) × 고도 10/18/25 km.</span>
+            <span class="dl-card__meta">hybrid_ground_test_sizing.py · 12,463 B<br>sha256 49def783…8a840c0e</span>
+            <a class="dl-btn" href="assets/downloads/hybrid_ground_test_sizing.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 6행 × 22열</span>
+            <span class="dl-card__t">hybrid_ground_test_matrix.csv — 마하 1.0~5.0 시험 조건 매트릭스</span>
+            <span class="dl-card__d">열: M · T0_K · dT_K · cp_avg_kJkgK · Qdot_MW · mdot_CH4_kgs · mdot_O2_stoich_kgs · mdot_O2_makeup_kgs · mdot_O2_total_kgs · mdot_test_kgs · y_O2 · y_N2 · y_CO2 · y_H2O · P0_10km_kPa · P0_18km_kPa · P0_25km_kPa · Dstar_18km_mm · V_bank_10s_L_200bar · V_bank_30s_L_200bar · V_bank_10s_L_blowdown_40bar · V_bank_30s_L_blowdown_40bar.</span>
+            <span class="dl-card__meta">hybrid_ground_test_matrix.csv · 1,239 B · 6행<br>sha256 c4959210…e487ef</span>
+            <a class="dl-btn" href="assets/downloads/hybrid_ground_test_matrix.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 hybrid_ground_test_sizing.py</code>. 변수 <code>MDOT_AIR</code>(기준 유량 0.5 kg/s), <code>T_REF</code>(자유류 기준 온도 300 K), <code>BANK_P</code>(200 bar), <code>BANK_P_MIN</code>(40 bar), <code>MACHS</code>, <code>ALTS_KM</code>만 바꾸면 다른 유량·고도·시간 조건이 바로 계산된다.</p>
+
+        <h2 id="sec11">11. 정리 — 그리고 2장</h2>
+        <p>이 장의 답을 한 줄로 줄이면 이렇다. <strong>“챌린지 규모(0.5 kg/s)의 직접연결식 지상연소 시험 셀은 1 MW 미만 히터·50 L 실린더 한두 병으로 지을 수 있다. 어려운 것은 열원이 아니라 RC 터보의 고온 격리와 역류 차단이고, 준자유류로 넓히면 설비가 3~5배(2.62~4.36 MW·242~404 L)로 뛴다.”</strong></p>
+        <p>숫자로 다시 묶으면 — 마하 1.0~5.0에서 <strong>T<sub>0</sub> 360~1,800 K, Q̇ 0.03~0.87 MW, CH₄ 0.6~18.4 g/s, O₂ 6.8~195.4 g/s, 시험 기체 0.507~0.714 kg/s, P<sub>0</sub>(18 km) 14~3,971 kPa, D* 146~15.5 mm, 30초 공기 뱅크 64.6 L(정격)/80.7 L(블로다운)</strong>이다. 1단계(고온 천이)는 이 가운데 <strong>5~10초, 13.5~26.9 L</strong>만 쓴다.</p>
+        <p>다음 2장에서는 이 초안의 숫자를 실제 부품 단위로 내려간다 — 격리부 길이와 연소기 단면, 직접연결 노즐 윤곽, 히터 라이너와 배관, 계측 채널 목록. 9절의 열린 결정(특히 RC 터보 기종과 예산 범위)부터 확정하면 된다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>hybrid_ground_test_sizing.py</code>에서 <code>MDOT_AIR</code>를 0.4·0.6 kg/s로 바꿔 표 3-1의 모든 값이 정비례하는지 확인하기. ② <code>ALTS_KM</code>에서 10 km를 빼고 18·25 km만 남겨 P<sub>0</sub>·D*가 어떻게 바뀌는지 보기. ③ 15초 런 체적(32.3/40.4 L)을 식 1-5로 손계산해 스크립트와 맞춰 보기. ④ 마하 4.0의 시험 기체 조성(O₂ 21.0·N₂ 62.6·CO₂ 3.3·H₂O 6.6 %)을 몰 수지로 직접 검산하기. ⑤ 실제 18 km 자유류 216.7 K로 T<sub>0</sub>를 다시 계산해 열부하가 약 41 % 줄어드는지 확인하기(예제 1의 (4)).
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://openlibrary.org/search?q=Anderson+Modern+Compressible+Flow" rel="noopener">J. D. Anderson Jr., <em>Modern Compressible Flow</em>, 3rd ed.</a> · <a href="https://ntrs.nasa.gov/search?q=vitiated%20air%20heater%20scramjet%20direct-connect" rel="noopener">NASA NTRS — vitiated air heater / direct-connect scramjet test facility 문헌</a> · <a href="https://www.grc.nasa.gov/www/"><span>NASA Glenn — 8-Foot High Temperature Tunnel</span></a> · <a href="p20-ch01.html">20편 1장. 1차원 설계 계산 — 면적비·질량유량·추력과 완전팽창</a> · <a href="sup2-ch10.html">9편 10장. 연료를 더 넣으면 목이 조여 온다 — DMRJ 연소기 1D 해석</a> · <a href="sup2-ch11.html">9편 11장. X-51A 추정 1D 연소기 해석</a> · <a href="p17-ch07.html">11편 7장. 초음속·극초음속 흡입구</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p20-ch07.html">
+          <span class="k">이전 글</span>
+          <span class="t">20편 7장. 고엔탈피 극초음속 시험 노즐과 Sivells 방법 — 마하 6 축대칭 MOC</span>
+        </a>
+        <a class="next" href="p5-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">12편 프롤로그. 사건과 사람이 하늘을 밀어 올렸다 — 12편을 여는 이야기</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224f"></script>
+</body>
+</html>
