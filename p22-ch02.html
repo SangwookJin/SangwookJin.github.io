@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>22편 2장. J58 엔진 속살 완전 해부 — 6개 바이패스 튜브가 만든 터보램제트 — 바람과 불의 공학</title>
+<meta name="description" content="22편 2장 — J58(JT11D-20) 종단면 해부: 9단 축류 압축기(가변 IGV), 8개 캔-애뉼러 연소기, 2단 터빈, 4단 뒤 6개 블리드 튜브(공기 20 % → 애프터버너), 압력비 8.8→2.4~3, T_t3 580 K→1,366 K(한계 1,363 K), 정정 회전수 4,823 rpm, 튜브 속도 152 m/s, 손계산 2문항, 스크립트·CSV. 도해 2·사진 5·표 1·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p22-ch02.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="22편 2장. J58 엔진 속살 완전 해부 — 6개 바이패스 튜브가 만든 터보램제트">
+<meta property="og:description" content="9단 압축기·8캔 연소기·2단 터빈·6개 블리드 튜브(공기 20 %), T_t3 1,366 K 한계와 실효 압력비 2.4~3, 정정 회전수 4,823 rpm, 튜브 유량 11.4 kg/s·속도 152 m/s.">
+<meta property="og:url" content="https://sangwookjin.github.io/p22-ch02.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p22-ch02-fig1-j58-cutaway.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="22편 · SR-71과 J58 — 마하 3.2를 뚫은 추진 시스템 완전 해부">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "22편 2장. J58 엔진 속살 완전 해부 — 6개 바이패스 튜브가 만든 터보램제트",
+  "description": "9단 압축기·8캔 연소기·2단 터빈·6개 블리드 튜브(공기 20 %), T_t3 1,366 K 한계와 실효 압력비 2.4~3, 정정 회전수 4,823 rpm, 튜브 유량 11.4 kg/s·속도 152 m/s.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p22-ch02.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p22-ch02.html",
+  "image": "https://sangwookjin.github.io/assets/img/p22-ch02-fig1-j58-cutaway.png",
+  "articleSection": "22편 · SR-71과 J58 — 마하 3.2를 뚫은 추진 시스템 완전 해부",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p22-outline">22편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p22-outline">22편 · SR-71과 J58 완전 해부</a>
+        </nav>
+        <p class="eyebrow">22편 · SR-71과 J58 — 마하 3.2를 뚫은 추진 시스템 완전 해부 · 2장</p>
+        <span class="chip">22편 · 2장</span>
+        <h1>J58 엔진 속살 완전 해부 — <span style="white-space:nowrap">6개 바이패스 튜브</span>가 만든 터보램제트</h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 30분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">J58(JT11D-20)은 <strong>9단 축류 압축기 · 8개 캔-애뉼러 연소기 · 2단 축류 터빈</strong>을 가진 터보제트다. 그런데 4단 압축기 뒤에서 공기의 <strong>20 %</strong>를 뽑아 엔진 바깥의 <strong>6개 튜브</strong>로 애프터버너에 곧장 보낸다. 마하 2.2 이상에서 열리는 이 ‘숏컷’ 하나가 서지(실속)를 막고, 애프터버너를 식히고, 마하 3.2에서 J58을 <strong>터보제트도 순수 램제트도 아닌 터보램제트</strong>로 바꾼다. 왜 그랬는지를 숫자로 파헤친다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. J58의 정식 명칭과 한눈 레이아웃</h2>
+        <p>J58의 회사 명칭은 <strong>JT11D-20</strong>, 미군 명칭은 <strong>J58</strong>이다. 원래는 미국 해군의 초음속기용으로 3/4 축소판 JT11로 출발했고(공기 유량 140 kg/s급), SR-71용으로 <strong>마하 3.2 순항</strong>에 맞춰 사실상 다시 설계됐다. 원래 엔진(J58-P2)에서 남긴 것은 <strong>크기와 압축기·터빈의 공력 형상</strong>뿐이었다고 한다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. Pratt &amp; Whitney J58 (JT11D-20) 제원</caption>
+            <thead><tr><th>항목</th><th>값</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>형식</th><td>애프터버닝 단일 축 터보제트 → 블리드 바이패스 터보램제트</td><td>J58-P-4 / JT11D-20J · K</td></tr>
+              <tr><th>압축기</th><td><strong>9단 축류</strong> · 가변 IGV(2위치 뒤꽁지 플랩)</td><td>이륙 압력비 <strong>8.8</strong></td></tr>
+              <tr><th>연소기</th><td><strong>8개 캔-애뉼러</strong> 연소기</td><td>연속 터빈 입구온도 <strong>1,090 °C (2,000 °F)</strong></td></tr>
+              <tr><th>터빈</th><td><strong>2단 축류</strong></td><td>1단 베인·블레이드 공랭</td></tr>
+              <tr><th>블리드 바이패스</th><td>4단 뒤 → <strong>6개 외부 튜브</strong> → 애프터버너</td><td>공기 20 % · 마하 2.2+에서 개방 · 바이패스비 0 → 0.25</td></tr>
+              <tr><th>애프터버너 · 노즐</th><td>가변 면적 애프터버너 · 가변 1차 노즐 + 이젝터</td><td>화염 1,760 °C(3,200 °F) · 세라믹 TBC</td></tr>
+              <tr><th>추력</th><td>32,500 lbf(J형) · <strong>34,000 lbf</strong>(K형 · 151 kN) 애프터버너</td><td>정지 설치 25,500 lbf(113 kN) · 드라이 18,000 lbf(80 kN)</td></tr>
+              <tr><th>공기 유량</th><td>정지 300 lb/s (136 kg/s)</td><td>마하 3.2 25.9 km: 약 56.9 kg/s/기 (계산)</td></tr>
+              <tr><th>회전수</th><td>4,000 (idle) ~ <strong>7,400 rpm</strong> (최대)</td><td>단일 축 · 정정 회전수로는 마하 3.2에서 4,823 rpm</td></tr>
+              <tr><th>연료 · 윤활</th><td>JP-7 · 실리콘계 고온 오일</td><td>3장에서 자세히</td></tr>
+              <tr><th>무게</th><td>약 3,200 kg(7,000 lb)급</td><td>추력–무게비 약 5.2(정지 · 애프터버너)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-1. 수치는 P&amp;W·Lockheed 공개 자료, Wikipedia J58(제원: Aircraft engines of the World 1966/67, The Engines of Pratt &amp; Whitney), GlobalSecurity, AEHS 2013을 종합했다. J형과 K형은 IGV 차이다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p22-ch02-fig1-j58-cutaway.png" width="1600" height="930" loading="lazy" decoding="async" alt="J58 종단면 해부도. 왼쪽부터 9단 축류 압축기, 8개 캔 애뉼러 연소기, 2단 터빈, 애프터버너, 가변 이젝터 노즐이 있고, 4단 뒤에서 6개의 튜브가 위로 올라가 애프터버너로 들어간다. 유동은 왼쪽에서 오른쪽.">
+          <figcaption>그림 2-1. J58 종단면 해부도(유동 왼쪽 → 오른쪽). 9단 축류 압축기(가변 IGV) → 8개 캔-애뉼러 연소기(4캔 표시) → 2단 터빈 → 가변 애프터버너 → 가변 이젝터 노즐. 위쪽 6개 튜브가 <strong>4단 블리드 포트</strong>에서 뽑은 공기 20 %를 애프터버너 입구로 보낸다.</figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 9단 축류 압축기와 가변 IGV</h2>
+        <p>압축기는 <strong>9단 축류</strong>다. 앞 3단은 티타늄 합금(Ti-8-1-1, Ti-5-2.5)으로 만들어 850 °F(454 °C)까지의 크리프에 견디게 했다. 첫 단 앞에는 <strong>가변 입구 안내깃(IGV, inlet guide vane)</strong>이 있어, 뒤꽁지 플랩을 2위치로 움직여 블레이드 플러터(날개 떨림)와 피로 파괴를 막는다. 이 개량(K형)이 J58의 애프터버너 추력을 32,500 lbf에서 34,000 lbf로 올렸다.</p>
+        <p>압축기는 “압력비 8.8, 회전수 4,000~7,400 rpm, 정지 공기 유량 300 lb/s”가 이륙 기준의 얼굴이다. 하지만 마하 3.2에서는 <strong>정정 회전수(corrected speed)</strong>가 절반으로 떨어지고, 입구 온도 678 K 때문에 압축할 수 있는 비율도 확 줄어든다(식 2-1·2-2). 이 지점이 6개 튜브가 필요한 이유다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p22-ch02-photo1-j58-hicks.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="전시장 바퀴 위에 올려진 J58 엔진. 앞쪽 왼편에 9단 압축기의 둥근 입구와 블레이드가 보이고, 뒤쪽 엔진 몸통 위로 굵은 관들이 지나간다.">
+          <figcaption>그림 2-2. 전시된 J58(마이클 힉스 촬영). 왼쪽 앞의 둥근 입구가 <strong>9단 압축기</strong>의 입구이고, 몸통 위쪽으로 굵은 관들이 지나간다 — <strong>4단 블리드 바이패스 튜브</strong>다.<span class="credit">사진: Michael Hicks, <a href="https://commons.wikimedia.org/wiki/File:J-58_Engine_for_an_SR-71_Blackbird.jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p22-ch02-photo2-j58-museum.jpg" width="1300" height="868" loading="lazy" decoding="async" alt="항공 박물관에 전시된 금빛을 띤 J58 엔진. 앞쪽 오른편에 압축기 입구가 있고, 왼쪽으로 연소기와 터빈 부분에 복잡한 배관이 둘러져 있다.">
+          <figcaption>그림 2-3. 항공 박물관의 J58(2018년). 앞쪽(오른쪽)은 압축기 입구, 뒤쪽으로 가며 연소기·터빈·애프터버너가 이어진다. 금빛은 열차단·부식 방지 코팅과 분해 전시 때문이다.<span class="credit">사진: Dsdugan, <a href="https://commons.wikimedia.org/wiki/File:18-15-112-J58.jpg" rel="noopener">Wikimedia Commons</a>, CC0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 8개 캔-애뉼러 연소기와 2단 터빈</h2>
+        <p>연소기는 원통형 케이스 둘레에 8개의 컵(can)을 둘러 놓은 <strong>캔-애뉼러(can-annular)</strong> 방식이다. 마하 3.2에서 연소기로 들어가는 공기는 이미 900 K(630 °C) 안팎으로 데워져 있다(식 2-1). 여기에 연료를 더 태워 터빈 입구온도(TIT)를 <strong>연속 1,090 °C(1,363 K)</strong>까지 올린다. 1단 베인과 블레이드는 공기로 식혀 이 온도를 견딘다.</p>
+        <p>터빈은 <strong>2단</strong>이다. 터빈 블레이드는 초강력 니켈 합금 Mar-M200을 <strong>방향성 응고(directionally solidified)</strong>로 주조해 열충격 균열을 줄였고, J58에서 <strong>단결정(single-crystal)</strong> 블레이드까지 시험했다. 디스크는 Astroloy(최대 1,500 °F용), 압축기 디스크·케이스는 Waspaloy, 확산기 케이스는 Inconel 718, 연소기 부품은 Hastelloy-X, 일부는 L-605(Haynes 25)다. 앞단 압축기와 흡입구 케이스는 티타늄 합금이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p22-ch02-photo3-j58-seattle.jpg" width="1300" height="971" loading="lazy" decoding="async" alt="시애틀 항공 박물관에 전시된 J58 엔진. 왼쪽 앞에 압축기 입구가 보이고, 엔진 위쪽으로 굵은 바이패스 튜브들이 지나간다.">
+          <figcaption>그림 2-4. 시애틀 항공 박물관(Museum of Flight)의 J58. 왼쪽 압축기 입구에서 오른쪽 애프터버너 쪽으로, 엔진 위를 지나는 튜브 묶음이 이 엔진의 상징이다.<span class="credit">사진: Zandcee, <a href="https://commons.wikimedia.org/wiki/File:J58Engine_MuseumOfFlight_Seattle.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 6개 바이패스 블리드 튜브 — 터보램제트의 정체</h2>
+        <p>문제는 마하 3.2에서 터졌다. 압축기 입구로 <strong>800 °F(427 °C)</strong> 안팎의 공기가 들어오면, 정정 회전수가 낮아진 압축기는 압축기 성능 지도(map)의 ‘off-design’ 영역에서 <strong>서지(실속)</strong>에 깊이 빠진다. 게다가 압축을 더 하면 압축기 출구 온도가 터빈 한계를 넘고, 애프터버너를 식힐 차가운 공기도 없다. 프랫 앤드 휘트니 엔지니어 <strong>로버트 애버네시(Robert Abernethy)</strong>의 해법(미국 특허 3,344,606, ‘Recover Bleed Air Turbojet’)이 <strong>4단 뒤에서 공기 20 %를 뽑아 6개 외부 튜브로 애프터버너에 직접 넣는 것</strong>이었다.</p>
+        <p>이 아이디어의 결과는 컸다. 공개된 P&amp;W 자료에 따르면 순항 마하 조건에서 <strong>공기 유량 +22 %, 순추력 +19 %, 연료 소비 20 % 이득</strong>이었다. 튜브를 지나는 공기는 터빈을 지나온 배기보다 <strong>약 220 °C 차갑다</strong> — 그래서 애프터버너 라이너를 식히는 냉각막으로 쓰이고, 그 덕에 더 높은 화염온도(1,760 °C)를 견딘다. 블리드는 압축기 입구 온도 <strong>85~115 °C(약 마하 1.9~2.2)</strong>에서 열리기 시작한다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p22-ch02-photo4-j58-ab.jpg" width="1200" height="969" loading="lazy" decoding="async" alt="밤의 시험대에서 최대 애프터버너를 켠 J58 엔진. 배기에서 밝은 주황색 불꽃과 파란 빛이 길게 뻗으며, 그 안에 밝고 어두운 충격파 다이아몬드가 보인다.">
+          <figcaption>그림 2-5. SR-71 프로그램 종료 무렵 남은 연료를 태우며 최대 애프터버너를 내는 J58(NASA). 배기 속의 밝은 마름모가 충격파 다이아몬드다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:J58_AfterburnerT.jpeg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 수식으로 보는 J58의 사이클</h2>
+        <section class="formula-card" id="eq-2-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-1</span><h3 class="formula-card__title">압축기 출구온도 — 입구가 뜨거우면 압축 한 번에 터빈 한계에 닿는다</h3></div>
+          <p class="formula-card__where">등엔트로피 압축(효율 보정) · 압축기 온도 상승</p>
+          <p class="formula-card__why">압축기가 압력을 π<sub>c</sub>배로 올리면 온도는 π<sub>c</sub><sup>(γ−1)/γ</sup>배(등엔트로피)로 오른다. 실제 압축 효율 η<sub>c</sub>를 넣으면 온도 상승이 조금 더 커진다. 문제는 <i>T</i><sub>t2</sub>×압력비가 터빈 한계(1,363 K)에 걸리는지다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">압축 후 온도</span><span class="eq-body"><i>T</i><sub>t3</sub> = <i>T</i><sub>t2</sub> [ 1 + (π<sub>c</sub><sup>(γ−1)/γ</sup> − 1) / η<sub>c</sub> ]</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 0, 288 K)</span><span class="eq-body"><i>T</i><sub>t3</sub> = 288.15 × [1 + (8.8<sup>0.2857</sup> − 1)/0.85]</span></div>
+            <div class="eq-line"><span class="eq-label">결과</span><span class="eq-body"><i>T</i><sub>t3</sub> = 288.15 × 2.013 = <strong>580 K (307 °C)</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 3.2, 678 K)</span><span class="eq-body"><i>T</i><sub>t3</sub> = 678.3 × 2.013 = <strong>1,366 K (1,092 °C)</strong></span></div>
+            <div class="eq-line"><span class="eq-label">TIT 한계 대비</span><span class="eq-body">연속 TIT 1,363 K = 1,092 °C → 압축기 출구와 같다</span></div>
+            <div class="eq-line"><span class="eq-label">실효 압력비</span><span class="eq-body"><i>T</i><sub>t3</sub> 900 K이면 π<sub>c</sub> = <strong>2.36</strong> · 1,000 K이면 <strong>3.27</strong></span></div>
+            <div class="eq-line"><span class="eq-label">역산</span><span class="eq-body">π<sub>c</sub> = [ 1 + (T<sub>t3</sub>/T<sub>t2</sub> − 1) η<sub>c</sub> ]<sup>γ/(γ−1)</sup></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>t2</sub>, <i>T</i><sub>t3</sub></td><td><span class="sym-term">압축기 입구·출구 정체온도</span> <span class="sym-origin">(compressor inlet / exit total temperature)</span><br><span class="sym-desc">M 0에서 288 K, M 3.2에서 678 K가 입구</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">π<sub>c</sub></td><td><span class="sym-term">압축기 압력비</span> <span class="sym-origin">(compressor pressure ratio)</span><br><span class="sym-desc">이륙에서 8.8. 마하 3.2에서는 2.4~3로 낮춘다</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">η<sub>c</sub></td><td><span class="sym-term">압축기 효율</span> <span class="sym-origin">(compressor isentropic efficiency)</span><br><span class="sym-desc">0.85 가정</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">공기 1.4 · (γ−1)/γ = 0.2857</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">TIT</td><td><span class="sym-term">터빈 입구온도</span> <span class="sym-origin">(turbine inlet temperature)</span><br><span class="sym-desc">안정 연속 1,090 °C = 1,363 K</span></td><td class="sym-unit-cell">K</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 마하 3.2에서 압축비 8.8을 그대로 쓰면 압축기 출구가 <strong>1,366 K</strong>로 이미 터빈 한계(1,363 K)다. 연소할 여유가 0이다 — 그래서 J58은 마하 3.2에서 압력비를 <strong>2.4~3</strong>으로 낮춰 압축기 출구를 900~1,000 K로 두고, 애프터버너에서 열을 더한다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-2-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-2</span><h3 class="formula-card__title">정정 회전수 — 뜨거운 공기에서는 압축기가 ‘천천히’ 돈다</h3></div>
+          <p class="formula-card__where">마하 상사(相似) · 압축기 성능 지도</p>
+          <p class="formula-card__why">압축기의 성능 지도는 ‘정정 회전수’와 ‘정정 유량’으로 그린다. 온도가 오르면 음속이 빨라져 같은 회전수라도 정정 회전수는 낮아진다. 마하 3.2에서 7,400 rpm은 정정 회전수로 <strong>4,823 rpm</strong> — 성능 지도에서 ‘off-design’ 구역이라 서지 여유가 없다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정정 회전수</span><span class="eq-body"><i>N</i><sub>c</sub> = <i>N</i> / √θ,  θ = <i>T</i><sub>t2</sub> / 288.15 K</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 0)</span><span class="eq-body">θ = 1.00 → <i>N</i><sub>c</sub> = <strong>7,400 rpm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 3.2)</span><span class="eq-body">θ = 678.3/288.15 = 2.35 → <i>N</i><sub>c</sub> = 7,400/1.534 = <strong>4,823 rpm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">정정 유량</span><span class="eq-body"><i>ṁ</i>√θ / δ,  δ = <i>p</i><sub>t2</sub> / 101.3 kPa = 0.865</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body">56.9 × 1.534 / 0.865 = <strong>101 kg/s</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>N</i>, <i>N</i><sub>c</sub></td><td><span class="sym-term">회전수, 정정 회전수</span> <span class="sym-origin">(rotational / corrected speed)</span><br><span class="sym-desc">4,000~7,400 rpm. 정정 회전수로 성능 지도를 읽는다</span></td><td class="sym-unit-cell">rpm</td></tr>
+            <tr><td class="sym-cell">θ</td><td><span class="sym-term">온도비</span> <span class="sym-origin">(temperature ratio)</span><br><span class="sym-desc">T<sub>t2</sub> ÷ 288.15 K. 마하 3.2에서 2.35</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">δ</td><td><span class="sym-term">압력비</span> <span class="sym-origin">(pressure ratio)</span><br><span class="sym-desc">p<sub>t2</sub> ÷ 101.3 kPa. 압축기 입구 87.6 kPa → 0.865</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i></td><td><span class="sym-term">질량유량</span> <span class="sym-origin">(mass flow rate)</span><br><span class="sym-desc">정정 유량 ṁ√θ/δ로 지도 위의 한 점이 된다</span></td><td class="sym-unit-cell">kg/s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 정정 유량 101 kg/s는 이륙 때(136 kg/s, θ 1·δ 1)보다 작다 — 압축기가 ‘작은 유량’ 쪽 구역에서 서지 직전에 서 있다. <strong>4단 블리드로 20 %를 빼는 것</strong>이 압축기 ‘앞쪽’의 일을 줄여 이 서지 여유를 만든다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-2-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-3</span><h3 class="formula-card__title">질량보존 — 6개 튜브로 빠지는 20 %</h3></div>
+          <p class="formula-card__where">분기 질량보존 · 블리드 분율</p>
+          <p class="formula-card__why">압축기 입구를 지난 공기는 코어(5~9단→연소기→터빈)와 바이패스(4단 뒤→6개 튜브)로 갈린다. 둘의 합은 입구 유량과 같다. 이 분배가 ‘터보제트’를 ‘터보램제트’로 바꾼다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">보존</span><span class="eq-body"><i>ṁ</i><sub>in</sub> = <i>ṁ</i><sub>core</sub> + <i>ṁ</i><sub>bypass</sub> · β<sub>b</sub> = <i>ṁ</i><sub>bypass</sub> / <i>ṁ</i><sub>in</sub></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 3.2, 20 %)</span><span class="eq-body"><i>ṁ</i><sub>bypass</sub> = 0.20 × 56.9 = <strong>11.4 kg/s</strong>, <i>ṁ</i><sub>core</sub> = <strong>45.5 kg/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">튜브당</span><span class="eq-body">11.4 / 6 = <strong>1.90 kg/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">속도 계산</span><span class="eq-body"><i>v</i> = <i>ṁ</i> / (ρ A) = 1.90 / (0.987 × 0.0127)</span></div>
+            <div class="eq-line"><span class="eq-label">결과</span><span class="eq-body"><i>v</i> = <strong>152 m/s</strong>  (내경 5 in 가정)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>in</sub>, <i>ṁ</i><sub>core</sub>, <i>ṁ</i><sub>bypass</sub></td><td><span class="sym-term">입구·코어·바이패스 질량유량</span> <span class="sym-origin">(mass flow)</span><br><span class="sym-desc">마하 3.2 56.9 · 45.5 · 11.4 kg/s (한 기)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">β<sub>b</sub></td><td><span class="sym-term">블리드 분율(바이패스비)</span> <span class="sym-origin">(bleed fraction / bypass ratio)</span><br><span class="sym-desc">0.20 → 마하 3에서 0.25까지. 마하 2 이하는 0</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">ρ</td><td><span class="sym-term">밀도</span> <span class="sym-origin">(density)</span><br><span class="sym-desc">4단 블리드 조건 가정 255 kPa·900 K → 0.987 kg/m³</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+            <tr><td class="sym-cell">A</td><td><span class="sym-term">튜브 단면적</span> <span class="sym-origin">(tube cross-section)</span><br><span class="sym-desc">내경 5 in(0.127 m) 한 개 0.0127 m², 6개 0.0760 m²</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell"><i>v</i></td><td><span class="sym-term">튜브 내 평균 속도</span> <span class="sym-origin">(mean velocity)</span><br><span class="sym-desc">152 m/s — 마하 0.25 안팎. 압축 손실이 작은 속도</span></td><td class="sym-unit-cell">m/s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 튜브 내경은 공개 사진·도면을 보고 잡은 어림값(4~6 in)이다. 내경 4 in이면 237 m/s, 6 in이면 105 m/s다. 20 % 유량을 ‘큰’ 튜브 6개로 보내는 이유는 속도를 낮춰 손실을 줄이려는 것이다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-2-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-4</span><h3 class="formula-card__title">연소 가열량과 터빈 입구온도 — 더 넣을 수 있는 열은 얼마인가</h3></div>
+          <p class="formula-card__why">연소기는 공기 온도를 T<sub>t3</sub>에서 T<sub>t4</sub>(TIT)로 올린다. 필요한 열량은 질량유량 × 정압비열 × 온도 상승이다. 마하 3.2에서 T<sub>t3</sub>가 이미 높으면, TIT를 1,363 K에 두고도 넣을 열이 얼마 안 남는다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">가열량</span><span class="eq-body"><i>Q̇</i> = <i>ṁ</i><sub>core</sub> <i>c</i><sub>p</sub> (<i>T</i><sub>t4</sub> − <i>T</i><sub>t3</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 0, πc 8.8)</span><span class="eq-body"><i>Q̇</i> = 136 × 1.05 × (1,363 − 580) = <strong>112 MW</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 3.2, πc 2.4)</span><span class="eq-body"><i>Q̇</i> = 45.5 × 1.10 × (1,363 − 905) = <strong>23 MW</strong> (코어)</span></div>
+            <div class="eq-line"><span class="eq-label">애프터버너 몫</span><span class="eq-body">잔여 산소 + 바이패스 11.4 kg/s로 재가열 — 4장</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>Q̇</i></td><td><span class="sym-term">연소 가열량</span> <span class="sym-origin">(heat addition rate)</span><br><span class="sym-desc">연소기에서 공기에 들어가는 열유량</span></td><td class="sym-unit-cell">W · MW</td></tr>
+            <tr><td class="sym-cell"><i>c</i><sub>p</sub></td><td><span class="sym-term">정압 비열</span> <span class="sym-origin">(specific heat at constant pressure)</span><br><span class="sym-desc">고온 공기 약 1.05~1.10 kJ/(kg·K)</span></td><td class="sym-unit-cell">kJ/(kg·K)</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>t4</sub></td><td><span class="sym-term">터빈 입구 정체온도</span> <span class="sym-origin">(turbine inlet total temperature)</span><br><span class="sym-desc">TIT 1,090 °C = 1,363 K</span></td><td class="sym-unit-cell">K</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 마하 3.2에서 코어가 받는 열은 이륙 때의 5분의 1이다. 그래서 마하 3.2의 추력은 코어가 아니라 <strong>이미 덥힌 공기를 애프터버너에서 한 번 더 가열해</strong> 얻는다(4장).</p>
+        </section>
+
+        <h2 id="sec6">6. 왜 순수 터보제트도, 순수 램제트도 아닌가</h2>
+        <p>이 질문에 답하려면 마하 3.2에서 엔진이 하는 일을 보면 된다. 마하 0.8에서는 블리드가 닫히고 <strong>공기 100 %가 코어</strong>를 지난다 — 순수 터보제트다. 마하 3.2에서는 <strong>코어 80 % + 바이패스 20 %</strong>로 갈라진다(그림 2-6). 압축비는 8.8에서 2.4~3으로 낮아지고, 압축기 출구 온도는 900~1,000 K. 코어가 내는 추력은 17.6 %뿐이고, 나머지는 흡입구(54 %)와 애프터버너·이젝터(28.4 %)가 낸다. 이 상태는 <strong>램제트에 가깝다</strong>.</p>
+        <p>그렇다면 왜 ‘순수’ 램제트가 아닌가? 램제트는 정지 상태에서 추력을 거의 못 내고, 시동도 스스로 못 한다. SR-71은 활주로에서 이륙해 스스로 마하 3까지 가속해야 한다. 그 구간을 책임지는 것은 9단 압축기와 터빈을 가진 <strong>터보제트</strong>다. J58은 <strong>저속에서는 터보제트, 고속에서는 램제트에 가까운 터보램제트</strong>로, 한 엔진 안에서 두 사이클을 오간다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p22-ch02-fig2-airflow-split.png" width="1600" height="900" loading="lazy" decoding="async" alt="마하 0.8과 마하 3.2의 공기 흐름 분기 비교. 마하 0.8은 공기 100퍼센트가 코어 100퍼센트로 지나가고, 마하 3.2는 코어 80퍼센트와 바이패스 20퍼센트로 갈라져 바이패스 공기가 애프터버너 위쪽으로 바로 들어간다.">
+          <figcaption>그림 2-6. 마하 0.8(위: 순수 터보제트, 블리드 닫힘) vs 마하 3.2(아래: 터보램제트, 블리드 열림). 유동 왼쪽 → 오른쪽. 마하 3.2에서 공기 20 %(11.4 kg/s)가 6개 튜브로 코어를 건너뛰어 애프터버너 입구로 간다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p22-ch02-photo5-j58-nozzle.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="J58 엔진의 노즐 안쪽을 정면에서 들여다본 사진. 동심원 모양의 애프터버너 라이너와 노즐 플랩 구조가 보이고, 바깥쪽이 붉게 빛난다.">
+          <figcaption>그림 2-7. J58의 애프터버너와 노즐 안쪽(뒤에서 들여다본 모습). 가운데 원형 통로가 애프터버너 덕트이고, 바깥의 원통형 라이너가 바이패스 공기로 식혀지는 냉각막을 만든다.<span class="credit">사진: greyloch, <a href="https://commons.wikimedia.org/wiki/File:Blackbird_SR-71_engine_nozzle.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. 압축기 입구 T<sub>t2</sub>가 오르면 T<sub>t3</sub>는 — 실효 압력비는 왜 줄어드나</strong>
+          압축기 압력비 π<sub>c</sub> 8.8, 효율 η<sub>c</sub> 0.85로 두자. (1) 이륙(T<sub>t2</sub> 288 K)에서 압축기 출구 온도 T<sub>t3</sub>를 구하라. (2) 마하 3.2(T<sub>t2</sub> 678 K)에서 같은 π<sub>c</sub> 8.8을 쓰면 T<sub>t3</sub>는? (3) T<sub>t3</sub>를 900 K과 1,000 K으로 두려면 π<sub>c</sub>를 각각 얼마로 해야 하나? (4) 정정 회전수는 7,400 rpm에서 얼마로 떨어지나?
+        </div>
+        <p><strong>풀이.</strong> (1) <i>T</i><sub>t3</sub> = 288.15 × [1 + (8.8<sup>0.2857</sup> − 1)/0.85] = 288.15 × 2.013 = <strong>580 K(307 °C)</strong>. (2) 678.3 × 2.013 = <strong>1,366 K(1,092 °C)</strong> — 연속 TIT 1,363 K와 같아 <strong>연소할 여유가 없다</strong>. (3) <i>T</i><sub>t3</sub> 900 K: π<sub>c</sub> = [1 + (900/678.3 − 1) × 0.85]<sup>3.5</sup> = 1.278<sup>3.5</sup> = <strong>2.36</strong>; 1,000 K: 1.403<sup>3.5</sup> = <strong>3.27</strong>. (4) <i>N</i><sub>c</sub> = 7,400 / √(678.3/288.15) = 7,400 / 1.534 = <strong>4,823 rpm</strong>. 결론: 마하 3.2에서 압축기는 압력비를 낮추고 정정 회전수가 떨어진 상태로 돌며, 그 서지 여유를 4단 블리드(20 %)가 만든다.</p>
+        <div class="callout">
+          <strong>예제 2. 6개 튜브의 분기 유량·단면적 감각</strong>
+          25.9 km 마하 3.2에서 한 기의 공기 유량은 56.9 kg/s다. 블리드 분율 20 %, 튜브 내경 5 in(0.127 m) 가정. (1) 바이패스 유량과 튜브당 유량을 구하라. (2) 6개 튜브의 총 단면적을 구하라. (3) 블리드 공기 상태를 255 kPa·900 K로 보면 밀도는? (4) 튜브 내 평균 속도를 구하고, 내경이 4 in이면 어떻게 되는가?
+        </div>
+        <p><strong>풀이.</strong> (1) <i>ṁ</i><sub>bypass</sub> = 0.20 × 56.9 = <strong>11.4 kg/s</strong>; 튜브당 11.4/6 = <strong>1.90 kg/s</strong>. (2) 한 개 단면적 π/4 × 0.127² = 0.0127 m² → 6개 <strong>0.0760 m²</strong>. (3) ρ = <i>p</i>/(<i>R T</i>) = 255,000/(287.05 × 900) = <strong>0.987 kg/m³</strong>. (4) <i>v</i> = 1.90/(0.987 × 0.0127) = <strong>152 m/s</strong> (마하 0.25 안팎). 내경 4 in이면 단면적이 0.64배로 줄어 속도는 152/0.64 ≈ <strong>237 m/s</strong>로 오른다(손실 증가). 6 in이면 105 m/s로 떨어진다.</p>
+
+        <h2 id="sec8">8. 정리 — 그리고 3장으로</h2>
+        <p>2장의 답을 한 줄로 줄이면 이렇다. <strong>J58은 9단 압축기·8캔 연소기·2단 터빈의 터보제트지만, 4단 뒤에서 20 %를 뽑아 6개 튜브로 애프터버너에 직행시켜 마하 3.2의 서지와 열 한계를 넘었다.</strong> 그 20 %가 엔진을 터보램제트로 만든다.</p>
+        <p>그런데 마하 3.2에서 공기는 678 K, 연소기 출구는 1,000 K 안팎, 애프터버너는 1,760 °C까지 오른다. 이 열에서 살아남으려면 <strong>연료 자체가 냉각수</strong>가 되어야 하고, 그 연료는 성냥으로도 안 붙는다. 3장에서 JP-7과 TEB 녹색 불꽃, 그리고 티타늄·인코넬·실리콘 오일의 이야기로 들어간다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>sr71_j58_analysis.py</code>에서 <code>Tt3</code> 계산 결과를 확인하고 <code>eta_c</code>를 0.80·0.90으로 바꿔 T<sub>t3</sub>가 얼마나 변하는지 본다. ② <code>D_comp</code> 줄에서 T<sub>t3</sub> 900 K에 필요한 π<sub>c</sub> 2.36을 확인한다. ③ <code>E_tube</code> 줄에서 내경 4·5·5.5·6 in에 따른 속도 237·152·125·105 m/s를 비교한다. ④ 20 %를 15 %·25 %로 바꾸면 튜브당 유량이 1.42·2.37 kg/s가 되는지 손으로 계산한다. ⑤ 그림 2-1과 실제 사진(그림 2-2·2-4)에서 6개 튜브가 어디에서 시작해 어디로 들어가는지 짚어 본다.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://en.wikipedia.org/wiki/Pratt_%26_Whitney_J58" rel="noopener">Wikipedia — Pratt &amp; Whitney J58</a> · <a href="https://www.globalsecurity.org/military/systems/aircraft/systems/j58.htm" rel="noopener">GlobalSecurity — J58</a> · <a href="https://theaviationist.com/2019/11/29/engine-nacelles-of-the-sr-71-blackbird/" rel="noopener">The Aviationist — Engine nacelles of the SR-71</a> · <a href="https://www.skytamer.com/Pratt&amp;Whitney_JT11.html" rel="noopener">Skytamer — Pratt &amp; Whitney JT-11 (J58)</a> · <a href="https://ntrs.nasa.gov/api/citations/20090007797/downloads/20090007797.pdf" rel="noopener">NASA NTRS 20090007797 — Design and Development of the Blackbird</a> · <a href="https://www.enginehistory.org/Convention/2013/SR-71Propul/SR-71Propul.shtml" rel="noopener">AEHS 2013 — SR-71 Propulsion System (Peter Law)</a> · <a href="http://www.enginehistory.org/GasTurbines/P&amp;W/me-2013-dec3.pdf" rel="noopener">Langston, <em>Mechanical Engineering</em> 2013</a> · <a href="https://commons.wikimedia.org/wiki/File:J-58_Engine_for_an_SR-71_Blackbird.jpg" rel="noopener">Wikimedia Commons — J58 (Michael Hicks)</a> · <a href="p22-ch01.html">22편 1장. 이동 스파이크 흡입구</a> · <a href="p16-ch05.html">10편 5장. 램제트·스크램제트 — 브레이튼의 날개 없는 변형</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p22-ch01.html">
+          <span class="k">이전 글</span>
+          <span class="t">22편 1장. 이동 스파이크 흡입구 — 경사 충격파, 블리드, 언스타트</span>
+        </a>
+        <a class="next" href="p22-ch03.html">
+          <span class="k">다음 글</span>
+          <span class="t">22편 3장. JP-7 연료 · TEB 녹색 불꽃 · 고온 냉각과 소재</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224h"></script>
+</body>
+</html>
