@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>25편 프롤로그. 노즐이 왜 ‘뜨거운 압력을 속도로 바꾸는 마지막 관문’인가 — 바람과 불의 공학</title>
+<meta name="description" content="25편 「노즐 총람 — 아음속 · 가변 C-D · TVC · 고도보상 노즐까지」 프롤로그. 다섯 가족 노즐 지도(표 0-1), 20편과의 역할 분담(표 0-2), 네 가지 지표(NPR·C_F·C_v/C_d·v_eff), 전 5장 로드맵(3 / 6 발행), 손계산 2문항, 스크립트 nozzle_overview.py(349행)·CSV 287행. 도해 2·실사 3·표 3·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p25-prologue.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="25편 프롤로그. 노즐이 왜 ‘뜨거운 압력을 속도로 바꾸는 마지막 관문’인가">
+<meta property="og:description" content="노즐 다섯 가족 지도(여객기→가변 C-D→TVC→고도보상→로켓 냉각·분리), 20편과 역할 분담, 네 지표(NPR·C_F·C_v/C_d·v_eff), 전 5장 로드맵, 손계산 2문항, 스크립트·CSV 287행.">
+<meta property="og:url" content="https://sangwookjin.github.io/p25-prologue.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p25-prologue-fig1-roadmap.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="25편 · 노즐 총람 — 아음속 · 가변 C-D · TVC · 고도보상 노즐까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "25편 프롤로그. 노즐이 왜 ‘뜨거운 압력을 속도로 바꾸는 마지막 관문’인가",
+  "description": "노즐 다섯 가족 지도(여객기→가변 C-D→TVC→고도보상→로켓 냉각·분리), 20편과 역할 분담, 네 지표(NPR·C_F·C_v/C_d·v_eff), 전 5장 로드맵, 손계산 2문항, 스크립트·CSV 287행.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p25-prologue.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p25-prologue.html",
+  "image": "https://sangwookjin.github.io/assets/img/p25-prologue-fig1-roadmap.png",
+  "articleSection": "25편 · 노즐 총람 — 아음속 · 가변 C-D · TVC · 고도보상 노즐까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p25-outline">25편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p25-outline">25편 · 노즐 총람</a>
+        </nav>
+      <header class="article-head">
+        <p class="eyebrow">25편 · 노즐 총람 — 아음속 · 가변 C-D · TVC · 고도보상 노즐까지 · 프롤로그</p>
+        <span class="chip">25편 · 프롤로그</span>
+        <h1>노즐이 왜 <span style="white-space:nowrap">‘뜨거운 압력을 속도로 바꾸는 마지막 관문’</span>인가</h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 24분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">엔진은 결국 <strong>뜨거운 압력</strong>을 만드는 기계다. 연소기(24편)가 1,700~3,500 K의 가스를 만들고, 압축기(23편 흡입구)가 공기를 눌러 넣는다. 그러나 그 압력이 그대로 비행기를 밀지 않는다. <strong>노즐(nozzle)</strong>이 가스의 압력·온도를 <strong>속도</strong>로 바꾸는 마지막 관문이다. 이 프롤로그는 20편(초음속 노즐 1D 설계·제작·시험)과 <strong>역할을 나누고</strong>, 25편이 다루는 <strong>다섯 가족</strong>(여객기 아음속·천음속 → 전투기 가변 C-D → 추력편향 → 고도보상 → 로켓 냉각·분리)의 지도와 <strong>네 가지 자 — NPR · C<sub>F</sub> · C<sub>v</sub>/C<sub>d</sub> · v<sub>eff</sub></strong> — 를 펼친다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 노즐이 하는 한 가지 일 — 압력을 속도로 바꾼다</h2>
+        <p>드넓은 노즐 입구에 뜨거운 가스가 들어온다. 입구에서는 분자가 사방으로 요란하게 부딪히며 <strong>압력</strong>과 <strong>온도</strong>를 가지고 있다. 노즐 벽은 그 가스를 <strong>한쪽 방향</strong>으로만 밀어 준다. 벽과 가스가 서로 미는 사이에, 분자의 무질서한 열운동이 <strong>한 줄기 속도</strong>로 바뀐다. 이것이 노즐이 하는 일의 전부다.</p>
+        <p>추력은 두 갈래로 나온다. 가스가 질량을 가지고 빠르게 빠져나가는 몫(<i>ṁ</i>·<i>v</i><sub>e</sub>)과, 출구 압력이 대기압과 다를 때 출구 단면에 걸리는 몫((<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)·<i>A</i><sub>e</sub>)이다. 둘을 합친 것이 <strong>추력</strong>이고, 두 번째 항을 크게 쓰는 대표가 로켓 노즐의 해수면·진공 차이다. 24편에서 연소기가 “작은 방에 발전소를 넣는 곳”이었다면, 노즐은 <strong>그 발전소의 압력을 비행기의 속도로 바꿔 주는 관</strong>이다.</p>
+        <p>그 관은 생각보다 어렵다. 여객기는 <strong>소리를 줄여야</strong> 하고(1장), 전투기는 애프터버너를 켤 때 <strong>목을 두 배 가까이 열어야</strong> 하며(2장), 가스가 스스로 어느 방향으로 꺾여야 하는 순간(3장), 고도를 바꿀 때마다 <strong>팽창 상태</strong>가 달라지고(4장), 로켓 노즐은 3,500 K 가스로 <strong>벽을 녹이지 않아야</strong> 한다(5장). 이 편은 그 다섯 가지 문제를 <strong>20편이 다루지 않은 빈 영역</strong>으로 묶는다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p25-prologue-photo1-ssme.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt="시험대에서 점화한 우주왕복선 주엔진(SSME)의 노즐을 뒤에서 찍은 세로 사진. 원뿔 모양의 노즐 안쪽이 주황빛으로 빛나고, 아래로 하얀 배기 불꽃이 뿜어져 나온다.">
+          <figcaption>그림 0-1. 시험대에서 점화한 <strong>우주왕복선 주엔진(Space Shuttle Main Engine, 현 RS-25)</strong> — NASA 스테니스 우주센터(1981년 촬영). 연소실의 뜨거운 압력(20.6 MPa)이 긴 벨 노즐을 지나며 <strong>속도</strong>로 바뀐다. 이 편의 마지막 장(5장)이 그 벽을 지키는 냉각·소재·분리 문제를 다룬다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:Shuttle_Main_Engine_Test_Firing.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 25편 지도 — 다섯 가족, 다섯 개의 질문</h2>
+        <p>노즐을 가르는 첫 번째 열쇠는 <strong>누가 가스를 밀어내는가</strong>다. 여객기·전투기의 노즐은 터보팬 위에 서 있고, 로켓 노즐은 연소실 바로 아래에 달려 있다. 두 번째 열쇠는 <strong>면적이 변하는가</strong>다. 여객기 노즐은 대부분 고정이고, 전투기 노즐은 꽃잎처럼 열리고 닫히며, 고도보상 노즐은 아예 ‘한 노즐이 두 가지 설계점’을 가지려 한다.</p>
+        <p>세 번째 열쇠는 <strong>제트를 얼마나 조용히·고르게 내보내는가</strong>다. 여객기는 공항 이웃의 소음을 줄이려고 톱니(쉐브론)를 달고(1장), 전투기는 뒤끝을 네모나게 만들어 눈에 덜 띄게 한다(2장). 이 다섯 가족을 한 표로 묶으면 표 0-1이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 0-1. 25편 「노즐 총람」 전체 지도 — 다섯 가족과 다섯 질문 (값은 대표 조건의 어림)</caption>
+            <thead><tr><th>가족 (담당 장)</th><th>대표 기체 · 엔진</th><th>핵심 질문</th><th>대표 조건 · 지표</th></tr></thead>
+            <tbody>
+              <tr><th>여객기 아음속 · 천음속<br><strong>1장</strong></th><td>CFM56 · GE90 · Trent 1000 · GEnx<br>JT8D-200(혼합형) · Concorde(Olympus 593)</td><td>코어와 바이패스를 <strong>따로</strong> 내보낼까, <strong>섞어서</strong> 내보낼까? 제트 소음을 어떻게 줄이나?</td><td>BPR 5~12 · 팬 FPR 1.5~1.7<br>v<sub>fan</sub> 264~305 m/s · v<sub>core</sub> 430~515 m/s<br>NPR 1.5~1.8</td></tr>
+              <tr><th>전투기 가변 C-D<br><strong>2장</strong></th><td>F-15 · F-16(F100/F110)<br>F-22(F119) · F-117 · B-2 · SR-71(22편 4장)</td><td>드라이 ↔ 애프터버너에서 <strong>목 면적</strong>을 어떻게 바꾸나? 팽창 상태·이젝터·3차 공기는?</td><td>T<sub>0</sub> 900 → 1,900 K · A8 1.54배<br>NPR 3~5(해수면 AB) · 8~12(고도)<br>ε = A9/A8 1.3~2.3</td></tr>
+              <tr><th>추력편향(TVC)<br><strong>3장</strong></th><td>F-119 2D(F-22) · F-15 ACTIVE P/YBBN<br>F-16 MATV · F-18 HARV</td><td>노즐 제트를 얼마나 꺾어 항공역학 조종면을 도울 수 있나?</td><td>편향 ±20° · 횡력 34 %<br>축방향 손실 6 %(1−cos 20°)</td></tr>
+              <tr><th>고도보상 노즐<br><strong>4장</strong></th><td>에어로스파이크 · 듀얼벨 · E-D(확장-편향)<br>RL10B-2 · SSME · J-2X 계열 연구</td><td>고도가 0에서 100 km로 변하는데 <strong>한 노즐</strong>로 어떻게 맞추나?</td><td>NPR 10~100+ · 면적비 ε 20~80<br>설계점 2개 · 1 % 급 이득</td></tr>
+              <tr><th>로켓 노즐 냉각 · 소재 · 분리<br><strong>5장</strong></th><td>RS-25 · F-1 · 멀린 · RL10<br>고체 SRB · 재생냉각 · C-C 확장부</td><td>3,500 K 가스 옆에서 벽을 지키기 · 과대팽창 <strong>측하중</strong>을 견디기</td><td>p<sub>c</sub> 7~20 MPa · ε 16~84<br>C<sub>F</sub> 1.55~1.94 · v<sub>eff</sub> 2,740~4,269 m/s<br>여름필드 기준 p<sub>w</sub>/p<sub>a</sub> ≈ 0.4</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 0-1. 1·2장은 이번 1부에서 발행되고 3~5장이 이어진다. SR-71 J58의 이젝터·3차 공기는 <a href="p22-ch04.html">22편 4장</a>에서 이미 깊이 다룬 것과 이어지고, 초음속 라발·벨·특성선법·Sivells는 <a href="p20-prologue.html">20편</a>이 맡는다. 값은 <code>nozzle_overview.py</code>로 계산했다.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 20편과의 역할 분담 — “한 노즐을 깊이” vs “모든 노즐을 넓게”</h2>
+        <p><a href="p20-prologue.html">20편 「초음속 노즐 설계 · 제작 · 실험 실전 가이드」</a>(프롤로그 + 전 7장, 완결)는 <strong>하나의 초음속 노즐을 처음부터 끝까지</strong> 만드는 과정이었다. 등엔트로피 1D 설계(1장), 원추·Rao 벨·특성선법(MOC, 2장), 축대칭 CFD(3장), 열·구조 연성 CHT/FSI(4장), 제작·검사·조립(5장), 성능 확인 실험(6장), Sivells 고엔탈피 극초음속 노즐(7장). 노즐의 <strong>수식과 계산</strong>은 거기서 거의 다 나온다.</p>
+        <p>그래서 25편은 겹치지 않는다. 20편이 <strong>세로로 깊게</strong> 파는 책이라면, 25편은 <strong>가로로 넓게</strong> 모으는 책이다 — 여객기 배기·소음, 전투기 가변 노즐의 기구와 스텔스, 추력편향, 고도보상, 로켓 노즐의 냉각·분리. 20편의 식을 다시 쓰지 않고, 필요한 곳마다 <a href="p20-prologue.html">20편으로 링크</a>한다. 두 편의 경계는 표 0-2와 같다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 0-2. 20편과 25편의 역할 분담 — 겹치지 않는 경계</caption>
+            <thead><tr><th>주제</th><th>20편 「초음속 노즐 실전 가이드」</th><th>25편 「노즐 총람」 (이 편)</th></tr></thead>
+            <tbody>
+              <tr><th>초음속 1D 설계</th><td>등엔트로피 비·면적비 1.6875·ṁ·F·c*·C<sub>F</sub>·팽창 판정 (1장)</td><td>네 지표(NPR·C<sub>F</sub>·C<sub>v</sub>/C<sub>d</sub>·v<sub>eff</sub>)의 정의와 가족 간 비교 (프롤로그)</td></tr>
+              <tr><th>형상</th><td>원추 15°(λ 0.983) · Rao 80 % 벨 · 특성선법 최소길이 (2장)</td><td>꽃잎형 가변 C-D(플랩·구동기·씰) · 쉐브론 · 로브드 믹서 · 에어로스파이크 (1·2·4장)</td></tr>
+              <tr><th>해석</th><td>축대칭 CFD·k-ω SST·GCI·충격 다이아몬드·박리 (3장)</td><td>제트 소음 U<sup>8</sup> 법칙 · 과소/적정/과대 팽창 패턴 (1·2장)</td></tr>
+              <tr><th>열·구조</th><td>CHT·FSI — Bartz 열유속·T<sub>wg</sub>·σ<sub>vm</sub>·냉각 채널 (4장)</td><td>로켓 노즐 냉각·소재(재생냉각·C-C/세라믹)·과대팽창 측하중(Side Load) (5장)</td></tr>
+              <tr><th>제작·시험</th><td>CNC·EDM·LPBF·전주도금, 수압·헬륨 기밀, c*·C<sub>F</sub> 실험 (5·6장)</td><td>(20편에 링크) — 여기서는 운용 기체의 배기·소음·스텔스·TVC·고도보상</td></tr>
+              <tr><th>고엔탈피</th><td>Sivells 방법 — 마하 6.0·2,500 K·D<sub>e</sub> 729 mm (7장)</td><td>고도보상 노즐 — 에어로스파이크·듀얼벨·E-D (4장)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 0-2. 20편은 <strong>설계·제작·시험의 실전 절차</strong>, 25편은 <strong>운용 기체별 노즐의 종류와 트레이드오프</strong>다. 20편의 4장(열·구조)은 이 편 5장(로켓 냉각·분리)과, 20편 2장(벨·MOC)은 이 편 2장(가변 꽃잎형)과 짝을 이룬다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p25-prologue-fig1-roadmap.png" width="1600" height="960" loading="lazy" decoding="async" alt="25편 노즐 총람 로드맵 도해. 왼쪽에 프롤로그(25편 지도, 20편과 역할 분담, 네 지표, 손계산 2문항)가 있고, 오른쪽에 1장 여객기 아음속·천음속, 2장 전투기 가변 C-D, 3장 추력편향(TVC), 4장 고도보상, 5장 로켓 노즐 냉각·소재·분리 카드가 놓여 있다. 1·2장은 발행, 3~5장은 예정으로 표시되어 있다.">
+          <figcaption>그림 0-2. 25편 로드맵 — 프롤로그 + 전 5장. 2026-12-24 1부(프롤로그 + 1~2장)가 발행됐다. 왼쪽 아래 상자가 20편(초음속 노즐 실전)과의 역할 분담이다.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 자 ① 노즐 압력비 NPR — 팽창시킬 압력이 얼마나 있나</h2>
+        <p>노즐의 성격을 정하는 첫 숫자는 <strong>노즐 압력비(Nozzle Pressure Ratio)</strong> <strong>NPR</strong>이다. 노즐 입구의 정압(흐름을 멈춰 세웠을 때의 압력) <i>p</i><sub>0</sub>을 주위 대기압 <i>p</i><sub>a</sub>로 나눈 값이다. 1이면 팽창할 것이 없고, 2면 두 배의 압력이 대기까지 풀릴 수 있다.</p>
+        <p>공기(<i>γ</i> = 1.4)에서 NPR이 <strong>1.893</strong>을 넘으면 목(가장 좁은 곳)에서 흐름이 <strong>음속</strong>에 닿는다 — <strong>초킹(choking)</strong>이다. 그 뒤로 NPR을 아무리 올려도 목의 마하수는 1에서 멈추고, 남는 압력은 <strong>노즐 밖</strong>에서 풀린다(과소팽창). 수렴 노즐만 쓰는 여객기 팬·코어 노즐의 NPR은 1.5~1.8로 문턱 근처다. 전투기는 애프터버너를 켜면 3~5, 로켓은 해수면 20에서 진공 150까지 간다.</p>
+
+        <section class="formula-card" id="eq-0-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 0-1</span><h3 class="formula-card__title">노즐 압력비 NPR과 초킹 문턱 — 목에서 음속이 되는 조건</h3></div>
+          <p class="formula-card__where">정의 · 임계 압력비 · 등엔트로피 마하수</p>
+          <p class="formula-card__why">노즐이 가진 ‘팽창할 압력’의 크기를 재는 자다. 공기(γ 1.4)에서는 NPR 1.893에서 목이 음속이 되고, 그 이상은 수렴 노즐로는 더 빠르게 하지 못한다. 로켓(γ 1.2)은 문턱이 1.77로 조금 낮다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">NPR = <i>p</i><sub>0</sub> / <i>p</i><sub>a</sub></span></div>
+            <div class="eq-line"><span class="eq-label">목의 임계 압력비 (γ 1.4)</span><span class="eq-body">NPR<sub>crit</sub> = ((<i>γ</i>+1)/2)<sup><i>γ</i>/(<i>γ</i>−1)</sup> = (1.2)<sup>3.5</sup> = <strong>1.8929</strong></span></div>
+            <div class="eq-line"><span class="eq-label">목 정압 (초킹)</span><span class="eq-body"><i>p</i>*/<i>p</i><sub>0</sub> = (2/(<i>γ</i>+1))<sup><i>γ</i>/(<i>γ</i>−1)</sup> = <strong>0.5283</strong> · <i>T</i>*/<i>T</i><sub>0</sub> = 2/(<i>γ</i>+1) = 0.8333</span></div>
+            <div class="eq-line"><span class="eq-label">등엔트로피 마하수</span><span class="eq-body"><i>M</i><sub>e</sub> = √(2/(<i>γ</i>−1) · [NPR<sup>(<i>γ</i>−1)/<i>γ</i></sup> − 1])</span></div>
+            <div class="eq-line"><span class="eq-label">이상 배기 속도</span><span class="eq-body"><i>v</i><sub>e,id</sub> = √(2<i>c</i><sub>p</sub><i>T</i><sub>0</sub> · [1 − (1/NPR)<sup>(<i>γ</i>−1)/<i>γ</i></sup>])</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (공기, T<sub>0</sub> 288 K)</span><span class="eq-body">NPR 2 → <i>v</i><sub>id</sub> 322.6 m/s (수렴 노즐 출구 310.6 m/s) · NPR 4 → 435.2 m/s · NPR 5 → 462.1 m/s</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">NPR</td><td><span class="sym-term">노즐 압력비</span> <span class="sym-origin">(Nozzle Pressure Ratio)</span><br><span class="sym-desc">노즐 입구 정압 ÷ 주위 대기압</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>0</sub></td><td><span class="sym-term">노즐 입구 정압</span> <span class="sym-origin">(nozzle inlet stagnation pressure)</span><br><span class="sym-desc">흐름을 등엔트로피로 멈춰 세웠을 때의 압력</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>a</sub></td><td><span class="sym-term">주위 대기압</span> <span class="sym-origin">(ambient static pressure)</span><br><span class="sym-desc">고도가 오르면 줄어든다</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell"><i>γ</i></td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">공기 1.4 · 애프터버너 가스 1.3 · 로켓 가스 1.2(어림)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>0</sub>, <i>p</i>*</td><td><span class="sym-term">노즐 입구 정온도, 목 정압</span> <span class="sym-origin">(inlet stagnation temperature, throat static pressure)</span></td><td class="sym-unit-cell">K · Pa</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>e</sub></td><td><span class="sym-term">출구 마하수</span> <span class="sym-origin">(exit Mach number)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>c</i><sub>p</sub>, <i>v</i><sub>e,id</sub></td><td><span class="sym-term">정압비열, 이상 배기속도</span> <span class="sym-origin">(specific heat at constant pressure, ideal exit velocity)</span></td><td class="sym-unit-cell">J/(kg·K) · m/s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> NPR은 <strong>엔진이 만드는 압력</strong>과 <strong>비행 고도</strong>가 함께 정한다. 같은 엔진도 해수면(대기압 101 kPa)에서는 NPR 4여도, 11 km(대기압 22.6 kPa)에서는 같은 <i>p</i><sub>0</sub>로 NPR 18이 된다. 그 뒤에 나오는 ‘과소·적정·과대 팽창’(2장)은 모두 이 숫자가 바뀌며 생긴다.</p>
+        </section>
+
+        <h2 id="sec5">5. 자 ② 추력계수 C<sub>F</sub> — 노즐이 낸 추력의 크기</h2>
+        <p><strong>추력계수(thrust coefficient)</strong> <strong>C<sub>F</sub></strong>는 “노즐 입구 정압 × 목 면적”이라는 <strong>기준 힘</strong>에 대해 노즐이 실제로 얼마의 추력을 냈는지를 잰다. 같은 압력·같은 목 면적을 가진 노즐이라면 C<sub>F</sub>가 큰 쪽이 더 센 추력을 낸다. 그래서 <strong>로켓과 제트를 같은 잣대로</strong> 비교할 수 있다.</p>
+        <p>수렴 노즐(공기)은 NPR 1.5에서 C<sub>F</sub> 0.599, 초킹 문턱 1.893에서 0.740, NPR 4에서 1.018, NPR 5에서 1.068이다. NPR 4에서 완전팽창(발산) 노즐은 면적비 1.218로 C<sub>F</sub> 1.036을 낸다. 차이는 작아 보이지만 항공기 한 대에 100 kN씩, 초당 몇 kg의 연료가 걸려 있는 자리다. 로켓은 면적비 16~84로 C<sub>F</sub> 1.55~1.94를 낸다.</p>
+
+        <section class="formula-card" id="eq-0-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 0-2</span><h3 class="formula-card__title">추력계수 C<sub>F</sub> — 추력을 p<sub>0</sub>·A<sub>t</sub>로 나눈 값</h3></div>
+          <p class="formula-card__where">정의 · 추력 방정식 · 이상 추력계수 · 압력 항</p>
+          <p class="formula-card__why">노즐의 성능을 ‘압력 × 면적’으로 정규화한 자다. 실제 추력은 이상 C<sub>F</sub>에 손실(속도·방전 계수)을 곱하고, 출구 압력이 대기와 다르면 압력 항을 더한다. 로켓의 해수면·진공 추력 차이도 이 압력 항으로 설명된다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">추력</span><span class="eq-body"><i>F</i> = <i>ṁ</i>·<i>v</i><sub>e</sub> + (<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)·<i>A</i><sub>e</sub></span></div>
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">C<sub>F</sub> = <i>F</i> / (<i>p</i><sub>0</sub>·<i>A</i><sub>t</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">이상 추력계수 (면적비 ε)</span><span class="eq-body">C<sub>F,id</sub> = √(2<i>γ</i><sup>2</sup>/(<i>γ</i>−1) · (2/(<i>γ</i>+1))<sup>(<i>γ</i>+1)/(<i>γ</i>−1)</sup> · [1 − (<i>p</i><sub>e</sub>/<i>p</i><sub>0</sub>)<sup>(<i>γ</i>−1)/<i>γ</i></sup>]) + ε·(<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)/<i>p</i><sub>0</sub></span></div>
+            <div class="eq-line"><span class="eq-label">실무</span><span class="eq-body">C<sub>F</sub> ≈ C<sub>v</sub>·C<sub>d</sub>·C<sub>F,id</sub> +ε·(<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)/<i>p</i><sub>0</sub></span></div>
+            <div class="eq-line"><span class="eq-label">수렴 노즐 C<sub>F</sub> (공기)</span><span class="eq-body">NPR 1.5 <strong>0.599</strong> · 1.893 <strong>0.740</strong> · 2 <strong>0.768</strong> · 3 <strong>0.935</strong> · 4 <strong>1.018</strong> · 5 <strong>1.068</strong></span></div>
+            <div class="eq-line"><span class="eq-label">완전팽창 발산 (공기)</span><span class="eq-body">NPR 3: ε 1.093 · C<sub>F</sub> <strong>0.940</strong> / NPR 5: ε 1.346 · <strong>1.100</strong> / NPR 8: ε 1.708 · <strong>1.213</strong></span></div>
+            <div class="eq-line"><span class="eq-label">로켓 (γ 1.2, ε 16, p<sub>c</sub> 7 MPa)</span><span class="eq-body">p<sub>e</sub> 47.4 kPa · C<sub>F</sub> 해수면 <strong>1.566</strong> · 진공 <strong>1.797</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">C<sub>F</sub></td><td><span class="sym-term">추력계수</span> <span class="sym-origin">(thrust coefficient)</span><br><span class="sym-desc">추력 ÷ (노즐 입구 정압 × 목 면적)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>F</i></td><td><span class="sym-term">추력</span> <span class="sym-origin">(thrust)</span></td><td class="sym-unit-cell">N</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i></td><td><span class="sym-term">질량유량</span> <span class="sym-origin">(mass flow rate)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>v</i><sub>e</sub></td><td><span class="sym-term">출구 배기속도</span> <span class="sym-origin">(exit velocity)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>e</sub>, <i>p</i><sub>a</sub></td><td><span class="sym-term">출구 정압, 주위 대기압</span> <span class="sym-origin">(exit static pressure, ambient pressure)</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell"><i>A</i><sub>t</sub>, <i>A</i><sub>e</sub>, ε</td><td><span class="sym-term">목 면적, 출구 면적, 면적비</span> <span class="sym-origin">(throat area, exit area, area ratio)</span><br><span class="sym-desc">ε = A<sub>e</sub>/A<sub>t</sub></span></td><td class="sym-unit-cell">m² · –</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>0</sub>, <i>p</i><sub>c</sub></td><td><span class="sym-term">노즐 입구 정압, 연소실 압력</span> <span class="sym-origin">(nozzle inlet stagnation pressure, chamber pressure)</span></td><td class="sym-unit-cell">Pa</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 수렴 노즐의 C<sub>F</sub>가 NPR 1.893 뒤에도 계속 오르는 것은 목 압력이 대기보다 높아 <strong>압력 반력</strong>이 플러스로 더해지기 때문이다(과소팽창). 발산 노즐은 그 남는 압력을 <strong>속도</strong>로 바꿔 같은 면적에서 더 큰 추력을 낸다 — 이 차이가 2장 ‘가변 C-D’의 이유다.</p>
+        </section>
+
+        <h2 id="sec6">6. 자 ③ 속도·방전 계수 C<sub>v</sub>, C<sub>d</sub> — ‘이상’에서 얼마나 잃었나</h2>
+        <p>이상 계산은 벽에서의 마찰도, 모서리에서의 박리도, 경계층의 두께도 모른다. 실제 노즐은 이상보다 <strong>조금 느리고 조금 적게</strong> 흘린다. 그 차이를 두 계수로 나눠 잰다. <strong>속도계수</strong> C<sub>v</sub>는 실제 속도 ÷ 이상 속도, <strong>방전계수</strong> C<sub>d</sub>는 실제 질량유량 ÷ 이상 질량유량이다.</p>
+        <p>관행 수렴 노즐은 C<sub>v</sub> 0.97~0.99, C<sub>d</sub> 0.98~0.99다. 짧고 급한 수렴 노즐은 모서리에서 박리가 생겨 C<sub>d</sub>가 0.96~0.97로 떨어질 수 있다. 반대로 쉐브론(1장)은 일부러 톱니를 달아 <strong>C<sub>d</sub>를 0.25 %</strong> 줄이는 대신 소음을 2.5~3 EPNdB 줄이는 <strong>거래</strong>를 한다.</p>
+
+        <section class="formula-card" id="eq-0-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 0-3</span><h3 class="formula-card__title">속도계수 C<sub>v</sub>와 방전계수 C<sub>d</sub> — 실제 ÷ 이상</h3></div>
+          <p class="formula-card__where">정의 · 실무 추력계수 · 대표 범위</p>
+          <p class="formula-card__why">두 계수는 노즐의 ‘효율’을 속도 쪽과 유량 쪽으로 나눈 것이다. 마찰·축소 유로 손실은 C<sub>v</sub>를, 경계층 변위 두께·모서리 박리는 C<sub>d</sub>를 깎는다. 측정한 추력·유량·출구압을 이상값과 견주면 두 계수가 바로 나온다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">속도계수</span><span class="eq-body">C<sub>v</sub> = <i>v</i><sub>e,actual</sub> / <i>v</i><sub>e,ideal</sub></span></div>
+            <div class="eq-line"><span class="eq-label">방전계수</span><span class="eq-body">C<sub>d</sub> = <i>ṁ</i><sub>actual</sub> / <i>ṁ</i><sub>ideal</sub></span></div>
+            <div class="eq-line"><span class="eq-label">실무 추력계수</span><span class="eq-body">C<sub>F,actual</sub> = C<sub>v</sub>·C<sub>d</sub>·C<sub>F,id</sub> + ε·(<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)/<i>p</i><sub>0</sub></span></div>
+            <div class="eq-line"><span class="eq-label">대표 범위</span><span class="eq-body">C<sub>v</sub> 0.97~0.99 · C<sub>d</sub> 0.98~0.99 (짧은 수렴 노즐 C<sub>d</sub> 0.96~0.97)</span></div>
+            <div class="eq-line"><span class="eq-label">쉐브론 거래</span><span class="eq-body">ΔC<sub>d</sub> −0.25 % ↔ 소음 −2.5~3 EPNdB (NASA)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">C<sub>v</sub></td><td><span class="sym-term">속도계수</span> <span class="sym-origin">(velocity coefficient)</span><br><span class="sym-desc">실제 배기속도 ÷ 이상 배기속도</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">C<sub>d</sub></td><td><span class="sym-term">방전계수</span> <span class="sym-origin">(discharge coefficient)</span><br><span class="sym-desc">실제 질량유량 ÷ 이상 질량유량</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>v</i><sub>e,actual</sub>, <i>v</i><sub>e,ideal</sub></td><td><span class="sym-term">실제·이상 배기속도</span> <span class="sym-origin">(actual / ideal exit velocity)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>actual</sub>, <i>ṁ</i><sub>ideal</sub></td><td><span class="sym-term">실제·이상 질량유량</span> <span class="sym-origin">(actual / ideal mass flow rate)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">C<sub>F,id</sub></td><td><span class="sym-term">이상 추력계수</span> <span class="sym-origin">(ideal thrust coefficient)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 여객기 엔진 시험에서는 <strong>유량계</strong>로 C<sub>d</sub>를, <strong>출구 전압·온도 레이크</strong>로 C<sub>v</sub>를 나눠 잰다. 쉐브론은 톱니의 횡유동이 경계층을 두껍게 만들어 C<sub>d</sub>를 깎지만, 그 손실이 0.25 % 안쪽이라 ‘무시할 수 있는 값’으로 받아들여졌다(1장).</p>
+        </section>
+
+        <h2 id="sec7">7. 자 ④ 유효 배기속도 v<sub>eff</sub> — 추력을 질량으로 나눈 속도</h2>
+        <p>마지막 자는 <strong>유효 배기속도(effective exhaust velocity)</strong> <strong>v<sub>eff</sub></strong>다. 추력 <i>F</i>를 질량유량 <i>ṁ</i>으로 나눈 값으로, “1 kg/s를 흘려보내 추력 1 N을 얻으려면 이만큼의 속도가 필요하다”는 뜻이다. 압력 항까지 합친 속도이므로 C<sub>F</sub>와 함께 쓰면 노즐의 ‘깨끗한 성적표’가 된다.</p>
+        <p>로켓에서는 v<sub>eff</sub>를 중력가속도 9.807 m/s²로 나눈 <strong>비추력(I<sub>sp</sub>)</strong>을 쓴다. 값은 로그로 봐야 한다 — 여객기 터보팬 341 m/s, 전투기 애프터버너 1,050 m/s(어림), 로켓 F-1 2,740 m/s, RS-25 3,670 m/s, RL10(진공) 4,269 m/s. 같은 추력을 내도 로켓은 질량을 훨씬 적게 쓰지만, 산화제까지 싣고 다녀야 한다(11·12편).</p>
+
+        <section class="formula-card" id="eq-0-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 0-4</span><h3 class="formula-card__title">유효 배기속도 v<sub>eff</sub>와 비추력 I<sub>sp</sub> — 추력 ÷ 질량유량</h3></div>
+          <p class="formula-card__where">정의 · 로켓 C<sub>F</sub>·c*와의 관계 · 대표 기체 비교</p>
+          <p class="formula-card__why">v<sub>eff</sub>는 노즐의 추력 항(모멘텀 + 압력)을 질량으로 나눈 값이다. 로켓에서는 C<sub>F</sub> × c*와 같고, I<sub>sp</sub> = v<sub>eff</sub>/g<sub>0</sub>다. 이를 보면 노즐이 ‘연소실 압력’을 얼마나 잘 속도로 바꿨는지 한 숫자로 읽힌다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body"><i>v</i><sub>eff</sub> = <i>F</i> / <i>ṁ</i> = <i>v</i><sub>e</sub> + [(<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)·<i>A</i><sub>e</sub>] / <i>ṁ</i></span></div>
+            <div class="eq-line"><span class="eq-label">로켓</span><span class="eq-body"><i>v</i><sub>eff</sub> = C<sub>F</sub> · <i>c</i>* · <i>I</i><sub>sp</sub> = <i>v</i><sub>eff</sub> / <i>g</i><sub>0</sub> (<i>g</i><sub>0</sub> = 9.80665 m/s²)</span></div>
+            <div class="eq-line"><span class="eq-label">대표 (이상 계산)</span><span class="eq-body">F-1급 2,739.6 m/s · RS-25급 3,670.1(해수면)/4,568.3(진공) m/s · RL10급 4,269.1 m/s</span></div>
+            <div class="eq-line"><span class="eq-label">I<sub>sp</sub></span><span class="eq-body">F-1급 <strong>279.4 s</strong> · RS-25급 <strong>374.2 / 465.8 s</strong> · RL10급 <strong>435.3 s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">여객기 예</span><span class="eq-body">CFM56급 121 kN ÷ 355 kg/s ≈ <strong>341 m/s</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>v</i><sub>eff</sub></td><td><span class="sym-term">유효 배기속도</span> <span class="sym-origin">(effective exhaust velocity)</span><br><span class="sym-desc">추력 ÷ 질량유량</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>I</i><sub>sp</sub></td><td><span class="sym-term">비추력</span> <span class="sym-origin">(specific impulse)</span><br><span class="sym-desc">v<sub>eff</sub> ÷ g<sub>0</sub>, 초(s)로 쓴다</span></td><td class="sym-unit-cell">s</td></tr>
+            <tr><td class="sym-cell"><i>c</i>*</td><td><span class="sym-term">특성 속도</span> <span class="sym-origin">(characteristic velocity)</span><br><span class="sym-desc">연소실 압력·목 면적·질량유량이 정하는 값, p<sub>c</sub>A<sub>t</sub>/ṁ</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>g</i><sub>0</sub></td><td><span class="sym-term">표준 중력가속도</span> <span class="sym-origin">(standard gravity)</span></td><td class="sym-unit-cell">m/s²</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 자료마다 I<sub>sp</sub>가 10 s 안팎 다를 수 있다. 여기 값은 <strong>이상(등엔트로피, 해리 무시)</strong> 계산이고, 실제 엔진은 C<sub>v</sub>·C<sub>d</sub>·연소 효율·해리 손실로 3~8 % 낮다. 예를 들어 RS-25의 공식 해수면 I<sub>sp</sub>는 약 366 s로, 이상값 374.2 s보다 2 % 남짓 낮다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p25-prologue-fig2-four-metrics.png" width="1600" height="1010" loading="lazy" decoding="async" alt="노즐의 네 가지 지표를 네 칸으로 정리한 도해. 왼쪽 위는 NPR을 1에서 200까지 로그 눈금 막대로 놓고 비초킹, 초킹 문턱 1.89, 여객기 1.5~1.8, 전투기 3~5, 로켓 20~150 구간을 색으로 표시했다. 오른쪽 위는 NPR에 따른 수렴 노즐과 완전팽창 발산 노즐의 추력계수 곡선이고, 왼쪽 아래는 속도계수·방전계수 막대, 오른쪽 아래는 여객기·전투기·로켓의 유효 배기속도를 로그 막대로 비교한다.">
+          <figcaption>그림 0-3. 노즐을 재는 네 가지 자 — (a) NPR 구간, (b) NPR에 따른 C<sub>F</sub>(수렴 vs 완전팽창), (c) C<sub>v</sub>·C<sub>d</sub>의 의미, (d) v<sub>eff</sub> 로그 비교. 모든 값은 <code>nozzle_overview.py</code>와 <code>nozzle_overview.csv</code>로 다시 계산할 수 있다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p25-prologue-photo2-787-chevron.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="공항에 주기한 보잉 787 여객기의 날개 아래 롤스로이스 엔진 두 대를 올려다본 사진. 엔진 뒤쪽 팬 덕트의 끝이 톱니 모양(쉐브론)으로 되어 있고, 배경에는 공항 건물과 다른 항공기가 보인다.">
+          <figcaption>그림 0-4. <strong>보잉 787 드림라이너</strong>의 엔진 뒤전에 달린 <strong>쉐브론(톱니)</strong> — 1장의 주인공. 팬 공기와 코어 제트가 만나는 자리에 축방향 와류를 일부러 만들어 고속 핵을 빨리 무디게 한다. NASA 시험에서 추력 손실 0.25 % 정도로 소음을 2.5~3 EPNdB 줄였다.<span class="credit">사진: Mark Handel, <a href="https://commons.wikimedia.org/wiki/File:Boeing_787_engine_chevrons.jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p25-prologue-photo3-yf23-afterburner.jpg" width="1200" height="951" loading="lazy" decoding="async" alt="이륙 중인 YF-23 전투기의 뒤쪽을 찍은 사진. 쌍발 엔진의 사각형 배기구에서 주황색 애프터버너 불꽃이 길게 뻗어 나가고, 기체는 짙은 회색이다.">
+          <figcaption>그림 0-5. 애프터버너를 켜고 이륙하는 <strong>YF-23 PAV-1</strong>(P&amp;W YF119, 1990년). 전투기는 애프터버너를 켜는 순간 가스 온도가 두 배 이상 오르므로 <strong>목 면적을 1.5배 넘게 열어야</strong> 한다 — 2장의 가변 꽃잎형 노즐이 그래서 있다.<span class="credit">사진: U.S. Air Force, <a href="https://commons.wikimedia.org/wiki/File:YF-23_PAV-1_afterburner.png" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec8">8. 로켓 노즐 대표값 — C<sub>F</sub>와 v<sub>eff</sub>를 나란히</h2>
+        <p>표 0-1의 네 지표를 로켓 네 기종에 대 보면, 같은 “로켓 노즐”이라도 면적비와 연소실 압력이 얼마나 다른 결과를 만드는지 보인다. 아래 표는 <i>γ</i> 1.2의 이상 계산이다. 해수면과 진공의 차이가 모두 <strong>압력 항</strong>에서 나온다는 점을 보면 좋다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 0-3. 로켓 노즐 네 기종의 이상 성적 (γ 1.2, <code>nozzle_overview.py</code>의 prologue_rocket)</caption>
+            <thead><tr><th>기종 (조건)</th><th>p<sub>c</sub></th><th>ε = A<sub>e</sub>/A<sub>t</sub></th><th>M<sub>e</sub></th><th>p<sub>e</sub></th><th>C<sub>F</sub></th><th>v<sub>eff</sub></th><th>I<sub>sp</sub></th></tr></thead>
+            <tbody>
+              <tr><th>F-1급 (해수면)</th><td>7.0 MPa</td><td>16</td><td>3.60</td><td>47.4 kPa</td><td><strong>1.5655</strong></td><td>2,739.6 m/s</td><td>279.4 s</td></tr>
+              <tr><th>멀린 1D급 (해수면 ↔ 진공)</th><td>9.7 MPa</td><td>16</td><td>3.60</td><td>65.7 kPa</td><td>1.6299 → <strong>1.7971</strong></td><td>2,933.9 → 3,234.7</td><td>299.2 → 329.9 s</td></tr>
+              <tr><th>RS-25급 (해수면 ↔ 진공)</th><td>20.64 MPa</td><td>77.5</td><td>4.71</td><td>18.7 kPa</td><td>1.5545 → <strong>1.9349</strong></td><td>3,670.1 → 4,568.3</td><td>374.2 → 465.8 s</td></tr>
+              <tr><th>RL10급 (진공)</th><td>3.1 MPa</td><td>84</td><td>4.76</td><td>2.5 kPa</td><td><strong>1.9405</strong></td><td>4,269.1 m/s</td><td>435.3 s</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 0-3. c*는 각각 F-1급 1,750 · 멀린 1D급 1,800 · RS-25급 2,361 · RL10급 2,200 m/s로 두었다. 실제 엔진은 손실로 이보다 2~5 % 낮다(RS-25 공식 해수면 366 s). 면적비가 큰 RS-25·RL10은 진공에서 높은 C<sub>F</sub>를 내지만, 해수면에서는 출구 압력이 대기보다 크게 낮아 압력 항이 마이너스로 들어간다.</figcaption>
+        </figure>
+
+        <h2 id="sec9">9. 손계산 예제 2문항</h2>
+        <p>프롤로그의 두 식을 손으로 풀어 보자. 모든 수치는 <code>nozzle_overview.py</code>와 287행 CSV로 다시 확인할 수 있다.</p>
+        <div class="callout">
+          <strong>예제 1. 수렴 노즐 — NPR 2, C<sub>v</sub>·C<sub>d</sub>, 추력</strong>
+          수렴 노즐이 <i>p</i><sub>0</sub> = 200 kPa, <i>T</i><sub>0</sub> = 900 K의 가스를 대기압 <i>p</i><sub>a</sub> = 100 kPa에 내보낸다. 가스는 공기(<i>γ</i> 1.4, <i>R</i> 287 J/(kg·K), <i>c</i><sub>p</sub> 1,005 J/(kg·K))로 본다. (1) NPR과 초킹 여부를 판정하라. (2) 목 정온도와 초킹 배기속도(음속)를 구하라. (3) 이상 완전팽창 속도는? (4) 실제 측정 배기속도가 538 m/s라면 C<sub>v</sub>는? 실제 유량이 이상의 97 %라면 C<sub>d</sub>는? (5) 목 1 m²당 추력과 C<sub>F</sub>를 구하라.
+        </div>
+        <p><strong>풀이.</strong> (1) NPR = 200/100 = <strong>2.0</strong> → 1.893 초과, <strong>초킹</strong>. (2) <i>T</i>* = 0.8333 × 900 = <strong>750 K</strong>; <i>a</i>* = √(1.4 × 287 × 750) = <strong>549.0 m/s</strong>. (3) <i>v</i><sub>id</sub> = √(2 × 1,005 × 900 × [1 − 0.5<sup>0.2857</sup>]) = √(1,809,000 × 0.1799) = <strong>570.1 m/s</strong>. (4) C<sub>v</sub> = 538/549 = <strong>0.980</strong>; C<sub>d</sub> = <strong>0.97</strong>. (5) 이상 질량유량(목 1 m²) = <i>p</i><sub>0</sub>/√<i>T</i><sub>0</sub> × 0.04042 = (200,000/30) × 0.04042 = <strong>269.5 kg/(m²·s)</strong>; 실제는 0.97배 = 261.4. <i>F</i>/<i>A</i> = 269.5 × 549 + (0.5283 × 200,000 − 100,000) = 147,956 + 5,660 = <strong>153,616 Pa</strong> → C<sub>F</sub> = 153,616/200,000 = <strong>0.768</strong>. 실제 속도 538 m/s를 쓰면 모멘텀 항이 144,940 Pa로 <strong>약 2 %</strong> 줄어든다.</p>
+        <div class="callout">
+          <strong>예제 2. 로켓 노즐 — 면적비 16, 해수면 vs 진공</strong>
+          연소실 압력 <i>p</i><sub>c</sub> = 7.0 MPa, 면적비 ε = 16, <i>γ</i> = 1.2, <i>c</i>* = 1,750 m/s인 로켓 노즐이 있다. (1) 출구 정압 <i>p</i><sub>e</sub>와 설계 압력비 NPR<sub>design</sub> = <i>p</i><sub>c</sub>/<i>p</i><sub>e</sub>를 구하라. (2) 이상 추력계수(완전팽창) C<sub>F,id</sub>를 구하라. (3) 해수면(<i>p</i><sub>a</sub> = 101.3 kPa)에서 압력 항 ε·(<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)/<i>p</i><sub>c</sub>는 얼마인가? (4) 해수면·진공의 C<sub>F</sub>와 v<sub>eff</sub>를 구하라. (5) 이 노즐이 완전팽창하는 고도는 어림으로 몇 km인가?
+        </div>
+        <p><strong>풀이.</strong> (1) 면적비 16에서 <i>M</i><sub>e</sub> = <strong>3.604</strong>, <i>p</i><sub>e</sub>/<i>p</i><sub>c</sub> = 0.00677 → <i>p</i><sub>e</sub> = <strong>47.4 kPa</strong>; NPR<sub>design</sub> = <strong>147.7</strong>. (2) C<sub>F,id</sub> = <strong>1.6888</strong>. (3) 압력 항 = 16 × (47.4 − 101.3)/7,000 = <strong>−0.1233</strong> — 마이너스(과대팽창). (4) C<sub>F</sub> 해수면 = 1.6888 − 0.1233 = <strong>1.5655</strong>; 진공 = 1.6888 + 16 × 47.4/7,000 = <strong>1.7971</strong>. v<sub>eff</sub> = C<sub>F</sub> × 1,750 → 해수면 <strong>2,739.6 m/s</strong>, 진공 <strong>3,144.9 m/s</strong>. (5) 대기압이 47.4 kPa가 되는 고도는 <i>p</i> ≈ 101.3·e<sup>−z/8.44 km</sup>로 풀면 <strong>약 6.4 km</strong> — 그 위에서는 과소팽창(압력 항 플러스)으로 바뀐다. 실제 F-1은 해수면에서 6.5 km 부근까지 이 상태로 올라간다.</p>
+
+        <h2 id="sec10">10. 다운로드 — 이 편의 계산 스크립트와 CSV</h2>
+        <p>프롤로그·1·2장의 모든 숫자는 표준 라이브러리만 쓰는 <code>nozzle_overview.py</code> 한 파일에서 나온다. NPR·C<sub>F</sub>·C<sub>v</sub>/C<sub>d</sub>·v<sub>eff</sub>, 로켓 네 기종, 바이패스 비·팬/코어 제트 속도·U<sup>8</sup> 소음, 로브드 믹서 혼합, 쉐브론 각도, 목 면적 스케줄(드라이↔AB), 완전팽창 면적비·팽창 상태, TVC 편향 성분을 계산해 287행 CSV로 쓴다. <code>python3 nozzle_overview.py</code> 한 줄이면 된다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">nozzle_overview.py — 25편 1부 통합 계산기</span>
+            <span class="dl-card__d">공기·애프터버너 가스·로켓 가스의 NPR과 초킹 문턱, 수렴 노즐과 완전팽창 발산 노즐의 C<sub>F</sub>, 로켓 네 기종의 C<sub>F</sub>·v<sub>eff</sub>·I<sub>sp</sub>, 바이패스 비별 코어/팬 몫, FPR별 팬 제트 속도, 코어 노즐 속도, U<sup>8</sup> 소음 비, 로브드 믹서 혼합 온도·속도, 쉐브론 편향·추력 손실·연료 손실, 드라이↔AB 목 면적, NPR별 완전팽창 면적비와 고정 면적비 팽창 상태, TVC 편향 성분을 계산한다.</span>
+            <span class="dl-card__meta">nozzle_overview.py · 17,076 B · 349행<br>sha256 78b23003…aa8cb91</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_overview.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 287행 × 5열</span>
+            <span class="dl-card__t">nozzle_overview.csv — 프롤로그·1·2장 표·예제 수치 전체</span>
+            <span class="dl-card__d">section · name · value · unit · note. 예: prologue_npr/NPR_2/v_exit 310.64 m/s, prologue_rocket/RS25급_해수면/CF 1.5545, ch01_noise/BPR_5_to_10/dBA_U8 -21.06 dB, ch01_chevron/EPNdB_reduction_achieved 2.5 EPNdB, ch02_area/ratio_AB_to_dry 1.5401, ch02_schedule/NPR_12/A_e_over_A_t 2.3204, ch02_tvc/delta_20/lateral_fraction 0.342.</span>
+            <span class="dl-card__meta">nozzle_overview.csv · 13,729 B · 287행<br>sha256 83a0d52c…1d89c</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_overview.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">맨 위 상수(<code>GAMMA_A</code>·<code>GAMMA_J</code>·<code>GAMMA_G</code>)와 <code>rows</code>에 쌓는 대표 조건만 바꾸면 다른 엔진도 바로 계산된다.</p>
+
+        <h2 id="sec11">11. 정리 — 그리고 1장으로</h2>
+        <p>프롤로그의 답을 한 줄로 줄이면 이렇다. <strong>노즐은 뜨거운 압력을 속도로 바꾸는 마지막 관문이며, 그 성적은 NPR·C<sub>F</sub>·C<sub>v</sub>/C<sub>d</sub>·v<sub>eff</sub> 네 가지 자로 잰다.</strong> NPR은 팽창할 압력의 크기, C<sub>F</sub>는 그 압력이 낸 추력의 크기, C<sub>v</sub>·C<sub>d</sub>는 이상에서 잃은 몫, v<sub>eff</sub>는 추력을 질량으로 나눈 속도다.</p>
+        <p>이제 1장에서 <strong>여객기 아음속·천음속 노즐</strong>을 본다. 코어와 바이패스를 따로 내보내는 분리형과 로브드 믹서로 섞는 혼합형, 제트 소음의 <strong>라이트힐 U<sup>8</sup> 법칙</strong>, 그리고 톱니 <strong>쉐브론</strong>이 0.25 %의 추력을 내주고 2.5~3 EPNdB의 소음을 사 오는 이야기다. 2장은 <strong>전투기 가변 C-D 꽃잎형 노즐</strong>로 드라이와 애프터버너 사이에서 목을 1.54배 여는 기구, 과소·적정·과대 팽창, 이젝터·3차 공기, 스텔스 형상까지 다룬다. 3장 TVC, 4장 고도보상, 5장 로켓 냉각·분리가 이어진다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>nozzle_overview.py</code>를 실행해 <code>prologue_npr/NPR_2/v_exit 310.64</code>와 <code>prologue_ex1/v_ideal 570.1</code>을 예제 1과 맞춰 본다. ② <code>prologue_rocket/RS25급_해수면/CF 1.5545</code>와 <code>RS25급_진공/CF 1.9349</code>의 차이가 식 0-2의 어느 항인지 말해 본다. ③ 그림 0-3(a)에서 내가 타 본 비행기(예: 737·787·F-15·로켓)의 NPR 구간을 찾아본다. ④ <code>prologue_npr</code> 절에서 NPR을 1.2와 1.5로 바꿔, 초킹 전에는 수렴 노즐이 ‘이상 b’와 같아진다는 것을 확인한다. ⑤ 20편의 <a href="p20-prologue.html">프롤로그</a>와 이 글의 표 0-2를 나란히 놓고, 두 편이 어디서 만나고 어디서 갈라지는지 표시해 본다.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.grc.nasa.gov/www/k-12/airplane/nozzle.html" rel="noopener">NASA Glenn — Nozzle</a> · <a href="https://www.grc.nasa.gov/www/k-12/airplane/mflchk.html" rel="noopener">NASA Glenn — Mass Flow Choking</a> · <a href="https://ntrs.nasa.gov/citations/20210021068" rel="noopener">Henderson &amp; Huff, NASA — Jet Noise Review (2021)</a> · <a href="https://commons.wikimedia.org/wiki/File:Shuttle_Main_Engine_Test_Firing.jpg" rel="noopener">NASA — Shuttle Main Engine Test Firing (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Boeing_787_engine_chevrons.jpg" rel="noopener">Mark Handel — Boeing 787 engine chevrons (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:YF-23_PAV-1_afterburner.png" rel="noopener">U.S. Air Force — YF-23 PAV-1 afterburner (Wikimedia Commons)</a> · <a href="p20-prologue.html">20편 프롤로그. 초음속 노즐 설계 · 제작 · 실험 실전 가이드</a> · <a href="p22-ch04.html">22편 4장. 애프터버너 · 이젝터 노즐 · 추력 분배의 비밀</a> · <a href="p24-prologue.html">24편 프롤로그. 연소기 총람</a> · <a href="p23-prologue.html">23편 프롤로그. 공기흡입구 총람</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p24-ch06.html">
+          <span class="k">이전 글</span>
+          <span class="t">24편 6장. 회전폭굉(RDE) · 펄스폭굉(PDE)과 Python 1D 전 연소기 비교 — 24편 완결</span>
+        </a>
+        <a class="next" href="p25-ch01.html">
+          <span class="k">다음 글</span>
+          <span class="t">25편 1장. 여객기 아음속 · 천음속 노즐 — 코어/바이패스 혼합기 · 쉐브론(Chevron) 소음 저감</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#p25-outline">25편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224n"></script>
+</body>
+</html>
