@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>21편 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN — 바람과 불의 공학</title>
-<meta name="description" content="21편 3장(초안) — 챌린지 비행체 형상·공력 통합 설계. 동체 앞면 전압축 램프(θ 8°·β 20.47°·p2/p∞ 2.12·M 4→3.43·전압 회복 95.8 %)·뒷면 SERN(면적비 7.2·이상 C_F 1.24→1.55, +24.7 %), 3단계 형상(원통+델타+하부 덕트 → 이중델타+2D 배면 흡입구 → 웨이브라이더+SERN+둔두 캡), 기준 기체 35 kg·2.4 m·0.30 m²(실속 39.5 m/s·천음속 항력 638 N), CG 이동 14.3 mm·SM 6.01→5.42 % L(초음속 13.5 %), 포착 면적 34.8 cm²·립 43.5 mm·램프 189 mm·탈설계 ±20 mm, Sutton–Graves 열유속 최대 3.29 MW/m²(30 km)·T_rad 2,351 K, 회수 0.8~4.0 kg·낙하산 5.84 m²·에어백 10.9 g, 손계산 2문항, 스크립트·CSV. 도해 6·실사 5·NASA CFD 1·표 11·수식 카드 13.">
+<meta name="description" content="21편 3장(초안) — 챌린지 비행체 형상·공력 통합 설계. 동체 앞면 전압축 램프(θ 8°·β 20.47°·p2/p∞ 2.12·M 4→3.43·전압 회복 95.8 %)·뒷면 SERN(면적비 7.2·이상 추력계수 1.24→1.55, +24.7 %), 3단계 형상(원통+델타+하부 덕트 → 이중델타+2D 배면 흡입구 → 웨이브라이더+SERN+둔두 캡), 기준 기체 35 kg·2.4 m·0.30 m²(실속 39.5 m/s·천음속 항력 638 N), CG 이동 14.3 mm·SM 6.01→5.42 % L(초음속 13.5 %), 포착 면적 34.8 cm²·립 43.5 mm·램프 189 mm·탈설계 ±20 mm, Sutton–Graves 열유속 최대 3.29 MW/m²(30 km)·복사 평형 온도 2,351 K, 회수 0.8~4.0 kg·낙하산 5.84 m²·에어백 10.9 g, 손계산 2문항, 스크립트·CSV. 도해 6·실사 5·NASA CFD 1·표 11·수식 카드 13.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
@@ -88,7 +88,7 @@
           <span>약 32분</span>
           <span>진상욱</span>
         </div>
-        <p class="article-lead"><strong>초안(Draft)이다.</strong> 21편 <strong>3장</strong>은 챌린지 기체의 뼈대를 잡는다 — 비전은 <strong>고도 60 km · 마하 10</strong>, 핵심 가치는 <strong>재활용 추진기관</strong>이다. 공기흡입 복합엔진은 기체와 엔진을 따로 뗄 수 없다: 동체 앞면이 <strong>전압축 램프</strong>(8° 램프로 p₂/p∞ <strong>2.12</strong>·M 4.0→<strong>3.43</strong>), 뒷면이 <strong>단일팽창 램프 노즐(SERN)</strong>(면적비 <strong>7.2</strong>·이상 C_F <strong>1.24→1.55, +24.7 %</strong>)을 맡는다. 3단계 형상 전략(원통+델타+하부 덕트 → 이중델타+2D 배면 흡입구 → 웨이브라이더+SERN+둔두 캡), 정적 안정 여유(SM <strong>6.01→5.42 % L</strong>·CG 이동 <strong>14.3 mm</strong>), 충격선→립 체결(β <strong>20.47°</strong>·램프 <strong>189 mm</strong>·립 높이 <strong>43.5 mm</strong>), 립 열유속(가장 뜨거운 곳은 60 km가 아니라 <strong>25~30 km</strong> — R 2 mm에서 <strong>3.29 MW/m²</strong>), 회수 방식 3종(질량 <strong>0.8~4.0 kg</strong>), 손계산 2문항, 스크립트·CSV까지 담았다.</p>
+        <p class="article-lead"><strong>초안(Draft)이다.</strong> 21편 <strong>3장</strong>은 챌린지 기체의 뼈대를 잡는다 — 비전은 <strong>고도 60 km · 마하 10</strong>, 핵심 가치는 <strong>재활용 추진기관</strong>이다. 공기흡입 복합엔진은 기체와 엔진을 따로 뗄 수 없다: 동체 앞면이 <strong>전압축 램프</strong>(8° 램프로 p₂/p∞ <strong>2.12</strong>·M 4.0→<strong>3.43</strong>), 뒷면이 <strong>단일팽창 램프 노즐(SERN)</strong>(면적비 <strong>7.2</strong>·이상 <strong>C<sub>F</sub> 1.24→1.55, +24.7 %</strong>)을 맡는다. 3단계 형상 전략(원통+델타+하부 덕트 → 이중델타+2D 배면 흡입구 → 웨이브라이더+SERN+둔두 캡), 정적 안정 여유(SM <strong>6.01→5.42 % L</strong>·CG 이동 <strong>14.3 mm</strong>), 충격선→립 체결(β <strong>20.47°</strong>·램프 <strong>189 mm</strong>·립 높이 <strong>43.5 mm</strong>), 립 열유속(가장 뜨거운 곳은 60 km가 아니라 <strong>25~30 km</strong> — R 2 mm에서 <strong>3.29 MW/m²</strong>), 회수 방식 3종(질량 <strong>0.8~4.0 kg</strong>), 손계산 2문항, 스크립트·CSV까지 담았다.</p>
       </header>
 
       <div class="prose">
@@ -102,7 +102,7 @@
         </figure>
 
         <p>얼마나 큰 몫인지 숫자로 보자. 2차원 경사 충격파의 <strong>θ-β-M 관계식</strong>(식 1-1)에 램프 꺾임각 θ = 8°를 넣으면, M 4.0에서 충격파각 β = <strong>20.47°</strong>가 나온다. 이 충격파 뒤의 압력은 <strong>p₂/p∞ = 2.12</strong>, 마하는 <strong>4.0 → 3.43</strong>으로 내려가고, 전압 회복률은 <strong>95.8 %</strong>다(식 1-2). 별것 아닌 8°짜리 경사면 하나가 흡입구가 해야 할 압축의 절반 가까이를 앞에서 대신 해 준다.</p>
-        <p>뒤쪽도 마찬가지다. 같은 목(throat)에서 노즐을 <strong>A_e/A* = 7.2</strong>까지 펴면 배기 마하는 <strong>3.3</strong>, 이상 추력 계수 C_F는 <strong>1.240 → 1.547(+24.7 %)</strong>로 커진다(식 1-4). 이것을 동체 뒷면을 잘라 만든 램프로 하면 무게가 늘지 않는다. 따로 떼어 만든 벨 노즐이라면 길이도 무게도 조종면 간섭도 다 따로 값이 붙는다.</p>
+        <p>뒤쪽도 마찬가지다. 같은 목(throat)에서 노즐을 <strong>A<sub>e</sub>/A* = 7.2</strong>까지 펴면 배기 마하는 <strong>3.3</strong>, 이상 추력 계수 C<sub>F</sub>는 <strong>1.240 → 1.547(+24.7 %)</strong>로 커진다(식 1-4). 이것을 동체 뒷면을 잘라 만든 램프로 하면 무게가 늘지 않는다. 따로 떼어 만든 벨 노즐이라면 길이도 무게도 조종면 간섭도 다 따로 값이 붙는다.</p>
 
         <div class="callout">
           <strong>기체와 엔진을 따로 떼면 잃는 세 가지</strong>
@@ -194,7 +194,7 @@
             <tr><td class="sym-cell"><i>A</i><sub>e</sub>/<i>A</i>*</td><td><span class="sym-term">출구·목 면적비</span> <span class="sym-origin">(exit-to-throat area ratio)</span><br><span class="sym-desc">SERN이 배기를 펴 주는 배율. 18 km 설계점 7.2</span></td><td class="sym-unit-cell">무차원</td></tr>
             <tr><td class="sym-cell"><i>M</i><sub>e</sub></td><td><span class="sym-term">출구 마하 수</span> <span class="sym-origin">(exit Mach number)</span><br><span class="sym-desc">면적비 7.2에서 3.30</span></td><td class="sym-unit-cell">무차원</td></tr>
             <tr><td class="sym-cell"><i>p</i><sub>0</sub>, <i>p</i><sub>e</sub>, <i>p</i><sub>a</sub></td><td><span class="sym-term">연소기 전압·출구 정압·주변 정압</span> <span class="sym-origin">(chamber total, exit static, ambient pressure)</span><br><span class="sym-desc">18 km 주변 정압 7.565 kPa, 연소기 전압 0.5 MPa 가정</span></td><td class="sym-unit-cell">MPa, kPa</td></tr>
-            <tr><td class="sym-cell"><i>C</i><sub>F</sub></td><td><span class="sym-term">추력 계수</span> <span class="sym-origin">(thrust coefficient)</span><br><span class="sym-desc">F = C_F · p₀ · A*. 면적비 7.2에서 1.547(이상)</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>C</i><sub>F</sub></td><td><span class="sym-term">추력 계수</span> <span class="sym-origin">(thrust coefficient)</span><br><span class="sym-desc">F = C<sub>F</sub> · p₀ · A*. 면적비 7.2에서 1.547(이상)</span></td><td class="sym-unit-cell">무차원</td></tr>
             <tr><td class="sym-cell">γ</td><td><span class="sym-term">배기 비열비</span> <span class="sym-origin">(nozzle gas ratio of specific heats)</span><br><span class="sym-desc">연소 가스 1.3 (공기 1.4보다 낮다)</span></td><td class="sym-unit-cell">무차원</td></tr>
           </tbody></table></div>
           <p class="formula-card__note"><i>메모.</i> 60 km에서는 같은 연소기 압력으로 <b>면적비 160</b>이 필요해 물리적으로 만들 수 없다 — 21편 2장이 “마하 10은 로켓의 몫”이라고 한 이유를 노즐 쪽에서 다시 확인한 셈이다. 고도가 오를수록 SERN은 <b>과팽창(over-expansion)</b>으로 흐름이 벽에서 떨어지므로, 실제 설계는 고도 보상(25편 4장)과 같은 고민을 만난다.</p>
@@ -715,7 +715,7 @@
 
         <h2 id="sec10">10. 정리 — 그리고 4장</h2>
         <p>이 장의 답을 한 줄로 줄이면 이렇다. <strong>“공기흡입 복합엔진 챌린지 기체는 동체 앞면(전압축 램프)과 뒷면(SERN)을 엔진으로 쓰도록 설계한다. 1단계는 원통+델타+하부 덕트, 2단계는 이중델타+2D 배면 흡입구(shock-on-lip M 4.0), 3단계는 웨이브라이더+SERN+둔두 교체 캡으로 올라간다.”</strong></p>
-        <p>숫자로 다시 묶으면 — 전압축 램프 θ 8°에서 β <strong>20.47°</strong>·p₂/p∞ <strong>2.12</strong>·M 4.0→<strong>3.43</strong>·전압 회복 <strong>95.8 %</strong>, SERN 면적비 <strong>7.2</strong>·이상 C_F <strong>1.24→1.55(+24.7 %)</strong>, 기준 기체 35 kg·2.4 m·0.30 m²의 실속 <strong>39.5 m/s</strong>·천음속 항력 <strong>638 N</strong>(터보 250 N + 펄스 400 N = 650 N), CG 이동 <strong>14.3 mm(0.60 % L)</strong>·SM <strong>6.01→5.42 % L</strong>(초음속 13.5 %), 포착 면적 <strong>34.8 cm²</strong>·립 높이 <strong>43.5 mm</strong>·램프 <strong>189 mm</strong>, 탈설계 M 3.0 <strong>+19.8 mm</strong>·M 5.0 <strong>−10.6 mm</strong>, 립·코끝 열유속 최대 <strong>3.29 MW/m²</strong>(M 6·30 km·R 2 mm)·복사 평형 <strong>2,351~2,875 K</strong>, 회수 질량 <strong>0.8~4.0 kg</strong>(2.3~11.4 %)·낙하산 <strong>5.84 m²·2.73 m</strong>·에어백 <strong>10.9 g</strong>이다.</p>
+        <p>숫자로 다시 묶으면 — 전압축 램프 θ 8°에서 β <strong>20.47°</strong>·p₂/p∞ <strong>2.12</strong>·M 4.0→<strong>3.43</strong>·전압 회복 <strong>95.8 %</strong>, SERN 면적비 <strong>7.2</strong>·이상 <strong>C<sub>F</sub> 1.24→1.55(+24.7 %)</strong>, 기준 기체 35 kg·2.4 m·0.30 m²의 실속 <strong>39.5 m/s</strong>·천음속 항력 <strong>638 N</strong>(터보 250 N + 펄스 400 N = 650 N), CG 이동 <strong>14.3 mm(0.60 % L)</strong>·SM <strong>6.01→5.42 % L</strong>(초음속 13.5 %), 포착 면적 <strong>34.8 cm²</strong>·립 높이 <strong>43.5 mm</strong>·램프 <strong>189 mm</strong>, 탈설계 M 3.0 <strong>+19.8 mm</strong>·M 5.0 <strong>−10.6 mm</strong>, 립·코끝 열유속 최대 <strong>3.29 MW/m²</strong>(M 6·30 km·R 2 mm)·복사 평형 <strong>2,351~2,875 K</strong>, 회수 질량 <strong>0.8~4.0 kg</strong>(2.3~11.4 %)·낙하산 <strong>5.84 m²·2.73 m</strong>·에어백 <strong>10.9 g</strong>이다.</p>
         <p>이 장으로 21편 3장(초안)이 끝난다. 1장(지상연소 시험 셀) → 2장(연료) → 3장(형상)으로 <strong>“시험 → 연료 → 기체”</strong> 세 기둥이 섰다. 남은 4~5장은 이 세 숫자를 하나의 비행 시험 절차·통합 설계서로 묶는다. 다음 순번은 26편 2부(ACM·터보익스팬더·로켓 터보펌프·터보차저)다. 8절의 열린 결정(특히 ① 1단계 덕트 단면과 ③ 흡입구 폭·램프각)부터 정하면 4장 설계가 바로 내려간다.</p>
 
         <div class="callout">
