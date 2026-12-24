@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>27편 6장. 극초음속 흡열 연료와 전 연료·추진제 1D 통합 비교 — 27편 완결 — 바람과 불의 공학</title>
+<meta name="description" content="27편 6장(완결) — 극초음속 흡열 연료와 전 연료·추진제 1D 통합 비교: JP-7(인화점 60 °C·현열 1,033+흡열 500=1,533 kJ/kg·화학 32.6 %)·JP-10(0.94 kg/L·39.6 MJ/L·−79 °C)·Norpar-12·RJ-4·RJ-5(44.3 MJ/L)·쿼드리사이클란, SR-71·X-51A(마하 5.1 210 s·JP-7 냉각), 1 MW 0.968→0.652 kg/s, 공기흡입 8종(LHV·AFR·Q_air·이상 Δv: H2 1,449·JP-10 1,338 m/s), 로켓 8종(Isp 455~295 s·ρ_bulk·부피당 임펄스 4.16~1.61 kN·s/L·Δv 1 km/s 0.70 vs 0.31 L/kg), propellant_compare_1d.py 429행·CSV 279행, 27편 완결(도해 14·실사 28·표 21·수식 카드 25·손계산 14문항), 손계산 2문항. 도해 2·실사 3·표 4·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p27-ch06.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="27편 6장. 극초음속 흡열 연료와 전 연료·추진제 1D 통합 비교 — 27편 완결">
+<meta property="og:description" content="JP-7 흡열 1,533 kJ/kg·JP-10 39.6 MJ/L·X-51A 마하 5.1, 공기흡입 8종과 로켓 8종 1D 비교(Δv 탱크 부피 0.70 vs 0.31 L/kg), propellant_compare_1d.py·CSV 279행, 27편 완결, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p27-ch06.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p27-ch06-fig2-compare-1d.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="27편 · 연료와 추진제 총람 — 기체 · 액체 · 고체 · 하이퍼골릭 · 극초음속 연료">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "27편 6장. 극초음속 흡열 연료와 전 연료·추진제 1D 통합 비교 — 27편 완결",
+  "description": "JP-7 흡열 1,533 kJ/kg·JP-10 39.6 MJ/L·X-51A 마하 5.1, 공기흡입 8종과 로켓 8종 1D 비교(Δv 탱크 부피 0.70 vs 0.31 L/kg), propellant_compare_1d.py·CSV 279행, 27편 완결, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p27-ch06.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p27-ch06.html",
+  "image": "https://sangwookjin.github.io/assets/img/p27-ch06-fig2-compare-1d.png",
+  "articleSection": "27편 · 연료와 추진제 총람 — 기체 · 액체 · 고체 · 하이퍼골릭 · 극초음속 연료",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p27-outline">27편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">27편 · 연료와 추진제 총람 — 기체 · 액체 · 고체 · 하이퍼골릭 · 극초음속 연료 · 6장</p>
+        <span class="chip">27편 · 6장 · 완결</span>
+        <h1>극초음속 흡열 연료와 <span style="white-space:nowrap">전 연료·추진제 1D 통합 비교</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 36분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">마하 5로 날면 공기 자체가 1,300 K, 마하 7이면 2,340 K가 된다. 극초음속 비행체의 진짜 적은 <strong>열</strong>이고, 그 열을 먹어 치우는 것이 <strong>흡열 연료(endothermic fuel)</strong>다. JP-7은 냉각수이자 연료로 <strong>현열 1,033 kJ/kg + 화학 흡열 500 kJ/kg = 1,533 kJ/kg</strong>을 먹는다. 이 장에서는 JP-7·JP-10 같은 극초음속·고밀도 연료를 살펴본 뒤, 공기흡입 8종과 로켓 조합 8종을 <strong>Python 1D 스크립트</strong>로 한자리에서 비교하고 27편을 닫는다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 극초음속의 숨은 주역 — 연료가 먼저 ‘열을 먹는다’</h2>
+        <p>비행체가 마하 M으로 날면 앞에서 부딪히는 공기가 압축·마찰로 데워진다. 정온도(전온도, total temperature)는 T₀ = T∞(1 + 0.2 M²)로 어림한다. 성층권(−56.5 °C, 217 K) 기준으로 <strong>마하 5에서 약 1,300 K</strong>, <strong>마하 7에서 약 2,340 K</strong>다. 알루미늄 합금은 400 K만 넘어도 약해지고, 티타늄도 900 K 부근에서 한계다. 그래서 극초음속 비행체는 <strong>열을 밖으로 내보내는 동시에 연료로 흡수</strong>한다.</p>
+        <p>연료를 냉각에 쓰는 방식은 두 가지다. 하나는 <strong>재생 냉각(regenerative cooling)</strong> — 연료를 엔진 벽·동체 패널의 가는 유로에 흘려 열을 받은 뒤 연소실로 보내는 것. 다른 하나는 <strong>흡열 반응(endothermic reaction)</strong> — 연료가 400~600 °C에 이르면 큰 탄화수소 분자가 작은 분자로 <strong>열분해(cracking)</strong>되며 열을 화학적으로 저장하는 것이다. 전자는 ‘물리적 현열’, 후자는 ‘화학적 흡열’이다.</p>
+        <p>이 아이디어의 원조가 <strong>SR-71 블랙버드</strong>(마하 3.2)다. SR-71은 <strong>JP-7</strong>을 연료로 쓰면서 동시에 유압유·냉각수로도 썼다. 연료는 엔진과 동체 열교환기를 거쳐 데워진 뒤 연소실로 들어갔다. 2장에서 본 JP-7의 인화점 60 °C는 그래서 중요하다 — 동체가 뜨거워져도 탱크에서 불이 붙지 않는다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p27-ch06-photo1-sr71.jpg" width="1200" height="940" loading="lazy" decoding="async" alt="눈 덮인 시에라네바다 산맥 위를 비행하는 SR-71B 블랙버드의 측면 사진. 검은 동체와 콕핏, 날개 위 엔진 나셀이 보인다.">
+          <figcaption>그림 6-3. <strong>SR-71B 블랙버드</strong>(NASA 831, 1994년). SR-71은 JP-7을 연료·유압유·냉각수로 삼중으로 썼다. 마하 3.2에서 동체 표면은 300 °C를 넘었고, JP-7의 높은 인화점(60 °C)이 안전을 지켜 줬다.<span class="credit">사진: USAF / Judson Brohmer, <a href="https://commons.wikimedia.org/wiki/File:Lockheed_SR-71_Blackbird.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 흡열 연료 — JP-7 · JP-10 · Norpar-12</h2>
+        <p><strong>흡열 연료(endothermic hydrocarbon fuel)</strong>는 열을 많이 받아도 코킹(탄소 침착)이 적고, 일정 온도 이상에서 열분해로 열을 흡수하는 탄화수소다. 대표가 <strong>JP-7</strong>이다. JP-7은 등유처럼 보이지만, 황·방향족이 적고 열안정성이 뛰어나 <strong>500 °C 부근까지</strong> 데워도 유로를 막지 않는다. 30 °C에서 500 °C로 데우는 동안 <strong>현열 약 1,033 kJ/kg</strong>(cp 약 2.20 kJ/kg·K × 470 K)을 먹고, 여기에 <strong>열분해 화학 흡열 약 500 kJ/kg</strong>이 더해져 <strong>총 열침강(heat sink) ≈ 1,533 kJ/kg</strong>이 된다.</p>
+        <p>이 ‘공짜 냉각’은 설계를 바꾼다. 1 MW의 열을 걷어 내는 데 현열만 쓰면 0.97 kg/s의 연료가 필요하지만, 화학 흡열까지 쓰면 <strong>0.65 kg/s</strong> — 같은 냉각을 <strong>33 % 적은 연료</strong>로 해낸다. 대신 연료가 열분해되며 생기는 올레핀·방향족이 더 뜨거워지면 코크로 굳어 유로를 막는다. 그래서 벽 온도와 연료 체류 시간이 핵심 설계 변수다.</p>
+        <p><strong>JP-10</strong>은 모양이 다르다. 분자가 <strong>다중 고리(C₁₀H₁₆, exo-테트라하이드로다이사이클로펜타다이엔)</strong>라 빽빽하게 들어가 밀도가 <strong>0.94 kg/L</strong>에 이른다. 발열량은 42.1 MJ/kg으로 등유보다 조금 낮지만, 부피당으로는 <strong>39.6 MJ/L</strong> — 같은 탱크에 Jet A-1(34.4 MJ/L)보다 15 % 많은 열이 들어간다. 어는점도 −79 °C로 낮아 고고도에서도 굳지 않는다. <strong>Norpar-12</strong>는 n-파라핀 계열의 모델 흡열 연료로, 실험실 연구의 표준 시료다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 흡열·고밀도 탄화수소 연료 — 발열량 · 밀도 · 열침강 · 인화점 · 빙점 (<code>ch06/endo</code>)</caption>
+            <thead><tr><th>연료</th><th>LHV<br>[MJ/kg]</th><th>밀도<br>[kg/L]</th><th>부피당<br>[MJ/L]</th><th>인화점 / 빙점<br>[°C]</th><th>현열 + 흡열<br>[kJ/kg]</th><th>화학 흡열<br>비중</th><th>특징</th></tr></thead>
+            <tbody>
+              <tr><th>JP-7</th><td>43.3</td><td>0.790</td><td>34.2</td><td>60 / −43.3</td><td>1,033 + 500 = <strong>1,533</strong></td><td><strong>32.6 %</strong></td><td>SR-71·X-51A — 흡열 냉각의 표준</td></tr>
+              <tr><th>JP-10</th><td>42.1</td><td><strong>0.940</strong></td><td><strong>39.6</strong></td><td>54 / −79</td><td>940 + 300 = 1,240</td><td>24.2 %</td><td>고밀도 순항미사일 — exo-THDCPD</td></tr>
+              <tr><th>Norpar-12</th><td>44.1</td><td>0.750</td><td>33.1</td><td>71 / −9.6</td><td>1,090 + 450 = 1,540</td><td>29.2 %</td><td>n-파라핀 모델 연료 (실험 표준)</td></tr>
+              <tr><th>RJ-4</th><td>41.5</td><td>0.940</td><td>39.0</td><td>60 / −40</td><td>900 + 250 = 1,150</td><td>21.7 %</td><td>램제트용 합성 고밀도 연료</td></tr>
+              <tr><th>RJ-5</th><td>41.0</td><td><strong>1.080</strong></td><td><strong>44.3</strong></td><td>93 / −29</td><td>850 + 250 = 1,100</td><td>22.7 %</td><td>부피당 에너지 최고급 — 값·점도</td></tr>
+              <tr><th>쿼드리사이클란</th><td>43.0</td><td>0.985</td><td>42.4</td><td>49 / −3</td><td>880 + 200 = 1,080</td><td>18.5 %</td><td>고장력 고리 분자 — 실험 단계</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-1. JP-7·JP-10의 물성은 문헌값, 나머지(RJ-4·RJ-5·쿼드리사이클란·Norpar-12)의 열침강은 대표 어림값이다. 현열은 30→500 °C(cp 약 2.2 kJ/kg·K) 기준이고, 화학 흡열은 500 °C 부근 열분해의 대표값이다. 실제 흡열량은 압력·시간·촉매에 따라 달라진다. <code>propellant_compare_1d.py</code>의 <code>ch06/endo</code> 절 참고.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-6-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-1</span><h3 class="formula-card__title">흡열 냉각의 열부하 — Q = ṁ<sub>f</sub>·(c<sub>p</sub>ΔT + q<sub>endo</sub>)</h3></div>
+          <p class="formula-card__where">현열 + 화학 흡열 · 1 MW 열부하 · 연료 유량</p>
+          <p class="formula-card__why">연료 1 kg이 먹을 수 있는 열은 ‘온도를 올리는 현열’과 ‘분해되는 화학 흡열’의 합이다. 같은 열부하를 걷어 내는 데 필요한 연료 유량은 열침강에 반비례한다. JP-7은 30→500 °C에서 1,033 + 500 = 1,533 kJ/kg을 먹는다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">열부하</span><span class="eq-body">Q = ṁ<sub>f</sub> · (c<sub>p</sub>·ΔT + q<sub>endo</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">JP-7 현열</span><span class="eq-body">2.20 kJ/(kg·K) × (500 − 30) K = <strong>1,033 kJ/kg</strong></span></div>
+            <div class="eq-line"><span class="eq-label">+ 화학 흡열</span><span class="eq-body">+500 kJ/kg → <strong>1,533 kJ/kg</strong> (화학 32.6 %)</span></div>
+            <div class="eq-line"><span class="eq-label">1 MW 열부하</span><span class="eq-body">현열만: 1,000/1,033 = <strong>0.968 kg/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">흡열 포함</span><span class="eq-body">1,000/1,533 = <strong>0.652 kg/s</strong> (−32.6 %)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">Q</td><td><span class="sym-term">걷어 내는 열부하(열량)</span> <span class="sym-origin">(heat load)</span></td><td class="sym-unit-cell">kW 또는 MJ/s</td></tr>
+            <tr><td class="sym-cell">ṁ<sub>f</sub></td><td><span class="sym-term">연료 질량 유량</span> <span class="sym-origin">(fuel mass flow rate)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">c<sub>p</sub></td><td><span class="sym-term">연료의 비열</span> <span class="sym-origin">(specific heat)</span><br><span class="sym-desc">JP-7 액체 약 2.20 kJ/(kg·K)</span></td><td class="sym-unit-cell">kJ/(kg·K)</td></tr>
+            <tr><td class="sym-cell">ΔT</td><td><span class="sym-term">연료 온도 상승</span> <span class="sym-origin">(temperature rise)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">q<sub>endo</sub></td><td><span class="sym-term">열분해 화학 흡열량</span> <span class="sym-origin">(endothermic heat of cracking)</span></td><td class="sym-unit-cell">kJ/kg</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 500 °C 이상으로 더 데우면 흡열량은 늘지만 코킹이 급격히 빨라진다. 그래서 실제 연료 냉각 설계는 ‘벽 온도 ≤ 코킹 한계’라는 천장 안에서 열침강을 최대로 쓰는 절충이다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-6-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-2</span><h3 class="formula-card__title">부피당 에너지와 탱크 — JP-10 1,000 L는 Jet A-1보다 15 % 많다</h3></div>
+          <p class="formula-card__where">부피당 에너지 · 같은 탱크의 질량·에너지 · 탱크 제약</p>
+          <p class="formula-card__why">미사일은 지름과 길이가 정해져 있어 탱크 부피가 곧 사거리다. 같은 1,000 L에 고밀도 연료를 넣으면 질량이 늘고, 질량당 발열량이 조금 낮아도 총에너지는 더 커진다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">부피당 에너지</span><span class="eq-body">e<sub>vol</sub> = ρ<sub>f</sub> · LHV   [MJ/L]</span></div>
+            <div class="eq-line"><span class="eq-label">JP-10</span><span class="eq-body">0.940 × 42.1 = <strong>39.6 MJ/L</strong> → 1,000 L = 39.6 GJ</span></div>
+            <div class="eq-line"><span class="eq-label">Jet A-1</span><span class="eq-body">0.800 × 43.0 = 34.4 MJ/L → 1,000 L = 34.4 GJ</span></div>
+            <div class="eq-line"><span class="eq-label">증가율</span><span class="eq-body">39.6 / 34.4 = 1.150 → <strong>+15.0 %</strong> (질량은 940 vs 800 kg, +17.5 %)</span></div>
+            <div class="eq-line"><span class="eq-label">RJ-5라면</span><span class="eq-body">1.080 × 41.0 = <strong>44.3 MJ/L</strong> → 1,000 L = 44.3 GJ (+28.8 %)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">e<sub>vol</sub></td><td><span class="sym-term">부피당 에너지(에너지 밀도)</span> <span class="sym-origin">(volumetric energy density)</span></td><td class="sym-unit-cell">MJ/L</td></tr>
+            <tr><td class="sym-cell">ρ<sub>f</sub>, LHV</td><td><span class="sym-term">연료 밀도, 질량당 발열량</span> <span class="sym-origin">(fuel density, lower heating value)</span></td><td class="sym-unit-cell">kg/L · MJ/kg</td></tr>
+            <tr><td class="sym-cell">V</td><td><span class="sym-term">탱크 부피</span> <span class="sym-origin">(tank volume)</span></td><td class="sym-unit-cell">L</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> JP-10은 합성 연료라 값이 비싸고, 인화점이 54 °C로 등유(≥38 °C)보다 높아 취급이 비교적 안전하다. 대신 점도·열안정성·연소 특성이 등유와 달라 엔진 시험을 다시 해야 한다.</p>
+        </section>
+
+        <h2 id="sec3">3. X-51A — JP-7로 마하 5.1을 210초</h2>
+        <p><strong>X-51A 웨이브라이더</strong>는 미국 공군·NASA·보잉·프랫&amp;위트니가 만든 스크램제트 시험 비행체다. 2013년 5월 1일 마지막(4번째) 비행에서 B-52에서 떨어진 뒤 부스터로 가속하고, <strong>JP-7을 연료로 쓰는 스크램제트로 마하 5.1을 210초</strong> 동안 비행했다(전체 비행은 6분 남짓, 230해리). 당시 공기흡입 극초음속 비행 중 가장 긴 기록이었다.</p>
+        <p>X-51A의 JP-7은 연소실로 들어가기 전에 <strong>냉각재로 먼저 쓰였다</strong>. 엔진 벽·연료 시스템의 열을 받아 데워진 JP-7이 인젝터에서 연소실로 들어가고, 그 과정에서 일부가 열분해되어 더 잘 타는 작은 분자로 바뀐다. 4편 11장에서 X-51A의 JP-7 1D 해석을 따로 다뤘고, 21편 2장에서는 등유·메탄·수소의 극초음속 연료 전략을 비교했다 — 이 장은 그 이야기의 ‘연료 쪽’ 정리다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p27-ch06-photo2-x51a.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="하늘을 나는 B-52 폭격기의 날개 아래에 매달린 X-51A 웨이브라이더의 사진. 회색 미사일 모양의 비행체가 폭격기 날개 밑에 붙어 있다.">
+          <figcaption>그림 6-4. <strong>X-51A 웨이브라이더</strong>(2013년 5월 1일, 4번째 비행 직전). B-52 날개 아래에서 떨어져 부스터로 가속한 뒤, JP-7을 태우는 스크램제트로 마하 5.1을 210초간 비행했다.<span class="credit">사진: U.S. Air Force / Bobbi Zapka, <a href="https://commons.wikimedia.org/wiki/File:X-51A_before_its_5.1_Mach_flight.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p27-ch06-photo3-x51a-b52.jpg" width="1100" height="785" loading="lazy" decoding="async" alt="지상 격납고에서 B-52 폭격기 날개 아래 파일런에 X-51A 웨이브라이더를 장착한 모습을 아래에서 올려다본 사진.">
+          <figcaption>그림 6-5. <strong>B-52에 장착된 X-51A</strong>(2009년 7월 17일, 에드워즈 공군기지). 길이 7.6 m 안팎의 비행체 안에 JP-7 탱크·냉각 유로·스크램제트 연소기가 들어 있다.<span class="credit">사진: U.S. Air Force / Chad Bellay, <a href="https://commons.wikimedia.org/wiki/File:X-51A_Waverider_on_B-52_2009.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 고에너지 밀도 액체 연료 — JP-10 · RJ-4 · RJ-5</h2>
+        <p>순항미사일·램제트 미사일은 <strong>작은 동체 안에 최대한 많은 에너지</strong>를 넣어야 한다. 그래서 ‘kg당’보다 ‘L당’이 중요하다. <strong>JP-10</strong>(밀도 0.94, 39.6 MJ/L)은 토마호크 같은 순항미사일에 쓰이는 대표 고밀도 연료다. <strong>RJ-4</strong>(램제트 연료 4, 밀도 0.94)와 <strong>RJ-5</strong>(밀도 1.08, 44.3 MJ/L)는 더 무거운 합성 고리 화합물로, 같은 부피에 Jet A-1보다 29 % 많은 열을 담는다.</p>
+        <p>값이 비싸고, 고리 구조가 열에 약해 코킹·슬러지가 생기기 쉽고, 어는점이 −29~−40 °C로 등유(−47 °C)보다 높다는 점이 단점이다. 그래서 “부피가 정말로 아플 때만” 쓰는 연료다. <strong>쿼드리사이클란</strong>처럼 분자 고리에 장력 에너지를 저장한 실험 연료도 있지만, 아직 실용 단계는 아니다.</p>
+
+        <h2 id="sec5">5. 전 연료·추진제 1D 통합 비교 — 스크립트와 차트</h2>
+        <p>이제 27편의 모든 연료·추진제를 <strong>한 가지 잣대 세트</strong>로 나란히 놓아 보자. 새 스크립트 <code>propellant_compare_1d.py</code>가 두 묶음을 계산한다 — <strong>공기흡입 연료 8종</strong>(수소·메탄·프로판·에틸렌·아세틸렌·Jet A-1·JP-7·JP-10)과 <strong>로켓 조합 8종</strong>(LOX/LH₂·LOX/CH₄·LOX/RP-1·H₂O₂/RP-1·NTO/MMH·NTO/UDMH·LOX/HTPB·N₂O/HTPB).</p>
+        <p>비교 잣대는 다섯이다. ① <strong>질량당 발열량 LHV</strong> ② <strong>부피당 에너지</strong> ③ <strong>이론 비추력 I<sub>sp</sub></strong>(로켓) 또는 <strong>공기 kg당 열·이상 Δv</strong>(공기흡입) ④ <strong>Δv 탱크 부피 페널티</strong> ⑤ <strong>취급 안전 등급(A~E)</strong>. 스크립트는 표준 라이브러리만 쓰고, 결과를 279행 CSV로 내보낸다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p27-ch06-fig1-radar-scatter.png" width="1600" height="1000" loading="lazy" decoding="async" alt="전 연료·추진제 질량·부피·안전성 도해. 왼쪽 (a)는 대표 5종(수소 H2, 메탄 CH4, Jet A-1, JP-10, NTO/MMH)의 질량 에너지, 부피 에너지, 추진 성능, 취급 안전성, 저장 편의성을 0~100 상대 지표로 그린 오각 레이더다. 오른쪽 (b)는 16종을 가로축 질량당 에너지(로그 눈금), 세로축 취급 안전 등급 A~E로 배치하고 기호 크기로 부피당 에너지를 나타낸 산점도다. 수소는 E 등급에 120 MJ/kg, JP-10은 B 등급에 39.6 MJ/L의 큰 원, NTO/MMH와 UDMH는 E 등급 왼쪽에 작은 사각으로 표시되어 있다.">
+          <figcaption>그림 6-1. (a) 대표 5종의 상대 성능 레이더 — 질량은 수소, 부피·저장은 JP-10과 Jet A-1, 저장 편의성은 상온 액체(NTO/MMH 포함)가 강하다. (b) 16종의 질량 에너지 vs 취급 안전 등급 — 기호 크기가 부피당 에너지다. 원=공기흡입 연료, 사각=로켓 조합. 각 축은 이 장 안에서 비교한 상대 지표(0~100)다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p27-ch06-fig2-compare-1d.png" width="1600" height="1040" loading="lazy" decoding="async" alt="propellant_compare_1d.py로 그린 2패널 비교 차트. 왼쪽 (a)는 공기흡입 8종과 로켓 조합 8종을 가로축 질량당 에너지 LHV(로그 눈금), 세로축 부피당 에너지로 놓은 산점도로, JP-10이 39.6 MJ/L로 가장 위, 수소가 120 MJ/kg으로 가장 오른쪽에 있다. 오른쪽 (b)는 로켓 조합 8종의 Δv 0~5 km/s에 대한 탱크 부피(L/최종 질량 1 kg) 곡선으로, LOX/LH2가 가장 위, H2O2/RP-1과 NTO/MMH가 아래쪽에 있다. Δv 1 km/s에서 LH2 0.70 vs MMH 0.31 L/kg(2.2배), 3 km/s에서 LH2 2.65 vs MMH 1.34 L/kg(2.0배)가 표시되어 있다.">
+          <figcaption>그림 6-2. <code>propellant_compare_1d.py</code> 데이터로 그린 2패널 1D 비교 차트. (a) 질량 vs 부피 에너지 지도 — JP-10은 39.6 MJ/L, 수소는 120 MJ/kg. (b) Δv 탱크 부피 페널티 — 탱크 부피만 보면 LOX/LH₂가 모든 Δv에서 가장 크고, 질량(I<sub>sp</sub>)까지 보면 큰 Δv에서 극저온이 유리해진다. 색은 취급 안전 등급(A 안전 ~ E 맹독·자연발화).</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 공기흡입 연료 8종 — kg당보다 ‘공기 kg당’이 진짜 잣대</h2>
+        <p>공기흡입 엔진은 산화제(공기)를 실어 나르지 않는다. 그래서 연료의 LHV(kg당)보다 <strong>공기 1 kg당 낼 수 있는 열 Q<sub>air</sub> = LHV / AFR</strong>이 중요하다. 수소는 LHV가 120 MJ/kg으로 1등이지만, 공기 34.3 kg을 필요로 해 Q<sub>air</sub>는 <strong>3.50 MJ/kg 공기</strong>다. JP-10은 LHV가 42.1로 3분의 1이지만 AFR이 14.1이라 Q<sub>air</sub>는 <strong>2.99</strong> — 수소의 85 %나 된다. 이상 램제트 Δv(효율 η = 0.30)로 바꾸면 수소 1,449 m/s, JP-10 1,338 m/s로 차이가 8 %로 줄어든다.</p>
+        <p>반면 <strong>부피</strong>는 완전히 다르다. 수소는 8.5 MJ/L, JP-10은 39.6 MJ/L — 같은 탱크에 <strong>4.7배</strong> 더 많은 열이 들어간다. 그래서 미사일처럼 부피가 좁은 곳은 JP-10을, 탱크가 크고 무게를 줄여야 하는 극초음속 비행체는 수소나 메탄을 검토한다. 아세틸렌(C₂H₂)이 Q<sub>air</sub> 3.65로 가장 높은 것도 재미있는 결과다 — 탄소 비율이 높아 연소 생성물의 질량이 작기 때문인데, 2.5~100 %의 넓은 가연 범위와 분해 폭발 위험 때문에 실전 연료로는 쓰기 어렵다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-2. 공기흡입 연료 8종 — LHV · 부피당 · AFR · 공기 kg당 열 · 이상 Δv · 안전 등급 (<code>ch06/air</code>)</caption>
+            <thead><tr><th>연료</th><th>LHV<br>[MJ/kg]</th><th>밀도<br>[kg/L]</th><th>부피당<br>[MJ/L]</th><th>AFR<br>[kg 공기/kg]</th><th>Q<sub>air</sub><br>[MJ/kg 공기]</th><th>이상 Δv<br>[m/s, η 0.30]</th><th>등급</th></tr></thead>
+            <tbody>
+              <tr><th>수소 H₂</th><td><strong>120.0</strong></td><td>0.0708</td><td>8.5</td><td>34.3</td><td>3.50</td><td><strong>1,449</strong></td><td>E</td></tr>
+              <tr><th>메탄 CH₄</th><td>50.0</td><td>0.4225</td><td>21.1</td><td>17.1</td><td>2.92</td><td>1,325</td><td>D</td></tr>
+              <tr><th>프로판 C₃H₈ (LPG)</th><td>46.4</td><td>0.493</td><td>22.9</td><td>15.6</td><td>2.97</td><td>1,336</td><td>C</td></tr>
+              <tr><th>에틸렌 C₂H₄</th><td>47.2</td><td>0.568</td><td>26.8</td><td>14.7</td><td>3.21</td><td>1,388</td><td>D</td></tr>
+              <tr><th>아세틸렌 C₂H₂</th><td>48.2</td><td>0.618</td><td>29.8</td><td>13.2</td><td><strong>3.65</strong></td><td><strong>1,480</strong></td><td>E</td></tr>
+              <tr><th>Jet A-1 (등유)</th><td>43.0</td><td>0.800</td><td>34.4</td><td>15.0</td><td>2.87</td><td>1,311</td><td>B</td></tr>
+              <tr><th>JP-7</th><td>43.3</td><td>0.790</td><td>34.2</td><td>15.0</td><td>2.89</td><td>1,316</td><td>B</td></tr>
+              <tr><th>JP-10</th><td>42.1</td><td><strong>0.940</strong></td><td><strong>39.6</strong></td><td>14.1</td><td>2.99</td><td>1,338</td><td>B</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-2. 이상 Δv = √(2η·Q<sub>air</sub>), η = 0.30. 이 값은 ‘연료의 화학 에너지를 30 %만 운동 에너지로 바꿨다’는 1D 어림이며, 실제 스크램제트의 비행 마하수는 점화 지연·냉각·연소 효율·흡입구 성능이 정한다. 밀도는 액체(비점) 기준, AFR은 화학양론 공기/연료 질량비다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-6-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-3</span><h3 class="formula-card__title">공기흡입의 1D 잣대 — Q<sub>air</sub> = LHV/AFR, Δv<sub>ideal</sub> = √(2η·Q<sub>air</sub>)</h3></div>
+          <p class="formula-card__where">화학양론 AFR · 공기 kg당 열 · 이상 속도 증분</p>
+          <p class="formula-card__why">연료 1 kg은 화학양론으로 AFR kg의 공기와 탄다. 그래서 공기 1 kg이 받는 열은 LHV ÷ AFR이다. 이 열이 모두 운동 에너지로 바뀐다면(η = 1) 속도 증분은 √(2Q)이고, 실제 효율 η를 곱한다. 수소는 LHV가 3배지만 AFR도 2.3배라 Q<sub>air</sub> 차이는 17 %에 그친다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">공기 kg당 열</span><span class="eq-body">Q<sub>air</sub> = LHV / AFR<sub>st</sub>   [MJ/kg 공기]</span></div>
+            <div class="eq-line"><span class="eq-label">이상 속도 증분</span><span class="eq-body">Δv<sub>ideal</sub> = √(2·η·Q<sub>air</sub>)   (η = 0.30)</span></div>
+            <div class="eq-line"><span class="eq-label">수소</span><span class="eq-body">120.0 / 34.3 = 3.50 MJ/kg 공기 → √(0.6×3.50×10⁶) = <strong>1,449 m/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">JP-10</span><span class="eq-body">42.1 / 14.1 = 2.99 → <strong>1,338 m/s</strong> (수소의 92 %)</span></div>
+            <div class="eq-line"><span class="eq-label">아세틸렌</span><span class="eq-body">48.2 / 13.2 = 3.65 → <strong>1,480 m/s</strong> (가장 높지만 위험)</span></div>
+            <div class="eq-line"><span class="eq-label">부피당</span><span class="eq-body">수소 8.5 vs JP-10 <strong>39.6 MJ/L</strong> (4.7배)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">LHV</td><td><span class="sym-term">연료의 질량당 발열량(물 증기 기준)</span> <span class="sym-origin">(lower heating value)</span></td><td class="sym-unit-cell">MJ/kg</td></tr>
+            <tr><td class="sym-cell">AFR<sub>st</sub></td><td><span class="sym-term">화학양론 공기/연료 질량비</span> <span class="sym-origin">(stoichiometric air–fuel ratio)</span></td><td class="sym-unit-cell">kg 공기/kg 연료</td></tr>
+            <tr><td class="sym-cell">Q<sub>air</sub></td><td><span class="sym-term">공기 1 kg당 방출 열</span> <span class="sym-origin">(heat release per kg air)</span></td><td class="sym-unit-cell">MJ/kg 공기</td></tr>
+            <tr><td class="sym-cell">η</td><td><span class="sym-term">화학 열 → 운동 에너지 전환 효율(어림)</span> <span class="sym-origin">(cycle efficiency)</span><br><span class="sym-desc">이 비교에서는 0.30으로 고정</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">Δv<sub>ideal</sub></td><td><span class="sym-term">이상 속도 증분</span> <span class="sym-origin">(ideal velocity increment)</span></td><td class="sym-unit-cell">m/s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 실제 램제트·스크램제트의 Δv는 이 값보다 훨씬 작다 — 공기를 압축하는 데 쓴 에너지, 점화 지연, 냉각 손실이 모두 빠지기 때문이다. 그래도 연료끼리 ‘공평하게’ 비교하는 1D 잣대로는 충분하다.</p>
+        </section>
+
+        <h2 id="sec7">7. 로켓 조합 8종 — I<sub>sp</sub>와 밀도, 탱크 부피 페널티</h2>
+        <p>로켓은 산화제까지 실어 나르므로 잣대가 바뀐다. 질량당 성능은 <strong>비추력 I<sub>sp</sub></strong>, 부피당 성능은 <strong>부피당 임펄스 ρ<sub>bulk</sub>·I<sub>sp</sub>·g₀</strong>다. 8개 조합 가운데 이론 진공 I<sub>sp</sub>는 LOX/LH₂가 <strong>455 s</strong>로 가장 높고, LOX/CH₄ 369 s, LOX/RP-1 353 s, H₂O₂/RP-1 330 s, NTO/MMH 320 s, NTO/UDMH 318 s, LOX/HTPB 310 s, N₂O/HTPB 295 s 순이다.</p>
+        <p>그러나 <strong>부피당 임펄스</strong>는 순서가 뒤집힌다. H₂O₂/RP-1이 <strong>4.16 kN·s/L</strong>로 1등, NTO/MMH 3.75, NTO/UDMH 3.56, LOX/RP-1 3.54, N₂O/HTPB 3.42, LOX/HTPB 3.25, LOX/CH₄ 3.01이고, LOX/LH₂는 <strong>1.61</strong>로 꼴찌다. 같은 부피의 탱크라면 하이퍼골릭·고밀도 조합이 더 많은 Δv를 낸다.</p>
+        <p>임무 Δv로 바꾸면 그림 6-2(b)가 된다. Δv 1 km/s에서 최종 질량 1 kg당 탱크 부피는 LOX/LH₂ 0.70 L, NTO/MMH 0.31 L — <strong>2.2배</strong> 차이다. Δv 3 km/s에서도 2.65 L vs 1.34 L로 <strong>2.0배</strong>. 탱크 부피만 보면 LH₂가 모든 Δv에서 가장 크다. 대신 <strong>필요한 추진제 질량</strong>은 LH₂가 훨씬 작다(Δv 3 km/s에서 LH₂ 0.96 kg/kg vs NTO/MMH 1.60 kg/kg). 그래서 질량이 귀한 궤도·탈출 임무는 LH₂, 부피가 귀한 자세제어·상단·미사일은 고밀도 조합이 유리하다 — ‘정답’이 따로 있는 게 아니라 <strong>어느 제약이 더 아픈가</strong>의 문제다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-3. 로켓 조합 8종 — O/F · 혼합 밀도 · I<sub>sp</sub> · 부피당 임펄스 · Δv 탱크 부피 · 안전 등급 (<code>ch06/rocket</code>)</caption>
+            <thead><tr><th>조합</th><th>O/F</th><th>ρ<sub>bulk</sub><br>[kg/L]</th><th>이론 I<sub>sp</sub><br>[s, 진공]</th><th>부피당 임펄스<br>[kN·s/L]</th><th>V<sub>tank</sub> @1 km/s<br>[L/kg]</th><th>V<sub>tank</sub> @3 km/s<br>[L/kg]</th><th>등급</th></tr></thead>
+            <tbody>
+              <tr><th>LOX / LH₂</th><td>6.00</td><td>0.361</td><td><strong>455</strong></td><td>1.61</td><td>0.70</td><td>2.65</td><td>D</td></tr>
+              <tr><th>LOX / CH₄</th><td>3.60</td><td>0.833</td><td>369</td><td>3.01</td><td>0.38</td><td>1.55</td><td>D</td></tr>
+              <tr><th>LOX / RP-1</th><td>2.56</td><td>1.024</td><td>353</td><td>3.54</td><td>0.33</td><td>1.35</td><td>C</td></tr>
+              <tr><th>H₂O₂(90 %) / RP-1</th><td>7.80</td><td><strong>1.285</strong></td><td>330</td><td><strong>4.16</strong></td><td><strong>0.28</strong></td><td><strong>1.19</strong></td><td>C</td></tr>
+              <tr><th>NTO / MMH</th><td>2.16</td><td>1.196</td><td>320</td><td>3.75</td><td>0.31</td><td>1.34</td><td>E</td></tr>
+              <tr><th>NTO / UDMH</th><td>2.10</td><td>1.141</td><td>318</td><td>3.56</td><td>0.33</td><td>1.42</td><td>E</td></tr>
+              <tr><th>LOX / HTPB (하이브리드)</th><td>2.30</td><td>1.068</td><td>310</td><td>3.25</td><td>0.36</td><td>1.58</td><td>C</td></tr>
+              <tr><th>N₂O / HTPB (하이브리드)</th><td>7.00</td><td>1.182</td><td>295</td><td>3.42</td><td>0.35</td><td>1.54</td><td>C</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-3. I<sub>sp</sub>는 진공·평형 문헌 어림값이다. V<sub>tank</sub>/m<sub>f</sub> = [e<sup>Δv/(g₀I<sub>sp</sub>)</sup> − 1]/ρ<sub>bulk</sub>. 등급은 A(안전)~E(맹독·발연발화)의 상대 지표로, D는 극저온·고압, C는 주의(고농도 H₂O₂·연료 잔사), B는 일반 탄화수소다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-6-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-4</span><h3 class="formula-card__title">로켓 조합의 1D 비교 — 부피당 임펄스와 Δv 탱크 부피 페널티</h3></div>
+          <p class="formula-card__where">ρ<sub>bulk</sub>·I<sub>sp</sub>·g₀ · 로켓 방정식 · 8종 비교</p>
+          <p class="formula-card__why">같은 Δv를 내는 데 필요한 추진제 질량은 I<sub>sp</sub>가 정하고, 그 질량을 담을 부피는 ρ<sub>bulk</sub>가 정한다. 두 효과를 함께 보려면 ‘부피당 임펄스’와 ‘Δv별 탱크 부피’를 같이 본다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">부피당 임펄스</span><span class="eq-body">ρ<sub>bulk</sub>·I<sub>sp</sub>·g₀   [kN·s/L]</span></div>
+            <div class="eq-line"><span class="eq-label">탱크 부피</span><span class="eq-body">V<sub>tank</sub>/m<sub>f</sub> = [e<sup>Δv/(g₀I<sub>sp</sub>)</sup> − 1] / ρ<sub>bulk</sub>   [L/kg]</span></div>
+            <div class="eq-line"><span class="eq-label">Δv 3 km/s · 질량비</span><span class="eq-body">LH₂ e<sup>0.672</sup> − 1 = 0.959 kg/kg · NTO/MMH e<sup>0.955</sup> − 1 = 1.601 kg/kg</span></div>
+            <div class="eq-line"><span class="eq-label">Δv 3 km/s · 부피</span><span class="eq-body">LH₂ 0.959/0.361 = <strong>2.65 L/kg</strong> · NTO/MMH 1.601/1.196 = <strong>1.34 L/kg</strong></span></div>
+            <div class="eq-line"><span class="eq-label">Δv 1 km/s</span><span class="eq-body">LH₂ <strong>0.70</strong> vs NTO/MMH <strong>0.31 L/kg</strong> (2.2배) · H₂O₂/RP-1 0.28</span></div>
+            <div class="eq-line"><span class="eq-label">부피당 임펄스 1등</span><span class="eq-body">H₂O₂/RP-1 <strong>4.16 kN·s/L</strong> · NTO/MMH 3.75 · LOX/LH₂ 1.61</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">ρ<sub>bulk</sub></td><td><span class="sym-term">연료+산화제 혼합물의 부피 밀도</span> <span class="sym-origin">(bulk propellant density)</span></td><td class="sym-unit-cell">kg/L</td></tr>
+            <tr><td class="sym-cell">I<sub>sp</sub></td><td><span class="sym-term">비추력</span> <span class="sym-origin">(specific impulse)</span></td><td class="sym-unit-cell">s</td></tr>
+            <tr><td class="sym-cell">g₀</td><td><span class="sym-term">표준 중력 가속도</span> <span class="sym-origin">(standard gravity)</span></td><td class="sym-unit-cell">9.80665 m/s²</td></tr>
+            <tr><td class="sym-cell">Δv, m<sub>f</sub></td><td><span class="sym-term">임무 속도 증분, 최종 질량</span> <span class="sym-origin">(velocity increment, final mass)</span></td><td class="sym-unit-cell">m/s · kg</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 구조·펌프·단열·가압 질량과 엔진 성능(실제 I<sub>sp</sub>는 이론보다 5~10 % 낮음)은 빠져 있다. 그래도 ‘질량이 아픈가, 부피가 아픈가’를 가르는 1차 선별로는 충분히 쓸모 있다.</p>
+        </section>
+
+        <h2 id="sec8">8. 그래서 무엇을 고를까 — 임무별 선택 지침</h2>
+        <p>27편 전체를 관통하는 결론은 <strong>“좋은 연료는 없다, 맞는 연료만 있다”</strong>다. 표 6-4는 앞의 모든 비교를 임무별로 정리한 것이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-4. 임무별 연료·추진제 선택 지침 — 27편 요약</caption>
+            <thead><tr><th>임무</th><th>1순위</th><th>대안</th><th>이유</th></tr></thead>
+            <tbody>
+              <tr><th>위성 자세제어 (RCS)</th><td>히드라진 단일 추진제</td><td>LMP-103S · AF-M315E</td><td>단순·펄스 모드·상온 저장. 그린 추진제로 부피당 임펄스 32~65 % ↑, 독성 ↓</td></tr>
+              <tr><th>상단·재점화 엔진</th><td>MMH / NTO (또는 MON-3)</td><td>NTO / UDMH</td><td>점화 계통 없이 재점화 무한 신뢰성, 상온 저장, ρ 1.2 kg/L</td></tr>
+              <tr><th>대형 발사체 1단</th><td>LOX / RP-1 또는 LOX / CH₄</td><td>LOX / LH₂</td><td>값·밀도·비추력 균형. 메탄은 코킹↓·ISRU 가능</td></tr>
+              <tr><th>궤도·탈출 (질량 극한)</th><td>LOX / LH₂</td><td>LOX / CH₄</td><td>I<sub>sp</sub> 455 s — 질량이 가장 아플 때</td></tr>
+              <tr><th>순항미사일 (부피 극한)</th><td>JP-10</td><td>RJ-4 · RJ-5</td><td>부피당 39.6~44.3 MJ/L, 어는점 낮음</td></tr>
+              <tr><th>극초음속 시험 비행체</th><td>JP-7</td><td>Norpar-12 (연구)</td><td>인화점 60 °C·열안정성, 흡열 냉각 1,533 kJ/kg</td></tr>
+              <tr><th>소형 소리 로켓·취미</th><td>N₂O / HTPB</td><td>LOX / 파라핀</td><td>자기 가압·안전·스로틀. 낮은 후퇴율은 파라핀으로 보완</td></tr>
+              <tr><th>유인 우주선</th><td>MMH / NTO (드래곤·오리온)</td><td>LOX / CH₄ (스타십)</td><td>재점화 신뢰성 vs 높은 비추력·재사용성</td></tr>
+              <tr><th>그린 위성 (신규)</th><td>AF-M315E (ASCENT)</td><td>LMP-103S · SHP-163</td><td>독성↓·ρ·Isp 391 — 추진기 재료·촉매 수명이 관건</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-4. 임무별 선택은 성능 하나가 아니라 ‘Δv·탱크 부피·보관 기간·취급 비용·재점화’의 줄다리기다. 같은 임무에서도 발사체·상단·자세제어가 서로 다른 추진제를 쓰는 이유가 여기 있다.</figcaption>
+        </figure>
+
+        <h2 id="sec9">9. 손계산 예제 2문항</h2>
+        <p>6장의 두 식(흡열 냉각과 부피당 에너지·탱크 부피)을 손으로 풀어 보자. <code>propellant_compare_1d.py</code>의 <code>ch06/ex1</code>·<code>ch06/ex2</code> 절로 확인할 수 있다.</p>
+        <div class="callout">
+          <strong>예제 1. 1 MW 열부하의 JP-7 냉각 — 현열만 vs 흡열 포함</strong>
+          JP-7을 30 °C에서 500 °C까지 데운다(cp 2.20 kJ/kg·K). (1) 현열 열침강은? (2) 여기에 화학 흡열 500 kJ/kg이 더해지면 총 열침강은? (3) 1 MW의 열을 걷어 내는 데 필요한 연료 유량은 각각? (4) 흡열 반응으로 연료가 몇 % 줄어드는가?
+        </div>
+        <p><strong>풀이.</strong> (1) 2.20 × 470 = <strong>1,033 kJ/kg</strong>. (2) 1,033 + 500 = <strong>1,533 kJ/kg</strong>(화학 흡열 32.6 %). (3) 현열만: 1,000 kJ/s ÷ 1,033 kJ/kg = <strong>0.968 kg/s</strong>; 흡열 포함: 1,000 ÷ 1,533 = <strong>0.652 kg/s</strong>. (4) 0.652/0.968 = 0.674 → <strong>32.6 % 적다</strong>.</p>
+        <div class="callout">
+          <strong>예제 2. JP-10 1,000 L와 Δv 1 km/s 탱크 부피</strong>
+          (1) JP-10(0.940 kg/L, 42.1 MJ/kg) 1,000 L와 Jet A-1(0.800 kg/L, 43.0 MJ/kg) 1,000 L의 총에너지는? (2) JP-10이 몇 % 많은가? (3) Δv 1 km/s를 낼 때 최종 질량 1 kg당 탱크 부피를 LOX/LH₂(I<sub>sp</sub> 455 s, ρ<sub>bulk</sub> 0.361 kg/L)와 NTO/MMH(320 s, 1.196 kg/L)로 각각 계산하라. (4) 몇 배 차이인가?
+        </div>
+        <p><strong>풀이.</strong> (1) JP-10: 940 kg × 42.1 = <strong>39.6 GJ</strong>; Jet A-1: 800 × 43.0 = <strong>34.4 GJ</strong>. (2) 39.6/34.4 = 1.150 → <strong>+15.0 %</strong>. (3) LH₂: [e<sup>1000/(9.807×455)</sup> − 1]/0.361 = 0.251/0.361 = <strong>0.70 L/kg</strong>; MMH: [e<sup>1000/(9.807×320)</sup> − 1]/1.196 = 0.376/1.196 = <strong>0.31 L/kg</strong>. (4) 0.696/0.314 = <strong>2.2배</strong> — 부피만 보면 하이퍼골릭이 훨씬 작다.</p>
+
+        <h2 id="sec10">10. 27편을 닫으며 — 처음 질문으로 돌아가서</h2>
+        <p>27편은 “연료와 추진제는 뭐가 다를까?”라는 질문에서 출발했다. 7편(프롤로그 + 6장)을 지나며 답은 이렇게 정리된다.</p>
+        <p><strong>연료(Fuel)</strong>는 타는 쪽, <strong>산화제(Oxidizer)</strong>는 산소를 주는 쪽, <strong>추진제(Propellant)</strong>는 둘을 합친 로켓의 일꾼이다. 성능은 세 잣대 — 질량당 발열량 LHV, 부피당 에너지 밀도, 비추력 I<sub>sp</sub>(또는 공기 kg당 열) — 로 재고, 취급 난이도(독성·극저온·고압·자연발화)가 그 옆에 늘 붙는다. <strong>기체</strong>(수소·메탄·에틸렌·아세틸렌·프로판)은 질량이 강하고 부피가 약하며, <strong>액체 탄화수소·항공유</strong>(가솔린·Jet A-1·JP-7·RP-1·SAF)는 균형, <strong>고체</strong>(흑색화약·더블베이스·APCP)는 단순함과 즉응성, <strong>하이퍼골릭</strong>(MMH·UDMH·N₂H₄ + NTO)은 재점화 신뢰성과 맹독, <strong>그린 추진제</strong>(LMP-103S·AF-M315E)는 독성↓·부피당 임펄스↑, <strong>하이브리드</strong>는 안전한 스로틀, <strong>극초음속 흡열 연료</strong>(JP-7·JP-10)는 열을 먹는 능력과 고밀도가 각자의 무기다.</p>
+        <p>27편 전체의 규모는 이렇다 — <strong>프롤로그 + 6장 · 도해 14장 · 실사 28장 · 표 21개 · 수식 카드 25개 · 손계산 14문항</strong>, 그리고 두 개의 계산 스크립트와 CSV(<code>fuels_overview.py</code> 314행·238행 CSV, <code>propellant_compare_1d.py</code> 429행·279행 CSV). 블로그는 이로써 <strong>총 218편</strong>(제2책 93편 · 제4권 72편)이 되었다.</p>
+        <p>다음 <strong>28편</strong>에서는 이 비교의 기준을 들고 새 주제로 넘어간다. 27편의 스크립트와 CSV는 앞으로 어떤 연료·추진제가 나와도 같은 잣대로 놓아 볼 수 있는 ‘기준 자’로 남는다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>propellant_compare_1d.py</code>를 실행해 <code>ch06/ex1/JP7_total_flow 0.652</code>와 <code>ch06/ex2/gain_pct 15.0</code>을 예제와 맞춰 본다. ② 표 6-2에서 수소의 Q<sub>air</sub>를 AFR 34.3 대신 34.0으로 바꿔 계산해 본다(3.53 MJ/kg 공기). ③ 효과 η를 0.25로 낮추면 수소의 이상 Δv가 몇 m/s인지 계산해 본다(1,323 m/s). ④ 표 6-3에서 Δv를 2 km/s로 바꿨을 때 LOX/LH₂와 NTO/MMH의 탱크 부피를 식 6-4로 각각 계산해 본다(1.57 vs 0.75 L/kg). ⑤ 그림 6-1(b)에서 ‘안전 등급 B이면서 부피당 에너지가 큰’ 연료를 찾아본다(JP-10).</div>
+
+        <h2 id="sec11">11. 다운로드</h2>
+        <p>6장(과 4~5장)의 표·예제·그림 6-2 수치는 모두 <code>propellant_compare_1d.py</code> 하나에서 나온다. <code>python3 propellant_compare_1d.py</code>로 콘솔 요약과 CSV를 다시 만들 수 있고, 그림 6-2는 같은 데이터로 matplotlib에서 그렸다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">propellant_compare_1d.py — 27편 2부 통합 1D 비교 계산기</span>
+            <span class="dl-card__d">ch06 절: 공기흡입 연료 8종(LHV·밀도·부피당·AFR·Q_air·이상 Δv·등급), 로켓 조합 8종(O/F·ρ_bulk·I<sub>sp</sub>·부피당 임펄스·Δv 탱크 부피·등급), 흡열 연료 6종의 열침강, 손계산 검산을 계산한다.</span>
+            <span class="dl-card__meta">propellant_compare_1d.py · 28,032 B · 429행<br>sha256 12885ca7…5fdd</span>
+            <a class="dl-btn" href="assets/downloads/propellant_compare_1d.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 279행 × 5열</span>
+            <span class="dl-card__t">propellant_compare_1d.csv — 4~6장 표·예제·그림 6-2 수치</span>
+            <span class="dl-card__d">section · name · value · unit · note. 예: ch06/air/JP10/vol_LHV 39.57 MJ/L, ch06/air/H2/Q_air 3.499 MJ/kg 공기, ch06/rocket/LOX_LH2/Vtank_dv3 2.655 L/kg, ch06/rocket/H2O2_RP1/vol_impulse 4.16 kN·s/L.</span>
+            <span class="dl-card__meta">propellant_compare_1d.csv · 18,405 B · 279행<br>sha256 224357dd…d83f</span>
+            <a class="dl-btn" href="assets/downloads/propellant_compare_1d.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://liqpropellantsfuelspetrobase.emilspec.com/MIL-DTL-38219/page5.html" rel="noopener">MIL-DTL-38219 — JP-7 규격</a> · <a href="https://www.energy.gov/eere/fuelcells/hydrogen-storage" rel="noopener">U.S. DOE — Hydrogen Storage</a> · <a href="https://commons.wikimedia.org/wiki/File:Lockheed_SR-71_Blackbird.jpg" rel="noopener">USAF / Judson Brohmer — Lockheed SR-71 Blackbird (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:X-51A_before_its_5.1_Mach_flight.jpg" rel="noopener">U.S. Air Force / Bobbi Zapka — X-51A before its 5.1 Mach flight (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:X-51A_Waverider_on_B-52_2009.jpg" rel="noopener">U.S. Air Force / Chad Bellay — X-51A Waverider on B-52 (Wikimedia Commons)</a> · <a href="sup2-ch11.html">4편 11장. X-51A JP-7 1D 해석</a> · <a href="p21-ch02.html">21편 2장(초안). 등유 vs LCH₄ 연료 전략</a> · <a href="p27-ch02.html">27편 2장. 액체 탄화수소와 항공유</a> · <a href="p27-prologue.html">27편 프롤로그</a> · <a href="p27-ch05.html">27편 5장. 극저온 산화제·단일·하이브리드·그린</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p27-ch05.html">
+          <span class="k">이전 글</span>
+          <span class="t">27편 5장. 극저온 산화제 · 단일 · 하이브리드 · 그린 추진제</span>
+        </a>
+        <a class="next" href="p5-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">12편 프롤로그. 사건과 사람이 하늘을 밀어 올렸다 — 12편을 여는 이야기</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#p25-outline">25편 목차</a> · <a href="index.html#p26-outline">26편 목차</a> · <a href="index.html#p27-outline">27편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224t"></script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>27편 4장. 하이퍼골릭(Hypergolic) 추진제 — 닿기만 해도 불이 붙는 위험한 마법 — 바람과 불의 공학</title>
+<meta name="description" content="27편 4장 — 하이퍼골릭 추진제: 히드라진(N2H4)·MMH·UDMH·에어로진-50 + NTO(N2O4)·MON-3·IRFNA, 액상 반응 10~40 µs·점화 지연 1~3 ms(MMH/NTO 1.45±0.60 ms·2 kN 추진기 3.1 ms), O/F 2.16·혼합 밀도 1.196 kg/L, 100 kg 83.6 L vs LOX/RP-1 97.7 L, 1 L N2O4 → 767 L(완전 해리)·454 L(평형 α 0.184) NO2, 미연소 풀 ṁ·τ 36 g, LM·셔틀 OMS·프로톤·롱마치, SCAPE·아폴로-소유즈·타이탄 II, 손계산 2문항. 도해 2·실사 5·표 3·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p27-ch04.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="27편 4장. 하이퍼골릭(Hypergolic) 추진제 — 닿기만 해도 불이 붙는 위험한 마법">
+<meta property="og:description" content="닿으면 타는 두 액체 MMH·UDMH·N2H4 + NTO, 점화 지연 1~3 ms·재점화 무한 신뢰성, 혼합 밀도 1.196 kg/L, 1 L N2O4 → 454 L 갈색 NO2, 36 g 미연소 풀, SCAPE 방호복·아폴로-소유즈·타이탄 II, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p27-ch04.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p27-ch04-fig1-hypergolic-mechanism.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="27편 · 연료와 추진제 총람 — 기체 · 액체 · 고체 · 하이퍼골릭 · 극초음속 연료">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "27편 4장. 하이퍼골릭(Hypergolic) 추진제 — 닿기만 해도 불이 붙는 위험한 마법",
+  "description": "닿으면 타는 두 액체 MMH·UDMH·N2H4 + NTO, 점화 지연 1~3 ms·재점화 무한 신뢰성, 혼합 밀도 1.196 kg/L, 1 L N2O4 → 454 L 갈색 NO2, 36 g 미연소 풀, SCAPE 방호복·아폴로-소유즈·타이탄 II, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p27-ch04.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p27-ch04.html",
+  "image": "https://sangwookjin.github.io/assets/img/p27-ch04-fig1-hypergolic-mechanism.png",
+  "articleSection": "27편 · 연료와 추진제 총람 — 기체 · 액체 · 고체 · 하이퍼골릭 · 극초음속 연료",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p27-outline">27편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <p class="eyebrow">27편 · 연료와 추진제 총람 — 기체 · 액체 · 고체 · 하이퍼골릭 · 극초음속 연료 · 4장</p>
+        <span class="chip">27편 · 4장</span>
+        <h1>하이퍼골릭(Hypergolic) 추진제 — <span style="white-space:nowrap">닿기만 해도 불이 붙는</span> <span style="white-space:nowrap">위험한 마법</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 32분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">스파크도, 예열 플러그도 없다. 두 액체가 <strong>인젝터에서 닿는 순간</strong> 저절로 타오른다 — 이것이 <strong>하이퍼골릭(hypergolic)</strong>이다. 히드라진 계열 연료(MMH·UDMH·N₂H₄)와 사산화이질소(NTO, N₂O₄)가 만나면 <strong>1~3 ms</strong> 만에 불이 붙고, 밸브만 열면 몇 번이고 다시 탄다. 아폴로 달 착륙선(LM)도, 셔틀의 궤도기동 엔진(OMS)도, 프로톤과 롱마치도 이 방식으로 우주까지 갔다. 그러나 그 대가로 <strong>맹독·발암·부식</strong>과 갈색 연기의 재난을 안게 된다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 점화기가 없는 로켓 — ‘닿으면 탄다’는 뜻</h2>
+        <p>대부분의 로켓은 연료와 산화제가 만나는 것만으로는 불이 붙지 않는다. 등유와 액체 산소(LOX)는 조용히 섞일 뿐이고, 점화를 하려면 스파크·화학 점화제(TEA-TEB)·예열 플러그 같은 장치가 따로 필요하다. 수소(LOX/LH₂)나 메탄(LOX/CH₄)도 마찬가지다.</p>
+        <p><strong>하이퍼골릭</strong>은 다르다. 연료와 산화제가 <strong>접촉하는 순간 스스로 점화</strong>된다. 두 액체가 서로에게 반응하는 산화환원 반응이 활성화 에너지를 스스로 내고, 그 열이 곧바로 다음 반응을 깨우는 연쇄로 이어지기 때문이다. 그래서 점화 계통이 아예 없다. 밸브를 닫았다 다시 열면 또 탄다 — <strong>재점화 횟수에 한계가 없다.</strong></p>
+        <p>이름은 비슷하지만 <strong>자연발화(pyrophoric)</strong>와는 다르다. TEA-TEB(트라이에틸알루미늄·트라이에틸붕소)는 공기 중의 산소와도 타는 물질로, 팰컨 9이나 새턴 F-1의 <em>점화 보조제</em>다. 하이퍼골릭은 <em>연료와 산화제 두 액체가 서로 만나야</em> 탄다. 그리고 단일 추진제(히드라진)는 산화제 없이 촉매 위에서 스스로 분해된다 — 5장에서 다룬다.</p>
+
+        <h2 id="sec2">2. 연료 가족 — 히드라진에서 에어로진-50까지</h2>
+        <p>하이퍼골릭 연료의 뿌리는 <strong>히드라진(N₂H₄)</strong>이다. 질소 두 개가 손을 잡은 분자로, 액체 밀도가 1.0 kg/L를 넘고 끓는점이 113.5 °C로 높다. 다만 <strong>어는점이 +2 °C</strong>라 조금만 추워도 얼고, <strong>발암성·맹독성</strong>이 강하다. 그래서 히드라진의 수소 하나를 메틸기로 바꾼 <strong>MMH(모노메틸히드라진, CH₃NHNH₂)</strong>와 두 개 바꾼 <strong>UDMH(비대칭 디메틸히드라진, (CH₃)₂NNH₂)</strong>가 개발됐다. MMH는 어는점 −52 °C, UDMH는 −57 °C로 추위에 강하고 점화도 잘 된다.</p>
+        <p>두 장점을 섞은 것이 <strong>에어로진-50(Aerozine-50)</strong> — 히드라진과 UDMH를 질량비 50:50으로 섞은 것이다. 아폴로 달 착륙선(LM)과 타이탄 II(ICBM, 대륙간탄도미사일)가 이 연료를 썼다. 히드라진의 높은 성능과 UDMH의 추위·안정성을 동시에 노린 절충이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 하이퍼골릭 연료 네 가족 — 분자식 · 물성 · 발열량 · 대표 용도 (<code>ch04</code>)</caption>
+            <thead><tr><th>연료</th><th>분자식</th><th>밀도<br>[kg/L]</th><th>끓는점<br>[°C]</th><th>어는점<br>[°C]</th><th>LHV<br>[MJ/kg]</th><th>특징 · 대표 용도</th></tr></thead>
+            <tbody>
+              <tr><th>히드라진 N₂H₄</th><td>N₂H₄</td><td><strong>1.004</strong></td><td>113.5</td><td>+2.0</td><td>19.4</td><td>발암·맹독, 단일 추진제로도 사용(5장), 우주발사체 상단</td></tr>
+              <tr><th>MMH</th><td>CH₃NHNH₂</td><td>0.874</td><td>87.5</td><td>−52.4</td><td>28.3</td><td>점화 지연 가장 짧음(1~3 ms), 셔틀 OMS·RCS, 드래곤, 오리온</td></tr>
+              <tr><th>UDMH</th><td>(CH₃)₂NNH₂</td><td>0.793</td><td>63.1</td><td>−57.2</td><td>32.9</td><td>어는점 낮음·값쌈, 프로톤-M(RD-253/275), 롱마치 2F~4</td></tr>
+              <tr><th>에어로진-50</th><td>N₂H₄ + UDMH (50:50)</td><td>0.900</td><td>—</td><td>−7 안팎</td><td>26.1</td><td>아폴로 LM(하강·상승 엔진), 타이탄 II</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. 밀도·끓는점·어는점은 대표 문헌값이고 LHV(질량당 발열량)는 연료만의 값이다. 연료의 LHV만 보면 UDMH가 32.9 MJ/kg으로 가장 높지만, 산화제 질량을 함께 넣으면 조합의 성능은 I<sub>sp</sub>와 혼합 밀도로 비교해야 한다(식 4-4).</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 산화제 가족 — 사산화이질소(NTO)와 그 친척들</h2>
+        <p>산화제의 주인공은 <strong>사산화이질소(N₂O₄, nitrogen tetroxide)</strong>다. 흔히 <strong>NTO</strong>라고 줄여 부른다. 상온에서 무색~엷은 노란 액체이며, 밀도가 <strong>1.443 kg/L</strong>로 무겁다. 끓는점이 21.15 °C라 여름철에는 조금만 따뜻해도 끓고, 어는점은 −11.2 °C라 겨울에는 얼 수 있다 — <strong>액체로 둘 수 있는 온도 창이 좁다.</strong></p>
+        <p>더 중요한 것은 <strong>N₂O₄가 상온에서 이산화질소(NO₂)와 평형을 이룬다</strong>는 점이다. N₂O₄(무색) ⇌ 2 NO₂(갈색). 그래서 NTO 증기가 새어 나오면 <strong>적갈색~주황색 연기</strong>가 된다. 프로톤이나 롱마치가 이륙할 때 보이는 주황색 구름, 그리고 사고 때 피어오르는 갈색 연기의 정체가 바로 이것이다(식 4-3).</p>
+        <p>NTO에 산화질소(NO)를 3 wt% 넣은 <strong>MON-3</strong>은 어는점을 조금 낮추고 성질을 안정시킨 혼합 산화제로, 오리온 유럽 서비스 모듈(ESM)이 MMH와 함께 쓴다. <strong>적발연질산(RFNA/IRFNA)</strong>은 질산(HNO₃)에 NO₂를 녹인 붉은 액체로, HF(불화수소)를 조금 넣어 부식을 억제한 것이 IRFNA(inhibited RFNA)다. 구형 전술 미사일에 널리 쓰였다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-2. 하이퍼골릭 산화제 가족 — NTO·MON-3·IRFNA</caption>
+            <thead><tr><th>산화제</th><th>조성</th><th>밀도<br>[kg/L]</th><th>끓는점 / 어는점<br>[°C]</th><th>특징 · 대표 용도</th></tr></thead>
+            <tbody>
+              <tr><th>NTO (N₂O₄)</th><td>N₂O₄ 100 %</td><td><strong>1.443</strong></td><td>21.15 / −11.2</td><td>상온 저장, 갈색 NO₂ 증기, 맹독·부식. 셔틀·드래곤·프로톤·롱마치</td></tr>
+              <tr><th>MON-3</th><td>N₂O₄ + NO 3 wt%</td><td>1.446</td><td>20 안팎 / −11 안팎</td><td>NTO의 어는점·점도를 다듬은 혼합 산화제, 오리온 ESM(MMH/MON-3)</td></tr>
+              <tr><th>RFNA</th><td>HNO₃ + NO₂ (~20 %)</td><td>~1.59</td><td>~86 / −42</td><td>붉은 발연질산, 강한 부식·산화. 초기 로켓·전술 미사일</td></tr>
+              <tr><th>IRFNA</th><td>HNO₃ + NO₂ + HF(부식 억제)</td><td>~1.6</td><td>~86 / −40</td><td>구형 전술 미사일(MMH/IRFNA 점화 지연 2.5~10.5 ms)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-2. NTO는 ‘액체로 두기에는 좁은 온도 창’(어는점 −11.2 °C, 끓는점 21.15 °C)이 특징이다. 그래서 탱크 가압·온도 조절이 필수이고, 누출되면 NO₂ 갈색 기체가 된다. IRFNA의 HF는 금속 부식을 막는 대신 취급을 더 까다롭게 한다.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 왜 닿기만 해도 타는가 — 액상 반응에서 기상 점화까지</h2>
+        <p>히드라진 계열과 NTO가 만나면 <strong>곧바로</strong> 타는 것은 아니다. 실제로는 네 단계를 거친다. ① 두 액체가 분사되어 <strong>닿고</strong>(t = 0), ② <strong>액상 반응</strong>이 시작되며(MMH/NTO는 10~40 µs), ③ 그 열로 액체가 증발하고 증기·미세 방울이 섞이며 <strong>기상 점화</strong>가 일어나고(1~3 ms), ④ 화염이 인젝터 앞에 붙어 <strong>스스로 유지</strong>된다.</p>
+        <p>액상 반응의 핵심은 <strong>NO₂가 히드라진의 N–H 결합에서 수소를 빼앗는 것</strong>이다. 그 결과 N₂H₃· 같은 라디칼과 열이 생기고, 이 열이 다시 증발과 라디칼 연쇄를 키운다. 점화에 필요한 에너지를 <strong>두 액체의 첫 화학 반응이 스스로 공급</strong>하는 셈이다. 그래서 외부 스파크가 필요 없다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p27-ch04-fig1-hypergolic-mechanism.png" width="1600" height="1000" loading="lazy" decoding="async" alt="하이퍼골릭 반응 메커니즘 4단계 도해. 왼쪽부터 ① 액체 접촉(히드라진 방울과 N2O4 방울, t=0), ② 액상 반응(10~40 마이크로초, NO2가 히드라진의 수소를 빼앗아 N2H3 라디칼과 HNO2를 만든다), ③ 증발·혼합·기상 점화(1~3 ms, 증기와 라디칼 연쇄로 첫 불꽃), ④ 화염 고정(연소 온도 3,100~3,300 K, 생성물 N2와 H2O). 아래에 2 N2H4 + N2O4 → 3 N2 + 4 H2O와 CH3NHNH2 + 1.25 N2O4 → CO2 + 3 H2O + 2.25 N2 반응식이 있다.">
+          <figcaption>그림 4-1. 하이퍼골릭의 네 단계 — 액체 접촉 → 액상 반응(수십 µs) → 증발·혼합·기상 점화(1~3 ms) → 화염 고정. 점화 지연은 시험법에 따라 다르다(액적 낙하 시험 MMH/NTO 1.45 ± 0.60 ms, 2 kN 추진기 압력 상승까지 3.1 ms 실측).</figcaption>
+        </figure>
+
+        <p>그래서 ‘하이퍼골릭’의 실체는 마법이 아니라 <strong>빠른 액상 산화환원 반응 + 라디칼 연쇄</strong>다. 다만 그 속도가 너무 빨라서, 아무것도 없는 듯한 두 액체가 닿자마자 불길을 뿜는 것이다.</p>
+
+        <section class="formula-card" id="eq-4-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-1</span><h3 class="formula-card__title">점화 지연 동안 인젝터에 고이는 미연소 풀 — m<sub>pool</sub> = ṁ·t<sub>id</sub></h3></div>
+          <p class="formula-card__where">점화 지연 · 하드 스타트 · 시동 유량 설계</p>
+          <p class="formula-card__why">점화 지연 t<sub>id</sub>는 ‘두 액체가 닿은 순간’부터 ‘첫 불꽃(압력 상승)’까지의 시간이다. 그동안 인젝터는 계속 추진제를 뿌리므로, 지연 시간 × 질량 유량만큼의 추진제가 연소실에 쌓인다. 이것이 한꺼번에 타면 압력이 확 튀는 ‘하드 스타트(hard start)’가 된다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">미연소 풀</span><span class="eq-body">m<sub>pool</sub> = ṁ · t<sub>id</sub></span></div>
+            <div class="eq-line"><span class="eq-label">예: 12 kg/s · 3 ms</span><span class="eq-body">12 × 0.003 = <strong>0.036 kg = 36 g</strong></span></div>
+            <div class="eq-line"><span class="eq-label">10 ms라면</span><span class="eq-body">12 × 0.010 = <strong>120 g</strong> (3.3배)</span></div>
+            <div class="eq-line"><span class="eq-label">대형 엔진 50 kg/s · 3 ms</span><span class="eq-body">50 × 0.003 = <strong>150 g</strong></span></div>
+            <div class="eq-line"><span class="eq-label">시동 설계</span><span class="eq-body">첫 수십 ms는 유량을 낮춰(10~20 %) 점화 확인 후 주 유량으로</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">m<sub>pool</sub></td><td><span class="sym-term">점화 지연 동안 쌓이는 미연소 추진제 질량</span> <span class="sym-origin">(propellant accumulated during ignition delay)</span></td><td class="sym-unit-cell">kg</td></tr>
+            <tr><td class="sym-cell">ṁ</td><td><span class="sym-term">질량 유량(연료+산화제 합)</span> <span class="sym-origin">(mass flow rate)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">t<sub>id</sub></td><td><span class="sym-term">점화 지연 시간</span> <span class="sym-origin">(ignition delay time, IDT)</span><br><span class="sym-desc">MMH/NTO 실무 1~3 ms, 액상 유도 10~40 µs</span></td><td class="sym-unit-cell">s (또는 ms)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 36 g은 ‘추진제 전체’가 아니라 인젝터 근처에 고이는 몫이다. 그래도 연소실 부피가 작은 소형 추진기에서는 이 양이 압력 스파이크를 만들 수 있다. 실제 점화 지연은 점화 에너지·분사기 형상·압력·온도에 따라 달라지므로, 설계에는 실측값을 쓴다.</p>
+        </section>
+
+        <h2 id="sec5">5. 인젝터 — 두 줄기가 부딪히는 곳에서 불이 시작된다</h2>
+        <p>하이퍼골릭 추진기는 점화 장치가 없으니, <strong>인젝터(injector)가 곧 점화기</strong>다. 가장 단순하고 널리 쓰이는 방식은 <strong>충돌형(impinging) 인젝터</strong> — 연료 줄기와 산화제 줄기를 일정 각도로 마주 보게 뿌려 <strong>한 점에서 부딪히게</strong> 하는 것이다. 충돌점에서 액체가 잘게 부서지고(미립화), 그 자리에서 액상 반응이 시작된다.</p>
+        <p>인젝터 설계의 목표는 두 가지다. 첫째, <strong>점화 지연을 짧고 일정하게</strong> 유지하는 것. 둘째, <strong>점화 지연 동안 고이는 양과 그 분포를 작게</strong> 하는 것. 그래서 시동 시에는 유량을 낮춰 천천히 올리고, 연료·산화제의 분사 순서(어느 쪽을 먼저 여는가)와 압력비를 맞춘다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p27-ch04-fig2-injector-delay.png" width="1600" height="1000" loading="lazy" decoding="async" alt="충돌형 인젝터 단면과 대표 조합의 점화 지연 비교 도해. 왼쪽 (a)는 연료 매니폴드에서 내려오는 MMH 줄기와 산화제 매니폴드에서 올라오는 NTO 줄기가 인젝터 판의 구멍을 지나 충돌점에서 만나 미립화되고, 확산 화염이 오른쪽 노즐로 나가는 모습이다. 충돌점에서 액상 반응 10~40 마이크로초, 미립화·증발을 거쳐 기상 점화 1~3 ms가 표시되어 있다. 오른쪽 (b)는 TEA-TEB/LOX는 마이크로초급, MMH/NTO는 1.45(1~3) ms, N2H4/NTO는 약 2.5 ms, 에어로진-50/NTO는 수 ms, UDMH/NTO는 수 ms, MMH/IRFNA는 2.5~10.5 ms의 점화 지연을 로그 눈금 막대로 비교한 것이다.">
+          <figcaption>그림 4-2. (a) 충돌형 인젝터 단면 — 연료(MMH)와 산화제(NTO) 두 줄기가 충돌점에서 만나 액상 반응(10~40 µs)을 시작하고, 미립화·증발을 거쳐 기상 점화(1~3 ms)로 이어진다. (b) 대표 조합의 점화 지연(로그 눈금)과 이론 진공 I<sub>sp</sub>·혼합 밀도·취급 등급. TEA-TEB은 공기 중 산소와도 타는 점화 보조이며 하이퍼골릭이 아니다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-4-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-2</span><h3 class="formula-card__title">혼합물 밀도 ρ<sub>bulk</sub> — 두 액체를 넣은 탱크가 얼마나 작아지나</h3></div>
+          <p class="formula-card__where">O/F · 혼합 밀도 · 100 kg당 부피</p>
+          <p class="formula-card__why">연료 1 kg에 산화제를 O/F kg 넣으므로 혼합물의 질량은 1 + O/F, 부피는 1/ρ<sub>f</sub> + (O/F)/ρ<sub>o</sub>다. 두 액체가 모두 상온 액체이고 NTO가 무거워서, 하이퍼골릭 혼합물은 극저온 추진제보다 훨씬 작은 탱크에 들어간다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">혼합 밀도</span><span class="eq-body">ρ<sub>bulk</sub> = (1 + O/F) / (1/ρ<sub>f</sub> + O/F / ρ<sub>o</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">MMH / NTO (O/F 2.16)</span><span class="eq-body">(3.16) / (1/0.874 + 2.16/1.443) = <strong>1.196 kg/L</strong></span></div>
+            <div class="eq-line"><span class="eq-label">100 kg당 부피</span><span class="eq-body">100 / 1.196 = <strong>83.6 L</strong></span></div>
+            <div class="eq-line"><span class="eq-label">비교: LOX / RP-1 (2.56)</span><span class="eq-body">ρ<sub>bulk</sub> 1.024 kg/L → <strong>97.7 L</strong> (하이퍼골릭이 14 % 작다)</span></div>
+            <div class="eq-line"><span class="eq-label">UDMH / NTO (2.10)</span><span class="eq-body">ρ<sub>bulk</sub> 1.141 kg/L · 에어로진-50/NTO(2.00) 1.201 kg/L</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">O/F</td><td><span class="sym-term">산화제 대 연료 질량비</span> <span class="sym-origin">(oxidizer-to-fuel mass ratio)</span><br><span class="sym-desc">MMH/NTO 운용 2.16 (화학양론 2.50)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">ρ<sub>f</sub>, ρ<sub>o</sub></td><td><span class="sym-term">연료·산화제의 액체 밀도</span> <span class="sym-origin">(fuel / oxidizer density)</span></td><td class="sym-unit-cell">kg/L</td></tr>
+            <tr><td class="sym-cell">ρ<sub>bulk</sub></td><td><span class="sym-term">혼합물(연료+산화제)의 부피 밀도</span> <span class="sym-origin">(bulk propellant density)</span></td><td class="sym-unit-cell">kg/L</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 운용 O/F는 화학양론보다 연료 과잉(MMH/NTO 2.16 vs 2.50)인데, 연소 온도를 낮춰 노즐·챔버 부담을 줄이기 위해서다. 그만큼 I<sub>sp</sub>는 조금 양보한다.</p>
+        </section>
+
+        <h2 id="sec6">6. 재점화의 신뢰성 — 하이퍼골릭이 60년을 살아남은 이유</h2>
+        <p>하이퍼골릭의 가장 큰 미덕은 <strong>점화 계통이 없다</strong>는 것이다. 점화 플러그·점화 약제·스파크 발생기가 없으니 고장 날 점화 부품도 없다. 밸브를 열면 타고, 닫으면 꺼지고, 다시 열면 또 탄다. 그래서 <strong>자세제어(RCS)</strong>와 <strong>궤도기동(OMS)</strong>, <strong>상단 엔진</strong>처럼 ‘한 번도 아니고 여러 번, 오랜 시간 뒤에도’ 점화해야 하는 곳에 오랫동안 쓰였다.</p>
+        <p>예를 들어 <strong>셔틀 OMS(궤도기동 시스템)</strong>는 MMH/NTO를 쓰는 AJ10-190 엔진으로, 설계상 1,000회 시동과 15시간 분사를 견디게 만들어졌고 I<sub>sp</sub>는 313 s다. <strong>아폴로 서비스 모듈의 SPS</strong>는 궤도 주입·중간 수정·귀환을 위해 여러 번 점화했다. <strong>크루 드래곤</strong>은 NTO/MMH를 쓰는 3D 프린팅 SuperDraco 엔진 8기를 비상 탈출용으로 달았고, <strong>오리온 ESM</strong>은 MMH/MON-3를 쓴다.</p>
+        <p>대형 발사체 쪽에서는 <strong>프로톤-M</strong>(UDMH/NTO, RD-253·RD-275 계열)과 <strong>롱마치 2F·3B·4</strong>(UDMH/NTO)가 하이퍼골릭이다. 유인 발사체인 롱마치 2F는 2003년 선저우 5호로 중국 최초의 유인 우주비행을 실어 올렸고, 2021년 선저우 13호까지 이 방식으로 쏘아 올렸다. <strong>타이탄 II</strong>는 에어로진-50/NTO로 사일로 안에서 바로 점화하는 ICBM이었다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-3. 대표 하이퍼골릭 조합 — O/F · 혼합 밀도 · 이론 I<sub>sp</sub> · 점화 지연 · 운용 사례 (<code>ch04</code>·<code>ch06</code>)</caption>
+            <thead><tr><th>조합</th><th>O/F</th><th>ρ<sub>bulk</sub><br>[kg/L]</th><th>이론 I<sub>sp</sub><br>[s, 진공]</th><th>점화 지연<br>[ms]</th><th>대표 운용</th></tr></thead>
+            <tbody>
+              <tr><th>MMH / NTO</th><td>2.16</td><td>1.196</td><td>320</td><td><strong>1.45</strong> (1~3)</td><td>셔틀 OMS·RCS, 크루 드래곤, 오리온(MMH/MON-3)</td></tr>
+              <tr><th>N₂H₄ / NTO</th><td>1.30</td><td>1.212</td><td>325</td><td>~2.5</td><td>시험·우주발사체 상단</td></tr>
+              <tr><th>에어로진-50 / NTO</th><td>2.00</td><td>1.201</td><td>318</td><td>수 ms</td><td>아폴로 LM 하강·상승 엔진, 타이탄 II</td></tr>
+              <tr><th>UDMH / NTO</th><td>2.10</td><td>1.141</td><td>318</td><td>수 ms</td><td>프로톤-M, 롱마치 2F·3B·4</td></tr>
+              <tr><th>MMH / IRFNA</th><td>2.70</td><td>~1.5</td><td>300</td><td>2.5~10.5</td><td>구형 전술 미사일</td></tr>
+              <tr><th>TEA-TEB / LOX (참고)</th><td>—</td><td>—</td><td>—</td><td>µs급</td><td>점화 보조 — 팰컨 9, 새턴 F-1 (하이퍼골릭 아님)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-3. I<sub>sp</sub>는 진공·평형 문헌 어림값이다(실제 추진기는 노즐·혼합 손실로 5~10 % 낮다). ρ<sub>bulk</sub>는 표 4-1·4-2의 밀도와 운용 O/F로 계산했다(<code>propellant_compare_1d.py</code> <code>ch04/mix</code> 절). 점화 지연은 액적 낙하 시험·충돌 제트·추진기 시험에서 다르게 측정된다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-4-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-3</span><h3 class="formula-card__title">N₂O₄ ⇌ 2 NO₂ — 액체 1 L가 만드는 갈색 기체</h3></div>
+          <p class="formula-card__where">몰수 · 완전 해리 · 평형 해리도 · 1 L → 몇 L</p>
+          <p class="formula-card__why">액체 N₂O₄ 1 L(1.443 kg, 15.68 mol)가 모두 기화하고 절반 이상이 NO₂로 쪼개지면 부피가 수백 배로 커진다. 298 K·1 atm에서 완전 해리(α = 1)하면 767 L, 실제 평형 해리도(α ≈ 0.18)면 454 L다. 두 값 모두 ‘1 L가 450~770 L의 갈색 기체가 된다’는 사실을 보여 준다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">해리 평형</span><span class="eq-body">N₂O₄(g) ⇌ 2 NO₂(g) · K<sub>p</sub>(298 K) ≈ 0.14 atm</span></div>
+            <div class="eq-line"><span class="eq-label">몰수</span><span class="eq-body">n₀ = ρ/M = 1.443 kg/L ÷ 0.09201 kg/mol = <strong>15.68 mol/L</strong></span></div>
+            <div class="eq-line"><span class="eq-label">완전 해리 α = 1</span><span class="eq-body">V = 2n₀RT/P = 2×15.68×24.47 = <strong>767 L</strong></span></div>
+            <div class="eq-line"><span class="eq-label">평형 해리도</span><span class="eq-body">α = √[K<sub>p</sub>/(4P+K<sub>p</sub>)] = <strong>0.184</strong> (298 K, 1 atm)</span></div>
+            <div class="eq-line"><span class="eq-label">평형 부피</span><span class="eq-body">V = n₀(1+α)RT/P = 15.68×1.184×24.47 = <strong>454 L</strong></span></div>
+            <div class="eq-line"><span class="eq-label">400 K에서는</span><span class="eq-body">완전 해리 기준 <strong>1,030 L</strong> — 따뜻할수록 더 진한 갈색</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">n₀</td><td><span class="sym-term">액체 1 L에 든 N₂O₄의 몰수</span> <span class="sym-origin">(moles of N₂O₄ per litre)</span></td><td class="sym-unit-cell">mol/L</td></tr>
+            <tr><td class="sym-cell">α</td><td><span class="sym-term">해리도 — N₂O₄가 NO₂로 쪼개진 비율</span> <span class="sym-origin">(degree of dissociation)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">K<sub>p</sub></td><td><span class="sym-term">해리 평형 상수(압력 기준)</span> <span class="sym-origin">(equilibrium constant)</span><br><span class="sym-desc">298 K에서 약 0.14 atm</span></td><td class="sym-unit-cell">atm</td></tr>
+            <tr><td class="sym-cell">R, T, P</td><td><span class="sym-term">보편 기체 상수, 절대 온도, 압력</span> <span class="sym-origin">(gas constant, temperature, pressure)</span></td><td class="sym-unit-cell">J/(mol·K) · K · Pa</td></tr>
+            <tr><td class="sym-cell">V</td><td><span class="sym-term">기체 부피</span> <span class="sym-origin">(gas volume)</span></td><td class="sym-unit-cell">L</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> N₂O₄는 온도가 오르면 색이 진해진다(그림 4-4). 해리는 흡열 반응이라 따뜻할수록 더 많이 쪼개지고, 갈색 NO₂가 늘어난다. 누출 직후에는 무색 액체였다가 순식간에 갈색 구름이 되는 이유다.</p>
+        </section>
+
+        <h2 id="sec7">7. 주황색 연기의 정체 — NTO 누출과 ‘보이지 않는 불꽃’</h2>
+        <p>프로톤이나 롱마치가 이륙할 때 발사대 아래로 피어오르는 <strong>주황색~적갈색 구름</strong>은 NTO 증기다. 완전 연소한 배기가스는 대부분 질소·물·이산화탄소지만, 이륙 직후의 불완전 연소와 발사대 냉각수에 씻기지 못한 NTO가 NO₂로 바뀌어 색을 띤다. 사고로 추진제가 쏟아지면 그 양은 더 커진다 — 2013년 7월 프로톤-M이 이륙 17초 만에 추락했을 때 발사장 위에 남은 주황색 구름이 바로 NTO였다.</p>
+        <p>하이퍼골릭은 <strong>자진 분해와 충격 위험</strong>도 있다. 히드라진 증기는 뜨거운 표면이나 촉매에서 산화제 없이도 분해(3 N₂H₄ → 4 NH₃ + N₂, 약 3.5 MJ/kg)하며 열을 내고, 밀폐된 공간에서 증기가 쌓이면 폭발할 수 있다. NTO는 기름·유기물·먼지와 닿는 순간 발화하고, 연료와 산화제가 섞인 잔류물은 <strong>충격·단열 압축에 민감</strong>할 수 있다. 그래서 취급 규정은 정전기 방지·충격 금지·산화제와 유기물의 완전 분리로 가득하다.</p>
+        <p>또 하나의 함정은 <strong>불꽃이 잘 안 보인다</strong>는 것이다. 히드라진 계열의 화염은 옅은 청백색~투명에 가까워 낮에 밝은 곳에서는 눈에 띄지 않는다. 그래서 하이퍼골릭 시험장에는 자외선·적외선 화염 감지기와 음향 감지기를 함께 둔다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p27-ch04-photo2-proton-smoke.jpg" width="1000" height="1456" loading="lazy" decoding="async" alt="2000년 7월 12일 바이코누르에서 발사되는 프로톤-K 로켓. 발사대 아래로 짙은 주황색과 적갈색 연기 구름이 크게 피어오르고 있다.">
+          <figcaption>그림 4-3. <strong>프로톤-K의 이륙</strong>(2000년 7월 12일, 즈베즈다 모듈, 바이코누르). 프로톤은 UDMH/NTO를 쓰며, 발사대 아래 편 주황~적갈색 구름은 미연소 NTO에서 나온 NO₂다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:Proton_Zvezda.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p27-ch04-photo3-no2-ampoules.jpg" width="1200" height="952" loading="lazy" decoding="async" alt="순도 99.9 %의 NO2/N2O4를 밀봉한 유리 앰플 다섯 개를 왼쪽부터 −196 °C, 0 °C, 23 °C, 35 °C, 50 °C에서 찍은 사진. 왼쪽은 무색에 가깝고 오른쪽으로 갈수록 진한 적갈색이 된다.">
+          <figcaption>그림 4-4. <strong>온도에 따른 NO₂/N₂O₄의 색</strong> — 같은 시료를 −196 °C, 0 °C, 23 °C, 35 °C, 50 °C에서 찍었다. 차가우면 무색의 N₂O₄로 굳어 있고, 따뜻해질수록 갈색 NO₂가 늘어난다. NTO 누출이 주황색 연기로 보이는 이유다.<span class="credit">사진: Eframgoldberg, <a href="https://commons.wikimedia.org/wiki/File:Nitrogen_dioxide_at_different_temperatures.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec8">8. 치명적 대가 — 맹독·발암·SCAPE 방호복</h2>
+        <p>하이퍼골릭의 대가는 <strong>사람에게 독하다</strong>는 것이다. 히드라진·MMH·UDMH는 <strong>발암성·맹독성</strong> 물질로 분류된다. 피부에 닿으면 화상을 입히고, 증기를 마시면 기관지를 태우며, 간·신경계에 영향을 준다. NTO는 흡입하면 몇 시간 뒤에 <strong>폐수종</strong>이 오는 지연성 독성으로 유명하다. 그래서 위험물이 취급되는 동안 사람은 <strong>SCAPE 방호복(Self-Contained Atmospheric Protective Ensemble, 자체 공급 대기 보호복)</strong>을 입는다.</p>
+        <p>SCAPE는 전신을 감싸고 내부를 양압으로 유지하며 산소를 따로 공급하는 방호복이다. NASA는 셔틀 구조·하이퍼골릭 연료 주입·위성 연료 주입에 이 복장을 썼다. 문제는 무겁고 덥고 시야가 좁다는 것 — 그래서 ‘위험물 취급 비용’이 하이퍼골릭의 숨은 가격표가 된다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p27-ch04-photo1-scape-suits.jpg" width="1200" height="884" loading="lazy" decoding="async" alt="흰색 SCAPE 방호복을 입고 헬멧과 장갑을 갖춘 NASA 작업자 여러 명이 실내에 나란히 앉아 있는 사진.">
+          <figcaption>그림 4-5. <strong>SCAPE 방호복</strong>(NASA, 2002). 전신을 밀폐하고 양압을 유지하는 복장으로, 셔틀 구조와 하이퍼골릭 추진제 취급에 쓰였다. 1960~70년대에는 지금보다 훨씬 위험한 방식으로 취급했다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:NASA_SCAPE_protective_suits.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <p>역사는 이 대가를 여러 번 보여 줬다. <strong>1975년 7월 24일 아폴로-소유즈 시험 비행(ASTP)</strong>에서 아폴로 사령선이 하와이 근처에 착륙하던 중, 자세제어 추진기의 NTO가 공기 흡입구를 통해 객실로 들어왔다. 승무원 3명은 즉시 산소 마스크를 썼지만 노출되었고, 호놀룰루에서 <strong>약 2주간 입원</strong>했다. <strong>1980년 9월 18일 미국 아칸소주 다마스커스</strong>에서는 타이탄 II 미사일의 2단 연료 탱크에 소켓 렌치가 떨어져 구멍이 났다. 에어로진-50 증기가 사일로에 차올랐고, 다음 날 미사일이 폭발해 1명이 숨졌다.</p>
+
+        <h2 id="sec9">9. 실사 5장 — 아폴로 LM과 타이탄 II에서 프로톤까지</h2>
+
+        <figure class="photo">
+          <img src="assets/img/p27-ch04-photo4-lm-ascent.jpg" width="1200" height="859" loading="lazy" decoding="async" alt="1971년 2월 6일 달 표면에서 아폴로 14호의 달 착륙선 상승단이 점화되어 솟아오르는 모습. 달 표면의 금박 조각과 먼지가 엔진 배기 바람에 흩날리고 있다.">
+          <figcaption>그림 4-6. <strong>아폴로 14호 LM 상승단의 이륙</strong>(1971년 2월 6일). LM은 하강 엔진(DPS)과 상승 엔진 모두 에어로진-50/NTO 하이퍼골릭을 썼다. 점화 장치 없이 밸브만 열면 타는 신뢰성이 달 표면에서의 ‘단 한 번’을 지켰다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:The_Apollo_14_Lunar_Module_(LM)_ascent_stage_lifts_off_the_lunar_surface.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p27-ch04-photo5-titan-silo.jpg" width="500" height="625" loading="lazy" decoding="async" alt="지하 사일로에서 타이탄 II 미사일이 시험 발사되는 사진. 사일로 양쪽 배기구에서 화염과 연기가 뿜어져 나오고 미사일이 사일로 위로 올라가고 있다.">
+          <figcaption>그림 4-7. <strong>타이탄 II의 사일로 시험 발사</strong>(USAF, 1960년대). 타이탄 II는 에어로진-50/NTO를 쓰는 ICBM으로, 사일로 안에서 엔진을 켤 수 있어 발사 준비 시간이 짧았다. 대신 사일로 안에서 다뤄야 하는 추진제의 독성이 사고를 키웠다(1980년 다마스커스).<span class="credit">사진: U.S. Air Force, <a href="https://commons.wikimedia.org/wiki/File:Titan2_color_silo.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-4-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-4</span><h3 class="formula-card__title">부피당 임펄스와 탱크 부피 페널티 — 작은 Δv에서는 하이퍼골릭이 이긴다</h3></div>
+          <p class="formula-card__where">ρ<sub>bulk</sub>·I<sub>sp</sub> · 로켓 방정식 · Δv 1 km/s 탱크 부피</p>
+          <p class="formula-card__why">같은 I<sub>sp</sub>라면 밀도가 높을수록 같은 부피에 더 많은 추진제가 들어간다. 부피당 임펄스는 ρ<sub>bulk</sub>·I<sub>sp</sub>·g₀이고, 임무 Δv에 필요한 탱크 부피는 로켓 방정식으로 구한다. Δv가 작은 자세제어·상단 임무에서는 질량이 조금 늘어도 부피가 작은 하이퍼골릭이 유리하다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">로켓 방정식</span><span class="eq-body">Δv = g₀·I<sub>sp</sub>·ln(m₀/m<sub>f</sub>)  →  m<sub>p</sub>/m<sub>f</sub> = e<sup>Δv/(g₀I<sub>sp</sub>)</sup> − 1</span></div>
+            <div class="eq-line"><span class="eq-label">탱크 부피</span><span class="eq-body">V<sub>tank</sub>/m<sub>f</sub> = [e<sup>Δv/(g₀I<sub>sp</sub>)</sup> − 1] / ρ<sub>bulk</sub>   [L/kg]</span></div>
+            <div class="eq-line"><span class="eq-label">부피당 임펄스</span><span class="eq-body">ρ<sub>bulk</sub>·I<sub>sp</sub>·g₀ — NTO/MMH <strong>3.75 kN·s/L</strong> vs LOX/LH₂ 1.61</span></div>
+            <div class="eq-line"><span class="eq-label">Δv 1 km/s 탱크 부피</span><span class="eq-body">NTO/MMH <strong>0.31 L/kg</strong> vs LOX/LH₂ 0.70 L/kg (2.2배)</span></div>
+            <div class="eq-line"><span class="eq-label">Δv 3 km/s 탱크 부피</span><span class="eq-body">NTO/MMH 1.34 L/kg vs LOX/LH₂ <strong>2.65 L/kg</strong> (I<sub>sp</sub>가 이긴다)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">Δv</td><td><span class="sym-term">임무 속도 증분</span> <span class="sym-origin">(velocity increment)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell">I<sub>sp</sub>, g₀</td><td><span class="sym-term">비추력, 표준 중력 가속도</span> <span class="sym-origin">(specific impulse, standard gravity)</span></td><td class="sym-unit-cell">s · 9.80665 m/s²</td></tr>
+            <tr><td class="sym-cell">m₀, m<sub>f</sub>, m<sub>p</sub></td><td><span class="sym-term">초기 질량, 최종 질량, 추진제 질량</span> <span class="sym-origin">(initial, final, propellant mass)</span></td><td class="sym-unit-cell">kg</td></tr>
+            <tr><td class="sym-cell">V<sub>tank</sub>/m<sub>f</sub></td><td><span class="sym-term">최종 질량 1 kg당 필요한 탱크 부피</span> <span class="sym-origin">(tank volume per final mass)</span></td><td class="sym-unit-cell">L/kg</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 탱크 부피만 비교한 것이다 — 구조·펌프·배관 질량과 가압 방식은 따로 따져야 한다. 6장 그림 6-2는 공기흡입 8종과 로켓 8종을 이 방식으로 한 번에 비교한다.</p>
+        </section>
+
+        <h2 id="sec10">10. 손계산 예제 2문항</h2>
+        <p>4장의 두 식(혼합 밀도와 NTO 기체 부피)을 손으로 풀어 보자. <code>propellant_compare_1d.py</code>의 <code>ch04/ex1</code>·<code>ch04/ex2</code> 절과 CSV로 확인할 수 있다.</p>
+        <div class="callout">
+          <strong>예제 1. 반응식과 혼합 밀도 — MMH/NTO 100 kg은 몇 L인가</strong>
+          (1) 2 N₂H₄ + N₂O₄ → 3 N₂ + 4 H₂O의 양변 질량은? (2) 히드라진의 화학양론 O/F는? (3) MMH/NTO를 O/F 2.16으로 100 kg 넣을 때 MMH와 NTO는 각각 몇 kg인가? (4) 이 혼합물의 부피 밀도와 100 kg당 부피는? LOX/RP-1(ρ<sub>bulk</sub> 1.024 kg/L)과 비교하면?
+        </div>
+        <p><strong>풀이.</strong> (1) 좌변 2×32.05 + 92.01 = 156.1 g, 우변 3×28.01 + 4×18.02 = 156.1 g. (2) 92.01 / (2×32.05) = <strong>1.44</strong>. (3) MMH = 100/(1+2.16) = <strong>31.6 kg</strong>, NTO = 100×2.16/3.16 = <strong>68.4 kg</strong>. (4) ρ<sub>bulk</sub> = 3.16 / (1/0.874 + 2.16/1.443) = <strong>1.196 kg/L</strong> → 100/1.196 = <strong>83.6 L</strong>. LOX/RP-1은 100/1.024 = 97.7 L이므로 MMH/NTO가 <strong>14 %작다</strong>.</p>
+        <div class="callout">
+          <strong>예제 2. 점화 지연과 갈색 기체 — 12 kg/s · 3 ms, 1 L의 N₂O₄</strong>
+          (1) 유량 12 kg/s인 추진기가 3 ms 점화 지연을 겪으면 그동안 몇 g이 고이는가? (2) 지연이 10 ms로 길어지면? (3) 액체 N₂O₄ 1 L(1.443 kg)가 298 K·1 atm에서 완전 해리하면 몇 L의 NO₂ 기체가 되는가? (4) 평형 해리도 0.184를 쓰면?
+        </div>
+        <p><strong>풀이.</strong> (1) 12 × 0.003 = <strong>36 g</strong>. (2) 12 × 0.010 = <strong>120 g</strong>(3.3배). (3) 1 L = 1.443/0.09201 = 15.68 mol → 2×15.68×24.47 L/mol = <strong>767 L</strong>. (4) 15.68×1.184×24.47 = <strong>454 L</strong> — 실제로는 1 L가 약 450 L의 갈색 기체가 된다(450배).</p>
+
+        <h2 id="sec11">11. 정리 — 4장을 한 줄로</h2>
+        <p><strong>하이퍼골릭은 두 액체(히드라진 계열 + NTO)가 닿는 순간 스스로 타는 추진제다. 점화 계통이 없어 재점화가 무한히 믿을 만하고, 상온에서 저장되며, 혼합 밀도 1.2 kg/L로 탱크가 작다. 대신 맹독·발암·부식과 갈색 NO₂ 연기, SCAPE 방호복이라는 큰 대가를 치른다.</strong></p>
+        <p>4장에서 만난 MMH·NTO·LM·프로톤은 5장에서 <strong>단일 추진제(히드라진)와 그린 추진제(LMP-103S·AF-M315E)</strong>로 이어지고, 6장에서 <strong>전 연료·추진제 1D 비교</strong>로 한자리에 모인다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>propellant_compare_1d.py</code>를 실행해 <code>ch04/mix/MMH/bulk_density_N2O4 1.196</code>와 <code>ch04/ex2/delay_pool_12kgps_3ms 36</code>을 예제와 맞춰 본다. ② 유량을 25 kg/s로 바꿔 3 ms 지연 풀을 계산해 본다(75 g). ③ O/F를 2.50(화학양론)으로 바꿨을 때 MMH/NTO의 ρ<sub>bulk</sub>를 계산해 본다(1.22 kg/L — 큰 차이 없다). ④ 그림 4-4에서 0 °C와 50 °C 앰플의 색 차이를 찾아보고, 왜 냉각하면 무색이 되는지 설명해 본다. ⑤ 표 4-3에서 Δv 1 km/s일 때 LOX/LH₂(0.70 L/kg)와 NTO/MMH(0.31 L/kg)의 탱크 부피 차이를 식 4-4로 검산한다.</div>
+
+        <h2 id="sec12">12. 다운로드</h2>
+        <p>4~6장의 표·예제 수치는 새 스크립트 <code>propellant_compare_1d.py</code>(표준 라이브러리만 사용)와 CSV에 들어 있다(<code>ch04</code>·<code>ch05</code>·<code>ch06</code> 절). <code>python3 propellant_compare_1d.py</code>로 다시 만들 수 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">propellant_compare_1d.py — 27편 2부 통합 1D 비교 계산기</span>
+            <span class="dl-card__d">ch04(하이퍼골릭 반응·혼합 밀도·점화 지연 풀·NO₂ 기체 부피), ch05(산화제·단일·그린·히드라진 분해·하이브리드 회귀율), ch06(공기흡입 8종·로켓 8종·흡열 연료·탱크 부피 페널티·손계산)을 계산한다.</span>
+            <span class="dl-card__meta">propellant_compare_1d.py · 28,032 B · 429행<br>sha256 12885ca7…5fdd</span>
+            <a class="dl-btn" href="assets/downloads/propellant_compare_1d.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 279행 × 5열</span>
+            <span class="dl-card__t">propellant_compare_1d.csv — 4~6장 표·예제 수치</span>
+            <span class="dl-card__d">section · name · value · unit · note. 예: ch04/mix/MMH/bulk_density_N2O4 1.196 kg/L, ch04/ex2/NO2_gas_L_per_L_N2O4_298K_eq 454.3 L/L, ch05/mono/LMP-103S/isp_vac 253 s, ch06/rocket/NTO_MMH/Vtank_dv1 0.314 L/kg.</span>
+            <span class="dl-card__meta">propellant_compare_1d.csv · 18,405 B · 279행<br>sha256 224357dd…d83f</span>
+            <a class="dl-btn" href="assets/downloads/propellant_compare_1d.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.mdpi.com/2076-3417/15/20/11165" rel="noopener">Jindal &amp; Botchu Vara Siva — Ignition Delay Times of Conventional and Green Hypergolic Propellants (Appl. Sci., 2025)</a> · <a href="https://arc.aiaa.org/doi/10.2514/1.B37136" rel="noopener">Wei &amp; Liang — Numerical Simulation of Ignition Process for MMH–NTO Thrusters (J. Propulsion and Power, 2019)</a> · <a href="https://www.tandfonline.com/doi/full/10.1080/00102202.2018.1540471" rel="noopener">Black, Drolet &amp; Pourpoint — Early Liquid and Gas Phase Hypergolic Reactions between MMH and NTO/RFNA (2018)</a> · <a href="https://ntrs.nasa.gov/api/citations/19680015493/downloads/19680015493.pdf" rel="noopener">Burrows — Mixing and reaction studies of hydrazine and nitrogen tetroxide (NASA, 1968)</a> · <a href="https://commons.wikimedia.org/wiki/File:NASA_SCAPE_protective_suits.jpg" rel="noopener">NASA — SCAPE protective suits (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Proton_Zvezda.jpg" rel="noopener">NASA — Proton Zvezda launch (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Nitrogen_dioxide_at_different_temperatures.jpg" rel="noopener">Eframgoldberg — Nitrogen dioxide at different temperatures (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:The_Apollo_14_Lunar_Module_(LM)_ascent_stage_lifts_off_the_lunar_surface.jpg" rel="noopener">NASA — Apollo 14 LM ascent stage liftoff (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Titan2_color_silo.jpg" rel="noopener">USAF — Titan II silo test launch (Wikimedia Commons)</a> · <a href="p24-ch05.html">24편 5장. 액체·고체·하이브리드 로켓 연소기</a> · <a href="p11-ch01.html">11편 1장. 우주발사체와 고체로켓</a> · <a href="p27-prologue.html">27편 프롤로그</a> · <a href="p27-ch03.html">27편 3장. 고체 추진제</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p27-ch03.html">
+          <span class="k">이전 글</span>
+          <span class="t">27편 3장. 고체 추진제 — 흑색화약 · 더블베이스 · 복합(APCP)</span>
+        </a>
+        <a class="next" href="p27-ch05.html">
+          <span class="k">다음 글</span>
+          <span class="t">27편 5장. 극저온 산화제 · 단일 · 하이브리드 · 그린 추진제</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#p25-outline">25편 목차</a> · <a href="index.html#p26-outline">26편 목차</a> · <a href="index.html#p27-outline">27편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224t"></script>
+</body>
+</html>
