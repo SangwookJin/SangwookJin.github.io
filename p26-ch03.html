@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>26편 3장. 고압 · 저압 터빈 — 충동/반동도 · 단결정(SX) 블레이드 · 필름 냉각 — 바람과 불의 공학</title>
+<meta name="description" content="26편 3장 — 고압·저압 터빈: 충동(R=0: C1 584.8·W 282.5·회전각 89.9°·Δh0 139.6 kJ/kg·ψ 1.14) vs 50 % 반동(R=0.5: C1=W2 400·W1=C2 200·회전각 61.0°·Δh0 120.0·ψ 0.98·로터 정압 60.0 kJ/kg), TIT 1,600~2,000 K 사이클(1,700→1,800 K: η 41.88→43.08 % +1.19 %p·비일 439.9→502.0 +14.1 %·√TIT +2.9 %), 냉각 3총사(사행·충돌 채널, 필름 냉각 홀 η 0.30~0.50·T_aw 1,450 K, TBC YSZ 250 μm 157.5 K·벽면 1,292.5 K·냉각 공기 15~25 %), 단결정(SX) CMSX-4(Re 3 %)·René N5·피그테일, 크리프 Larson–Miller(1,150 K 10,000 h→1,200 K 1,000 h→1,250 K 120 h)·Arrhenius 7.1배, 손계산 2문항. 도해 2·실사 4·표 3·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p26-ch03.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="26편 3장. 고압 · 저압 터빈 — 충동/반동도 · 단결정(SX) 블레이드 · 필름 냉각">
+<meta property="og:description" content="충동 R=0 vs 50 % 반동 R=0.5 속도 삼각형, TIT +100 K → 효율 +1.19 %p·비일 +14.1 %, 사행·충돌·필름 냉각·TBC 157.5 K, 단결정 SX와 크리프 수명 10배, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p26-ch03.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p26-ch03-fig1-impulse-vs-reaction.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "26편 3장. 고압 · 저압 터빈 — 충동/반동도 · 단결정(SX) 블레이드 · 필름 냉각",
+  "description": "충동 R=0 vs 50 % 반동 R=0.5 속도 삼각형, TIT +100 K → 효율 +1.19 %p·비일 +14.1 %, 사행·충돌·필름 냉각·TBC 157.5 K, 단결정 SX와 크리프 수명 10배, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p26-ch03.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p26-ch03.html",
+  "image": "https://sangwookjin.github.io/assets/img/p26-ch03-fig1-impulse-vs-reaction.png",
+  "articleSection": "26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p26-outline">26편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p26-outline">26편 · 터보머시너리 총람</a>
+        </nav>
+      <header class="article-head">
+        <p class="eyebrow">26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프 · 3장</p>
+        <span class="chip">26편 · 3장</span>
+        <h1>고압 · 저압 터빈 — <span style="white-space:nowrap">충동과 반동도,</span> <span style="white-space:nowrap">단결정(SX) 블레이드,</span> <span style="white-space:nowrap">필름 냉각</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 29분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">압축기가 공기에 일을 <strong>넣는</strong> 기계라면, 터빈은 뜨거운 가스에서 일을 <strong>뽑는</strong> 기계다. 같은 1단에서 터빈은 120~154 kJ/kg을 뽑아 압축기(31~46 kJ/kg)보다 <strong>3~4배 무겁게</strong> 일한다. 그리고 터빈 입구 온도(TIT)를 <strong>100 K 올리면</strong> 사이클 효율 <strong>+1.19 %p</strong>·비일 <strong>+14.1 %</strong>가 뛴다. 그런데 1,850~2,000 K의 가스는 니켈 합금의 녹는점(≈1,600 K)보다 뜨겁다 — 금속을 지키는 <strong>사행·충돌 냉각, 필름 냉각 홀, TBC, 단결정(SX) 블레이드</strong>가 이 장의 주인공이다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 터빈이 하는 일 — 압축기가 넣은 일을 돌려받는다</h2>
+        <p>연소기(24편)가 1,850~2,000 K의 가스를 터빈에 넘긴다. 터빈은 그 가스의 <strong>전압력</strong>을 <strong>축 일</strong>로 바꾼다. 오일러 방정식(식 0-1)에서 부호만 반대다 — 가스의 선회 속도(C<sub>θ</sub>)가 줄어드는 만큼 Δh<sub>0</sub> = U·ΔC<sub>θ</sub>가 축 일로 나온다. 50 % 반동 터빈 한 단(예: U 350 m/s, ΔC<sub>θ</sub> 342.8 m/s)은 <strong>120.0 kJ/kg</strong>, 충동 한 단은 <strong>139.6 kJ/kg</strong>을 뽑는다. 압축기 한 단(31~46 kJ/kg)의 3~4배다.</p>
+        <p>그래서 터빈은 <strong>단 수가 적다</strong>. GE90-115B는 <strong>2단 고압 터빈(HPT)</strong>으로 9단 고압 압축기를 돌리고, <strong>6단 저압 터빈(LPT)</strong>으로 팬과 4단 부스터를 돌린다. CFM56-7B는 1단 HPT + 4단 LPT다. HPT는 뜨겁고 압력이 높아 ‘작고 센’ 단이고, LPT는 온도가 내려가 대신 <strong>지름이 커지고 단 수가 많다</strong> — 부피 유량이 커져서다.</p>
+
+        <h2 id="sec2">2. 충동(Impulse) vs 반동(Reaction) — 압력을 어디서 떨어뜨리나</h2>
+        <p>터빈 한 단은 <strong>고정 노즐(NGV, nozzle guide vane)</strong>과 <strong>회전 로터(rotor blade)</strong>로 되어 있다. 노즐은 가스를 가속하며 압력을 떨어뜨리고, 로터는 그 가스를 받아 선회를 빼앗는다. 문제는 <strong>압력 강하를 노즐과 로터 중 어디서 하느냐</strong>다. 로터에서 정압이 떨어지는 몫의 비를 <strong>반동도(R, degree of reaction)</strong>라 한다.</p>
+        <p><strong>충동 터빈(R = 0)</strong>은 압력 강하를 <strong>노즐에서 다</strong> 한다. 노즐을 떠난 가스는 C<sub>1</sub> 584.8 m/s로 빠르고, 로터 안에서는 압력이 일정하다. 로터는 그 빠른 가스를 ‘충돌판’처럼 받아 방향만 꺾는다 — W<sub>1</sub> = W<sub>2</sub> = 282.5 m/s, 상대 회전각 89.9°. 회전각이 커서 날개 손실이 크지만, 노즐 한 곳에서 압력을 다 떨어뜨리면 되므로 구조는 단순하다(드라발·라토 증기터빈, 커티스 2단 속도 복합, 소형 부분 분사 터빈).</p>
+        <p><strong>50 % 반동 터빈(R = 0.5)</strong>은 압력 강하를 <strong>노즐과 로터가 반씩</strong> 나눈다. 로터 정압 하강 = 단 전압 하강의 절반(60.0 kJ/kg). 속도 삼각형이 <strong>대칭</strong>이 되어 C<sub>1</sub> 400 = W<sub>2</sub> 400, W<sub>1</sub> 200 = C<sub>2</sub> 200, α<sub>1</sub> = β<sub>2</sub> = 60°, α<sub>2</sub> ≈ β<sub>1</sub> ≈ 0°다. 출구 선회가 거의 없고 상대 회전각이 61.0°로 부드러워 손실이 적다. 현대 항공 터빈은 평균 반경에서 <strong>R 0.40~0.60</strong>을 쓰고, 허브→팁에서 R이 변한다(허브 ~0.1, 팁 ~0.6).</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p26-ch03-fig1-impulse-vs-reaction.png" width="1600" height="980" loading="lazy" decoding="async" alt="충동 터빈과 50 % 반동 터빈의 속도 삼각형 비교 도해. 왼쪽 (a)는 U 350, Cx 200, α1 70°에서 C1 584.8, W1=W2 282.5, β1 44.9°, β2 −44.9°, ΔCθ 399.0, Δh0 139.6 kJ/kg, R=0을 보여 준다. 오른쪽 (b)는 α1 60°에서 C1=W2 400, W1=C2 200, ΔCθ 342.8, Δh0 120.0 kJ/kg, R=0.5의 대칭 삼각형이다.">
+          <figcaption>그림 3-1. 충동(R = 0) vs 50 % 반동(R = 0.5) 터빈 속도 삼각형(유동 왼쪽 → 오른쪽, U 350 m/s · C<sub>x</sub> 200 m/s). (a) 충동은 노즐에서 압력을 다 떨어뜨려 C<sub>1</sub>이 584.8 m/s로 빠르고 상대 회전각이 89.9°다. (b) 50 % 반동은 대칭 삼각형으로 회전각 61.0°, 출구 선회가 거의 없다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-3-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-1</span><h3 class="formula-card__title">반동도 R과 터빈 속도 삼각형 — 충동 0, 반동 0.5</h3></div>
+          <p class="formula-card__where">반동도 정의 · 로터 정압 하강 · 50 % 반동 대칭 조건 · 충동 조건</p>
+          <p class="formula-card__why">로터 안에서 정압이 떨어지는 몫(로터 정엔탈피 하강)이 단 전체 전엔탈피 하강의 몇 할인가가 반동도 R이다. R = 0이면 노즐에서 다 떨어뜨리는 충동, R = 0.5이면 노즐·로터가 반씩 떨어뜨리는 대칭 반동이 된다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">반동도 정의</span><span class="eq-body">R = Δ<i>h</i><sub>로터</sub> / Δ<i>h</i><sub>0</sub></span></div>
+            <div class="eq-line"><span class="eq-label">로터 정엔탈피 하강 (상대 속도로)</span><span class="eq-body">Δ<i>h</i><sub>로터</sub> = (<i>W</i><sub>2</sub>² − <i>W</i><sub>1</sub>²) / 2 = R·Δ<i>h</i><sub>0</sub> = R·<i>U</i>·Δ<i>C</i><sub>θ</sub></span></div>
+            <div class="eq-line"><span class="eq-label">50 % 반동 (C<sub>x</sub> 일정, 대칭)</span><span class="eq-body"><i>C</i><sub>θ2</sub> = <i>U</i> − <i>C</i><sub>θ1</sub>  →  |<i>C</i><sub>1</sub>| = |<i>W</i><sub>2</sub>|, |<i>W</i><sub>1</sub>| = |<i>C</i><sub>2</sub>|</span></div>
+            <div class="eq-line"><span class="eq-label">예 (U 350, Cx 200, α<sub>1</sub> 60°)</span><span class="eq-body">C<sub>θ1</sub> 346.4 → C<sub>θ2</sub> 3.6 → ΔC<sub>θ</sub> 342.8 → Δh<sub>0</sub> <strong>120.0 kJ/kg</strong> · ψ 0.98</span></div>
+            <div class="eq-line"><span class="eq-label">충동 (R = 0)</span><span class="eq-body"><i>W</i><sub>θ2</sub> = −<i>W</i><sub>θ1</sub>  →  |W<sub>1</sub>| = |W<sub>2</sub>| · α<sub>1</sub> 70°: ΔC<sub>θ</sub> 399.0 → <strong>139.6 kJ/kg</strong> · ψ 1.14</span></div>
+            <div class="eq-line"><span class="eq-label">상대 회전각</span><span class="eq-body">|<i>β</i><sub>1</sub>| + |<i>β</i><sub>2</sub>| : 충동 <strong>89.9°</strong> vs 50 % 반동 <strong>61.0°</strong></span></div>
+            <div class="eq-line"><span class="eq-label">부하 비교</span><span class="eq-body">터빈 ψ 1.0~1.3 (압축기·팬 0.3~0.5의 3~4배)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">R</td><td><span class="sym-term">반동도</span> <span class="sym-origin">(degree of reaction)</span><br><span class="sym-desc">로터 정압 하강 ÷ 단 전압 하강</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">Δ<i>h</i><sub>로터</sub>, Δ<i>h</i><sub>0</sub></td><td><span class="sym-term">로터 정엔탈피 하강, 단 전엔탈피 하강(축 일)</span> <span class="sym-origin">(rotor static enthalpy drop, stage stagnation enthalpy drop)</span></td><td class="sym-unit-cell">J/kg</td></tr>
+            <tr><td class="sym-cell"><i>U</i>, Δ<i>C</i><sub>θ</sub></td><td><span class="sym-term">날개 속도, 선회 속도 변화</span> <span class="sym-origin">(blade speed, change in swirl velocity)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>C</i><sub>1</sub>, <i>C</i><sub>2</sub>, α<sub>1</sub>, α<sub>2</sub></td><td><span class="sym-term">절대 속도와 절대 유동각(노즐 출구·로터 출구)</span> <span class="sym-origin">(absolute velocity and flow angle)</span></td><td class="sym-unit-cell">m/s · °</td></tr>
+            <tr><td class="sym-cell"><i>W</i><sub>1</sub>, <i>W</i><sub>2</sub>, β<sub>1</sub>, β<sub>2</sub></td><td><span class="sym-term">상대 속도와 상대 유동각</span> <span class="sym-origin">(relative velocity and flow angle)</span></td><td class="sym-unit-cell">m/s · °</td></tr>
+            <tr><td class="sym-cell"><i>C</i><sub>x</sub>, ψ</td><td><span class="sym-term">축방향 속도, 부하 계수</span> <span class="sym-origin">(axial velocity, stage loading)</span></td><td class="sym-unit-cell">m/s · –</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> α·β의 부호는 ‘회전 방향을 +’로 본 것이다. 그래서 50 % 반동의 β<sub>2</sub> = −60°는 ‘회전 반대 방향으로 60°’를 뜻한다. 대칭 조건 C<sub>θ2</sub> = U − C<sub>θ1</sub>은 C<sub>x</sub>가 일정하다는 가정에서 나온다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 충동 vs 50 % 반동 — 같은 U 350 m/s · C<sub>x</sub> 200 m/s에서 (<code>ch03_impulse</code>·<code>ch03_reaction50</code>)</caption>
+            <thead><tr><th>값</th><th>충동 (R = 0, α<sub>1</sub> 70°)</th><th>50 % 반동 (R = 0.5, α<sub>1</sub> 60°)</th></tr></thead>
+            <tbody>
+              <tr><th>C<sub>θ1</sub> → C<sub>θ2</sub></th><td>549.5 → 150.5 m/s</td><td>346.4 → 3.6 m/s</td></tr>
+              <tr><th>ΔC<sub>θ</sub> · Δh<sub>0</sub> · ψ</th><td>399.0 m/s · <strong>139.6 kJ/kg</strong> · 1.14</td><td>342.8 m/s · <strong>120.0 kJ/kg</strong> · 0.98</td></tr>
+              <tr><th>절대 속도 C<sub>1</sub> → C<sub>2</sub></th><td>584.8 → 250.3 m/s</td><td>400.0 → 200.0 m/s</td></tr>
+              <tr><th>상대 속도 W<sub>1</sub> → W<sub>2</sub></th><td>282.5 → 282.5 m/s (같음)</td><td>200.0 → 400.0 m/s (가속)</td></tr>
+              <tr><th>상대 유동각 β<sub>1</sub> / β<sub>2</sub></th><td>44.9° / −44.9° (회전각 89.9°)</td><td>−1.0° / −60.0° (회전각 61.0°)</td></tr>
+              <tr><th>로터 정압 하강</th><td>0 (압력 일정)</td><td><strong>60.0 kJ/kg</strong> (단 일의 절반)</td></tr>
+              <tr><th>대표</th><td>드라발·라토 증기터빈, 커티스, 소형 부분 분사</td><td>현대 항공 터빈(HPT·LPT), ACM 터빈, 로켓 터보펌프 구동 터빈</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-1. ΔT<sub>0</sub>는 Δh<sub>0</sub>/c<sub>p,g</sub>(1,150 J/(kg·K))로 충동 121.4 K, 반동 104.3 K다. 실제 항공 터빈은 평균 반경 R 0.40~0.60을 쓰고, 허브에서 ~0.1·팁에서 ~0.6으로 변한다.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 왜 TIT를 100 K 올리면 효율·추력이 확 뛰는가</h2>
+        <p>브레이튼 사이클(16편)의 열효율은 ‘얼마나 높은 온도에서 열을 넣는가’에 달려 있다. 터빈 입구 온도 <strong>TIT(터빈 입구 온도, turbine inlet temperature)</strong>를 올리면 같은 압력비에서 (1) <strong>효율</strong>이 오르고 (2) 같은 1 kg의 공기에서 뽑는 <strong>비일</strong>이 크게 오르며 (3) 제트 속도는 √TIT에 비례해 <strong>추력</strong>도 오른다. 표 3-2는 OPR 40, 압축기 효율 0.88, 터빈 효율 0.90에서 계산한 값이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-2. TIT 1,600 → 2,000 K — 단순 브레이튼 사이클 (OPR 40 · η<sub>c</sub> 0.88 · η<sub>t</sub> 0.90 · T<sub>0</sub> 288.15 K)</caption>
+            <thead><tr><th>TIT (K)</th><th>η<sub>th</sub></th><th>비일 w<sub>net</sub></th><th>100 K당 Δη</th><th>100 K당 Δw</th><th>√(TIT/1700)</th></tr></thead>
+            <tbody>
+              <tr><th>1,600</th><td>40.40 %</td><td>377.9 kJ/kg</td><td>—</td><td>—</td><td>0.970</td></tr>
+              <tr><th>1,700</th><td>41.88 %</td><td>439.9 kJ/kg</td><td>+1.49 %p</td><td>+16.4 %</td><td>1.000</td></tr>
+              <tr><th>1,800</th><td><strong>43.08 %</strong></td><td><strong>502.0 kJ/kg</strong></td><td><strong>+1.19 %p</strong></td><td><strong>+14.1 %</strong></td><td>1.029</td></tr>
+              <tr><th>1,900</th><td>44.05 %</td><td>564.1 kJ/kg</td><td>+0.98 %p</td><td>+12.4 %</td><td>1.057</td></tr>
+              <tr><th>2,000</th><td>44.87 %</td><td>626.1 kJ/kg</td><td>+0.82 %p</td><td>+11.0 %</td><td>1.085</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-2. 압축기 출구 T<sub>2</sub> = 900.1 K, 압축기 일 w<sub>c</sub> = 615.1 kJ/kg. TIT 1,700→1,800 K에서 효율은 41.88→43.08 %(+1.19 %p, 상대 +2.9 %), 비일은 439.9→502.0 kJ/kg(+14.1 %)다. 제트 속도는 √(1800/1700) = 1.029로 +2.9 % — 추력도 그만큼 오른다. 실제로는 냉각 공기 15~25 %가 팽창 일을 하지 않으므로 이득이 조금 줄어든다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-3-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-2</span><h3 class="formula-card__title">브레이튼 사이클의 효율·비일 — TIT가 오르면 왜 다 오르나</h3></div>
+          <p class="formula-card__where">압축기 일 · 터빈 일 · 가해 열 · 열효율</p>
+          <p class="formula-card__why">열효율 = (터빈 일 − 압축기 일) ÷ 가해 열이다. TIT를 올리면 터빈 일이 ‘TIT에 비례해’ 늘고, 가해 열도 늘지만 분자가 더 빨리 커서 효율이 오른다. 같은 까닭으로 비일(분자)은 비율보다 훨씬 빠르게(100 K에 +11~16 %) 오른다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">압축기 출구 온도</span><span class="eq-body"><i>T</i><sub>2</sub> = <i>T</i><sub>0</sub>·[1 + (π<sup>(<i>γ</i><sub>a</sub>−1)/<i>γ</i><sub>a</sub></sup> − 1)/η<sub>c</sub>]  → 900.1 K</span></div>
+            <div class="eq-line"><span class="eq-label">압축기 일</span><span class="eq-body"><i>w</i><sub>c</sub> = <i>c</i><sub>p,a</sub>(<i>T</i><sub>2</sub> − <i>T</i><sub>0</sub>) = <strong>615.1 kJ/kg</strong></span></div>
+            <div class="eq-line"><span class="eq-label">터빈 일</span><span class="eq-body"><i>w</i><sub>t</sub> = η<sub>t</sub>·<i>c</i><sub>p,g</sub>·TIT·[1 − π<sup>−(γ<sub>g</sub>−1)/γ<sub>g</sub></sup>]</span></div>
+            <div class="eq-line"><span class="eq-label">가해 열</span><span class="eq-body"><i>q</i><sub>in</sub> = <i>c</i><sub>p,g</sub>·TIT − <i>c</i><sub>p,a</sub>·<i>T</i><sub>2</sub></span></div>
+            <div class="eq-line"><span class="eq-label">열효율 · 비일</span><span class="eq-body">η<sub>th</sub> = (<i>w</i><sub>t</sub> − <i>w</i><sub>c</sub>)/<i>q</i><sub>in</sub>  ·  <i>w</i><sub>net</sub> = <i>w</i><sub>t</sub> − <i>w</i><sub>c</sub></span></div>
+            <div class="eq-line"><span class="eq-label">TIT 1,700 → 1,800 K</span><span class="eq-body">η<sub>th</sub> 41.88 → <strong>43.08 %</strong> (+1.19 %p) · w<sub>net</sub> 439.9 → <strong>502.0 kJ/kg</strong> (+14.1 %)</span></div>
+            <div class="eq-line"><span class="eq-label">제트 속도·추력 어림</span><span class="eq-body"><i>v</i><sub>j</sub> ∝ √TIT → √(1800/1700) = <strong>1.029</strong> (+2.9 %)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">TIT</td><td><span class="sym-term">터빈 입구 온도</span> <span class="sym-origin">(turbine inlet temperature, T4·T41)</span><br><span class="sym-desc">연소기 출구 = HPT 입구 전온도</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">π</td><td><span class="sym-term">사이클 압력비(OPR)</span> <span class="sym-origin">(overall pressure ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">η<sub>c</sub>, η<sub>t</sub></td><td><span class="sym-term">압축기·터빈 단열 효율</span> <span class="sym-origin">(compressor, turbine adiabatic efficiency)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>c</i><sub>p,a</sub>, <i>c</i><sub>p,g</sub></td><td><span class="sym-term">공기·연소 가스 정압비열</span> <span class="sym-origin">(specific heat of air, gas)</span><br><span class="sym-desc">1,005 · 1,150 J/(kg·K)</span></td><td class="sym-unit-cell">J/(kg·K)</td></tr>
+            <tr><td class="sym-cell">γ<sub>a</sub>, γ<sub>g</sub></td><td><span class="sym-term">공기·연소 가스 비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">1.4 · 1.33</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>0</sub>, <i>T</i><sub>2</sub></td><td><span class="sym-term">압축기 입구·출구 온도</span> <span class="sym-origin">(compressor inlet/exit temperature)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>w</i><sub>c</sub>, <i>w</i><sub>t</sub>, <i>w</i><sub>net</sub>, <i>q</i><sub>in</sub></td><td><span class="sym-term">압축기 일, 터빈 일, 순일, 가해 열</span> <span class="sym-origin">(compressor work, turbine work, net work, heat input)</span></td><td class="sym-unit-cell">kJ/kg</td></tr>
+            <tr><td class="sym-cell">η<sub>th</sub>, <i>v</i><sub>j</sub></td><td><span class="sym-term">열효율, 제트 속도</span> <span class="sym-origin">(thermal efficiency, jet velocity)</span></td><td class="sym-unit-cell">– · m/s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 실제 엔진은 냉각 공기 15~25 %를 터빈에서 ‘일하지 않고’ 통과시킨다. 그래서 100 K 인상의 순이득은 표보다 조금 작다. 그럼에도 TIT 인상이 ‘효율과 추력을 동시에’ 올리는 거의 유일한 손잡이라는 점은 변하지 않는다 — 대가는 <strong>금속의 수명</strong>이다.</p>
+        </section>
+
+        <h2 id="sec4">4. 터빈 냉각 3총사 ① — 내부 사행(Serpentine) 채널과 충돌(Impingement) 냉각</h2>
+        <p>현대 HPT 블레이드 속은 <strong>비어 있다</strong>. 압축기 출구(약 850~900 K)의 공기 15~25 %를 블레이드 뿌리로 들여보내, 날개 안을 오르내리는 <strong>사행 채널(serpentine channel)</strong>로 흘린다. 채널 벽에는 작은 돌기(rib/turbulator)가 붙어 있어 공기의 난류를 일으켜 열전달을 높인다. 날개가 먼저 닿는 <strong>앞전(leading edge)</strong>은 안쪽 <strong>배플(baffle)</strong>의 작은 구멍에서 찬 공기를 벽에 세게 부딪히는 <strong>충돌(impingement) 냉각</strong>을 쓴다. 뒤끝(trailing edge)은 얇아서 <strong>핀-핀(pin fin)</strong>과 분출 슬롯으로 식힌다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p26-ch03-fig2-sx-blade-cooling.png" width="1600" height="1020" loading="lazy" decoding="async" alt="단결정 터빈 블레이드 냉각 단면 도해. 왼쪽 (a)는 블레이드 가로 단면으로, 왼쪽 앞전에 연소 가스 TIT 1,850 K가 오른쪽으로 흐르고, 뿌리에서 냉각 공기가 들어와 앞전 충돌 냉각과 세 개의 사행 채널(위·아래로 오르내리는 파란 화살표), 필름 냉각 홀, 뒤끝 핀과 슬롯을 지난다. 오른쪽 (b)는 다결정·방향성 응고 DS·단결정 SX의 결정립 비교, (c)는 1150·1200·1250 K에서 크리프 수명 10,000·1,000·120 h 막대그래프다.">
+          <figcaption>그림 3-2. (a) 고압 터빈 블레이드 가로 단면 — ① 내부 사행 채널(파란 화살표), ② 앞전 충돌 냉각(배플 구멍), ③ 필름 냉각 홀(표면의 얇은 찬 공기 막), TBC(YSZ 250 μm · 157.5 K), 뒤끝 핀·분출 슬롯. (b) 다결정 → 방향성 응고 DS → 단결정 SX. (c) 크리프 수명 — 1,150 → 1,200 K에서 10,000 → 1,000 h(10배).</figcaption>
+        </figure>
+
+        <h2 id="sec5">5. ② 필름 냉각(Film Cooling) 홀 — 표면에 ‘찬 공기 막’을 입힌다</h2>
+        <p>날개 표면 곳곳에는 지름 0.3~0.5 mm의 <strong>필름 냉각 홀</strong>이 줄지어 뚫려 있다. 안쪽 사행 채널을 지난 공기가 이 구멍으로 나와 표면을 따라 얇은 막을 이루고, 뜨거운 가스가 금속에 직접 닿지 않게 한다. 이 막이 얼마나 잘 막아 주는지가 <strong>필름 냉각 효능 η<sub>f</sub></strong>다 — η<sub>f</sub> = (T<sub>g</sub> − T<sub>aw</sub>)/(T<sub>g</sub> − T<sub>c</sub>). 가스 1,850 K, 냉각 공기 850 K일 때 η<sub>f</sub> 0.40이면 벽면에 닿는 공기 온도(단열 벽온도)는 <strong>1,450 K</strong>로 내려간다. η<sub>f</sub> 0.30이면 1,550 K, 0.50이면 1,350 K다.</p>
+        <p>최신 블레이드는 원형 구멍 대신 출구가 넓게 퍼진 <strong>확산형(shaped) 홀</strong>을 써서 냉각 공기를 표면에 얇게 펴 바르고, 홀을 ‘복합 각도(compound angle)로’ 기울여 막이 더 멀리까지 유지되게 한다(20편·24편 2장의 라이너 냉각과 같은 원리).</p>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch03-photo3-cfm56-hpt-blade.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="CFM56 고압 터빈 블레이드 한 장을 책상 위에 놓고 찍은 사진. 날개 표면에 작은 냉각 구멍들이 줄지어 뚫려 있고 아래쪽에 뿌리(플랫폼)가 보인다.">
+          <figcaption>그림 3-3. <strong>CFM56 고압 터빈(HPT) 블레이드</strong>. 날개 표면과 앞전에 작은 <strong>필름 냉각 홀</strong>이 줄지어 뚫려 있고, 뿌리를 통해 찬 공기가 들어온다. 이 홀들이 ‘금속 위의 찬 공기 막’을 만든다.<span class="credit">사진: Nubifer, <a href="https://commons.wikimedia.org/wiki/File:CFM56_High_Pressure_Turbine_Blade.JPG" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec6">6. ③ 열차폐 코팅(TBC) — 세라믹 ‘외투’로 157.5 K를 더 번다</h2>
+        <p>필름 막 위에 한 겹 더 입힌다. <strong>열차폐 코팅(TBC, thermal barrier coating)</strong>은 니켈 초합금 위에 열전도율이 낮은 세라믹 — 보통 <strong>이트리아 안정화 지르코니아(YSZ, yttria-stabilized zirconia, Y<sub>2</sub>O<sub>3</sub> 7~8 wt%)</strong> — 를 100~300 μm 두께로 씌운 것이다. 그 아래에는 접착층(bond coat, MCrAlY)을 둔다. 24편 2장에서 계산한 대로 <strong>YSZ 250 μm는 약 157.5 K</strong>의 온도 강하를 만든다 — 필름 냉각(η 0.40 → 1,450 K)에 TBC(157.5 K)를 더하면 금속은 <strong>1,290 K 부근</strong>에서 버틴다. 가스(1,850 K)보다 560 K, 금속 녹는점(≈1,600 K)보다 300 K 가까이 낮다.</p>
+        <p>대가는 <strong>박리(spallation)</strong>다. TBC는 열팽창이 금속과 달라 반복 가열·냉각에서 들뜨고 떨어진다. GE가 LEAP의 HPT 정익 슈라우드에 CMC(세라믹 기지 복합재)를 처음 쓴 것도, GE9X가 CMC 사용을 늘린 것도 냉각 공기를 줄이려는 시도다 — 지금은 정익(stator) 쪽에 주로 쓰고 회전 블레이드는 아직 금속이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch03-photo4-tbc-hot-rig.jpg" width="1300" height="975" loading="lazy" decoding="async" alt="NASA 고온 가스 시험대에서 열차폐 코팅을 입힌 스테이터 블레이드에 강렬한 불꽃이 부딪히는 사진. 블레이드가 주황빛으로 달아오르고 있다.">
+          <figcaption>그림 3-4. <strong>TBC를 입힌 스테이터 블레이드의 고온 가스 시험</strong>(NASA Lewis, 1975). 1피트 길이의 블레이드에 열차폐 코팅을 입혀 강한 화염에 노출시켜 강도를 시험한다. 세라믹 외투가 열을 막아 주는 동안 금속이 버틴다.<span class="credit">사진: NASA Glenn Research Center, <a href="https://commons.wikimedia.org/wiki/File:Stator_Blade_with_Thermal_Barrier_Testing_on_Hot_Gas_Rig_(GRC-1975-C-01372).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-3-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-3</span><h3 class="formula-card__title">필름 냉각 효능과 TBC 온도 강하 — 금속 벽면 온도 계산</h3></div>
+          <p class="formula-card__where">단열 벽온도 · 효능 η<sub>f</sub> · TBC 열저항 · 벽면 온도 어림</p>
+          <p class="formula-card__why">뜨거운 가스와 차가운 금속 사이에 ‘찬 공기 막’(필름)과 ‘세라믹 외투’(TBC)를 넣어 벽면 온도를 낮춘다. 필름 효능 η<sub>f</sub>는 가스·냉각 공기 온도 차의 몇 할을 막았는지이고, TBC는 열전도율 k가 작아 열유속 q에서 ΔT = q·t/k만큼 온도를 떨어뜨린다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">필름 냉각 효능</span><span class="eq-body">η<sub>f</sub> = (<i>T</i><sub>g</sub> − <i>T</i><sub>aw</sub>) / (<i>T</i><sub>g</sub> − <i>T</i><sub>c</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">단열 벽온도</span><span class="eq-body"><i>T</i><sub>aw</sub> = <i>T</i><sub>g</sub> − η<sub>f</sub>·(<i>T</i><sub>g</sub> − <i>T</i><sub>c</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (T<sub>g</sub> 1,850 · T<sub>c</sub> 850 K)</span><span class="eq-body">η<sub>f</sub> 0.20 → 1,650 K · 0.30 → 1,550 K · <strong>0.40 → 1,450 K</strong> · 0.50 → 1,350 K</span></div>
+            <div class="eq-line"><span class="eq-label">TBC 온도 강하</span><span class="eq-body">Δ<i>T</i><sub>TBC</sub> = <i>q</i>·<i>t</i> / <i>k</i>  → YSZ 250 μm · <strong>157.5 K</strong> (24편 2장)</span></div>
+            <div class="eq-line"><span class="eq-label">벽면 쪽 온도 어림</span><span class="eq-body"><i>T</i><sub>metal</sub> ≈ 1,450 − 157.5 = <strong>1,292.5 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">냉각 공기</span><span class="eq-body">HPT 냉각에 압축기 공기의 <strong>15~25 %</strong> (최대 시점 20 % 안팎)</span></div>
+            <div class="eq-line"><span class="eq-label">비교</span><span class="eq-body">가스 1,850 K · 금속 녹는점 ≈1,600 K · 벽면 1,293 K</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>g</sub>, <i>T</i><sub>c</sub>, <i>T</i><sub>aw</sub></td><td><span class="sym-term">가스 온도, 냉각 공기 온도, 단열 벽온도</span> <span class="sym-origin">(hot gas temperature, coolant temperature, adiabatic wall temperature)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">η<sub>f</sub></td><td><span class="sym-term">필름 냉각 효능</span> <span class="sym-origin">(film cooling effectiveness)</span><br><span class="sym-desc">0이면 막 없음, 1이면 벽이 냉각 공기 온도</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>q</i></td><td><span class="sym-term">벽면 열유속</span> <span class="sym-origin">(wall heat flux)</span></td><td class="sym-unit-cell">W/m²</td></tr>
+            <tr><td class="sym-cell"><i>t</i>, <i>k</i></td><td><span class="sym-term">TBC 두께, 열전도율</span> <span class="sym-origin">(coating thickness, thermal conductivity)</span><br><span class="sym-desc">YSZ: 250 μm, k는 1 W/(m·K) 안팎</span></td><td class="sym-unit-cell">m · W/(m·K)</td></tr>
+            <tr><td class="sym-cell">TBC, YSZ</td><td><span class="sym-term">열차폐 코팅, 이트리아 안정화 지르코니아</span> <span class="sym-origin">(thermal barrier coating, yttria-stabilized zirconia)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 냉각 공기는 공짜가 아니다. 압축기에서 615 kJ/kg을 들여 누른 공기 20 %가 터빈에서 팽창 일을 하지 않으므로 사이클 비일이 그만큼 줄어든다. “냉각은 성능과 수명의 저울”이라는 말이 그래서 나온다. 24편 2장의 라이너 TBC 157.5 K는 같은 계산에서 나온 값이다.</p>
+        </section>
+
+        <h2 id="sec7">7. 니켈 초합금 단결정(Single-Crystal, SX) 블레이드 — 결정립계를 없앤다</h2>
+        <p>1,150 K가 넘는 금속은 천천히 늘어나다 끊어진다 — <strong>크리프(creep)</strong>다. 니켈 초합금은 ‘여러 결정(다결정)’으로 주조하면 <strong>결정립계(grain boundary)</strong>라는 약한 이음매가 많은데, 고온에서 이 경계를 따라 미끄럼과 공동(空洞)이 생겨 크리프 파손이 빨라진다. 해법은 <strong>결정립계를 아예 없애는 것</strong> — 블레이드 전체를 <strong>한 결정(single crystal)</strong>으로 주조한다. <strong>방향성 응고(DS, directionally solidified)</strong>로 결정립을 수직 방향으로만 길러 경계를 ‘가로로’ 없앤 것이 그 전 단계다.</p>
+        <p>단결정은 <strong>나선 선택기(피그테일, spiral selector)</strong>로 씨앗 결정 하나만 골라 키운다. 브리지먼–스토크바거(Bridgman–Stockbarger) 방식으로 주형을 천천히 내리며 한 방향으로 응고시킨다. 결정립계 강화 원소(C·B·Hf·Zr)를 빼고 Re(레늄)를 넣어 — <strong>CMSX-4</strong>(Re 3 %, 2세대, 1991), <strong>CMSX-10</strong>(Re 6 %, 3세대), <strong>René N5</strong>, <strong>PWA 1484</strong> — 1,050~1,100 °C의 금속 온도에서 버틴다. 그림 3-5가 NASA가 1981년에 찍은 P&W 1단 HPT 단결정 블레이드 주조품이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch03-photo1-single-crystal-blade.jpg" width="1000" height="1187" loading="lazy" decoding="async" alt="어두운 배경 앞에 세워진 단결정 고압 터빈 블레이드 주조품 사진. 은빛 날개가 위로 길게 뻗고 아래에는 두툼한 뿌리가 있다.">
+          <figcaption>그림 3-5. <strong>1단 고압 터빈 단결정(SX) 블레이드 주조품</strong>(P&amp;W, NASA 에너지 효율 엔진, 1981). 날개 전체가 한 결정으로 자라 결정립계가 없다 — 고온 크리프에 가장 강한 형태다.<span class="credit">사진: Donald Huebler / NASA, <a href="https://commons.wikimedia.org/wiki/File:255-GRC-1981-C-06376_EEE_P%26W_-_1st_stage_HPT_single_crystal_blade_casting.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch03-photo2-hpt-rotor.jpg" width="1300" height="1020" loading="lazy" decoding="async" alt="시험대 위에 놓인 2단 고압 터빈 로터 사진. 원통 아래쪽에 회전 날개가 여러 장 둘러 있고 위쪽으로 긴 축이 뻗어 있다.">
+          <figcaption>그림 3-6. <strong>고압 터빈(HPT) 2단 로터</strong>(GE 에너지 효율 엔진, NASA 1982). 위쪽 축이 고압 압축기를 돌린다. 이 작은 2단이 9~10단 압축기를 감당한다 — 터빈의 부하 ψ가 압축기의 3~4배이기 때문이다.<span class="credit">사진: Donald Huebler / NASA, <a href="https://commons.wikimedia.org/wiki/File:255-GRC-1982-C-02404_EEE_GE_-_HPT_stages_rotor.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-3-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-4</span><h3 class="formula-card__title">크리프 수명 — 온도 50 K가 수명을 10배 바꾼다</h3></div>
+          <p class="formula-card__where">Larson–Miller 파라미터 · Arrhenius · 수명 비교</p>
+          <p class="formula-card__why">크리프 파손까지 걸리는 시간 t<sub>r</sub>은 온도에 극도로 민감하다. 실무에서는 Larson–Miller 파라미터 P = T(C + log₁₀ t<sub>r</sub>)로 ‘온도-수명’을 한 선 위에 놓고 비교한다. 같은 응력에서 T가 50 K 오르면 수명은 10배 가까이 줄어든다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">Larson–Miller</span><span class="eq-body"><i>P</i> = <i>T</i>·(<i>C</i> + log<sub>10</sub> <i>t</i><sub>r</sub>)   (C ≈ 20, T는 K)</span></div>
+            <div class="eq-line"><span class="eq-label">수명 역산</span><span class="eq-body">log<sub>10</sub> <i>t</i><sub>r</sub> = <i>P</i>/<i>T</i> − <i>C</i>   (P = 27,600 K 예)</span></div>
+            <div class="eq-line"><span class="eq-label">1,150 K</span><span class="eq-body">log t<sub>r</sub> = 24.00 − 20 = 4.00 → <strong>10,000 h</strong></span></div>
+            <div class="eq-line"><span class="eq-label">1,200 K · 1,250 K</span><span class="eq-body">3.00 → <strong>1,000 h</strong> (10배↓) · 2.08 → <strong>120 h</strong> (83배↓)</span></div>
+            <div class="eq-line"><span class="eq-label">Arrhenius (Q 450 kJ/mol)</span><span class="eq-body"><i>t</i> ∝ exp(Q/RT) → 1,150→1,200 K <strong>7.1배↓</strong> · 1,200→1,250 K <strong>6.1배↓</strong></span></div>
+            <div class="eq-line"><span class="eq-label">1,100 K이면</span><span class="eq-body">log t<sub>r</sub> = 5.09 → <strong>123,285 h</strong> (14년 넘게)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>P</i></td><td><span class="sym-term">Larson–Miller 파라미터</span> <span class="sym-origin">(Larson–Miller parameter)</span><br><span class="sym-desc">재료·응력이 같으면 상수</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i>, <i>t</i><sub>r</sub></td><td><span class="sym-term">절대 온도, 크리프 파단 시간</span> <span class="sym-origin">(absolute temperature, rupture time)</span></td><td class="sym-unit-cell">K · h</td></tr>
+            <tr><td class="sym-cell"><i>C</i></td><td><span class="sym-term">재료 상수</span> <span class="sym-origin">(material constant, ≈20)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>Q</i>, <i>R</i></td><td><span class="sym-term">크리프 활성화 에너지, 기체상수</span> <span class="sym-origin">(activation energy, gas constant)</span><br><span class="sym-desc">Q는 400~500 kJ/mol(초합금 γ′ 래프팅/전위)</span></td><td class="sym-unit-cell">J/mol · 8.314 J/(mol·K)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 두 모델(Larson–Miller, Arrhenius)이 모두 “50 K에 7~10배”를 가리킨다. 그래서 TIT 100 K 인상은 곧 ‘수명 50~100배’의 위협이고, 냉각·TBC·단결정을 함께 올리지 않으면 블레이드가 며칠 만에 늘어난다. 실제 항공 엔진은 이 시간을 수천 시간으로 맞추려고 TIT를 1,850~2,000 K에 묶는다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-3. 터빈 냉각 3총사 — 하는 일과 대표 수치 (그림 3-2)</caption>
+            <thead><tr><th>기술</th><th>하는 일</th><th>대표 수치</th></tr></thead>
+            <tbody>
+              <tr><th>① 내부 사행·충돌 냉각</th><td>냉각 공기를 날개 안 4패스로 오르내리게 하고(사행), 앞전은 배플 구멍으로 벽에 부딪힌다(충돌)</td><td>냉각 공기 15~25 % · 리브 난류 촉진 · 뒤끝 핀-핀</td></tr>
+              <tr><th>② 필름 냉각 홀</th><td>표면 구멍에서 찬 공기를 내보내 ‘막’을 만든다</td><td>η<sub>f</sub> 0.30~0.50 → 단열 벽온도 1,350~1,550 K (T<sub>g</sub> 1,850 K)</td></tr>
+              <tr><th>③ TBC (YSZ)</th><td>세라믹 외투로 열을 막는다 · 접착층 MCrAlY</td><td>YSZ 250 μm → <strong>157.5 K</strong> · 금속 ~1,292.5 K</td></tr>
+              <tr><th>+ 단결정(SX) 블레이드</th><td>결정립계를 없애 크리프를 막는다 · 나선 선택기로 한 결정만</td><td>CMSX-4(Re 3 %) · René N5 · 1,150→1,200 K에서 수명 10배↓</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-3. TBC 157.5 K는 24편 2장의 계산(YSZ 250 μm)을 그대로 썼다. TIT가 금속 녹는점(~1,600 K)을 넘어선 지는 오래다 — 1970년대 필름 냉각 도입 이후 1,850~2,000 K까지 올라왔다(장거리용 최신 엔진 T41 약 2,000 K, 단거리·고사이클 엔진은 그보다 150 K 낮은 ~1,850 K; CFM56 ~1,650 K · LEAP ~1,850 K, Leeham 2024).</figcaption>
+        </figure>
+
+        <h2 id="sec8">8. 손계산 예제 2문항</h2>
+        <p>3장의 두 식(반동도·삼각형, TIT 사이클·크리프)을 손으로 풀어 보자. <code>turbomachinery_overview.py</code>의 <code>ch03_ex1</code>·<code>ch03_ex2</code>와 235행 CSV로 확인할 수 있다.</p>
+        <div class="callout">
+          <strong>예제 1. 50 % 반동 터빈 한 단 — U 350, C<sub>x</sub> 200, α<sub>1</sub> 60°</strong>
+          터빈 한 단이 <i>U</i> = 350 m/s, <i>C</i><sub>x</sub> = 200 m/s, 노즐 출구 절대 유동각 α<sub>1</sub> = 60°로 설계됐다. 반동도 R = 0.5(대칭 삼각형). (1) C<sub>θ1</sub>과 C<sub>θ2</sub>는? (2) ΔC<sub>θ</sub>, Δh<sub>0</sub>, ψ는? (3) C<sub>1</sub>, W<sub>1</sub>, W<sub>2</sub>, C<sub>2</sub>는? (4) 로터의 정엔탈피 하강은? (5) 같은 U·C<sub>x</sub>에서 충동(R = 0, α<sub>1</sub> 70°)이면 상대 회전각은 얼마나 되나?
+        </div>
+        <p><strong>풀이.</strong> (1) C<sub>θ1</sub> = 200·tan 60° = <strong>346.4 m/s</strong>; 대칭 조건 C<sub>θ2</sub> = U − C<sub>θ1</sub> = <strong>3.6 m/s</strong>. (2) ΔC<sub>θ</sub> = 342.8 m/s; Δh<sub>0</sub> = 350 × 342.8 = <strong>120.0 kJ/kg</strong>; ψ = 120,000/350² = <strong>0.98</strong>. (3) C<sub>1</sub> = √(200² + 346.4²) = <strong>400.0 m/s</strong>; W<sub>1</sub> = √(200² + (−3.6)²) = <strong>200.0 m/s</strong>; W<sub>2</sub> = √(200² + (−346.4)²) = <strong>400.0 m/s</strong>; C<sub>2</sub> = <strong>200.0 m/s</strong>. (4) Δh<sub>로터</sub> = R·Δh<sub>0</sub> = <strong>60.0 kJ/kg</strong>. (5) 충동 α<sub>1</sub> 70°: C<sub>θ1</sub> 549.5, W<sub>θ1</sub> 199.5, β<sub>1</sub> 44.9°, β<sub>2</sub> −44.9° → 상대 회전각 <strong>89.9°</strong>(50 % 반동은 61.0°), Δh<sub>0</sub> 139.6 kJ/kg, ψ 1.14.</p>
+        <div class="callout">
+          <strong>예제 2. TIT 1,700 → 1,800 K, 그리고 크리프 수명</strong>
+          OPR 40, η<sub>c</sub> = 0.88, η<sub>t</sub> = 0.90, T<sub>0</sub> = 288.15 K, c<sub>p,a</sub> 1,005·c<sub>p,g</sub> 1,150 J/(kg·K), γ<sub>a</sub> 1.4·γ<sub>g</sub> 1.33. (1) TIT 1,700 K와 1,800 K의 열효율·비일을 구하라. (2) 100 K 올린 이득은? (3) 제트 속도는 몇 % 오르나? (4) 어떤 블레이드가 1,150 K에서 10,000 h를 버틴다(Larson–Miller P 27,600 K, C 20). 1,200 K에서는 몇 h인가? (5) Arrhenius(활성화 에너지 450 kJ/mol)로 보면?
+        </div>
+        <p><strong>풀이.</strong> T<sub>2</sub> = 288.15[1 + (40<sup>0.2857</sup> − 1)/0.88] = 900.1 K, w<sub>c</sub> = 615.1 kJ/kg. (1) TIT 1,700 K: w<sub>t</sub> = 0.90 × 1.15 × 1,700 × (1 − 40<sup>−0.248</sup>) = 1,055.0 kJ/kg → w<sub>net</sub> = <strong>439.9 kJ/kg</strong>; q<sub>in</sub> = 1,150 × 1,700/1,000 − 1.005 × 900.1 = 1,050.4 kJ/kg → η<sub>th</sub> = 439.9/1,050.4 = <strong>41.88 %</strong>. TIT 1,800 K: w<sub>t</sub> = 1,117.1 → <strong>502.0 kJ/kg</strong>; q<sub>in</sub> = 1,165.4 kJ/kg → η<sub>th</sub> = <strong>43.08 %</strong>. (2) 효율 <strong>+1.19 %p</strong>(상대 +2.9 %), 비일 <strong>+14.1 %</strong>. (3) √(1800/1700) = <strong>1.029</strong> → +2.9 %. (4) log t<sub>r</sub> = 27,600/1,200 − 20 = 3.00 → <strong>1,000 h</strong>(10배 감소). (5) exp[(450,000/8.314)(1/1,150 − 1/1,200)] = exp(1.962) = <strong>7.1배 감소</strong> — 두 모델이 같은 방향을 가리킨다.</p>
+
+        <h2 id="sec9">9. 정리 — 그리고 2부로</h2>
+        <p>3장의 답을 한 줄로 줄이면 이렇다. <strong>터빈은 가스의 선회를 빼앗아 일을 뽑는 기계로, 압축기보다 3~4배 무겁게(ψ 1~2) 일한다. 충동(R = 0)은 노즐이 압력을 다 떨어뜨리고, 50 % 반동(R = 0.5)은 노즐·로터가 반씩 나눠 대칭 삼각형을 만든다. TIT 100 K는 효율 +1.2 %p·비일 +14 %를 주지만 크리프 수명을 10배 깎는다 — 그래서 사행·충돌 냉각, 필름 냉각 홀, TBC(157.5 K), 단결정(SX)이 한 세트로 올라가야 한다.</strong></p>
+        <p>1부(프롤로그 + 1~3장)는 이것으로 끝난다. 2부는 여기서 <strong>응용 회전기계</strong>로 넓어진다. 4장에서 <strong>ACM과 터보익스팬더</strong>(역브레이튼·부트스트랩·극저온 팽창), 5장에서 <strong>로켓 터보펌프</strong>(RS-25 HPFTP 3단 원심 펌프 + 2단 터빈, 35,360 rpm·53 MW), 6장에서 <strong>터보차저와 Python 1D 해석</strong>으로 26편을 닫는다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>turbomachinery_overview.py</code>를 실행해 <code>ch03_reaction50/dh0 119987</code>과 <code>ch03_impulse/turning 89.9</code>를 예제와 맞춰 본다. ② <code>ch03_tit/d_eta_1800 1.19</code>와 <code>d_work_1800 14.1</code>을 꺼내, “TIT 100 K가 효율보다 비일에 더 크게 작용한다”를 한 줄로 설명해 본다. ③ <code>ch03_creep/LM_T_1200_hours 1000</code>을 P = 27,600 K로 손으로 검산한다. ④ <code>ch03_cooling/film_eta_40_Taw 1450</code>에서 η<sub>f</sub>를 0.50으로 올리면 T<sub>aw</sub>가 어떻게 되는지 계산하고, 냉각 공기를 더 쓸지의 저울을 생각해 본다. ⑤ 그림 3-2(a)에서 냉각 공기의 경로(뿌리 → 사행 → 필름 홀 → 뒤끝)를 손가락으로 따라가 본다.</div>
+
+        <h2 id="sec10">10. 다운로드</h2>
+        <p>이 장의 표·예제 수치는 모두 프롤로그와 같은 스크립트·CSV에 들어 있다(<code>ch03_reaction50</code>·<code>ch03_impulse</code>·<code>ch03_tit</code>·<code>ch03_cooling</code>·<code>ch03_creep</code>·<code>ch03_ex1</code>·<code>ch03_ex2</code> 절). <code>python3 turbomachinery_overview.py</code>로 다시 만들 수 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">turbomachinery_overview.py — 26편 1부 통합 계산기 (3장 절 포함)</span>
+            <span class="dl-card__d">ch03_reaction50·ch03_impulse(속도 삼각형·R·회전각), ch03_tit(TIT 1,600~2,000 K 브레이튼 효율·비일), ch03_cooling(필름 효능·TBC·벽면 온도), ch03_creep(Larson–Miller·Arrhenius), ch03_ex1·ch03_ex2(손계산 검산)를 계산한다.</span>
+            <span class="dl-card__meta">turbomachinery_overview.py · 23,858 B · 476행<br>sha256 65e46f35…925bfe</span>
+            <a class="dl-btn" href="assets/downloads/turbomachinery_overview.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 235행 × 5열</span>
+            <span class="dl-card__t">turbomachinery_overview.csv — 3장 표·예제 수치</span>
+            <span class="dl-card__d">section · name · value · unit · note. 예: ch03_reaction50/dh0 119987.1 J/kg, turning 61.0 deg, ch03_impulse/turning 89.9 deg, ch03_tit/TIT_1800_eta 43.08 %, TIT_1800_w_net 502.0 kJ/kg, ch03_cooling/film_eta_40_Taw 1450.0 K, ch03_creep/LM_T_1200_hours 1000 h, Arr_Q450_1150_1200 7.1 배.</span>
+            <span class="dl-card__meta">turbomachinery_overview.csv · 11,257 B · 235행<br>sha256 c607096f…ca8d7b</span>
+            <a class="dl-btn" href="assets/downloads/turbomachinery_overview.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.grc.nasa.gov/www/k-12/airplane/turbine.html" rel="noopener">NASA Glenn — Turbine Engine Thermodynamics</a> · <a href="https://leehamnews.com/2024/08/30/bjorns-corner-new-engine-development-part-22-high-turbine-technologies/" rel="noopener">Leeham News — Bjorn’s Corner: High Turbine technologies (2024)</a> · <a href="https://leehamnews.com/2015/01/19/fundamentals-of-airliner-performance-part-6-the-engine/" rel="noopener">Leeham News — Fundamentals of airliner performance, Part 6: The engine (LEAP TIT·냉각 20 %)</a> · <a href="https://www.aero-mag.com/ge-aviation-ge9x-boeing-777x" rel="noopener">Aero Magazine — GE9X: Longer, wider, higher (1,316 °C)</a> · <a href="https://doi.org/10.7449/2004/superalloys_2004_45_52" rel="noopener">Harris &amp; Wahl — Improved Single Crystal Superalloys, CMSX-4 (SLS)[La+Y] and CMSX-486 (2004)</a> · <a href="https://doi.org/10.1115/97-gt-117" rel="noopener">Broomfield et al. — Development and Turbine Engine Performance of Three Advanced Rhenium Containing Superalloys (1997)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11900925/" rel="noopener">Gancarczyk et al. — Creep Resistance in Single-Crystal CMSX-4 Turbine Blades (2025)</a> · <a href="https://www.tms.org/Superalloys/10.7449/1992/Superalloys_1992_297_306.pdf" rel="noopener">Harris et al. — CMSX-4 and CM 186 LC for Single Crystal and DS Blade Applications (1992)</a> · <a href="https://commons.wikimedia.org/wiki/File:255-GRC-1981-C-06376_EEE_P%26W_-_1st_stage_HPT_single_crystal_blade_casting.jpg" rel="noopener">Donald Huebler / NASA — P&amp;W 1st stage HPT single crystal blade casting (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:255-GRC-1982-C-02404_EEE_GE_-_HPT_stages_rotor.jpg" rel="noopener">Donald Huebler / NASA — GE EEE HPT stages rotor (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:CFM56_High_Pressure_Turbine_Blade.JPG" rel="noopener">Nubifer — CFM56 HPT Blade (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Stator_Blade_with_Thermal_Barrier_Testing_on_Hot_Gas_Rig_(GRC-1975-C-01372).jpg" rel="noopener">NASA GRC — Stator Blade with Thermal Barrier Testing (Wikimedia Commons)</a> · <a href="p24-ch02.html">24편 2장. 라이너 냉각·스월러·TBC (157.5 K)</a> · <a href="p26-ch01.html">26편 1장. 팬과 축류 · 원심 압축기</a> · <a href="p26-ch02.html">26편 2장. 압축기 서지 · 실속</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p26-ch02.html">
+          <span class="k">이전 글</span>
+          <span class="t">26편 2장. 압축기 서지(Surge) · 실속(Stall)과 안정 제어 — 압축기 맵 · IGV/VSV · 블리드 밸브 · 다축</span>
+        </a>
+        <a class="next" href="p5-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">12편 프롤로그. 사건과 사람이 하늘을 밀어 올렸다 — 12편을 여는 이야기</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#p25-outline">25편 목차</a> · <a href="index.html#p26-outline">26편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224p"></script>
+</body>
+</html>

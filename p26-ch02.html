@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>26편 2장. 압축기 서지(Surge) · 실속(Stall)과 안정 제어 — 압축기 맵 · IGV/VSV · 블리드 밸브 · 다축 — 바람과 불의 공학</title>
+<meta name="description" content="26편 2장 — 압축기 서지·실속과 안정 제어: 회전 실속 셀(로터의 20~50 % 속도, 6,000 rpm→1,200~3,000 rpm, 스파이크 60~80 %, 셀 1회전 0.03 s), 서지(전체 역류, 5~20 Hz), 압축기 맵(속도선 55~100 %·서지선·작동선·등효율 0.80~0.86·초킹), 정정 유량·회전수(J58 마하 3.2 678 K→정정 4,823 rpm), 서지 마진 SM 31.8 %(간단 정의 20.8 %, 90 % 31.0 %, 밀려 올라가면 13.6 %), 안정 제어 3총사(IGV/VSV J58·CFM56, 블리드 밸브 VBV J58 4단 20 %≈11.4 kg/s, 다축 2·3스풀 CFM56·GE90·Trent), 입사각 +4.76°(Cx 150→120·φ 0.50→0.40), 손계산 2문항. 도해 2·실사 3·표 2·수식 카드 3.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p26-ch02.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="26편 2장. 압축기 서지(Surge) · 실속(Stall)과 안정 제어 — 압축기 맵 · IGV/VSV · 블리드 밸브 · 다축">
+<meta property="og:description" content="회전 실속 셀 20~50 % 속도·서지 5~20 Hz, 압축기 맵·서지 마진 SM 31.8 %, 정정 유량·회전수, IGV/VSV·블리드 밸브(VBV)·다축, J58 4단 블리드 20 %, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p26-ch02.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p26-ch02-fig1-compressor-map.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "26편 2장. 압축기 서지(Surge) · 실속(Stall)과 안정 제어 — 압축기 맵 · IGV/VSV · 블리드 밸브 · 다축",
+  "description": "회전 실속 셀 20~50 % 속도·서지 5~20 Hz, 압축기 맵·서지 마진 SM 31.8 %, 정정 유량·회전수, IGV/VSV·블리드 밸브(VBV)·다축, J58 4단 블리드 20 %, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p26-ch02.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p26-ch02.html",
+  "image": "https://sangwookjin.github.io/assets/img/p26-ch02-fig1-compressor-map.png",
+  "articleSection": "26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p26-outline">26편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p26-outline">26편 · 터보머시너리 총람</a>
+        </nav>
+      <header class="article-head">
+        <p class="eyebrow">26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프 · 2장</p>
+        <span class="chip">26편 · 2장</span>
+        <h1>압축기 서지(Surge) · 실속(Stall)과 안정 제어 — <span style="white-space:nowrap">압축기 맵 · IGV/VSV ·</span> <span style="white-space:nowrap">블리드 밸브 · 다축</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 28분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">압축기는 ‘공기를 밀어 넣는’ 기계인데, 너무 세게 밀면 <strong>공기가 거꾸로 흐른다</strong>. 유량을 조금 줄이면 특정 유로가 먼저 막혀 <strong>회전 실속(rotating stall)</strong>의 셀이 로터의 20~50 % 속도로 돌고, 깊어지면 <strong>서지(surge)</strong>로 압축기 전체가 수 Hz~수십 Hz로 역류한다. 이 장은 <strong>압축기 맵</strong>의 서지선·작동선·등효율선을 읽고 <strong>서지 마진 31.8 %</strong>를 계산하며, <strong>IGV/VSV · 블리드 밸브(VBV) · 다축</strong> 세 가지 방지 기술을 22편 2장의 J58과 잇는다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 압축기의 벽 — 왜 유량을 줄이면 날개가 실속하나</h2>
+        <p>압축기 날개는 ‘공기를 뒤로 밀어 압력을 올리는’ 작은 에어포일이다. 공기가 날개 앞전에 <strong>어떤 각도(입사각)</strong>로 들어오느냐가 핵심이다. 유량이 설계대로면 공기는 날개와 매끄럽게 흐른다. 그런데 <strong>유량을 줄이면</strong>(스로틀을 닫으면) 축방향 속도 C<sub>x</sub>가 작아지고, 같은 날개 속도 U에서 상대 유동각 β<sub>1</sub> = atan(U/C<sub>x</sub>)가 커진다(식 0-2). 공기가 날개를 <strong>너무 비스듬히</strong> 때리는 것이다.</p>
+        <p>입사각이 어떤 한계를 넘으면 날개 윗면(흡입면)의 경계층이 떨어져 나온다 — <strong>실속(stall)</strong>이다. 실속한 유로는 압력을 더 올리지 못하고, 반대로 압력이 낮은 이웃 유로로 공기가 되돌아 흐르는 소용돌이를 만든다. 압축기 입장에서 이것은 ‘배출구 압력이 내가 낼 수 있는 압력보다 높아진’ 상태다. 압축기의 <strong>서지선(surge line)</strong>이 바로 이 한계를 이은 선이다(그림 2-1).</p>
+
+        <h2 id="sec2">2. 회전 실속(Rotating Stall) — ‘막힌 유로’ 다발이 천천히 돈다</h2>
+        <p>압축기 한 유로가 실속하면 그 유로는 유량을 거의 통과시키지 못한다. 이웃 유로가 그 유량을 넘겨받아 입사각이 더 커지고, 곧 같이 실속한다. 이렇게 <strong>실속 구역(셀, cell)</strong>이 원주 방향으로 옆 유로로 옮겨 가며 <strong>로터와 같은 방향으로, 로터보다 느리게</strong> 도는 현상이 <strong>회전 실속</strong>이다. 실험과 이론(Moore–Greitzer, Cumpsty)에 따르면 완전히 발달한 셀의 전파 속도는 로터 회전수의 <strong>20~50 %</strong>다.</p>
+        <p>처음에는 날개 1~수 피치 크기의 작은 실속(스파이크, spike)이 로터의 <strong>60~80 %</strong> 속도로 돌다가, 2회전 안에 20~50 %의 완전 발달 셀로 자란다. 셀은 1개일 수도, 여러 개일 수도 있다. 로터 6,000 rpm이면 셀은 1,200~3,000 rpm으로 돌고, 1개가 한 바퀴 도는 데 약 0.03~0.05 s다. 압축기 전체 유량은 거의 그대로인데 특정 위치만 죽어 있으므로, <strong>평균 성능은 계단처럼 떨어지고 날개는 피로·플러터에 시달린다</strong>.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p26-ch02-fig2-rotating-stall.png" width="1600" height="960" loading="lazy" decoding="async" alt="회전 실속 도해. 왼쪽 (a)는 압축기 정면 환형 단면으로, 위쪽에 붉은 실속 셀이 있고 로터 회전(시계 방향)과 셀 전파(더 느린 시계 방향)가 화살표로 표시되어 있다. 오른쪽 (b)는 날개 열을 펼쳐 한 유로가 역류 소용돌이로 막히고 이웃 유로가 다음 차례인 모습을 보여 준다. 아래에는 회전 실속과 서지의 차이를 적은 두 상자가 있다.">
+          <figcaption>그림 2-1. 회전 실속(Rotating Stall) — (a) 압축기 정면 환형 단면: 실속 셀 1개가 로터와 같은 방향으로 더 느리게(20~50 %) 돈다. (b) 날개 열을 펼친 모습: 막힌 유로의 역류 소용돌이와 이웃 유로로 옮겨 가는 셀. 아래 두 상자는 회전 실속(국소·유량 일정)과 서지(전체·역류)의 차이다.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 서지(Surge) — 압축기 전체가 ‘숨을 몰아쉰다’</h2>
+        <p>회전 실속이 깊어지거나, 배출구 압력이 압축기의 압력 상승 능력을 넘어서면 <strong>서지(surge)</strong>로 넘어간다. 서지는 회전 실속과 달리 <strong>축대칭(전체) 현상</strong>이다 — 압축기 전체 유량이 크게 줄었다가, 배출구 압력이 떨어지면 공기가 <strong>거꾸로</strong> 흘러 들어오고, 다시 정상 흐름으로 돌아오기를 <strong>수 Hz~수십 Hz</strong>(주기 0.05~0.2 s)로 되풀이한다. 비행기 엔진에서 서지는 ‘펑’ 소리와 함께 엔진이 멈추거나 블레이드가 부러지는 사고로 이어질 수 있다.</p>
+        <p>정리하면 서지는 <strong>원인이 아니라 결과</strong>다. 날개 입사각이 커서 생기는 회전 실속이 국소 현상이고, 시스템(압축기 + 플리넘 + 노즐)의 압력 균형이 깨지면 전체가 진동하는 것이 서지다. 두 현상을 나란히 놓으면 표 2-1이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. 회전 실속(Rotating Stall) vs 서지(Surge)</caption>
+            <thead><tr><th>구분</th><th>회전 실속 (Rotating Stall)</th><th>서지 (Surge)</th></tr></thead>
+            <tbody>
+              <tr><th>범위</th><td>국소 · 원주 방향 비대칭(셀 1~여러 개)</td><td>전체 · 축대칭</td></tr>
+              <tr><th>유량</th><td>전체 유량은 거의 일정(위치별로만 다름)</td><td>전체 유량·압력이 크게 오르내림(역류)</td></tr>
+              <tr><th>시간 척도</th><td>셀이 로터의 20~50 % 속도로 회전(6,000 rpm → 1,200~3,000 rpm)</td><td>5~20 Hz(주기 0.05~0.2 s)의 저주파 진동</td></tr>
+              <tr><th>시작</th><td>스파이크 기동 60~80 % → 2회전 안에 발달 셀</td><td>회전 실속이 깊어지거나 배출구 압력 &gt; 압축기 능력</td></tr>
+              <tr><th>증상</th><td>압력비·효율 계단 하락 · 날개 진동·피로</td><td>‘펑’ 소리 · 역류 · 추력 상실 · 블레이드 파손</td></tr>
+              <tr><th>대응</th><td>입사각 제어(IGV/VSV) · 다축 분리</td><td>블리드 밸브 · 서지 마진 확보 · 작동선 관리</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-1. 셀 전파 속도 20~50 %, 스파이크 60~80 %는 Day·Moore·Greitzer·Cumpsty 계열 연구와 MIT 학위논문(2024)의 정리다. 셀 속도는 로터의 20~50 %(6,000 rpm에서 1,200~3,000 rpm), 35 % 전파 셀 1회전 약 0.03 s.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 압축기 맵 읽는 법 — 서지선 · 작동선 · 등효율선 · 서지 마진</h2>
+        <p>압축기의 성격을 한 장에 그린 것이 <strong>압축기 맵(compressor map)</strong>이다. 가로축은 <strong>정정 질량유량</strong>(ṁ√θ/δ), 세로축은 <strong>전압력비</strong>(PR)다. 같은 정정 회전수(N/√θ)에서 유량을 바꿔 가며 측정한 곡선이 <strong>속도선</strong>이고, 각 속도선의 왼쪽 끝(더 이상 압력을 못 올리는 점)을 이은 선이 <strong>서지선</strong>이다. 엔진이 실제로 일하는 점들의 궤적은 <strong>작동선</strong>이고, 그 주변에 <strong>등효율선</strong>(η 0.86·0.84·0.80)이 섬처럼 둘러 있다. 오른쪽 끝의 급경사 경계는 <strong>초킹(choke)</strong> — 유량이 더 늘지 않는 벽이다.</p>
+        <p>정정 유량·정정 회전수로 바꿔 그리는 이유는 간단하다. 고도·속도가 달라 입구 온도·압력이 변해도, <strong>상사(相似) 조건</strong>이 같으면 맵 위의 같은 점에서 돈다. 예를 들어 J58이 마하 3.2에서 입구 전온도 678 K가 되면 √θ = √(678/288.15) = 1.534 — 7,400 rpm이 <strong>정정 4,823 rpm</strong>으로 보여, 압축기는 ‘저속’ 영역의 맵에서 일하게 된다(22편 2장).</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p26-ch02-fig1-compressor-map.png" width="1600" height="904" loading="lazy" decoding="async" alt="압축기 맵 그래프. 가로축은 정정 질량유량 10~40 kg/s, 세로축은 전압력비 1~16이다. 파란 속도선 55~100 %가 오른쪽으로 휘어 내려가고, 왼쪽 끝을 이은 빨간 서지선 위쪽은 서지 영역 음영이다. 초록 작동선은 설계점 PR 12.0, 30 kg/s를 지나며, 서지 마진 31.8 % 계산 상자와 안정 제어 3총사 상자가 있다.">
+          <figcaption>그림 2-2. 압축기 맵 — 파란 속도선(정정 회전수 55~100 %), 빨간 서지선과 서지 영역, 초록 작동선(설계점 PR 12.0 · 30 kg/s), 녹색 점선 등효율 섬(η 0.80~0.86), 회색 점선 초킹 경계. 서지 마진 SM 31.8 %는 작동점과 같은 회전수 서지점(27.5 kg/s · PR 14.5) 사이의 거리로 계산한다.</figcaption>
+        </figure>
+
+        <p>서지선과 작동선 사이의 여유를 <strong>서지 마진(surge margin, SM)</strong>이라 한다. 두 정의가 흔히 쓰인다. 하나는 ‘같은 정정 회전수에서’ 작동점과 서지점의 유량·압력비를 함께 보는 식(식 2-2)이고, 다른 하나는 같은 유량에서 압력비만 보는 (PR<sub>s</sub> − PR<sub>op</sub>)/PR<sub>op</sub>다. 그림 2-2의 예(작동점 PR 12.0 · 30 kg/s, 100 % 서지점 PR 14.5 · 27.5 kg/s)에서 첫 식은 <strong>31.8 %</strong>, 둘째 식은 20.8 %다.</p>
+
+        <section class="formula-card" id="eq-2-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-1</span><h3 class="formula-card__title">정정 질량유량과 정정 회전수 — 맵의 두 축</h3></div>
+          <p class="formula-card__where">상사 조건 · 입구 온도·압력 보정 · J58 예</p>
+          <p class="formula-card__why">입구 온도·압력이 바뀌어도 압축기의 ‘모양’(마하수·유량비)이 같은 점을 비교하려면 유량을 √θ로, 회전수를 √θ로 나누고 압력은 δ로 나눈다. θ는 입구 전온도를 기준 온도로 나눈 값, δ는 입구 전압력을 기준 압력으로 나눈 값이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정정 질량유량</span><span class="eq-body"><i>ṁ</i><sub>corr</sub> = <i>ṁ</i>·√θ / δ   (θ = <i>T</i><sub>01</sub>/<i>T</i><sub>ref</sub>, δ = <i>p</i><sub>01</sub>/<i>p</i><sub>ref</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">정정 회전수</span><span class="eq-body"><i>N</i><sub>corr</sub> = <i>N</i> / √θ</span></div>
+            <div class="eq-line"><span class="eq-label">기준 (ISA 해수면)</span><span class="eq-body"><i>T</i><sub>ref</sub> 288.15 K · <i>p</i><sub>ref</sub> 101.325 kPa</span></div>
+            <div class="eq-line"><span class="eq-label">J58, 마하 3.2</span><span class="eq-body"><i>T</i><sub>01</sub> 678 K → √θ = <strong>1.534</strong> · 7,400 rpm → <strong>4,823 rpm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">같은 이치로</span><span class="eq-body">온도가 4배 오르면 정정 회전수는 절반(1/√4) — 원심·축류 모두 같은 점에서 돈다</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>ṁ</i>, <i>ṁ</i><sub>corr</sub></td><td><span class="sym-term">질량유량, 정정 질량유량</span> <span class="sym-origin">(mass flow rate, corrected mass flow)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">θ, δ</td><td><span class="sym-term">전온도비, 전압력비(기준 대비)</span> <span class="sym-origin">(temperature ratio, pressure ratio)</span><br><span class="sym-desc">θ = T<sub>01</sub>/T<sub>ref</sub>, δ = p<sub>01</sub>/p<sub>ref</sub></span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>N</i>, <i>N</i><sub>corr</sub></td><td><span class="sym-term">회전수, 정정 회전수</span> <span class="sym-origin">(rotational speed, corrected speed)</span></td><td class="sym-unit-cell">rpm</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>01</sub>, <i>p</i><sub>01</sub></td><td><span class="sym-term">압축기 입구 전온도·전압력</span> <span class="sym-origin">(inlet stagnation temperature/pressure)</span></td><td class="sym-unit-cell">K · Pa</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>ref</sub>, <i>p</i><sub>ref</sub></td><td><span class="sym-term">기준 온도·압력(ISA 해수면)</span> <span class="sym-origin">(reference temperature/pressure)</span></td><td class="sym-unit-cell">K · Pa</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 압축기 맵의 가로축이 ‘정정 질량유량’인 이유가 여기 있다. 고도 11 km(대기압 22.6 kPa)를 날아도 엔진의 ṁ와 PR이 맵의 어느 점에 있는지 정정 값으로 옮기면 같은 곡선 위에서 읽을 수 있다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-2-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-2</span><h3 class="formula-card__title">서지 마진(Surge Margin) — 작동선이 서지선에서 얼마나 먼가</h3></div>
+          <p class="formula-card__where">정의 두 가지 · 같은 회전수 서지점 · 예제 수치</p>
+          <p class="formula-card__why">작동점이 서지선에 가까울수록 작은 외란(급가속·유입 왜곡·블리드)에도 서지로 넘어간다. 서지 마진은 ‘같은 정정 회전수에서 작동점과 서지점 사이의 유량·압력비 여유’를 백분율로 잰 값이다. 보통 15~30 %를 확보한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의 (유량·압력비 함께)</span><span class="eq-body">SM = [(<i>ṁ</i><sub>op</sub>/<i>ṁ</i><sub>s</sub>)·(PR<sub>s</sub>/PR<sub>op</sub>) − 1] × 100 %</span></div>
+            <div class="eq-line"><span class="eq-label">간단 정의 (같은 유량)</span><span class="eq-body">SM<sub>PR</sub> = (PR<sub>s</sub> − PR<sub>op</sub>) / PR<sub>op</sub> × 100 %</span></div>
+            <div class="eq-line"><span class="eq-label">예 (100 % 속도)</span><span class="eq-body">작동점 PR 12.0 · 30 kg/s / 서지점 PR 14.5 · 27.5 kg/s</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body">SM = (30/27.5)(14.5/12) − 1 = 1.0909 × 1.2083 − 1 = <strong>31.8 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">간단 정의로는</span><span class="eq-body">(14.5 − 12)/12 = <strong>20.8 %</strong>  · 90 % 속도: (25/22.5)(11.2/9.5) − 1 = <strong>31.0 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">작동점이 밀려 올라가면</span><span class="eq-body">PR 13.0 · 28.0 kg/s → SM = (28/27.5)(14.5/13) − 1 = <strong>13.6 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">SM = 0이 되는 PR</span><span class="eq-body">PR<sub>op</sub> = PR<sub>s</sub>·(ṁ<sub>op</sub>/ṁ<sub>s</sub>) = 14.5 × 30/27.5 = <strong>15.82</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">SM</td><td><span class="sym-term">서지 마진</span> <span class="sym-origin">(surge margin)</span><br><span class="sym-desc">작동선과 서지선 사이의 여유(백분율)</span></td><td class="sym-unit-cell">%</td></tr>
+            <tr><td class="sym-cell">PR<sub>op</sub>, <i>ṁ</i><sub>op</sub></td><td><span class="sym-term">작동점의 전압력비·질량유량</span> <span class="sym-origin">(operating point pressure ratio, mass flow)</span></td><td class="sym-unit-cell">– · kg/s</td></tr>
+            <tr><td class="sym-cell">PR<sub>s</sub>, <i>ṁ</i><sub>s</sub></td><td><span class="sym-term">같은 정정 회전수의 서지점 전압력비·질량유량</span> <span class="sym-origin">(surge point pressure ratio, mass flow)</span></td><td class="sym-unit-cell">– · kg/s</td></tr>
+            <tr><td class="sym-cell">SM<sub>PR</sub></td><td><span class="sym-term">압력비만 본 간단 마진</span> <span class="sym-origin">(pressure-rise margin)</span></td><td class="sym-unit-cell">%</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 문헌마다 정의가 조금씩 다르다(유량만 보는 정의, 압력비만 보는 정의, 둘을 곱하는 정의). 중요한 것은 ‘같은 속도선 위에서’ 작동점과 서지점을 짝지어 비교하는 것이다. 31.8 %는 여유가 넉넉한 편이고, 13.6 %까지 내려가면 급가속·급감속에서 위험하다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-2-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-3</span><h3 class="formula-card__title">입사각과 회전 실속 셀 속도 — 유량이 20 % 줄면 각도가 4.8° 커진다</h3></div>
+          <p class="formula-card__where">입구 상대 유동각 · 유량 감소의 영향 · 셀 전파 속도</p>
+          <p class="formula-card__why">축방향 속도가 줄면 같은 날개 속도에서 상대 유동각 β<sub>1</sub>이 커진다. 20 % 유량 감소(150→120 m/s)만으로 β<sub>1</sub>이 63.4°→68.2°로 4.8° 커진다 — 이것이 실속의 출발점이다. 실속 셀은 로터의 20~50 % 속도로 돈다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">입구 상대 유동각</span><span class="eq-body">tan β<sub>1</sub> = (<i>U</i> − <i>C</i><sub>θ1</sub>) / <i>C</i><sub>x</sub>  →  <i>C</i><sub>θ1</sub> = 0이면 β<sub>1</sub> = atan(<i>U</i>/<i>C</i><sub>x</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">설계점 (U 300, C<sub>x</sub> 150)</span><span class="eq-body">φ = <strong>0.50</strong> · β<sub>1</sub> = atan(300/150) = <strong>63.43°</strong></span></div>
+            <div class="eq-line"><span class="eq-label">유량 20 % 감소 (C<sub>x</sub> 120)</span><span class="eq-body">φ = <strong>0.40</strong> · β<sub>1</sub> = <strong>68.20°</strong> → <strong>+4.76°</strong> (25 % 감소면 +6.01°)</span></div>
+            <div class="eq-line"><span class="eq-label">회전 실속 셀 속도</span><span class="eq-body"><i>f</i><sub>cell</sub> = (0.20~0.50)·<i>U</i>  → 6,000 rpm에서 <strong>1,200~3,000 rpm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">스파이크 기동</span><span class="eq-body">(0.60~0.80)·<i>U</i> → <strong>3,600~4,800 rpm</strong> · 2회전 안에 발달 셀로</span></div>
+            <div class="eq-line"><span class="eq-label">셀 1회전·서지 주기</span><span class="eq-body">35 % 전파 → 약 <strong>0.03 s</strong> · 서지 5~20 Hz → 주기 <strong>0.05~0.20 s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">블리드 20 % 뒤 후단 유량</span><span class="eq-body">HPC 30 kg/s → 앞단 30, 블리드 뒤 <strong>24 kg/s</strong> (J58 20 % ≈ 11.4 kg/s)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">β<sub>1</sub></td><td><span class="sym-term">입구 상대 유동각(입사각의 기준)</span> <span class="sym-origin">(inlet relative flow angle)</span></td><td class="sym-unit-cell">°</td></tr>
+            <tr><td class="sym-cell"><i>U</i>, <i>C</i><sub>x</sub>, <i>C</i><sub>θ1</sub></td><td><span class="sym-term">날개 속도, 축방향 속도, 입구 선회 속도</span> <span class="sym-origin">(blade speed, axial velocity, inlet swirl)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell">φ</td><td><span class="sym-term">유량 계수</span> <span class="sym-origin">(flow coefficient)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>f</i><sub>cell</sub></td><td><span class="sym-term">실속 셀 전파 속도(로터 속도에 대한 비)</span> <span class="sym-origin">(stall cell propagation speed)</span></td><td class="sym-unit-cell">– (또는 rpm)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> ‘블리드 20 %’가 앞단 유량을 20 % 줄이는 것이 아니라, 오히려 줄어들려는 앞단 유량을 지켜 주는 장치라는 점이 중요하다. 블리드가 없으면 뒤쪽 압력이 앞단을 짓눌러 C<sub>x</sub>가 떨어지고, β<sub>1</sub>이 4.8° 커지며 실속으로 간다.</p>
+        </section>
+
+        <h2 id="sec5">5. 안정 제어 ① — 가변 입구 안내깃·스테이터 베인(IGV/VSV)</h2>
+        <p>첫째 방법은 날개의 <strong>각도를 바꾸는</strong> 것이다. 압축기 입구의 <strong>가변 입구 안내깃(IGV, inlet guide vane)</strong>이나 앞단의 <strong>가변 스테이터 베인(VSV, variable stator vane)</strong>을 돌려, 유량이 줄었을 때 공기를 미리 원주 방향으로 꺾어 날개 입사각을 설계값으로 맞춘다. J58은 첫 단 앞에 2위치 뒤꽁지 플랩식 가변 IGV를 두어 블레이드 플러터와 피로를 막았고, CFM56은 앞쪽 3단 VSV로 저속·고속의 입사각을 맞춘다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch02-photo1-variable-vanes.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="잘라 낸 J79 압축기 케이스 안쪽을 찍은 사진. 원주 방향으로 늘어선 스테이터 베인의 축이 케이스 바깥 링크 기구와 연결되어 있다.">
+          <figcaption>그림 2-3. <strong>가변 안내깃(가변 스테이터 베인)</strong>이 달린 J79 압축기 케이스 단면. 케이스 바깥의 링크 기구가 베인 축을 돌려 각도를 바꾼다 — 유량에 맞춰 입사각을 조절하는 ‘IGV/VSV’의 실제 모습.<span class="credit">사진: Olivier Cleynen, <a href="https://commons.wikimedia.org/wiki/File:Variable_guide_vanes_on_compressor_case.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 안정 제어 ② — 블리드 밸브(VBV) — ‘압력을 빼서 앞단 유량을 지킨다’</h2>
+        <p>둘째 방법은 <strong>공기를 뽑아 버리는</strong> 것이다. 압축기 중간 단이나 부스터 출구에 <strong>블리드 밸브(variable bleed valve, VBV)</strong>를 두어, 저속·저유량에서 공기의 일부를 바이패스 덕트로 뽑는다. 뒤쪽 단의 압력(배압)을 낮춰 주면 앞쪽 단이 유량을 <strong>더 받아들일 수 있게</strong> 되고, 앞단의 C<sub>x</sub>가 떨어지지 않아 입사각이 커지지 않는다 — 식 2-3의 ‘+4.76°’를 피하는 것이다.</p>
+        <p>대표가 22편 2장의 <strong>J58</strong>이다. 4단 압축기 뒤에서 공기의 <strong>20 %</strong>(약 11.4 kg/s)를 뽑아 엔진 바깥 6개 튜브로 애프터버너에 보낸다. 마하 3.2에서 입구 온도 678 K로 정정 회전수가 4,823 rpm까지 떨어지면 앞단이 실속하려 하는데, 4단 블리드가 뒤쪽 5단의 배압을 낮춰 앞 4단의 유량을 지켜 준다. 뽑은 공기는 애프터버너 냉각·재연소에도 쓰여 ‘서지 방지’와 ‘추력’을 한꺼번에 얻는다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch02-photo2-ge-compressor-rotor.jpg" width="1000" height="1270" loading="lazy" decoding="async" alt="NASA 에너지 효율 엔진(EEE)용 GE 압축기 로터를 세로로 찍은 사진. 여러 단의 날개가 쌓인 원통형 로터가 시험대 위에 서 있다.">
+          <figcaption>그림 2-4. <strong>GE 에너지 효율 엔진(EEE)용 다단 압축기 로터</strong>(NASA, 1982). 여러 단이 한 축에 붙어 있어, 어느 한 단이 실속하면 그 충격이 이웃 단·뒤 단으로 전파되기 쉽다 — 그래서 다축 분리와 블리드가 중요하다.<span class="credit">사진: Donald Huebler / NASA, <a href="https://commons.wikimedia.org/wiki/File:255-GRC-1982-C-02406_EEE_GE_-_Compressor_Rotor.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 안정 제어 ③ — 다축(2스풀·3스풀) 분리</h2>
+        <p>셋째 방법은 <strong>축을 나누는</strong> 것이다. <strong>2스풀(two-spool)</strong>은 팬·저압 압축기를 저압 터빈(LPT)이, 고압 압축기를 고압 터빈(HPT)이 각자 다른 축으로 돌린다. CFM56-7B는 2스풀(팬+3단 부스터+LPT / 9단 HPC+HPT), GE90도 2스풀이다. <strong>3스풀(three-spool)</strong>은 팬·중간 압축기·고압 압축기를 세 축으로 나눈다 — 롤스로이스 RB211·Trent 계열이 대표다.</p>
+        <p>다축의 장점은 셋이다. ① 각 축이 자기 회전수로 돌아 <strong>정정 회전수가 자연스럽게 맞춰진다</strong>(저압은 팬이 원하는 속도로, 고압은 HPC가 원하는 속도로). ② 스풀마다 단 수가 줄어 <strong>압력비를 나눠 담고</strong> 실속 전파가 축 사이를 건너뛰기 어렵다. ③ 시동·저속에서 한쪽 축이 다른 축보다 빨리 도는 것을 이용해 <strong>블리드·VSV 스케줄</strong>을 단순하게 만들 수 있다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch02-photo3-genx-core.jpg" width="1300" height="975" loading="lazy" decoding="async" alt="전시된 GEnx 터보팬 엔진 코어를 가까이 찍은 사진. 오른쪽에 팬과 정익이 보이고 가운데 원통 부분에 압축기·연소기·터빈이 들어 있다.">
+          <figcaption>그림 2-5. <strong>GEnx 엔진 코어</strong> — 오른쪽 팬 뒤의 코어에 부스터·고압 압축기·연소기·터빈이 모여 있다. 2스풀 구조에서 저압축(팬·부스터·LPT)과 고압축(HPC·HPT)이 각자 정정 회전수를 맞춰 돈다.<span class="credit">사진: Olivier Cleynen, <a href="https://commons.wikimedia.org/wiki/File:Detail_of_GEnx_turbofan_engine_core.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-2. 압축기 안정 제어 3총사 — 무엇을 바꾸나, 대표 사례</caption>
+            <thead><tr><th>방법</th><th>원리</th><th>대표 적용</th><th>한계</th></tr></thead>
+            <tbody>
+              <tr><th>① IGV/VSV<br>(가변 입구 안내깃·스테이터 베인)</th><td>베인 각도를 돌려 β<sub>1</sub>을 설계값으로 맞춤 — 입사각을 직접 제어</td><td>J58 2위치 가변 IGV · CFM56 VSV 1~3단 · J79 가변 스테이터(그림 2-3)</td><td>기구·링크가 복잡하고 무겁다 · 고온부에는 쓰기 어렵다</td></tr>
+              <tr><th>② 블리드 밸브<br>(VBV)</th><td>중간 단·부스터 출구 공기를 뽑아 배압↓ → 앞단 C<sub>x</sub> 유지</td><td>J58 4단 20 %(≈11.4 kg/s, 22편 2장) · CFM56 부스터 뒤 VBV</td><td>뽑은 공기만큼 일 손실(TSFC↑) · 블리드 유량 스케줄 필요</td></tr>
+              <tr><th>③ 다축<br>(2·3스풀)</th><td>팬·저압·고압을 다른 축으로 분리 — 정정 회전수를 자연히 맞추고 전파 차단</td><td>CFM56-7B·GE90 2스풀 · RB211·Trent 3스풀</td><td>축·베어링·케이스가 늘어 무게·정비 부담</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-2. 세 방법은 따로 쓰이지 않는다 — CFM56은 VSV+VBV+2스풀을 함께 쓰고, J58은 가변 IGV+4단 블리드+단일축으로 마하 3.2를 버틴다. 값은 <code>turbomachinery_overview.py</code>의 <code>ch02_bleed</code>·<code>ch02_stall</code>.</figcaption>
+        </figure>
+
+        <h2 id="sec8">8. 손계산 예제 2문항</h2>
+        <p>2장의 두 식(서지 마진, 입사각)을 손으로 풀어 보자. <code>turbomachinery_overview.py</code>의 <code>ch02_ex1</code>·<code>ch02_ex2</code>와 235행 CSV로 확인할 수 있다.</p>
+        <div class="callout">
+          <strong>예제 1. 서지 마진 — PR 12.0 · 30 kg/s, 서지점 PR 14.5 · 27.5 kg/s</strong>
+          압축기가 100 % 정정 회전수에서 작동점 <i>ṁ</i><sub>op</sub> = 30 kg/s, PR<sub>op</sub> = 12.0으로 일한다. 같은 속도선의 서지점은 <i>ṁ</i><sub>s</sub> = 27.5 kg/s, PR<sub>s</sub> = 14.5. (1) 서지 마진 SM을 구하라. (2) 압력비만 보는 간단 마진은? (3) 작동점이 같은 속도선을 따라 PR 13.0 · 28.0 kg/s로 올라가면 SM은? (4) 서지점이 그대로일 때 SM이 0이 되는 작동 압력비는?
+        </div>
+        <p><strong>풀이.</strong> (1) SM = (30/27.5)(14.5/12.0) − 1 = 1.0909 × 1.2083 − 1 = 0.318 = <strong>31.8 %</strong>. (2) (14.5 − 12.0)/12.0 = <strong>20.8 %</strong>. (3) SM = (28/27.5)(14.5/13.0) − 1 = 1.0182 × 1.1154 − 1 = 0.136 = <strong>13.6 %</strong> — 여유가 절반 아래로 줄었다. (4) SM = 0 → PR<sub>op</sub> = PR<sub>s</sub>·(<i>ṁ</i><sub>op</sub>/<i>ṁ</i><sub>s</sub>) = 14.5 × 30/27.5 = <strong>15.82</strong>.</p>
+        <div class="callout">
+          <strong>예제 2. 유량 20 % 감소가 입사각을 바꾼다 — 블리드의 이유</strong>
+          축류 첫 단이 <i>U</i> = 300 m/s, 설계 <i>C</i><sub>x</sub> = 150 m/s(C<sub>θ1</sub> = 0)로 돈다. (1) 설계 유량 계수 φ와 β<sub>1</sub>은? (2) 블리드가 없어 앞단 유량이 20 % 줄어 <i>C</i><sub>x</sub> = 120 m/s가 되면 φ와 β<sub>1</sub>은? 각도는 얼마나 커지나? (3) 25 % 줄면? (4) HPC가 30 kg/s를 통과할 때 블리드 20 %면 블리드 뒤 단들의 유량은? (5) J58이 마하 3.2에서 입구 678 K, 7,400 rpm이면 정정 회전수는?
+        </div>
+        <p><strong>풀이.</strong> (1) φ = 150/300 = <strong>0.50</strong>; β<sub>1</sub> = atan(300/150) = <strong>63.43°</strong>. (2) φ = 120/300 = <strong>0.40</strong>; β<sub>1</sub> = atan(300/120) = <strong>68.20°</strong> → <strong>+4.76°</strong> 커진다. (3) C<sub>x</sub> 112.5 → φ 0.375, β<sub>1</sub> 69.44° → <strong>+6.01°</strong>. (4) 30 × 0.8 = <strong>24 kg/s</strong>(앞 4단은 30 kg/s, 뽑은 6 kg/s는 바이패스·애프터버너로). (5) √θ = √(678/288.15) = 1.534 → 7,400/1.534 = <strong>4,823 rpm</strong>. 정정 회전수가 떨어지면 앞단 입사각이 커지므로, J58은 4단 블리드로 앞단 유량을 지킨다.</p>
+
+        <h2 id="sec9">9. 정리 — 그리고 3장으로</h2>
+        <p>2장의 답을 한 줄로 줄이면 이렇다. <strong>압축기의 실속·서지는 ‘유량이 줄어 입사각이 커지고 날개가 떨어지는’ 현상이며, 회전 실속은 국소 셀(로터의 20~50 % 속도), 서지는 전체 역류(5~20 Hz)다. 압축기 맵에서 작동점과 서지선의 거리가 서지 마진(예 31.8 %)이고, IGV/VSV·블리드 밸브·다축 세 가지가 그 거리를 지킨다.</strong></p>
+        <p>3장에서는 <strong>터빈</strong>으로 간다. 압축기와 반대로 가스의 선회를 빼앗아 일을 뽑는 기계다. 충동(R = 0)과 50 % 반동(R = 0.5)의 속도 삼각형, <strong>TIT 100 K를 올리면 효율 +1.2 pt · 비일 +14 %</strong>가 되는 이유, 그리고 1,850~2,000 K의 가스 속에서 금속을 지키는 <strong>사행·충돌 냉각 · 필름 냉각 홀 · TBC · 단결정(SX) 블레이드</strong>를 본다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>turbomachinery_overview.py</code>를 실행해 <code>ch02_surge_margin/SM_percent 31.8</code>과 <code>SM90_percent 31.0</code>을 예제와 맞춰 본다. ② <code>ch02_bleed/beta1_20 68.2</code>와 <code>d_beta_20 4.76</code>을 꺼내, “블리드가 없으면 왜 실속으로 가나”를 한 줄로 설명해 본다. ③ <code>ch02_stall/cell_rpm_35 2100</code>을 6,000 rpm 기준으로 검산한다. ④ 그림 2-2에서 작동점 PR 12.0 · 30 kg/s를 찾아 서지선까지의 거리를 눈으로 재고, 31.8 %가 어느 방향의 거리인지 말해 본다. ⑤ 22편 2장의 <a href="p22-ch02.html">J58 4단 블리드 20 %</a>를 다시 읽고, ‘앞단 유량을 지키는’ 설명과 맞는지 확인한다.</div>
+
+        <h2 id="sec10">10. 다운로드</h2>
+        <p>이 장의 표·예제 수치는 모두 프롤로그와 같은 스크립트·CSV에 들어 있다(<code>ch02_surge_margin</code>·<code>ch02_bleed</code>·<code>ch02_stall</code>·<code>ch02_ex1</code>·<code>ch02_ex2</code> 절). <code>python3 turbomachinery_overview.py</code>로 다시 만들 수 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">turbomachinery_overview.py — 26편 1부 통합 계산기 (2장 절 포함)</span>
+            <span class="dl-card__d">ch02_surge_margin(100 %·90 % 속도 SM, 간단 마진), ch02_bleed(블리드 0·20·25 %의 C<sub>x</sub>·φ·β<sub>1</sub>), ch02_stall(셀 전파 속도·스파이크·주기), ch02_ex1·ch02_ex2(손계산 검산)를 계산한다.</span>
+            <span class="dl-card__meta">turbomachinery_overview.py · 23,858 B · 476행<br>sha256 65e46f35…925bfe</span>
+            <a class="dl-btn" href="assets/downloads/turbomachinery_overview.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 235행 × 5열</span>
+            <span class="dl-card__t">turbomachinery_overview.csv — 2장 표·예제 수치</span>
+            <span class="dl-card__d">section · name · value · unit · note. 예: ch02_surge_margin/SM_percent 31.8 %, SM_PRonly_percent 20.8 %, SM90_percent 31.0 %, ch02_bleed/d_beta_20 4.76 deg, ch02_stall/cell_rpm_35 2100 rpm, ch02_ex1/SM_high 13.6 %, SM_zero_PR 15.82.</span>
+            <span class="dl-card__meta">turbomachinery_overview.csv · 11,257 B · 235행<br>sha256 c607096f…ca8d7b</span>
+            <a class="dl-btn" href="assets/downloads/turbomachinery_overview.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.grc.nasa.gov/www/k-12/airplane/compress.html" rel="noopener">NASA Glenn — Compressor</a> · <a href="https://doi.org/10.1115/1.3227246" rel="noopener">Cumpsty &amp; Greitzer, ASME J. Eng. Power — A Simple Model for Compressor Stall Cell Propagation (1982)</a> · <a href="https://doi.org/10.1115/1.3239565" rel="noopener">Moore, ASME J. Eng. Gas Turbines Power — A Theory of Rotating Stall of Multistage Axial Compressors (1984)</a> · <a href="https://doi.org/10.1115/1.3239887" rel="noopener">Moore &amp; Greitzer — A Theory of Post-Stall Transients in Axial Compression Systems (1986)</a> · <a href="https://hdl.handle.net/1721.1/153771" rel="noopener">Logrono, MIT — A Unified Framework for Characterization of Mode and Spike Routes to Rotating Stall (2024)</a> · <a href="p22-ch02.html">22편 2장. J58의 9단 압축기와 4단 블리드 (20 %, 11.4 kg/s)</a> · <a href="https://commons.wikimedia.org/wiki/File:Variable_guide_vanes_on_compressor_case.jpg" rel="noopener">Olivier Cleynen — Variable guide vanes on compressor case (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:255-GRC-1982-C-02406_EEE_GE_-_Compressor_Rotor.jpg" rel="noopener">Donald Huebler / NASA — GE EEE Compressor Rotor (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Detail_of_GEnx_turbofan_engine_core.jpg" rel="noopener">Olivier Cleynen — GEnx turbofan engine core (Wikimedia Commons)</a> · <a href="p26-ch01.html">26편 1장. 팬과 축류 · 원심 압축기</a> · <a href="p26-prologue.html">26편 프롤로그</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p26-ch01.html">
+          <span class="k">이전 글</span>
+          <span class="t">26편 1장. 팬과 축류 · 원심 압축기 — 단당 압력비 · 날개 비틀림 · 팬 팁 초음속</span>
+        </a>
+        <a class="next" href="p26-ch03.html">
+          <span class="k">다음 글</span>
+          <span class="t">26편 3장. 고압 · 저압 터빈 — 충동/반동도 · 단결정(SX) 블레이드 · 필름 냉각</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#p25-outline">25편 목차</a> · <a href="index.html#p26-outline">26편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224p"></script>
+</body>
+</html>

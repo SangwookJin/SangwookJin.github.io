@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>26편 1장. 팬과 축류 · 원심 압축기 — 단당 압력비 · 날개 비틀림 · 팬 팁 초음속 — 바람과 불의 공학</title>
+<meta name="description" content="26편 1장 — 팬과 축류·원심 압축기: 축류 vs 원심(단당 PR 1.377 vs 3.902, 원심 1단 ≈ 축류 4.26단, OPR 40 축류 11.5단 vs 원심 2.7단, CFM56-7B 유량/면적 162.9~188.1 kg/(s·m²)), 로터·스테이터 속도 삼각형(Cθ2=ΔCθ 122, Δh0 46.4 kJ/kg), 원심 임펠러(슬립 σ 0.85, PR 3.90→뒤로 젖힘 3.03, NASA CC3 4:1 15+15), 고바이패스 팬(GE90-115B D 3.25 m·2,355 rpm·U_tip 400.7 m/s·상대 마하 1.257·비틀림 30.8° 허브 38.7°→팁 69.5°, 탄소섬유 22장·GEnx 18·LEAP 18·GE9X 16, Trent 중공 티타늄), 손계산 2문항. 도해 2·실사 4·표 2·수식 카드 3.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p26-ch01.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="26편 1장. 팬과 축류 · 원심 압축기 — 단당 압력비 · 날개 비틀림 · 팬 팁 초음속">
+<meta property="og:description" content="축류 vs 원심 단당 PR 1.377 vs 3.902, 로터·스테이터 속도 삼각형, 원심 슬립 0.85, GE90-115B 팬 비틀림 30.8°·팁 상대 마하 1.257, 탄소섬유·중공 티타늄 날개, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p26-ch01.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p26-ch01-fig1-axial-vs-centrifugal.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "26편 1장. 팬과 축류 · 원심 압축기 — 단당 압력비 · 날개 비틀림 · 팬 팁 초음속",
+  "description": "축류 vs 원심 단당 PR 1.377 vs 3.902, 로터·스테이터 속도 삼각형, 원심 슬립 0.85, GE90-115B 팬 비틀림 30.8°·팁 상대 마하 1.257, 탄소섬유·중공 티타늄 날개, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p26-ch01.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p26-ch01.html",
+  "image": "https://sangwookjin.github.io/assets/img/p26-ch01-fig1-axial-vs-centrifugal.png",
+  "articleSection": "26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p26-outline">26편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p26-outline">26편 · 터보머시너리 총람</a>
+        </nav>
+      <header class="article-head">
+        <p class="eyebrow">26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프 · 1장</p>
+        <span class="chip">26편 · 1장</span>
+        <h1>팬과 축류 · 원심 압축기 — <span style="white-space:nowrap">단당 압력비 1.38 vs 3.90,</span> <span style="white-space:nowrap">팁 상대 마하 1.26</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 28분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">같은 압력비를 내는 데 <strong>축류 압축기</strong>는 작은 단을 여러 개 쌓고(1.377씩 11.5단), <strong>원심 압축기</strong>는 한 단에 몰아넣는다(3.90). 대형 여객기의 <strong>고바이패스 팬</strong>은 지름 3.25 m로 돌면서 <strong>팁 상대 마하 1.26</strong>의 충격파를 맞는다. 그 날개가 뿌리에서 38.7°, 팁에서 69.5°로 <strong>30.8° 비틀려</strong> 있는 이유와, 탄소섬유·중공 티타늄이 버텨 주는 까닭을 숫자로 본다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 압축기가 하는 일 — “공기를 누르면 뜨거워진다”</h2>
+        <p>압축기는 공기에 <strong>축 일</strong>을 넣어 압력을 올리는 기계다. 오일러 방정식(프롤로그 식 0-1)대로, 넣은 일만큼 공기의 <strong>전온도</strong>가 오른다 — Δh<sub>0</sub> = c<sub>p</sub>ΔT<sub>0</sub>. 공기는 그 열까지 품고 압축되므로, 압력비 40짜리 엔진의 압축기 출구는 288 K에서 <strong>900 K</strong> 가까이 뜨거워진다(Δh<sub>0</sub> 615 kJ/kg). 그래서 압축기 후단은 티타늄이 아니라 니켈 합금으로 만든다.</p>
+        <p>압축기 설계의 잣대는 두 가지다. 하나는 <strong>한 단이 얼마나 압력을 올리는가</strong>(단당 압력비 PR), 다른 하나는 <strong>얼마나 많은 공기를 통과시키는가</strong>(질량유량과 정면 면적)다. 이 두 잣대가 <strong>축류</strong>와 <strong>원심</strong>을 갈라놓는다.</p>
+
+        <section class="formula-card" id="eq-1-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-1</span><h3 class="formula-card__title">압축기 한 단 — 일, 전온도, 압력비</h3></div>
+          <p class="formula-card__where">오일러 일 · 전온도 상승 · 이상 압력비 · 유량·부하 계수</p>
+          <p class="formula-card__why">날개 한 단이 공기에 넣은 일(Δh<sub>0</sub>)이 전온도를 올리고, 그 전온도가 효율 η를 거쳐 압력비로 바뀐다. 단당 PR은 ΔT<sub>0</sub>와 η가 얼마냐로 정해지므로, ‘한 단에 얼마나 무겁게 일하나(ψ)’가 곧 단당 압력비다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">한 단의 일</span><span class="eq-body">Δh<sub>0</sub> = <i>U</i>·(<i>C</i><sub>θ2</sub> − <i>C</i><sub>θ1</sub>) = ψ·<i>U</i>²</span></div>
+            <div class="eq-line"><span class="eq-label">전온도 상승</span><span class="eq-body">Δ<i>T</i><sub>0</sub> = Δh<sub>0</sub> / <i>c</i><sub>p</sub></span></div>
+            <div class="eq-line"><span class="eq-label">압력비 (단 효율 η)</span><span class="eq-body">PR = (1 + η·Δ<i>T</i><sub>0</sub> / <i>T</i><sub>01</sub>)<sup><i>γ</i>/(<i>γ</i>−1)</sup></span></div>
+            <div class="eq-line"><span class="eq-label">축류 한 단 (예)</span><span class="eq-body"><i>U</i> 300 m/s · ψ 0.35 → Δ<i>T</i><sub>0</sub> 31.3 K → PR <strong>1.377</strong> (η 0.88)</span></div>
+            <div class="eq-line"><span class="eq-label">원심 한 단 (예)</span><span class="eq-body"><i>U</i><sub>2</sub> 450 m/s · σ 0.85 → Δ<i>T</i><sub>0</sub> 171.3 K → PR <strong>3.902</strong> (η 0.80)</span></div>
+            <div class="eq-line"><span class="eq-label">전체 압력비·단 수</span><span class="eq-body"><i>n</i> = ln(PR<sub>전체</sub>) / ln(PR<sub>단</sub>)  → OPR 40: 축류 <strong>11.5단</strong> vs 원심 <strong>2.7단</strong></span></div>
+            <div class="eq-line"><span class="eq-label">같은 PR끼리</span><span class="eq-body">원심 1단(3.902) ≈ 축류 <strong>4.26단</strong>(1.377씩)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">Δh<sub>0</sub>, Δ<i>T</i><sub>0</sub></td><td><span class="sym-term">전엔탈피·전온도 상승</span> <span class="sym-origin">(stagnation enthalpy/temperature rise)</span><br><span class="sym-desc">한 단이 공기 1 kg에 넣은 일과 그만큼 오른 온도</span></td><td class="sym-unit-cell">J/kg · K</td></tr>
+            <tr><td class="sym-cell"><i>U</i></td><td><span class="sym-term">날개 속도</span> <span class="sym-origin">(blade speed, U = ωr)</span><br><span class="sym-desc">평균 반지름의 원주 속도</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>C</i><sub>θ1</sub>, <i>C</i><sub>θ2</sub></td><td><span class="sym-term">입구·출구 선회 속도</span> <span class="sym-origin">(inlet/exit swirl velocity)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell">ψ, φ</td><td><span class="sym-term">부하 계수, 유량 계수</span> <span class="sym-origin">(stage loading coefficient, flow coefficient)</span><br><span class="sym-desc">ψ = Δh<sub>0</sub>/U², φ = C<sub>x</sub>/U</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">PR, OPR</td><td><span class="sym-term">단 압력비, 전체 압력비</span> <span class="sym-origin">(stage pressure ratio, overall pressure ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>01</sub>, <i>c</i><sub>p</sub>, <i>γ</i>, η</td><td><span class="sym-term">입구 전온도, 정압비열, 비열비, 단 효율</span> <span class="sym-origin">(inlet stagnation temperature, specific heat, ratio of specific heats, efficiency)</span></td><td class="sym-unit-cell">K · J/(kg·K) · – · –</td></tr>
+            <tr><td class="sym-cell"><i>n</i></td><td><span class="sym-term">단 수</span> <span class="sym-origin">(number of stages)</span></td><td class="sym-unit-cell">단</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 단당 PR을 올리면 단 수가 줄어 엔진이 짧아지지만, 날개가 견뎌야 할 부하(ψ)와 경계층 박리 위험이 커진다. 축류 단의 ψ는 0.3~0.5, 천음속 팬 단은 그보다 조금 더 무겁다.</p>
+        </section>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch01-photo1-trent1000.jpg" width="1300" height="975" loading="lazy" decoding="async" alt="하늘을 나는 보잉 787 여객기의 날개 아래 매달린 롤스로이스 Trent 1000 엔진을 옆에서 본 사진. 흰 구름 위 푸른 하늘을 배경으로 엔진 나셀과 날개가 보인다.">
+          <figcaption>그림 1-1. <strong>롤스로이스 Trent 1000</strong>(에어 유로파 보잉 787). 고바이패스 터보팬의 앞면 큰 팬이 공기의 90 % 가까이를 밀어낸다. Trent 1000·XWB의 팬 날개는 <strong>중공(hollow) 티타늄 와이드코드 날개</strong>다.<span class="credit">사진: Edward Orde, <a href="https://commons.wikimedia.org/wiki/File:Trent_1000_in_air.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 축류 vs 원심 — ‘곧게 여러 단’ vs ‘한 단에 몰아서’</h2>
+        <p><strong>축류 압축기(axial compressor)</strong>는 공기가 축을 따라 곧게 지나간다. 로터(회전)와 스테이터(고정)가 번갈아 늘어서고, 한 단이 압력을 조금씩(1.2~1.4배) 올린다. 대신 <strong>큰 유량</strong>을 넓은 정면 면적으로 통과시킬 수 있고, 단을 여러 개 쌓으면 효율이 0.88~0.92까지 오른다. 대형 터보팬의 주력이다 — CFM56-7B는 9단 고압 압축기(HPC) + 3단 부스터, GE90-115B는 9단 HPC + 4단 저압 압축기다.</p>
+        <p><strong>원심 압축기(centrifugal compressor)</strong>는 공기를 축방향으로 받아 <strong>반경방향으로 던진다</strong>. 원심력이 압력을 크게 올려 한 단에 2~4배(시험용 NASA CC3는 4:1)를 낸다. 대신 유량을 크게 키우기 어렵고(정면 면적 대비 유량이 작음), 효율은 소형에서 0.76~0.84로 조금 낮다. 작고 튼튼해 RC 터보제트, APU, 헬기 엔진(PT6·Arriel), 터보차저, 산업 컴프레서에 쓰인다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 축류 압축기 vs 원심 압축기 — 여섯 가지 잣대</caption>
+            <thead><tr><th>잣대</th><th>축류 (Axial)</th><th>원심 (Centrifugal)</th></tr></thead>
+            <tbody>
+              <tr><th>단당 압력비</th><td>1.2~1.4 (천음속 앞단·팬 1.5~2.0) — <strong>1.377</strong></td><td>2~4 — <strong>3.90</strong> (NASA CC3 4:1)</td></tr>
+              <tr><th>같은 PR의 단 수</th><td>PR 3.90 → <strong>4.26단</strong> · OPR 40 → <strong>11.5단</strong></td><td>PR 3.90 → <strong>1단</strong> · OPR 40 → 2.7단(실제로는 잘 안 씀)</td></tr>
+              <tr><th>효율</th><td>0.88~0.92 (다단 대형)</td><td>0.76~0.84 (소형) · 0.85 안팎(대형 산업용)</td></tr>
+              <tr><th>유량 / 정면 면적</th><td>큼 — CFM56-7B <strong>162.9~188.1 kg/(s·m²)</strong></td><td>작음 — 같은 유량에 더 좁은(짧은) 정면</td></tr>
+              <tr><th>길이 · 구조</th><td>길다(다단) · 베어링·스테이터 케이스 복잡</td><td>짧다(1~2단) · 단순·튼튼(FOD에 강함)</td></tr>
+              <tr><th>대표 용도</th><td>대형 터보팬 HPC·부스터, J58 9단(22편 2장)</td><td>RC 터보제트, APU, PT6·T700·Arriel, 터보차저, 산업 컴프레서</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 1-1. CFM56-7B: 팬 61 in(1.55 m, 면적 1.885 m²), 공기 307.1~354.7 kg/s(677~782 lb/s), OPR 32.8, BPR 5.1~5.5. ‘축류+원심’ 조합(PT6·T700)은 앞에 축류를 붙여 유량을 받고 뒤 원심으로 큰 압력비를 낸다. 값은 <code>turbomachinery_overview.py</code>의 <code>ch01_axial_centrifugal</code>.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p26-ch01-fig1-axial-vs-centrifugal.png" width="1600" height="1010" loading="lazy" decoding="async" alt="축류 압축기와 원심 압축기 단면 비교 도해. 왼쪽 (a)는 로터 R1~R4와 스테이터 S1~S4가 번갈아 있는 축류 4단으로, 허브와 케이싱 사이를 공기가 왼쪽에서 오른쪽으로 지나간다. 오른쪽 (b)는 공기가 축방향 입구에서 들어와 임펠러를 지나 위아래 반경방향으로 꺾여 디퓨저로 나가는 원심 압축기 단면이다.">
+          <figcaption>그림 1-2. 축류(Axial) vs 원심(Centrifugal) 단면(유동 왼쪽 → 오른쪽). (a) 축류는 로터(R, 회전)와 스테이터(S, 고정·디퓨저)가 번갈아 서서 한 단씩 압력을 올린다. (b) 원심은 임펠러(회전)가 공기를 반경방향으로 던지고, 고정 디퓨저가 그 속도를 정압으로 바꾼다.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 축류 한 단 — 로터는 선회를 만들고, 스테이터는 선회를 걷는다</h2>
+        <p>축류 단의 작동을 속도 삼각형(프롤로그 식 0-2)으로 보자. <strong>로터</strong>는 들어온 공기를 꺾어 원주 방향 선회(C<sub>θ2</sub> = 122 m/s)를 만든다. 상대 유동 W는 W<sub>1</sub> 408.5 m/s(β<sub>1</sub> 68.5°)에서 W<sub>2</sub> 298.4 m/s(β<sub>2</sub> 59.8°)로 <strong>감속</strong>한다 — 상대 유동의 감속이 로터 안에서의 정압 상승이다. 이어 <strong>스테이터</strong>가 C<sub>2</sub> 193.3 m/s의 선회를 걷어 속도를 정압으로 바꾸고, 공기를 다시 축방향(C<sub>θ</sub> = 0)으로 돌려보낸다. 그래서 다음 단은 또 축방향으로 시작할 수 있다.</p>
+        <p>스테이터가 없으면 공기는 매 단 원주 방향으로 점점 더 세게 휘어져(선회가 누적되어) 로터에 더 이상 축방향으로 들어오지 못한다. ‘한 단 = 로터(일 넣기) + 스테이터(디퓨저)’라는 한 쌍이 축류 압축기의 기본 문법이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p26-ch01-fig2-compressor-velocity-triangle.png" width="1600" height="980" loading="lazy" decoding="async" alt="압축기 한 단의 속도 삼각형과 날개 비틀림 도해. 왼쪽 (a)는 U 380, Cx 150, Cθ2 122의 로터 입구·출구 삼각형과 로터·스테이터 상자, 한 단의 성적이 있다. 오른쪽 (b)는 GE90-115B 팬의 허브·중간·팁 반지름에서 U 120, 260, 401 m/s에 따라 상대 유입각 β1이 38.7°, 60.1°, 69.5°로 변하는 세 삼각형을 보여 준다.">
+          <figcaption>그림 1-3. (a) 압축기 한 단의 속도 삼각형(예: U 380, Cx 150, Cθ<sub>1</sub> 0 → Cθ<sub>2</sub> 122). Cθ<sub>2</sub> = ΔCθ 122 m/s가 오일러 일 46.4 kJ/kg을 만든다. (b) 날개 비틀림 — GE90-115B 팬(지름 3.25 m, 2,355 rpm)의 허브 38.7° → 중간 60.1° → 팁 69.5°, 비틀림 30.8°.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-1-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-2</span><h3 class="formula-card__title">속도 삼각형과 날개 비틀림 — 반지름마다 U가 다르다</h3></div>
+          <p class="formula-card__where">상대 유동 · 날개 속도 U = ωr · 허브→팁 β<sub>1</sub></p>
+          <p class="formula-card__why">같은 회전수(ω)라도 반지름 r이 커지면 날개 속도 U = ωr가 커진다. 축방향 속도 C<sub>x</sub>가 같다면 입구 상대 유동각 β<sub>1</sub> = atan(U/C<sub>x</sub>)도 반지름에 따라 커진다 — 그래서 팬 날개는 뿌리에서 눕고 팁에서 세워야(비틀려야) 모든 반지름에서 공기가 앞전과 정면으로 만난다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">날개 속도</span><span class="eq-body"><i>U</i>(<i>r</i>) = ω·<i>r</i> = 2π<i>N</i>·<i>r</i>/60</span></div>
+            <div class="eq-line"><span class="eq-label">상대 유동 성분</span><span class="eq-body"><i>W</i><sub>θ</sub> = <i>C</i><sub>θ</sub> − <i>U</i> · <i>W</i> = √(<i>C</i><sub>x</sub>² + <i>W</i><sub>θ</sub>²)</span></div>
+            <div class="eq-line"><span class="eq-label">입구 상대 유동각 (C<sub>θ1</sub> = 0)</span><span class="eq-body">β<sub>1</sub> = atan(<i>U</i> / <i>C</i><sub>x</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">GE90-115B 팬 (D 3.25 m, 2,355 rpm)</span><span class="eq-body">ω = 246.6 rad/s · 팁 U = <strong>400.7 m/s</strong> (원주 마하 1.178)</span></div>
+            <div class="eq-line"><span class="eq-label">반지름별 (C<sub>x</sub> 150 m/s 가정)</span><span class="eq-body">허브 r 0.49 m: U 120.2 → β<sub>1</sub> <strong>38.7°</strong> · W<sub>1</sub> 192 m/s</span></div>
+            <div class="eq-line"><span class="eq-label">중간 · 팁</span><span class="eq-body">r 1.06 m: U 260.5 → <strong>60.1°</strong> · r 1.63 m: U 400.7 → <strong>69.5°</strong> (비틀림 30.8°)</span></div>
+            <div class="eq-line"><span class="eq-label">팁 상대 마하수</span><span class="eq-body"><i>M</i><sub>rel</sub> = √(400.7² + 150²)/340.3 = <strong>1.257</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">ω, <i>N</i></td><td><span class="sym-term">각속도, 회전수</span> <span class="sym-origin">(angular speed, rotational speed)</span><br><span class="sym-desc">N은 rpm</span></td><td class="sym-unit-cell">rad/s · rpm</td></tr>
+            <tr><td class="sym-cell"><i>r</i></td><td><span class="sym-term">반지름</span> <span class="sym-origin">(radius)</span><br><span class="sym-desc">허브 ~ 팁 사이 반지름</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">β<sub>1</sub>, β<sub>2</sub></td><td><span class="sym-term">입구·출구 상대 유동각</span> <span class="sym-origin">(inlet/exit relative flow angle)</span><br><span class="sym-desc">축방향에서 잰다</span></td><td class="sym-unit-cell">°</td></tr>
+            <tr><td class="sym-cell"><i>W</i><sub>1</sub>, <i>W</i><sub>2</sub></td><td><span class="sym-term">입구·출구 상대 속도</span> <span class="sym-origin">(relative velocity)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>rel</sub>, <i>a</i></td><td><span class="sym-term">상대 마하수, 음속</span> <span class="sym-origin">(relative Mach number, speed of sound)</span><br><span class="sym-desc">a = √(γRT), 해수면 288.15 K에서 340.3 m/s</span></td><td class="sym-unit-cell">– · m/s</td></tr>
+            <tr><td class="sym-cell"><i>C</i><sub>x</sub>, <i>U</i></td><td><span class="sym-term">축방향 속도, 날개 속도</span> <span class="sym-origin">(axial velocity, blade speed)</span></td><td class="sym-unit-cell">m/s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 허브→팁 비 0.30(GE90급 대형 팬)으로 잡았다. 비틀림 30.8°는 ‘같은 입구 유동이 모든 반지름에서 날개 앞전과 만나게’ 하려는 값이다. 팁 U 400.7 m/s는 해수면 음속의 1.18배 — 상대 마하 1.26은 팁에 충격파가 서는 영역이라, 날개를 뒤로 쓸어(swept) 충격파를 약하게 만든다.</p>
+        </section>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch01-photo4-cfm56-hpc-rotor.jpg" width="1300" height="975" loading="lazy" decoding="async" alt="CFM56 고압 압축기 로터를 옆에서 찍은 사진. 원통 드럼 둘레로 여러 단의 금속 날개가 빽빽하게 줄지어 있다.">
+          <figcaption>그림 1-4. <strong>CFM56-3 고압 압축기(HPC) 로터</strong> — 9단 축류 날개가 한 드럼에 겹겹이 박혀 있다. 한 단이 1.3배 안팎씩 압력을 올려, 9단이면 10배가 넘는 압력비를 만든다. 날개는 앞단(티타늄)과 후단(니켈 합금)의 재료·크기가 다르다.<span class="credit">사진: Nubifer, <a href="https://commons.wikimedia.org/wiki/File:CFM56_High_Pressure_Compressor_Rotor.JPG" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 원심 한 단 — 임펠러가 공기를 ‘던지고’ 디퓨저가 ‘받는다’</h2>
+        <p>원심 압축기는 공기를 축방향으로 받아(인듀서가 첫 압력 상승을 맡는다) 임펠러를 지나며 <strong>반경방향으로 90° 꺾어 던진다</strong>. 반지름을 따라 U가 커지며 원심력과 함께 큰 압력이 생긴다. 임펠러를 떠난 공기는 반지름 방향 속도를 가진 채 <strong>고정 디퓨저</strong>(베인 또는 베인 없는 채널)로 들어가, 그 속도를 정압으로 바꾼다. 그래서 원심 압축기에는 ‘로터-스테이터’가 한 쌍이 아니라 ‘임펠러-디퓨저’가 한 쌍이다.</p>
+        <p>임펠러 날개가 원주 방향으로 공기를 ‘다 따라가지 못하는’ 현상을 <strong>슬립(slip)</strong>이라 한다. 슬립 계수 σ를 0.85로 보면 출구 선회 C<sub>θ2</sub> = σU<sub>2</sub> = 382.5 m/s, Δh<sub>0</sub> = U<sub>2</sub>C<sub>θ2</sub> = 172.1 kJ/kg → ΔT<sub>0</sub> 171.3 K → PR <strong>3.90</strong>(η 0.80)이다. 날개를 뒤로 젖히면(backsweep, β<sub>2</sub>′ −30° 상당) C<sub>θ2</sub>가 300 m/s로 줄어 PR은 3.03으로 낮아지지만, 대신 효율과 안정 범위가 좋아진다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch01-photo3-cc3-impeller.jpg" width="567" height="457" loading="lazy" decoding="async" alt="NASA CC3 원심 압축기 임펠러와 쐐기형 디퓨저를 찍은 사진. 원판 위에 휘어진 날개(15개 주날개와 15개 스플리터)가 방사형으로 박혀 있고 가장자리에 작은 디퓨저 날개들이 있다.">
+          <figcaption>그림 1-5. <strong>NASA CC3 원심 압축기</strong> — 단일 단 고속 원심 임펠러(주날개 15 + 스플리터 15)와 쐐기형 디퓨저. 설계 압력비 <strong>4:1</strong>로, 축류 압축기 4.3단에 맞먹는 압력을 단 한 개로 낸다.<span class="credit">사진: NASA Glenn Research Center, <a href="https://commons.wikimedia.org/wiki/File:NASA_CC3_impeller_and_wedge_diffuser.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch01-photo2-cfm56.jpg" width="1300" height="975" loading="lazy" decoding="async" alt="박물관에 전시된 CFM56 터보팬 엔진을 반으로 자른 단면 사진. 앞쪽 큰 팬 뒤로 여러 단의 축류 압축기와 안쪽 연소기, 터빈이 보인다.">
+          <figcaption>그림 1-6. <strong>CFM56 터보팬 단면</strong>(CFM56-5). 앞의 큰 <strong>팬</strong> 뒤에 3단 부스터와 9단 축류 고압 압축기가 이어지고, 가운데 안쪽에 연소기·터빈이 들어 있다. 큰 엔진은 축류로 유량을 받고 압력을 쌓는다.<span class="credit">사진: David Monniaux, <a href="https://commons.wikimedia.org/wiki/File:CFM56_P1220759.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span></figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-1-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-3</span><h3 class="formula-card__title">원심 임펠러 — 슬립과 뒤로 젖힌 날개</h3></div>
+          <p class="formula-card__where">임펠러 출구 선회 · 슬립 계수 · 뒤로 젖힘</p>
+          <p class="formula-card__why">원심 임펠러는 출구에서 공기를 원주 방향으로 ‘완전히’ 따라 돌리지 못한다(슬립). 그래서 실제 선회는 이상보다 작고(σ), 날개를 뒤로 젖히면 더 작아진다 — 대신 박리와 불안정이 줄어든다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">임펠러 출구 선회</span><span class="eq-body"><i>C</i><sub>θ2</sub> = σ·<i>U</i><sub>2</sub> − <i>C</i><sub>x2</sub>·tan β<sub>2</sub>′</span></div>
+            <div class="eq-line"><span class="eq-label">오일러 일 (C<sub>θ1</sub> = 0)</span><span class="eq-body">Δh<sub>0</sub> = <i>U</i><sub>2</sub>·<i>C</i><sub>θ2</sub></span></div>
+            <div class="eq-line"><span class="eq-label">레이디얼 날개 (σ 0.85)</span><span class="eq-body"><i>U</i><sub>2</sub> 450 m/s → C<sub>θ2</sub> 382.5 → Δh<sub>0</sub> <strong>172.1 kJ/kg</strong> → PR <strong>3.902</strong></span></div>
+            <div class="eq-line"><span class="eq-label">뒤로 젖힌 날개</span><span class="eq-body">C<sub>θ2</sub> 300 m/s → Δh<sub>0</sub> 135.0 kJ/kg → ΔT<sub>0</sub> 134.3 K → PR <strong>3.032</strong></span></div>
+            <div class="eq-line"><span class="eq-label">같은 PR을 축류로</span><span class="eq-body"><i>n</i> = ln(3.902)/ln(1.377) = <strong>4.26단</strong> · 축류 1.35씩이면 4.29단</span></div>
+            <div class="eq-line"><span class="eq-label">유량/면적 (참고)</span><span class="eq-body">CFM56-7B 팬 면적 1.885 m²에 307.1~354.7 kg/s → <strong>162.9~188.1 kg/(s·m²)</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>U</i><sub>2</sub></td><td><span class="sym-term">임펠러 출구 날개 속도</span> <span class="sym-origin">(impeller tip speed)</span><br><span class="sym-desc">임펠러 지름 끝의 원주 속도</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell">σ</td><td><span class="sym-term">슬립 계수</span> <span class="sym-origin">(slip factor)</span><br><span class="sym-desc">이상 선회 대비 실제 선회의 비. 0.80~0.90</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">β<sub>2</sub>′</td><td><span class="sym-term">출구 날개각(뒤로 젖힘)</span> <span class="sym-origin">(backsweep blade angle)</span><br><span class="sym-desc">레이디얼이면 0°, 뒤로 젖히면 음수</span></td><td class="sym-unit-cell">°</td></tr>
+            <tr><td class="sym-cell"><i>C</i><sub>x2</sub>, <i>C</i><sub>θ2</sub></td><td><span class="sym-term">출구 축방향·선회 속도</span> <span class="sym-origin">(exit meridional/tangential velocity)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell">Δh<sub>0</sub>, Δ<i>T</i><sub>0</sub>, PR</td><td><span class="sym-term">단 일, 전온도 상승, 압력비</span> <span class="sym-origin">(specific work, stagnation temperature rise, pressure ratio)</span></td><td class="sym-unit-cell">J/kg · K · –</td></tr>
+            <tr><td class="sym-cell"><i>n</i></td><td><span class="sym-term">등가 축류 단 수</span> <span class="sym-origin">(equivalent axial stage count)</span></td><td class="sym-unit-cell">단</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 원심 임펠러의 팁 속도는 U<sub>2</sub> 400~500 m/s가 흔하고, Ti 합금·Al 합금이면 마하수 여유가 크지 않아 500 m/s를 넘기 어렵다. 그래서 압력비를 더 올리려면 축류처럼 여러 단을 쌓거나, 2단 원심(터보차저·APU)을 쓴다.</p>
+        </section>
+
+        <h2 id="sec5">5. 고바이패스 팬 — 비틀림 30.8°와 팁 상대 마하 1.26</h2>
+        <p>대형 여객기 엔진 앞의 <strong>팬(fan)</strong>은 압축기의 첫 단이지만 그 역할은 다르다. 압력비는 1.4~1.7로 낮고 대신 <strong>엄청난 양의 공기</strong>를 적당한 속도로 밀어낸다(바이패스). GE90-115B는 팬 지름 3.25 m(128 in), 바이패스비 9, 전체 압력비 42, 22장의 <strong>탄소섬유 복합재 와이드코드 날개</strong>를 단다. 1장의 날개 무게가 23 kg이 안 될 만큼 가볍다.</p>
+        <p>날개가 2,355 rpm으로 돌면 팁 속도는 <strong>400.7 m/s</strong> — 해수면 음속의 1.18배다. 축방향 유입 150 m/s를 합친 상대 마하수는 <strong>1.257</strong>로, 팁에는 충격파가 선다. 폭이 넓고 뒤로 쓸린(swept) 와이드코드 날개는 이 충격파를 약하게 하고, 경계층이 두께워지는 것을 줄여 팬 효율과 소음을 지킨다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-2. GE90-115B 팬의 반지름별 속도 삼각형 — 같은 ω, 다른 U (C<sub>x</sub> 150 m/s 가정, <code>prologue_euler/GE90_twist_*</code>)</caption>
+            <thead><tr><th>반지름 (팁 비)</th><th>U = ωr</th><th>β<sub>1</sub> = atan(U/C<sub>x</sub>)</th><th>W<sub>1</sub></th><th>원주 마하 U/a</th></tr></thead>
+            <tbody>
+              <tr><th>허브 r 0.487 m (30 %)</th><td>120.2 m/s</td><td><strong>38.7°</strong></td><td>192.2 m/s</td><td>0.353</td></tr>
+              <tr><th>중간 r 1.056 m (65 %)</th><td>260.5 m/s</td><td><strong>60.1°</strong></td><td>300.6 m/s</td><td>0.765</td></tr>
+              <tr><th>팁 r 1.625 m (100 %)</th><td><strong>400.7 m/s</strong></td><td><strong>69.5°</strong></td><td>427.9 m/s</td><td><strong>1.178</strong> (상대 <strong>1.257</strong>)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 1-2. 허브→팁 입구각 차이(비틀림) = 69.5° − 38.7° = <strong>30.8°</strong>. 반지름이 30 %에서 100 %로 3.33배 커지면 U도 3.33배가 된다. 같은 날개각으로는 모든 반지름에서 공기를 앞전에 정면으로 맞을 수 없어, 날개를 비틀어야 한다(그림 1-3(b)).</figcaption>
+        </figure>
+
+        <p>팬의 세대별 날개는 이렇게 진화했다. <strong>GE90</strong>(1995)은 첫 대형 탄소섬유 복합재 와이드코드 날개(22장), <strong>GEnx</strong>(787·747-8)와 <strong>LEAP</strong>(737 MAX·A320neo)는 18장 탄소섬유(LEAP는 3D 직조), <strong>GE9X</strong>(777X)는 지름 134 in(3.4 m)에 16장이다. 롤스로이스 <strong>Trent 1000·XWB</strong>는 <strong>중공(hollow) 티타늄</strong> 와이드코드 날개다 — 속이 빈 티타늄을 확산접합·초소성 성형으로 만들어, 탄소섬유처럼 가볍지만 금속의 내충격성을 지킨다. 탄소섬유는 앞전에 티타늄 가드를 붙여 새·우박 충격을 막는다.</p>
+
+        <h2 id="sec6">6. 손계산 예제 2문항</h2>
+        <p>1장의 두 식(축류 단의 오일러 일·압력비, 원심 임펠러의 슬립)을 손으로 풀어 보자. <code>turbomachinery_overview.py</code>의 <code>ch01_ex1</code>·<code>ch01_ex2</code>와 235행 CSV로 확인할 수 있다.</p>
+        <div class="callout">
+          <strong>예제 1. 축류 팬 한 단 — U 340, C<sub>x</sub> 160, C<sub>θ2</sub> 110</strong>
+          축류 팬 한 단이 <i>U</i> = 340 m/s, <i>C</i><sub>x</sub> = 160 m/s, 입구 <i>C</i><sub>θ1</sub> = 0으로 설계됐다. 출구 선회는 <i>C</i><sub>θ2</sub> = 110 m/s, <i>T</i><sub>01</sub> = 288.15 K, η = 0.90. (1) Δh<sub>0</sub>와 ΔT<sub>0</sub>는? (2) PR은? (3) φ와 ψ는? (4) β<sub>1</sub>과 β<sub>2</sub>는? (5) 질량유량 400 kg/s일 때 축 일률은?
+        </div>
+        <p><strong>풀이.</strong> (1) Δh<sub>0</sub> = 340 × 110 = <strong>37,400 J/kg</strong>; ΔT<sub>0</sub> = 37,400/1,005 = <strong>37.2 K</strong>. (2) PR = (1 + 0.90 × 37.21/288.15)<sup>3.5</sup> = (1.1162)<sup>3.5</sup> = <strong>1.469</strong>. (3) φ = 160/340 = <strong>0.471</strong>; ψ = 37,400/340² = <strong>0.324</strong>. (4) β<sub>1</sub> = atan(340/160) = <strong>64.8°</strong>; W<sub>θ2</sub> = 110 − 340 = −230 m/s → β<sub>2</sub> = atan(230/160) = <strong>55.2°</strong>. (5) <i>P</i> = 37,400 × 400 = <strong>14.96 MW</strong>.</p>
+        <div class="callout">
+          <strong>예제 2. 원심 임펠러 — U<sub>2</sub> 430, σ 0.85</strong>
+          원심 임펠러가 <i>U</i><sub>2</sub> = 430 m/s, 슬립 계수 σ = 0.85로 돈다(입구 <i>C</i><sub>θ1</sub> = 0 가정). <i>T</i><sub>01</sub> = 288.15 K, η = 0.82. (1) 출구 선회 C<sub>θ2</sub>는? (2) Δh<sub>0</sub>와 ΔT<sub>0</sub>는? (3) PR은? (4) 같은 PR을 축류 단(단당 1.35)으로 내려면 몇 단인가? (5) 뒤로 젖혀 σ를 0.75로 낮추면 PR은 어떻게 되나?
+        </div>
+        <p><strong>풀이.</strong> (1) C<sub>θ2</sub> = 0.85 × 430 = <strong>365.5 m/s</strong>. (2) Δh<sub>0</sub> = 430 × 365.5 = <strong>157,165 J/kg</strong>; ΔT<sub>0</sub> = 156.4 K. (3) PR = (1 + 0.82 × 156.38/288.15)<sup>3.5</sup> = (1.4451)<sup>3.5</sup> = <strong>3.627</strong>. (4) ln(3.627)/ln(1.35) = 1.2885/0.3001 = <strong>4.29단</strong> — 5단이 필요하다. (5) C<sub>θ2</sub> = 322.5 m/s → Δh<sub>0</sub> = 138.7 kJ/kg → ΔT<sub>0</sub> 138.0 K → PR = (1 + 0.82 × 138.0/288.15)<sup>3.5</sup> = <strong>3.31</strong>. 압력비는 9 % 낮아지지만 효율과 안정 범위가 좋아진다.</p>
+
+        <h2 id="sec7">7. 정리 — 그리고 2장으로</h2>
+        <p>1장의 답을 한 줄로 줄이면 이렇다. <strong>축류는 작은 단(1.377)을 여러 개 쌓아 큰 유량을 높은 효율로 압축하고, 원심은 슬립을 안고 한 단(3.90)에 몰아넣어 짧고 튼튼하게 만든다.</strong> 고바이패스 팬은 낮은 압력비로 큰 유량을 밀며, 반지름마다 U가 달라 날개가 30.8° 비틀려 있고 팁은 상대 마하 1.26의 충격파를 맞는다 — 탄소섬유와 중공 티타늄이 그 무게와 충격을 견딘다.</p>
+        <p>2장에서는 <strong>압축기의 벽</strong>을 본다. 유량을 줄이면 날개 입사각이 커져 <strong>회전 실속(rotating stall)</strong>의 셀이 생기고, 깊어지면 <strong>서지(surge)</strong>로 압축기 전체가 역류하며 진동한다. 압축기 맵의 서지선·작동선·등효율선을 읽고, 서지 마진(31.8 %)을 계산하며, <strong>IGV/VSV · 블리드 밸브(VBV) · 다축(2·3스풀)</strong> 세 가지 방지 기술과 22편 2장의 J58 4단 블리드(20 %)를 이어 본다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>turbomachinery_overview.py</code>를 실행해 <code>ch01_axial_centrifugal/axial_PR 1.377</code>과 <code>cent_PR 3.902</code>를 예제와 맞춰 본다. ② <code>ch01_axial_centrifugal/cent_equal_axial_stages 4.26</code>을 꺼내 “원심 1단이 왜 항공기 대형 압축기로는 잘 안 쓰이나”를 한 줄로 설명해 본다. ③ <code>prologue_euler/GE90_twist_span 30.8</code>을 표 1-2로 검산한다(69.5 − 38.7). ④ <code>ch01_ex2/PR 3.627</code>에서 σ를 0.80으로 바꿔 PR을 다시 계산해 본다. ⑤ 그림 1-6의 CFM56 단면에서 팬·부스터·HPC가 어디인지 찾아보고, 각각 몇 단인지 표 1-1의 설명과 맞춰 본다.</div>
+
+        <h2 id="sec8">8. 다운로드</h2>
+        <p>이 장의 표·예제 수치는 모두 프롤로그와 같은 스크립트·CSV에 들어 있다(<code>ch01_axial_centrifugal</code>·<code>ch01_ex1</code>·<code>ch01_ex2</code>·<code>prologue_euler</code> 절). <code>python3 turbomachinery_overview.py</code>로 다시 만들 수 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">turbomachinery_overview.py — 26편 1부 통합 계산기 (1장 절 포함)</span>
+            <span class="dl-card__d">prologue_euler(오일러 일·φ·ψ·GE90 팬 팁 속도·비틀림), ch01_axial_centrifugal(축류·원심 단의 ΔT<sub>0</sub>·PR·단 수, CFM56-7B 유량/면적), ch01_ex1·ch01_ex2(손계산 검산)를 계산한다.</span>
+            <span class="dl-card__meta">turbomachinery_overview.py · 23,858 B · 476행<br>sha256 65e46f35…925bfe</span>
+            <a class="dl-btn" href="assets/downloads/turbomachinery_overview.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 235행 × 5열</span>
+            <span class="dl-card__t">turbomachinery_overview.csv — 1장 표·예제 수치</span>
+            <span class="dl-card__d">section · name · value · unit · note. 예: ch01_axial_centrifugal/axial_PR 1.377, cent_PR 3.902, cent_back_PR 3.032, cent_equal_axial_stages 4.26, CFM56_flow_density_high 188.1, ch01_ex1/PR 1.469, ch01_ex2/PR 3.627.</span>
+            <span class="dl-card__meta">turbomachinery_overview.csv · 11,257 B · 235행<br>sha256 c607096f…ca8d7b</span>
+            <a class="dl-btn" href="assets/downloads/turbomachinery_overview.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.grc.nasa.gov/www/k-12/airplane/compress.html" rel="noopener">NASA Glenn — Compressor</a> · <a href="https://www.grc.nasa.gov/www/k-12/airplane/axialcomp.html" rel="noopener">NASA Glenn — Axial Flow Compressor</a> · <a href="https://www.grc.nasa.gov/www/k-12/airplane/centcomp.html" rel="noopener">NASA Glenn — Centrifugal Compressor</a> · <a href="https://www.geaerospace.com/commercial/aircraft-engines/ge90" rel="noopener">GE Aerospace — GE90 Engine (specifications)</a> · <a href="https://www.mtu.de/engines/commercial-aircraft-engines/widebody-jets/ge90-110b/-115b/" rel="noopener">MTU Aero Engines — GE90-110B/-115B</a> · <a href="https://www.aircraft-commerce.com/wp-content/uploads/aircraft-commerce-docs/Aircraft%20guides/CFM56-7B/ISSUE58_CFM56_7B_SPECS.pdf" rel="noopener">Aircraft Commerce — CFM56-7B series specifications (Issue 58)</a> · <a href="https://www.celerity.bludotaero.com/engine-detail/cfm-56/cfm-56-7" rel="noopener">CFM56-7 Series — specifications</a> · <a href="https://www.worldradiohistory.com/Archive-Company-Publications/GE-Monogram/90s/Leading-Edge-1992-Fall.pdf" rel="noopener">Elston, GE — Evolution of the GE90 Composite Fan (Leading Edge, 1992)</a> · <a href="https://ntrs.nasa.gov/api/citations/20040045342/downloads/20040045342.pdf" rel="noopener">NASA — High-Fidelity Three-Dimensional Simulation of the GE90</a> · <a href="https://www.mdpi.com/2504-186X/7/2/17" rel="noopener">Pagès et al. — UHBR Open-Test-Case Fan ECL5/CATANA (2022)</a> · <a href="https://commons.wikimedia.org/wiki/File:Trent_1000_in_air.jpg" rel="noopener">Edward Orde — Trent 1000 in air (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:CFM56_P1220759.jpg" rel="noopener">David Monniaux — CFM56 (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:CFM56_High_Pressure_Compressor_Rotor.JPG" rel="noopener">Nubifer — CFM56 HPC Rotor (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:NASA_CC3_impeller_and_wedge_diffuser.jpg" rel="noopener">NASA GRC — CC3 impeller and wedge diffuser (Wikimedia Commons)</a> · <a href="p26-prologue.html">26편 프롤로그. 회전날개 하나로 압력을 올리고, 일을 뽑고, 얼리고</a> · <a href="p22-ch02.html">22편 2장. J58의 9단 압축기와 4단 블리드</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p26-prologue.html">
+          <span class="k">이전 글</span>
+          <span class="t">26편 프롤로그. 회전날개 하나로 압력을 올리고, 일을 뽑고, 얼리고</span>
+        </a>
+        <a class="next" href="p26-ch02.html">
+          <span class="k">다음 글</span>
+          <span class="t">26편 2장. 압축기 서지(Surge) · 실속(Stall)과 안정 제어 — 압축기 맵 · IGV/VSV · 블리드 밸브 · 다축</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#p25-outline">25편 목차</a> · <a href="index.html#p26-outline">26편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224p"></script>
+</body>
+</html>
