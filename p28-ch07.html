@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>22편 7장. 뉴스페이스와 현대 방산 — SpaceX · 로켓 랩(Rocket Lab) · 안두릴(Anduril) — 바람과 불의 공학</title>
+<meta name="description" content="22편 7장 — 뉴스페이스와 현대 방산: 2002년 스페이스X, 팰컨 1 세 번의 실패 → 2008.9.28 4차 성공(오멜렉섬), 2015.12.21 팰컨 9 1단 LZ-1 첫 착륙, 스타십(2024.10.13 5차 비행 메카질라 포획), 로켓 랩(피터 벡 · 일렉트론 · 러더퍼드 3D 프린팅 · 2018.1.21 궤도), 안두릴(팔머 러키 · 래티스 · 자체 R&D), 코스트 플러스 vs 고정가·마일스톤(NASA COTS/CRS). 도해 2·실사 7·표 2.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p28-ch07.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="22편 7장. 뉴스페이스와 현대 방산 — SpaceX · 로켓 랩 · 안두릴">
+<meta property="og:description" content="팰컨 1의 네 번째 발사, LZ-1 착륙, 메카질라, 그리고 코스트 플러스 vs 고정가.">
+<meta property="og:url" content="https://sangwookjin.github.io/p28-ch07.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p28-ch07-fig1-falcon1.png">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="22편 · 불가능을 만든 개발 조직들 — 스컹크 웍스에서 뉴스페이스까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "22편 7장. 뉴스페이스와 현대 방산 — SpaceX · 로켓 랩 · 안두릴",
+  "description": "팰컨 1의 네 번째 발사, LZ-1 착륙, 메카질라, 그리고 코스트 플러스 vs 고정가.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "url": "https://sangwookjin.github.io/p28-ch07.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p28-ch07.html",
+  "image": "https://sangwookjin.github.io/assets/img/p28-ch07-fig1-falcon1.png",
+  "articleSection": "22편 · 불가능을 만든 개발 조직들 — 스컹크 웍스에서 뉴스페이스까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p28-outline">22편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-3">제3책 · 하늘과 우주의 역사 — 항공기·무기·로켓·방공</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-5">제5권 · 하늘의 역사</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p28-outline">22편 · 불가능을 만든 개발 조직들</a>
+        </nav>
+      <header class="article-head">
+        <p class="eyebrow">22편 · 불가능을 만든 개발 조직들 — 스컹크 웍스에서 뉴스페이스까지 · 7장</p>
+        <span class="chip">22편 · 7장</span>
+        <h1>뉴스페이스와 현대 방산 — <span style="white-space:nowrap">SpaceX · 로켓 랩(Rocket Lab) · 안두릴(Anduril)</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 25.</span>
+          <span>약 35분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">2002년 설립된 스페이스X는 <strong>팰컨 1</strong>을 네 번 만에 궤도에 올렸다. 머스크는 그 네 번째가 “마지막 기회”였다고 나중에 말했다. 2015년 12월 21일에는 궤도급 로켓의 1단이 처음으로 땅에 내려앉았고, 2024년에는 <strong>‘메카질라’</strong> 팔이 70 m짜리 부스터를 공중에서 잡았다. 뉴질랜드의 <strong>로켓 랩</strong>은 3D 프린팅 엔진으로 1만 km가 넘는 바다 위에서 정기 발사를 시작했고, <strong>안두릴</strong>은 “정부가 시키면 만들겠다”가 아니라 “먼저 만들어 놓고 판다”는 방산 스타트업이다. 이 장은 <strong>돈이 흐르는 방식</strong>이 어떻게 개발의 생리를 바꾸는지 본다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 2002년 — 엘론 머스크의 계산</h2>
+        <p>2002년, 페이팔을 팔아 큰돈을 손에 쥔 <strong>엘론 머스크(Elon Musk, 1971– )</strong>는 화성에 온실 하나를 보내겠다는 계획을 세웠다. 그리고 그 계획이 좌초한 이유는 기술이 아니라 <strong>로켓 가격</strong>이었다. 러시아에서 미사일을 사려다 협상이 틀어졌다는 이야기도 그때 나왔다.</p>
+        <p>머스크는 계산을 바꿨다. “로켓을 살 수 없다면, 만드는 쪽이 낫지 않나.” 그해 3월 <strong>스페이스 익스플로레이션 테크놀로지스(스페이스X)</strong>가 세워졌다. 목표는 거대 로켓이 아니라, <strong>작고 싼 발사체를 만들어 우주로 가는 단가를 깎는 것</strong>이었다.</p>
+        <p>첫 제품은 <strong>팰컨 1(Falcon 1)</strong>이었다. 1단에 1기, 2단에 1기의 엔진, 높이 약 21 m, 저궤도에 수백 kg을 올리는 로켓이었다.</p>
+
+        <h2 id="sec2">2. 오멜렉섬 — 콰잘레인 환초의 발사대</h2>
+        <p>발사장은 하와이에서 남서쪽으로 약 4,000 km 떨어진 마셜제도의 <strong>콰잘레인 환초</strong> 가운데 <strong>오멜렉섬</strong>이었다. 미군 미사일 시험장 옆의 작은 모래섬. 적도에 가까워 궤도 경사각을 잡기 좋았지만, 사람이 드나들기도 어려웠다.</p>
+        <p>2006년 3월 24일, 팰컨 1의 첫 발사가 이뤄졌다. 결과는 실패였다. 발사 약 30초 뒤 연료가 새어 불이 붙었고, 엔진이 멈춘 로켓은 섬 근처 바다에 떨어졌다. 원인은 커다란 설계 오류가 아니라 <strong>연료펌프 압력센서에 쓰인 알루미늄 너트의 부식</strong>으로 추정됐다.</p>
+        <p>2007년 3월 21일 두 번째 발사에서는 1단이 정상적으로 일했다. 그러나 2단의 액체산소 탱크 안에서 연료가 출렁이며 제어계와 공명했고, 엔진은 궤도에 닿기 전에 꺼졌다. 로켓은 고도 289 km까지 올랐지만 궤도에는 못 미쳤다.</p>
+        <p>2008년 8월 3일(UTC) 세 번째 발사. 새로 바꾼 1단 엔진 <strong>머린 1C(Merlin 1C)</strong>는 냉각 채널과 배관에 남은 연료가 적은 산소와 타며 아주 작은 추력을 계속 냈다. 그 추력이 분리 장치의 밀어내는 힘을 이기고 1단을 다시 2단 쪽으로 밀어붙였다. 두 단이 분리 직후 부딪혔다.</p>
+
+        <h2 id="sec3">3. 세 번의 실패 — 그리고 ‘한 가지씩’</h2>
+        <p>세 번의 실패는 모두 <strong>서로 다른 원인</strong>이었다. 거대한 설계를 통째로 바꿀 필요는 없었다. 스페이스X는 실패마다 한 가지씩 고쳤다.</p>
+        <ul>
+          <li><strong>1차</strong> — 부식되는 너트를 다른 재질로 바꾸고 연료 계통 점검을 강화했다.</li>
+          <li><strong>2차</strong> — 2단 산화제 탱크에 <strong>슬로시 배플</strong>(출렁임을 막는 칸막이)을 넣고 제어 논리를 고쳤다.</li>
+          <li><strong>3차</strong> — 엔진 정지와 단 분리 사이의 시간을 <strong>5초</strong>로 늘렸다. 비행 시스템 코드 한 줄이었다.</li>
+        </ul>
+        <p>머스크는 나중에 “세 번의 실패는 모두 고장 난 부품이 아니라 <strong>설계 결함</strong>이었다”고 말했다. 그래서 다음 비행 전에 ‘바꾼 것’을 한 줄로 적을 수 있었다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-1. 팰컨 1의 네 번의 발사 — 원인과 수정</caption>
+            <thead><tr><th>차수</th><th>날짜(UTC)</th><th>결과</th><th>원인</th><th>수정</th></tr></thead>
+            <tbody>
+              <tr><th>1차</th><td>2006.3.24</td><td>실패 — 발사 약 30초 뒤</td><td>연료펌프 압력센서 너트 부식 → 연료 누설·화재</td><td>재질 교체 · 점검 강화</td></tr>
+              <tr><th>2차</th><td>2007.3.21</td><td>실패 — 289 km 도달, 궤도 미달</td><td>2단 액체산소 슬로싱과 제어계 공명</td><td>슬로시 배플 · 제어 논리 수정</td></tr>
+              <tr><th>3차</th><td>2008.8.3</td><td>실패 — 단 분리 직후 재충돌</td><td>머린 1C 냉각 채널의 잔류 추력</td><td>분리 전 대기 5초 — 코드 한 줄</td></tr>
+              <tr><th>4차</th><td>2008.9.28 23:15</td><td>성공 — 621 × 643 km, 9.3°</td><td>—</td><td>165 kg ‘랫샛’ 궤도 투입</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 7-1. 발사대는 오멜렉섬. 4차 발사는 약 9.5분 뒤 궤도에 오르고 2단 엔진을 한 번 더 점화하는 것까지 성공했다.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 2008년 9월 28일 23:15 UTC — 네 번째 발사</h2>
+        <p>2008년 9월 28일 오후 4시 15분(태평양 표준시), 팰컨 1 4호기가 오멜렉섬에서 불을 뿜었다. 2분 37초에 1단이 멈추고 분리됐고, 2단 ‘케스트럴(Kestrel)’ 엔진이 점화됐다. 발사 약 9분 반 뒤, 로켓은 궤도에 들어갔다.</p>
+        <p>머스크는 발사 직후 성명에서 “아주 정확한 궤도 투입 — 과녁 한가운데”라고 썼다. <strong>민간이 만든 액체 연료 로켓이 지구 궤도에 오른 첫 사례</strong>로 기록됐다.</p>
+        <p>그해 말, 스페이스X는 NASA의 <strong>상업 궤도 수송(CRS)</strong> 계약(약 16억 달러)을 받았다. 2006년 NASA가 마일스톤 방식으로 지급한 <strong>COTS</strong> 지원금(약 3억 9,600만 달러)이 없었다면 여기까지 오지 못했다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p28-ch07-photo1-falcon1.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="깊은 파란 하늘 아래, 굵은 회색 연기 기둥을 뿜으며 하얀색과 검은색의 팰컨 1 로켓이 오멜렉섬 발사대에서 솟아오르는 사진.">
+          <figcaption>그림 7-1. <strong>오멜렉섬에서 발사되는 팰컨 1</strong>(2009년 7월 14일, 5차 비행). 이 사진은 2009년 비행이다 — 2008년 9월 4차 비행의 성공 이후, 팰컨 1은 이렇게 단 5번만 날았다.<span class="credit">사진: SpaceX, <a href="https://commons.wikimedia.org/wiki/File:2009_Falcon_1_launches_from_Omelek_Island.jpg" rel="noopener">Wikimedia Commons</a>, CC0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p28-ch07-fig1-falcon1.png" width="1600" height="1000" loading="lazy" decoding="async" alt="팰컨 1의 네 번의 발사와 원인·수정을 정리한 도해. 왼쪽에 2006년부터 2008년까지 네 번의 발사 카드가 있고, 오른쪽에 실패마다 고친 것과 2008년 이후의 이정표가 적혀 있다.">
+          <figcaption>그림 7-2. 팰컨 1 — 세 번의 실패, 그리고 네 번째 9분. 실패마다 원인은 달랐고, 고친 것도 한 가지씩이었다.</figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 2015년 12월 21일 20:38 EST — 1단이 땅에 돌아오다</h2>
+        <p>그 뒤 7년, 스페이스X는 팰컨 9을 키웠다. 1단을 바다 위 바지선에 착륙시키려는 시도는 2015년 초에 두 번 모두 실패했다. 6월에는 무인 화물선 임무(CRS-7)가 발사 2분 만에 공중에서 부서졌다.</p>
+        <p>2015년 12월 21일 오후 8시 29분(미 동부 시각), 팰컨 9은 플로리다의 SLC-40에서 올라갔다. 9분 뒤 <strong>오후 8시 38분</strong>, 1단이 케이프커내버럴 공군기지의 <strong>착륙장 1(LZ-1)</strong>에 수직으로 내려앉았다. 궤도급 로켓의 1단이 땅에 착륙한 첫 사례였다.</p>
+        <p>2017년 3월 30일에는 이미 날았던 1단이 다시 발사됐다(SES-10). 재사용이 ‘시험’에서 ‘사업’이 된 순간이었다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p28-ch07-photo2-falcon9-landing.jpg" width="1200" height="801" loading="lazy" decoding="async" alt="노을빛 하늘 아래, 케이프커내버럴 착륙장에 수직으로 서 있는 팰컨 9 1단. 주변에 연기와 발사대 구조물이 보인다.">
+          <figcaption>그림 7-3. <strong>착륙장 1(LZ-1)에 선 팰컨 9 1단</strong>(2015년 12월 22일). 전날 오후 8시 38분, 오르보컴 OG2 위성을 올린 1단이 이 자리에 내려앉았다.<span class="credit">사진: SpaceX, <a href="https://commons.wikimedia.org/wiki/File:Falcon_9_first_stage_at_LZ-1(three).jpg" rel="noopener">Wikimedia Commons</a>, CC0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 스타십 — ‘터뜨리며 배우는’ 시험</h2>
+        <p>스페이스X의 다음 로켓은 <strong>스타십(Starship)</strong>이다. 1단 ‘슈퍼헤비’와 2단 ‘스타십’을 합치면 높이 약 122 m. 2023년 4월 20일 첫 통합 비행(IFT-1)은 발사대를 부수고 공중에서 스스로 폭발했고, 그해 11월 2차(IFT-2)는 단 분리까지 성공했지만 1단은 분리 직후 공중에서 폭발했고 2단도 예정된 궤도에 못 미쳤다.</p>
+        <p>2024년 3월 3차는 우주 공간까지 갔다가 재진입에서 사라졌고, 6월 4차는 두 단 모두 바다에 부드럽게 내려앉았다. 그리고 <strong>2024년 10월 13일 5차(IFT-5)</strong>, 발사 7분 뒤 1단 부스터가 발사탑으로 돌아와 <strong>‘메카질라(Mechazilla)’</strong>의 팔에 걸렸다.</p>
+        <p>‘빠르게 터뜨리고 빠르게 고친다’는 방식은 비싸다. 그러나 스페이스X는 시제품을 많이 만들어 실제 비행으로만 알 수 있는 것들을 하나씩 걷어 냈다. 5차 비행에서 2단은 인도양에 착수했다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p28-ch07-photo3-starship-catch.jpg" width="900" height="1252" loading="lazy" decoding="async" alt="황혼 하늘 아래, 발사탑 근처로 수직으로 내려오는 슈퍼헤비 부스터. 탑 양쪽의 긴 팔과 부스터에서 나오는 연기가 보인다.">
+          <figcaption>그림 7-4. <strong>발사탑으로 돌아오는 슈퍼헤비</strong>(2024년 10월 13일, 스타십 5차 비행). 이 비행에서 ‘메카질라’ 팔이 부스터를 처음으로 포획했다.<span class="credit">사진: Steve Jurvetson, <a href="https://commons.wikimedia.org/wiki/File:Starship_Booster_Return_on_Final_Approach_(54063904149).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 로켓 랩 — 뉴질랜드의 작은 로켓</h2>
+        <p>스페이스X가 큰 로켓으로 단가를 낮추는 동안, 반대쪽에는 <strong>‘작은 위성을 위한 전용 로켓’</strong>을 노린 회사가 생겼다. 2006년 뉴질랜드에서 세워진 <strong>로켓 랩(Rocket Lab)</strong>, 창업자는 <strong>피터 벡(Peter Beck)</strong>이다.</p>
+        <p>로켓 랩의 <strong>일렉트론(Electron)</strong>은 높이 17 m, 지름 1.2 m의 탄소섬유 로켓이다. 1단에 9기, 2단에 1기의 <strong>러더퍼드(Rutherford)</strong> 엔진을 단다. 러더퍼드의 특징은 <strong>전동 펌프</strong>(배터리로 연료펌프를 돌린다)와 <strong>3D 프린팅</strong> — 엔진 주요 부품을 24시간 안에 찍어 낸다.</p>
+        <p>첫 발사는 2017년 5월 25일 ‘It’s a Test’. 우주에는 닿았지만 궤도에는 못 미쳤다(지상 추적 장비 문제로 안전 담당이 비행을 종료시켰다). 두 번째 <strong>2018년 1월 21일</strong> ‘Still Testing’이 궤도에 오르고 위성 3기를 분리했다. 호주·뉴질랜드가 있는 남반구에서 상업 로켓이 궤도에 오른 첫 기록이었다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p28-ch07-photo4-electron.jpg" width="900" height="1350" loading="lazy" decoding="async" alt="어두운 하늘을 배경으로 밝은 주황색 불꽃과 연기를 내며 하얗게 상승하는 일렉트론 로켓의 세로 사진.">
+          <figcaption>그림 7-5. <strong>일렉트론 ‘PREFIRE and Ice’ 발사</strong>(2024년 6월 5일, 뉴질랜드 마히아 반도 발사장 1). 로켓 랩의 발사장은 세계 첫 민간 궤도 발사장이다.<span class="credit">사진: NASA Kennedy Space Center / Rocket Lab, <a href="https://commons.wikimedia.org/wiki/File:Rocket_Lab_PREFIRE_and_Ice_Launch_(KSC-20240605-PH-RKL01_0002).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p28-ch07-photo5-peter-beck.jpg" width="800" height="1086" loading="lazy" decoding="async" alt="검은 예복과 훈장을 걸고 정면을 바라보는 피터 벡의 컬러 인물 사진. 목에 붉은 리본 메달이 보인다.">
+          <figcaption>그림 7-6. <strong>피터 벡</strong>(2024년 9월, 뉴질랜드 총독 관저). 로켓 랩의 창업자이자 최고경영자. 2024년 항공우주 산업에 기여한 공로로 기사작위(KNZM)를 받았다.<span class="credit">사진: New Zealand Government, Office of the Governor-General, <a href="https://commons.wikimedia.org/wiki/File:Peter_Beck_KNZM_(cropped).jpg" rel="noopener">Wikimedia Commons</a>, CC0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec8">8. 안두릴 — 팔머 러키의 ‘하드웨어 스타트업’</h2>
+        <p><strong>팔머 러키(Palmer Luckey, 1992– )</strong>는 가상현실 헤드셋 회사 <strong>오큘러스(Oculus)</strong>를 세워 2014년 페이스북에 약 20억 달러에 팔았다. 그는 그 돈과 이름을 가지고 2017년 <strong>안두릴(Anduril Industries)</strong>을 세웠다.</p>
+        <p>이름은 소설 「반지의 제왕」에 나오는 아라곤의 검 ‘안두릴’에서 왔다. 공동 창업자는 브라이언 심프(최고경영자), 트레이 스티븐스, 맷 그림, 조 천. 이들의 목표는 전통 방산 기업이 아니라 <strong>‘방산 제품 회사’</strong>였다.</p>
+        <p>안두릴의 중심은 소프트웨어 <strong>‘래티스(Lattice)’</strong>다. 여러 센서와 드론, 레이더가 보내는 데이터를 하나로 합쳐 사람이 결정할 수 있게 보여 준다. 하드웨어로는 국경 감시탑(센트리), 자율 드론(고스트), 재사용 요격기(로드러너) 등을 만들었다. 2024년에는 미 공군의 협력전투기(CCA) 후보에도 올랐다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p28-ch07-photo6-anduril-sentry.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="흐린 하늘 아래 사막 도로 옆에 세워진 안두릴 센트리 감시탑과 그 옆의 태양광 패널. 탑 위쪽에 카메라와 안테나가 있다.">
+          <figcaption>그림 7-7. <strong>안두릴 ‘센트리’ 감시탑</strong>(캘리포니아 임페리얼 카운티, 2022년). 래티스와 연결돼 국경·기지 주변을 감시한다.<span class="credit">사진: EFF, <a href="https://commons.wikimedia.org/wiki/File:An_Anduril_Sentry_off_CA-98_in_Imperial_County,_CA.jpg" rel="noopener">Wikimedia Commons</a>, CC BY 3.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p28-ch07-photo7-luckey.jpg" width="800" height="964" loading="lazy" decoding="async" alt="화려한 무늬 셔츠를 입고 한 손가락을 위로 들어 올리며 카메라를 바라보는 팔머 러키의 사진.">
+          <figcaption>그림 7-8. <strong>팔머 러키</strong>(2026년 1월 CES). 오큘러스의 창업자이자 안두릴의 창업자·최고기술자. “방산 계약자가 아니라 방산 제품 회사를 만들겠다”는 말로 안두릴의 방향을 설명했다.<span class="credit">사진: Xuthoria, <a href="https://commons.wikimedia.org/wiki/File:CES_2026_-_Palmer_Luckey_01_(cropped).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec9">9. 코스트 플러스 vs 고정가 — 위험은 누가 지는가</h2>
+        <p>전통 방산의 주력 계약 방식은 <strong>코스트 플러스(cost-plus)</strong>다. 정부가 사양을 정하고, 기업이 들인 비용을 그대로 갚고 거기에 고정 비율의 이익을 얹는다. 초과 비용은 고객(정부)이 부담한다.</p>
+        <p>이 구조에서는 <strong>오래 걸리고 비쌀수록 계약자에게 유리</strong>하다. 반대로 <strong>고정가(firm fixed price)</strong> 계약은 정해진 가격에 결과를 산다. 초과 비용은 회사가 갚고, 절감액은 회사의 몫이다.</p>
+        <p>안두릴은 여기에 하나를 더했다. <strong>자기 돈으로 먼저 개발하고, 완성된 제품을 판다.</strong> 2025년에는 매출의 60 % 이상을 자체 연구개발에 썼다. 스페이스X와 로켓 랩도 NASA의 <strong>마일스톤 방식</strong>(단계마다 결과를 확인하고 돈을 주는 방식)에 기대어 성장했다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p28-ch07-fig2-costplus.png" width="1600" height="1000" loading="lazy" decoding="async" alt="코스트 플러스와 고정가 계약을 비교한 도해. 왼쪽에 코스트 플러스의 계약·발주·속도·유인·위험과 돈의 흐름이, 오른쪽에 고정가·마일스톤 방식과 NASA COTS·CRS, Anduril 사례가 정리되어 있다.">
+          <figcaption>그림 7-9. 전통 방산(코스트 플러스) vs 뉴스페이스(고정가) — 돈이 흐르는 방향이 위험을 누가 지는지 정한다.</figcaption>
+        </figure>
+
+        <h2 id="sec10">10. 숫자로 보는 뉴스페이스</h2>
+        <p>말로만 하면 과장처럼 들린다. 숫자 몇 개를 보자.</p>
+        <ul>
+          <li><strong>NASA COTS(2006)</strong> — 스페이스X에 마일스톤으로 약 <strong>3억 9,600만 달러</strong>. 2008년 팰컨 1 성공 뒤 <strong>CRS(2008.12.23)</strong> 약 <strong>16억 달러</strong> 계약으로 이어졌다.</li>
+          <li><strong>상업 유인(Crew, 2014)</strong> — 보잉 <strong>42억 달러</strong>, 스페이스X <strong>26억 달러</strong>. 둘 다 고정가. 보잉은 일정이 늦어졌고, 스페이스X는 2020년 첫 유인 비행을 했다.</li>
+          <li><strong>팰컨 9</strong> — 재사용 1단이 2017년부터 상업 임무에 들어갔고, 2024년에는 한 해 <strong>130회가 넘는</strong> 궤도 발사를 했다.</li>
+          <li><strong>안두릴(2025 기준)</strong> — 매출의 60 % 이상을 자체 연구개발에 재투자. 전통 방산의 연구개발 비중은 한 자릿수 %대다.</li>
+        </ul>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-2. 전통 방산과 뉴스페이스 — 무엇이 다른가</caption>
+            <thead><tr><th>항목</th><th>전통 방산(코스트 플러스)</th><th>뉴스페이스(고정가·마일스톤)</th></tr></thead>
+            <tbody>
+              <tr><th>발주 방식</th><td>정부가 사양을 쓰고 입찰</td><td>회사가 먼저 제품을 만들고 정부가 고른다</td></tr>
+              <tr><th>돈</th><td>원가 + 고정 이익 · 초과는 정부 부담</td><td>정해진 가격 · 초과는 회사 부담</td></tr>
+              <tr><th>속도</th><td>대형 사업 10~20년</td><td>2~3년 단위 · 사이클 12~18개월</td></tr>
+              <tr><th>유인</th><td>오래·비싸게</td><td>싸게·빨리 · 절감액은 회사의 것</td></tr>
+              <tr><th>대표 사례</th><td>전통 대형 방산의 주력 계약</td><td>NASA COTS·CRS · SpaceX · Rocket Lab · Anduril</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 7-2. 고정가가 만능은 아니다. 초과 위험을 감당할 회사만 입찰할 수 있고, 요구사항이 자주 바뀌면 오히려 비싸진다. NASA는 두 방식을 섞어 쓴다.</figcaption>
+        </figure>
+
+        <h2 id="sec11">11. 뉴스페이스의 그림자</h2>
+        <p>뉴스페이스도 위험을 없애지는 않는다. 위험을 <strong>회사가 진다</strong>는 것은, 회사가 실패하면 회사가 망한다는 뜻이다. 로켓 랩의 일렉트론도 2020년과 2021년에 위성 궤도 투입에 실패했고, 스타십은 첫 비행에서 발사대를 망가뜨렸다.</p>
+        <p>또 하나의 그림자는 <strong>규제와 절차</strong>다. ‘먼저 만들고 나서 판다’는 방식은 기존의 조달·감사·안전 절차와 자주 부딪친다. 6장의 라파엘·MAFAT이 절차를 건너뛴 대가로 감사원의 지적을 받았던 것과 같은 문제다.</p>
+        <p>그래도 한 가지는 분명하다. 위험이 <strong>결정하는 사람에게</strong> 가면, 결정은 느려지지 않고 빨라진다.</p>
+
+        <h2 id="sec12">12. 정리 — 그리고 8장으로</h2>
+        <p>7장을 세 문장으로 줄이면 이렇다. <strong>① 실패의 원인은 대개 설계 결함이다 — 사람을 갈아치우지 말고 한 가지씩 고쳐라. ② 위험은 감당하는 쪽이 가져가게 하라 — 고정가와 마일스톤이 그 장치다. ③ ‘먼저 만들어 놓고 판다’는 말은 예산이 아니라 약속의 방식이 바뀌었다는 뜻이다.</strong></p>
+        <p>마지막 8장은 이 모든 이야기를 한국으로 가져온다. 1970년대 ADD의 백곰, 2009~2013년 나로호, 2021~2023년 누리호. 그리고 우리 팀에 적용할 <strong>체크리스트 10가지</strong>로 22편을 닫는다.</p>
+
+        <div class="callout">
+          <strong>함께 생각해 보기</strong>
+          ① 우리 회사의 ‘초과 비용’은 누가 부담하는가. ② ‘실패하면 회사가 갚는다’는 계약이 우리 조직에 있다면 어디인가. ③ 팰컨 1의 세 번의 실패 가운데, 우리 팀이라면 가장 먼저 고쳤을 것은 무엇인가.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://en.wikipedia.org/wiki/Falcon_1" rel="noopener">Wikipedia — Falcon 1</a> · <a href="https://web.archive.org/web/20110725225434/http:/www.spacex.com/F1-004.php" rel="noopener">SpaceX — Falcon 1 Flight 4 Post Launch Statement (2008)</a> · <a href="https://www.spaceflightnow.com/falcon/004/" rel="noopener">Spaceflight Now — Successful launch for Falcon 1 rocket</a> · <a href="https://www.spacex.com/launches/orbcomm2" rel="noopener">SpaceX — ORBCOMM-2 Mission</a> · <a href="https://www.spacex.com/launches/starship-flight-5" rel="noopener">SpaceX — Starship’s Fifth Flight Test</a> · <a href="https://en.wikipedia.org/wiki/Starship_flight_test_5" rel="noopener">Wikipedia — Starship flight test 5</a> · <a href="https://rocketlabcorp.com/assets/Uploads/Its-Business-Time-Press-Kit2.pdf" rel="noopener">Rocket Lab — ‘It’s Business Time’ Press Kit (2018)</a> · <a href="https://spaceflightnow.com/2018/01/21/rocket-lab-delivers-nanosatellites-to-orbit-on-first-successful-test-launch/" rel="noopener">Spaceflight Now — Rocket Lab delivers nanosatellites to orbit</a> · <a href="https://research.contrary.com/report/anduril" rel="noopener">Contrary Research — Anduril Industries Business Breakdown</a> · <a href="https://www.wired.com/story/palmer-luckey-anduril-border-wall/" rel="noopener">WIRED — Inside Anduril, Palmer Luckey’s Bid to Build a Border Wall (2018)</a> · <a href="p28-ch01.html">22편 1장. 록히드 스컹크 웍스</a> · <a href="p28-ch03.html">22편 3장. 소련 OKB</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p28-ch06.html">
+          <span class="k">이전 글</span>
+          <span class="t">22편 6장. 작은 거인들의 기발한 우회로 — 일본 ISAS · 이스라엘 라파엘/MAFAT · 구글 X</span>
+        </a>
+        <a class="next" href="p28-ch08.html">
+          <span class="k">다음 글</span>
+          <span class="t">22편 8장. 한국형 적용(ADD · KARI)과 우리 팀 체크리스트 10가지 — 22편 완결</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">20편 목차</a> · <a href="index.html#p10-outline">21편 목차</a> · <a href="index.html#p7-outline">23편 목차</a> · <a href="index.html#sup3-outline">24편 목차</a> · <a href="index.html#p6-outline">25편 목차</a> · <a href="index.html#p11-outline">26편 목차</a> · <a href="index.html#p12-outline">27편 목차</a> · <a href="index.html#p13-outline">28편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p21-outline">13편 목차</a> · <a href="index.html#p22-outline">14편 목차</a> · <a href="index.html#p23-outline">15편 목차</a> · <a href="index.html#p24-outline">16편 목차</a> · <a href="index.html#p25-outline">17편 목차</a> · <a href="index.html#p26-outline">18편 목차</a> · <a href="index.html#p27-outline">19편 목차</a> · <a href="index.html#p28-outline">22편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261225c"></script>
+</body>
+</html>
