@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>23편 4장. 블리드 · 바이패스 · 언스타트(Unstart)와 시동 제어 — 바람과 불의 공학</title>
+<meta name="description" content="23편 4장 — 블리드·바이패스·언스타트: 경계층 성장과 다이버터(F-15·SR-71 스파이크), 다공질·슬롯 블리드(F-15 목 슬롯)·쇼크 트랩, 포워드/애프트 바이패스 도어(SR-71 DPR·수동 스케줄)·블로우인 도어, 충격파 열차와 Waltrup–Billig 격리부(0.754 m), 히스테리시스와 칸트로비츠(1.390) vs 등엔트로피(4.235) 한계, 손계산 2문항. 도해 2·실사 3·표 2·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p23-ch04.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="23편 4장. 블리드 · 바이패스 · 언스타트(Unstart)와 시동 제어">
+<meta property="og:description" content="다이버터·다공질/슬롯 블리드·쇼크 트랩·바이패스 도어, 충격파 열차(Waltrup–Billig), 히스테리시스·재시동, 칸트로비츠 vs 등엔트로피 한계, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p23-ch04.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p23-ch04-fig1-bleed-bypass.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="23편 · 공기흡입구 총람 — 아음속부터 극초음속·복합엔진까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "23편 4장. 블리드 · 바이패스 · 언스타트(Unstart)와 시동 제어",
+  "description": "다이버터·다공질/슬롯 블리드·쇼크 트랩·바이패스 도어, 충격파 열차(Waltrup–Billig), 히스테리시스·재시동, 칸트로비츠 vs 등엔트로피 한계, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p23-ch04.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p23-ch04.html",
+  "image": "https://sangwookjin.github.io/assets/img/p23-ch04-fig1-bleed-bypass.png",
+  "articleSection": "23편 · 공기흡입구 총람 — 아음속부터 극초음속·복합엔진까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p23-outline">23편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p23-outline">23편 · 공기흡입구 총람</a>
+        </nav>
+        <p class="eyebrow">23편 · 공기흡입구 총람 — 아음속부터 극초음속·복합엔진까지 · 4장</p>
+        <span class="chip">23편 · 4장</span>
+        <h1>블리드 · 바이패스 · <span style="white-space:nowrap">언스타트(Unstart)</span>와 시동 제어</h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 30분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">충격파를 나누는 설계(2~3장)는 공기가 깨끗하기만 하면 완벽하다. 하지만 실제 흡입구 벽에는 <strong>느린 경계층</strong>이 자라고, 엔진은 설계점과 다른 양의 공기를 요구하며, 연소기 배압은 수시로 흔들린다. 그 ‘현실’을 다루는 장치가 <strong>다이버터 · 블리드 · 바이패스 도어</strong>이고, 그것이 실패하는 순간이 <strong>언스타트</strong>다. 시동과 언스타트 사이에는 돌아오기 더 어려운 <strong>히스테리시스</strong>가 있다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 경계층은 ‘느린 공기’다 — 왜 다이버터가 먼저인가</h2>
+        <p>흡입구 벽에 닿은 공기는 마찰로 느려진다. 이 <strong>경계층(boundary layer)</strong>은 앞으로 갈수록 두꺼워지고, 그 안에는 압력을 낼 만큼 속도가 없는 공기(운동량 결손)가 점점 많이 섞인다. 흡입구로 들어가는 공기의 두께 10 %가 ‘느린 공기’라면, 목의 유효 면적이 그만큼 줄어드는 셈이다.</p>
+        <p>마하 3.0·20 km를 생각해 보자. 공기 밀도 0.0880 kg/m³, 속도 885 m/s, 점성계수 약 1.42×10⁻⁵ Pa·s이면 레이놀즈 수는 1 m당 약 549만이다. 이 조건에서 1 m를 흘러온 난류 경계층은 두께 약 <strong>16.6 mm</strong>, 운동량 두께 <strong>1.62 mm</strong>가 된다(식 4-1). 높이 0.15 m(150 mm)짜리 격리부 입구에 들어가면 경계층이 높이의 <strong>11 %</strong>를 차지한다 — 무시할 수가 없다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch04-photo3-f15e.jpg" width="1000" height="1623" loading="lazy" decoding="async" alt="활주로에 주기된 F-15E 스트라이크 이글의 정면 사진. 기수 아래쪽 좌우에 커다란 흡입구 입구 두 개가 보이고, 관성 항법 장치 덮개와 랜딩 기어, 꼬리날개가 함께 찍혀 있다.">
+          <figcaption>그림 4-1. <strong>F-15E</strong>의 정면 — 좌우 흡입구가 동체 옆에 붙어 있다. 입구 앞쪽 동체면의 경계층은 다이버터 틈으로 빠지고, 안쪽에서는 가변 램프·블리드 슬롯·바이패스가 목의 충격파를 붙잡는다(2장).<span class="credit">사진: 미 공군 / Staff Sgt. Bennie J. Davis III, <a href="https://commons.wikimedia.org/wiki/File:F-15E_Strike_Eagle_is_parked_by_a_crew_chief_from_Elmendorf_Air_Force_Base.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <p>해법의 첫째는 <strong>애초에 경계층을 흡입구에 들이지 않는 것</strong>이다. 입구 앞전을 동체 벽에서 조금 띄우고 그 틈으로 동체 경계층을 빠져나가게 한다 — <strong>다이버터(splitter · boundary-layer diverter)</strong>다. F-15·F-14·MiG-25처럼 동체 옆에 흡입구를 다는 기체는 입구와 동체 사이에 이 틈을 두고, 2장의 <strong>DSI</strong>는 범프(bump)로 경계층을 옆으로 밀어내 다이버터를 아예 없앴다. SR-71은 이동 스파이크(13° 원뿔)와 카울의 <strong>쇼크 트랩</strong>, 스파이크의 <strong>다공질 블리드</strong>(목 2.17 in 앞의 10 in 구간)로 목 앞의 경계층을 떼어 냈다.</p>
+        <p>둘째는 <strong>들어온 경계층을 목 앞에서 빨아들이는 것</strong> — 블리드(bleed)다. 셋째는 <strong>목을 지나 과잉의 공기를 돌려 보내는 것</strong> — 바이패스(bypass)다. 이 셋(다이버터·블리드·바이패스)이 4장의 주인공이다.</p>
+
+        <section class="formula-card" id="eq-4-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-1</span><h3 class="formula-card__title">경계층 성장과 운동량 두께 — 왜 ‘느린 공기’가 문제인가</h3></div>
+          <p class="formula-card__where">평판 난류 경계층 · 레이놀즈 수 · 운동량 두께</p>
+          <p class="formula-card__why">벽면 마찰로 생긴 경계층은 앞으로 갈수록 두꺼워진다(평판 난류 근사). 운동량 두께 θ는 ‘운동량이 얼마나 결손됐나’를 길이로 나타낸 값으로, 블리드·충격파열(격리부) 계산의 핵심 입력이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">레이놀즈 수</span><span class="eq-body"><i>Re</i><sub>x</sub> = <i>ρ</i><sub>∞</sub> <i>V</i><sub>∞</sub> <i>x</i> / <i>μ</i><sub>∞</sub></span></div>
+            <div class="eq-line"><span class="eq-label">층 두께</span><span class="eq-body">δ/<i>x</i> ≈ 0.37 <i>Re</i><sub>x</sub><sup>−1/5</sup></span></div>
+            <div class="eq-line"><span class="eq-label">운동량 두께</span><span class="eq-body">θ/<i>x</i> ≈ 0.036 <i>Re</i><sub>x</sub><sup>−1/5</sup></span></div>
+            <div class="eq-line"><span class="eq-label">운동량 두께 레이놀즈 수</span><span class="eq-body"><i>Re</i><sub>θ</sub> = <i>ρ</i><sub>∞</sub> <i>V</i><sub>∞</sub> θ / <i>μ</i><sub>∞</sub></span></div>
+            <div class="eq-line"><span class="eq-label">예 (M 3.0 · 20 km · x 1 m)</span><span class="eq-body"><i>Re</i><sub>x</sub> 5.49×10⁶ → δ ≈ <strong>16.6 mm</strong> · θ ≈ <strong>1.62 mm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">치환 두께 (H ≈ 1.4)</span><span class="eq-body">δ* = <i>H</i> θ ≈ <strong>2.2 mm</strong> — 목 높이 150 mm의 1.5 %</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">δ</td><td><span class="sym-term">경계층 두께</span> <span class="sym-origin">(boundary-layer thickness)</span><br><span class="sym-desc">벽면 속도가 자유류의 99 %에 이르는 거리</span></td><td class="sym-unit-cell">m · mm</td></tr>
+            <tr><td class="sym-cell">δ*, θ</td><td><span class="sym-term">치환 두께, 운동량 두께</span> <span class="sym-origin">(displacement / momentum thickness)</span></td><td class="sym-unit-cell">m · mm</td></tr>
+            <tr><td class="sym-cell"><i>H</i></td><td><span class="sym-term">형상 계수</span> <span class="sym-origin">(shape factor, δ*/θ)</span><br><span class="sym-desc">난류 1.3~1.4, 층류 2.6</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>x</i></td><td><span class="sym-term">앞전에서 잰 거리</span> <span class="sym-origin">(streamwise distance from leading edge)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i><sub>∞</sub>, <i>V</i><sub>∞</sub>, <i>μ</i><sub>∞</sub></td><td><span class="sym-term">자유류 밀도, 속도, 점성계수</span> <span class="sym-origin">(freestream density, velocity, viscosity)</span></td><td class="sym-unit-cell">kg/m³ · m/s · Pa·s</td></tr>
+            <tr><td class="sym-cell"><i>Re</i><sub>x</sub>, <i>Re</i><sub>θ</sub></td><td><span class="sym-term">길이 기준, 운동량 두께 기준 레이놀즈 수</span> <span class="sym-origin">(length / momentum-thickness Reynolds number)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> θ ≈ 0.1 δ라는 감각만 기억하면 된다. 같은 마하에서 고도가 높을수록(밀도↓) 레이놀즈 수가 작아져 경계층은 더 두꺼워진다.</p>
+        </section>
+
+        <h2 id="sec2">2. 블리드의 세 가지 — 다공질 · 슬롯 · 쇼크 트랩</h2>
+        <p>경계층을 흡입구 안에서 ‘떼어 내는’ 방법은 세 가지다. 이름은 구멍의 모양과 위치에서 나온다.</p>
+        <p><strong>① 다공질 블리드(porous bleed)</strong> — 벽면에 작은 구멍을 촘촘히 뚫고 뒤의 빈 공간(플리넘)에 낮은 압력을 걸어 느린 공기를 빨아들인다. SR-71은 이동 스파이크 표면, 목 2.17 in(55 mm) 앞의 10 in(254 mm) 구간에 다공질 블리드를 두었다. 빨려 들어온 공기는 스파이크 안 → 고정 중심체 → 4개 스트럿을 지나 루버로 밖으로 나간다.</p>
+        <p><strong>② 슬롯 블리드(slot bleed)</strong> — 목 바로 앞의 벽을 가늘게 갈라 틈으로 경계층을 뺀다. F-15 흡입구 개발(F-15 Inlet Development Program)에서 “<strong>목의 슬롯이 블리드 위치 중 가장 효과가 컸다</strong>”고 보고됐다. 경계층이 가장 두껍고 충격파와 만나기 직전인 곳에서 빼는 것이 가장 효율적이라는 뜻이다.</p>
+        <p><strong>③ 쇼크 트랩(shock trap)</strong> — 카울(cowl) 쪽 목 뒤에 만든 <strong>계단형 램 블리드</strong>다. SR-71은 목 앞 카울 내형면을 경계층 치환 두께의 <strong>두 배</strong>만큼 ‘파내어’(relieved) 두었다가 목에서 원래 형상으로 되돌렸다 — 그 단차가 쇼크 트랩 입구가 된다. 이름처럼 ‘충격파를 가두는’ 벽면 경계층·수직충격파 간섭을 안정시키는 역할을 하며, 빨려 들어온 공기는 포워드 바이패스 구간의 튜브를 지나 엔진실로 가서 냉각과 이젝터 노즐의 3차 공기로 쓰인다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p23-ch04-fig1-bleed-bypass.png" width="1600" height="1030" loading="lazy" decoding="async" alt="혼합압축 흡입구 단면 모식도. 왼쪽에서 오른쪽으로 자유류가 흐르며 동체 경계층이 램프 밑 다이버터 틈으로 빠지고, 램프 표면 다공질 블리드와 목 앞 카울 슬롯 블리드, 목 뒤 카울의 쇼크 트랩, 포워드 바이패스 도어 4개, 블로우인 도어 2개, 엔진 면 앞의 애프트 바이패스 도어, 격리부가 번호 1부터 10까지 표시되어 있다. 아래 왼쪽에는 다이버터가 없을 때와 있을 때의 경계층 비교 스케치, 오른쪽에는 번호 풀이가 있다.">
+          <figcaption>그림 4-2. 혼합압축 흡입구 단면 모식(유동 왼쪽 → 오른쪽). ① 다이버터, ② 압축 램프·경사충격파(shock-on-lip), ③ 다공질 블리드(램프), ④ 슬롯 블리드(카울), ⑤ 쇼크 트랩(카울 목 뒤), ⑥ 포워드 바이패스 도어, ⑦ 블로우인 도어, ⑧ 애프트 바이패스 도어, ⑨ 격리부, ⑩ 엔진 면(AIP). 아래 왼쪽: 다이버터가 없으면 두꺼운 경계층이 그대로 목에 들어간다.</figcaption>
+        </figure>
+
+        <p>블리드의 대가는 분명하다. ① 이미 압축된 공기를 버리므로 그만큼 엔진에 가는 유량과 압력이 줄고, ② 빨아낸 공기가 밖으로 나가면 유출 항력이 붙는다. 그래서 블리드 양은 포획 유량의 <strong>수 퍼센트</strong> 안에서, 목과 충격파가 만나는 곳에만 집중한다(그림 4-2의 ③④⑤).</p>
+
+        <h2 id="sec3">3. 바이패스 도어와 블로우인 도어 — 유량의 밸브들</h2>
+        <p>블리드가 ‘경계층’을 다루는 장치라면, 바이패스는 <strong>유량</strong>을 다루는 밸브다. 엔진은 마하와 스로틀에 따라 정해진 양의 공기만 받는다. 흡입구가 포획한 공기 중 잉여는 목 뒤에서 바깥으로(또는 엔진실로) 돌려야 한다.</p>
+        <p><strong>포워드 바이패스 도어(SR-71의 ‘양배추 썰기’)</strong> — 카울 둘레의 작은 구멍들을 고리 모양 판이 돌며 여닫는다. 목 바로 뒤의 덕트 정압 <i>P</i><sub>sD8</sub>을 밖의 기준 압력 <i>P</i><sub>pLM</sub>으로 나눈 덕트 압력비(DPR)를, 마하·받음각·옆미끄럼각·g에 따라 예정된 값과 비교해 도어를 움직인다 — 충격파를 목 뒤 설계 위치에 붙잡는 제어기(DAFICS)의 손가락이다. 마하 2.2 이상에서 바이패스 도어가 수시로 조절되며, 마하 2.3 이상에서 언스타트가 나면 두 스파이크를 앞으로 밀고 포워드 바이패스를 열어 재시동한다.</p>
+        <p><strong>애프트 바이패스 도어(SR-71의 ‘양파 썰기’)</strong> — 엔진 면 앞에 있는 두 번째 바이패스다. 비행 시험 개발 중에 <strong>저유량·저출력 강하 비행에서 언스타트 없이 내려오기 위해</strong> 덧붙였다. 이 흐름은 엔진실로 들어가 이젝터 노즐을 지나 나가며, <strong>쇼크 트랩 블리드와 같은 통로를 나눠 쓴다</strong>. 그래서 애프트 바이패스를 너무 많이 열면 카울 블리드가 막혀 오히려 언스타트가 난다 — 그래서 수동 스케줄로 제한했다(표 4-2).</p>
+        <p><strong>블로우인 도어(blow-in door)</strong> — 바깥 공기를 ‘들여보내는’ 문이다. 저속·저출력에서 덕트 안 압력이 바깥보다 낮아지면 압력차가 도어를 안쪽으로 밀어 공기를 빨아들인다. SR-71은 이젝터 노즐의 1차 노즐 고리 자체가 블로우인 도어이고, 마하 1.2 아래에서 3차 공기로 이젝터를 채운다. 콩코드 흡입구의 보조 도어(auxiliary door)도 저속에서 공기를 보태는 같은 원리다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch04-photo2-concorde-intake.jpg" width="1300" height="731" loading="lazy" decoding="async" alt="박물관 천장에 매달린 콩코드의 날개 밑 엔진 흡입구 두 개를 아래에서 올려다본 사진. 흡입구 안에 사선으로 놓인 가변 램프와 램프 앞쪽의 도어들이 보이고, 외벽에는 DANGER 표시가 있다.">
+          <figcaption>그림 4-3. <strong>콩코드</strong>의 엔진 흡입구 두 개(스미스소니언 우드바 하지 센터). 램프와 그 안쪽의 스필·보조 도어가 보인다 — 가변 램프가 충격파를 립에 맞추고, 남는 공기는 도어로 돌려 유량을 맞춘다.<span class="credit">사진: Alpacaaviator, <a href="https://commons.wikimedia.org/wiki/File:Concorde_Intake_Udvar-Hazy.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 다이버터 · 블리드 · 바이패스 · 블로우인 도어 역할 비교</caption>
+            <thead><tr><th>장치</th><th>위치</th><th>공기 흐름</th><th>주역할</th><th>대표 예</th></tr></thead>
+            <tbody>
+              <tr><th>다이버터<br>(splitter)</th><td>입구 앞전과 동체 사이</td><td>동체 경계층을 <strong>입구 밖</strong>으로</td><td>두꺼운 경계층이 목에 들어오는 것을 원천 차단</td><td>F-15·F-14·MiG-25 · (DSI는 범프로 대체)</td></tr>
+              <tr><th>다공질 블리드</th><td>램프·스파이크 표면, 목 앞</td><td>벽면 구멍 → 플리넘(안 → 밖)</td><td>목 앞 경계층 흡입 — 충격파·경계층 간섭 안정</td><td>SR-71 스파이크(목 2.17 in 앞 10 in)</td></tr>
+              <tr><th>슬롯 블리드</th><td>목 직전 벽면</td><td>틈 → 바깥(안 → 밖)</td><td>가장 효과 큰 위치의 경계층 제거</td><td>F-15 목 슬롯</td></tr>
+              <tr><th>쇼크 트랩</th><td>카울 목 뒤 단차</td><td>램 블리드 → 엔진실·이젝터</td><td>카울 쪽 경계층·수직충격파 안정 + 냉각·3차 공기</td><td>SR-71 카울 블리드</td></tr>
+              <tr><th>포워드<br>바이패스 도어</th><td>목 바로 뒤 카울 둘레</td><td>덕트 → <strong>바깥</strong> (초음속)</td><td>잉여 유량 배출 — 충격파 위치(DPR) 제어</td><td>SR-71 ‘양배추 썰기’ · 콩코드 스필 도어</td></tr>
+              <tr><th>애프트<br>바이패스 도어</th><td>엔진 면 앞</td><td>덕트 → 엔진실 → 이젝터</td><td>저유량·저출력 운용(강하)에서 유량 덜기</td><td>SR-71 ‘양파 썰기’(수동 스케줄)</td></tr>
+              <tr><th>블로우인 도어</th><td>카울 바깥(저압에서)</td><td><strong>바깥 → 안</strong> (아음속)</td><td>저속·저출력에서 공기 보충(이젝터 3차 공기)</td><td>SR-71 이젝터 노즐 고리 · 콩코드 보조 도어</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. 같은 ‘도어’라도 흐름 방향이 다르다 — 블리드·바이패스는 안에서 밖으로, 블로우인은 밖에서 안으로. SR-71의 애프트 바이패스는 쇼크 트랩 블리드와 통로를 나눠 쓰기 때문에 열림 양에 상한이 있다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-2. SR-71 애프트 바이패스 도어 수동 스케줄(마하에 따른 열림 %)</caption>
+            <thead><tr><th>마하 영역</th><th>열림</th><th>운용 메모</th></tr></thead>
+            <tbody>
+              <tr><td>M 0 ~ 0.7</td><td>닫힘 (0 %)</td><td>이륙·저속</td></tr>
+              <tr><td>M 1.7 ~ 1.9</td><td>15 % (Position A)</td><td>가속 시작</td></tr>
+              <tr><td>M 1.9 ~ 2.7</td><td><strong>50 %</strong> (Position B)</td><td>가속 중 가장 많이 연다</td></tr>
+              <tr><td>M 2.7 ~ 3.0</td><td>15 % (Position A)</td><td>순항으로 접근</td></tr>
+              <tr><td>M 3.0 이상</td><td>닫힘 (0 %)</td><td>순항 — 블리드·바이패스 모두 최소</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-2. SR-71 애프트 바이패스는 비행 시험 중에 추가됐고 수동으로 스케줄했다(Anderson 2014, AEHS). 이 통로는 쇼크 트랩 블리드와 공유하므로 ‘많이 열수록 좋다’가 아니다.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 언스타트(Unstart)와 충격파 열차(Shock Train)</h2>
+        <p>시동된 초음속 흡입구에서는 말단 수직충격파가 목(최소 단면) 뒤에 머문다. 엔진이 공기를 덜 먹거나(스로틀 다운) 배압이 오르면, 수직충격파는 목에서 <strong>앞(상류)으로 밀린다</strong>. 밀려나 결국 <strong>립(lip) 밖으로 튀어나오는</strong> 순간이 <strong>언스타트(unstart)</strong>다.</p>
+        <p>언스타트가 무서운 이유는 ‘급격함’이다. SR-71의 경우 경사충격파가 만들어 주던 효율 좋은 압력을 잃는 순간 <strong>기체가 즉시 옆으로 휘청(yaw)</strong>하고, 유량과 추력이 뚝 떨어진다. 그래서 조종사와 제어기는 즉시 스파이크를 앞으로 밀고 포워드 바이패스를 열어 재시동한다.</p>
+        <p>목과 말단 수직충격파 사이의 <strong>등단면 덕트를 격리부(isolator)</strong>라 부른다. 격리부는 수직충격파 혼자 압력을 올리게 두지 않는다. 대신 수직·경사 충격파들이 벽에 반사하며 이어지는 <strong>충격파 열차(shock train, 충격파열)</strong>를 만들고, 그 길이 위로 압력 상승을 <strong>분산</strong>한다. 충격파 열차는 초음속 흐름을 유지한 채로 압력을 완만하게 올려, 말단 충격파가 립 쪽으로 튀지 않도록 ‘완충 길이’를 벌어 준다.</p>
+        <p>충격파 열차의 길이는 마하, 경계층 운동량 두께(θ), 레이놀즈 수(Re<sub>θ</sub>), 덕트 높이(D), 그리고 <strong>배압비(p<sub>3</sub>/p<sub>2</sub>)</strong>에 달린다. 1973년 월트럽(P. J. Waltrup)과 빌리그(F. S. Billig)는 원형 덕트 시험(1.53 ≤ M ≤ 2.72)을 정리해 아래 경험식을 내놓았다(식 4-3). 배압비가 커지면 길이가 <strong>제곱으로</strong> 늘어나는 점이 눈에 띈다 — 그래서 “격리부는 배압 한 번 오르면 금세 길어진다”.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch04-photo1-yf12-inlet.jpg" width="1300" height="973" loading="lazy" decoding="async" alt="노란 벽의 초음속 풍동 시험부 안에서 연구원이 스트럿에 매달린 YF-12 흡입구·기체 모델을 살펴보고 있는 사진. 모델 뒤로 동그란 유로 출구가 보인다.">
+          <figcaption>그림 4-4. <strong>YF-12 흡입구-기체 간섭 시험</strong>(NASA 에임스 8×7 ft 초음속 풍동, 1971). 흡입구 성능은 기체 앞전이 만든 충격파·경계층과의 간섭 속에서 잰다 — 블리드·바이패스·언스타트 연구의 표준 풍동 시험이다.<span class="credit">사진: NASA Ames Research Center / Art Melliar, <a href="https://commons.wikimedia.org/wiki/File:YF-12_inlet_airframe_interaction_test_in_Ames_8X7ft_supersonic_wind_tunnel_(ARC-1971-AC71-1988).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-4-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-2</span><h3 class="formula-card__title">유량 회계 — 포획 공기는 어디로 가는가</h3></div>
+          <p class="formula-card__where">포획 유량 · 블리드 · 바이패스 · 유출 · 엔진 몫</p>
+          <p class="formula-card__why">흡입구 정면을 지나가는 유관(스트림튜브)의 유량을 ‘포획 유량’이라 한다. 그것은 엔진 몫, 블리드, 포워드·애프트 바이패스, 그리고 입구를 못 들어가고 옆으로 빠지는 유출로 나뉜다. 이 회계가 맞아야 충격파가 목 뒤에 머문다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">포획 유량</span><span class="eq-body"><i>ṁ</i><sub>c</sub> = <i>ρ</i><sub>∞</sub> <i>V</i><sub>∞</sub> <i>A</i><sub>c</sub></span></div>
+            <div class="eq-line"><span class="eq-label">회계</span><span class="eq-body"><i>ṁ</i><sub>c</sub> = <i>ṁ</i><sub>e</sub> + <i>ṁ</i><sub>bl</sub> + <i>ṁ</i><sub>fbp</sub> + <i>ṁ</i><sub>abp</sub></span></div>
+            <div class="eq-line"><span class="eq-label">분율</span><span class="eq-body"><i>b</i> = <i>ṁ</i><sub>bl</sub>/<i>ṁ</i><sub>c</sub> · <i>β</i> = (<i>ṁ</i><sub>fbp</sub>+<i>ṁ</i><sub>abp</sub>)/<i>ṁ</i><sub>c</sub></span></div>
+            <div class="eq-line"><span class="eq-label">유출 분율</span><span class="eq-body">σ = 1 − <i>ṁ</i><sub>c</sub>/<i>ṁ</i><sub>tr</sub> · <i>ṁ</i><sub>sp</sub> = σ <i>ṁ</i><sub>tr</sub></span></div>
+            <div class="eq-line"><span class="eq-label">유출 항력</span><span class="eq-body"><i>D</i><sub>sp</sub> ≈ <i>ṁ</i><sub>sp</sub> <i>V</i><sub>∞</sub></span></div>
+            <div class="eq-line"><span class="eq-label">예 (ṁ<sub>c</sub> 62.3 kg/s)</span><span class="eq-body">블리드 2.5 % <strong>1.56 kg/s</strong> · 바이패스 3 % <strong>1.87 kg/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">엔진 몫</span><span class="eq-body"><i>ṁ</i><sub>e</sub> = 62.3 − 1.56 − 1.87 = <strong>58.9 kg/s</strong> (94.5 %)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>c</sub>, <i>ṁ</i><sub>e</sub></td><td><span class="sym-term">포획 유량, 엔진(엔진 면) 유량</span> <span class="sym-origin">(captured / engine mass flow)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>bl</sub>, <i>ṁ</i><sub>fbp</sub>, <i>ṁ</i><sub>abp</sub></td><td><span class="sym-term">블리드, 포워드 바이패스, 애프트 바이패스 유량</span> <span class="sym-origin">(bleed, forward / aft bypass mass flow)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>sp</sub>, <i>ṁ</i><sub>tr</sub></td><td><span class="sym-term">유출 유량, 유관(포획하고 싶은) 유량</span> <span class="sym-origin">(spilled / streamtube mass flow)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>A</i><sub>c</sub></td><td><span class="sym-term">포획 면적(하이라이트 면)</span> <span class="sym-origin">(capture area, highlight area)</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell"><i>b</i>, <i>β</i></td><td><span class="sym-term">블리드 분율, 바이패스 분율</span> <span class="sym-origin">(bleed fraction, bypass fraction)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>D</i><sub>sp</sub></td><td><span class="sym-term">유출 항력</span> <span class="sym-origin">(spillage drag)</span></td><td class="sym-unit-cell">N</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 이 식은 정상 상태의 질량 보존이다. 배압이 오르면 <i>ṁ</i><sub>e</sub>가 줄거나 <i>ṁ</i><sub>c</sub>가 줄어(유출) 균형을 찾는데, 그 과정에서 수직충격파가 움직인다 — 이것이 다음 절의 히스테리시스로 이어진다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-4-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-3</span><h3 class="formula-card__title">격리부 길이 — Waltrup–Billig 경험식(1973)</h3></div>
+          <p class="formula-card__where">원형 덕트 충격파열 길이 · 배압비 · 경계층 운동량 두께</p>
+          <p class="formula-card__why">충격파 열차가 배압 상승을 ‘펴는’ 길이 SCL을 마하·Re<sub>θ</sub>·덕트 지름·운동량 두께·배압비로 묶은 경험식이다. 격리부 길이를 정할 때 가장 널리 쓰이는 어림값이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">원형 덕트 (1973)</span><span class="eq-body">SCL = <i>D</i><sup>1/2</sup>θ<sup>1/2</sup> · <i>F</i> / [(<i>M</i><sub>2</sub>²−1) <i>Re</i><sub>θ</sub><sup>1/4</sup>]</span></div>
+            <div class="eq-line"><span class="eq-label">배압 함수</span><span class="eq-body"><i>F</i> = 50(<i>p</i><sub>3</sub>/<i>p</i><sub>2</sub>−1) + 170(<i>p</i><sub>3</sub>/<i>p</i><sub>2</sub>−1)²</span></div>
+            <div class="eq-line"><span class="eq-label">직사각형 (Billig 1993)</span><span class="eq-body">SCL = <i>H</i><sup>1/2</sup>θ<sup>1/2</sup> · <i>F</i> / [(<i>M</i><sub>2</sub>²−1) <i>Re</i><sub>θ</sub><sup>1/5</sup>]</span></div>
+            <div class="eq-line"><span class="eq-label">예 (M<sub>2</sub> 2.5 · D 0.15 m · θ 1.5 mm)</span><span class="eq-body"><i>Re</i><sub>θ</sub> 1.5×10⁴ → <i>Re</i><sub>θ</sub><sup>1/4</sup> 11.07 · <i>M</i><sub>2</sub>²−1 5.25</span></div>
+            <div class="eq-line"><span class="eq-label">p<sub>3</sub>/p<sub>2</sub> = 5</span><span class="eq-body">RHS = 50×4 + 170×16 = 2,920 → SCL = 0.015×2,920/58.1 = <strong>0.754 m</strong> (5.0 D)</span></div>
+            <div class="eq-line"><span class="eq-label">p<sub>3</sub>/p<sub>2</sub> = 3</span><span class="eq-body">RHS = 780 → SCL = <strong>0.201 m</strong> (1.34 D)</span></div>
+            <div class="eq-line"><span class="eq-label">직사각형 (같은 조건)</span><span class="eq-body"><i>Re</i><sub>θ</sub><sup>1/5</sup> 6.84 → SCL = <strong>1.219 m</strong> (8.13 H)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">SCL</td><td><span class="sym-term">충격파열 길이</span> <span class="sym-origin">(shock train length, centerline pressure rise length)</span><br><span class="sym-desc">중심선 정압 상승이 퍼지는 거리</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell"><i>D</i>, <i>H</i></td><td><span class="sym-term">덕트 지름(원형), 높이(직사각형)</span> <span class="sym-origin">(duct diameter / height)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">θ</td><td><span class="sym-term">입구 경계층 운동량 두께</span> <span class="sym-origin">(inflow momentum thickness)</span></td><td class="sym-unit-cell">m · mm</td></tr>
+            <tr><td class="sym-cell"><i>Re</i><sub>θ</sub></td><td><span class="sym-term">운동량 두께 레이놀즈 수</span> <span class="sym-origin">(momentum-thickness Reynolds number)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>2</sub></td><td><span class="sym-term">격리부 입구 마하수</span> <span class="sym-origin">(isolator entrance Mach number)</span><br><span class="sym-desc">경험식 시험 범위 1.53~2.72</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>3</sub>/<i>p</i><sub>2</sub></td><td><span class="sym-term">격리부 출구/입구 정압비(배압비)</span> <span class="sym-origin">(static pressure ratio across shock train)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>F</i></td><td><span class="sym-term">배압 함수(무차원)</span> <span class="sym-origin">(pressure-ratio function)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 시험 범위(1.53 ≤ M ≤ 2.72) 밖의 마하는 외삽이다. 직사각형 덕트는 지수 1/4 → 1/5로 바뀌어 길이가 약 <strong>1.6배</strong> 길게 나온다 — 모서리 유동 때문에 사각 격리부가 더 긴 열차를 견딘다는 뜻이다.</p>
+        </section>
+
+        <h2 id="sec5">5. 히스테리시스와 재시동 — 칸트로비츠 한계 vs 등엔트로피 한계</h2>
+        <p>시동에는 ‘벽’이 있다. 앞에 선 수직충격파를 <strong>삼키며</strong> 목을 통과할 수 있는 최대 수축비가 <strong>칸트로비츠 한계</strong> CR<sub>K</sub>다(프롤로그 식 0-4). 반면 충격파 없이 등엔트로피로 목 마하 1까지 압축하는 데 필요한 수축비는 <strong>등엔트로피 한계</strong> A/A*(면적–마하)다. 마하 3.0에서 각각 <strong>1.390</strong>과 <strong>4.235</strong> — <strong>3.05배</strong> 차이다. “등엔트로피로는 통과할 수축비도, 시동(수직충격파 삼킴)은 3분의 1밖에 안 된다.” 그래서 3장의 절단 부즈만처럼 수축비를 자르거나, 가변·바이패스로 시동을 돕는다.</p>
+        <p>더 곤란한 것은 <strong>돌아오는 길</strong>이다. 시동 상태에서 배압을 올려 언스타트 점(U)을 넘으면 유량이 뚝 떨어진다. 그 뒤 배압을 다시 내려도, 언스타트 상태(충격파가 립 앞에 서 있음)에서는 유량이 낮게 묶여 있어 <strong>더 낮은 재시동 점(R)</strong>까지 내려가야 수직충격파를 다시 삼킨다. U와 R 사이의 간격이 <strong>히스테리시스(hysteresis)</strong>다(그림 4-5).</p>
+        <p>재시동의 지름길은 ‘한계를 낮추는 것’이다. ① 스파이크·램프를 앞으로 밀어 수축비를 줄이고, ② 포워드 바이패스를 활짝 열어 목 뒤 압력을 떨어뜨리고, ③ 필요하면 속도를 낮춘다. SR-71의 DAFICS가 마하 2.3 이상에서 언스타트가 나면 곧바로 두 스파이크를 앞으로 밀고 포워드 바이패스를 여는 이유다.</p>
+
+        <section class="formula-card" id="eq-4-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-4</span><h3 class="formula-card__title">시동의 두 한계 — 칸트로비츠 CR<sub>K</sub>와 등엔트로피 A/A*</h3></div>
+          <p class="formula-card__where">시동 한계 · 등엔트로피 면적비 · 히스테리시스 폭</p>
+          <p class="formula-card__why">칸트로비츠 한계는 ‘수직충격파를 삼키며 시동되는’ 최대 수축비, 등엔트로피 한계는 ‘충격파 없이 목 마하 1까지’의 면적비다. 두 값을 견주면 내부압축 흡입구가 왜 가변·블리드·바이패스를 필요로 하는지 보인다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">면적–마하</span><span class="eq-body"><i>A</i>/<i>A</i>* = (1/<i>M</i>) · [(2/(γ+1))(1 + 0.2<i>M</i>²)]<sup>3</sup></span></div>
+            <div class="eq-line"><span class="eq-label">칸트로비츠 한계</span><span class="eq-body">CR<sub>K</sub> = (<i>p</i><sub>02</sub>/<i>p</i><sub>01</sub>)<sub>n</sub> · (2/(γ+1))<sup>3</sup> · (1 + 0.2<i>M</i>²)<sup>3</sup> / <i>M</i></span></div>
+            <div class="eq-line"><span class="eq-label">값 (M 3.0)</span><span class="eq-body"><i>M</i><sub>2n</sub> 0.475 · (<i>p</i><sub>02</sub>/<i>p</i><sub>01</sub>)<sub>n</sub> 0.3283 → CR<sub>K</sub> = <strong>1.390</strong></span></div>
+            <div class="eq-line"><span class="eq-label">등엔트로피 (M 3.0)</span><span class="eq-body"><i>A</i>/<i>A</i>* = (1/3) × [(0.8333)(1 + 1.8)]³ = <strong>4.235</strong></span></div>
+            <div class="eq-line"><span class="eq-label">비</span><span class="eq-body">4.235 / 1.390 = <strong>3.05배</strong> (M 5.0: 25.00 / 1.543 = 16.2배)</span></div>
+            <div class="eq-line"><span class="eq-label">히스테리시스</span><span class="eq-body">Δ(<i>p</i><sub>b</sub>/<i>p</i><sub>0∞</sub>) = U − R &gt; 0</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>A</i>, <i>A</i>*</td><td><span class="sym-term">유로 단면적, 목 단면적(M=1)</span> <span class="sym-origin">(area, sonic area)</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell">CR<sub>K</sub></td><td><span class="sym-term">칸트로비츠 한계 수축비</span> <span class="sym-origin">(Kantrowitz limit contraction ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>2n</sub>, (<i>p</i><sub>02</sub>/<i>p</i><sub>01</sub>)<sub>n</sub></td><td><span class="sym-term">수직충격파 뒤 마하수, 수직충격파 총압력비</span> <span class="sym-origin">(normal-shock downstream Mach, total-pressure ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>b</sub>, <i>p</i><sub>0∞</sub></td><td><span class="sym-term">연소기 배압, 자유류 정체압</span> <span class="sym-origin">(combustor back pressure, freestream total pressure)</span></td><td class="sym-unit-cell">Pa · kPa</td></tr>
+            <tr><td class="sym-cell">U, R</td><td><span class="sym-term">언스타트 점, 재시동 점의 배압비</span> <span class="sym-origin">(unstart / restart back-pressure ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">공기 1.4</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 히스테리시스 폭은 ‘가동 범위’를 결정한다 — 배압 제어기가 U 아래에서 얼마나 여유 있게(안정 여유, stability margin) 돌아야 하는지를 U−R과 잡음(압력 펄스) 폭이 정한다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p23-ch04-fig2-hysteresis.png" width="1600" height="1000" loading="lazy" decoding="async" alt="배압과 포획 유량의 히스테리시스 루프 모식도. 파란 시동 가지를 따라 배압이 오르다 U점에서 언스타트되어 왼쪽으로 유량이 떨어지고, 빨간 언스타트 가지를 따라 내려가 더 낮은 R점에서 다시 시동 가지로 돌아온다. 오른쪽 위에는 배압에 따라 충격파 열차가 앞으로 밀리는 세 단계 그림이 있고, 아래 오른쪽에는 칸트로비츠 한계와 등엔트로피 한계 값이 적혀 있다.">
+          <figcaption>그림 4-5. 배압–유량 히스테리시스 루프(모식). ① 시동 가지(파랑)를 따라 배압 상승 → ② U점에서 언스타트(유량 급감) → ③ 언스타트 가지(빨강)를 따라 배압 하강 → ④ 더 낮은 R점에서 재시동. 오른쪽: 배압이 오를수록 격리부 안의 충격파 열차가 앞으로 밀려 결국 립 밖으로 나온다.</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 손계산 예제 2문항</h2>
+        <p>4장의 두 식(4-3, 4-4)을 손으로 풀어 보자. 수치는 <code>inlet_design_compare.py</code>와 CSV로 다시 확인할 수 있다.</p>
+        <div class="callout">
+          <strong>예제 1. 격리부 길이 — Waltrup–Billig 경험식</strong>
+          격리부 입구 마하 <i>M</i><sub>2</sub> = 2.5, 덕트 지름 <i>D</i> = 0.15 m, 경계층 운동량 두께 θ = 1.5 mm, <i>Re</i><sub>θ</sub> = 1.5×10⁴이다. (1) 배압비 <i>p</i><sub>3</sub>/<i>p</i><sub>2</sub> = 5일 때 SCL을 식 4-3으로 구하라. (2) <i>L</i>/<i>D</i>는 얼마인가? (3) 배압비가 3이면 SCL은 얼마나 짧아지는가? (4) 같은 조건에서 직사각형 덕트(높이 <i>H</i> = 0.15 m, Billig 1993) 식으로 구하면?
+        </div>
+        <p><strong>풀이.</strong> (1) <i>D</i><sup>1/2</sup>θ<sup>1/2</sup> = √(0.15×0.0015) = 0.0150 m, <i>Re</i><sub>θ</sub><sup>1/4</sup> = 15000<sup>0.25</sup> = 11.07, <i>M</i><sub>2</sub>²−1 = 5.25 → 분모 5.25×11.07 = 58.1. 배압항 = 50×4 + 170×4² = 200 + 2,720 = 2,920 → SCL = 0.0150×2,920 / 58.1 = <strong>0.754 m</strong>. (2) 0.754 / 0.15 = <strong>5.03 D</strong>. (3) <i>p</i><sub>3</sub>/<i>p</i><sub>2</sub> = 3: 50×2 + 170×4 = 780 → SCL = 0.0150×780/58.1 = <strong>0.201 m</strong>(1.34 D) — 배압비 5→3만 바꿔도 길이가 <strong>3.7배</strong> 차이다. (4) 직사각형: <i>Re</i><sub>θ</sub><sup>1/5</sup> = 6.84 → SCL = 0.0150×2,920/(5.25×6.84) = <strong>1.219 m</strong>(8.13 H) — 원형보다 1.6배 길다. 그러니 ‘격리부 길이’는 어느 식으로 얼마의 배압 여유를 잡느냐에 달렸다.</p>
+        <div class="callout">
+          <strong>예제 2. 마하 3.0 — 칸트로비츠 한계 vs 등엔트로피 한계</strong>
+          마하 3.0 흡입구를 1차원 이론으로 본다. (1) 수직충격파 뒤 마하수 <i>M</i><sub>2n</sub>와 총압력비 (<i>p</i><sub>02</sub>/<i>p</i><sub>01</sub>)<sub>n</sub>을 구하라. (2) 칸트로비츠 한계 수축비 CR<sub>K</sub>를 구하라. (3) 등엔트로피 면적비 <i>A</i>/<i>A</i>*를 구하라. (4) 두 값의 비와, 그것이 설계에 주는 뜻을 한 줄로 쓰라.
+        </div>
+        <p><strong>풀이.</strong> (1) <i>M</i><sub>2n</sub> = √[(1 + 0.2×9)/(1.4×9 − 0.2)] = √(2.8/12.4) = <strong>0.4752</strong>. 총압력비 = [(2.4×9)/(0.4×9+2)]<sup>3.5</sup> × [2.4/(2.8×9−0.4)]<sup>2.5</sup> = (21.6/5.6)<sup>3.5</sup> × (2.4/24.8)<sup>2.5</sup> = <strong>0.3283</strong>. (2) CR<sub>K</sub> = 0.3283 × (2/2.4)³ × (1+1.8)³ / 3 = 0.3283 × 0.5787 × 21.952 / 3 = <strong>1.390</strong>. (3) <i>A</i>/<i>A</i>* = (1/3) × [0.8333×2.8]³ = (1/3) × 12.70 = <strong>4.235</strong>. (4) 4.235 / 1.390 = <strong>3.05배</strong> — 등엔트로피로 통과할 수 있는 수축비의 3분의 1만 시동된다. 그래서 수축비를 한계 아래로 자르거나(절단), 가변·블리드·바이패스로 시동의 문턱을 낮춘다. 마하 5.0에서는 25.00 대 1.543으로 <strong>16.2배</strong>가 된다.</p>
+
+        <h2 id="sec7">7. 정리 — 그리고 5장으로</h2>
+        <p>4장의 답을 한 줄로 줄이면 이렇다. <strong>흡입구는 ‘공기만 압축하는 관’이 아니라 유량과 경계층의 회계 장부다.</strong> 다이버터로 느린 공기를 먼저 떼고, 다공질·슬롯 블리드로 목 앞 경계층을 빼며, 쇼크 트랩·포워드/애프트 바이패스·블로우인 도어로 유량을 맞춘다. 그 장부가 균형을 잃으면 수직충격파가 밀려나 언스타트되고, 돌아오는 길은 갔던 길보다 더 어렵다(히스테리시스). 칸트로비츠 한계(먹는 한계)와 등엔트로피 한계(이상의 한계) 사이의 간격을 메우는 것이 시동 제어의 일이다.</p>
+        <p>여기까지가 1부(1~3장)와 4장이다. 5장에서는 이 모든 장치(가변 램프·스플리터·바이패스 도어·블리드)를 <strong>하나의 흡입구 안에서 터보 엔진과 램/스크램 엔진 사이를 갈아타는 데</strong> 쓰는 NASA 복합엔진(TBCC·RBCC) 흡입구를 본다. 6장에서는 마하 1.5~6.0의 회복률을 Python으로 비교하고, 풍동 계측 체크리스트로 23편을 마무리한다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>inlet_design_compare.py</code>를 실행해 <code>ch04_isolator</code> 줄의 <code>pr5.0_SCL_m</code> 0.7539, <code>pr3.0_SCL_m</code> 0.2014, <code>rect_pr5.0_SCL_m</code> 1.219를 확인한다. ② <code>ch04_limits</code> 줄의 <code>kantrowitz_cr</code> 1.3904와 <code>isentropic_area_ratio</code> 4.2346을 보고 비 3.0456을 확인한다. ③ 그림 4-2에서 ③④⑤(블리드)와 ⑥⑧(바이패스)·⑦(블로우인)의 화살표 방향을 각각 확인한다. ④ 그림 4-5에서 U와 R이 같은 배압이 아님을 눈으로 짚고, “왜 재시동이 더 어려운가”를 두 문장으로 적어 본다. ⑤ 옛 글 <a href="p22-ch01.html">22편 1장</a>의 SR-71 이동 스파이크·언스타트 설명과 이 장을 겹쳐 읽으면, 장치 이름이 아니라 ‘제어 루프’로 보이기 시작한다.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.enginehistory.org/Convention/2014/SR-71Inlts/SR-71Inlts.shtml" rel="noopener">J. T. Anderson — How Supersonic Inlets Work: SR-71 Mixed Compression Inlet (AEHS 2014)</a> · <a href="https://www.enginehistory.org/Convention/2013/SR-71Propul/SR-71Propul.shtml" rel="noopener">P. Law — SR-71 Propulsion System P&amp;W J58 (AEHS 2013)</a> · <a href="https://doi.org/10.2514/3.50600" rel="noopener">Waltrup &amp; Billig — Structure of Shock Waves in Cylindrical Ducts (AIAA J. 1973)</a> · <a href="https://doi.org/10.2514/3.58657" rel="noopener">W. F. Imfeld — Development Program for the F-15 Inlet (J. Aircraft 1976)</a> · <a href="https://arc.aiaa.org/doi/10.2514/1.J054917" rel="noopener">Geerts &amp; Yu — Shock Train/Boundary-Layer Interaction in Rectangular Isolators (AIAA J. 2016)</a> · <a href="p22-ch01.html">22편 1장. 이동 스파이크 흡입구 — 경사 충격파, 블리드, 언스타트</a> · <a href="p23-prologue.html">23편 프롤로그. 흡입구가 왜 ‘엔진의 숨통’이자 마하 3+ 추력의 절반인가</a> · <a href="p23-ch03.html">23편 3장. 극초음속 3D 흡입구 — 부즈만·REST·웨이브라이더</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p23-ch03.html">
+          <span class="k">이전 글</span>
+          <span class="t">23편 3장. 극초음속 3D 흡입구 — 부즈만(Busemann)·REST·웨이브라이더</span>
+        </a>
+        <a class="next" href="p23-ch05.html">
+          <span class="k">다음 글</span>
+          <span class="t">23편 5장. NASA 복합엔진 모드 천이 흡입구 — TBCC · RBCC · 가변 스플리터</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224k"></script>
+</body>
+</html>

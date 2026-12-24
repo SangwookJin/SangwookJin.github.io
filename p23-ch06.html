@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>23편 6장. Python 1D 흡입구 설계 · 성능 비교와 시험 계측 실전 — 바람과 불의 공학</title>
+<meta name="description" content="23편 6장(완결) — 마하 1.5~6.0 회복률 4곡선(수직충격파·최적 2단·3단 램프·원뿔 13°)+MIL-E-5008B, 최적 램프각·칸트로비츠/등엔트로피 한계, inlet_design_compare.py·CSV 430행, 풍동 체크리스트(레이크·정압 탭·고속 슐리렌·DC60 40-프로브 8×5), 손계산 2문항(M3 3단 0.8361·DC60 −0.2816), 23편 완결 소감. 도해 2·실사 3·표 2·수식 카드 3.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p23-ch06.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="23편 6장. Python 1D 흡입구 설계 · 성능 비교와 시험 계측 실전">
+<meta property="og:description" content="회복률 4곡선·최적 램프각·시동 한계, inlet_design_compare.py/CSV 430행, 레이크·DC60 40-프로브·슐리렌 체크리스트, 23편 완결.">
+<meta property="og:url" content="https://sangwookjin.github.io/p23-ch06.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p23-ch06-fig1-recovery-compare.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="23편 · 공기흡입구 총람 — 아음속부터 극초음속·복합엔진까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "23편 6장. Python 1D 흡입구 설계 · 성능 비교와 시험 계측 실전",
+  "description": "회복률 4곡선·최적 램프각·시동 한계, inlet_design_compare.py/CSV 430행, 레이크·DC60 40-프로브·슐리렌 체크리스트, 23편 완결.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p23-ch06.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p23-ch06.html",
+  "image": "https://sangwookjin.github.io/assets/img/p23-ch06-fig1-recovery-compare.png",
+  "articleSection": "23편 · 공기흡입구 총람 — 아음속부터 극초음속·복합엔진까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p23-outline">23편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p23-outline">23편 · 공기흡입구 총람</a>
+        </nav>
+        <p class="eyebrow">23편 · 공기흡입구 총람 — 아음속부터 극초음속·복합엔진까지 · 6장</p>
+        <span class="chip">23편 · 6장</span>
+        <h1>Python 1D 흡입구 설계 · 성능 비교와 시험 계측 실전</h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 30분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">지금까지의 충격파·램프·부즈만·격리부·TBCC는 모두 ‘식’으로 이어져 있었다. 이 장은 그 식들을 <strong>하나의 1차원 비교 틀</strong>에 올려 마하 1.5~6.0의 <strong>정체압 회복률 4곡선</strong>을 그리고, 최적 램프 각도와 시동 수축비 한계를 눈으로 확인한다. 그리고 마지막으로, 계산이 아니라 <strong>풍동에서 실제로 재는 것</strong> — 레이크·정압 탭·슐리렌·DC60 40-프로브 — 의 체크리스트를 손에 쥐고 23편을 닫는다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 1D 설계 비교의 틀 — 무엇을 비교하고, 무엇을 못 하는가</h2>
+        <p>이 장이 쓰는 도구는 <strong>무점성 1차원 충격파 이론</strong>이다. 경사충격파는 θ–β–M 관계(2장 식 2-1)로, 수직충격파는 총압력비로, 램프 2·3단은 각 단의 회복률을 곱해 계산한다. 원뿔은 테일러–마콜(Taylor–Maccoll)로 원추 충격파각을 구한다(3장).</p>
+        <p>이 틀이 <strong>잘하는 것</strong>은 “같은 마하에서 형식끼리 얼마나 차이 나는가”를 재는 일이다. <strong>못 하는 것</strong>은 점성(경계층)·유출·바이패스·블리드·충격파열·배압·연소기 통합이다 — 4~5장에서 다룬 것들이 바로 그 ‘못 하는 것’이다. 그래서 이 장의 숫자는 <strong>‘이상 1차원 비교’</strong>로 읽고, 실제 성능은 풍동·CFD·비행 시험으로 확인한다는 전제를 잊지 않는다.</p>
+        <p>비교하는 다섯 줄은 이렇다. ① <strong>단일 수직충격파</strong>(아무런 압축을 안 하고 목에서 한 번에 세우는 기준선), ② <strong>2단 경사충격파 + 목 수직충격파</strong>, ③ <strong>3단 경사충격파 + 목 수직충격파</strong>(②③은 회전각 합까지 마하마다 최적화), ④ <strong>원뿔 스파이크 13°(SR-71형 근사)</strong>, ⑤ <strong>MIL-E-5008B</strong>(군용 규격의 최소 회복률 기준선). 여기에 시동의 벽인 <strong>칸트로비츠 한계</strong>와 <strong>등엔트로피 면적비</strong>를 곁들인다.</p>
+
+        <h2 id="sec2">2. 정체압 회복률 4곡선 — 충격파를 나누면 얼마를 지키는가</h2>
+        <p>그림 6-1이 이 장의 중심 그림이다. 마하가 오를수록 수직충격파 하나의 회복률은 곤두박질친다 — 마하 3에서 0.328, 마하 5에서 <strong>0.062</strong>, 마하 6에서 0.030이다. 같은 마하 5에서 3단 램프(+목 수직충격파)는 <strong>0.431</strong>로 7배다. 2단은 0.299, 원뿔 스파이크(이상 모델)는 0.882다.</p>
+        <p>눈여겨볼 점이 셋 있다. ① <strong>2단보다 3단이, 3단보다 4·5단이</strong> 손실을 줄이지만, 돌려야 할 램프가 늘고 길이·무게·구동기가 따라온다(그림의 각도 참고). ② <strong>마하 2~3에서는 3단 램프(0.84~0.98)가 MIL-E-5008B(0.81~0.93)를 웃돈다</strong> — 규격은 ‘최소선’이지 ‘최고선’이 아니다. ③ <strong>원뿔 스파이크 13°의 이상 곡선은 가장 높지만</strong>(M 3.0 0.962), 그건 블리드·바이패스·점성을 뺀 <strong>상한</strong>이다. 실제 SR-71은 마하 3.2에서 π<sub>d</sub> <strong>0.809</strong>(22편 1장)로, 이상 모델 0.968에서 ‘현실 비용’만큼 떨어진다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p23-ch06-fig1-recovery-compare.png" width="1600" height="719" loading="lazy" decoding="async" alt="마하 1.5에서 6.0까지 흡입구 정체압 회복률 비교 그래프. 회색 점선 단일 수직충격파, 파란 실선 2단 경사충격파, 빨간 실선 3단 경사충격파, 초록 실선 13도 원뿔 스파이크, 검은 점선 MIL-E-5008B 기준선이 그려져 있고, 마하 3.2의 SR-71 실측 0.809 별표와 마하 3.0 3단 0.836, 마하 5.0 3단 0.431, 마하 6.0 수직충격파 0.030 주석이 있다.">
+          <figcaption>그림 6-1. 마하 1.5~6.0 정체압 회복률 π<sub>d</sub> 4곡선 + MIL-E-5008B 기준선. ① 단일 수직충격파, ② 2단·③ 3단 경사충격파(둘 다 회전각 합까지 마하마다 최적화, 목 수직충격파 포함), ④ 원뿔 스파이크 13°(테일러–마콜 + 등엔트로피 내부압축 + 목 수직충격파, 이상). 별표: SR-71 실측 0.809(M 3.2) — 이상 모델이 현실보다 높다는 것을 보여 준다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 마하별 회복률 비교와 시동 수축비 한계 (inlet_design_compare.csv에서 발췌)</caption>
+            <thead><tr><th>M</th><th>① 수직충격파</th><th>② 2단 램프</th><th>③ 3단 램프</th><th>④ 원뿔 13°</th><th>⑤ MIL-E-5008B</th><th>CR<sub>K</sub></th><th>A/A*</th></tr></thead>
+            <tbody>
+              <tr><th>1.5</th><td>0.9298</td><td>0.9950</td><td>0.9974</td><td>–</td><td>0.9706</td><td>1.094</td><td>1.176</td></tr>
+              <tr><th>2.0</th><td>0.7209</td><td>0.9570</td><td>0.9767</td><td>0.9692</td><td>0.9250</td><td>1.216</td><td>1.688</td></tr>
+              <tr><th>2.5</th><td>0.4990</td><td>0.8682</td><td>0.9225</td><td>0.9673</td><td>0.8703</td><td>1.316</td><td>2.637</td></tr>
+              <tr><th>3.0</th><td>0.3283</td><td>0.7437</td><td><strong>0.8361</strong></td><td>0.9621</td><td>0.8088</td><td>1.390</td><td>4.235</td></tr>
+              <tr><th>3.5</th><td>0.2129</td><td>0.6101</td><td>0.7311</td><td>0.9520</td><td>0.7416</td><td>1.446</td><td>6.790</td></tr>
+              <tr><th>4.0</th><td>0.1388</td><td>0.4871</td><td>0.6223</td><td>0.9356</td><td>0.6695</td><td>1.487</td><td>10.719</td></tr>
+              <tr><th>4.5</th><td>0.0917</td><td>0.3831</td><td>0.5204</td><td>0.9123</td><td>0.5930</td><td>1.519</td><td>16.562</td></tr>
+              <tr><th>5.0</th><td>0.0617</td><td>0.2994</td><td><strong>0.4306</strong></td><td>0.8821</td><td>0.5126</td><td>1.543</td><td>25.000</td></tr>
+              <tr><th>5.5</th><td>0.0424</td><td>0.2338</td><td>0.3543</td><td>0.8457</td><td>0.4324</td><td>1.562</td><td>36.869</td></tr>
+              <tr><th>6.0</th><td>0.0297</td><td>0.1831</td><td>0.2910</td><td>0.8042</td><td>0.3586</td><td>1.577</td><td>53.180</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-1. ②③은 <strong>회전각 합까지 마하마다 최적화</strong>한 값이다(2장 표 2-1·그림 2-8은 회전각 합을 20°로 고정해 비교했다 — 그래서 마하 5에서 0.2205였다). ④는 마하 1.6 미만에서 13° 원추가 약한 충격파를 만들지 못해(스파이크 후퇴·아음속 모드) 값을 내지 않는다. CR<sub>K</sub>는 칸트로비츠 한계, A/A*는 등엔트로피 한계다.</figcaption>
+        </figure>
+
+        <p><strong>원뿔 스파이크(SR-71형)는 어떻게 계산했나</strong> — 13° 원추가 만드는 원추 충격파각 β를 테일러–마콜 적분으로 구하고(예: M 3.0에서 23.7°), 그 충격파의 총압력비를 취한 뒤, 원추면에서의 등엔트로피 내부압축으로 목 마하 <strong>1.35</strong>까지 압축하고 그 목에서 수직충격파가 선다고 모사했다. 블리드·바이패스·점성이 없으므로 이상 상한이다. 같은 계산을 M 3.2에서 하면 0.968이지만, 실제 SR-71은 0.809다 — 차이 0.16이 바로 ‘현실 비용’이다.</p>
+
+        <section class="formula-card" id="eq-6-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-1</span><h3 class="formula-card__title">MIL-E-5008B 기준 회복률 — 규격은 ‘최소선’이다</h3></div>
+          <p class="formula-card__where">미 군용 규격 · 초음속 흡입구 최소 정체압 회복률</p>
+          <p class="formula-card__why">1959년 미 군용 규격(MIL-E-5008B)이 정한 초음속 흡입구의 최소 회복률이다. 엔진 성능 해석에서 ‘이 정도는 지켜야 한다’는 기준선으로 쓰이고, 실제 설계가 이보다 높으면 좋다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">M ≤ 1</span><span class="eq-body">π<sub>d,spec</sub> = 1.0</span></div>
+            <div class="eq-line"><span class="eq-label">1 &lt; M ≤ 5</span><span class="eq-body">π<sub>d,spec</sub> = 1 − 0.075 (<i>M</i> − 1)<sup>1.35</sup></span></div>
+            <div class="eq-line"><span class="eq-label">M &gt; 5</span><span class="eq-body">π<sub>d,spec</sub> = 800 / (<i>M</i><sup>4</sup> + 935)</span></div>
+            <div class="eq-line"><span class="eq-label">값</span><span class="eq-body">M 2.0 <strong>0.9250</strong> · M 3.0 <strong>0.8088</strong> · M 4.0 <strong>0.6695</strong> · M 5.0 <strong>0.5126</strong> · M 6.0 <strong>0.3586</strong></span></div>
+            <div class="eq-line"><span class="eq-label">견주기 (M 3.0)</span><span class="eq-body">3단 램프 0.8361 &gt; MIL 0.8088 &gt; 2단 0.7437 &gt; 수직충격파 0.3283</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">π<sub>d,spec</sub></td><td><span class="sym-term">규격 기준 정체압 회복률</span> <span class="sym-origin">(specification inlet total pressure recovery)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>M</i></td><td><span class="sym-term">자유류 마하수</span> <span class="sym-origin">(freestream Mach number)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">0.075, 1.35</td><td><span class="sym-term">규격 경험 상수</span> <span class="sym-origin">(empirical constants of MIL-E-5008B)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">800, 935</td><td><span class="sym-term">M &gt; 5 외삽 상수</span> <span class="sym-origin">(high-Mach branch constants)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 실제 설치 손실(경계층·유출·바이패스)을 빼면 MIL 값은 더 내려간다. 이 장의 1D 값들은 모두 ‘설치 손실 제외’다.</p>
+        </section>
+
+        <h2 id="sec3">3. 최적 램프 각도와 시동 수축비 한계 — 설계가 마하에 따라 움직여야 하는 이유</h2>
+        <p>그림 6-2(a)는 마하마다 회복률이 가장 큰 <strong>2단·3단 램프 회전각</strong>이다. 3단은 M 2.0에서 7.5°+8.1°+8.0°(합 23.6°)이지만, M 5.0에서는 <strong>12.2°+16.0°+21.6°(합 49.8°)</strong>로 커진다. 뒤쪽 램프가 앞쪽보다 더 꺾이는 비대칭 분배가 최적이다(Oswatitsch는 ‘각 충격파의 강도가 같게’ 나누라고 했다 — Mn이 1.425로 같다). 그리고 <strong>회전각 합이 마하마다 23°에서 50°로 두 배 넘게 변한다</strong> — 고정 램프 하나로는 마하 2~6을 다 덮을 수 없다는, 가변 흡입구(2장)의 존재 이유다.</p>
+        <p>그림 6-2(b)는 시동의 두 벽이다. <strong>칸트로비츠 한계</strong> CR<sub>K</sub>는 마하가 올라도 1.09~1.58에 머무는 완만한 곡선인데, <strong>등엔트로피 한계</strong> A/A*는 M 3에서 4.24, M 5에서 25.0, M 6에서 53.2로 급증한다. 그 사이가 “이론은 통과하는데 시동은 안 되는” 간격이다(비 3.05배 → 16.2배).</p>
+
+        <section class="formula-card" id="eq-6-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-2</span><h3 class="formula-card__title">다단 램프 회복률과 Oswatitsch 등강도 — 각 충격파의 수직 마하수를 같게</h3></div>
+          <p class="formula-card__where">2·3단 경사충격파 · 목 수직충격파 · 최적 분배 조건</p>
+          <p class="formula-card__why">마지막 램프 뒤 목에서 수직충격파가 선다고 모사하면, 전체 회복률은 각 경사충격파의 회복률과 목 수직충격파의 회복률을 곱한 값이다. Oswatitsch의 최적 조건은 각 충격파의 수직 마하수 <i>M</i><sub>n</sub>를 같게 나누는 것이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">전체 회복률</span><span class="eq-body">π<sub>d</sub> = Π<sub>i=1..N</sub> (<i>p</i><sub>02</sub>/<i>p</i><sub>01</sub>)<sub>i</sub> × (<i>p</i><sub>02</sub>/<i>p</i><sub>01</sub>)<sub>n</sub>(<i>M</i><sub>N</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">각 단의 수직 마하수</span><span class="eq-body"><i>M</i><sub>n,i</sub> = <i>M</i><sub>i</sub> sinβ<sub>i</sub> · <i>M</i><sub>i+1</sub> = <i>M</i><sub>2n,i</sub> / sin(β<sub>i</sub> − θ<sub>i</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">Oswatitsch 조건</span><span class="eq-body"><i>M</i><sub>n,1</sub> = <i>M</i><sub>n,2</sub> = … = <i>M</i><sub>n,N</sub> (예: M 3.0 → 1.425)</span></div>
+            <div class="eq-line"><span class="eq-label">M 3.0 3단 최적</span><span class="eq-body">θ 11.05° + 13.14° + 15.37° (합 39.56°) → π<sub>d</sub> <strong>0.8361</strong></span></div>
+            <div class="eq-line"><span class="eq-label">같은 마하 2단</span><span class="eq-body">θ 14.99° + 18.81° (합 33.80°) → π<sub>d</sub> <strong>0.7437</strong></span></div>
+            <div class="eq-line"><span class="eq-label">참고 (20° 고정)</span><span class="eq-body">M 5.0 3단 5.65° + 6.56° + 7.79° → π<sub>d</sub> 0.2205 (2장 표 2-1)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>N</i>, <i>i</i></td><td><span class="sym-term">램프 단수, 단 번호</span> <span class="sym-origin">(number of ramps, stage index)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">θ<sub>i</sub>, β<sub>i</sub></td><td><span class="sym-term">i번째 램프 회전각, 경사충격파각</span> <span class="sym-origin">(ramp deflection angle, shock angle)</span></td><td class="sym-unit-cell">deg</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>i</sub>, <i>M</i><sub>2n,i</sub></td><td><span class="sym-term">i단 입구 마하수, 충격파 뒤 수직 성분 마하수</span> <span class="sym-origin">(stage inlet Mach, normal Mach downstream)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>n,i</sub></td><td><span class="sym-term">i번째 충격파의 수직 마하수</span> <span class="sym-origin">(normal Mach number of shock i)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">(<i>p</i><sub>02</sub>/<i>p</i><sub>01</sub>)<sub>i</sub>, (<i>p</i><sub>02</sub>/<i>p</i><sub>01</sub>)<sub>n</sub></td><td><span class="sym-term">i번째 경사충격파, 목 수직충격파의 총압력비</span> <span class="sym-origin">(total pressure ratio: oblique / normal shock)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>N</sub></td><td><span class="sym-term">마지막 램프 뒤(목 수직충격파 앞) 마하수</span> <span class="sym-origin">(Mach before terminal normal shock)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 스크립트는 등강도 분배에서 출발해 각도를 조금씩 다듬어(Mn을 완전히 같게 두지 않고) 최적해를 찾는다 — 그림 6-1의 ②③은 그 결과다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p23-ch06-fig2-angles-limits.png" width="1600" height="649" loading="lazy" decoding="async" alt="두 칸 그래프. 왼쪽은 마하 1.5에서 6.0까지 최적 2단·3단 램프 회전각 곡선과 3단 회전각 합 곡선(마하 3에서 39.56도, 마하 5에서 49.85도 표시)을 그린 그래프, 오른쪽은 칸트로비츠 한계 수축비(완만한 파란 곡선)와 등엔트로피 면적비(급등하는 빨간 곡선)를 로그 눈금으로 비교하고 마하 3.0에서 1.39와 4.23(3.05배), 마하 5.0에서 1.54와 25.0(16배)을 표시한 그래프이다.">
+          <figcaption>그림 6-2. (a) 최적 2단·3단 램프 회전각(θ1·θ2·θ3)과 3단 회전각 합 — 마하가 오를수록 꺾임이 커지고 뒤쪽 램프가 더 꺾인다. (b) 시동 수축비 한계 — 칸트로비츠 한계 CR<sub>K</sub>(1.09~1.58)와 등엔트로피 한계 A/A*(1.18~53.2, 로그 눈금). 둘 사이의 간격이 ‘가변·블리드·바이패스가 필요한 이유’다.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. Python 스크립트와 CSV — 직접 돌려 보기</h2>
+        <p>이 장의 모든 숫자는 표준 라이브러리만 쓰는 <code>inlet_design_compare.py</code> 하나로 다시 나온다(실행: <code>python3 inlet_design_compare.py</code>). 출력은 같은 폴더의 <code>inlet_design_compare.csv</code>(430행)이고, 열은 <code>section · name · value · unit · note</code>다. 1부의 <code>inlet_overview.py</code>(263행)와 합치면 23편의 모든 표·예제 수치가 재현된다.</p>
+        <p>CSV의 <code>section</code>은 이렇게 나뉜다 — <code>compare_M1.50</code> … <code>compare_M6.00</code>(19개 마하 × 회복률·각도·한계), <code>ch04_isolator</code>·<code>ch04_limits</code>(4장 예제), <code>ch05_transition</code>·<code>ch05_splitter</code>(5장 예제), <code>ch06_oswatitsch</code>·<code>ch06_dc60</code>(6장 예제). 스크립트는 마하마다 2단·3단 최적 램프를 등강도 탐색 + 좌표 정밀화로 찾고, 원추 충격파는 테일러–마콜 RK4 적분으로 구한다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">inlet_design_compare.py — 23편 2부 통합 계산기</span>
+            <span class="dl-card__d">마하 1.5~6.0 회복률 4곡선(수직충격파·최적 2단·3단 램프·원뿔 스파이크 13°·MIL-E-5008B), 칸트로비츠 한계와 등엔트로피 면적비, Waltrup–Billig 격리부 길이, 모드 천이 유량 분배·스플리터 회전각, 40-프로브 DC60을 계산한다.</span>
+            <span class="dl-card__meta">inlet_design_compare.py · 29,633 B<br>sha256 57409221…a01ce1</span>
+            <a class="dl-btn" href="assets/downloads/inlet_design_compare.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 430행 × 5열</span>
+            <span class="dl-card__t">inlet_design_compare.csv — 2부 표·예제 수치 전체</span>
+            <span class="dl-card__d">section · name · value · unit · note. 예: compare_M3.00/ramp3_pi_d 0.83614, compare_M5.00/ramp3_pi_d 0.43064, compare_M3.00/cone13_pi_d 0.96211, compare_M3.00/kantrowitz_cr 1.3904, ch04_isolator/pr5.0_SCL_m 0.7539, ch05_transition/pi_mass_weighted_30_70 0.684, ch06_dc60/dc60 −0.2816.</span>
+            <span class="dl-card__meta">inlet_design_compare.csv · 26,182 B · 430행<br>sha256 1f75e094…2bb303</span>
+            <a class="dl-btn" href="assets/downloads/inlet_design_compare.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+
+        <h2 id="sec5">5. 풍동 시험과 계측 — 계산을 ‘재는 것’으로 바꾸는 도구</h2>
+        <p>1D 계산으로 흡입구를 설계했다면, 다음은 풍동에서 <strong>실제로 재는 일</strong>이다. 무엇을 어디서 어떻게 재는지 정리한 것이 아래 체크리스트다.</p>
+        <p><strong>① 레이크(pressure rake)</strong> — 엔진 면(AIP)에 막대(레이크) 여러 개를 세워 각 점의 <strong>전압력</strong>을 잰다. DC60을 포함한 왜곡 평가의 원천 데이터다. 그림 6-3은 NASA F-18 HARV 흡입구 레이크 — 레이크 관 안에 <strong>압력 변환기(transducer)</strong>가 들어 있어 받음각을 바꿔 가며 왜곡 패턴을 잰다. 40-프로브는 보통 <strong>8개 레이크 × 5개 프로브</strong>다(6장 6절 식 6-3).</p>
+        <p><strong>② 피토·정압 탭</strong> — 벽면 정압 탭(static tap)을 충격파가 서는 구간에 촘촘히 두어 <strong>충격파 위치와 배압</strong>을 읽고, 피토 프로브로 국소 전압력을 잰다. 4장의 DPR(덕트 정압/기준 압력) 같은 제어 신호도 이런 탭에서 나온다.</p>
+        <p><strong>③ 고속 슐리렌(high-speed schlieren)</strong> — 밀도 변화를 그림자로 바꿔 충격파·충격파열·박리를 <strong>눈으로</strong> 보게 한다. 풍동 시험에서 “왜 언스타트됐는지”를 보여 주는 최고의 증거다. 원리와 광학 배치는 <a href="p14-ch07.html">5편 7장(실제 적용 사례와 정량 슐리렌)</a>과 <a href="p14-ch05.html">5편 5장(BOS)</a>에서 자세히 다뤘다.</p>
+        <p><strong>④ 데이터 기록과 동기화</strong> — 그림 6-5의 10×10 ft 풍동 데이터 기록실처럼 수백 채널의 압력·변위·온도를 <strong>같은 시계</strong>로 모은다. 모드 천이 시험에서는 압력 펄스와 스플리터·도어 변위의 <strong>시간 지연</strong>까지 봐야 하므로 샘플링 주기와 동기화가 곧 시험의 품질이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch06-photo1-inlet-rake.jpg" width="1300" height="1118" loading="lazy" decoding="async" alt="원형 흡입구 안을 정면에서 들여다본 사진. 방사형으로 뻗은 여러 개의 레이크 막대에 작은 압력 프로브들이 달려 있고, 가운데 원뿔과 바깥 테두리가 보인다.">
+          <figcaption>그림 6-3. NASA <strong>F-18 HARV 흡입구 레이크</strong> — 레이크 관 안에 압력 변환기가 들어 있다. 엔진 면에서 받음각별 전압력 분포를 재어 왜곡(DC60)을 평가한다.<span class="credit">사진: NASA / Dryden Flight Research Center, <a href="https://commons.wikimedia.org/wiki/File:F-18_HARV_dirty_probes_on_inlet_rake_(5278071488).jpg" rel="noopener">Wikimedia Commons</a>, No known copyright restrictions (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch06-photo2-schlieren.jpg" width="1300" height="1042" loading="lazy" decoding="async" alt="초음속으로 비행하는 T-38 제트기의 흑백 슐리렌 사진. 기수와 날개, 꼬리 주변에서 충격파가 어두운 띠로 보이고, 기체 아래 뒤쪽으로 강한 팽창·충격파 무늬가 뻗어 있다.">
+          <figcaption>그림 6-4. 초음속 비행 중인 <strong>T-38</strong>의 슐리렌 사진(1993, NASA). 밀도 변화가 충격파로 보인다 — 풍동에서는 고속 카메라와 함께 충격파열·박리·언스타트의 순간을 잡는다.<span class="credit">사진: Leonard Weinstein / NASA, <a href="https://commons.wikimedia.org/wiki/File:Schlieren_photograph_of_T-38_shock_waves.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch06-photo3-data-room.jpg" width="1300" height="975" loading="lazy" decoding="async" alt="10×10 ft 초음속 풍동의 데이터 기록실 사진. 회색 벽과 대형 계기반, 책상과 의자, 모니터와 기록 장비들이 늘어서 있고 뒤쪽에 사람들이 보인다.">
+          <figcaption>그림 6-5. NASA 루이스 <strong>10×10 ft 풍동 데이터 기록실</strong>(1973). 1955년 가동 당시 최신이던 데이터 시스템은 이후 계속 개량됐다 — 수백 채널을 같은 시계로 기록하는 것이 모드 천이 시험의 전제다.<span class="credit">사진: NASA Glenn Research Center, <a href="https://commons.wikimedia.org/wiki/File:Data_Recording_Room_in_the_10-by_10-Foot_Supersonic_Wind_Tunnel_(GRC-1973-C-01775).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-6-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-3</span><h3 class="formula-card__title">DC60 — 40-프로브(8×5) 면적가중 평균과 60° 부채꼴</h3></div>
+          <p class="formula-card__where">AIP 전압력 왜곡 · 면적 가중 · 60° 부채꼴 회전 탐색</p>
+          <p class="formula-card__why">DC60은 팬 앞면(AIP) 원 둘레를 60° 부채꼴로 돌려, 가장 낮은 부채꼴의 평균 전압력이 전체 평균보다 얼마나 낮은지를 평균 동압으로 나눈 값이다. 40-프로브에서는 프로브마다 담당 고리 면적을 가중치로 준다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">면적 가중 평균</span><span class="eq-body"><i>p̄</i><sub>t</sub> = Σ <i>w</i><sub>i</sub> <i>p</i><sub>t,i</sub> / Σ <i>w</i><sub>i</sub> · <i>w</i><sub>i</sub> = ½(<i>r</i><sub>i,out</sub>² − <i>r</i><sub>i,in</sub>²)</span></div>
+            <div class="eq-line"><span class="eq-label">DC60</span><span class="eq-body">DC60 = (<i>p̄</i><sub>60,min</sub> − <i>p̄</i><sub>t</sub>) / <i>q̄</i></span></div>
+            <div class="eq-line"><span class="eq-label">예 (40-프로브 · q̄ 25.0 kPa)</span><span class="eq-body"><i>p̄</i><sub>t</sub> <strong>97.33 kPa</strong> · <i>p̄</i><sub>60,min</sub> <strong>90.29 kPa</strong> (0° 레이크, 5점)</span></div>
+            <div class="eq-line"><span class="eq-label">계산</span><span class="eq-body">(90.29 − 97.33) / 25.0 = <strong>−0.282</strong> → |DC60| <strong>0.282</strong></span></div>
+            <div class="eq-line"><span class="eq-label">참고 기준</span><span class="eq-body">민항 0.10 이하 요구가 많음 · 전투기 0.25~0.35 안팎에서 설계</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>p</i><sub>t,i</sub>, <i>w</i><sub>i</sub></td><td><span class="sym-term">프로브 i 전압력, 면적 가중치</span> <span class="sym-origin">(probe total pressure, area weight)</span></td><td class="sym-unit-cell">kPa · m²</td></tr>
+            <tr><td class="sym-cell"><i>r</i><sub>i,in</sub>, <i>r</i><sub>i,out</sub></td><td><span class="sym-term">프로브가 담당하는 고리 안·바깥 반지름</span> <span class="sym-origin">(annulus inner / outer radius)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell"><i>p̄</i><sub>60,min</sub></td><td><span class="sym-term">가장 낮은 60° 부채꼴의 면적가중 평균 전압력</span> <span class="sym-origin">(minimum 60° sector average total pressure)</span></td><td class="sym-unit-cell">kPa</td></tr>
+            <tr><td class="sym-cell"><i>q̄</i></td><td><span class="sym-term">AIP 평균 동압</span> <span class="sym-origin">(average dynamic pressure at AIP)</span></td><td class="sym-unit-cell">kPa</td></tr>
+            <tr><td class="sym-cell">DC60</td><td><span class="sym-term">60° 부채꼴 전압력 왜곡 지표(부호 음수)</span> <span class="sym-origin">(distortion coefficient with 60° sector)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 배열은 원형 AIP 반지름 0.20 m, 레이크 8개(45° 간격) × 프로브 5개(반지름 0.04~0.19 m)이고, 프로브 값은 설명을 위해 만든 <strong>예시</strong>다(실측 아님).</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-2. 풍동 흡입구 시험 · 계측 체크리스트</caption>
+            <thead><tr><th>항목</th><th>무엇을 재나</th><th>위치 · 장치</th><th>주의점</th></tr></thead>
+            <tbody>
+              <tr><th>레이크</th><td>AIP 전압력 분포, DC60</td><td>엔진 면, 40-프로브(8×5)</td><td>프로브 막힘·간섭 보정, 면적 가중</td></tr>
+              <tr><th>정압 탭 · 피토</th><td>충격파 위치, 배압, 회복률</td><td>레일·카울 벽면, 목 전후</td><td>탭 구멍 지름·간섭, 탭 라인 지연</td></tr>
+              <tr><th>고속 슐리렌</th><td>충격파·충격파열·박리 가시화</td><td>시험부 광학 창, 고속 카메라</td><td>광경로 정렬·진동, 노출 시간</td></tr>
+              <tr><th>배압 모사</th><td>배압–유량 곡선, 언스타트·재시동</td><td>냉간 배관 질량유량 플러그</td><td>배압 변화율 고정, 히스테리시스 측정</td></tr>
+              <tr><th>가변 변위</th><td>스플리터·카울·램프·도어 각도/열림</td><td>액추에이터·변위 센서</td><td>압력 펄스와 시간 동기화</td></tr>
+              <tr><th>온도 · 열</th><td>벽면·정체온도, 열유속</td><td>열전대, 열유속계</td><td>마하 5+ 정체온도 1,300 K급 대비</td></tr>
+              <tr><th>데이터 기록</th><td>다채널 압력·변위·온도 동시 기록</td><td>데이터 기록실(그림 6-5)</td><td>샘플링 주기, 채널 보정, 로그</td></tr>
+              <tr><th>안전 · 계획</th><td>시동점·운용 수축비 여유·언스타트 하중</td><td>사전 시험 행렬(마하·받음각·배압)</td><td>언스타트 하중 견딤 확인, 비상 정지</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-2. 흡입구 시험은 “얼마나 잘 압축하나(회복률)”보다 “어디서 시동되고 어디서 언스타트되나(운용성)”를 먼저 확인한다. ISTAR의 축소 흡입구 시험(5장)도 시동점·수축비 여유·격리부 압력비·언스타트 하중을 먼저 봤다.</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 손계산 예제 2문항</h2>
+        <p>6장의 두 식(6-2, 6-3)을 손으로 풀어 보자. 수치는 <code>inlet_design_compare.py</code>와 CSV로 다시 확인할 수 있다.</p>
+        <div class="callout">
+          <strong>예제 1. 마하 3.0 — 3단 Oswatitsch 램프 회복률 검산</strong>
+          마하 3.0에서 3단 램프 최적 회전각은 θ<sub>1</sub> = 11.05°, θ<sub>2</sub> = 13.14°, θ<sub>3</sub> = 15.37°(합 39.56°)다. (1) 각 단의 경사충격파각 β와 충격파 뒤 마하수를 구하라. (2) 각 단의 총압력비 (p<sub>02</sub>/p<sub>01</sub>)<sub>i</sub>를 구하라. (3) 마지막 램프 뒤 마하수 <i>M</i><sub>3</sub>에서 목 수직충격파의 총압력비를 구하라. (4) 전체 회복률 π<sub>d</sub>를 구하고, 같은 마하의 2단(0.7437)·단일 수직충격파(0.3283)·MIL-E-5008B(0.8088)와 견주라.
+        </div>
+        <p><strong>풀이.</strong> (1) θ–β–M으로: 1단 β<sub>1</sub> = 28.35° → <i>M</i><sub>1</sub> = 2.453; 2단 β<sub>2</sub> = 35.53° → <i>M</i><sub>2</sub> = 1.915; 3단 β<sub>3</sub> = 48.10° → <i>M</i><sub>3</sub> = <strong>1.349</strong>. 각 단의 수직 마하수는 <i>M</i><sub>n</sub> = 3.0 sin28.35° = 1.425, 2.453 sin35.53° = 1.425, 1.915 sin48.10° = 1.425 — <strong>Oswatitsch 등강도</strong>가 그대로 보인다. (2) <i>M</i><sub>n</sub> = 1.425의 수직충격파 총압력비는 0.9518 → 세 단 모두 0.9518·0.9516·0.9516 (거의 같다). 압축계 = 0.9518×0.9516×0.9516 = <strong>0.8620</strong>. (3) <i>M</i><sub>3</sub> = 1.349의 수직충격파 총압력비 = <strong>0.9701</strong>. (4) π<sub>d</sub> = 0.8620 × 0.9701 = <strong>0.8361</strong>. 단일 수직충격파(0.3283)의 <strong>2.55배</strong>, 2단(0.7437)보다 0.09 높고, MIL-E-5008B(0.8088)도 넘는다. 세 경사충격파의 정압비 곱은 2.202×2.204×2.204 = 10.69배다.</p>
+        <div class="callout">
+          <strong>예제 2. 40-프로브(8×5) AIP의 DC60 계산</strong>
+          반지름 0.20 m 원형 AIP에 레이크 8개(45° 간격) × 프로브 5개(반지름 0.04·0.08·0.12·0.16·0.19 m)를 두었다. 전체 면적가중 평균 전압력은 <i>p̄</i><sub>t</sub> = 97.33 kPa, 평균 동압 <i>q̄</i> = 25.0 kPa다. 0° 레이크의 다섯 프로브 값이 98.5·96.8·93.5·88.5·81.5 kPa일 때, (1) 이 레이크가 담당하는 고리 면적 가중치를 구하라. (2) 이 레이크를 포함한 60° 부채꼴의 면적가중 평균 <i>p̄</i><sub>60</sub>을 구하라 — 가장 낮은 60° 부채꼴은 이 5점만 든다. (3) DC60과 |DC60|을 구하라. (4) 민항 기준(0.10)과 전투기 설계 영역(0.25~0.35)에 어디에 놓이는가?
+        </div>
+        <p><strong>풀이.</strong> (1) 프로브 경계 반지름을 이웃 프로브의 중간값(0.06·0.10·0.14·0.175·0.20)으로 잡으면 고리 면적 <i>w</i> = ½(<i>r</i><sub>out</sub>²−<i>r</i><sub>in</sub>²)는 0.0018·0.0032·0.0048·0.00551·0.00469 m²(합 0.020 m²), 분율은 <strong>0.090·0.160·0.240·0.2756·0.2344</strong>. (2) <i>p̄</i><sub>60</sub> = 0.090×98.5 + 0.160×96.8 + 0.240×93.5 + 0.2756×88.5 + 0.2344×81.5 = 8.87 + 15.49 + 22.44 + 24.39 + 19.10 = <strong>90.29 kPa</strong>. (3) DC60 = (90.29 − 97.33)/25.0 = <strong>−0.282</strong> → |DC60| = <strong>0.282</strong>. (4) 민항 기준 0.10을 크게 넘고 전투기 설계 영역(0.25~0.35) 안에 든다 — 받음각이 큰 기동의 왜곡 수준이다. 부호는 정의에 따라 음수이므로 크기(절댓값)로 견준다.</p>
+
+        <h2 id="sec7">7. 23편을 닫으며 — 총람의 세 줄 교훈</h2>
+        <p>이제 23편(프롤로그 + 1~6장)을 모두 지나왔다. 아음속 여객기의 둥근 립에서 시작해, 2D 램프·이동 원뿔·DSI(2장), 부즈만·REST·웨이브라이더(3장), 블리드·바이패스·언스타트(4장), NASA의 Over-Under TBCC와 RBCC(5장), 그리고 Python 1D 비교와 풍동 계측(6장)까지 — 하나의 실을 따라왔다.</p>
+        <p><strong>첫째 줄.</strong> 흡입구의 일은 ‘공기를 가두는 것’이 아니라 <strong>‘속도를 압력으로 바꾸되 시동을 잃지 않는 것’</strong>이다. 마하 3.2에서 추력의 절반을 낸다는 SR-71의 54 %(22편 1장)는 그 대가와 보상을 동시에 보여 준다. 회복률 1 %의 값은 마하가 오를수록 수십 배 무거워진다(프롤로그: 손실 0.36 kPa vs 20.65 kPa, 57배).</p>
+        <p><strong>둘째 줄.</strong> 좋은 이론은 <strong>시동의 문</strong>을 통과해야 쓸 수 있다. 이상 부즈만(1.00)은 칸트로비츠 한계(1.54)에 막혀 절단형(0.094)이 됐고(3장), 같은 간격이 마하 3에서 3.05배·마하 5에서 16.2배다(4·6장). 그래서 설계는 언제나 ‘이론 최고’와 ‘시동되는 설계’ 사이에서 가변·블리드·바이패스로 협상한다.</p>
+        <p><strong>셋째 줄.</strong> 마하 3을 넘어 6, 10으로 가려면 <strong>흡입구는 엔진·기체와 한 몸</strong>이 되어야 한다. 웨이브라이더는 기체 앞면이 흡입구가 되고(3장), TBCC·RBCC는 스플리터·카울·도어로 두 엔진 사이를 잇는다(5장). 그리고 그 모든 것은 풍동의 레이크·정압 탭·슐리렌·DC60 프로브로 <strong>재어 확인</strong>한다(6장).</p>
+        <p>23편을 쓰는 동안 가장 자주 되돌아온 문장은 이것이었다 — <strong>“흡입구는 엔진의 숨통이다.”</strong> 숨을 잘 쉬게 하려면 충격파를 세는 기술만이 아니라, 경계층을 떼고, 유량을 맞추고, 배압이 흔들려도 다시 시동하는 <strong>회복의 기술</strong>이 필요하다. 23편 「공기흡입구 총람」은 여기서 완결한다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>inlet_design_compare.py</code>를 실행해 <code>ch06_oswatitsch</code> 줄의 <code>p0_total</code> 0.83614, <code>compression_p0_ratio</code> 0.86195, <code>normal_shock_p0</code> 0.97006을 확인한다. ② <code>ch06_dc60</code> 줄의 <code>p_avg</code> 97.327, <code>p60_min</code> 90.2874, <code>dc60</code> −0.2816을 확인한다. ③ CSV에서 <code>compare_M3.00</code>과 <code>compare_M5.00</code>의 <code>ramp3_theta1~3</code>를 읽어, 그림 6-2(a)의 곡선과 맞는지 본다. ④ 그림 6-1에서 SR-71 실측 별표(0.809)가 ‘원뿔 13° 이상 곡선’(0.968)보다 얼마나 낮은지 보고, 그 차이를 만드는 것(블리드·바이패스·점성)을 4장에서 찾아 적어 본다. ⑤ 옛 글 <a href="p14-ch07.html">5편 7장</a>의 슐리렌 사례를 다시 읽으면, 그림 6-4(T-38)가 왜 ‘측정의 끝’인지 이해된다.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.grc.nasa.gov/www/k-12/airplane/inleth.html" rel="noopener">NASA Glenn — Inlet Performance (MIL-E-5008B 회복률)</a> · <a href="https://ntrs.nasa.gov/api/citations/19770009073/downloads/19770009073.pdf" rel="noopener">NASA TM — Programmed Equations (MIL-E-5008B, 정상·수직충격파 회복률)</a> · <a href="https://doi.org/10.2514/3.50600" rel="noopener">Waltrup &amp; Billig — Structure of Shock Waves in Cylindrical Ducts (AIAA J. 1973)</a> · <a href="https://arc.aiaa.org/doi/10.2514/1.J054917" rel="noopener">Geerts &amp; Yu — Shock Train/Boundary-Layer Interaction in Rectangular Isolators (AIAA J. 2016)</a> · <a href="https://hdl.handle.net/2060/20020006304" rel="noopener">Thomas et al. — RBCC Engine Inlet Wind Tunnel Test (2001)</a> · <a href="https://doi.org/10.2514/6.2003-5235" rel="noopener">Quinn — ISTAR Ground Test Engine Design (AIAA 2003)</a> · <a href="p14-ch07.html">5편 7장. 실제 적용 사례와 정량 슐리렌</a> · <a href="p14-ch05.html">5편 5장. BOS(배경 지향 슐리렌)와 3D 단층 촬영</a> · <a href="p23-prologue.html">23편 프롤로그. 흡입구가 왜 ‘엔진의 숨통’이자 마하 3+ 추력의 절반인가</a> · <a href="p23-ch05.html">23편 5장. NASA 복합엔진 모드 천이 흡입구 — TBCC·RBCC·가변 스플리터</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p23-ch05.html">
+          <span class="k">이전 글</span>
+          <span class="t">23편 5장. NASA 복합엔진 모드 천이 흡입구 — TBCC · RBCC · 가변 스플리터</span>
+        </a>
+        <a class="next" href="p5-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">12편 프롤로그. 사건과 사람이 하늘을 밀어 올렸다 — 12편을 여는 이야기</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224k"></script>
+</body>
+</html>
