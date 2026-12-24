@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21편 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN — 바람과 불의 공학</title>
+<meta name="description" content="21편 3장(초안) — 챌린지 비행체 형상·공력 통합 설계. 동체 앞면 전압축 램프(θ 8°·β 20.47°·p2/p∞ 2.12·M 4→3.43·전압 회복 95.8 %)·뒷면 SERN(면적비 7.2·이상 C_F 1.24→1.55, +24.7 %), 3단계 형상(원통+델타+하부 덕트 → 이중델타+2D 배면 흡입구 → 웨이브라이더+SERN+둔두 캡), 기준 기체 35 kg·2.4 m·0.30 m²(실속 39.5 m/s·천음속 항력 638 N), CG 이동 14.3 mm·SM 6.01→5.42 % L(초음속 13.5 %), 포착 면적 34.8 cm²·립 43.5 mm·램프 189 mm·탈설계 ±20 mm, Sutton–Graves 열유속 최대 3.29 MW/m²(30 km)·T_rad 2,351 K, 회수 0.8~4.0 kg·낙하산 5.84 m²·에어백 10.9 g, 손계산 2문항, 스크립트·CSV. 도해 6·실사 5·NASA CFD 1·표 11·수식 카드 13.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-ch03.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="21편 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN">
+<meta property="og:description" content="전압축 램프 p2/p∞ 2.12·SERN A_e/A* 7.2(+24.7 %), 3단계 형상 전략, 기준 기체 35 kg, CG 14.3 mm·SM 6.01→5.42 % L, 립 43.5 mm·램프 189 mm, 립 열유속 최대 3.29 MW/m², 회수 0.8~4.0 kg. 초안.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-ch03.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch03-fig1-integration.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="21편 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "21편 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN",
+  "description": "전압축 램프 p2/p∞ 2.12·SERN A_e/A* 7.2(+24.7 %), 3단계 형상 전략, 기준 기체 35 kg, CG 14.3 mm·SM 6.01→5.42 % L, 립 43.5 mm·램프 189 mm, 립 열유속 최대 3.29 MW/m², 회수 0.8~4.0 kg. 초안.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p21-ch03.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch03.html",
+  "image": "https://sangwookjin.github.io/assets/img/p21-ch03-fig1-integration.png",
+  "articleSection": "21편 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">21편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">21편 · 다중복합 사이클 챌린지 (초안)</a>
+        </nav>
+        <p class="eyebrow">21편 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험 · 3장 (초안)</p>
+        <span class="chip">21편 · 3장 · 초안</span>
+        <h1>챌린지 비행체 형상 · 공력 통합 설계 — <span style="white-space:nowrap">동체 앞면은 램프,</span> <span style="white-space:nowrap">뒷면은 SERN</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 32분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead"><strong>초안(Draft)이다.</strong> 21편 <strong>3장</strong>은 챌린지 기체의 뼈대를 잡는다 — 비전은 <strong>고도 60 km · 마하 10</strong>, 핵심 가치는 <strong>재활용 추진기관</strong>이다. 공기흡입 복합엔진은 기체와 엔진을 따로 뗄 수 없다: 동체 앞면이 <strong>전압축 램프</strong>(8° 램프로 p₂/p∞ <strong>2.12</strong>·M 4.0→<strong>3.43</strong>), 뒷면이 <strong>단일팽창 램프 노즐(SERN)</strong>(면적비 <strong>7.2</strong>·이상 C_F <strong>1.24→1.55, +24.7 %</strong>)을 맡는다. 3단계 형상 전략(원통+델타+하부 덕트 → 이중델타+2D 배면 흡입구 → 웨이브라이더+SERN+둔두 캡), 정적 안정 여유(SM <strong>6.01→5.42 % L</strong>·CG 이동 <strong>14.3 mm</strong>), 충격선→립 체결(β <strong>20.47°</strong>·램프 <strong>189 mm</strong>·립 높이 <strong>43.5 mm</strong>), 립 열유속(가장 뜨거운 곳은 60 km가 아니라 <strong>25~30 km</strong> — R 2 mm에서 <strong>3.29 MW/m²</strong>), 회수 방식 3종(질량 <strong>0.8~4.0 kg</strong>), 손계산 2문항, 스크립트·CSV까지 담았다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 왜 공기흡입 복합엔진은 기체와 엔진을 따로 떼면 안 되나</h2>
+        <p>질문은 이랬다. “<strong>챌린지에서 엔진만으로 되는 건 아닐 테고, 결국 비행체 형상도 있어야 할 건데, 어떻게 하면 좋을까?</strong>” 21편 <a href="p21-ch01.html">1장</a>은 지상연소 시험 셀을, <a href="p21-ch02.html">2장</a>은 연료를 다뤘다. 3장은 그 엔진을 실제로 싣는 <strong>기체</strong>다.</p>
+        <p>답을 먼저 적으면 이렇다. <strong>공기흡입 복합엔진(램·DMRJ·스크램제트)은 기체 표면이 곧 엔진의 일부다.</strong> 제트 전투기의 터보팬처럼 엔진을 포드(pod)로 떼어 날개 아래 달 수가 없다. 동체 <strong>앞면</strong>이 흡입구로 들어가기 전에 공기를 미리 누르는 <strong>전압축 램프(Forebody Compression)</strong>이고, 동체 <strong>뒷면</strong>이 배기를 펴 주는 <strong>단일팽창 램프 노즐(SERN, Single Expansion Ramp Nozzle)</strong>이다. 그래서 이 장의 제목이 “형상 · 공력 통합 설계”다 — 형상을 먼저 깎고 엔진을 끼워 넣는 것이 아니라, 엔진의 압축면과 팽창면을 기체 외형으로부터 함께 설계한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch03-fig1-integration.png" width="1600" height="1070" loading="lazy" decoding="async" alt="공기흡입 복합엔진의 기체 통합 개념도. 기수 왼쪽, 유동 왼쪽에서 오른쪽. 동체 앞면의 8도 전압축 램프에서 경사 충격파가 나와 흡입구 립에 닿고, 등단면 격리부와 램/DMRJ 연소기(인젝터 5개·화염)를 지나, 동체 뒷면의 SERN을 따라 배기 플룸이 팽창한다. 상단에 모드 릴레이(RC 터보, 램제트, DMRJ, CH4/GOX 펄스 로켓) 네 상자, 하단에 1~8번 범례.">
+          <figcaption>그림 3-1. <strong>기체 통합의 원리</strong> — 동체 앞면은 전압축 램프(②), 뒷면은 단일팽창 램프 노즐(⑦). 경사 충격선(③)이 흡입구 립(④)에 정확히 닿게 램프 길이를 잡는다(shock-on-lip). 격리부(⑤)·연소기(⑥)를 지난 배기는 카울을 떠나 램프를 따라 내려가며 팽창한다(⑧). 수치는 M 4.0 · 18 km · 기준 기체 35 kg의 1차 계산(<code>vehicle_aero_integration.py</code>).</figcaption>
+        </figure>
+
+        <p>얼마나 큰 몫인지 숫자로 보자. 2차원 경사 충격파의 <strong>θ-β-M 관계식</strong>(식 1-1)에 램프 꺾임각 θ = 8°를 넣으면, M 4.0에서 충격파각 β = <strong>20.47°</strong>가 나온다. 이 충격파 뒤의 압력은 <strong>p₂/p∞ = 2.12</strong>, 마하는 <strong>4.0 → 3.43</strong>으로 내려가고, 전압 회복률은 <strong>95.8 %</strong>다(식 1-2). 별것 아닌 8°짜리 경사면 하나가 흡입구가 해야 할 압축의 절반 가까이를 앞에서 대신 해 준다.</p>
+        <p>뒤쪽도 마찬가지다. 같은 목(throat)에서 노즐을 <strong>A_e/A* = 7.2</strong>까지 펴면 배기 마하는 <strong>3.3</strong>, 이상 추력 계수 C_F는 <strong>1.240 → 1.547(+24.7 %)</strong>로 커진다(식 1-4). 이것을 동체 뒷면을 잘라 만든 램프로 하면 무게가 늘지 않는다. 따로 떼어 만든 벨 노즐이라면 길이도 무게도 조종면 간섭도 다 따로 값이 붙는다.</p>
+
+        <div class="callout">
+          <strong>기체와 엔진을 따로 떼면 잃는 세 가지</strong>
+          ① <strong>압축 몫</strong> — 동체 앞면이 2.12배(θ 8°·M 4)를 공짜로 눌러 주던 것을 흡입구가 혼자 감당하면 디퓨저가 길어지고 무거워지며, 흡입구 바깥의 <strong>유출(spillage) 항력</strong>도 커진다.<br>
+          ② <strong>팽창 면적</strong> — SERN 면적비 7.2를 별도 노즐로 만들려면 동체 한쪽을 떼어 내야 할 만큼 길다. 뒷면 램프는 그 길이를 공짜로 빌려 쓴다.<br>
+          ③ <strong>경계층·간섭</strong> — 포드와 동체 사이 틈, 충격파–경계층 간섭, 베이스 항력이 다 새로 생긴다. 통합 형상은 이 셋을 애초에 만들지 않는다.
+        </div>
+
+        <section class="formula-card" id="eq-1-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-1</span><h3 class="formula-card__title">경사 충격파 — θ-β-M 관계식 (전압축 램프)</h3></div>
+          <p class="formula-card__where">2차원 경사(비스듬한) 충격파 · γ = 1.4 · 약한 충격파(weak shock) 해</p>
+          <p class="formula-card__why">램프가 유동을 θ만큼 꺾으면 그 앞에 β의 경사 충격파가 선다. 셋(θ·β·M) 가운데 둘을 알면 나머지 하나가 정해진다. 각도는 도 단위로, 계산할 때는 라디안으로 바꾼다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">θ-β-M</span><span class="eq-body">tan θ = 2 cot β · (M₁² sin²β − 1) / [ M₁² (γ + cos 2β) + 2 ]</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 4.0, θ 8°)</span><span class="eq-body">β = <strong>20.47°</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 3.0, θ 8°)</span><span class="eq-body">β = <strong>25.61°</strong>   (탈설계 — 충격선이 립 위로)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 5.0, θ 8°)</span><span class="eq-body">β = <strong>17.57°</strong>   (탈설계 — 충격선이 립 아래로)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>M</i><sub>1</sub></td><td><span class="sym-term">자유류 마하 수</span> <span class="sym-origin">(upstream Mach number)</span><br><span class="sym-desc">충격파 앞의 흐름 속도 ÷ 그 지점 음속. 램프는 M 1 미만에서 충격선이 서지 않는다(마하각 arcsin(1/M))</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>θ</i></td><td><span class="sym-term">램프 꺾임각(편향각)</span> <span class="sym-origin">(deflection angle)</span><br><span class="sym-desc">유동이 램프에 눌려 꺾이는 각. 이 장의 2단계 설계값 8°</span></td><td class="sym-unit-cell">° (deg)</td></tr>
+            <tr><td class="sym-cell"><i>β</i></td><td><span class="sym-term">경사 충격파 각</span> <span class="sym-origin">(shock wave angle)</span><br><span class="sym-desc">자유류 방향에서 잰 충격선 기울기. θ보다 크고 마하각보다 작다</span></td><td class="sym-unit-cell">° (deg)</td></tr>
+            <tr><td class="sym-cell"><i>γ</i></td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">공기 1.4. (γ−1)/2 = 0.2</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> θ가 커지면 β도 커지고, 어느 θ를 넘으면 <b>강한 충격파(strong shock)</b> 또는 <b>분리(detachment)</b>로 넘어가 해가 둘로 갈라진다. 램프를 8°로 낮게 잡은 이유가 여기에 있다 — 약한 충격파 해가 안정적으로 하나만 남는 구간이어야 설계가 닫힌다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-1-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-2</span><h3 class="formula-card__title">경사 충격파 뒤 상태 — 압력·온도·마하·전압 회복</h3></div>
+          <p class="formula-card__where">법선 성분 M<sub>n1</sub> = M₁ sin β로 노멀 쇼크 관계식을 적용 · 21편 앞선 장의 노멀 쇼크 식과 같은 식</p>
+          <p class="formula-card__why">충격파는 정압을 올리고 마하를 떨어뜨리지만, 그 대가로 전압(쓸 수 있는 압력)을 조금 잃는다. 충격파에 수직인 성분 M<sub>n1</sub>만 보면 직선 노멀 쇼크와 같은 식이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">법선 마하</span><span class="eq-body"><i>M</i><sub>n1</sub> = <i>M</i><sub>1</sub> sin β</span></div>
+            <div class="eq-line"><span class="eq-label">정압비</span><span class="eq-body"><i>p</i><sub>2</sub>/<i>p</i><sub>1</sub> = 1 + [2γ/(γ+1)] · (<i>M</i><sub>n1</sub>² − 1)</span></div>
+            <div class="eq-line"><span class="eq-label">밀도비</span><span class="eq-body"><i>ρ</i><sub>2</sub>/<i>ρ</i><sub>1</sub> = (γ+1)<i>M</i><sub>n1</sub>² / [(γ−1)<i>M</i><sub>n1</sub>² + 2]</span></div>
+            <div class="eq-line"><span class="eq-label">온도비</span><span class="eq-body"><i>T</i><sub>2</sub>/<i>T</i><sub>1</sub> = (<i>p</i><sub>2</sub>/<i>p</i><sub>1</sub>) / (<i>ρ</i><sub>2</sub>/<i>ρ</i><sub>1</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">뒤 마하 ①</span><span class="eq-body"><i>M</i><sub>n2</sub>² = [1 + ((γ−1)/2)<i>M</i><sub>n1</sub>²] / [γ<i>M</i><sub>n1</sub>² − (γ−1)/2]</span></div>
+<div class="eq-line"><span class="eq-label">뒤 마하 ②</span><span class="eq-body"><i>M</i><sub>2</sub> = <i>M</i><sub>n2</sub> / sin(β − θ)</span></div>
+            <div class="eq-line"><span class="eq-label">전압 회복 ①</span><span class="eq-body"><i>p</i><sub>t2</sub>/<i>p</i><sub>t1</sub> = [(γ+1)<i>M</i><sub>n1</sub>² / ((γ−1)<i>M</i><sub>n1</sub>² + 2)]<sup>γ/(γ−1)</sup></span></div>
+<div class="eq-line"><span class="eq-label">전압 회복 ②</span><span class="eq-body">× [(γ+1) / (2γ<i>M</i><sub>n1</sub>² − (γ−1))]<sup>1/(γ−1)</sup></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 4.0, θ 8°)</span><span class="eq-body"><i>M</i><sub>n1</sub> <strong>1.399</strong> · <i>p</i><sub>2</sub>/<i>p</i><sub>1</sub> <strong>2.12</strong> · <i>T</i><sub>2</sub>/<i>T</i><sub>1</sub> <strong>1.254</strong> · <i>M</i><sub>2</sub> <strong>3.43</strong> · <i>p</i><sub>t2</sub>/<i>p</i><sub>t1</sub> <strong>0.958</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>M</i><sub>n1</sub>, <i>M</i><sub>n2</sub></td><td><span class="sym-term">충격파 앞·뒤의 법선 마하 성분</span> <span class="sym-origin">(normal Mach number)</span><br><span class="sym-desc">유동 속도를 충격면에 수직인 성분으로 본 값. M<sub>n1</sub> = M₁ sin β</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>2</sub>/<i>p</i><sub>1</sub></td><td><span class="sym-term">정압비</span> <span class="sym-origin">(static pressure ratio)</span><br><span class="sym-desc">충격파를 지나며 오른 정압. M 4.0·θ 8°에서 2.12</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i><sub>2</sub>/<i>ρ</i><sub>1</sub></td><td><span class="sym-term">밀도비</span> <span class="sym-origin">(density ratio)</span><br><span class="sym-desc">압축으로 빽빽해진 배수. M 4.0·θ 8°에서 1.69</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>2</sub>/<i>T</i><sub>1</sub></td><td><span class="sym-term">온도비</span> <span class="sym-origin">(static temperature ratio)</span><br><span class="sym-desc">가열 배수. 216.65 K → 271.7 K</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>t2</sub>/<i>p</i><sub>t1</sub></td><td><span class="sym-term">전압 회복률</span> <span class="sym-origin">(total pressure recovery)</span><br><span class="sym-desc">충격파로 잃는 ‘쓸 수 있는 압력’의 비. 1에 가까울수록 좋다. 0.958 = 4.2 % 손실</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 같은 8° 램프라도 M이 오르면 충격파가 약해져 회복률이 좋아진다 — M 10이면 β 12.37°, p₂/p₁ 5.19, 전압 회복 0.655. 반대로 M 10에서는 <b>충격파 손실 34.5 %</b>가 커서 램프를 더 낮게(여러 단으로) 나눠야 한다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-1-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-3</span><h3 class="formula-card__title">포착 면적 — 공기 유량이 흡입구 크기를 정한다</h3></div>
+          <p class="formula-card__where">질량 보존(포착 유량) · 이상기체 음속 a = √(γRT) · USSA1976 18 km</p>
+          <p class="formula-card__why">엔진이 초당 0.5 kg의 공기를 먹으려면, 비행 속도로 날아오는 흐름 단면을 그만큼 떠서 잡아야 한다. 흡입구 정면의 <b>포착 면적</b> A_c가 바로 질량유량을 정한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body"><i>A</i><sub>c</sub> = <i>ṁ</i><sub>air</sub> / (<i>ρ</i><sub>∞</sub> <i>V</i><sub>∞</sub>),   <i>V</i><sub>∞</sub> = <i>M</i> <i>a</i><sub>∞</sub> = <i>M</i>√(γ<i>R</i><i>T</i><sub>∞</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (18 km) ①</span><span class="eq-body"><i>T</i><sub>∞</sub> 216.65 K → <i>a</i><sub>∞</sub> <strong>295.1 m/s</strong>, <i>V</i><sub>∞</sub>(M 4.0) <strong>1,180.4 m/s</strong></span></div>
+<div class="eq-line"><span class="eq-label">대입 (18 km) ②</span><span class="eq-body"><i>ρ</i><sub>∞</sub> <strong>0.1216 kg/m³</strong> → 0.5 kg/s를 싣는 속도 ρ∞V∞ = 143.5 kg/(m²·s)</span></div>
+            <div class="eq-line"><span class="eq-label">포착 면적</span><span class="eq-body"><i>A</i><sub>c</sub> = 0.5 / (0.1216 × 1,180.4) = 3.48×10⁻³ m² = <strong>34.8 cm²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">2D 폭 80 mm</span><span class="eq-body">높이 <i>h</i><sub>lip</sub> = 34.8 cm² / 8.0 cm = <strong>43.5 mm</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>A</i><sub>c</sub></td><td><span class="sym-term">포착 면적</span> <span class="sym-origin">(capture area)</span><br><span class="sym-desc">흡입구가 자유류에서 떠서 잡는 단면. 18 km·M 4.0·0.5 kg/s에서 34.8 cm²</span></td><td class="sym-unit-cell">m² (cm²)</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>air</sub></td><td><span class="sym-term">공기 질량유량</span> <span class="sym-origin">(air mass flow rate)</span><br><span class="sym-desc">21편 1·2장과 같은 기준 0.5 kg/s (250 N급 RC 터보 1기)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i><sub>∞</sub></td><td><span class="sym-term">자유류 밀도</span> <span class="sym-origin">(freestream density)</span><br><span class="sym-desc">USSA1976 표준대기 값. 18 km 0.1216 kg/m³</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+            <tr><td class="sym-cell"><i>V</i><sub>∞</sub>, <i>a</i><sub>∞</sub></td><td><span class="sym-term">자유류 속도·음속</span> <span class="sym-origin">(freestream velocity, speed of sound)</span><br><span class="sym-desc">V∞ = M·a∞. 18 km에서 a∞ 295.1 m/s, M 4.0이면 1,180.4 m/s</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>∞</sub>, <i>R</i></td><td><span class="sym-term">자유류 온도·공기 기체상수</span> <span class="sym-origin">(static temperature, gas constant of air)</span><br><span class="sym-desc">T∞ 216.65 K(18 km), R 287.05 J/(kg·K)</span></td><td class="sym-unit-cell">K, J/(kg·K)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 같은 포착 면적이어도 <b>ρ∞V∞</b>가 속도에 비례하므로 M 3.0에서는 유량이 25 % 줄고(<b>0.375 kg/s</b>), M 5.0에서는 25 % 는다(1.25배). 그래서 램·DMRJ가 저마하에서 유량이 모자라면 <b>바이패스·유출</b>을 늘려 흡입구가 ‘마시는’ 양을 조절한다(23편 4장).</p>
+        </section>
+
+        <section class="formula-card" id="eq-1-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-4</span><h3 class="formula-card__title">단일팽창 램프 노즐(SERN)의 이상 팽창 — 면적비와 추력 계수</h3></div>
+          <p class="formula-card__where">등엔트로피 노즐 · 배기 γ = 1.3 · p₀ = 0.5 MPa · 18 km (p∞ 7.565 kPa) · 1차원 이상 계산</p>
+          <p class="formula-card__why">SERN은 한쪽 벽이 동체 뒷면 램프다. 같은 노즐 목에서 배기를 얼마나까지 펴 줄 수 있는지(면적비)가 정해지면, 그 팽창이 추력을 얼마나 늘려 주는지(추력 계수)가 따라온다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">노즐 압력비</span><span class="eq-body">NPR = <i>p</i><sub>0</sub> / <i>p</i><sub>a</sub> = (1 + ((γ−1)/2) <i>M</i><sub>e</sub>²)<sup>γ/(γ−1)</sup></span></div>
+            <div class="eq-line"><span class="eq-label">면적비</span><span class="eq-body"><i>A</i><sub>e</sub>/<i>A</i>* = (1/<i>M</i><sub>e</sub>) · [(2/(γ+1)) · (1 + ((γ−1)/2) <i>M</i><sub>e</sub>²)]<sup>(γ+1)/(2(γ−1))</sup></span></div>
+            <div class="eq-line"><span class="eq-label">추력 계수 ①</span><span class="eq-body"><i>C</i><sub>F</sub> = √[ 2γ²/(γ−1) · (2/(γ+1))<sup>(γ+1)/(γ−1)</sup> · (1 − (<i>p</i><sub>e</sub>/<i>p</i><sub>0</sub>)<sup>(γ−1)/γ</sup>) ]</span></div>
+<div class="eq-line"><span class="eq-label">추력 계수 ②</span><span class="eq-body">+ ((<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)/<i>p</i><sub>0</sub>) · (<i>A</i><sub>e</sub>/<i>A</i>*)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (18 km)</span><span class="eq-body">NPR 66.1 → <i>M</i><sub>e</sub> <strong>3.30</strong> → <i>A</i><sub>e</sub>/<i>A</i>* <strong>7.2</strong></span></div>
+            <div class="eq-line"><span class="eq-label">추력 계수</span><span class="eq-body">면적비 7.2: <i>C</i><sub>F</sub> <strong>1.547</strong>  vs  면적비 1(그냥 목): <strong>1.240</strong>  →  <strong>+24.7 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">60 km 대입</span><span class="eq-body">p₀ 0.1 MPa → NPR 4,554 → <i>M</i><sub>e</sub> 6.32 → <i>A</i><sub>e</sub>/<i>A</i>* <strong>159.6</strong></span></div>
+<div class="eq-line"><span class="eq-label">(판정)</span><span class="eq-body">면적비 160은 물리적으로 불가 — 60 km는 로켓 노즐의 몫</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>A</i><sub>e</sub>/<i>A</i>*</td><td><span class="sym-term">출구·목 면적비</span> <span class="sym-origin">(exit-to-throat area ratio)</span><br><span class="sym-desc">SERN이 배기를 펴 주는 배율. 18 km 설계점 7.2</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>e</sub></td><td><span class="sym-term">출구 마하 수</span> <span class="sym-origin">(exit Mach number)</span><br><span class="sym-desc">면적비 7.2에서 3.30</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>0</sub>, <i>p</i><sub>e</sub>, <i>p</i><sub>a</sub></td><td><span class="sym-term">연소기 전압·출구 정압·주변 정압</span> <span class="sym-origin">(chamber total, exit static, ambient pressure)</span><br><span class="sym-desc">18 km 주변 정압 7.565 kPa, 연소기 전압 0.5 MPa 가정</span></td><td class="sym-unit-cell">MPa, kPa</td></tr>
+            <tr><td class="sym-cell"><i>C</i><sub>F</sub></td><td><span class="sym-term">추력 계수</span> <span class="sym-origin">(thrust coefficient)</span><br><span class="sym-desc">F = C_F · p₀ · A*. 면적비 7.2에서 1.547(이상)</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">배기 비열비</span> <span class="sym-origin">(nozzle gas ratio of specific heats)</span><br><span class="sym-desc">연소 가스 1.3 (공기 1.4보다 낮다)</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 60 km에서는 같은 연소기 압력으로 <b>면적비 160</b>이 필요해 물리적으로 만들 수 없다 — 21편 2장이 “마하 10은 로켓의 몫”이라고 한 이유를 노즐 쪽에서 다시 확인한 셈이다. 고도가 오를수록 SERN은 <b>과팽창(over-expansion)</b>으로 흐름이 벽에서 떨어지므로, 실제 설계는 고도 보상(25편 4장)과 같은 고민을 만난다.</p>
+        </section>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch03-photo1-x43a.jpg" width="1300" height="1019" loading="lazy" decoding="async" alt="푸른 하늘에서 B-52B에서 떨어진 개조 페가수스 부스터가 점화하며 긴 불꽃을 뿜는 X-43A의 모습. 작은 비행체가 부스터 앞에 붙어 있다.">
+          <figcaption>그림 3-2. <strong>X-43A</strong> — 동체 앞면이 전압축 램프, 뒷면이 노즐인 통합 형상의 실증기. 2004-03-27 태평양 상공, NASA B-52B에서 떨어진 개조 페가수스 부스터가 점화하는 순간이다. 이 비행은 마하 6.83으로 공기흡입 스크램제트 최초 비행 기록을 세웠다.<span class="credit">사진: NASA / Jim Ross, <a href="https://commons.wikimedia.org/wiki/File:X-43A.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch03-photo2-x43a-cfd.jpg" width="1300" height="837" loading="lazy" decoding="async" alt="X-43A 형상 주위의 마하 7 CFD 결과. 동체 앞과 아래에 색깔 있는 충격파면과 뒤쪽으로 길게 뻗은 배기 플룸이 보인다.">
+          <figcaption>그림 3-3. <strong>NASA CFD</strong> — 마하 7 · 엔진 작동 조건의 X-43A. 동체 앞의 경사 충격파, 흡입구, 뒤쪽 배기 플룸이 한 계산에 함께 들어온다. 도해 그림 3-1의 ①~⑧이 실제 형상에서 어떻게 이어지는지 보여 준다.<span class="credit">그림: NASA, <a href="https://commons.wikimedia.org/wiki/File:X-43A_(Hyper_-_X)_Mach_7_computational_fluid_dynamic_(CFD).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 챌린지 기준 기체 — 35 kg · 2.4 m · 날개 면적 0.30 m²</h2>
+        <p>형상을 말하려면 먼저 <strong>비교할 기준 기체</strong>가 있어야 한다. 21편 1장의 <strong>35 kg 기체</strong> 가정(건조 25 kg + 등유 6.6 kg + CH₄/GOX 펄스 추진제 3.4 kg)을 그대로 잡고, 거기에 전장 · 날개 면적 · 날개폭을 세웠다. 2장의 연료 계산(1 MW 냉각 유량, 100 kg 탱크)은 예시용이었고, 3장부터는 이 35 kg이 숫자를 맞추는 기준이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. 챌린지 기준 기체(초안) — 35 kg 급 · 재활용 복합엔진 실증기</caption>
+            <thead><tr><th>항목</th><th>값</th><th>근거 · 식</th><th>메모</th></tr></thead>
+            <tbody>
+              <tr><th>이륙 질량 m₀</th><td><strong>35.0 kg</strong></td><td>21편 1장 표 2-2 ‘35 kg 기체 기준’</td><td>건조 25.0 kg + 등유 6.6 kg + 펄스 3.4 kg</td></tr>
+              <tr><th>전장 L<sub>ref</sub></th><td><strong>2.40 m</strong></td><td>기준 치수(초안)</td><td>정적 안정 여유의 기준 길이</td></tr>
+              <tr><th>날개 면적 S<sub>ref</sub></th><td><strong>0.30 m²</strong></td><td>기준 치수(초안)</td><td>날개폭 1.20 m (가로세로비 4.8)</td></tr>
+              <tr><th>날개 하중 W/S</th><td><strong>116.7 kg/m²</strong></td><td>m₀/S<sub>ref</sub></td><td>35 / 0.30. 일반 RC 제트보다 무겁다</td></tr>
+              <tr><th>실속 속도 (해수면)</th><td><strong>39.5 m/s</strong></td><td>C<sub>Lmax</sub> 1.2 · 식 3-1</td><td>그래서 회수는 낙하산·에어백이 기본(6절)</td></tr>
+              <tr><th>천음속 항력 (q 25 kPa)</th><td><strong>638 N</strong></td><td>C<sub>d</sub> 0.085 · 식 3-2</td><td>RC 터보 250 N만으로는 −388 N 부족</td></tr>
+              <tr><th>RC 터보 + 펄스 로켓</th><td><strong>650 N</strong></td><td>250 N + 400 N</td><td>638 N 대비 +12 N — ‘천음속 골짜기’를 겨우 넘는다</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-1. 값은 모두 1차 계산(<code>vehicle_aero_integration.py</code>의 <code>ref</code> 행). 날개 면적 0.30 m²는 21편 1장의 천음속 항력 추정(C<sub>d</sub> 0.085, q 25 kPa)과 250 N + 400 N 추력이 맞물리도록 고른 초안값이다.</figcaption>
+        </figure>
+
+        <p>표 2-1의 마지막 두 줄이 21편 1장과 이 장을 잇는 끈이다. 21편 1장은 “250 N RC 터보 1기로는 천음속 항력 370 N(25 kg 기준)을 넘지 못한다”고 했다. 35 kg으로 키우고 날개를 0.30 m²로 잡으면 항력은 <strong>638 N</strong>이 되어, 터보 250 N에 <strong>400 N CH₄/GOX 펄스 로켓</strong>을 더한 650 N과 거의 맞먹는다. 즉 “천음속과 점화 골짜기만 로켓으로 메운다”는 1장의 결론이 기체 크기에서도 그대로 닫힌다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-2. 모드 릴레이별 기체·엔진 역할 — 어느 구간에서 동체 앞뒤가 무슨 일을 하나</caption>
+            <thead><tr><th>모드</th><th>마하 · 고도(초안)</th><th>기체·엔진이 맡는 일</th><th>그 형상이 사는 단계</th></tr></thead>
+            <tbody>
+              <tr><th>RC 터보제트</th><td>M 0~2 · 지상~10 km</td><td>하부 덕트 정면 흡입(벨마우스). 압축은 터보가 혼자</td><td><strong>1단계</strong> 원통+델타+하부 덕트</td></tr>
+              <tr><th>램제트</th><td>M 2~4 · 15~20 km (상승 통로)</td><td>앞면 램프 + 2D 흡입구 + 격리부. 아음속 연소</td><td><strong>2단계</strong> 이중델타+2D 배면 흡입구</td></tr>
+              <tr><th>DMRJ (이중모드)</th><td>M 4~7 · 18~30 km</td><td>같은 덕트에서 초음속 연소로 전환 · SERN 팽창</td><td><strong>2단계 연장 → 3단계</strong></td></tr>
+              <tr><th>CH₄/GOX 펄스 로켓</th><td>천음속 골짜기 · M 6.5~10 · 30~60 km</td><td>400 N 보강(천음속·점화) · 고고도 가속(21편 2장)</td><td>1·2·3단계 <strong>공통 보조</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-2. 고도 띠는 21편 2장의 상승 통로(공기흡입 15~30 km, q 25~75 kPa → 풀업 10~25° → 로켓 30~60 km)를 따른 <strong>초안</strong>이다. 1단계 지상 시험은 지상연소 시험 셀(21편 1장)과 병행한다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch03-photo3-x51a.jpg" width="1200" height="1007" loading="lazy" decoding="async" alt="노을 지는 하늘을 배경으로 비행하는 X-51A 웨이브라이더의 상상도. 동체 아래와 날개 밑을 붉은색과 파란색으로 칠한 날렵한 형상이며 뒤쪽으로 불꽃이 뿜어진다.">
+          <figcaption>그림 3-4. <strong>X-51A 웨이브라이더</strong> — 앞전이 충격파에 붙어 타는(waverider) 형상에 SERN을 달았다. 2010년 첫 비행, 2013년 마지막 비행에서는 마하 5.1을 6분 넘게 날았다. “마하 5+” 목표형의 생김새를 가장 잘 보여 주는 참고 형상이다.<span class="credit">그림: U.S. Air Force, <a href="https://commons.wikimedia.org/wiki/File:X-51A_Waverider.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 3단계 비행체 형상 전략 — 한 번에 다 하지 않는다</h2>
+        <p>“처음부터 60 km·마하 10을 노리는 웨이브라이더를 만들면 되지 않나?” — 21편 1장이 지상 시험에서 <strong>3단계 로드맵</strong>을 잡았듯, 기체도 3단계로 나눈다. 이유는 셋이다. 첫째, <strong>재활용</strong>이 목표라서 고치기 쉬운 형상부터 시작해야 한다. 둘째, <strong>제작 난이도</strong>가 단계마다 격이 다르다(원통 판금 → 평판 CNC → 3D 곡면). 셋째, <strong>CG 여유·열보호</strong>가 서로 반대로 움직여서다 — 1단계는 무게중심 여유를, 3단계는 열을 우선한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch03-fig2-three-stages.png" width="1600" height="1205" loading="lazy" decoding="async" alt="3단계 비행체 형상 비교 도해. 세 패널 모두 기수 왼쪽의 평면도. 1단계는 원통 동체에 델타 주익과 하부 점선 덕트, 2단계는 크랭크드 애로우 이중델타와 등 위의 2D 사각 흡입구, 3단계는 웨이브라이더 리프팅 바디와 뒤쪽 SERN 해치, 둔두 캡. 각 패널 오른쪽에 적합 마하·흡입구·제작·CG·한계의 다섯 줄 설명.">
+          <figcaption>그림 3-5. <strong>3단계 형상 전략</strong> — ① 원통+델타+하부 덕트(정비 최우선) → ② 납작한 이중델타+2D 사각 배면 흡입구(평판·직선 모서리) → ③ 웨이브라이더 리프팅 바디+SERN+둔두 교체형 캡(열·공력 최우선). 세 패널 모두 <strong>기수 왼쪽(←)</strong>, <strong>유동 왼쪽 → 오른쪽</strong>이다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 3단계 형상 전략 비교 — 목적 · 형상 · 제작 · 정비 · CG · 열</caption>
+            <thead><tr><th>항목</th><th>1단계 (지상 ~ 아음속·천음속)</th><th>2단계 (M 2~4 · 램 전환)</th><th>3단계 (M 5+ · 60 km 목표)</th></tr></thead>
+            <tbody>
+              <tr><th>목적</th><td>RC 터보·덕트 통합 검증, 첫 비행</td><td>천음속 돌파 → 램 → DMRJ 전환</td><td>고고도 · 재활용 목표 형상</td></tr>
+              <tr><th>동체 · 주익</th><td>원통 Ø 0.24 m + 델타(전연 68°)</td><td>납작한 이중델타(Cranked-Arrow)</td><td>웨이브라이더 리프팅 바디</td></tr>
+              <tr><th>흡입구</th><td>하부 외장/반매립 덕트(정면 벨마우스)</td><td>2D 사각 배면 — 평판 램프 θ 8° · L<sub>r</sub> 189 mm</td><td>앞전 충격파 부착선(3D) · 가변 램프</td></tr>
+              <tr><th>노즐 / 배기</th><td>RC 터보 노즐(또는 짧은 덕트)</td><td>평평한 배면 → SERN 준비</td><td>SERN A<sub>e</sub>/A* 7.2 + 로켓 노즐</td></tr>
+              <tr><th>제작 난이도</th><td>하 (원통 판금 + 평판)</td><td>중 (평판·직선 모서리, CNC·용접)</td><td>상 (3D 곡면 · 정밀 정렬)</td></tr>
+              <tr><th>정비성</th><td><strong>상</strong> — 정비창 노출 최대</td><td>중 — 덕트 열고 닫기</td><td>하 — 캡·앞전·립 교체만</td></tr>
+              <tr><th>CG 여유</th><td>상 (탱크를 중앙에)</td><td>중 (SM 5.4~13.5 % L)</td><td>하 (열보호재 무게 · 연료비 큼)</td></tr>
+              <tr><th>열보호</th><td>불필요 (M 1.2 이하)</td><td>부분 TPS · 금속 복사냉각</td><td>필수 — 둔두 R 5~15 mm 교체형 캡</td></tr>
+              <tr><th>첫 적용</th><td>지상 활주 → 활주로 이륙</td><td>공중 투하 + 펄스 로켓 점화</td><td>2장의 상승 통로(풀업 → 로켓)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-1. 수치는 그림 3-5와 <code>vehicle_aero_integration.py</code>. “상/중/하”는 이 장의 초안 판단이다.</figcaption>
+        </figure>
+
+        <h3 id="sec3-1">3-1. 1단계 — 원통형 동체 + 델타 주익 + 하부 외장/반매립 덕트</h3>
+        <p>1단계의 제1 원칙은 <strong>“RC 터보를 뜯고 고치기 쉽게”</strong>다. 21편 1장에서 본 대로 상온용 RC 터보는 마하 1.5 이상의 가열 공기를 버티지 못해 고온 구간에서는 아예 떼어 낸다. 지상·저속 시험에서 그 터보를 몇 번이고 붙였다 떼려면, 덕트가 동체 <strong>아래</strong>에 외장(바깥에 붙임)이나 반매립(반쯤 파묻음)으로 있어야 손이 들어간다. 원통형 동체는 판금 롤링 한 번으로 만들고, 델타 주익은 평평한 판 두 장으로 끝난다.</p>
+        <p>무게중심 여유도 이 단계가 가장 좋다. 날개 하중 116.7 kg/m²은 가벼운 편이 아니지만(실속 39.5 m/s), 1단계는 펄스 로켓의 큰 추진제 탱크가 아직 없어 연료 탱크를 동체 중앙(x ≈ 1.20 m)에 몰아 넣을 수 있다 — 4절에서 보듯 CG 이동이 <strong>14.3 mm(0.60 % L)</strong>로 묶인다.</p>
+
+        <section class="formula-card" id="eq-3-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-1</span><h3 class="formula-card__title">날개 하중과 실속 속도 — 35 kg · 0.30 m²는 39.5 m/s에 떨어진다</h3></div>
+          <p class="formula-card__where">정상 수평 비행의 양력 = 무게 · 해수면 ρ 1.225 kg/m³ · C<sub>Lmax</sub> 1.2</p>
+          <p class="formula-card__why">날개가 낼 수 있는 최대 양력은 ½ρV²S·C<sub>Lmax</sub>다. 이게 무게와 같아지는 속도가 실속 속도다. 이 값이 높으면 활주로 접지가 어려워 낙하산·에어백으로 간다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body"><i>W</i> = <i>m</i><sub>0</sub><i>g</i> = ½ <i>ρ</i> <i>V</i><sub>stall</sub>² <i>S</i> C<sub>Lmax</sub></span></div>
+            <div class="eq-line"><span class="eq-label">실속 속도</span><span class="eq-body"><i>V</i><sub>stall</sub> = √( 2<i>W</i> / (<i>ρ S</i> C<sub>Lmax</sub>) )</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body"><i>V</i><sub>stall</sub> = √(2 × 35 × 9.80665 / (1.225 × 0.30 × 1.2))</span></div>
+<div class="eq-line"><span class="eq-label">= 계산</span><span class="eq-body">= √1,558 = <strong>39.5 m/s</strong> (142 km/h)</span></div>
+            <div class="eq-line"><span class="eq-label">날개 하중</span><span class="eq-body"><i>m</i><sub>0</sub>/<i>S</i> = 35 / 0.30 = <strong>116.7 kg/m²</strong> (1,144 N/m²)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>W</i></td><td><span class="sym-term">무게</span> <span class="sym-origin">(weight)</span><br><span class="sym-desc">m₀g = 35 × 9.80665 = 343 N</span></td><td class="sym-unit-cell">N</td></tr>
+            <tr><td class="sym-cell"><i>m</i><sub>0</sub>, <i>g</i></td><td><span class="sym-term">이륙 질량 · 중력가속도</span> <span class="sym-origin">(takeoff mass, gravitational acceleration)</span><br><span class="sym-desc">35.0 kg, 9.80665 m/s²</span></td><td class="sym-unit-cell">kg, m/s²</td></tr>
+            <tr><td class="sym-cell"><i>S</i></td><td><span class="sym-term">날개(기준) 면적</span> <span class="sym-origin">(reference wing area)</span><br><span class="sym-desc">0.30 m² (초안 기준)</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell">C<sub>Lmax</sub></td><td><span class="sym-term">최대 양력 계수</span> <span class="sym-origin">(maximum lift coefficient)</span><br><span class="sym-desc">델타 날개·받음각 한계 대표값 1.2 (초안)</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i></td><td><span class="sym-term">공기 밀도</span> <span class="sym-origin">(air density)</span><br><span class="sym-desc">해수면 1.225 kg/m³ — 가장 보수적인(느린) 실속</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 39.5 m/s는 가벼운 RC 모형의 착륙 속도(10~15 m/s)보다 훨씬 빠르다. 활주로에 <b>30 m/s로 붙는 착륙 기어</b>를 달면 접지 운동에너지가 <b>15.75 kJ</b>이고, 낙하산 <b>8 m/s</b> 하강은 <b>1.12 kJ</b>뿐이다(6절 표 6-2). 이 차이가 회수 방식을 가른다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-3-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-2</span><h3 class="formula-card__title">천음속 항력 — 638 N, 터보 250 N만으로는 388 N 부족</h3></div>
+          <p class="formula-card__where">항력 D = C<sub>d</sub> q S · 천음속 기준 동압 q = 25 kPa · C<sub>d</sub> 0.085 (21편 1장과 같은 값)</p>
+          <p class="formula-card__why">천음속 골짜기에서 기체를 밀어 올리는 데 드는 항력을 계산하면, 로켓 보강의 필요량이 숫자로 나온다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">항력</span><span class="eq-body"><i>D</i> = C<sub>d</sub> · <i>q</i> · <i>S</i></span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body"><i>D</i> = 0.085 × 25,000 × 0.30 = <strong>637.5 N</strong> (≈ 638 N)</span></div>
+            <div class="eq-line"><span class="eq-label">추력 비교 ①</span><span class="eq-body">RC 터보 250 N → <strong>−388 N 부족</strong></span></div>
+<div class="eq-line"><span class="eq-label">추력 비교 ②</span><span class="eq-body">+ CH₄/GOX 펄스 400 N = <strong>650 N</strong> → <strong>+12 N 여유</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 0.9 고도</span><span class="eq-body"><i>q</i> = 0.7<i>p</i><i>M</i>² = 25 kPa → <i>p</i> ≈ 44 kPa → 약 <strong>6.5 km</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>D</i></td><td><span class="sym-term">항력</span> <span class="sym-origin">(drag)</span><br><span class="sym-desc">추력이 넘어야 하는 힘. 638 N</span></td><td class="sym-unit-cell">N</td></tr>
+            <tr><td class="sym-cell">C<sub>d</sub></td><td><span class="sym-term">항력 계수</span> <span class="sym-origin">(drag coefficient)</span><br><span class="sym-desc">천음속 0.085 — 21편 1장의 단순 항력 추정과 같은 값</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>q</i></td><td><span class="sym-term">동압</span> <span class="sym-origin">(dynamic pressure)</span><br><span class="sym-desc">½ρV² = 0.7 p M². 천음속 기준 25 kPa</span></td><td class="sym-unit-cell">Pa (kPa)</td></tr>
+            <tr><td class="sym-cell"><i>p</i>, <i>M</i></td><td><span class="sym-term">정압 · 마하 수</span> <span class="sym-origin">(static pressure, Mach number)</span><br><span class="sym-desc">M 0.9에서 q 25 kPa를 주는 정압 44 kPa → 약 6.5 km 고도</span></td><td class="sym-unit-cell">kPa, 무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> C<sub>d</sub> 0.085는 덕트·날개를 모두 아우른 거친 값이다. 1단계처럼 <b>외장 덕트</b>를 달면 쓸림 항력이 더해져 C<sub>d</sub>가 오를 수 있다 — 그래서 1단계는 M 1.2 안팎까지만 보고, 그 위는 2단계의 <b>평판 램프 흡입구</b>로 간다.</p>
+        </section>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch03-photo4-sr71.jpg" width="1300" height="811" loading="lazy" decoding="async" alt="어두운 하늘을 배경으로 왼쪽으로 비행하는 검은색 SR-71A 정찰기. 긴 기수와 날개, 쌍발 엔진 나셀이 보인다.">
+          <figcaption>그림 3-6. <strong>SR-71A 블랙버드</strong>(1981, 캘리포니아 비얼 공군기지 부근). 코끝의 <strong>이동 스파이크 원뿔</strong>이 앞면 압축을 맡고, 엔진 나셀의 흡입구·노즐이 나머지를 맡는 통합의 선행 사례다. 마하 3.2의 추력 절반 이상이 원뿔·나셀에서 나온다는 이야기는 22편(「SR-71과 J58 완전 해부」)에서 다뤘다.<span class="credit">사진: SSgt. Bill Thompson, USAF, <a href="https://commons.wikimedia.org/wiki/File:SR-71A_in_flight_near_Beale_AFB_1981.JPEG" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h3 id="sec3-2">3-2. 2단계 — 납작한 이중델타 + 2D 사각 배면 흡입구</h3>
+        <p>2단계에서 비행체는 <strong>납작해진다</strong>. 동체를 위아래로 두껍지 않게 눌러 <strong>이중델타(Cranked-Arrow)</strong> 평면 형상으로 만들고, <strong>윗면(배면)에 2D 사각 흡입구</strong>를 얹는다. 두 가지 이유가 있다. 첫째, 윗면을 전압축 램프로 쓰면 <strong>밑면이 평평하게 남는다</strong> — 그 밑면이 곧 SERN 램프가 된다. 둘째, 2D 흡입구는 평판 램프 한 장과 직선 모서리로만 이루어져 <strong>CNC 절삭·판금 용접·부품 교체</strong>가 3D 곡면보다 훨씬 쉽다.</p>
+        <p>크기는 식 1-3이 정해 준다. 설계점 M 4.0 · 18 km · 0.5 kg/s에서 포착 면적은 <strong>34.8 cm²</strong> — 폭 <strong>80 mm</strong>, 립 높이 <strong>43.5 mm</strong>다. 램프각 θ를 8°로 잡으면 β = 20.47°이므로, 충격선이 립에 닿게 하는 램프 길이는 <strong>189 mm</strong>다(5절 식 5-1·그림 3-10). 이 세 숫자(80 × 43.5 × 189 mm)가 2단계 흡입구의 모든 치수다.</p>
+        <p>제작 난이도를 낮추는 대가는 <strong>탈설계 민감도</strong>다. M 3~5를 오가며 β가 25.61°에서 17.57°까지 변해, 고정 램프 하나로는 충격선이 립을 ±20 mm 벗어난다. 그래서 2단계는 <strong>가변 램프</strong>나 <strong>블리드(bleed)</strong>를 최소한으로 붙이고, 5절에서 그 어긋남을 숫자로 관리한다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch03-photo5-x43a-windtunnel.jpg" width="1300" height="1039" loading="lazy" decoding="async" alt="어두운 시험 구간 안에서 주황색으로 달아오른 X-43A 모델이 바람을 맞고 있는 모습. 뒤쪽으로 배기와 충격파가 보인다.">
+          <figcaption>그림 3-7. <strong>X-43A 모델, 마하 7 풍동 시험</strong>(NASA 랭글리 8-Foot High Temperature Tunnel). 실제 통합 형상에 가열 유동을 물려 충격파·열을 지상에서 먼저 본다 — 2단계 2D 흡입구도 21편 1장의 직접연결식·준자유류 시험으로 이 순서를 밟는다.<span class="credit">사진: Jeff Caplan / NASA Langley, <a href="https://commons.wikimedia.org/wiki/File:X-43A_model_at_Mach_7_in_wind_tunnel.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h3 id="sec3-3">3-3. 3단계 — 웨이브라이더 리프팅 바디 + SERN + 둔두 교체형 내열 캡</h3>
+        <p>3단계는 <strong>웨이브라이더(Waverider)</strong> 리프팅 바디다. 앞전(leading edge)을 따라 <strong>충격파가 붙어 타도록</strong>(shock attachment) 윗면을 3차원 곡면으로 깎아, 압축된 공기가 윗면 아래에 갇혀 양력을 만든다. 통상 마하 5~7에서 양항비 L/D 3~5를 기대하는 형상이다(초안 값). 동체 뒷면에는 <strong>SERN</strong>을 그대로 두고, 코끝은 뾰족한 점이 아니라 <strong>반경 5~15 mm의 둔두(blunt nose)</strong>로 만든다.</p>
+        <p>“왜 뾰족하지 않고 둔두인가?” — 뾰족한 코끝은 충격파를 약하게 만드는 대신 <strong>표면적이 작아 열이 갈 곳이 없다</strong>. 대류 열유속은 코끝 반경의 제곱근에 반비례한다(식 5-2). 반경을 키우면 열유속이 <strong>√R에 비례해 줄고</strong>, 대신 충격파 항력이 조금 는다. 그래서 코끝은 <strong>소모품</strong>으로 본다 — R 5~15 mm의 세라믹·탄소복합 캡을 몇 번 비행마다 갈아 끼우는 구조다.</p>
+        <p>열유속을 보면 놀라운 사실이 하나 나온다. 마하 10 · 60 km(R 10 mm)의 정체점 열유속은 <strong>1.01 MW/m²</strong>인데, 마하 6 · 30 km에서는 <strong>1.47 MW/m²</strong>로 더 높다. 공기 밀도가 60 km보다 60배 가까이 크기 때문이다(ρV³). <strong>가장 뜨거운 곳은 최고 속도가 아니라 상승 통로의 25~30 km</strong>다 — 21편 2장의 “고도가 오르면 ρV³가 줄어든다”는 말을 뒤집어 본 숫자다(그림 3-11).</p>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch03-photo6-htv2.jpg" width="800" height="882" loading="lazy" decoding="async" alt="위성에서 본 푸른 지구를 배경으로, 페어링을 벗긴 상단 로켓 위에 검은색 리프팅 바디 형상의 HTV-2가 실린 모습.">
+          <figcaption>그림 3-8. <strong>HTV-2</strong>(DARPA) — 페어링을 떼어 낸 뒤 상단 로켓 위에 올라간 모습. 둔두와 납작한 리프팅 바디가 열보호의 관건임을 보여 주는 참고 형상이다. 2010~2011년 두 차례 시험은 마하 20급까지 갔지만 활공 중 자세 제어를 잃고 끝났다 — “열·공력 통합은 결국 조종(제어)과 함께 봐야 한다”는 교훈을 남겼다.<span class="credit">사진: DARPA, <a href="https://commons.wikimedia.org/wiki/File:HTV-2_image_2.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+        <h2 id="sec4">4. 체크리스트 ① — 무게중심(CG) vs 공력중심(CP) 이동 관리</h2>
+        <p>비행체가 안정하려면 <strong>공력중심(CP, Center of Pressure)</strong>이 <strong>무게중심(CG, Center of Gravity)</strong>보다 뒤에 있어야 한다. 그 거리를 기준 길이로 나눈 것이 <strong>정적 안정 여유(Static Margin, SM)</strong>다(식 4-3). 문제는 두 점이 <strong>둘 다 움직인다</strong>는 것이다 — CG는 연료·추진제가 빠지며 움직이고, CP는 마하가 오르며 뒤로 간다.</p>
+        <p>먼저 CG다. 21편 1장 표 2-2의 소모 순서를 그대로 따라 5개 상태를 만들었다 — 이륙(35.0 kg), 천음속 돌파(펄스 1.53 kg 소진, 33.47 kg), 램/DMRJ 진입(펄스 3.40 kg 전부 소진, 31.60 kg), DMRJ 종료(등유 5.6 kg 소진, 26.00 kg), 건조(25.00 kg).</p>
+
+        <section class="formula-card" id="eq-4-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-1</span><h3 class="formula-card__title">무게중심 — 질량의 지렛대 합</h3></div>
+          <p class="formula-card__where">질량 중심(center of mass) 정의 · 코끝에서 잰 거리 x</p>
+          <p class="formula-card__why">부품마다 질량 mᵢ와 위치 xᵢ가 있을 때, 무게중심은 질량으로 가중한 평균 위치다. 지렛대를 받치면 평형이 되는 점이라고 생각하면 된다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body"><i>x</i><sub>CG</sub> = Σ <i>m</i><sub>i</sub> <i>x</i><sub>i</sub> / Σ <i>m</i><sub>i</sub></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (이륙)</span><span class="eq-body"><i>x</i><sub>CG</sub> = (25.0×1.25 + 6.6×1.20 + 3.4×1.20) / 35.0</span></div>
+<div class="eq-line"><span class="eq-label">= 계산</span><span class="eq-body">= 43.25 / 35.0 = <strong>1.2357 m</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (건조)</span><span class="eq-body"><i>x</i><sub>CG</sub> = 25.0×1.25 / 25.0 = <strong>1.2500 m</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>x</i><sub>CG</sub></td><td><span class="sym-term">무게중심 위치</span> <span class="sym-origin">(center of gravity, longitudinal station)</span><br><span class="sym-desc">코끝에서 잰 거리. 기준 기체 전장 2.40 m의 51.5 % 지점</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell"><i>m</i><sub>i</sub></td><td><span class="sym-term">부품 i의 질량</span> <span class="sym-origin">(component mass)</span><br><span class="sym-desc">건조 25.0 · 등유 6.6 · 펄스 3.4 kg</span></td><td class="sym-unit-cell">kg</td></tr>
+            <tr><td class="sym-cell"><i>x</i><sub>i</sub></td><td><span class="sym-term">부품 i의 위치</span> <span class="sym-origin">(component station)</span><br><span class="sym-desc">건조 1.25 m · 두 탱크 1.20 m (코끝 기준)</span></td><td class="sym-unit-cell">m</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 기준 배치는 <b>두 탱크를 모두 건조 CG(1.25 m)의 5 cm 앞인 1.20 m</b>에 둔 것이다. 건조 CG과 탱크가 얼마나 떨어져 있느냐가 다음 식의 이동량을 거의 결정한다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-4-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-2</span><h3 class="formula-card__title">연료 소모에 따른 CG 이동 — 탱크가 CG에서 멀수록 많이 움직인다</h3></div>
+          <p class="formula-card__why">연료 질량 m<sub>f</sub>가 위치 x<sub>tank</sub>에서 빠지면, 무게중심은 건조 CG(x<sub>dry</sub>) 쪽으로 이동한다. 그 크기는 ‘연료가 전체 질량에서 차지하는 몫 × 두 위치의 거리’다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">Δ<i>x</i><sub>CG</sub> = (<i>m</i><sub>f</sub> / <i>m</i><sub>0</sub>) · (<i>x</i><sub>dry</sub> − <i>x</i><sub>tank</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (기준 배치)</span><span class="eq-body">Δ<i>x</i><sub>CG</sub> = (10.0 / 35.0) × (1.25 − 1.20) = 0.2857 × 0.05</span></div>
+<div class="eq-line"><span class="eq-label">= 계산</span><span class="eq-body">= 0.0143 m = <strong>14.3 mm</strong> (0.60 % L)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (앞쪽 배치)</span><span class="eq-body">탱크를 1.05 m로 옮기면: (10/35) × (1.25 − 1.05) = 0.0571 m</span></div>
+<div class="eq-line"><span class="eq-label">= 계산</span><span class="eq-body">= <strong>52.3 mm</strong> (2.18 % L) — 3.7배</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">Δ<i>x</i><sub>CG</sub></td><td><span class="sym-term">무게중심 이동량</span> <span class="sym-origin">(CG travel)</span><br><span class="sym-desc">이륙 CG에서 건조 CG까지. 기준 배치 14.3 mm</span></td><td class="sym-unit-cell">m (mm)</td></tr>
+            <tr><td class="sym-cell"><i>m</i><sub>f</sub>, <i>m</i><sub>0</sub></td><td><span class="sym-term">연료(+추진제) 총질량 · 이륙 질량</span> <span class="sym-origin">(fuel mass, takeoff mass)</span><br><span class="sym-desc">등유 6.6 + 펄스 3.4 = 10.0 kg, 35.0 kg</span></td><td class="sym-unit-cell">kg</td></tr>
+            <tr><td class="sym-cell"><i>x</i><sub>dry</sub>, <i>x</i><sub>tank</sub></td><td><span class="sym-term">건조 CG · 탱크 위치</span> <span class="sym-origin">(dry CG, tank station)</span><br><span class="sym-desc">1.25 m, 1.20 m(기준 배치) / 1.05 m(앞쪽 배치 비교)</span></td><td class="sym-unit-cell">m</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 이 식이 설계 지침을 그대로 준다 — <b>연료 탱크를 기체 중앙(건조 CG 근처)에 두라</b>. 질문에 대한 답이기도 하다: “연료(특히 로켓 보조 추진제) 빠질 때 CG가 앞뒤로 출렁이니 <b>연료 탱크를 기체 중앙 근처</b>에 두고, 필요하면 <b>큰 전익/후방 핀</b>으로 여유를 잡아라.”</p>
+        </section>
+
+        <p>이제 CP다. 이 장의 CP 값은 CFD·풍동 전의 <strong>1차 추정</strong>이다 — 아음속 M 0.3에서 1.38 m, 천음속 M 1.2에서 1.47 m, 초음속 M 4.0에서 1.56 m로 <strong>마하가 오를수록 뒤로 간다</strong>. 이 세 값으로 SM을 계산하면 표 4-1이다.</p>
+
+        <section class="formula-card" id="eq-4-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-3</span><h3 class="formula-card__title">정적 안정 여유(Static Margin) — 양수면 안정, 너무 크면 트림 항력</h3></div>
+          <p class="formula-card__where">정적 안정 여유 정의 · 기준 길이 L<sub>ref</sub> = 2.40 m</p>
+          <p class="formula-card__why">CP가 CG보다 뒤에 있으면 교란이 생겼을 때 기수가 되돌아오는 복원 모멘트가 생긴다(안정). 그 거리를 기준 길이로 나눈 백분율이 SM이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">SM [% L] = (<i>x</i><sub>CP</sub> − <i>x</i><sub>CG</sub>) / <i>L</i><sub>ref</sub> × 100</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (이륙, M 0.3)</span><span class="eq-body">(1.38 − 1.2357) / 2.40 × 100 = <strong>6.01 % L</strong> (0.144 m)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (건조, M 0.3)</span><span class="eq-body">(1.38 − 1.2500) / 2.40 × 100 = <strong>5.42 % L</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (이륙, M 4.0)</span><span class="eq-body">(1.56 − 1.2357) / 2.40 × 100 = <strong>13.51 % L</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">SM</td><td><span class="sym-term">정적 안정 여유</span> <span class="sym-origin">(static margin)</span><br><span class="sym-desc">양수 = 안정. 아음속 권장 3~8 % L, 초음속은 10~15 %까지 커진다</span></td><td class="sym-unit-cell">% L</td></tr>
+            <tr><td class="sym-cell"><i>x</i><sub>CP</sub></td><td><span class="sym-term">공력중심 위치</span> <span class="sym-origin">(center of pressure)</span><br><span class="sym-desc">합성 양력이 작용하는 점. 1차 추정: 1.38 / 1.47 / 1.56 m (M 0.3 / 1.2 / 4.0)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell"><i>L</i><sub>ref</sub></td><td><span class="sym-term">기준 길이</span> <span class="sym-origin">(reference length)</span><br><span class="sym-desc">이 장은 전장 2.40 m를 쓴다</span></td><td class="sym-unit-cell">m</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> SM이 너무 작으면(0에 가까우면) 불안정하고, 너무 크면(15 % 이상) 꼬리 날개가 큰 트림 힘을 내야 해 <b>트림 항력</b>이 는다. 초음속에서 CP가 뒤로 가는 것은 정상이지만, 그만큼 트림·조종면 권한을 확인해야 한다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 질량 상태별 무게중심과 정적 안정 여유 — 연료·추진제 소모 5단계</caption>
+            <thead><tr><th>상태</th><th>등유 [kg]</th><th>펄스 [kg]</th><th>총질량 [kg]</th><th>x<sub>CG</sub> [m]</th><th>SM M 0.3 [% L]</th><th>SM M 1.2 [% L]</th><th>SM M 4.0 [% L]</th><th>건조 대비 이동 [mm]</th></tr></thead>
+            <tbody>
+              <tr><th>이륙</th><td>6.6</td><td>3.4</td><td>35.00</td><td>1.2357</td><td><strong>6.01</strong></td><td>9.76</td><td>13.51</td><td>14.3</td></tr>
+              <tr><th>천음속 돌파</th><td>6.6</td><td>1.87</td><td>33.47</td><td>1.2373</td><td>5.94</td><td>9.69</td><td>13.44</td><td>12.7</td></tr>
+              <tr><th>램/DMRJ 진입</th><td>6.6</td><td>0.0</td><td>31.60</td><td>1.2396</td><td>5.85</td><td>9.60</td><td>13.35</td><td>10.4</td></tr>
+              <tr><th>DMRJ 종료</th><td>1.0</td><td>0.0</td><td>26.00</td><td>1.2481</td><td>5.50</td><td>9.25</td><td>13.00</td><td>1.9</td></tr>
+              <tr><th>건조</th><td>0.0</td><td>0.0</td><td>25.00</td><td>1.2500</td><td><strong>5.42</strong></td><td>9.17</td><td>12.92</td><td>0.0</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. 배포 CSV(<code>vehicle_aero_integration.csv</code>)의 <code>state</code> 5행. CP는 아음속 1.38 m · 천음속 1.47 m · 초음속 1.56 m(1차 추정). <strong>아음속 5.42~6.01 % L</strong>은 권장대(3~8 %) 안에 있고, 초음속 12.92~13.51 %는 CP가 뒤로 간 몫이다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-2. 탱크 배치 민감도 — 기준 배치(중앙) vs 앞쪽 배치</caption>
+            <thead><tr><th>배치</th><th>건조 CG [m]</th><th>이륙 CG [m]</th><th>이동 Δx [mm]</th><th>Δx [% L]</th><th>SM 아음속 이륙 → 건조 [% L]</th></tr></thead>
+            <tbody>
+              <tr><th>기준 배치 (등유·펄스 1.20 m)</th><td>1.2500</td><td>1.2357</td><td><strong>14.3</strong></td><td><strong>0.60</strong></td><td>6.01 → 5.42</td></tr>
+              <tr><th>앞쪽 배치 (1.05 · 1.10 m)</th><td>1.2500</td><td>1.1977</td><td><strong>52.3</strong></td><td><strong>2.18</strong></td><td>7.60 → 5.42</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-2. 같은 연료를 앞쪽에 몰면 이륙 CG가 38 mm 앞으로 가서 이동량이 3.7배(52.3 mm)가 된다. 어느 쪽이든 SM은 양수로 안정하지만, <strong>기준 배치가 조종면 권한을 덜 쓴다</strong>.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch03-fig3-cg-sm.png" width="1600" height="1580" loading="lazy" decoding="async" alt="위 패널은 코끝 기준 1.14~1.66 m 구간의 무게중심과 세 마하의 공력중심 위치 지도. CG 이륙 1.2357 m, CG 건조 1.25 m, CP 아음속 1.38 m, 천음속 1.47 m, 초음속 1.56 m와 아음속·초음속 SM 화살표. 아래 패널은 연료 소진 5상태에 대한 세 마하의 SM 곡선(M 0.3: 6.01에서 5.42 %, M 1.2: 9.76에서 9.17 %, M 4.0: 13.51에서 12.92 %)과 아음속 권장대 3~8 % 음영.">
+          <figcaption>그림 3-9. <strong>CG·CP 이동 관리</strong> — (a) 질량은 x 1.20~1.25 m에 모여 있고 CG는 14.3 mm(0.60 % L)만 움직인다. 반면 (b) CP는 마하에 따라 1.38 → 1.56 m로 훨씬 크게 움직여, SM이 아음속 5.4~6.0 % L에서 초음속 12.9~13.5 % L로 커진다.</figcaption>
+        </figure>
+
+        <p>숫자로 정리하면 이렇다. <strong>연료·추진제 소모로 인한 CG 이동은 0.6 % L에 불과</strong>하고, <strong>마하에 의한 CP 이동(1.38 → 1.56 m, 7.5 % L)이 훨씬 크다</strong>. 그래서 “탱크를 중앙에 둔다”(CG 이동 억제)와 “꼬리 날개·조종면 권한을 확보한다”(CP 이동 대응)가 각각 다른 문제를 맡는다. 설계 지침은 네 줄로 줄일 수 있다 — ① 탱크는 건조 CG의 ±5 cm 안에 ② 펄스 추진제는 먼저 쓰고 등유는 나중에 쓰는 순서를 이륙 CG 계산에 반영 ③ 초음속 SM 13 %대는 조종면이 감당할 수 있는지 풍동·CFD로 확인 ④ SM 15 %를 넘으면 전익·후방 핀으로 여유를 옮긴다.</p>
+
+        <h2 id="sec5">5. 체크리스트 ② — 코끝 경사 충격파 → 흡입구 립(Cowl Lip) 체결 조건</h2>
+        <p>2단계 2D 배면 흡입구의 치수는 <strong>충격선이 립에 정확히 닿는</strong> 조건(shock-on-lip)에서 나온다. 코끝에서 시작한 경사 충격파가 립보다 위로 지나가면 공기가 흡입구 밖으로 새고(유출, spillage↑), 립보다 아래로 들어오면 흡입구 안에서 충격파가 다시 서서 압축·언스타트 위험이 커진다. 그 ‘딱 맞는’ 마하수를 <strong>설계 마하수</strong>라 부른다.</p>
+
+        <section class="formula-card" id="eq-5-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-1</span><h3 class="formula-card__title">shock-on-lip 기하 — 램프 길이 L<sub>r</sub>과 립 높이 h<sub>lip</sub></h3></div>
+          <p class="formula-card__where">2D 램프 기하 · 충격선이 립에 닿는 조건 · θ 8° · 설계 M 4.0 · 18 km</p>
+          <p class="formula-card__why">램프가 자유류 방향과 θ만큼 꺾여 있고, 그 앞끝(코끝)에서 β의 충격선이 나온다. 램프 끝(x = L<sub>r</sub>cosθ)에서 잰 수직 높이가 립 높이 h<sub>lip</sub>과 같아지는 길이가 램프 길이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">높이</span><span class="eq-body"><i>h</i><sub>lip</sub> = <i>L</i><sub>r</sub> (cos θ · tan β − sin θ)</span></div>
+            <div class="eq-line"><span class="eq-label">램프 길이</span><span class="eq-body"><i>L</i><sub>r</sub> = <i>h</i><sub>lip</sub> / (cos θ · tan β − sin θ)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 4.0 · θ 8°)</span><span class="eq-body">β 20.47° → cosθ·tanβ − sinθ = 0.9903×0.3733 − 0.1392</span></div>
+<div class="eq-line"><span class="eq-label">= 계산</span><span class="eq-body">= 0.2305</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body"><i>L</i><sub>r</sub> = 43.5 mm / 0.2305 = <strong>189 mm</strong> (수평 187.2 mm)</span></div>
+            <div class="eq-line"><span class="eq-label">설계점</span><span class="eq-body"><i>A</i><sub>c</sub> 34.8 cm² → 폭 80 mm × 높이 <strong>43.5 mm</strong> → <i>L</i><sub>r</sub> <strong>189 mm</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>L</i><sub>r</sub></td><td><span class="sym-term">램프 길이</span> <span class="sym-origin">(ramp length)</span><br><span class="sym-desc">코끝에서 램프 끝까지의 경사면 길이. 189 mm</span></td><td class="sym-unit-cell">mm</td></tr>
+            <tr><td class="sym-cell"><i>h</i><sub>lip</sub></td><td><span class="sym-term">립 높이</span> <span class="sym-origin">(cowl lip height)</span><br><span class="sym-desc">램프면에서 립까지의 수직 거리. 폭 80 mm일 때 43.5 mm</span></td><td class="sym-unit-cell">mm</td></tr>
+            <tr><td class="sym-cell">θ, β</td><td><span class="sym-term">램프 꺾임각 · 경사 충격파 각</span> <span class="sym-origin">(deflection angle, shock angle)</span><br><span class="sym-desc">θ 8° · M 4.0에서 β 20.47° (식 1-1)</span></td><td class="sym-unit-cell">° (deg)</td></tr>
+            <tr><td class="sym-cell"><i>h</i><sub>shock</sub></td><td><span class="sym-term">같은 램프에서 실제 충격선 높이</span> <span class="sym-origin">(shock height at lip station)</span><br><span class="sym-desc">L<sub>r</sub>(cosθ·tanβ − sinθ). β가 바뀌면 달라진다</span></td><td class="sym-unit-cell">mm</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 폭 80 mm는 제작·센서 설치를 고려한 초안값이다. 폭을 40 mm로 줄이면 h<sub>lip</sub>는 87 mm로 두 배가 되고 L<sub>r</sub>도 378 mm로 길어진다 — <b>폭이 좁을수록 시험부가 길쭉해진다</b>. 2D 흡입구의 ‘가로세로비’가 기체 길이를 정한다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. θ 8° 전압축 램프의 경사 충격파 — M 2~10 (식 1-1 · 1-2)</caption>
+            <thead><tr><th>M₁</th><th>β [°]</th><th>M<sub>n1</sub></th><th>p₂/p₁</th><th>T₂/T₁</th><th>M₂</th><th>p<sub>t2</sub>/p<sub>t1</sub></th></tr></thead>
+            <tbody>
+              <tr><td>2.0</td><td>37.21</td><td>1.209</td><td>1.540</td><td>1.134</td><td>1.71</td><td>0.9919</td></tr>
+              <tr><td>3.0</td><td>25.61</td><td>1.297</td><td>1.795</td><td>1.189</td><td>2.60</td><td>0.9799</td></tr>
+              <tr><td><strong>4.0</strong></td><td><strong>20.47</strong></td><td><strong>1.399</strong></td><td><strong>2.117</strong></td><td><strong>1.254</strong></td><td><strong>3.43</strong></td><td><strong>0.9584</strong></td></tr>
+              <tr><td>5.0</td><td>17.57</td><td>1.509</td><td>2.491</td><td>1.326</td><td>4.20</td><td>0.9268</td></tr>
+              <tr><td>6.0</td><td>15.73</td><td>1.626</td><td>2.918</td><td>1.406</td><td>4.92</td><td>0.8853</td></tr>
+              <tr><td>8.0</td><td>13.56</td><td>1.876</td><td>3.937</td><td>1.589</td><td>6.20</td><td>0.7786</td></tr>
+              <tr><td>10.0</td><td>12.37</td><td>2.142</td><td>5.185</td><td>1.806</td><td>7.29</td><td>0.6548</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1. 배포 CSV의 <code>shock</code> 7행. M 4.0에서 8° 램프는 정압을 2.12배로 올리며 전압의 95.8 %를 지켜 준다. M 10에서는 정압이 5.19배로 오르지만 전압 회복은 65.5 %로 떨어진다 — 램프를 여러 단으로 나눠야 하는 이유다.</figcaption>
+        </figure>
+
+        <p>이제 탈설계를 보자. 같은 램프(L<sub>r</sub> 189 mm)를 두고 마하만 바꾸면 표 5-2가 된다. M 3.0에서는 β가 25.61°로 커져 충격선이 립보다 <strong>+19.8 mm 위로</strong> 지나가고(유출 증가), M 5.0에서는 17.57°로 작아져 <strong>−10.6 mm 아래로</strong> 들어온다(흡입구 안 추가 압축·언스타트 주의).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-2. 탈설계 충격선 어긋남 — 같은 램프(L<sub>r</sub> 189 mm · h<sub>lip</sub> 43.5 mm)에서 마하만 바꿈</caption>
+            <thead><tr><th>M</th><th>β [°]</th><th>충격선 높이 h<sub>shock</sub> [mm]</th><th>어긋남 h<sub>shock</sub> − h<sub>lip</sub> [mm]</th><th>판정</th><th>ρ∞V∞ / 설계값</th></tr></thead>
+            <tbody>
+              <tr><td>3.0</td><td>25.61</td><td>63.4</td><td><strong>+19.8</strong></td><td>립 위 — 유출(spillage)↑</td><td>0.750</td></tr>
+              <tr><td>3.5</td><td>22.63</td><td>51.7</td><td>+8.1</td><td>립 위 — 약한 유출</td><td>0.875</td></tr>
+              <tr><td><strong>4.0</strong></td><td><strong>20.47</strong></td><td><strong>43.5</strong></td><td><strong>0.0</strong></td><td><strong>shock-on-lip (설계)</strong></td><td><strong>1.000</strong></td></tr>
+              <tr><td>4.5</td><td>18.84</td><td>37.5</td><td>−6.0</td><td>립 아래 — 추가 압축</td><td>1.125</td></tr>
+              <tr><td>5.0</td><td>17.57</td><td>32.9</td><td><strong>−10.6</strong></td><td>립 아래 — 언스타트 주의</td><td>1.250</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-2. 배포 CSV의 <code>lip_geo</code> 5행(18 km). ρ∞V∞/설계값은 같은 포착 면적에 흘러드는 유량 배수 — M 3.0에서는 25 % 적고 M 5.0에서는 25 % 많다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch03-fig4-shock-lip.png" width="1600" height="840" loading="lazy" decoding="async" alt="2D 램프와 세 마하의 충격선 비교 도해. 코끝에서 θ 8도 램프가 내려가고, 설계 M 4.0의 빨간 실선 충격선이 립에 정확히 닿는다. M 5.0의 파란 점선은 립 아래 −10.6 mm, M 3.0의 노란 점선은 립 위 +19.8 mm를 지난다. 램프 길이 189 mm와 립 높이 43.5 mm 치수선, 상단에 θ-β-M 식과 세 경우 설명 상자.">
+          <figcaption>그림 3-10. <strong>충격선 → 립 체결(shock-on-lip)</strong> — 설계점 M 4.0·18 km에서 β 20.47°·람프 189 mm·립 높이 43.5 mm. M 3.0(β 25.61°)은 립 위 +19.8 mm로 유출이 늘고, M 5.0(β 17.57°)은 립 아래 −10.6 mm로 들어온다. 그래서 M 3~5 구간은 가변 램프·블리드로 보정한다(23편 4·5장).</figcaption>
+        </figure>
+
+        <p>립은 <strong>또 하나의 정체점</strong>이다. 흡입구 폭 80 mm를 감싸는 카울 앞끝은 반경 몇 mm의 뭉툭한 모서리이고, 그 정점에서 공기가 멈추며 열이 몰린다. 코끝의 둔두와 똑같은 <strong>Sutton–Graves 식</strong>(식 5-2)으로 정체점 대류 열유속을 계산한다.</p>
+
+        <section class="formula-card" id="eq-5-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-2</span><h3 class="formula-card__title">정체점 열유속 — Sutton–Graves 식과 복사 평형 온도(둔두·립)</h3></div>
+          <p class="formula-card__where">냉벽(cold wall) 1차 추정 · K = 1.83×10⁻⁴ (SI) · ε = 0.85 · σ = 5.670×10⁻⁸ W/(m²·K⁴)</p>
+          <p class="formula-card__why">정체점(코끝·립)으로 들어오는 대류 열은 밀도의 제곱근에 비례하고 속도의 세제곱에 비례하며, 반경의 제곱근에 반비례한다. 그 열을 복사로만 내보낸다고 보고 평형 온도를 구한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">열유속</span><span class="eq-body"><i>q</i><sub>s</sub> = <i>K</i> √(<i>ρ</i><sub>∞</sub> / <i>R</i><sub>n</sub>) · <i>V</i><sub>∞</sub>³</span></div>
+            <div class="eq-line"><span class="eq-label">복사 평형</span><span class="eq-body"><i>T</i><sub>rad</sub> = (<i>q</i><sub>s</sub> / (ε σ))<sup>1/4</sup></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 10 · 60 km, R 10 mm)</span><span class="eq-body"><i>q</i><sub>s</sub> = 1.83×10⁻⁴ × √(3.10×10⁻⁴/0.010) × 3,151³ = <strong>1.01 MW/m²</strong></span></div>
+<div class="eq-line"><span class="eq-label">→ 복사 평형</span><span class="eq-body"><i>T</i><sub>rad</sub> = <strong>2,138 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 6 · 30 km, R 10 mm)</span><span class="eq-body"><i>q</i><sub>s</sub> = <strong>1.47 MW/m²</strong> → <i>T</i><sub>rad</sub> <strong>2,351 K</strong>  (최대)</span></div>
+            <div class="eq-line"><span class="eq-label">립 (M 4 · 18 km, R 5 mm)</span><span class="eq-body"><i>q</i><sub>s</sub> = <strong>1.48 MW/m²</strong> → <i>T</i><sub>rad</sub> <strong>2,356 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">전온도 (참고)</span><span class="eq-body"><i>T</i><sub>0</sub> = <i>T</i><sub>∞</sub>(1 + 0.2<i>M</i>²)</span></div>
+<div class="eq-line"><span class="eq-label">대입</span><span class="eq-body">18 km M 4: 910 K · 30 km M 6: 1,857 K · 60 km M 10: 5,187 K</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>q</i><sub>s</sub></td><td><span class="sym-term">정체점 대류 열유속</span> <span class="sym-origin">(stagnation-point convective heat flux)</span><br><span class="sym-desc">코끝·립 정점에 들어오는 열. 1.0~3.3 MW/m²</span></td><td class="sym-unit-cell">W/m² (MW/m²)</td></tr>
+            <tr><td class="sym-cell"><i>K</i></td><td><span class="sym-term">Sutton–Graves 상수</span> <span class="sym-origin">(Sutton–Graves constant, Earth air)</span><br><span class="sym-desc">1.83×10⁻⁴ kg<sup>0.5</sup>/m (1965년 이래 쓰는 지구 공기 상수)</span></td><td class="sym-unit-cell">kg<sup>0.5</sup>/m</td></tr>
+            <tr><td class="sym-cell"><i>R</i><sub>n</sub></td><td><span class="sym-term">정체점 반경(둔두·립 반경)</span> <span class="sym-origin">(nose / lip radius)</span><br><span class="sym-desc">코끝 5~15 mm, 립 2~15 mm</span></td><td class="sym-unit-cell">m (mm)</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i><sub>∞</sub>, <i>V</i><sub>∞</sub></td><td><span class="sym-term">자유류 밀도 · 속도</span> <span class="sym-origin">(freestream density, velocity)</span><br><span class="sym-desc">USSA1976: 18 km 0.1216 kg/m³ · 30 km 0.01841 · 60 km 3.10×10⁻⁴</span></td><td class="sym-unit-cell">kg/m³, m/s</td></tr>
+            <tr><td class="sym-cell"><i>ε</i>, σ</td><td><span class="sym-term">표면 방사율 · 스테판–볼츠만 상수</span> <span class="sym-origin">(emissivity, Stefan–Boltzmann constant)</span><br><span class="sym-desc">ε 0.85(세라믹·C/C 대표값), σ 5.670×10⁻⁸</span></td><td class="sym-unit-cell">무차원, W/(m²·K⁴)</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>rad</sub>, <i>T</i><sub>0</sub></td><td><span class="sym-term">복사 평형 온도 · 전온도</span> <span class="sym-origin">(radiative equilibrium temperature, total temperature)</span><br><span class="sym-desc">T_rad는 복사로 열을 다 내보낼 때의 표면 온도, T0는 흐름을 멈췄을 때의 공기 온도</span></td><td class="sym-unit-cell">K</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> T<sub>0</sub> 5,187 K(60 km M 10)는 공기가 실제로 해리·이온화하며 열을 먹기 때문에 표면 온도가 아니라 ‘가능한 최고 상한’이다. 표면은 복사 냉각으로 2,000~2,400 K에 머문다 — 그래서 <b>둔두 교체형 캡</b>이 성립한다. 반대로 18 km M 4의 <b>T<sub>0</sub>는 910 K뿐인데도 립은 2,356 K</b>까지 뜨겁다 — 밀도가 커서 열유속이 크기 때문이다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-3. 립 · 코끝 정체점 열유속 q [MW/m²] — 고도·마하·반경별 (괄호는 복사 평형 온도 T<sub>rad</sub> [K])</caption>
+            <thead><tr><th>조건 (M · 고도)</th><th>ρ<sub>∞</sub> [kg/m³]</th><th>V<sub>∞</sub> [m/s]</th><th>T<sub>0</sub> [K]</th><th>R 2 mm</th><th>R 5 mm</th><th>R 10 mm</th><th>R 15 mm</th></tr></thead>
+            <tbody>
+              <tr><th>M 4.0 · 18 km</th><td>0.1216</td><td>1,180.4</td><td>910</td><td>2.35 (2,642)</td><td><strong>1.48 (2,356)</strong></td><td>1.05 (2,160)</td><td>0.86 (2,053)</td></tr>
+              <tr><th>M 5.0 · 25 km</th><td>0.04008</td><td>1,492.1</td><td>1,329</td><td>2.72 (2,741)</td><td>1.72 (2,444)</td><td>1.22 (2,242)</td><td>0.99 (2,131)</td></tr>
+              <tr><th>M 6.0 · 30 km</th><td>0.01841</td><td>1,810.2</td><td>1,857</td><td><strong>3.29 (2,875)</strong></td><td>2.08 (2,564)</td><td><strong>1.47 (2,351)</strong></td><td>1.20 (2,235)</td></tr>
+              <tr><th>M 10 · 60 km</th><td>3.10×10⁻⁴</td><td>3,151</td><td>5,187</td><td>2.25 (2,615)</td><td>1.43 (2,332)</td><td>1.01 (2,138)</td><td>0.82 (2,032)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-3. 배포 CSV의 <code>lip_heat</code> 16행. 굵은 값은 설계 판단에 쓰는 대표점. 가장 뜨거운 곳은 <strong>M 6.0 · 30 km</strong>이며, 60 km M 10보다 열유속이 45 % 높다(R 10 mm 기준 1.47 vs 1.01 MW/m²).</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch03-fig5-lip-heatflux.png" width="1600" height="1120" loading="lazy" decoding="async" alt="립 반경 1.5~20 mm에 대한 정체점 열유속 곡선 네 개(마하 4·18 km, 5·25 km, 6·30 km, 10·60 km). 열유속은 반경의 제곱근에 반비례해 감소하며, 마하 6·30 km 곡선이 가장 위에 있고 마하 10·60 km 곡선이 가장 아래에 가깝다. 5, 10, 15 mm 수직 기준선과 값 표시점, Sutton-Graves 식과 복사 평형 온도 주석.">
+          <figcaption>그림 3-11. <strong>립·코끝 열유속</strong> — 가장 뜨거운 곳은 60 km 마하 10이 아니라 25~30 km 마하 5~6이다. 반경을 2 → 10 mm로 키우면 열유속은 √(5)≈2.24배 줄어든다(3.29 → 1.47 MW/m²). 반대로 립을 2 mm로 뾰족하게 만들면 18 km 마하 4에서도 2.35 MW/m² — 코끝보다 뜨겁다.</figcaption>
+        </figure>
+
+        <p>정리하면 <strong>설계 마하수는 M 4.0</strong>에 맞춘다 — 램 전환이 끝나고 DMRJ로 넘어가는 구간이 겹치는 곳이기 때문이다. M 3~5에서 생기는 ±20 mm의 어긋남은 <strong>가변 램프(각도 조절)</strong>와 <strong>블리드·바이패스</strong>(23편 4·5장)로 흡수한다. 립과 코끝은 <strong>R 5~15 mm</strong>로 두고, R 5 mm에서 1.5~2.1 MW/m²·2,350~2,560 K을 견디는 세라믹·탄소복합 재료를 쓴다. 립을 얇게 하는 것(공력 이득)과 두껍게 하는 것(열 이득) 사이의 줄다리기가 3단계 형상의 핵심이다.</p>
+
+        <h2 id="sec6">6. 체크리스트 ③ — 회수 방식: 착륙 기어 vs 낙하산/에어백 vs 스키드</h2>
+        <p>재활용 추진기관의 가치는 <strong>‘다시 날 수 있느냐’</strong>로 증명된다. 그 마지막 단계가 회수(recovery)다. 35 kg 기체에서 회수 장치의 질량 페널티는 <strong>질량 예산의 2~11 %</strong>(0.8~4.0 kg)로 작지 않다. 순위는 이렇다: 접이식 착륙 기어 4.0 kg(11.4 %) &gt; 고정식 기어 2.0 kg(5.7 %) &gt; 낙하산+에어백 1.6 kg(4.6 %) &gt; 스키드 0.8 kg(2.3 %).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 회수 방식 4후보 비교 — 질량 페널티 · 접지 속도 · 턴어라운드</caption>
+            <thead><tr><th>방식</th><th>질량 [kg]</th><th>35 kg 중 [%]</th><th>접지·접근 속도 [m/s]</th><th>턴어라운드 [min]</th><th>특징 · 소모품</th></tr></thead>
+            <tbody>
+              <tr><th>착륙 기어 (고정 3점)</th><td>2.0</td><td>5.7</td><td>30</td><td>30</td><td>활주로 착륙 · 타이어·브레이크 마모, 정비 가장 빠름</td></tr>
+              <tr><th>착륙 기어 (접이식)</th><td><strong>4.0</strong></td><td><strong>11.4</strong></td><td>30</td><td>35</td><td>기어 베이·액추에이터 추가 — 35 kg급에는 과중</td></tr>
+              <tr><th>낙하산 + 에어백</th><td>1.6</td><td>4.6</td><td><strong>8</strong></td><td>90</td><td>활주로 없이 회수 · 포장·재충전, 바람·물 영향</td></tr>
+              <tr><th>스키드 + 낙하산 감속</th><td><strong>0.8</strong></td><td><strong>2.3</strong></td><td>25</td><td>45</td><td>마멸 스트립 교체 · 활주로 필요, 불꽃·마찰</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-1. 배포 CSV의 <code>recovery</code> 4행. 질량은 문헌 대표값의 1차 추정(초안). ‘접이식 기어’는 이 규모에서 기어 자체보다 <strong>기어 베이·구동·록</strong>이 더 무겁다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-6-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-1</span><h3 class="formula-card__title">낙하산 크기 — 8 m/s로 내려오려면 5.84 m²(지름 2.73 m)</h3></div>
+          <p class="formula-card__where">종단 하강 속도 · 해수면 ρ 1.225 kg/m³ · C<sub>D</sub> 1.5 (낙하산 대표값)</p>
+          <p class="formula-card__why">낙하산이 받는 항력이 무게와 같아지면 등속 하강이 된다. 그 속도가 원하는 속도가 되도록 면적을 정한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">항력</span><span class="eq-body"><i>D</i> = ½ <i>ρ</i> <i>C</i><sub>D</sub> <i>A</i> <i>V</i><sub>d</sub>² = <i>W</i></span></div>
+            <div class="eq-line"><span class="eq-label">면적</span><span class="eq-body"><i>A</i> = 2<i>W</i> / (<i>ρ</i> <i>C</i><sub>D</sub> <i>V</i><sub>d</sub>²)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (V<sub>d</sub> 8 m/s)</span><span class="eq-body"><i>A</i> = 2×343.2 / (1.225×1.5×64) = 686.5 / 117.6 = <strong>5.84 m²</strong></span></div>
+<div class="eq-line"><span class="eq-label">→ 지름</span><span class="eq-body">지름 <strong>2.73 m</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (V<sub>d</sub> 10 m/s)</span><span class="eq-body"><i>A</i> = <strong>3.74 m²</strong> → 지름 <strong>2.18 m</strong>  (대신 접지 충격 1.86배)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>A</i></td><td><span class="sym-term">낙하산 면적</span> <span class="sym-origin">(parachute canopy area)</span><br><span class="sym-desc">투영 면적. 8 m/s에서 5.84 m²</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell"><i>C</i><sub>D</sub></td><td><span class="sym-term">항력 계수</span> <span class="sym-origin">(drag coefficient)</span><br><span class="sym-desc">낙하산 1.5 (보통 1.2~1.7)</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>V</i><sub>d</sub></td><td><span class="sym-term">하강 속도</span> <span class="sym-origin">(descent velocity)</span><br><span class="sym-desc">설계 8 m/s (10 m/s 대안)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>W</i></td><td><span class="sym-term">무게</span> <span class="sym-origin">(weight)</span><br><span class="sym-desc">35 × 9.80665 = 343.2 N</span></td><td class="sym-unit-cell">N</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 지름 2.73 m 낙하산은 35 kg 기체에 크지 않다. 문제는 ‘접지 순간’이다 — 8 m/s로 내려와도 수직 속도를 <b>0으로 만드는 일</b>이 에어백·스키드·기어의 몫이다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-6-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-2</span><h3 class="formula-card__title">접지 운동에너지 — 8 vs 30 m/s는 14배, 에어백은 10.9 g</h3></div>
+          <p class="formula-card__where">운동에너지 · 에어백 스트로크 s 0.30 m · 평균 감속도 n = F/W</p>
+          <p class="formula-card__why">접지 속도가 두 배가 되면 에너지는 네 배가 된다. 같은 스트로크로 그 에너지를 흡수하려면 힘(따라서 g)도 그만큼 커진다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">운동에너지</span><span class="eq-body"><i>E</i> = ½ <i>m</i> <i>V</i>²</span></div>
+            <div class="eq-line"><span class="eq-label">에어백 힘·g</span><span class="eq-body"><i>F</i> = <i>E</i> / <i>s</i>,   <i>n</i> = <i>F</i> / <i>W</i></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (V 8 m/s)</span><span class="eq-body"><i>E</i> = ½×35×64 = <strong>1.12 kJ</strong></span></div>
+<div class="eq-line"><span class="eq-label">→ 에어백</span><span class="eq-body">F = 1,120/0.30 = <strong>3.73 kN</strong> → n = 3,730/343.2 = <strong>10.9 g</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (25 m/s)</span><span class="eq-body"><i>E</i> = <strong>10.94 kJ</strong> (스키드 접지)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (30 m/s)</span><span class="eq-body"><i>E</i> = <strong>15.75 kJ</strong> (고정 기어 접지) — 낙하산의 <strong>14.1배</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (39.5 m/s)</span><span class="eq-body"><i>E</i> = <strong>27.24 kJ</strong> (실속 속도, 식 3-1)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>E</i></td><td><span class="sym-term">접지 운동에너지</span> <span class="sym-origin">(touchdown kinetic energy)</span><br><span class="sym-desc">½mV². 8 m/s에서 1.12 kJ, 30 m/s에서 15.75 kJ</span></td><td class="sym-unit-cell">J (kJ)</td></tr>
+            <tr><td class="sym-cell"><i>s</i></td><td><span class="sym-term">에어백 스트로크(눌리는 거리)</span> <span class="sym-origin">(airbag stroke)</span><br><span class="sym-desc">0.30 m 가정</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell"><i>F</i>, <i>n</i></td><td><span class="sym-term">평균 감속 힘 · 하중 배수</span> <span class="sym-origin">(average deceleration force, load factor)</span><br><span class="sym-desc">3.73 kN, 10.9 g — 구조가 견뎌야 할 수준</span></td><td class="sym-unit-cell">N (kN), g</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 10.9 g는 구조·전자장비에 부담스럽다. 스트로크를 0.45 m로 늘리거나 에어백 2개(4점)로 나누면 7 g 안팎으로 내려간다. 반대로 <b>고정 기어 30 m/s</b>는 브레이크로 15.75 kJ을 흡수해야 한다 — 타이어·브레이크가 소모품이 된다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-2. 낙하산 · 에어백 계산 요약 (배포 CSV의 <code>recovery_calc</code>)</caption>
+            <thead><tr><th>항목</th><th>값</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>실속 속도 (해수면, C<sub>Lmax</sub> 1.2)</th><td><strong>39.5 m/s</strong></td><td>식 3-1 — 활주로 착륙이 어렵다</td></tr>
+              <tr><th>낙하산 면적 · 지름 (V<sub>d</sub> 8 m/s)</th><td><strong>5.84 m² · 2.73 m</strong></td><td>C<sub>D</sub> 1.5</td></tr>
+              <tr><th>낙하산 면적 · 지름 (V<sub>d</sub> 10 m/s)</th><td>3.74 m² · 2.18 m</td><td>접지 충격 1.86배</td></tr>
+              <tr><th>접지 운동에너지 8 / 25 / 30 / 39.5 m/s</th><td>1.12 / 10.94 / 15.75 / 27.24 kJ</td><td>30 m/s는 8 m/s의 14.1배</td></tr>
+              <tr><th>에어백 평균 힘 · 하중 (8 m/s, 0.30 m)</th><td>3.73 kN · <strong>10.9 g</strong></td><td>스트로크 0.45 m면 ~7 g</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-2. 계산은 모두 <code>vehicle_aero_integration.py</code>의 <code>recovery_calc</code> 11행 중 대표값.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch03-fig6-recovery.png" width="1600" height="980" loading="lazy" decoding="async" alt="왼쪽 패널은 회수 장치 질량 페널티 가로 막대 그래프(고정 기어 2.0 kg 5.7 %, 접이식 기어 4.0 kg 11.4 %, 낙하산+에어백 1.6 kg 4.6 %, 스키드 0.8 kg 2.3 %). 오른쪽 패널은 접지 운동에너지 막대 그래프(낙하산 8 m/s 1.1 kJ, 스키드 25 m/s 10.9, 기어 30 m/s 15.8, 실속 39.5 m/s 27.2)와 낙하산 5.84 제곱미터·에어백 10.9 g 주석.">
+          <figcaption>그림 3-12. <strong>회수 방식 비교</strong> — (a) 질량은 접이식 기어 4.0 kg(11.4 %)이 가장 무겁고 스키드 0.8 kg(2.3 %)이 가장 가볍다. (b) 접지 에너지는 8 m/s 낙하산 1.12 kJ에서 30 m/s 기어 15.75 kJ까지 <strong>14배</strong> 차이다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>회수 방식 권고(초안) — 단계별로 바꾼다</strong>
+          ① <strong>1단계 (지상 활주·활주로 반복 시험)</strong> → <strong>고정식 3점 기어 2.0 kg(5.7 %)</strong> 또는 <strong>스키드 0.8 kg(2.3 %)</strong>. 활주로가 있으면 정비가 가장 빠르다(30~45분). 접이식 기어 4.0 kg(11.4 %)는 35 kg급에서 과중이므로 쓰지 않는다.<br>
+          ② <strong>2단계 (공중 투하·해상/오지 회수)</strong> → <strong>낙하산 + 에어백 1.6 kg(4.6 %)</strong>, V<sub>d</sub> 8 m/s·면적 5.84 m²·에어백 스트로크 0.45 m로 7 g대. 포장·재충전에 90분이 걸리지만 활주로가 없어도 된다.<br>
+          ③ <strong>3단계 (M 5+ · 60 km · 재사용 목표형)</strong> → <strong>스키드 0.8 kg(2.3 %)</strong> + 낙하산 감속(25 m/s 접지). 질량을 열보호·연료에 넘기고, 마멸 스트립만 교체한다.<br>
+          결론: <strong>“처음부터 활주로 착륙 기어를 접어 넣으면 중량이 무너진다 — 낙하산/에어백 또는 스키드로 시작해 재활용 성공률을 먼저 올린다.”</strong>
+        </div>
+        <h2 id="sec7">7. Python 계산 &amp; 손계산 예제 2문항</h2>
+        <p>이 장의 표·그래프는 모두 <code>vehicle_aero_integration.py</code>에서 나왔다. 표준 라이브러리만 쓰므로 <code>python3 vehicle_aero_integration.py</code> 한 줄이면 CSV를 다시 만들고 요약표를 출력한다. 입력 변수는 <code>M0_KG</code>(35 kg), <code>L_REF</code>(2.40 m), <code>S_REF</code>(0.30 m²), <code>X_DRY</code>·<code>X_KERO</code>·<code>X_PULSE</code>, <code>THETA_DEG</code>(8°), <code>MDOT_AIR</code>(0.5 kg/s), <code>W_INLET</code>(80 mm), <code>LIP_R_MM</code> 등이다. 값을 바꾸면 9가지 <code>record_type</code>이 한꺼번에 다시 계산된다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-1. 배포 CSV(<code>vehicle_aero_integration.csv</code> · 53행)의 record_type 9종</caption>
+            <thead><tr><th>record_type</th><th>행 수</th><th>무엇을 계산하나</th><th>이 장의 표 · 그림</th></tr></thead>
+            <tbody>
+              <tr><td><code>ref</code></td><td>1</td><td>기준 기체 제원(질량·치수·날개 하중·실속·천음속 항력)</td><td>표 2-1</td></tr>
+              <tr><td><code>state</code></td><td>5</td><td>연료 소모 5상태의 CG, 세 마하의 SM</td><td>표 4-1 · 그림 3-9</td></tr>
+              <tr><td><code>tank_alt</code></td><td>1</td><td>탱크 앞쪽 배치(1.05 · 1.10 m) 비교</td><td>표 4-2</td></tr>
+              <tr><td><code>shock</code></td><td>7</td><td>θ 8° 램프의 β·p₂/p₁·T₂/T₁·M₂·전압 회복 (M 2~10)</td><td>표 5-1</td></tr>
+              <tr><td><code>lip_geo</code></td><td>5</td><td>포착 면적·립 높이·램프 길이·탈설계 어긋남 (M 3~5)</td><td>표 5-2 · 그림 3-10</td></tr>
+              <tr><td><code>lip_heat</code></td><td>16</td><td>Sutton–Graves 열유속·복사 평형 온도 (4조건 × 4반경)</td><td>표 5-3 · 그림 3-11</td></tr>
+              <tr><td><code>recovery</code></td><td>4</td><td>회수 4후보의 질량·비율·턴어라운드·접지 속도</td><td>표 6-1 · 그림 3-12</td></tr>
+              <tr><td><code>recovery_calc</code></td><td>11</td><td>실속 속도·낙하산 면적·접지 에너지·에어백 하중</td><td>표 6-2</td></tr>
+              <tr><td><code>sern</code></td><td>3</td><td>SERN NPR·M<sub>e</sub>·면적비·이상 C<sub>F</sub> (18·30·60 km)</td><td>식 1-4</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 7-1. CSV 열 이름은 예: <code>x_cg_m</code>, <code>sm_sub_pct</code>, <code>beta_deg</code>, <code>h_lip_mm</code>, <code>mismatch_mm</code>, <code>q_MWm2</code>, <code>T_rad_K</code>, <code>mass_pct</code>, <code>NPR</code>, <code>CF_gain_pct</code>.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>예제 1. 전압축 램프와 립 치수 — θ 8° · M 4.0 · 18 km</strong>
+          공기 유량 0.5 kg/s, 흡입구 폭 80 mm, 자유류는 18 km(T 216.65 K, p 7.565 kPa, ρ 0.1216 kg/m³), γ 1.4다. θ = 8° 2D 램프를 쓴다. (1) β를 구하라. (2) M<sub>n1</sub>·p₂/p₁·ρ₂/ρ₁·T₂/T₁·M₂·p<sub>t2</sub>/p<sub>t1</sub>를 구하라. (3) 포착 면적과 립 높이를 구하라. (4) shock-on-lip 램프 길이 L<sub>r</sub>을 구하라. (5) M 3.0에서 같은 램프의 충격선 높이와 어긋남을 구하라.
+        </div>
+        <p><strong>풀이.</strong> (1) θ-β-M에 M 4.0, θ 8°를 넣어 시험 계산하면: β = 20° → tanθ_우변 = 2cot20°×(16sin²20°−1)/(16(1.4+cos40°)+2) = 5.495×0.871/(29.2)=0.164 (목표 tan8°=0.1405보다 큼); β = 20.47° → 0.1405 ✔. 즉 <strong>β = 20.47°</strong>.<br>
+        (2) M<sub>n1</sub> = 4.0×sin20.47° = 4.0×0.3498 = <strong>1.399</strong>. p₂/p₁ = 1 + (2×1.4/2.4)(1.399²−1) = 1 + 1.1667×0.957 = <strong>2.117</strong>. ρ₂/ρ₁ = 2.4×1.399²/(0.4×1.399²+2) = 4.697/2.783 = <strong>1.688</strong>. T₂/T₁ = 2.117/1.688 = <strong>1.254</strong> (216.65 K → 271.7 K). M<sub>n2</sub>² = (1+0.2×1.957)/(1.4×1.957−0.2) = 1.391/2.540 = 0.548 → M<sub>n2</sub> = 0.740; M₂ = 0.740/sin(20.47°−8°) = 0.740/0.2159 = <strong>3.43</strong>. 전압 회복은 <strong>0.958</strong>.<br>
+        (3) a∞ = √(1.4×287.05×216.65) = 295.1 m/s → V∞ = 4×295.1 = 1,180.4 m/s. A<sub>c</sub> = 0.5/(0.1216×1,180.4) = 3.48×10⁻³ m² = <strong>34.8 cm²</strong>. h<sub>lip</sub> = 34.8 cm²/8.0 cm = <strong>43.5 mm</strong>.<br>
+        (4) cos8°·tan20.47° − sin8° = 0.9903×0.3733 − 0.1392 = 0.2305 → L<sub>r</sub> = 43.5/0.2305 = <strong>188.8 mm ≈ 189 mm</strong>.<br>
+        (5) M 3.0이면 β = 25.61° → h<sub>shock</sub> = 189×(0.9903×0.4793 − 0.1392) = 189×0.3355 = <strong>63.4 mm</strong> → 63.4 − 43.5 = <strong>+19.8 mm</strong> (립 위, 유출 증가).</p>
+
+        <div class="callout">
+          <strong>예제 2. 무게중심 이동 · 정적 안정 여유 · 립 열유속</strong>
+          기준 기체는 건조 25.0 kg(x 1.250 m), 등유 6.6 kg(x 1.200 m), CH₄/GOX 펄스 3.4 kg(x 1.200 m)다. CP는 M 0.3에서 1.38 m, M 4.0에서 1.56 m다. (1) 이륙 CG와 건조 CG의 차이를 구하라. (2) 이륙·건조의 아음속 SM과 이륙의 초음속(M 4.0) SM을 구하라. (3) 등유 탱크를 1.050 m, 펄스를 1.100 m로 옮기면 이동량과 이륙 아음속 SM은? (4) M 4.0·18 km·립 R 5 mm의 열유속 q와 복사 평형 온도 T<sub>rad</sub>를 구하라. (5) M 6.0·30 km·R 10 mm의 q가 M 10·60 km·R 10 mm보다 큰 이유를 비율로 확인하라.
+        </div>
+        <p><strong>풀이.</strong> (1) x<sub>CG</sub>(이륙) = (25×1.25 + 6.6×1.20 + 3.4×1.20)/35 = 43.25/35 = <strong>1.2357 m</strong>; 건조 = <strong>1.2500 m</strong>; 차이 = <strong>14.3 mm</strong> = 0.60 % L(2.40 m).<br>
+        (2) SM(이륙, M 0.3) = (1.38−1.2357)/2.40 = <strong>6.01 % L</strong>; SM(건조, M 0.3) = (1.38−1.2500)/2.40 = <strong>5.42 % L</strong>; SM(이륙, M 4.0) = (1.56−1.2357)/2.40 = <strong>13.51 % L</strong>.<br>
+        (3) x<sub>CG</sub> = (31.25 + 6.6×1.05 + 3.4×1.10)/35 = (31.25+6.93+3.74)/35 = 41.92/35 = <strong>1.1977 m</strong> → 이동 = 1.2500−1.1977 = <strong>52.3 mm</strong> = <strong>2.18 % L</strong>; SM(이륙, M 0.3) = (1.38−1.1977)/2.40 = <strong>7.60 % L</strong> (건조 5.42 %로 떨어진다).<br>
+        (4) q = 1.83×10⁻⁴ × √(0.1216/0.005) × 1,180.4³ = 1.83×10⁻⁴ × 4.932 × 1.644×10⁹ = <strong>1.48 MW/m²</strong>. T<sub>rad</sub> = (1.48×10⁶/(0.85×5.670×10⁻⁸))¹ᐟ⁴ = (3.07×10¹³)¹ᐟ⁴ = <strong>2,356 K</strong>.<br>
+        (5) q ∝ √ρ·V³/R⁰·⁵. √(ρ₃₀/ρ₆₀) = √(0.01841/3.10×10⁻⁴) = √59.4 = 7.71. (V₃₀/V₆₀)³ = (1,810.2/3,151)³ = 0.5745³ = 0.1896. 곱 = 7.71×0.1896 = 1.46 → 1.46×1.01 = 1.47 MW/m² ✔ (30 km가 45 % 더 뜨겁다).</p>
+
+        <h2 id="sec8">8. 초안이 남긴 열린 결정 — 4~5장·확정본에서 정할 것</h2>
+        <p>이 장은 초안이므로, 정하지 못한 것과 다음에 정할 기준을 분명히 남긴다.</p>
+        <div class="callout">
+          <strong>미결·추후 확정 항목 (열린 결정)</strong>
+          ① <strong>1단계 동체 지름·덕트 단면</strong> — 원통 Ø 0.24 m, 덕트 폭·높이(예: 120 × 70 mm)의 초안값을 RC 터보 실제 치수(250 N급)와 배관·배터리 적재를 넣어 확정.<br>
+          ② <strong>1단계 회수 방식</strong> — 고정식 3점 기어 2.0 kg(활주로 반복) vs 스키드 0.8 kg 중 시험장 사정으로 택일.<br>
+          ③ <strong>2단계 흡입구 폭·램프각</strong> — 폭 80 mm·θ 8° 초안. 폭을 줄이면 램프가 길어지고(40 mm → 378 mm), θ를 키우면 β가 커져 언스타트 여유가 준다.<br>
+          ④ <strong>가변 램프 vs 블리드</strong> — M 3~5 탈설계 ±20 mm를 각도 조절로 흡수할지, 블리드·바이패스로 흡수할지(23편 4·5장).<br>
+          ⑤ <strong>립·코끝 재료와 두께</strong> — R 5~15 mm 중 선택, 세라믹(Al₂O₃·SiC) vs C/C 복합, 교체형 캡의 체결 방식.<br>
+          ⑥ <strong>3단계 웨이브라이더 설계 마하수</strong> — M 5~7 중 어디에 충격파 부착선을 맞출지(양항비 L/D 3~5의 실현 마하).<br>
+          ⑦ <strong>CP 값의 확정</strong> — 1.38·1.47·1.56 m는 1차 추정이다. 2단계 풍동·CFD로 CP를 실측해 SM 5~14 % 대역을 다시 계산.<br>
+          ⑧ <strong>예산·자재</strong> — 1단계 기체 제작비(판금·CNC·전장·RC 터보 1기)와 2단계 평판 흡입구 가공 단가.
+        </div>
+
+        <h2 id="sec9">9. 다운로드 — 스크립트와 결과 CSV</h2>
+        <p>이 장의 표·그래프는 아래 두 파일에서 나왔다. 스크립트는 표준 라이브러리만 쓰고, 머리말 docstring에 가정·식·단위를 모두 적었다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">vehicle_aero_integration.py — 챌린지 비행체 형상·공력 통합 설계 1차 계산기</span>
+            <span class="dl-card__d">기준 기체 제원, 무게중심·정적 안정 여유(식 4-1~4-3), θ-β-M 경사 충격파(식 1-1·1-2), 포착 면적(식 1-3), shock-on-lip 기하(식 5-1), Sutton–Graves 열유속(식 5-2), 회수 방식·낙하산·에어백(식 6-1·6-2), SERN 면적비·추력 계수(식 1-4)와 실속 속도·천음속 항력(식 3-1·3-2)을 계산한다. USSA1976 표준대기 내장.</span>
+            <span class="dl-card__meta">vehicle_aero_integration.py · 20,926 B<br>sha256 ca17dff7…60029</span>
+            <a class="dl-btn" href="assets/downloads/vehicle_aero_integration.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 53행 × 71열</span>
+            <span class="dl-card__t">vehicle_aero_integration.csv — record_type 9종</span>
+            <span class="dl-card__d">record_type으로 구분한다: ref(1) · state(5) · tank_alt(1) · shock(7) · lip_geo(5) · lip_heat(16) · recovery(4) · recovery_calc(11) · sern(3). 주요 열: x_cg_m · sm_sub_pct · sm_trans_pct · sm_sup_pct · beta_deg · p2_p1 · T2_T1 · M2 · pt2_pt1 · A_capture_cm2 · h_lip_mm · L_ramp_mm · h_shock_mm · mismatch_mm · rhoV_ratio · R_mm · q_MWm2 · T_rad_K · mass_kg · mass_pct · turnaround_min · item · value · unit · point · NPR · M_e_ideal · A_e_At_ideal · CF_full · CF_eps1 · CF_gain_pct.</span>
+            <span class="dl-card__meta">vehicle_aero_integration.csv · 8,170 B · 53행<br>sha256 65a5b49a…1282c81</span>
+            <a class="dl-btn" href="assets/downloads/vehicle_aero_integration.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 vehicle_aero_integration.py</code>. 변수 <code>M0_KG</code>(35.0 kg), <code>L_REF</code>(2.40 m), <code>S_REF</code>(0.30 m²), <code>X_DRY</code>·<code>X_KERO</code>·<code>X_PULSE</code>, <code>THETA_DEG</code>(8.0°), <code>MDOT_AIR</code>(0.5 kg/s), <code>W_INLET</code>(0.080 m), <code>LIP_R_MM</code>, <code>RECOVERY</code>만 바꾸면 다른 형상·조건이 바로 계산된다.</p>
+
+        <h2 id="sec10">10. 정리 — 그리고 4장</h2>
+        <p>이 장의 답을 한 줄로 줄이면 이렇다. <strong>“공기흡입 복합엔진 챌린지 기체는 동체 앞면(전압축 램프)과 뒷면(SERN)을 엔진으로 쓰도록 설계한다. 1단계는 원통+델타+하부 덕트, 2단계는 이중델타+2D 배면 흡입구(shock-on-lip M 4.0), 3단계는 웨이브라이더+SERN+둔두 교체 캡으로 올라간다.”</strong></p>
+        <p>숫자로 다시 묶으면 — 전압축 램프 θ 8°에서 β <strong>20.47°</strong>·p₂/p∞ <strong>2.12</strong>·M 4.0→<strong>3.43</strong>·전압 회복 <strong>95.8 %</strong>, SERN 면적비 <strong>7.2</strong>·이상 C_F <strong>1.24→1.55(+24.7 %)</strong>, 기준 기체 35 kg·2.4 m·0.30 m²의 실속 <strong>39.5 m/s</strong>·천음속 항력 <strong>638 N</strong>(터보 250 N + 펄스 400 N = 650 N), CG 이동 <strong>14.3 mm(0.60 % L)</strong>·SM <strong>6.01→5.42 % L</strong>(초음속 13.5 %), 포착 면적 <strong>34.8 cm²</strong>·립 높이 <strong>43.5 mm</strong>·램프 <strong>189 mm</strong>, 탈설계 M 3.0 <strong>+19.8 mm</strong>·M 5.0 <strong>−10.6 mm</strong>, 립·코끝 열유속 최대 <strong>3.29 MW/m²</strong>(M 6·30 km·R 2 mm)·복사 평형 <strong>2,351~2,875 K</strong>, 회수 질량 <strong>0.8~4.0 kg</strong>(2.3~11.4 %)·낙하산 <strong>5.84 m²·2.73 m</strong>·에어백 <strong>10.9 g</strong>이다.</p>
+        <p>이 장으로 21편 3장(초안)이 끝난다. 1장(지상연소 시험 셀) → 2장(연료) → 3장(형상)으로 <strong>“시험 → 연료 → 기체”</strong> 세 기둥이 섰다. 남은 4~5장은 이 세 숫자를 하나의 비행 시험 절차·통합 설계서로 묶는다. 다음 순번은 26편 2부(ACM·터보익스팬더·로켓 터보펌프·터보차저)다. 8절의 열린 결정(특히 ① 1단계 덕트 단면과 ③ 흡입구 폭·램프각)부터 정하면 4장 설계가 바로 내려간다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>vehicle_aero_integration.py</code>에서 <code>THETA_DEG</code>를 6°·10°로 바꿔 β와 L<sub>r</sub>이 어떻게 변하는지 확인하기(식 1-1·5-1). ② <code>X_KERO</code>를 1.05로 옮겨 표 4-2의 ‘앞쪽 배치’를 재현하고, SM이 6.01→7.60 %로 출발하는 대신 이동량이 52.3 mm로 커지는지 보기. ③ <code>LIP_R_MM</code>에 1.0 mm를 넣어 q가 2.35 MW/m²의 √5배로 치솟는지 계산해, “립을 뾰족하게 하면 안 되는 이유”를 몸으로 느끼기. ④ 예제 1을 손계산으로 다시 풀어 β 20.47°와 L<sub>r</sub> 189 mm를 얻기. ⑤ <code>MDOT_AIR</code>를 0.4 kg/s로 바꿔 A<sub>c</sub>와 h<sub>lip</sub>가 비례해 줄어드는지(34.8→27.9 cm², 43.5→34.8 mm) 확인하기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — J. D. Anderson Jr., <em>Modern Compressible Flow</em>, 3rd ed. (θ-β-M·경사 충격파) · K. Sutton & R. A. Graves Jr., “A General Stagnation-Point Convective-Heating Equation for Arbitrary Gas Mixtures,” NASA TR R-376 (1971) · NASA NTRS — X-43A Hyper-X · X-51A SED-WR · HIFiRE 형상 통합 문헌 · DARPA — Falcon HTV-2 · <a href="https://commons.wikimedia.org/wiki/File:X-43A.jpg" rel="noopener">Wikimedia Commons — X-43A (NASA/Jim Ross)</a> · <a href="https://commons.wikimedia.org/wiki/File:X-43A_(Hyper_-_X)_Mach_7_computational_fluid_dynamic_(CFD).jpg" rel="noopener">Wikimedia Commons — X-43A Mach 7 CFD (NASA)</a> · <a href="https://commons.wikimedia.org/wiki/File:X-51A_Waverider.jpg" rel="noopener">Wikimedia Commons — X-51A Waverider (USAF)</a> · <a href="https://commons.wikimedia.org/wiki/File:SR-71A_in_flight_near_Beale_AFB_1981.JPEG" rel="noopener">Wikimedia Commons — SR-71A</a> · <a href="https://commons.wikimedia.org/wiki/File:X-43A_model_at_Mach_7_in_wind_tunnel.jpg" rel="noopener">Wikimedia Commons — X-43A wind tunnel</a> · <a href="https://commons.wikimedia.org/wiki/File:HTV-2_image_2.jpg" rel="noopener">Wikimedia Commons — HTV-2 (DARPA)</a> · <a href="https://www.grc.nasa.gov/www/atmos/" rel="noopener">NASA — Earth Atmosphere Model (USSA)</a> · <a href="p21-ch01.html">21편 1장. 지상연소 시험 — 직접연결식으로 터보·램·로켓·DMRJ 천이를 검증한다</a> · <a href="p21-ch02.html">21편 2장. 등유 vs LCH₄ — 재생냉각·코킹·RC 터보 호환 연료 전략</a> · <a href="p17-ch07.html">11편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST</a> · <a href="p23-ch03.html">23편 3장. 극초음속 3D 흡입구 — 부즈만(Busemann)·REST·웨이브라이더</a> · <a href="p23-ch04.html">23편 4장. 블리드 · 바이패스 · 언스타트(Unstart)와 시동 제어</a> · <a href="p23-ch05.html">23편 5장. NASA 복합엔진 모드 천이 흡입구 — TBCC · RBCC · 가변 스플리터</a> · <a href="sup2-ch10.html">4편 10장. DMRJ 연소기 1D 해석</a> · <a href="sup2-ch11.html">4편 11장. X-51A 추정 1D 연소기 해석</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p21-ch02.html">
+          <span class="k">이전 글</span>
+          <span class="t">21편 2장(초안). 등유 vs LCH₄ — 재생냉각·코킹·RC 터보 호환 연료 전략</span>
+        </a>
+        <a class="next" href="p22-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">22편 프롤로그. 왜 마하 3.2 추력의 절반 이상을 ‘원뿔’이 냈는가</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#p25-outline">25편 목차</a> · <a href="index.html#p26-outline">26편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224q"></script>
+</body>
+</html>
