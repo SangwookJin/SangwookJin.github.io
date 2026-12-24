@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>23편 3장. 극초음속 3D 흡입구 — 부즈만(Busemann)·REST·웨이브라이더 — 바람과 불의 공학</title>
+<meta name="description" content="23편 3장 — 극초음속 3D 흡입구: 2D 램프의 한계, 부즈만 내부압축(테일러–마콜, 이상 수축비 25.0·πd 1.00 vs 칸트로비츠 한계 1.54·절단 부즈만 목 M4.47·πd 0.0936), REST(사각 0.20×0.10 n=8 → 타원 목 0.144×0.116 n=2, 수축비 1.49, 초타원 넓이 0.01957 m²), 웨이브라이더(X-43A M9.6·X-51A M5.1 210 s), 손계산 2문항. 도해 4·실사 4·표 2·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p23-ch03.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="23편 3장. 극초음속 3D 흡입구 — 부즈만(Busemann)·REST·웨이브라이더">
+<meta property="og:description" content="부즈만(테일러–마콜)·절단 부즈만(0.094)·REST 사각→타원 천이(수축비 1.49)·웨이브라이더(X-43A·X-51A), 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p23-ch03.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p23-ch03-fig3-waverider.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="23편 · 공기흡입구 총람 — 아음속부터 극초음속·복합엔진까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "23편 3장. 극초음속 3D 흡입구 — 부즈만(Busemann)·REST·웨이브라이더",
+  "description": "부즈만(테일러–마콜)·절단 부즈만(0.094)·REST 사각→타원 천이(수축비 1.49)·웨이브라이더(X-43A·X-51A), 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p23-ch03.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p23-ch03.html",
+  "image": "https://sangwookjin.github.io/assets/img/p23-ch03-fig3-waverider.png",
+  "articleSection": "23편 · 공기흡입구 총람 — 아음속부터 극초음속·복합엔진까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p23-outline">23편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p23-outline">23편 · 공기흡입구 총람</a>
+        </nav>
+        <p class="eyebrow">23편 · 공기흡입구 총람 — 아음속부터 극초음속·복합엔진까지 · 3장</p>
+        <span class="chip">23편 · 3장</span>
+        <h1>극초음속 3D 흡입구 — <span style="white-space:nowrap">부즈만(Busemann)</span> · <span style="white-space:nowrap">REST</span> · <span style="white-space:nowrap">웨이브라이더</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 30분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">마하 5를 넘으면 2D 램프는 숨이 차다. 측면으로 새는 공기, 두꺼워지는 경계층, 수 미터로 길어지는 램프, 뜨거워지는 벽. 해법은 <strong>충격파를 없애고 안쪽에서 부드럽게 압축</strong>하거나(<strong>부즈만</strong>), <strong>사각 입구를 모서리 없는 타원으로 비틀어</strong> 연소기에 잇거나(<strong>REST</strong>), <strong>기체 앞면 자체를 흡입구의 압축면</strong>으로 쓰는(<strong>웨이브라이더</strong>) 것이다. 이론의 끝(1.00)과 시동의 벽(1.54)이 만나는 자리다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 2D 램프의 한계 — 왜 3차원으로 가는가</h2>
+        <p>마하 5·20 km에서 2D 3단 램프(회전각 합 20°)의 정체압 회복률은 목 수직충격파까지 포함해 <strong>0.221</strong>이었다(2장 표 2-1). 마하 6에서는 0.135로 떨어진다. 원인은 네 가지다. ① <strong>측면 누설</strong> — 램프 옆으로 공기가 새어 압축이 약해진다. ② <strong>점성 손실</strong> — 긴 램프 위 경계층이 두꺼워져 충격파와 간섭하고 박리한다. ③ <strong>길이·무게</strong> — 큰 회전각을 나누려면 램프가 길어지고 냉각·구조 부담이 커진다. ④ <strong>열</strong> — 마하 5에서 정체온도는 이미 <strong>1,300 K</strong>다.</p>
+        <p>그래서 극초음속 흡입구는 세 방향으로 갈라진다. ⑴ 안쪽에서 <strong>등엔트로피</strong>로 압축하는 내부압축(부즈만), ⑵ 사각 포획면을 <strong>타원 목</strong>으로 매끄럽게 비트는 3D 형상 천이(REST), ⑶ 기체의 앞전·밑면이 만든 충격파를 그대로 흡입구 압축으로 쓰는 <strong>기체 일체형</strong>(웨이브라이더)이다. 17편 7장에서 이 세 가족의 기본 원리와 마하 5 계산을 먼저 다뤘으니, 이 장은 ‘왜 그렇게 되는가’와 ‘실제로 무엇이 막는가’에 초점을 맞춘다.</p>
+
+        <h2 id="sec2">2. 부즈만 내부압축 — 충격파 없이 압축하는 깔때기</h2>
+        <p>1933년 아돌프 부즈만(Adolf Busemann)은 발상을 뒤집었다. 입구 밖에서 경사충격파로 꺾는 대신, <strong>입구 안에서 벽이 흐름을 안쪽으로 부드럽게 꺾으며 압축</strong>하면 — 압축파를 수없이 얇게 나눈 것과 같아 — <strong>충격파 손실이 거의 없이</strong> 목에서 마하 1에 이른다. 총압력 회복률이 이론적으로 <strong>1.00</strong>이다.</p>
+        <p>이 흐름의 모양은 <strong>테일러–마콜(Taylor–Maccoll, 1934)</strong> 방정식으로 그린다. 원추 좌표(θ)에서 반지름 방향 속도 V<sub>r</sub>와 θ 방향 속도 V<sub>θ</sub>를 축대칭 오일러 방정식에 넣으면, V<sub>r</sub>에 대한 2계 상미분방정식(또는 아래의 1계 연립식)이 나온다. 경계조건은 ‘목에서 V<sub>θ</sub> = 0’ — 원뿔면을 따라 흐르는 유선이다.</p>
+
+        <section class="formula-card" id="eq-3-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-1</span><h3 class="formula-card__title">테일러–마콜 방정식 — 축대칭 등엔트로피 압축의 유선</h3></div>
+          <p class="formula-card__where">축대칭 원추 유동 · 부즈만 유선 추적 · 등엔트로피</p>
+          <p class="formula-card__why">원추 꼭짓점을 원점으로 한 구면 좌표에서, 속도가 θ만의 함수인 축대칭 흐름을 가정한다. 연속·운동량·음속 관계를 합치면 V<sub>r</sub>(θ)에 대한 상미분방정식이 되고, 이를 수치로 적분(RK4)해 ‘V<sub>θ</sub>=0’이 되는 각을 찾으면 부즈만 흐름의 벽면이 된다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body"><i>V</i><sub>θ</sub> = d<i>V</i><sub>r</sub>/dθ</span></div>
+            <div class="eq-line"><span class="eq-label">운동량(θ)</span><span class="eq-body">d<i>V</i><sub>θ</sub>/dθ = [<i>V</i><sub>r</sub><i>V</i><sub>θ</sub>² − <i>a</i>²(2<i>V</i><sub>r</sub> + <i>V</i><sub>θ</sub> cotθ)] / (<i>a</i>² − <i>V</i><sub>θ</sub>²)</span></div>
+            <div class="eq-line"><span class="eq-label">음속</span><span class="eq-body"><i>a</i>² = <i>a</i><sub>0</sub>² − ((γ−1)/2)(<i>V</i><sub>r</sub>² + <i>V</i><sub>θ</sub>²)</span></div>
+            <div class="eq-line"><span class="eq-label">경계조건</span><span class="eq-body">목(원추면): <i>V</i><sub>θ</sub> = 0  ·  무차원화: <i>a</i><sub>∞</sub> = 1, <i>V</i><sub>∞</sub> = <i>M</i><sub>∞</sub></span></div>
+            <div class="eq-line"><span class="eq-label">원추 충격파</span><span class="eq-body">급격한 압축이 필요한 경우: <i>M</i><sub>n</sub> = <i>M</i><sub>∞</sub> sinβ 로 같은 식을 푼다(2장 식 2-1)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>V</i><sub>r</sub>, <i>V</i><sub>θ</sub></td><td><span class="sym-term">반지름·θ 방향 속도</span> <span class="sym-origin">(radial / tangential velocity components)</span><br><span class="sym-desc">원추 꼭짓점 기준 구면 좌표</span></td><td class="sym-unit-cell">m/s (무차원)</td></tr>
+            <tr><td class="sym-cell">θ</td><td><span class="sym-term">원추 축에서 잰 극각</span> <span class="sym-origin">(polar angle from the cone axis)</span></td><td class="sym-unit-cell">rad</td></tr>
+            <tr><td class="sym-cell"><i>a</i>, <i>a</i><sub>0</sub></td><td><span class="sym-term">음속, 정체 음속</span> <span class="sym-origin">(local speed of sound, stagnation speed of sound)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>∞</sub>, <i>M</i><sub>n</sub></td><td><span class="sym-term">자유류 마하수, 충격파 수직 성분 마하수</span> <span class="sym-origin">(freestream / normal Mach number)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">β</td><td><span class="sym-term">원추 충격파각</span> <span class="sym-origin">(conical shock angle)</span></td><td class="sym-unit-cell">deg · rad</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">공기 1.4</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 17편 7장의 <code>design_inlet.py</code>가 같은 식을 RK4로 적분해 원추 충격파각을 찾는다. 부즈만 흐름은 이 해에서 ‘원추 충격파각 β → 압축파’로 이어지는 특별한 유선을 따라간 것이다.</p>
+        </section>
+
+        <h2 id="sec3">3. 절단 부즈만 — 이론 1.00이 시동 한계 1.54에 걸린다</h2>
+        <p>부즈만의 선물은 손실이 거의 없다는 것이지만, 청구서는 <strong>면적</strong>이다. 마하 5의 공기를 등엔트로피로 목 마하 1까지 압축하려면 <strong>수축비(A<sub>c</sub>/A<sub>t</sub>) = A/A* = 25.0</strong>이 필요하다. 마하 6은 53.2, 마하 8은 190.1이다. 입구 25배 작은 목을 가진, 아주 긴 깔때기가 된다.</p>
+        <p>그런데 시동의 벽이 막아선다. <strong>칸트로비츠 한계</strong> — 립 앞에 선 수직충격파를 삼키며 목을 통과할 수 있는 최대 수축비 — 는 마하 5에서 <strong>1.54</strong>다(프롤로그 식 0-4). 25.0에는 <strong>16배</strong> 부족하다. 고정 형상으로는 시동되지 않는다.</p>
+        <p>가장 단순한 타협이 <strong>절단 부즈만(truncated Busemann)</strong>이다. 수축비를 1.54에 맞춰 자르고, 등엔트로피 압축은 <strong>목 마하 4.47</strong>에서 멈춘 뒤 <strong>수직충격파</strong>가 선다. 안타깝게도 그 수직충격파가 총압력의 대부분을 날려 회복률은 <strong>0.0936</strong> — 2D 3단 램프(0.221)보다도 나쁘다. “이론 최고”라는 이름값과 정반대다.</p>
+        <p>그래서 실제 내부압축 흡입구는 ① 수축비를 한계 아래로 줄여 절단하고(3D 유선 설계), ② 경계층 흡입·바이패스로 시동을 돕고, ③ 속도를 더 올려 시동(overspeed)하거나, ④ 앞에 외부압축 램프를 붙이는 하이브리드로 간다. <strong>“가장 좋은 이론”은 “시동되는 설계”를 통과해야만 쓸 수 있다.</strong></p>
+
+        <section class="formula-card" id="eq-3-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-2</span><h3 class="formula-card__title">면적–마하와 부즈만 수축비 — 25.0 vs 1.54</h3></div>
+          <p class="formula-card__where">등엔트로피 면적비 · 칸트로비츠 한계 · 절단 부즈만</p>
+          <p class="formula-card__why">자유류 마하 M에서 등엔트로피로 목 마하 1까지 압축하는 데 필요한 면적비가 A/A*다. 칸트로비츠 한계는 ‘수직충격파를 삼킬 수 있는 최대 수축비’다. 두 값을 견주면 절단 부즈만이 왜 생기는지 바로 보인다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">면적–마하</span><span class="eq-body"><i>A</i>/<i>A</i>* = (1/<i>M</i>) · [(2/(γ+1))(1 + 0.2<i>M</i>²)]<sup>3</sup></span></div>
+            <div class="eq-line"><span class="eq-label">칸트로비츠 한계</span><span class="eq-body">CR<sub>K</sub> = (<i>p</i><sub>02</sub>/<i>p</i><sub>01</sub>)<sub>n</sub> · (2/(γ+1))<sup>3</sup> · (1 + 0.2<i>M</i>²)<sup>3</sup> / <i>M</i></span></div>
+            <div class="eq-line"><span class="eq-label">값 (M 5)</span><span class="eq-body">이상 수축비 A/A* = <strong>25.0</strong> · 칸트로비츠 한계 CR<sub>K</sub> = <strong>1.54</strong></span></div>
+            <div class="eq-line"><span class="eq-label">절단 목 마하</span><span class="eq-body">A/A*(M<sub>t</sub>) = 25.0 / 1.54 = 16.2 → <i>M</i><sub>t</sub> = <strong>4.47</strong></span></div>
+            <div class="eq-line"><span class="eq-label">절단 회복률</span><span class="eq-body">π<sub>d</sub> = <i>p</i><sub>02</sub>/<i>p</i><sub>01</sub>(수직충격파, M 4.47) = <strong>0.0936</strong></span></div>
+            <div class="eq-line"><span class="eq-label">마하별</span><span class="eq-body">M 6: 53.2 / 1.58 → M<sub>t</sub> 5.38, π<sub>d</sub> 0.046 · M 8: 190.1 / 1.61 → M<sub>t</sub> 7.20, π<sub>d</sub> 0.014</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>A</i>, <i>A</i>*</td><td><span class="sym-term">유로 단면적, 목 단면적(M=1)</span> <span class="sym-origin">(area, sonic area)</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell"><i>M</i>, <i>M</i><sub>t</sub></td><td><span class="sym-term">자유류 마하수, 절단 목 마하수</span> <span class="sym-origin">(freestream / truncated throat Mach number)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">CR<sub>K</sub></td><td><span class="sym-term">칸트로비츠 한계 수축비</span> <span class="sym-origin">(Kantrowitz limit contraction ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">(<i>p</i><sub>02</sub>/<i>p</i><sub>01</sub>)<sub>n</sub></td><td><span class="sym-term">수직충격파 총압력비</span> <span class="sym-origin">(normal-shock total pressure ratio)</span><br><span class="sym-desc">M 5에서 0.0617</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">π<sub>d</sub></td><td><span class="sym-term">정체압 회복률</span> <span class="sym-origin">(total pressure recovery)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> ‘절단 수축비 = 칸트로비츠 한계’로 꼭 같게 자를 필요는 없다. 실무 설계는 한계보다 조금 작게(예: REST 1.49 &lt; 1.54) 자르거나, 바이패스·가변으로 시동 여유를 확보한다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p23-ch03-fig1-busemann-truncated.png" width="1600" height="980" loading="lazy" decoding="async" alt="부즈만 내부압축 도해. 왼쪽은 이상 부즈만으로 입구가 목까지 부드럽게 좁아지며 등엔트로피 압축파가 목 마하 1에 모이고 수축비 25.0, 회복률 1.00이다. 오른쪽은 절단 부즈만으로 수축비 1.54에서 목 마하 4.47에 수직충격파가 서고 회복률 0.094이다. 아래 막대 비교에 1.000, 0.221, 0.094가 있다.">
+          <figcaption>그림 3-1. 이상 부즈만(왼쪽) vs 절단 부즈만(오른쪽). 유동은 왼쪽 → 오른쪽, 모식(축척 아님). 이상형은 등엔트로피 압축으로 π<sub>d</sub> 1.00이지만 수축비 25.0이 필요하고, 칸트로비츠 한계 1.54로 자른 절단형은 목 마하 4.47에서 수직충격파가 서 0.094로 떨어진다. 아래: 마하 5 회복률 비교(이상 부즈만 1.000 · 2D 3단 램프 0.221 · 절단 부즈만 0.094).</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p23-ch03-fig4-busemann-curves.png" width="1600" height="603" loading="lazy" decoding="async" alt="두 칸 그래프. 왼쪽은 마하 2에서 8까지 이상 부즈만 수축비(로그 눈금, 마하 5에서 25.0)와 칸트로비츠 한계(마하 5에서 1.54)를 비교한 곡선이다. 오른쪽은 절단 부즈만의 목 마하수(마하 5에서 4.47)와 회복률(마하 5에서 0.094)을 그린 곡선으로, 수평 점선에 2D 3단 램프 0.221이 표시되어 있다.">
+          <figcaption>그림 3-2. (a) 마하 2~8의 부즈만 수축비(로그)와 칸트로비츠 한계 — 마하가 오를수록 간극이 기하급수로 벌어진다. (b) 절단 부즈만의 목 마하수·회복률 — 마하 5에서 M<sub>t</sub> 4.47, π<sub>d</sub> 0.094. 점선은 2D 3단 램프(0.221)로, 절단형보다 2.4배 높다.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. REST — 사각 포획면을 타원 목으로, 모서리를 지운다</h2>
+        <p>부즈만의 깔때기는 축대칭이다. 그런데 비행체 동체 옆에 붙는 흡입구의 포획면은 보통 <strong>사각형</strong>이다. 사각을 원으로 급히 바꾸면 네 모서리에서 경계층이 두꺼워지고 박리한다. 이 문제를 정면으로 푼 것이 호주 퀸즐랜드대학교(UQ) 마이클 스마트(Michael Smart) 등의 <strong>REST(Rectangular-to-Elliptical Shape Transition, 사각→타원 형상 천이)</strong> 흡입구다.</p>
+        <p>발상은 이렇다. 포획면은 <strong>0.20 × 0.10 m 사각형(가로세로비 2)</strong>으로 두되, 단면을 초타원 지수 <strong>n = 8</strong>(모서리 각진 사각)에서 <strong>n = 2</strong>(완전한 타원)로 연속으로 바꾸며, 0.60 m에 걸쳐 <strong>타원 목 0.144 × 0.116 m</strong>로 모은다. 모서리가 “점점 둥글어지며 사라진다”. 그 뒤 같은 면적의 <strong>원형 연소기 입구(반지름 0.065 m)</strong>로 그대로 이어진다.</p>
+        <p>수축비는 <strong>1.49</strong> — 마하 5의 칸트로비츠 한계 1.54 아래로, 고정 형상으로도 시동 여유가 있다. 목 수력지름 0.128 m의 약 4.7배가 천이 길이다. 내부 압축은 벽면을 따라 흐르는 유선을 3차원으로 설계하는 부즈만 계열 압축으로 얻는다. 사각은 동체와 잘 붙고, 타원·원은 연소기·노즐과 잘 붙는다 — <strong>양쪽 장점을 모서리 없는 천이로 잇는 것</strong>이 REST의 핵심이다.</p>
+
+        <section class="formula-card" id="eq-3-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-3</span><h3 class="formula-card__title">초타원(superellipse) 단면 — n 8에서 2로</h3></div>
+          <p class="formula-card__where">REST 단면 형상 · 초타원 지수 · 면적비</p>
+          <p class="formula-card__why">초타원은 지수 n으로 ‘사각에 가까운 정도’를 조절한다. n이 크면 모서리가 거의 직각이고, n=2면 정확히 타원이다. REST는 이 지수를 포획면(8)에서 목(2)까지 매끄럽게 낮춰, 모서리에서 생기는 경계층 박리를 없앤다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">|x/<i>a</i>|<sup><i>n</i></sup> + |y/<i>b</i>|<sup><i>n</i></sup> = 1</span></div>
+            <div class="eq-line"><span class="eq-label">넓이</span><span class="eq-body"><i>A</i> = 4<i>ab</i> · Γ(1+1/<i>n</i>)² / Γ(1+2/<i>n</i>)</span></div>
+            <div class="eq-line"><span class="eq-label">포획면 (n 8)</span><span class="eq-body"><i>a</i> 0.10 m, <i>b</i> 0.05 m → <i>A</i><sub>c</sub> = <strong>0.01957 m²</strong> (직사각형의 97.8 %)</span></div>
+            <div class="eq-line"><span class="eq-label">목 (n 2, 타원)</span><span class="eq-body"><i>a</i> 0.072 m, <i>b</i> 0.058 m → <i>A</i><sub>t</sub> = <strong>0.01312 m²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">수축비</span><span class="eq-body">CR = 0.01957 / 0.01312 = <strong>1.4916</strong> (&lt; 1.54)</span></div>
+            <div class="eq-line"><span class="eq-label">연소기</span><span class="eq-body">원형 <i>r</i> 0.065 m → <i>A</i> = <strong>0.01327 m²</strong> (목과 거의 같음)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>a</i>, <i>b</i></td><td><span class="sym-term">초타원 반폭, 반높이</span> <span class="sym-origin">(semi-width, semi-height)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell"><i>n</i></td><td><span class="sym-term">초타원 지수</span> <span class="sym-origin">(superellipse exponent)</span><br><span class="sym-desc">n=2 타원, n=8 사각에 가까움</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">Γ</td><td><span class="sym-term">감마 함수</span> <span class="sym-origin">(gamma function)</span><br><span class="sym-desc">초타원 넓이 닫힌식</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>A</i><sub>c</sub>, <i>A</i><sub>t</sub></td><td><span class="sym-term">포획 면적, 목 면적</span> <span class="sym-origin">(capture / throat area)</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell">CR</td><td><span class="sym-term">수축비</span> <span class="sym-origin">(contraction ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> n=8 포획면의 넓이 0.01957 m²는 직사각형 0.020 m²의 97.8 %다. ‘사각형’이라 불러도 모서리가 조금 둥글기 때문에 생기는 차이다. 이 작은 차이를 무시하면 수축비가 1.52로 계산되어 1.49와 어긋난다 — 초타원 넓이를 꼭 써야 한다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p23-ch03-fig2-rest.png" width="1600" height="1000" loading="lazy" decoding="async" alt="REST 덕트 도해. 위에는 평면도(폭 200에서 144밀리미터로 줄어듦)와 측면도(높이 100에서 116밀리미터로 늘어남), 아래에는 x/L 0에서 1까지 초타원 지수 8에서 2로 변하는 단면 여섯 개와 원형 연소기 입구가 그려져 있다.">
+          <figcaption>그림 3-3. REST 덕트 — 사각 포획면(0.20 × 0.10 m, n=8)에서 타원 목(0.144 × 0.116 m, n=2)을 거쳐 원형 연소기 입구(r 65 mm)로. 수축비 1.49(칸트로비츠 한계 1.54 아래), 천이 길이 0.60 m. 단면 형상은 초타원 지수 n 8 → 2로 모서리가 둥글어지며 타원이 된다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 마하 5 흡입구 비교 — 이상 부즈만 · 절단 부즈만 · 2D 3단 램프 · REST</caption>
+            <thead><tr><th>형식</th><th>수축비</th><th>목 마하</th><th>회복률</th><th>고정 형상 시동</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>이상 부즈만</th><td><strong>25.0</strong></td><td>1.0</td><td><strong>1.00 (이론)</strong></td><td>불가 (한계 1.54)</td><td>긴 깔때기 · 점성 손실 별도</td></tr>
+              <tr><th>절단 부즈만</th><td>1.54 (한계)</td><td><strong>4.47</strong></td><td><strong>0.0936</strong></td><td>가능(한계)</td><td>수직충격파가 이득을 날림</td></tr>
+              <tr><th>2D 3단 램프</th><td>외압축 (목 3.35)</td><td>3.35</td><td>0.2205 (압축계 0.9066)</td><td>가능</td><td>2장 표 2-1 · 외압축</td></tr>
+              <tr><th>REST</th><td><strong>1.49</strong> (&lt; 1.54)</td><td>~4.5 (등엔트로피 계산)</td><td>3D 유선 설계 (CFD·시험)</td><td>가능(한계 아래)</td><td>사각→타원 천이 · 연소기 통합</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-1. ‘이론 최고’(1.00)도 시동 한계 앞에서는 모양을 바꿔야 한다. REST는 수축비 1.49로 한계 아래에 들어오면서 모서리 박리를 줄이고 연소기와의 연결을 매끄럽게 만든 설계다. (REST의 회복률은 1차원 충격파 식으로 닫히지 않는다 — 3차원 점성 CFD·풍동으로 읽는다.)</figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 웨이브라이더 일체형 선단 압축 — 기체가 곧 흡입구</h2>
+        <p>마지막 가족은 ‘흡입구를 기체에서 떼어 낸 부품’으로 보지 않는다. <strong>웨이브라이더(waverider)</strong>는 충격파를 날개 아래에 ‘가둬’ 양력을 얻는 형상인데, 그 충격파를 <strong>스크램제트 흡입구의 첫 압축면으로 그대로 쓴다</strong>. 기수의 앞전과 밑면이 만든 경사충격파가 흡입구 카울 립에 닿고, 그 뒤 격리부(isolator)에서 충격파열로 압축한 공기를 초음속 연소실에 넘긴다. 별도의 램프·원뿔이 없으니 무게와 부품이 줄고, 기체 앞면 전체가 흡입구가 된다.</p>
+        <p>이 개념을 실제로 날린 것이 <strong>NASA X-43A(Hyper-X)</strong>와 <strong>보잉·미 공군 X-51A</strong>다. X-43A는 2004년 3월 27일 마하 6.83으로 약 11초, 11월 16일에는 <strong>마하 9.6</strong>(33.2 km, 약 10초)을 기록해 공기흡입 항공기 세계 기록(기니스)이 됐다. X-51A는 2013년 5월 1일 <strong>마하 5.1</strong>에서 스크램제트로 <strong>210초</strong>(총 비행 6분 이상)를 비행하며 ‘지속 초음속 연소’를 증명했다. 둘 다 B-52에서 떨어져 로켓 부스터로 가속된 뒤 자기 흡입구로 숨을 쉬었다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch03-photo1-x43a-b52.jpg" width="1280" height="1024" loading="lazy" decoding="async" alt="하늘을 나는 B-52B 폭격기의 오른쪽 날개 아래에 X-43A와 페가수스 부스터가 매달려 있는 모습. 기수는 왼쪽을 향하고, 날개와 꼬리날개가 크게 보인다.">
+          <figcaption>그림 3-4. <strong>B-52B의 오른쪽 날개 아래</strong>에 매달린 X-43A와 개조 페가수스 부스터(NASA 드라이든). 기수는 왼쪽을 향한다 — 기체 앞전·밑면이 흡입구의 선단 압축면이 된다.<span class="credit">사진: NASA / Tony Landis, <a href="https://commons.wikimedia.org/wiki/File:X-43A_and_its_booster_rocket_tucked_under_B-52B_wing_(4857948029).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p23-ch03-fig3-waverider.png" width="1600" height="930" loading="lazy" decoding="async" alt="웨이브라이더 일체형 흡입구 도해. 기수가 왼쪽을 향한 기체 옆모습에 기수 앞전, 기체 밑면 압축면, 기수에서 카울 립으로 내려오는 경사충격파, 흡입구, 격리부, 연소실, 팽창 노즐이 번호로 표시되어 있다.">
+          <figcaption>그림 3-5. 웨이브라이더 일체형 선단 압축(기수 좌향, 유동 왼쪽 → 오른쪽). ① 기수 앞전, ② 기체 밑면 = 선단 압축면, ③ 경사 충격파, ④ 흡입구(카울 립), ⑤ 격리부, ⑥ 연소실(스크램제트), ⑦ 팽창 노즐. 오른쪽 상자: X-43A·X-51A 기록.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch03-photo4-x43a-release.jpg" width="1000" height="1257" loading="lazy" decoding="async" alt="높은 하늘에서 B-52B가 X-43A를 떨어뜨리는 순간의 세로 사진. 아래쪽에 작은 X-43A와 페가수스가 떨어져 나가고, 위쪽 큰 비행기가 하얀 연을 남기며 날고 있다.">
+          <figcaption>그림 3-6. B-52B에서 떨어져 나가는 <strong>X-43A와 개조 페가수스</strong>(2004년). 부스터가 마하 9대까지 가속한 뒤 떨어져 나가면, X-43A의 스크램제트가 점화된다.<span class="credit">사진: NASA on The Commons, <a href="https://commons.wikimedia.org/wiki/File:X-43A_(30436710750).jpg" rel="noopener">Wikimedia Commons</a>, No restrictions (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch03-photo2-x51a-b52.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="B-52 폭격기의 날개 아래 가까이에서 찍은 X-51A 웨이브라이더 사진. 가느다란 회색 비행체의 기수와 옆면이 보이고, 위쪽에 B-52의 동체와 엔진 나셀이 크게 보인다.">
+          <figcaption>그림 3-7. B-52 날개 아래의 <strong>X-51A 웨이브라이더</strong>(2013년 5월 1일 마지막 비행 준비). 기체 옆면이 납작한 웨이브라이더 형상이며, 밑면 흡입구가 스크램제트로 이어진다.<span class="credit">사진: 미 공군 / Bobbi Zapka, <a href="https://commons.wikimedia.org/wiki/File:X-51A_before_its_5.1_Mach_flight.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch03-photo3-x51a-flight.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="구름 위를 나는 B-52 폭격기의 오른쪽 날개 아래에 X-51A가 매달려 있는 사진. 날개와 꼬리날개가 선명하고 배경은 푸른 하늘이다.">
+          <figcaption>그림 3-8. 2013년 5월 1일 <strong>X-51A 마지막 비행</strong>. B-52가 15.2 km(50,000 ft)에서 떨어뜨리고, 부스터가 마하 4.8까지 가속한 뒤 스크램제트가 마하 5.1에서 210초를 버텼다(총 6분 이상).<span class="credit">사진: 미 공군, <a href="https://commons.wikimedia.org/wiki/File:X-51_Hypersonic_final_flight_(11595015293).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-3-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-4</span><h3 class="formula-card__title">웨이브라이더 포획 유량과 연료 유량 — 양론비와 당량비</h3></div>
+          <p class="formula-card__where">질량 포획 · 연료–공기비 · 초음속 연소</p>
+          <p class="formula-card__why">스크램제트는 흡입구가 잡은 공기 유량에 맞춰 연료를 분사한다. 연료–공기비 f를 양론비 f<sub>st</sub>로 나눈 것이 당량비 φ다. φ가 0.5면 ‘이론 연소에 필요한 공기의 두 배’를 안고 타는 셈이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">포획 공기</span><span class="eq-body"><i>ṁ</i><sub>air</sub> = <i>ρ</i><sub>∞</sub> · <i>V</i><sub>∞</sub> · <i>A</i><sub>c</sub></span></div>
+            <div class="eq-line"><span class="eq-label">연료 유량</span><span class="eq-body"><i>ṁ</i><sub>f</sub> = <i>f</i> · <i>ṁ</i><sub>air</sub></span></div>
+            <div class="eq-line"><span class="eq-label">당량비</span><span class="eq-body">φ = <i>f</i> / <i>f</i><sub>st</sub></span></div>
+            <div class="eq-line"><span class="eq-label">예 (M 5.0 · 20 km)</span><span class="eq-body"><i>ρ</i> 0.0880 kg/m³, <i>V</i> 1,475.3 m/s</span></div>
+            <div class="eq-line"><span class="eq-label"><i>A</i><sub>c</sub> 0.05 m²</span><span class="eq-body"><i>ṁ</i><sub>air</sub> = 0.0880 × 1,475.3 × 0.05 = <strong>6.49 kg/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">φ 0.5 (f 0.034)</span><span class="eq-body"><i>ṁ</i><sub>f</sub> = 0.034 × 6.49 = <strong>0.221 kg/s</strong> (f<sub>st</sub> ≈ 0.068)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>air</sub>, <i>ṁ</i><sub>f</sub></td><td><span class="sym-term">공기 유량, 연료 유량</span> <span class="sym-origin">(air mass flow, fuel mass flow)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i><sub>∞</sub>, <i>V</i><sub>∞</sub>, <i>A</i><sub>c</sub></td><td><span class="sym-term">자유류 밀도, 속도, 포획 면적</span> <span class="sym-origin">(freestream density, velocity, capture area)</span></td><td class="sym-unit-cell">kg/m³ · m/s · m²</td></tr>
+            <tr><td class="sym-cell"><i>f</i>, <i>f</i><sub>st</sub></td><td><span class="sym-term">연료–공기비, 양론 연료–공기비</span> <span class="sym-origin">(fuel–air ratio, stoichiometric fuel–air ratio)</span><br><span class="sym-desc">탄화수소(JP-7 등) f<sub>st</sub> ≈ 0.068</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">φ</td><td><span class="sym-term">당량비</span> <span class="sym-origin">(equivalence ratio)</span><br><span class="sym-desc">φ&lt;1 희박, φ=1 양론</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 힘은 대략 <i>F</i> ≈ <i>ṁ</i><sub>air</sub>·[(1+<i>f</i>)<i>V</i><sub>e</sub> − <i>V</i><sub>∞</sub>]로 본다. 마하 5에서 <i>V</i><sub>∞</sub> 1,475 m/s를 이기려면 배기 속도 <i>V</i><sub>e</sub>가 그보다 커야 한다 — 그래서 스크램제트의 연소는 ‘가열’이 곧 ‘가속’이다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-2. 웨이브라이더 스크램제트 비행 — X-43A vs X-51A</caption>
+            <thead><tr><th>항목</th><th>X-43A (NASA Hyper-X)</th><th>X-51A (Boeing / USAF AFRL)</th></tr></thead>
+            <tbody>
+              <tr><th>첫 비행</th><td>2004-03-27 (M 6.83, 약 11 s, 약 29 km)</td><td>2010-05-26 (첫 비행)</td></tr>
+              <tr><th>최고 기록</th><td><strong>2004-11-16: M 9.6, 약 10 s, 33.2 km</strong> — 기니스 세계 기록</td><td><strong>2013-05-01: M 5.1, 스크램제트 210 s</strong> (총 6분+)</td></tr>
+              <tr><th>발사·가속</th><td>B-52B → 개조 페가수스 부스터</td><td>B-52H 15.2 km 투하 → 부스터 M 4.8 → 스크램제트</td></tr>
+              <tr><th>연료</th><td>수소(H₂) 스크램제트</td><td>JP-7 탄화수소(재생 냉각 겸용)</td></tr>
+              <tr><th>의미</th><td>공기흡입 극초음속 비행의 가능성 증명</td><td>지속 초음속 연소(210 s) 증명</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-2. 두 비행은 목표가 달랐다 — X-43A는 ‘더 빠르게’(마하 9.6, 10초), X-51A는 ‘더 오래’(마하 5.1, 210초). 둘 다 기체 앞면·밑면 압축과 흡입구를 한 몸으로 설계한 웨이브라이더 계열이다.</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. 마하 5 — 부즈만 수축비 25.0과 절단 부즈만 0.094</strong>
+          마하 5 흡입구를 1차원 등엔트로피 이론으로 본다. (1) 목 마하 1까지의 등엔트로피 면적비 <i>A</i>/<i>A</i>*를 식 3-2로 구하라. (2) 칸트로비츠 한계 수축비 CR<sub>K</sub>를 구하라. (3) 수축비를 한계까지 줄인 절단 부즈만의 목 마하 <i>M</i><sub>t</sub>를 구하라. (4) 절단 부즈만의 회복률을 구하고, 2D 3단 램프(0.221)와 비교하라.
+        </div>
+        <p><strong>풀이.</strong> (1) <i>A</i>/<i>A</i>* = (1/5) × [(2/2.4) × (1 + 0.2 × 25)]³ = 0.2 × [0.8333 × 6]³ = 0.2 × 5³ = <strong>25.0</strong>. (2) 수직충격파 뒤 마하 M<sub>2n</sub> = 0.415, 총압력비 0.0617 → CR<sub>K</sub> = 0.0617 × (2/2.4)³ × 6³ / 5 = 0.0617 × 0.5787 × 216 / 5 = <strong>1.543</strong>. (3) 절단 수축비 1.54일 때 목의 면적비는 25.0 / 1.54 = 16.2 → 면적–마하 표에서 <i>M</i><sub>t</sub> = <strong>4.47</strong>. (4) 수직충격파(M 4.47)의 총압력비 = <strong>0.0936</strong>. 2D 3단 램프(목 수직충격파 포함 0.221)의 0.42배 — <strong>절단 부즈만이 오히려 2.4배 나쁘다</strong>. 시동을 얻는 대가로 등엔트로피의 이점을 다 잃은 셈이다.</p>
+        <div class="callout">
+          <strong>예제 2. REST 단면 — 초타원 넓이와 수축비, 그리고 유량</strong>
+          REST 덕트의 포획면은 <i>a</i> = 0.10 m, <i>b</i> = 0.05 m, n = 8 초타원이고, 목은 0.144 × 0.116 m 타원(n=2)이다. (1) 포획면 넓이를 구하라. (2) 목 넓이와 수축비를 구하라. (3) 마하 5·20 km(<i>ρ</i> 0.0880 kg/m³, <i>V</i> 1,475.3 m/s)에서 포획 공기 유량을 구하라. (4) φ 0.5(f 0.034)로 태우면 연료 유량은?
+        </div>
+        <p><strong>풀이.</strong> (1) <i>A</i><sub>c</sub> = 4 × 0.10 × 0.05 × Γ(1.125)²/Γ(1.25) = 0.020 × 0.9784 = <strong>0.01957 m²</strong> (직사각형 0.020의 97.8 %). (2) <i>A</i><sub>t</sub> = π × 0.072 × 0.058 = <strong>0.01312 m²</strong>; CR = 0.01957 / 0.01312 = <strong>1.492</strong> — 칸트로비츠 한계 1.54 아래다. (3) <i>ṁ</i><sub>air</sub> = 0.0880 × 1,475.3 × 0.01957 = <strong>2.54 kg/s</strong>. (4) <i>ṁ</i><sub>f</sub> = 0.034 × 2.54 = <strong>0.0864 kg/s</strong>. 포획 넓이가 0.05 m²인 더 큰 시험기라면 <i>ṁ</i><sub>air</sub> 6.49 kg/s, 연료 0.221 kg/s다.</p>
+
+        <h2 id="sec7">7. 정리 — 그리고 2부(4~6장)로</h2>
+        <p>3장의 답을 한 줄로 줄이면 이렇다. <strong>극초음속에서는 ‘충격파를 세는 기술’보다 ‘충격파를 어떻게 피하고 나누는가’가 이긴다.</strong> 부즈만은 이론 1.00을 줬지만 시동 한계 1.54가 막았고, 절단형은 0.094로 떨어졌다. REST는 초타원 천이로 수축비 1.49를 만들며 모서리 박리를 줄였고, 웨이브라이더는 기체 앞면 전체를 흡입구로 써서 X-43A(M 9.6)와 X-51A(M 5.1, 210 s)를 날렸다.</p>
+        <p>여기까지가 1부(프롤로그 + 1~3장)다. 2부에서는 <strong>4장 흡입구–엔진 통합과 안정 제어</strong>(왜곡·서지·언스타트, 격리부와 연소실 배압), <strong>5장 NASA TBCC/RBCC 모드 천이</strong>(터보→램프→스크램프), <strong>6장 시험·계측·설계 실전</strong>(풍동·직결 시험·비행 시험, 레이크·DC60 계측, CFD 검증)을 다룬다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>inlet_overview.py</code>를 실행해 <code>busemann</code> 줄의 <code>M5_cr_ideal</code> 25.0, <code>M5_cr_kantrowitz</code> 1.543, <code>M5_throat_M_trunc</code> 4.474, <code>M5_pi_d_trunc</code> 0.0936을 확인한다. ② <code>rest</code> 줄의 capture_superellipse_n8_area 0.01957과 contraction_ratio_from_area 1.4916을 확인한다. ③ 마하 6·8의 절단 부즈만 회복률(0.0462, 0.0136)을 보고 ‘고정 내부압축이 왜 어려운지’ 한 줄로 적어 본다. ④ 그림 3-3에서 x/L 0.0의 n=8 단면과 x/L 1.0의 n=2 단면을 눈으로 비교한다. ⑤ 옛 글 <a href="p17-ch07.html">11편 7장</a>의 부즈만·REST 설명과 이 장을 겹쳐 읽으면, 같은 숫자가 ‘1차원 충격파 식’과 ‘3차원 CFD’ 중 어디서 나왔는지 구분하는 감각이 생긴다.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://en.wikipedia.org/wiki/Taylor%E2%80%93Maccoll_flow" rel="noopener">Wikipedia — Taylor–Maccoll flow</a> · <a href="https://ntrs.nasa.gov/api/citations/19750014206/downloads/19750014206.pdf" rel="noopener">NASA — Inlet Design and Test (참고) </a> · <a href="p17-ch07.html">11편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST</a> · <a href="https://www.nasa.gov/news-release/guinness-recognizes-nasas-x-43a-scramjet-speed-record/" rel="noopener">NASA — Guinness Recognizes NASA's X-43A Scramjet Speed Record (2004)</a> · <a href="https://www.nasa.gov/image-article/x-43a-hyper-x/" rel="noopener">NASA — X-43A (Hyper-X)</a> · <a href="https://boeing.mediaroom.com/2013-05-03-Boeing-X-51A-WaveRider-Sets-Record-with-Successful-4th-Flight" rel="noopener">Boeing — X-51A WaveRider Sets Record with Successful 4th Flight (2013)</a> · <a href="https://en.wikipedia.org/wiki/NASA_X-43" rel="noopener">Wikipedia — NASA X-43</a> · <a href="p23-ch02.html">23편 2장. 초음속 평면·축대칭·가변 흡입구 vs 고정형(DSI)</a> · <a href="p23-prologue.html">23편 프롤로그. 흡입구가 왜 ‘엔진의 숨통’이자 마하 3+ 추력의 절반인가</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p23-ch02.html">
+          <span class="k">이전 글</span>
+          <span class="t">23편 2장. 초음속 평면·축대칭·가변 흡입구 vs 고정형(DSI)</span>
+        </a>
+        <a class="next" href="p5-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">12편 프롤로그. 사건과 사람이 하늘을 밀어 올렸다 — 12편을 여는 이야기</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224j"></script>
+</body>
+</html>

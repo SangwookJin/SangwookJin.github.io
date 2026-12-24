@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>23편 2장. 초음속 평면·축대칭·가변 흡입구 vs 고정형(DSI) — 바람과 불의 공학</title>
+<meta name="description" content="23편 2장 — 초음속 흡입구 총람: 외압·내압·혼합압축 3가족, 2D 다단 램프(Oswatitsch 최적 5.65°+6.56°+7.79°, 압축계 0.9066·목 포함 0.2205), 축대칭 원뿔 스파이크, 카렛. ★가변 흡입구: F-14·F-15 2D 램프(AICS·EAIC), Concorde 램프·스필 도어, MiG-25/31, SR-71·MiG-21·Mirage III 이동 원뿔. 고정 DSI(F-35·JF-17·J-10B/C·J-20·KF-21, 30% 가벼움). 종합 비교표(표 2-4), 손계산 2문항. 도해 3·실사 5·표 4·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p23-ch02.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="23편 2장. 초음속 평면·축대칭·가변 흡입구 vs 고정형(DSI)">
+<meta property="og:description" content="외압·내압·혼합압축, 2D 램프·원뿔 스파이크·카렛, 가변 2D 램프(F-14·F-15·Concorde·MiG-25/31)·이동 원뿔(SR-71·MiG-21·Mirage III), DSI(F-35·JF-17·J-20), 종합 비교표, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p23-ch02.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p23-ch02-fig2-variable-vs-dsi.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="23편 · 공기흡입구 총람 — 아음속부터 극초음속·복합엔진까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "23편 2장. 초음속 평면·축대칭·가변 흡입구 vs 고정형(DSI)",
+  "description": "외압·내압·혼합압축, 2D 램프·원뿔 스파이크·카렛, 가변 2D 램프(F-14·F-15·Concorde·MiG-25/31)·이동 원뿔(SR-71·MiG-21·Mirage III), DSI(F-35·JF-17·J-20), 종합 비교표, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p23-ch02.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p23-ch02.html",
+  "image": "https://sangwookjin.github.io/assets/img/p23-ch02-fig2-variable-vs-dsi.png",
+  "articleSection": "23편 · 공기흡입구 총람 — 아음속부터 극초음속·복합엔진까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p23-outline">23편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p23-outline">23편 · 공기흡입구 총람</a>
+        </nav>
+        <p class="eyebrow">23편 · 공기흡입구 총람 — 아음속부터 극초음속·복합엔진까지 · 2장</p>
+        <span class="chip">23편 · 2장</span>
+        <h1>초음속 평면·축대칭·<span style="white-space:nowrap">가변 흡입구</span> vs <span style="white-space:nowrap">고정형(DSI)</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 32분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">마하 1을 넘으면 흡입구의 주인공이 <strong>충격파</strong>로 바뀐다. 충격파를 밖에서 모으느냐(외압축), 안에서 반사시키느냐(내압축), 둘을 섞느냐(혼합압축)로 세 가족이 갈린다. 그리고 1970년대의 해답은 <strong>가변 흡입구</strong>였다 — F-15·F-14·Concorde·MiG-25/31이 램프를 움직이고, SR-71·MiG-21·Mirage III가 원뿔을 움직인다. 2000년대 <strong>고정형 DSI</strong>(F-35·JF-17·J-20)는 그 램프와 구동기를 통째로 버리고 <strong>30 % 가벼운</strong> 입을 내밀었다. 이 장은 그 30년 저울을 숫자로 건다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 초음속 흡입구의 세 가족 — 외압 · 내압 · 혼합압축</h2>
+        <p>초음속 흡입구는 충격파를 <strong>어디에서</strong> 세우는가로 나뉜다. <strong>외압축(External)</strong>은 모든 경사 충격파를 입구 밖에서 만들어 립에 모은다(shock-on-lip). 구조가 단순하고 시동이 쉬운 대신, 설계 마하가 고정이면 다른 마하에서 유출·항력이 커진다. <strong>내압축(Internal)</strong>은 립 안쪽 수축 덕트에서 충격파를 반사시키며 압축한다. 이론적으로는 가장 효율이 높지만, 수축비가 크면 수직충격파를 삼키지 못해 시동되지 않는다(<strong>칸트로비츠 한계</strong>). <strong>혼합압축(Mixed)</strong>은 밖에서 1차로 압축하고 안에서 2차로 압축한다 — SR-71 J58의 이동 스파이크가 대표다(22편 1장).</p>
+        <p>운전 상태는 세 가지로 부른다. 말단 수직충격파가 목에 딱 붙으면 <strong>임계(critical)</strong>, 목 뒤로 조금 밀려 있으면 <strong>초임계(supercritical)</strong>, 목까지 못 들어오고 유량이 부족하면 <strong>아임계(subcritical)</strong>다. 초임계는 여유가 있지만 유출이 생기고, 아임계는 유출이 크고 충격파가 밖으로 튀기 쉽다 — 그 순간이 <strong>언스타트</strong>다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p23-ch02-fig1-compression-types.png" width="1600" height="1000" loading="lazy" decoding="async" alt="초음속 흡입구 세 가족 도해. 위는 외압축으로 램프에서 생긴 세 경사충격파가 카울 립에 모이고 목 뒤에 말단 수직충격파가 선다. 가운데는 내압축으로 립 안쪽에서 충격파가 반사하며 압축되고 목에 수직충격파가 선다. 아래는 혼합압축으로 바깥 램프 충격파 하나와 안쪽 반사 충격파가 이어진 뒤 목 수직충격파가 선다.">
+          <figcaption>그림 2-1. 외압축·내압축·혼합압축(유동 왼쪽 → 오른쪽). ① 경사·반사 충격파, ② 목 부근의 말단(수직) 충격파, ③ 팬·엔진. 외압축은 시동이 쉽고, 내압축은 수축비가 칸트로비츠 한계에 묶이며, 혼합압축은 둘의 장점을 섞는다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-2-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-1</span><h3 class="formula-card__title">θ–β–M — 회전각 θ를 주면 충격파각 β가 나온다</h3></div>
+          <p class="formula-card__where">경사 충격파(약한 해) · 정압비 · 충격파 뒤 마하수 · 총압력비</p>
+          <p class="formula-card__why">평면 램프가 흐름을 θ만큼 꺾을 때, 충격파는 β만큼 눕는다. β를 알면 충격파에 수직인 마하 성분 M<sub>n</sub> = M sinβ로 수직충격파 식을 그대로 써서 압력비·마하수·총압력비를 얻는다. 회전각이 커지면 β도 커지다가 어느 각을 넘으면 ‘강한 해’만 남는다(최대 회전각).</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">θ–β–M</span><span class="eq-body">tanθ = 2 cotβ · (<i>M</i><sub>1</sub>² sin²β − 1) / [<i>M</i><sub>1</sub>²(γ + cos2β) + 2]</span></div>
+            <div class="eq-line"><span class="eq-label">정압비</span><span class="eq-body"><i>p</i><sub>2</sub>/<i>p</i><sub>1</sub> = 1 + (2γ/(γ+1)) · (<i>M</i><sub>n</sub>² − 1)</span></div>
+            <div class="eq-line"><span class="eq-label">충격파 뒤 마하</span><span class="eq-body"><i>M</i><sub>2</sub> = √[(1 + 0.2<i>M</i><sub>n</sub>²)/(γ<i>M</i><sub>n</sub>² − 0.2)] / sin(β − θ)</span></div>
+            <div class="eq-line"><span class="eq-label">총압력비</span><span class="eq-body"><i>p</i><sub>02</sub>/<i>p</i><sub>01</sub> = [((γ+1)<i>M</i><sub>n</sub>²)/((γ−1)<i>M</i><sub>n</sub>²+2)]<sup>3.5</sup> · [(γ+1)/(2γ<i>M</i><sub>n</sub>²−(γ−1))]<sup>2.5</sup></span></div>
+            <div class="eq-line"><span class="eq-label">예 (M 2.0 · θ 10°)</span><span class="eq-body">β = <strong>39.31°</strong>, <i>M</i><sub>n</sub> = 1.267, <i>p</i><sub>2</sub>/<i>p</i><sub>1</sub> = <strong>1.707</strong>, <i>M</i><sub>2</sub> = <strong>1.641</strong>, π = <strong>0.9846</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">θ</td><td><span class="sym-term">회전각(꺾임각)</span> <span class="sym-origin">(flow deflection angle)</span><br><span class="sym-desc">램프가 흐름을 꺾는 각</span></td><td class="sym-unit-cell">deg · rad</td></tr>
+            <tr><td class="sym-cell">β</td><td><span class="sym-term">충격파각</span> <span class="sym-origin">(shock wave angle)</span><br><span class="sym-desc">자유류 방향과 경사충격파가 이루는 각</span></td><td class="sym-unit-cell">deg</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>1</sub>, <i>M</i><sub>2</sub></td><td><span class="sym-term">충격파 전·후 마하수</span> <span class="sym-origin">(upstream / downstream Mach number)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>n</sub></td><td><span class="sym-term">충격파 수직 성분 마하수</span> <span class="sym-origin">(normal Mach number = M₁ sinβ)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>p</i>, <i>p</i><sub>0</sub></td><td><span class="sym-term">정압, 정체압</span> <span class="sym-origin">(static / total pressure)</span></td><td class="sym-unit-cell">Pa · kPa</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">공기 1.4</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 같은 20°를 꺾어도 한 번에 꺾으면(1단) 충격파가 세다. 그래서 2·3단으로 나눈다 — 다음 카드의 <strong>오스와티츠(Oswatitsch) 최적</strong>이다. 17편 7장에서 θ–β–M의 수치 해와 마하 5 예를 자세히 다뤘다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-2-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-2</span><h3 class="formula-card__title">수직충격파 — 목에서 마지막으로 감속</h3></div>
+          <p class="formula-card__where">수직 충격파 · 정압비 · 마하수 · 총압력비</p>
+          <p class="formula-card__why">초음속 흡입구는 경사 충격파로 마하를 내린 뒤, 목(또는 목 뒤)의 <strong>말단 수직충격파</strong>로 아음속으로 바꾼다(초음속 연소 스크램제트는 수직충격파 없이 초음속을 유지한다 — 3장). 수직충격파는 정압을 크게 올리지만 총압력 손실도 크다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정압비</span><span class="eq-body"><i>p</i><sub>2</sub>/<i>p</i><sub>1</sub> = 1 + (2γ/(γ+1)) · (<i>M</i><sub>1</sub>² − 1)</span></div>
+            <div class="eq-line"><span class="eq-label">충격파 뒤 마하</span><span class="eq-body"><i>M</i><sub>2</sub>² = (1 + 0.2<i>M</i><sub>1</sub>²) / (γ<i>M</i><sub>1</sub>² − 0.2)</span></div>
+            <div class="eq-line"><span class="eq-label">총압력비</span><span class="eq-body"><i>p</i><sub>02</sub>/<i>p</i><sub>01</sub> = [((γ+1)<i>M</i><sub>1</sub>²)/((γ−1)<i>M</i><sub>1</sub>²+2)]<sup>3.5</sup> · [(γ+1)/(2γ<i>M</i><sub>1</sub>²−(γ−1))]<sup>2.5</sup></span></div>
+            <div class="eq-line"><span class="eq-label">값 (공기)</span><span class="eq-body">M 2: 0.7209 · M 3: 0.3283 · M 4: 0.1388 · <strong>M 5: 0.0617</strong> · M 6: 0.0297</span></div>
+            <div class="eq-line"><span class="eq-label">정압비 (M 5)</span><span class="eq-body"><i>p</i><sub>2</sub>/<i>p</i><sub>1</sub> = 29.0, <i>M</i><sub>2</sub> = 0.415</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>M</i><sub>1</sub>, <i>M</i><sub>2</sub></td><td><span class="sym-term">수직충격파 전·후 마하수</span> <span class="sym-origin">(upstream / downstream Mach number)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>1</sub>, <i>p</i><sub>2</sub></td><td><span class="sym-term">전·후 정압</span> <span class="sym-origin">(static pressure)</span></td><td class="sym-unit-cell">Pa · kPa</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>01</sub>, <i>p</i><sub>02</sub></td><td><span class="sym-term">전·후 정체압</span> <span class="sym-origin">(total pressure)</span></td><td class="sym-unit-cell">Pa · kPa</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">공기 1.4</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 마하 5에서 수직충격파 하나는 총압력의 94 %를 잃는다. 그래서 수직충격파 앞의 마하를 <strong>경사·반사 충격파로 최대한 낮추는 것</strong>이 흡입구 설계의 핵심이다.</p>
+        </section>
+
+        <h2 id="sec2">2. 2D 다단 램프 — 오스와티츠 최적 설계</h2>
+        <p>가장 고전적인 형상은 <strong>2D 다단 램프</strong>다. 몸체 위에 경사판(램프)을 2~3장 잇고, 각 판 끝에서 생기는 경사충격파로 공기를 나눠서 꺾는다. 오스와티츠(Oswatitsch)의 1940년대 결과는 우아하다 — <strong>각 충격파의 강도(정압비)를 서로 같게 나누는 것이 총압력 회복률을 가장 크게 한다.</strong></p>
+        <p>마하 5, 회전각 합 20°를 3단으로 나눠 보면 <strong>5.65° + 6.56° + 7.79°</strong> — 뒤로 갈수록 조금씩 커진다. 세 충격파의 정압비는 1.94·1.98·2.04로 거의 같고, 총압력 회복률은 0.971·0.968·0.964로 고르게 나뉜다. 압축계 회복률은 <strong>0.9066</strong>, 목의 수직충격파(마하 3.35 → 0.243)까지 포함하면 <strong>0.2205</strong>, 총 정압비는 <strong>101배</strong>다. 같은 20°를 1단으로 꺾으면 0.163(수직 포함)에 그치니, ‘나누는 것’의 위력이 크다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. 마하 5 · 2D 3단 램프(회전각 합 20°) — 오스와티츠 최적 분배 (<code>inlet_overview.csv</code>)</caption>
+            <thead><tr><th>단</th><th>회전각 θ</th><th>충격파각 β</th><th>충격파 뒤 마하수</th><th>정압비 p<sub>2</sub>/p<sub>1</sub></th><th>총압력 회복률</th></tr></thead>
+            <tbody>
+              <tr><td>램프 1</td><td>5.65°</td><td>15.59°</td><td>4.429</td><td>1.940</td><td><strong>0.9710</strong></td></tr>
+              <tr><td>램프 2</td><td>6.56°</td><td>17.83°</td><td>3.882</td><td>1.980</td><td><strong>0.9684</strong></td></tr>
+              <tr><td>램프 3</td><td>7.79°</td><td>20.75°</td><td>3.347</td><td>2.039</td><td><strong>0.9642</strong></td></tr>
+              <tr><td>목 수직충격파</td><td>—</td><td>90°</td><td>0.401</td><td>12.9</td><td>0.2432</td></tr>
+              <tr><td><strong>합계</strong></td><td><strong>20.00°</strong></td><td>—</td><td>목 전 3.347</td><td><strong>101.1</strong></td><td><strong>0.9066 (압축계) / 0.2205 (수직 포함)</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-1. 17편 7장과 같은 계산(<code>design_inlet.py</code> 계열)이다. 세 충격파의 정압비가 거의 같게 나뉜다. 같은 20°의 1단 램프는 회복률 0.163, 2단은 0.208이다.</figcaption>
+        </figure>
+
+        <p>이 ‘최적 분배’는 마하마다 다르다. 마하 2에서 최적은 6.3°+6.7°+7.0°(회복률 0.968)이고, 마하 6에서는 5.5°+6.5°+7.9°(0.135)다. <strong>고정 램프 하나로는 한 마하에서만 shock-on-lip</strong>이 된다. 그래서 넓은 마하를 다니는 기체는 램프를 움직인다 — 이 장의 절반을 차지하는 <strong>가변 흡입구</strong>다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch02-photo1-f15ex.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="하늘을 나는 청회색 F-15EX 전투기를 아래에서 올려다본 사진. 양쪽 흡입구의 사각 입구와 위쪽 가변 램프가 보이고, 쌍둥이 수직 꼬리날개와 날개 아래 무장이 보인다.">
+          <figcaption>그림 2-2. <strong>F-15EX 이글 II</strong>(미 공군 40비행시험비행대). 동체 양옆 사각 흡입구의 위쪽에 <strong>3단 가변 램프</strong>가 들어 있다. F-15는 이 램프로 마하 0.9부터 2.5+까지 충격파를 립에 고정하고, 바이패스 도어로 잉여 유량을 뺀다.<span class="credit">사진: Ethan Wagner, <a href="https://commons.wikimedia.org/wiki/File:F-15EX_Eagle_II.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 축대칭 원뿔 스파이크 — 원추 충격파와 등엔트로피 압축</h2>
+        <p>2D 램프는 몸체 한쪽에만 면이 있다. 동체 앞에 <strong>원뿔(spike, centerbody)</strong>을 세우면 둘레 전체에서 같은 압축을 한 번에 얻는다. 원추 충격파의 해는 테일러(Taylor)와 마콜(Maccoll)이 1934년에 축대칭 상미분방정식으로 풀었다(17편 7장). 같은 회전각에서 평면 쐐기보다 충격파가 더 눕고, 나머지 꺾임은 원뿔면 위의 <strong>등엔트로피 압축</strong>으로 처리한다.</p>
+        <p>축대칭 스파이크는 <strong>고정형</strong>(영국 Electric Lightning, 콘코드용 시험 등)과 <strong>이동형</strong>이 있다. 이동형은 마하에 따라 원뿔을 앞뒤로 옮겨 포획 면적과 목 면적을 동시에 바꾼다. MiG-21은 초기형이 세 위치(마하 1.5 이하 후퇴 · 1.5~1.9 중간 · 1.9 이상 전진)였고, 후기형(PF)은 <strong>UVD-2M</strong> 제어계가 압축기 앞뒤 압력을 읽어 연속으로 움직인다. 프랑스 <strong>미라주 III</strong>는 가동 반원뿔(‘souris’, 쥐)을 달아 마하에 맞췄다 — 피토 입구로는 마하 1.89에서 막혔던 속도를 넘기 위해서였다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch02-photo4-mig21.jpg" width="1000" height="1300" loading="lazy" decoding="async" alt="박물관에 전시된 MiG-21 전투기의 정면 사진. 원형 흡입구 한가운데 금속 원뿔(충격파 원뿔)이 뾰족하게 나와 있고, 동체 위쪽에 캐노피와 조종석이 보인다.">
+          <figcaption>그림 2-3. 하노버 항공박물관의 <strong>MiG-21</strong> 정면. 원형 입구 가운데 뾰족한 <strong>충격파 원뿔(inlet cone)</strong>이 보인다. 마하 1.9 이상에서는 이 원뿔이 앞으로 나와 원추 충격파를 카울 립에 맞춘다.<span class="credit">사진: kitmasterbloke, <a href="https://commons.wikimedia.org/wiki/File:Hannover_Air_Museum_MiG-21_nose_cone_(6755600615).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 카렛(Caret) — 각진 립이 만드는 3차원 충격파</h2>
+        <p><strong>카렛(caret)</strong> 흡입구는 립(입구 앞전)을 <strong>화살촉(^) 모양으로 비스듬히 꺾은</strong> 3차원 입구다. 립이 비스듬하므로 충격파가 평면이 아니라 원추·3차원으로 생겨, 큰 받음각에서도 유동이 한쪽으로 쏠리지 않는다. 스텔스 전투기의 대표 형상으로 <strong>F-22 랩터</strong>가 카렛 입구를 쓴다.</p>
+        <p>JSF(합동타격전투기) 사업은 1994년 <strong>카렛 입구 vs DSI</strong>를 정면으로 비교했다. 결과는 DSI의 승리 — 30 % 가볍고 생산·정비비가 낮으면서 성능 요구를 만족했다. 중국의 J-20도 설계 과정에서 카렛에서 <strong>DSI</strong>로 갈아탔다(압력 회복률은 카렛보다 약간 낮지만 더 가볍고 저렴하다는 평가).</p>
+
+        <h2 id="sec5">5. ★ 가변 흡입구 — 램프를 움직여 충격파를 붙잡는다</h2>
+        <p>초음속 흡입구의 숙명은 <strong>설계 마하가 하나뿐</strong>이라는 것이다. 마하가 변하면 같은 램프각에서 충격파가 립 앞(아임계)으로 나오거나 립 뒤(초임계)로 들어간다. 가변 흡입구는 램프·원뿔·포획 면적·목 면적을 <strong>마하 스케줄</strong>에 따라 바꿔, 매 마하에서 ‘충격파가 립에 모이는’ 상태를 유지한다. 대가는 무게·구동기·정비·복잡한 제어계다.</p>
+
+        <h3 id="sec5-1">5-1. 가변 2D 램프 — F-14 · F-15 · Concorde · MiG-25/31</h3>
+        <p><strong>F-15</strong>는 2차원 3단 램프 외압축이다. 경사 충격파 3장 + 말단 수직충격파 1장으로 압축하며, <strong>1번과 3번 램프를 독립 구동</strong>하고 2번은 그에 종속된다. <strong>EAIC(Electronic Air Inlet Controller)</strong>가 1번 램프를 마하·전온도·받음각으로, 3번 램프를 마하·전온도로, 바이패스 도어를 마하·덕트 마하로 스케줄한다. 램프가 움직이며 <strong>포획 면적 자체가 변해 유출 항력을 줄인다</strong> — 설계점 램프각은 7°·8°·8°, 최대 마하 2.5다.</p>
+        <p><strong>F-14 톰캣</strong>은 사각 입구 상부에 <strong>힌지식 램프 3개</strong>를 둔 4-충격파 2차원 흡입구다. AICS(Air Inlet Control System)가 1·2번 램프를 마하 0.5부터, 3번 램프를 마하 0.9부터 움직이고, 마하 2.2 이상에서는 마하만의 함수로 스케줄한다. 입구 지붕의 <strong>바이패스 도어</strong>, 3번 램프 앞의 <strong>블리드 슬롯</strong>(경계층 제거)으로 충격파를 안정시킨다. 입구를 <strong>비스듬히 잘라(raked)</strong> 큰 받음각에서도 유동을 잡는다.</p>
+        <p><strong>콘코드</strong>는 흡입구가 대부분의 승부를 가른 비행기다. 사각 단면 <strong>상부에 가동 램프 2개</strong>, 바닥에 <strong>스필 도어</strong>, 그 안쪽에 <strong>보조 입구 베인</strong>이 있다. 마하 1.3 이하에서는 램프를 완전히 올리고 스필 도어를 닫는다. 마하 1.3 이상부터 램프와 스필 도어를 압력비·마하·엔진 회전수 N1·받음각의 스케줄로 움직여, 충격파를 아래쪽 날카로운 립에 모으고 들어가는 공기를 <strong>마하 약 0.5</strong>로 늦춘다. 마하 2에서 램프는 가동 범위의 절반을 넘게 내려간다(최대 마하 2.04).</p>
+        <p><strong>MiG-25/31</strong>은 동체 옆의 큰 사각(2차원) 흡입구에 <strong>수평 가동 램프</strong>를 둔다. 아래쪽 문은 3위치로 움직이고, 흡입구 위 동체에는 경계층 흡입 채널 3개가 있다. MiG-31은 여기에 <strong>힌지식 아래 립</strong>을 더해 램프와 함께 조절한다(최대 마하 2.83).</p>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch02-photo2-f14.jpg" width="1280" height="850" loading="lazy" decoding="async" alt="박물관 격납고에 전시된 회색 F-14 톰캣을 정면에서 찍은 사진. 기수 아래 양옆의 사각 흡입구와 그 위의 가변 램프, 날개가 접혀 있는 모습이 보인다.">
+          <figcaption>그림 2-4. 스미스소니언 우드바–하지 센터의 <strong>F-14 톰캣</strong>. 기수 양옆 사각 입구 위쪽의 램프가 잘 보인다. 가변 램프 3개와 바이패스 도어로 마하 2.34(시험 2.5)까지 충격파를 붙잡았다.<span class="credit">사진: Babbage, <a href="https://commons.wikimedia.org/wiki/File:F-14_Tomcat_from_front.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.5 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch02-photo3-concorde.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="박물관 격납고에 전시된 콘코드의 날개 아래쪽에서 올려다본 사진. 사각 엔진 흡입구 여러 개와 안쪽의 가동 램프·스필 도어가 보인다.">
+          <figcaption>그림 2-5. 우드바–하지 센터의 <strong>콘코드</strong> 엔진 흡입구. 사각 입구 안쪽의 가동 램프와 스필 도어, 보조 입구 베인이 보인다. 콘코드는 이 가변 흡입구로 마하 2.04에서도 엔진에 마하 0.5의 공기를 넘겼다.<span class="credit">사진: Alpacaaviator, <a href="https://commons.wikimedia.org/wiki/File:Concorde_Intake_Udvar-Hazy.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-2. 가변 2D 램프 항공기 비교 — F-14 · F-15 · Concorde · MiG-25/31</caption>
+            <thead><tr><th>기체</th><th>흡입구 형상</th><th>스케줄·구동</th><th>블리드·바이패스</th><th>최대 마하</th></tr></thead>
+            <tbody>
+              <tr><th>F-14 톰캣</th><td>2차원 4-충격파 · 레이크드 사각 입구</td><td>AICS: 상부 힌지 램프 3개 — 1·2번 M 0.5부터, 3번 M 0.9부터; M 2.2+는 마하만의 함수</td><td>지붕 바이패스 도어 · 3번 램프 앞 블리드 슬롯</td><td>M 2.34 (시험 2.5)</td></tr>
+              <tr><th>F-15 이글</th><td>2차원 3단 램프 외압축 — 경사 3 + 수직 1</td><td>EAIC: 1·3번 램프 독립 구동(2번 종속), 마하·전온도·AoA 스케줄; 가변 포획</td><td>블리드 슬롯 · 바이패스 도어(마하·덕트 마하 스케줄)</td><td>M 2.5</td></tr>
+              <tr><th>Concorde</th><td>사각 단면 상부 램프 2개 + 바닥 스필 도어</td><td>M 1.3 이하 램프 올림·스필 닫힘; M 1.3+ 압력비·마하·N1·AoA 스케줄; M 2에서 램프 절반 이상 하강</td><td>스필 도어 · 보조 입구 베인(이륙) · 아랫면 다공 블리드</td><td>M 2.04</td></tr>
+              <tr><th>MiG-25 / MiG-31</th><td>옆쪽 2차원 사각 입구 — 수평 가동 램프</td><td>램프·아래 문 3위치(MiG-25); MiG-31은 힌지식 아래 립 + 가동 램프</td><td>흡입구 위 경계층 흡입 채널 3개 · 아래 문</td><td>M 2.83</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-2. 가변 2D 램프는 ‘충격파를 립에 고정’하고 ‘포획 면적·목 면적’을 함께 바꾼다. 콘코드가 마하 2에서 들어가는 공기를 마하 약 0.5로 늦추는 것은 램프와 스필 도어의 합작이다.</figcaption>
+        </figure>
+
+        <h3 id="sec5-2">5-2. 이동 원뿔 스파이크 — SR-71 · MiG-21 · Mirage III</h3>
+        <p>축대칭 스파이크의 이동 방향은 <strong>형식에 따라 반대</strong>다. 오스와티츠형(MiG-21)은 마하가 오르면 원뿔을 <strong>앞으로</strong> 내보내 원추 충격파를 립에 맞춘다. SR-71의 혼합압축형은 마하가 오르면 원뿔을 <strong>뒤로</strong>(26 in = 66 cm) 들여보내 포획 면적을 키우고 내부 목을 좁힌다. 어느 쪽이든 목표는 같다 — 충격파를 목에 붙잡고, 블리드·바이패스로 위치를 미세 조정하는 것.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-3. 이동 원뿔 스파이크 항공기 — SR-71 · MiG-21 · Mirage III</caption>
+            <thead><tr><th>기체</th><th>원뿔·이동</th><th>압축 방식</th><th>마하 범위</th><th>특징</th></tr></thead>
+            <tbody>
+              <tr><th>SR-71 블랙버드</th><td>13° 원뿔 · 26 in(66 cm) 후퇴</td><td>혼합압축(외압 + 내압)</td><td>M 1.6 → 3.2 (0.1 M당 1.6 in)</td><td>0.809 회복률 · 쇼크 트랩·바이패스 도어 · DAFICS 자동 재시동(<a href="p22-ch01.html">22편 1장</a>)</td></tr>
+              <tr><th>MiG-21</th><td>초기 3위치(후퇴·중간·전진) → PF형 연속 제어(UVD-2M)</td><td>외압축 + 원추 등엔트로피</td><td>M 1.5 이하 후퇴 · 1.5~1.9 중간 · 1.9+ 전진</td><td>원형 피토 입구 · 후기형은 압축기 앞뒤 압력으로 원뿔 위치 결정</td></tr>
+              <tr><th>Mirage III</th><td>가동 반원뿔 ‘souris(쥐)’ · 마하에 따라 이동</td><td>외압축(반원뿔)</td><td>M 2.2급</td><td>피토 입구로 M 1.89에서 막힌 뒤 가동 반원뿔로 돌파</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-3. 같은 ‘이동 원뿔’이라도 MiG-21은 마하가 오르면 앞으로, SR-71은 뒤로 간다. 방향은 형식(순외압 vs 혼합압)이 정한다.</figcaption>
+        </figure>
+
+        <h3 id="sec5-3">5-3. 고정형의 반격 — DSI(무다이버터 초음속 흡입구)</h3>
+        <p>초음속 흡입구의 골칫거리는 <strong>경계층</strong>이다. 동체를 타고 오는 느린 공기층이 입구로 들어가면 충격파와 만나 박리하고 왜곡을 키운다. 고전 초음속 흡입구는 입구 앞에 <strong>다이버터(분리판)</strong>를 세워 경계층을 떼어 냈다.</p>
+        <p><strong>DSI(Diverterless Supersonic Inlet, 무다이버터 초음속 흡입구)</strong>는 그 판을 없앤다. 대신 입구 앞 동체에 매끈한 3차원 혹(<strong>범프, bump</strong>)을 두른다. 범프는 ① 표면 압력 구배로 경계층을 옆으로 밀어내고, ② 스스로 압축면 역할을 해 3차원 충격파를 만든다. <strong>전방으로 스윕한 카울 립</strong>이 남은 경계층을 옆으로 흘려보내고, 안쪽 <strong>S-덕트</strong>가 팬을 가려 RCS를 줄인다.</p>
+        <p>숫자가 인상적이다. JSF 사업의 비교에서 DSI는 기존 흡입구보다 <strong>30 % 가벼웠고</strong> 생산·정비비가 낮았다(Code One, 2000). 1996년 F-16에 달아 <strong>12회 비행을 9일</strong>에 마쳐 마하 2.0까지 문제없이 작동했고, 2000년 X-35를 거쳐 F-35에 들어갔다. 중국·파키스탄의 <strong>JF-17</strong>(초기형은 범프에 미세 흡입 구멍), <strong>J-10B/C</strong>, <strong>J-20</strong>, FC-31/J-35, 한국 <strong>KF-21</strong>도 DSI 계열이다. 다만 성능 상한은 <strong>마하 2 안팎</strong> — 마하 2.5~3을 넘나드는 기체(요격기·초음속 여객기)에는 여전히 가변 흡입구가 남는다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p23-ch02-photo5-f35-dsi.jpg" width="700" height="390" loading="lazy" decoding="async" alt="활주로에 내려앉는 짙은 회색 F-35A 전투기의 옆모습 사진. 기수 옆 흡입구 앞에 매끈하게 부푼 범프가 보이고, 쌍둥이 꼬리날개가 서 있다.">
+          <figcaption>그림 2-6. <strong>F-35A 라이트닝 II</strong>(미 공군 6무기비행대). 기수 옆 흡입구 앞의 매끈한 <strong>범프(bump)</strong>가 DSI의 표식이다. 다이버터도 바이패스 틈도 없이, 범프와 전방 스윕 카울·S-덕트가 경계층·압축·팬 차폐를 한꺼번에 맡는다.<span class="credit">사진: Noah Wulf, <a href="https://commons.wikimedia.org/wiki/File:USAF_F-35A_Lightning_II_Landing_2.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소·자름)</span></figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-2-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-3</span><h3 class="formula-card__title">가변 램프의 회계 — 포획 면적과 유출 항력</h3></div>
+          <p class="formula-card__where">질량 보존 · 포획 면적 · 유출 항력(2장 예제)</p>
+          <p class="formula-card__why">램프를 움직이면 하이라이트를 지나는 유량관 단면 A_h가 바뀐다. 엔진이 요구하는 유량보다 많이 잡히면 남는 공기가 옆으로 빠지며 유출 항력이 된다. 가변 램프는 A_h를 줄여 이 항력을 없앤다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">포획 유량</span><span class="eq-body"><i>ṁ</i><sub>cap</sub> = <i>ρ</i><sub>∞</sub> · <i>V</i><sub>∞</sub> · <i>A</i><sub>h</sub></span></div>
+            <div class="eq-line"><span class="eq-label">필요 포획 면적</span><span class="eq-body"><i>A</i><sub>c</sub> = <i>ṁ</i><sub>req</sub> / (<i>ρ</i><sub>∞</sub> · <i>V</i><sub>∞</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">유출률</span><span class="eq-body"><i>f</i><sub>sp</sub> = 1 − <i>A</i><sub>c</sub> / <i>A</i><sub>h</sub></span></div>
+            <div class="eq-line"><span class="eq-label">유출 항력</span><span class="eq-body"><i>D</i><sub>spill</sub> ≈ (<i>ṁ</i><sub>cap</sub> − <i>ṁ</i><sub>req</sub>) · <i>V</i><sub>∞</sub></span></div>
+            <div class="eq-line"><span class="eq-label">예 (M 2.0 · 15 km)</span><span class="eq-body"><i>ρ</i> 0.1937, <i>V</i> 590.1 m/s, <i>A</i><sub>h</sub> 0.45 m², <i>ṁ</i><sub>req</sub> 45 kg/s</span></div>
+            <div class="eq-line"><span class="eq-label">결과</span><span class="eq-body"><i>ṁ</i><sub>cap</sub> = 51.43 kg/s, <i>A</i><sub>c</sub> = 0.394 m² → 유출 12.5 %</span></div>
+            <div class="eq-line"><span class="eq-label">유출 항력</span><span class="eq-body">(51.43 − 45.0) × 590.1 = <strong>3,796 N ≈ 3.8 kN</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>cap</sub>, <i>ṁ</i><sub>req</sub></td><td><span class="sym-term">포획 유량, 엔진 요구 유량</span> <span class="sym-origin">(captured / required mass flow)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i><sub>∞</sub>, <i>V</i><sub>∞</sub></td><td><span class="sym-term">자유류 밀도, 속도</span> <span class="sym-origin">(freestream density / velocity)</span></td><td class="sym-unit-cell">kg/m³ · m/s</td></tr>
+            <tr><td class="sym-cell"><i>A</i><sub>h</sub>, <i>A</i><sub>c</sub></td><td><span class="sym-term">하이라이트 면적, 필요 포획 단면</span> <span class="sym-origin">(highlight area / required capture area)</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell"><i>f</i><sub>sp</sub></td><td><span class="sym-term">유출률</span> <span class="sym-origin">(spillage ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>D</i><sub>spill</sub></td><td><span class="sym-term">유출 항력</span> <span class="sym-origin">(spillage drag)</span><br><span class="sym-desc">운동량 손실 최소값</span></td><td class="sym-unit-cell">N</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 이 예에서 램프가 A_h를 0.394 m²로 줄이면 유출은 0 — 3.8 kN을 아낀다. 그런데 실제 가변 흡입구는 유량을 줄이는 대신 <strong>바이패스 도어</strong>로 잉여분을 엔진 바깥으로 돌리고, 블리드로 경계층을 뺀다. ‘유출 0’은 이상값이고, 실제는 블리드·바이패스도 질량 회계에 들어간다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-2-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-4</span><h3 class="formula-card__title">질량 회계 — 포획한 공기는 어디로 가나</h3></div>
+          <p class="formula-card__where">질량 보존 · 블리드 · 바이패스 · 유출</p>
+          <p class="formula-card__why">초음속 흡입구가 잡은 공기는 전부 엔진으로 가지 않는다. 경계층을 뽑는 <strong>블리드</strong>, 말단 충격파 위치를 조절하는 <strong>바이패스</strong>, 그리고 옆으로 빠지는 <strong>유출</strong>로 나뉜다. 가변 흡입구는 이 네 갈래의 비율을 마하·받음각에 따라 바꾼다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">질량 보존</span><span class="eq-body"><i>ṁ</i><sub>cap</sub> = <i>ṁ</i><sub>eng</sub> + <i>ṁ</i><sub>bleed</sub> + <i>ṁ</i><sub>bypass</sub> + <i>ṁ</i><sub>spill</sub></span></div>
+            <div class="eq-line"><span class="eq-label">분율</span><span class="eq-body"><i>f</i><sub>b</sub> = <i>ṁ</i><sub>bleed</sub>/<i>ṁ</i><sub>cap</sub>, &nbsp; <i>f</i><sub>by</sub> = <i>ṁ</i><sub>bypass</sub>/<i>ṁ</i><sub>cap</sub>, &nbsp; <i>f</i><sub>sp</sub> = <i>ṁ</i><sub>spill</sub>/<i>ṁ</i><sub>cap</sub></span></div>
+            <div class="eq-line"><span class="eq-label">예 (M 2.0 · 15 km)</span><span class="eq-body"><i>ṁ</i><sub>cap</sub> 51.43 = 엔진 45.0 + 블리드 2.5 + 바이패스 2.0 + 유출 1.93 kg/s</span></div>
+            <div class="eq-line"><span class="eq-label">분율</span><span class="eq-body">블리드 4.9 % · 바이패스 3.9 % · 유출 3.8 % (유출 항력 1.93 × 590.1 = <strong>1,139 N</strong>)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>cap</sub></td><td><span class="sym-term">포획 유량</span> <span class="sym-origin">(captured mass flow)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>eng</sub></td><td><span class="sym-term">엔진(코어·팬)으로 가는 유량</span> <span class="sym-origin">(engine mass flow)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>bleed</sub></td><td><span class="sym-term">블리드 유량</span> <span class="sym-origin">(boundary-layer bleed mass flow)</span><br><span class="sym-desc">경계층·충격파 간섭을 줄이려 뽑는 공기</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>bypass</sub></td><td><span class="sym-term">바이패스 유량</span> <span class="sym-origin">(bypass mass flow)</span><br><span class="sym-desc">엔진 바깥·노즐 냉각 등으로 돌리는 공기</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>spill</sub></td><td><span class="sym-term">유출 유량</span> <span class="sym-origin">(spilled mass flow)</span><br><span class="sym-desc">입구 밖으로 밀려나는 공기</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>f</i><sub>b</sub>, <i>f</i><sub>by</sub>, <i>f</i><sub>sp</sub></td><td><span class="sym-term">블리드·바이패스·유출 분율</span> <span class="sym-origin">(bleed / bypass / spillage fraction)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> F-15의 바이패스 도어는 ‘마하·덕트 마하’ 스케줄로 열려, 충격파를 목에 고정하고 여분 유량을 밖으로 돌린다. SR-71은 블리드·바이패스 20 %를 뽑아 애프터버너로 보내 <strong>추력에도 쓴다</strong>(22편 2장). 어느 기체든 ‘유출’은 0에 가깝게, ‘블리드·바이패스’는 필요한 만큼만.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p23-ch02-fig2-variable-vs-dsi.png" width="1600" height="910" loading="lazy" decoding="async" alt="가변 흡입구와 고정 DSI를 세 칸으로 비교한 도해. 첫째 칸은 위쪽 카울과 아래쪽 3단 가변 램프, 둘째 칸은 이동 원뿔 스파이크와 SR-71·MiG-21 이동 방향, 셋째 칸은 동체 밑면 범프와 전방 스윕 카울·S-덕트를 그린 DSI이다. 아래에 각 형식의 대표 기체와 장단점이 적혀 있다.">
+          <figcaption>그림 2-7. 가변 2D 램프 vs 이동 원뿔 스파이크 vs 고정 DSI. 유동은 왼쪽 → 오른쪽. 왼쪽: 램프가 내려가며 충격파를 립에 고정. 가운데: 원뿔이 앞뒤로 움직여 포획·목 면적을 바꿈(SR-71 후퇴·MiG-21 전진). 오른쪽: 범프가 경계층을 옆으로 밀어내고 S-덕트로 팬을 차폐.</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 가변 vs 고정 — 종합 비교표와 그래프</h2>
+        <p>그림 2-8은 마하 2~6에서 2D 램프의 회복률(회전각 합 20°, 목 수직충격파 포함)과 가족별 운용 마하 영역을 함께 보여 준다. 마하가 오를수록 3단·가변의 이점이 커지지만 절대 회복률은 마하 5에서 0.22로 떨어진다 — 그래서 마하 5 이상에서는 3장의 내부압축·3D로 간다. 오른쪽 그래프는 ‘어느 가족이 어느 마하를 맡는가’를 한눈에 보인다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p23-ch02-fig3-recovery-envelope.png" width="1600" height="626" loading="lazy" decoding="async" alt="두 칸 그래프. 왼쪽은 마하 2에서 6까지 수직충격파, 1단, 2단, 마하 5 최적 고정 3단, 마하별 최적 3단 램프의 총압력 회복률 곡선이다. 오른쪽은 피토 나셀, 2D 고정 램프, 2D 가변 램프, 이동 원뿔, 고정 DSI, 부즈만·REST, 웨이브라이더의 운용 마하 범위 막대이다.">
+          <figcaption>그림 2-8. (a) 2D 램프의 총압력 회복률(마하 2~6, 회전각 합 20°, 목 수직충격파 포함) — 가변(마하별 최적)이 마하 2~6 전 구간에서 고정보다 높다. (b) 흡입구 가족별 운용 마하 영역(대표값). DSI는 마하 2 안팎까지, 가변 램프·이동 원뿔은 마하 3 안팎까지, 부즈만·REST·웨이브라이더는 마하 4 이상을 맡는다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-4. 가변 흡입구 vs 고정형(DSI) 종합 비교 — 30년 저울</caption>
+            <thead><tr><th>항목</th><th>가변 2D 램프</th><th>이동 원뿔 스파이크</th><th>고정형 DSI</th></tr></thead>
+            <tbody>
+              <tr><th>압력 회복률</th><td>높음 — 마하별 shock-on-lip (M 2~3에서 0.85~0.93)</td><td>높음 — 축대칭, 원추+등엔트로피 (M 2~3.2에서 0.80~0.90)</td><td>M 2 안팎까지 양호 — 카렛보다 약간 낮다는 평가, 기종·조건차</td></tr>
+              <tr><th>운용 마하 범위</th><td><strong>M 0.9 ~ 3.0+</strong></td><td><strong>M 1.2 ~ 3.2</strong></td><td><strong>M 0 ~ 2.0</strong></td></tr>
+              <tr><th>무게</th><td>무거움 — 램프 2~3장·액추에이터·링크</td><td>무거움 — 원뿔·구동 실린더·내부 공간</td><td><strong>30 % 가벼움</strong> (JSF 비교, Code One 2000)</td></tr>
+              <tr><th>구동기·복잡도</th><td>유압 서보 다수 + EAIC/AICS 제어 컴퓨터</td><td>유압·전기 서보 + 압력 피드백(UVD-2M 등)</td><td><strong>구동 부품 0</strong> — 움직이는 것이 없다</td></tr>
+              <tr><th>정비성</th><td>복잡 — 링크·씰·구동기 점검</td><td>복잡 — 원뿔 슬라이드·씰</td><td>단순 — 생산·정비비 최소</td></tr>
+              <tr><th>스텔스 RCS</th><td>램프·틈새·다이버터에서 반사</td><td>원뿔·카울 각도 반사</td><td><strong>유리</strong> — 다이버터 틈새 없음, 범프·S-덕트로 팬 차폐</td></tr>
+              <tr><th>설계 마하 밖 성능</th><td>스케줄로 맞춤 — 넓은 범위에서 손실 작음</td><td>스케줄로 맞춤 — 축대칭이라 받음각에 민감</td><td>설계점 고정 — M 2+에서는 가변보다 불리</td></tr>
+              <tr><th>대표 기체</th><td>F-15 · F-14 · Concorde · MiG-25/31</td><td>SR-71 · MiG-21 · Mirage III</td><td>F-35 · JF-17 · J-10B/C · J-20 · KF-21</td></tr>
+              <tr><th>한 줄</th><td><strong>넓은 마하를 산다</strong></td><td><strong>축대칭·충격파 집중</strong></td><td><strong>무게·복잡함·RCS를 버린다</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-4. 답은 ‘어느 마하까지 가는가’다. M 2 안팎 주력 전투기는 DSI, M 2.5~3을 넘나드는 요격기·초음속 여객기는 가변 흡입구. (DSI의 ‘M 2 안팎 상한’은 현재 실전 기체들의 운용 범위를 뜻한다 — 원리상 더 높은 마하도 가능하지만, 그 영역은 가변·내부압축이 더 유리하다.)</figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. 마하 2.0 · 15 km — 10° 램프 두 장 + 말단 수직충격파</strong>
+          고도 15 km 표준대기(<i>T</i> 216.65 K, <i>a</i> 295.07 m/s)에서 마하 2.0으로 날고, 10° 램프 두 장(총 20°) 뒤에 말단 수직충격파가 선 흡입구를 본다. (1) 첫 램프의 β·<i>M</i><sub>2</sub>·<i>p</i><sub>2</sub>/<i>p</i><sub>1</sub>·회복률을 구하라. (2) 둘째 램프 뒤의 <i>M</i><sub>3</sub>와 온도 <i>T</i><sub>3</sub>, 압축계 회복률을 구하라. (3) 말단 수직충격파까지 포함한 총 회복률을 구하라. (4) 오스와티츠 최적 분배(9.61°+10.39°)와 견주라.
+        </div>
+        <p><strong>풀이.</strong> (1) θ 10° · M 2.0에서 θ–β–M: β = <strong>39.31°</strong>, <i>M</i><sub>n</sub> = 2 × sin39.31° = 1.267; <i>p</i><sub>2</sub>/<i>p</i><sub>1</sub> = 1 + 1.1667 × (1.267² − 1) = <strong>1.707</strong>; <i>M</i><sub>2</sub> = <strong>1.641</strong>; 회복률 <strong>0.9846</strong>. (2) 둘째 램프(θ 10°, M 1.641): β = 49.38°, <i>p</i><sub>3</sub>/<i>p</i><sub>2</sub> = 1.643, <i>M</i><sub>3</sub> = <strong>1.285</strong>, 회복률 0.9877. 밀도비 첫 단 1.458, 둘째 단 1.420 → <i>T</i><sub>2</sub> = 216.65 × (1.707/1.458) = 253.5 K, <i>T</i><sub>3</sub> = 216.65 × (1.707×1.643)/(1.458×1.420) = <strong>293.2 K</strong>. 압축계 회복률 = 0.9846 × 0.9877 = <strong>0.9725</strong>. (3) 말단 수직충격파(M 1.285): 회복률 0.9819, 정압비 1.759 → 총 회복률 = 0.9725 × 0.9819 = <strong>0.9549</strong>, 총 정압비 = 1.707 × 1.643 × 1.759 = <strong>4.93배</strong>. (4) 최적 분배(9.61°+10.39°)의 총 회복률은 <strong>0.9550</strong> — 거의 같다. 마하 2처럼 낮은 속도에서는 ‘같은 각 두 장’이 이미 최적에 가깝다.</p>
+        <div class="callout">
+          <strong>예제 2. 가변 램프의 값 — 마하 2.0 · 15 km에서 유출 12.5 %를 없애면?</strong>
+          고도 15 km(<i>ρ</i> 0.1937 kg/m³, <i>V</i> 590.1 m/s)에서 하이라이트 면적 0.45 m², 엔진 요구 유량 45.0 kg/s다. (1) 포획 유량과 필요 포획 면적을 구하라. (2) 유출률과 유출 항력을 구하라. (3) 램프가 하이라이트를 필요 포획 면적에 맞추면 유출 항력은 얼마나 줄어드는가? (4) 실제 기체가 이 잉여분을 그냥 버리지 않고 바이패스 도어로 돌리는 이유를 설명하라.
+        </div>
+        <p><strong>풀이.</strong> (1) <i>ṁ</i><sub>cap</sub> = 0.1937 × 590.1 × 0.45 = <strong>51.43 kg/s</strong>; <i>A</i><sub>c</sub> = 45.0 / (0.1937 × 590.1) = <strong>0.3937 m²</strong>. (2) <i>f</i><sub>sp</sub> = 1 − 0.3937/0.45 = <strong>0.125(12.5 %)</strong>; <i>D</i><sub>spill</sub> = (51.43 − 45.0) × 590.1 = <strong>3,796 N ≈ 3.8 kN</strong>. (3) 하이라이트를 0.394 m²로 줄이면 유출은 0 → <strong>3.8 kN을 아낀다</strong> (추력 100 kN 기체의 3.8 %). (4) 잉여 공기를 바이패스 도어로 엔진 바깥(노즐 냉각·후방 동체)으로 보내면, 유출 항력을 줄이면서 <strong>말단 충격파 위치(안정 여유)</strong>를 조절할 수 있다. F-15의 바이패스 도어 스케줄이 그 예다.</p>
+
+        <h2 id="sec8">8. 정리 — 그리고 3장으로</h2>
+        <p>2장의 답을 한 줄로 줄이면 이렇다. <strong>초음속 흡입구는 ‘충격파를 어디서 세우느냐’의 기술이고, 넓은 마하를 다니려면 램프·원뿔을 움직여야 하며, 마하 2 안팎만 다닌다면 DSI로 무게·복잡함·RCS를 버리는 것이 이득이다.</strong></p>
+        <p>그런데 마하 5를 넘으면 2D 램프의 회복률은 0.22로 내려앉고, 측면 누설·긴 길이·점성 손실이 커진다. 3장에서는 <strong>부즈만 내부압축</strong>(이론 1.00, 시동 한계 1.54), <strong>절단 부즈만</strong>(0.094), <strong>REST</strong>(사각→타원 천이, 수축비 1.49), 그리고 <strong>웨이브라이더</strong>(X-43A·X-51A)가 이 벽을 어떻게 넘으려 했는지 본다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>inlet_overview.py</code>를 실행해 <code>ramp_M5_3stage</code> 줄의 θ 5.65·6.56·7.79°와 <code>p0_total</code> 0.2205를 확인한다. ② <code>ramp_sweep</code>에서 마하 2~6의 opt3 분배가 조금씩 달라지는지 본다. ③ <code>ch02_oblique_M2_theta10</code>의 β 39.31°·M2 1.641을 손으로 검산한다. ④ <code>ch02_spill_example</code>의 spill_drag 3796 N이 예제 2와 같은지 확인한다. ⑤ 내가 아는 전투기(F-15·F-14·F-35·KF-21)의 흡입구를 찾아 ‘가변인가 DSI인가’로 분류하고, 그 기체의 최대 마하와 비교해 본다.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/citations/19950026591" rel="noopener">Bushman &amp; Nobbs, NASA Dryden (1995) — F-15 Propulsion System (EAIC, 3-ramp)</a> · <a href="https://man.fas.org/dod-101/sys/ac/f-14.htm" rel="noopener">FAS — F-14 Tomcat (2D 4-shock intake, variable ramps, bypass door)</a> · <a href="https://www.heritageconcorde.com/air-in-take-system" rel="noopener">Heritage Concorde — Concorde Air Intakes</a> · <a href="https://en.wikipedia.org/wiki/Inlet_cone" rel="noopener">Wikipedia — Inlet cone (MiG-21, SR-71, Mirage)</a> · <a href="https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-21" rel="noopener">Wikipedia — Mikoyan-Gurevich MiG-21 (inlet cone positions)</a> · <a href="https://www.dassault-aviation.com/en/passion/aircraft/military-dassault-aircraft/mirage-iii/" rel="noopener">Dassault Aviation — Mirage III (moving shock cone ‘souris’)</a> · <a href="https://www.codeonemagazine.com/f35_article.html?item_id=181" rel="noopener">Code One (2000) — F-35 Diverterless Supersonic Inlet Testing</a> · <a href="https://en.wikipedia.org/wiki/Diverterless_supersonic_inlet" rel="noopener">Wikipedia — Diverterless supersonic inlet</a> · <a href="p17-ch07.html">11편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST</a> · <a href="p22-ch01.html">22편 1장. 이동 스파이크 흡입구 — 경사 충격파, 블리드, 언스타트</a> · <a href="p23-prologue.html">23편 프롤로그. 흡입구가 왜 ‘엔진의 숨통’이자 마하 3+ 추력의 절반인가</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p23-ch01.html">
+          <span class="k">이전 글</span>
+          <span class="t">23편 1장. 아음속·천음속 흡입구 — 벨마우스·나셀 립·S-덕트</span>
+        </a>
+        <a class="next" href="p23-ch03.html">
+          <span class="k">다음 글</span>
+          <span class="t">23편 3장. 극초음속 3D 흡입구 — 부즈만(Busemann)·REST·웨이브라이더</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224j"></script>
+</body>
+</html>
