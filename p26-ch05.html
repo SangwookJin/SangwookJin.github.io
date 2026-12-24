@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>26편 5장. 로켓 터보펌프 — 지옥을 돌리는 소형 발전소 — 바람과 불의 공학</title>
+<meta name="description" content="26편 5장 — 로켓 터보펌프: 인듀서·캐비테이션·NPSH(F-1 LOX 입구 65 psia→NPSH 31.0 m, RP-1 39.0 m, 흡입 비속도 526=27,150 US → 인듀서 필요, 탱크 20 psia+15 m 액주 18.3 m, NPSH 25 m에 0.381 MPa), RS-25 HPFTP(LH2 73 kg/s 1.9→45 MPa, 35,360 rpm, 53.05 MW, U_tip 564.3 m/s, ψ 0.637, Ns 20.8, LPFTP 16,185 rpm Ns 47.3)·HPOTP(양흡입 ~29,000 rpm 17.3 MW), F-1(5,492 rpm 53,146 bhp 39.6 MW, LOX 25,063 gpm·RP-1 15,621 gpm, 펌프 효율 73.6 %, 힘 3.2 MN 밸런스 피스톤), Merlin 1D(36,000 rpm 7.5 MW)·Raptor 2 FFSC 300 bar·RD-107/108(한 터보펌프가 4연소실), He 퍼지 간추진제 3중 씰·베어링 냉각, 손계산 2문항. 도해 2·실사 4·표 1·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p26-ch05.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="26편 5장. 로켓 터보펌프 — 지옥을 돌리는 소형 발전소">
+<meta property="og:description" content="인듀서·캐비테이션·NPSH 31.0 m·흡입 비속도 526, RS-25 HPFTP 35,360 rpm 53.05 MW 45 MPa·U_tip 564.3 m/s, F-1 39.6 MW, Merlin·Raptor FFSC 300 bar, He 퍼지 간추진제 씰·밸런스 피스톤, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p26-ch05.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p26-ch05-fig1-turbopump.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "26편 5장. 로켓 터보펌프 — 지옥을 돌리는 소형 발전소",
+  "description": "인듀서·캐비테이션·NPSH 31.0 m·흡입 비속도 526, RS-25 HPFTP 35,360 rpm 53.05 MW 45 MPa·U_tip 564.3 m/s, F-1 39.6 MW, Merlin·Raptor FFSC 300 bar, He 퍼지 간추진제 씰·밸런스 피스톤, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p26-ch05.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p26-ch05.html",
+  "image": "https://sangwookjin.github.io/assets/img/p26-ch05-fig1-turbopump.png",
+  "articleSection": "26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p26-outline">26편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p26-outline">26편 · 터보머시너리 총람</a>
+        </nav>
+      <header class="article-head">
+        <p class="eyebrow">26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프 · 5장</p>
+        <span class="chip">26편 · 5장</span>
+        <h1>로켓 터보펌프 — <span style="white-space:nowrap">지옥을 돌리는</span> <span style="white-space:nowrap">소형 발전소</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 32분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">로켓 엔진의 연소실은 70~300 bar다. 탱크 가압만으로는 감당할 수 없는 압력이라, 추진제를 <strong>펌프로 밀어 올려야</strong> 한다. 그 펌프를 돌리는 작은 터빈이 <strong>터보펌프</strong>다 — RS-25 고압 연료 터보펌프는 <strong>35,360 rpm에서 53 MW</strong>를 내며, 몸무게 352 kg에 파운드당 <strong>약 100 마력</strong>을 담았다. 한 축 위에서 <strong>−253 °C 액체수소</strong>와 <strong>600~800 °C 프리버너 가스</strong>가 사이를 두고 맞선다. 이 장은 <strong>인듀서 · 캐비테이션 · NPSH 31 m</strong>, <strong>헬륨 퍼지 간추진제 씰</strong>, <strong>축추력 밸런스 피스톤</strong>을 따라가며 F-1 · RS-25 · Merlin · Raptor를 계산으로 비교한다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 왜 펌프인가 — 탱크 압력만으로는 300 bar를 못 넘는다</h2>
+        <p>가장 단순한 추진제 공급은 <strong>탱크 가압(pressure-fed)</strong>이다. 탱크에 고압 헬륨을 불어넣어 그 압력으로 추진제를 연소실에 밀어 넣는다. 아폴로 달 착륙선(하강 엔진)과 여러 소형 엔진이 이 방식을 쓴다. 좋은 점은 <strong>펌프가 없어 단순·신뢰성이 높다</strong>는 것. 나쁜 점은 <strong>탱크를 연소실 압력 이상으로 두꺼운 벽으로 만들어야</strong> 해서 무겁고, 큰 엔진에서는 탱크 무게가 감당이 안 된다는 것이다.</p>
+        <p>그래서 큰 엔진은 <strong>탱크는 약하게 가압하고(1~2 bar 남짓), 펌프로 압력을 수십~수백 배 올리는</strong> 방식을 쓴다. 펌프는 가볍고 작아야 하므로 <strong>최대한 빨리 돌린다</strong> — “같은 양정·유량에서 회전기계의 무게는 회전수에 반비례한다”는 것이 로켓 터보펌프 설계의 출발점이다(UC 바클리 1974년). 그래서 F-1도 5,492 rpm, RS-25 HPFTP는 35,360 rpm, Merlin은 36,000 rpm, LE-7의 LH2 펌프는 42,000 rpm으로 돈다.</p>
+        <p>펌프를 돌리는 동력은 <strong>엔진의 추진제 일부를 태운 가스</strong>가 낸다. 사이클은 셋이다. ① <strong>가스 발생기(개방) 사이클</strong> — 작은 연소실(가스 발생기)에서 연료 과잉으로 태운 가스를 터빈에 보내고, 터빈을 나온 가스는 <strong>버린다</strong>(또는 노즐 냉각에 쓴다). F-1 · Merlin 1D · RD-107이 이 방식이다. ② <strong>스테이지드 컴버스천(닫힘) 사이클</strong> — <strong>프리버너(preburner)</strong>에서 만든 연료 과잉(또는 산소 과잉) 가스로 터빈을 돌린 뒤 <strong>주연소실로 보내 다시 태운다</strong>. RS-25(연료 과잉), RD-180(산소 과잉)이 여기 속한다. ③ <strong>전유량 스테이지드 컴버스천(FFSC, full-flow staged combustion)</strong> — 산소 쪽과 연료 쪽에 <strong>프리버너를 따로</strong> 두어, 모든 산소가 산소 과잉 프리버너를, 모든 연료가 연료 과잉 프리버너를 지나 각자의 터보펌프를 돌린다. SpaceX <strong>Raptor 2</strong>가 이 방식으로 <strong>300 bar</strong>를 낸다.</p>
+
+        <h2 id="sec2">2. 터보펌프의 부분 — 인듀서 · 원심 임펠러 · 터빈</h2>
+        <p>펌프 부분은 <strong>인듀서(inducer)</strong>와 <strong>원심 임펠러(impeller)</strong>로 나뉜다. <strong>인듀서</strong>는 임펠러 앞에 붙은 <strong>축류 날개</strong>로, 긴 나선형 날을 갖고 있다. 하는 일은 ‘양정을 올리는 것’이 아니라 <strong>들어오는 액체의 압력을 한 번 올려(전 양정의 2~10 %) 임펠러가 캐비테이션 없이 일하게</strong> 하는 것이다. 임펠러는 중심에서 바깥으로 액체를 던져 압력을 크게 올린다 — 3단을 차례로 지나면 RS-25 HPFTP처럼 <strong>1.9 → 45 MPa</strong>가 된다.</p>
+        <p>임펠러의 모양은 추진제와 단 수에 따라 다르다. <strong>RS-25 HPFTP</strong>는 12인치(305 mm) 임펠러 <strong>3단</strong>(액체수소), <strong>HPOTP</strong>는 <strong>양흡입(double-entry) 임펠러</strong> 하나에 양쪽에 인듀서가 달리고(액체산소), 그 밑에 프리버너용 <strong>부스트 펌프</strong>(1/10 유량, +3,000 psi)가 따로 붙는다. <strong>F-1</strong>은 LOX 펌프와 RP-1 펌프가 각각 <strong>단일 임펠러 + 인듀서</strong>이고, <strong>한 축</strong>에 2단 터빈이 붙어 둘을 함께 돌린다. <strong>Merlin</strong>은 <strong>단일 축에 LOX·RP-1 쌍임펠러</strong>를 단 작은 터보펌프다.</p>
+        <p>터빈은 <strong>축류</strong> 2단이 흔하다(RS-25 HPFTP·HPOTP 모두 2단, 11인치 터빈). 터빈이 받는 가스는 <strong>프리버너에서 나온 600~800 °C(RS-25는 1,000 K 안팎)</strong>의 연료 과잉 가스다. 압력비는 1.5 안팎에 불과한데(RS-25 HPFTP 터빈 PR 1.5, 효율 &gt; 80 %), <strong>가스의 질량이 크고 밀도가 높아</strong> 큰 일을 낸다. F-1은 더 극단적이다 — 가스 발생기 가스 1,453 °F(789 °C)를 <strong>945 → 58 psia(PR 16.3)</strong>까지 팽창시켜 <strong>53,146 bhp(39.6 MW)</strong>를 뽑는다.</p>
+
+        <h2 id="sec3">3. 한 축 위의 극한 — −253 °C와 +800 °C가 만나는 곳</h2>
+        <p>터보펌프에서 가장 무서운 것은 <strong>온도차</strong>다. 왼쪽에서는 <strong>액체수소 −253 °C(20 K)</strong>나 <strong>액체산소 −183 °C(90 K)</strong>가 흐르고, 오른쪽에서는 <strong>600~800 °C</strong>의 프리버너 가스가 터빈 날개를 때린다. 길이 1 m가 안 되는 한 축 위에서 <strong>약 1,000 K</strong>가 맞선다(그림 5-1). 이 사이를 막는 것이 <strong>씰 패키지</strong>이고, 그 온도 구배 속에서 축을 받치는 것이 <strong>베어링</strong>이다.</p>
+        <p>베어링은 <strong>추진제 자체로 냉각</strong>한다. RS-25 HPOTP는 45 mm·57 mm 볼 베어링을 액체산소로 냉각하고, HPFTP는 액체수소를 씰·베어링에 흘려 보낸다. F-1은 <strong>RP-1을 베어링 윤활·냉각제로</strong> 쓴다(연료가 먼저 냉각수를 겸한다). 추진제는 윤활유가 아니어서 베어링은 ‘눈물 나는’ 조건이지만, 오히려 <strong>별도의 윤활 계통을 없애</strong> 무게와 고장점을 줄였다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p26-ch05-fig1-turbopump.png" width="1600" height="1010" loading="lazy" decoding="async" alt="로켓 터보펌프 단면 모식도. 왼쪽 펌프 쪽으로 액체 추진제가 들어와 인듀서, 3단 원심 임펠러, 밸런스 피스톤, 베어링, 3중 씰(추진제 씰·He 퍼지·터빈 가스 씰)을 지나고, 오른쪽 프리버너 터빈은 뜨거운 가스로 돌아 주연소실로 나간다. 아래쪽 온도 눈금은 −253 °C에서 600~800 °C까지 이어지고, 왼쪽 아래 상자에는 He 퍼지 3중 캐비티 씰, 오른쪽 아래에는 터보펌프 숫자 비교가 있다.">
+          <figcaption>그림 5-1. <strong>로켓 터보펌프의 단면 모식도</strong>(펌프 왼쪽 → 터빈 오른쪽). ① 인듀서 → ② 3단 원심 임펠러 → ③ 고압 토출(45 MPa) → ④ 축추력 밸런스 피스톤 → ⑤ 베어링 → ⑥ He 퍼지 → ⑦ 3중 씰 패키지 → ⑧ 2단 프리비너 터빈. 아래 (a) 간추진제 씰의 3중 캐비티와 드레인, (b) 축추력 밸런스와 기종별 숫자.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch05-photo1-rs25-hpftp.jpg" width="1300" height="1040" loading="lazy" decoding="async" alt="미국 스테니스 우주센터 시험대에서 기술자가 우주왕복선 주엔진(RS-25)에 고압 연료 터보펌프를 끼워 넣고 있는 사진. 복잡한 배관과 금속 장치가 잔뜩 붙어 있다.">
+          <figcaption>그림 5-2. <strong>RS-25(우주왕복선 주엔진)에 고압 연료 터보펌프(HPFTP)를 다는 작업</strong>(NASA 스테니스, 1994). 이 작은 회전체가 액체수소를 1.9 → 45 MPa로 올리며 35,360 rpm에서 53 MW를 낸다.<span class="credit">사진: NASA Stennis Space Center, <a href="https://commons.wikimedia.org/wiki/File:Turbopump_Installation_(94-434-8).jpeg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 캐비테이션과 NPSH — 탱크에 왜 가압을 거는가</h2>
+        <p>펌프 입구에서 액체의 압력이 <strong>그 온도의 증기압(p<sub>v</sub>) 아래</strong>로 떨어지면, 액체가 끓어 <strong>증기 거품</strong>이 생긴다 — <strong>캐비테이션(cavitation)</strong>이다. 거품은 날개 앞전의 압력이 가장 낮은 곳(흡입면)에서 생겨, 압력이 다시 오르는 곳에서 <strong>순식간에 터지며</strong> 날개 표면을 깎고(에로전), 진동·소음·충격을 낸다. 거품이 차지한 부피만큼 유로가 막혀 <strong>양정과 효율이 떨어지고</strong>, 심하면 펌프가 멈춘다.</p>
+        <p>캐비테이션을 피하려면 펌프 입구에 <strong>증기압보다 얼마나 더 높은 압력이 있는지</strong> 재야 한다. 이것이 <strong>NPSH(정미 정흡입 양정, net positive suction head)</strong>다 — 압력차를 액주 높이(m)로 바꾼 값이다(식 5-2). <strong>가용 NPSH(NPSH<sub>a</sub>)</strong>는 탱크 압력 + 액주 높이 − 배관 손실로 정해지고, <strong>필요 NPSH(NPSH<sub>r</sub>)</strong>는 펌프가 양정을 잃지 않기 위해 요구하는 값이다. <strong>NPSH<sub>a</sub> &gt; NPSH<sub>r</sub></strong>이어야 캐비테이션 없이 일한다.</p>
+        <p>F-1 LOX 펌프로 계산해 보자. 펌프 입구 압력은 <strong>65 psia(448 kPa)</strong>, 액체산소는 90 K로 증기압 <strong>101 kPa</strong>, 밀도 <strong>1,141 kg/m³</strong>다. NPSH = (448 − 101) kPa ÷ (1,141 × 9.81 N/m³) = <strong>31.0 m</strong>다. 사투른 V S-IC의 LOX 탱크는 지상에서 헬륨 26 psia, 비행 중에는 기화 산소로 <strong>18~23 psia</strong>를 유지했고, 바닥까지 <strong>약 15 m</strong> 액주가 있었다. 탱크 20 psia + 15 m 액주만으로는 NPSH가 <strong>18.3 m</strong>에 그친다 — 정격 31 m의 6할이다. 탱크를 <strong>가압하지 않고</strong> 증기압(101 kPa)만 받치면 NPSH<sub>a</sub>는 <strong>0</strong>이고, 펌프는 곧바로 캐비테이션에 빠진다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p26-ch05-fig2-cavitation-npsh.png" width="1600" height="1010" loading="lazy" decoding="async" alt="캐비테이션과 NPSH 도해. 왼쪽 위에는 LOX 탱크 20 psia에서 15 m 액주를 지나 펌프 입구 65 psia로 들어가 인듀서와 임펠러를 지나는 그림이 있고, 아래에 인듀서 날개를 따라 압력이 증기압 아래까지 떨어지는 곡선이 그려져 있다. 오른쪽 위에는 가용 NPSH 31 m 직선과 필요한 NPSH 곡선, 18.3 m 선이 만나는 유량 80 % 한계를 보여 주는 그래프가 있다. 아래에는 흡입 비속도 계산 상자와 F-1 LOX·RP-1 비교표가 있다.">
+          <figcaption>그림 5-3. <strong>캐비테이션과 NPSH</strong> — (a) 탱크 가압 → 액주 15 m → 펌프 입구 65 psia → 인듀서: 날개 앞전에서 압력이 증기압(101 kPa) 아래로 떨어지면 거품이 생긴다. (b) 가용 NPSH(31.0 m, 18.3 m)와 필요한 NPSH 곡선: 18.3 m만 받치면 <strong>유량 80 %</strong>에서 한계를 넘는다. (c) 흡입 비속도 526(27,150 US) — 인듀서가 필요한 영역. (d) F-1 LOX·RP-1의 NPSH 비교.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-5-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-1</span><h3 class="formula-card__title">펌프의 양정과 일 — 압력 43 MPa를 액주(m)와 동력으로</h3></div>
+          <p class="formula-card__where">양정 · 수력 일 · 축 일과 효율 · 단당 양정</p>
+          <p class="formula-card__why">펌프가 한 일은 ‘압력을 얼마나 올렸나’로 정해진다. 액체는 비압축성이므로 양정 H = Δp/(ρg), 수력 일은 Q·Δp, 축 일은 그것을 효율로 나눈 값이다. 여러 단이면 양정을 단 수로 나눠 ‘단당 양정’으로 비교한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">양정</span><span class="eq-body"><i>H</i> = Δ<i>p</i> / (ρ·<i>g</i>)</span></div>
+            <div class="eq-line"><span class="eq-label">수력 일</span><span class="eq-body"><i>P</i><sub>hyd</sub> = <i>Q</i>·Δ<i>p</i> = <i>ṁ</i>·Δ<i>p</i> / ρ</span></div>
+            <div class="eq-line"><span class="eq-label">축 일 · 효율</span><span class="eq-body"><i>P</i><sub>shaft</sub> = <i>P</i><sub>hyd</sub> / η<sub>p</sub>  →  η<sub>p</sub> = 44.4 / 53.05 = <strong>83.8 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">RS-25 HPFTP</span><span class="eq-body">LH2 73 kg/s · ρ 70.8 → <i>Q</i> <strong>1.031 m³/s</strong> · Δ<i>p</i> <strong>43.1 MPa</strong> (1.9→45 MPa)</span></div>
+            <div class="eq-line"><span class="eq-label">단당 양정 · 팁 속도</span><span class="eq-body"><i>H</i><sub>stage</sub> = <strong>20,692 m</strong> · <i>U</i> = π<i>D</i><i>N</i>/60 = π×0.3048×35,360/60 = <strong>564.3 m/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">부하 계수 ψ</span><span class="eq-body">ψ = Δ<i>h</i><sub>stage</sub> / <i>U</i>² = 202,919 / 564.3² = <strong>0.637</strong></span></div>
+            <div class="eq-line"><span class="eq-label">축 일 / 질량</span><span class="eq-body"><i>w</i> = 53.05 MW ÷ 73 kg/s = <strong>726.7 kJ/kg</strong> (수력 몫 609 kJ/kg ÷ 3단)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>H</i>, Δ<i>p</i></td><td><span class="sym-term">양정, 펌프 압력 상승</span> <span class="sym-origin">(pump head, pressure rise)</span></td><td class="sym-unit-cell">m · Pa</td></tr>
+            <tr><td class="sym-cell">ρ, <i>Q</i>, <i>ṁ</i></td><td><span class="sym-term">밀도, 체적유량, 질량유량</span> <span class="sym-origin">(density, volumetric flow rate, mass flow rate)</span></td><td class="sym-unit-cell">kg/m³ · m³/s · kg/s</td></tr>
+            <tr><td class="sym-cell"><i>P</i><sub>hyd</sub>, <i>P</i><sub>shaft</sub>, η<sub>p</sub></td><td><span class="sym-term">수력 일, 축 일, 펌프 효율</span> <span class="sym-origin">(hydraulic power, shaft power, pump efficiency)</span></td><td class="sym-unit-cell">W · –</td></tr>
+            <tr><td class="sym-cell"><i>U</i>, <i>D</i>, <i>N</i></td><td><span class="sym-term">임펠러 팁 속도, 지름, 회전수</span> <span class="sym-origin">(tip speed, impeller diameter, rotational speed)</span></td><td class="sym-unit-cell">m/s · m · rpm</td></tr>
+            <tr><td class="sym-cell">ψ</td><td><span class="sym-term">부하 계수</span> <span class="sym-origin">(work coefficient)</span><br><span class="sym-desc">단당 엔탈피 상승 ÷ 팁 속도²</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 팁 속도 <strong>564 m/s</strong>는 소리 속도(수소 중에서는 약 1,100 m/s)의 절반이 넘는다. 원심 임펠러 끝이 이렇게 빠르면 날카로운 재료 응력과 진동(서브싱크로너스 휠 — SSME 초기 최대 골칫거리 중 하나)이 따라온다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-5-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-2</span><h3 class="formula-card__title">NPSH와 흡입 비속도 — 인듀서가 필요한지 판정한다</h3></div>
+          <p class="formula-card__where">가용 NPSH · 필요 NPSH · 흡입 비속도 · 인듀서 기준</p>
+          <p class="formula-card__why">펌프 입구에 남은 ‘증기압 위의 압력’이 NPSH다. 회전수·유량·NPSH를 묶으면 펌프의 흡입 능력을 한 숫자로 비교할 수 있다 — 흡입 비속도 S<sub>s</sub>다. S<sub>s</sub>가 기준(미터 200 / 미국 10,000)을 넘으면 일반 임펠러로는 캐비테이션이 오므로 인듀서를 단다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">가용 NPSH</span><span class="eq-body">NPSH<sub>a</sub> = (<i>p</i><sub>in</sub> − <i>p</i><sub>v</sub>) / (ρ·<i>g</i>)</span></div>
+            <div class="eq-line"><span class="eq-label">F-1 LOX 펌프 입구</span><span class="eq-body">(448,159 − 101,325) Pa ÷ (1,141 × 9.80665) = <strong>31.0 m</strong></span></div>
+            <div class="eq-line"><span class="eq-label">F-1 RP-1 펌프 입구</span><span class="eq-body">(310,264 − 100) Pa ÷ (810 × 9.80665) = <strong>39.0 m</strong> (증기압 무시)</span></div>
+            <div class="eq-line"><span class="eq-label">흡입 비속도</span><span class="eq-body">S<sub>s</sub> = <i>N</i>·√<i>Q</i> / NPSH<sup>0.75</sup> = 5,492 × √1.581 / 31.0<sup>0.75</sup> = <strong>526</strong> (미터 단위)</span></div>
+            <div class="eq-line"><span class="eq-label">미국 단위로</span><span class="eq-body">5,492 × √25,063 / 101.7<sup>0.75</sup> = <strong>27,150</strong>  ≫ 기준 10,000 (미터 200)</span></div>
+            <div class="eq-line"><span class="eq-label">탱크를 얼마나 올려야</span><span class="eq-body">액주 없이 NPSH 25 m → <i>p</i> = 101,325 + 1,141×9.80665×25 = <strong>0.381 MPa (55.3 psia)</strong></span></div>
+            <div class="eq-line"><span class="eq-label">탱크 20 psia + 15 m</span><span class="eq-body">NPSH<sub>a</sub> = (137,895 + 167,850 − 101,325) ÷ 11,193 = <strong>18.3 m</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">NPSH</td><td><span class="sym-term">정미 정흡입 양정</span> <span class="sym-origin">(net positive suction head)</span><br><span class="sym-desc">펌프 입구 정체압에서 증기압을 뺀 값을 액주로</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>in</sub>, <i>p</i><sub>v</sub></td><td><span class="sym-term">펌프 입구 정체 압력, 국소 증기압</span> <span class="sym-origin">(inlet stagnation pressure, vapour pressure)</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell">ρ, <i>g</i></td><td><span class="sym-term">추진제 밀도, 중력가속도(9.80665)</span> <span class="sym-origin">(propellant density, gravitational acceleration)</span></td><td class="sym-unit-cell">kg/m³ · m/s²</td></tr>
+            <tr><td class="sym-cell">S<sub>s</sub></td><td><span class="sym-term">흡입 비속도</span> <span class="sym-origin">(suction specific speed)</span><br><span class="sym-desc">N·√Q ÷ NPSH^0.75. 높을수록 흡입이 ‘힘들다’</span></td><td class="sym-unit-cell">rpm·√m³/s / m^0.75</td></tr>
+            <tr><td class="sym-cell"><i>N</i>, <i>Q</i></td><td><span class="sym-term">회전수, 펌프 체적유량</span> <span class="sym-origin">(rotational speed, volumetric flow rate)</span></td><td class="sym-unit-cell">rpm · m³/s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 로켓 펌프 인듀서는 흡입 비속도 <strong>30,000~50,000(미국 단위)</strong>에서도 일한다 — ‘약간 캐비테이션하는 상태’다. LOX·LH2는 거품이 생기며 주위를 냉각해 증기압을 국소적으로 낮추는 <strong>열역학 억제 효과</strong>가 있어, 물보다 훨씬 거친 조건을 견딘다.</p>
+        </section>
+
+        <h2 id="sec5">5. 씰과 축추력 — 섞이면 폭발한다, 밀리면 부순다</h2>
+        <p>펌프와 터빈 사이의 <strong>씰 패키지(seal package)</strong>는 터보펌프에서 가장 까다로운 부분이다. LOX와 액체수소(또는 뜨거운 연료 과잉 가스)가 <strong>섞이면 폭발</strong>하고, 고압 가스가 새면 효율이 떨어지고, 추진제가 새면 얼음·화재가 된다. 그래서 <strong>간추진제 씰(interpropellant seal)</strong>은 보통 <strong>3중 캐비티</strong>로 만든다(그림 5-1a).</p>
+        <p>① <strong>터빈 가스 케비티</strong> — 터빈 쪽으로 새는 뜨거운 가스를 밖으로 드레인한다. ② <strong>He 퍼지 케비티</strong> — 그 사이에 <strong>헬륨</strong>을 압력 차로 밀어 넣어, 양쪽 누설이 섞이지 못하게 ‘벽’을 만든다. ③ <strong>LOX(또는 LH2) 케비티</strong> — 펌프 쪽으로 새는 액체를 따로 드레인한다. RS-25 HPOTP는 3단 래비린스 씰로 이 구조를 만들고 <strong>세 캐비티의 압력을 레드라인(redline)</strong>으로 감시한다 — 압력이 뒤집히면 ‘섞였다’는 신호여서 엔진을 세운다.</p>
+        <p>일본 LE-7의 고압 LOX 터보펌프는 42,000 rpm에서 <strong>씰 면 미끄럼 속도 120 m/s</strong>를 견디며, LOX 씰·He 퍼지 씰·터빈 가스 씰을 <strong>부동 링(float ring)과 분할 탄소 링</strong>으로 조합한다(씰 압력 0.6~16.7 MPa). F-1은 LOX 펌프와 RP-1 펌프가 한 축에 있으므로 <strong>네 겹의 씰</strong>로 두 연료를 떼어 놓았다. 액체수소 쪽은 연료 누설이 터빈 가스와 섞여도(같은 연료) 위험이 작아 LOX 쪽보다 구조가 단순하다.</p>
+        <p>두 번째 문제는 <strong>축방향 힘(축추력)</strong>이다. 임펠러는 앞면(흡입)보다 <strong>뒷면에 토출 압력</strong>이 걸려 축을 뒤로 민다. RS-25 HPOTP는 <strong>양흡입 임펠러</strong>로 좌우 압력을 서로 상쇄한다 — “임펠러 두 쪽이 그 자체로 밸런스 피스톤”이라 기계식 축추력 베어링이 없다. 한쪽 흡입인 펌프는 <strong>밸런스 피스톤(드럼)</strong> 뒤면에 고압을 채워 반대 힘을 만든다(식 5-3).</p>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch05-photo2-f1-turbopump.jpg" width="696" height="876" loading="lazy" decoding="async" alt="NASA가 그린 F-1 로켓 엔진 터보펌프의 컷어웨이(단면) 그림. 왼쪽 산화제 펌프, 가운데 축과 베어링, 오른쪽 터빈과 연료 펌프의 내부 날개가 보이도록 잘라 놓았다.">
+          <figcaption>그림 5-4. <strong>F-1 터보펌프의 단면(컷어웨이)</strong>(NASA). 5,492 rpm에서 LOX 25,063 gpm과 RP-1 15,621 gpm을 밀어 올리는 <strong>한 축</strong> 위의 두 펌프와 2단 터빈. 길이 5 ft, 지름 4 ft, 무게 3,150 lb다.<span class="credit">그림: NASA, <a href="https://commons.wikimedia.org/wiki/File:F1_turbopump.png" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-5-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-3</span><h3 class="formula-card__title">축추력과 밸런스 피스톤 — 미는 힘을 어떻게 상쇄하나</h3></div>
+          <p class="formula-card__where">축방향 힘 · 밸런스 면적 · 양흡입 임펠러</p>
+          <p class="formula-card__why">임펠러 앞뒷면의 압력차가 축방향 힘을 만든다. 이 힘을 베어링이 다 받으면 베어링이 감당 못 하므로, 밸런스 피스톤 뒤면에 고압을 채워 반대 방향 힘을 만들거나(한쪽 흡입), 양흡입 임펠러로 좌우 압력차를 없앤다(RS-25 HPOTP).</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">축방향 힘 (어림)</span><span class="eq-body"><i>F</i><sub>ax</sub> ≈ Δ<i>p</i>·<i>A</i><sub>imp</sub>  (임펠러 앞뒷면 압력차 × 면적)</span></div>
+            <div class="eq-line"><span class="eq-label">밸런스 피스톤</span><span class="eq-body">Δ<i>p</i>·<i>A</i><sub>bal</sub> ≈ Δ<i>p</i>·<i>A</i><sub>imp</sub>  →  <i>A</i><sub>bal</sub> ≈ <i>A</i><sub>imp</sub>  (뒷면 고압 누설을 챔버에 채운다)</span></div>
+            <div class="eq-line"><span class="eq-label">양흡입 임펠러</span><span class="eq-body">앞면 두 곳(좌·우 입구)이 대칭 → 압력차 <strong>0</strong> (HPOTP: 기계식 축추력 베어링 없음)</span></div>
+            <div class="eq-line"><span class="eq-label">HPFTP 예 (뒷면 압력)</span><span class="eq-body">45 MPa · 드럼 면적 π/4 × 0.30² = 0.0707 m² → <i>F</i> ≈ <strong>3.2 MN</strong> (질량 352 kg의 900배 무게)</span></div>
+            <div class="eq-line"><span class="eq-label">균형</span><span class="eq-body">드럼 뒤 챔버 압력·면적으로 반대 힘을 맞춘다 — 남는 몫만 축추력 베어링이 받는다</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>F</i><sub>ax</sub></td><td><span class="sym-term">축방향 힘(축추력)</span> <span class="sym-origin">(axial thrust)</span></td><td class="sym-unit-cell">N</td></tr>
+            <tr><td class="sym-cell">Δ<i>p</i>, <i>A</i><sub>imp</sub>, <i>A</i><sub>bal</sub></td><td><span class="sym-term">압력차, 임펠러·밸런스 피스톤 면적</span> <span class="sym-origin">(pressure difference, impeller / balance piston area)</span></td><td class="sym-unit-cell">Pa · m²</td></tr>
+            <tr><td class="sym-cell">양흡입</td><td><span class="sym-term">양쪽 입구의 임펠러</span> <span class="sym-origin">(double-entry impeller)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 3.2 MN은 어림값이다(임펠러 뒷면 전면적을 45 MPa가 누른다고 본 것). 실제로는 씰·드럼·간극으로 압력이 나뉘어 남는 힘이 더 작다. 핵심은 <strong>‘힘의 크기’가 아니라 ‘힘을 조절할 수 있느냐’</strong>다 — 밸런스 챔버는 압력을 조절해 축방향 힘을 0 근처로 맞춘다.</p>
+        </section>
+
+        <h2 id="sec6">6. 실물로 보면 — F-1 · RS-25 · Merlin · Raptor · RD-107</h2>
+        <p><strong>F-1</strong>(사투른 V 1단, 5기)은 <strong>가스 발생기 사이클</strong>의 교과서다. 가스 발생기에서 연료 과잉(연료 118 · LOX 49 lb/s, 혼합비 0.416)으로 태운 <strong>1,453 °F(789 °C)</strong> 가스 167 lb/s가 945 psia에서 58 psia로 팽창해 <strong>53,146 bhp(39.6 MW)</strong>를 낸다. 전체 추진제 5,736 lb/s의 <strong>2.91 %</strong>만 터빈에 쓰고, 나머지는 연소실로 간다. LOX 펌프 수력 일 16.8 MW + RP-1 펌프 12.4 MW = 29.2 MW, 터빈 일 39.6 MW → 펌프·축 효율 <strong>73.6 %</strong>다.</p>
+        <p><strong>RS-25</strong>(우주왕복선 주엔진, 현 SLS)은 <strong>연료 과잉 스테이지드 컴버스천</strong>이다. 연료 프리버너(하이드로진이 풍부한 수증기)가 <strong>HPFTP 3단 원심 펌프 + 2단 터빈</strong>을 돌려 액체수소를 1.9 → 45 MPa(6,515 psia)로 올리고(35,360 rpm · 71,140 hp · 53.05 MW), 산소 프리버너가 <strong>HPOTP</strong>(양흡입 임펠러 + 양쪽 인듀서, ~29,000 rpm, 23,260 hp · 17.3 MW)를 돌려 액체산소를 7,268 psia(50.1 MPa)로 올린다. LPOTP·LPFTP(<strong>축류 부스트 펌프</strong>, LPFTP는 16,185 rpm으로 30 → 276 psia)가 앞에서 압력을 받쳐 고압 펌프가 캐비테이션 없이 고속으로 돌게 한다. 추진제 흐름: LH2 73 kg/s, LOX 523 kg/s, 연소실 압력 2,994 psia(206 bar).</p>
+        <p><strong>Merlin 1D</strong>(팰컨 9)는 가스 발생기로 돌아간다 — 한 축에 LOX 펌프(인듀서 + 원심 임펠러, 약 1,500 psi)와 RP-1 펌프를 단 <strong>36,000 rpm · 10,000 hp(7.5 MW)</strong> 소형 터보펌프다. 터보펌프에서 뽑은 고압 유체는 자세 제어 유압 액추에이터도 돌린다. <strong>Raptor 2</strong>는 FFSC로 <strong>300 bar</strong> — 산소 과잉 프리버너가 LOX 터보펌프를, 연료 과잉 프리버너가 메탄 터보펌프를 돌리고, 두 프리버너의 가스는 주연소실에서 다시 타 <strong>230 tf(2.26 MN)</strong>를 낸다. 뜨거운 산소 가스(수백 bar)를 견디는 초합금(SX500)이 이 사이클의 관건이다. 2023년 시험에서는 <strong>Raptor 3</strong>가 350 bar까지 올라갔다.</p>
+        <p><strong>RD-107/108</strong>(소유즈)은 다른 점이 재미있다. <strong>하나의 터보펌프가 4개의 주연소실(+2~4개의 베르니어)에 추진제를 나눠 보낸다</strong> — 1950년대 큰 연소실의 연소 불안정을 피하려고 작은 방 4개를 쓴 것이다. 터빈을 돌리는 가스도 연소 가스가 아니라 <strong>과산화수소(H<sub>2</sub>O<sub>2</sub>)의 촉매 분해로 만든 수증기</strong>이고, 축에는 LOX 펌프·케르신 펌프·<strong>탱크 가압용 질소 발생기</strong>가 함께 붙어 있다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch05-photo3-merlin-raptor.jpg" width="1300" height="967" loading="lazy" decoding="async" alt="스페이스X 호손 시설에 나란히 서 있는 멀린(왼쪽)과 해수면용 랩터(오른쪽) 엔진 사진. 랩터 쪽이 훨씬 복잡하고 크게 보인다.">
+          <figcaption>그림 5-5. <strong>머린(왼쪽)과 해수면용 랩터(오른쪽)</strong> — 호손, 2020. 머린은 가스 발생기 사이클의 단순한 단일 축 터보펌프, 랩터는 FFSC로 두 개의 프리버너와 터보펌프를 갖는다. 같은 회사가 ‘단순함’과 ‘최고 압력’을 서로 다른 길로 밀어붙인 좋은 대비다.<span class="credit">사진: Brandon De Young, <a href="https://commons.wikimedia.org/wiki/File:SpaceX_Merlin_and_sea-level_Raptor_at_Hawthorne.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch05-photo4-rd107-turbopump.jpg" width="1300" height="585" loading="lazy" decoding="async" alt="러시아 사마라 우주 박물관에 전시된 RD-107·RD-108 로켓 엔진의 터보펌프 조립체 사진. 붉은 색 펌프 하우징과 원통형 터빈, 연결 배관이 긴 선반 위에 놓여 있다.">
+          <figcaption>그림 5-6. <strong>RD-107·RD-108의 터보펌프 조립체</strong>(사마라 ‘우주 사마라’ 박물관). 하나의 터보펌프가 4개의 주연소실에 추진제를 공급하는 소유즈 로켓 1단의 심장이다.<span class="credit">사진: U51N433, <a href="https://commons.wikimedia.org/wiki/File:%D0%A2%D1%83%D1%80%D0%B1%D0%BE%D0%BD%D0%B0%D1%81%D0%BE%D1%81%D0%BD%D1%8B%D0%B9_%D0%B0%D0%B3%D1%80%D0%B5%D0%B3%D0%B0%D1%82_%D0%96%D0%A0%D0%94_%D0%A0%D0%94-107_%D0%B8_%D0%A0%D0%94-108.jpg" rel="noopener">Wikimedia Commons</a>, CC BY 4.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 로켓 터보펌프 비교 — 사이클·연소실 압력·터보펌프</caption>
+            <thead><tr><th>엔진</th><th>사이클 · 추진제</th><th>연소실 압력 · 추력</th><th>터보펌프</th></tr></thead>
+            <tbody>
+              <tr><th>F-1 (사투른 V)</th><td>가스 발생기 · LOX/RP-1</td><td>1,125 psia(77.6 bar) · 6.77 MN(1,522 klbf)</td><td>5,492 rpm · 53,146 bhp(39.6 MW) · 한 축 LOX+RP-1 · 2단 터빈</td></tr>
+              <tr><th>RS-25 (SLS)</th><td>연료 과잉 스테이지드 컴버스천 · LOX/LH2</td><td>2,994 psia(206 bar) · 1.86 MN(418 klbf 해수면 109 %)</td><td>HPFTP 3단 원심+2단 터빈 35,360 rpm · 53.05 MW · HPOTP 양흡입 ~29,000 rpm · 17.3 MW</td></tr>
+              <tr><th>Merlin 1D (팰컨 9)</th><td>가스 발생기 · LOX/RP-1</td><td>9.7 MPa(97 bar) · 845 kN(해수면)</td><td>단일축 쌍임펠러 36,000 rpm · 7.5 MW · LOX 인듀서+임펠러</td></tr>
+              <tr><th>Raptor 2 (스타십)</th><td>FFSC · LOX/CH4</td><td>300 bar · 230 tf(2.26 MN 해수면)</td><td>LOX·메탄 각자의 프리버너 터보펌프 · 건조 1,630 kg</td></tr>
+              <tr><th>RD-107/108 (소유즈)</th><td>가스 발생기(H<sub>2</sub>O<sub>2</sub> 수증기 터빈) · LOX/케르신</td><td>5.88 / 5.1 MPa · 814 / 745 kN(해수면)</td><td>단일 터보펌프가 주연소실 4개 공급 · 탱크 가압용 질소 발생기 동축</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1. 값은 F-1 엔진 매뉴얼(R-3896-1, 1967), L3Harris RS-25 사양서(2024), NASA·SpaceX 공개 자료, NPO Energomash·Wikipedia(RD-107)에서 정리했다. Raptor 2의 연소실 압력·추력은 SpaceX 공개 값이고, 프리버너 터빈 온도 ~811 K는 공개 해석 예시다.</figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 비속도로 본 터보펌프 — 20.8이 말하는 것</h2>
+        <p>6장에서 자세히 다룰 <strong>비속도 N<sub>s</sub></strong>를 터보펌프에 먼저 대 보자. N<sub>s</sub> = N·√Q / H<sup>0.75</sup>(단당 양정)는 ‘어떤 모양의 날개가 어울리나’를 알려 준다. RS-25 HPFTP를 계산하면 Q 1.031 m³/s, 단당 양정 20,692 m, 35,360 rpm → <strong>N<sub>s</sub> 20.8</strong>(무차원 Ω<sub>s</sub> 0.39)다. 원심(방사) 띠의 <strong>한가운데</strong>이고, F-1 터빈 23.5, ACM 터빈 28.0, 원심 압축기 1단 49.1보다 왼쪽(작은 N<sub>s</sub> — 높은 양정·적은 유량)이다.</p>
+        <p>흥미로운 반례가 <strong>LPFTP</strong>다. 모양은 <strong>축류 펌프</strong>인데 N<sub>s</sub>는 47.3으로 원심 쪽에 가깝다. 고속에서 캐비테이션을 피하려고 <strong>회전수를 16,185 rpm으로 낮췄기</strong> 때문이다 — 비속도는 ‘최적 모양’을 가리키는 자이지만, 흡입 성능 같은 제약이 회전수와 모양을 밀어낸다.</p>
+
+        <section class="formula-card" id="eq-5-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-4</span><h3 class="formula-card__title">터보펌프의 비속도 — HPFTP 20.8, LPFTP 47.3</h3></div>
+          <p class="formula-card__where">비속도 정의 · 단당 양정 · 무차원 Ω<sub>s</sub> · 모양 판정</p>
+          <p class="formula-card__why">N<sub>s</sub>는 회전수·유량·양정을 하나로 묶어 기계의 ‘모양’을 판정하는 자다. 값이 작으면 방사(원심) 날개, 크면 축류 날개가 어울린다. 다단 펌프는 양정을 단 수로 나눠 단당 양정으로 계산한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">비속도 (미터 단위)</span><span class="eq-body"><i>N</i><sub>s</sub> = <i>N</i>·√<i>Q</i> / <i>H</i><sub>stage</sub><sup>0.75</sup>  (rpm, m³/s, m)</span></div>
+            <div class="eq-line"><span class="eq-label">무차원</span><span class="eq-body">Ω<sub>s</sub> = ω·√<i>Q</i> / (<i>g</i><i>H</i>)<sup>0.75</sup> = <strong>0.0189·<i>N</i><sub>s</sub></strong></span></div>
+            <div class="eq-line"><span class="eq-label">RS-25 HPFTP (1단 기준)</span><span class="eq-body">35,360 × √1.031 / 20,692<sup>0.75</sup> = <strong>20.8</strong>  (Ω<sub>s</sub> 0.39)</span></div>
+            <div class="eq-line"><span class="eq-label">RS-25 LPFTP (축류)</span><span class="eq-body">16,185 × √1.031 / 2,443<sup>0.75</sup> = <strong>47.3</strong>  (Ω<sub>s</sub> 0.89)</span></div>
+            <div class="eq-line"><span class="eq-label">모양 판정 (개략)</span><span class="eq-body">원심 10~80 · 혼류 80~160 · 축류 160~800</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">N<sub>s</sub>, Ω<sub>s</sub></td><td><span class="sym-term">비속도, 무차원 비속도</span> <span class="sym-origin">(specific speed)</span></td><td class="sym-unit-cell">rpm·m³/s·m · –</td></tr>
+            <tr><td class="sym-cell"><i>H</i><sub>stage</sub></td><td><span class="sym-term">단당 양정</span> <span class="sym-origin">(head per stage)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">ω</td><td><span class="sym-term">각속도 2πN/60</span> <span class="sym-origin">(angular speed)</span></td><td class="sym-unit-cell">rad/s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> LPFTP는 ‘축류인데 N<sub>s</sub>가 낮은’ 예외다. 회전수를 높이면 N<sub>s</sub>는 커지지만 흡입 비속도 S<sub>s</sub>도 함께 커져 캐비테이션에 취약해진다 — N<sub>s</sub>(효율)와 S<sub>s</sub>(흡입)가 서로 당기는 것이 터보펌프 설계의 기본 긴장 관계다.</p>
+        </section>
+
+        <h2 id="sec8">8. 손계산 예제 2문항</h2>
+        <p>5장의 두 식(펌프 양정·일, NPSH·흡입 비속도)을 손으로 풀어 보자. <code>turbomachinery_compare_1d.py</code>의 <code>ch05_ex1</code>·<code>ch05_ex2</code>와 226행 CSV로 확인할 수 있다.</p>
+        <div class="callout">
+          <strong>예제 1. RS-25 HPFTP — 73 kg/s LH2를 1.9 → 45 MPa로</strong>
+          LH2 밀도 70.8 kg/m³, 유량 73 kg/s, 입구 1.9 MPa → 출구 45 MPa, 3단, 임펠러 지름 0.3048 m, 회전수 35,360 rpm, 축 일 53.05 MW. (1) 체적유량 Q와 수력 일은? (2) 펌프 효율은? (3) 단당 양정과 팁 속도는? (4) 단당 부하 계수 ψ는? (5) 단당 비속도 N<sub>s</sub>와 Ω<sub>s</sub>는? (6) LPFTP는 30 → 276 psia를 16,185 rpm으로 올린다 — 압력비는?
+        </div>
+        <p><strong>풀이.</strong> (1) <i>Q</i> = 73/70.8 = <strong>1.031 m³/s</strong>; <i>P</i><sub>hyd</sub> = 1.031 × 43.1 MPa = <strong>44.4 MW</strong>. (2) η = 44.4/53.05 = <strong>83.8 %</strong>. (3) <i>H</i><sub>stage</sub> = (43.1×10<sup>6</sup>/70.8)/9.80665/3 = <strong>20,692 m</strong>; <i>U</i> = π × 0.3048 × 35,360/60 = <strong>564.3 m/s</strong>. (4) Δ<i>h</i><sub>stage</sub> = 608,757/3 = 202,919 J/kg → ψ = 202,919/564.3² = <strong>0.637</strong>. (5) <i>N</i><sub>s</sub> = 35,360 × √1.031 / 20,692<sup>0.75</sup> = <strong>20.8</strong>, Ω<sub>s</sub> = 0.0189 × 20.8 = <strong>0.39</strong> (원심). (6) 276/30 = <strong>9.2배</strong>.</p>
+        <div class="callout">
+          <strong>예제 2. F-1 LOX 펌프 — NPSH 31 m, 흡입 비속도 526</strong>
+          F-1 LOX 펌프: 입구 65 psia(448 kPa), LOX 90 K(증기압 101 kPa, 밀도 1,141 kg/m³), 유량 25,063 gpm(1.581 m³/s), 5,492 rpm. RP-1 펌프: 입구 45 psia(310 kPa), 밀도 810 kg/m³, 유량 0.986 m³/s. (1) LOX 펌프 NPSH<sub>a</sub>는? (2) RP-1 펌프 NPSH<sub>a</sub>는? (3) LOX 펌프 흡입 비속도는(미터·미국 단위)? 인듀서가 필요한가? (4) 탱크를 가압하지 않으면? (5) 액주 없이 NPSH 25 m를 얻으려면 탱크 압력은? (6) 탱크 20 psia + 15 m 액주만이면?
+        </div>
+        <p><strong>풀이.</strong> (1) (448,159 − 101,325)/(1,141 × 9.80665) = <strong>31.0 m</strong>. (2) (310,264 − 100)/(810 × 9.80665) = <strong>39.0 m</strong>. (3) <i>S</i><sub>s</sub> = 5,492 × √1.581 / 31.0<sup>0.75</sup> = <strong>526</strong>(미터) = <strong>27,150</strong>(미국 단위) → 기준 200 / 10,000을 훨씬 넘으므로 <strong>인듀서가 필요</strong>하다(F-1 LOX 펌프에 인듀서가 달려 있다). (4) 탱크가 증기압 101 kPa뿐이면 NPSH<sub>a</sub> = <strong>0 m</strong> → 캐비테이션. (5) 101,325 + 1,141 × 9.80665 × 25 = <strong>0.381 MPa(55.3 psia)</strong>. (6) (137,895 + 167,850 − 101,325)/11,193 = <strong>18.3 m</strong> — 정격 31 m의 6할이다.</p>
+
+        <h2 id="sec9">9. 정리 — 그리고 6장으로</h2>
+        <p>5장의 답을 한 줄로 줄이면 이렇다. <strong>로켓 터보펌프는 인듀서와 원심 임펠러로 −253 °C의 액체수소를 45 MPa로 올리며, 같은 축의 2단 터빈이 600~800 °C 프리버너 가스로 53 MW를 낸다. 캐비테이션을 막는 NPSH(F-1 LOX 31.0 m)와 흡입 비속도(526), 3중 캐비티 He 퍼지 간추진제 씰, 축추력 밸런스가 이 기계의 세 기둥이다. 비속도 N<sub>s</sub> 20.8은 로켓 펌프가 원심 띠의 한가운데 있음을 보여 준다.</strong></p>
+        <p>6장에서는 <strong>터보차저</strong>로 내려온다 — 자동차 배기 가스로 공기를 불어넣는 작은 쌍둥이 회전기다. 이어서 지금까지 나온 모든 기계(터보익스팬더·로켓 터보펌프·ACM 터빈·원심/축류 압축기·터보차저)를 <strong>비속도 N<sub>s</sub> 하나로 한 장에 줄 세우고</strong>, Python 1D 스크립트로 회전수·동력·비속도를 계산해 비교한다. 26편은 그렇게 완결된다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>turbomachinery_compare_1d.py</code>를 실행해 <code>ch05_hpftp/U_tip 564.3</code>과 <code>Ns 20.8</code>을 예제 1과 맞춰 본다. ② <code>ch05_f1/NPSH_LOX 31.0</code>과 <code>Ss_LOX_metric 526</code>을 꺼내 “탱크 가압이 왜 필요한가”를 두 문장으로 적어 본다. ③ <code>ch05_ex1/LPFTP_Ns 47.3</code>이 모양(축류)과 왜 다른지 설명해 본다. ④ 그림 5-1(a)에서 He 퍼지가 양쪽 케비티를 어떻게 갈라놓는지 화살표로 따라가 본다. ⑤ 그림 5-3(b)에서 가용 NPSH 선을 18.3 m로 내렸을 때 한계 유량이 100 %에서 80 %로 내려오는 것을 확인해 본다.</div>
+
+        <h2 id="sec10">10. 다운로드</h2>
+        <p>이 장의 표·예제 수치는 2부 통합 스크립트·CSV에 들어 있다(<code>ch05_hpftp</code>·<code>ch05_f1</code>·<code>ch05_compare</code>·<code>ch05_ex1</code>·<code>ch05_ex2</code> 절). <code>python3 turbomachinery_compare_1d.py</code>로 다시 만들 수 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">turbomachinery_compare_1d.py — 26편 2부 통합 계산기 (4~6장)</span>
+            <span class="dl-card__d">ch05_hpftp(RS-25 HPFTP 양정·팁 속도·ψ·N<sub>s</sub>·LPFTP), ch05_f1(F-1 LOX·RP-1 수력 일·NPSH·흡입 비속도·터빈 N<sub>s</sub>), ch05_compare(F-1·RS-25·Merlin·Raptor), ch05_ex1·ch05_ex2(손계산 검산)를 계산한다.</span>
+            <span class="dl-card__meta">turbomachinery_compare_1d.py · 24,813 B · 457행<br>sha256 8004acf8…29c742</span>
+            <a class="dl-btn" href="assets/downloads/turbomachinery_compare_1d.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 226행 × 5열</span>
+            <span class="dl-card__t">turbomachinery_compare_1d.csv — 2부 표·예제 수치</span>
+            <span class="dl-card__d">section · name · value · unit · note. 예: ch05_hpftp/U_tip 564.3 m/s, Ns 20.8, ch05_f1/NPSH_LOX 31.0 m, Ss_LOX_metric 526, eta_pumps 73.6 %, ch05_compare/RS25_HPFTP_MW 53.05, Raptor2_pc_bar 300.</span>
+            <span class="dl-card__meta">turbomachinery_compare_1d.csv · 9,699 B · 226행<br>sha256 eda7dbf2…016485</span>
+            <a class="dl-btn" href="assets/downloads/turbomachinery_compare_1d.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.enginehistory.org/Rockets/SSME/SSME4_2.pdf" rel="noopener">Biggs, NASA — Space Shuttle Main Engine: The First Ten Years, Part 4 (HPFTP)</a> · <a href="https://www.enginehistory.org/Rockets/SSME/SSME5_2.pdf" rel="noopener">Biggs — Part 5 (HPOTP)</a> · <a href="https://www.l3harris.com/sites/default/files/2024-07/l3harris-ar-rs-25-spec-sheet.pdf" rel="noopener">L3Harris — RS-25 Propulsion System (2024)</a> · <a href="https://en.wikipedia.org/wiki/RS-25" rel="noopener">Wikipedia — RS-25</a> · <a href="https://ia801401.us.archive.org/18/items/r-3896-1-technical-manual-engine-data-f-1-rocket-engine-31-mar-1967/R3896-1_%28Technical_Manual-Engine_Data%29_F-1_Rocket_Engine_31_Mar_1967.pdf" rel="noopener">Rocketdyne — F-1 Rocket Engine Technical Manual R-3896-1 (1967)</a> · <a href="http://heroicrelics.org/info/f-1/f-1-gas-generator.html" rel="noopener">F-1 Rocket Engine Gas Generator (Heroic Relics)</a> · <a href="https://en.wikipedia.org/wiki/SpaceX_Merlin" rel="noopener">Wikipedia — SpaceX Merlin</a> · <a href="https://en.wikipedia.org/wiki/SpaceX_Raptor" rel="noopener">Wikipedia — SpaceX Raptor</a> · <a href="https://en.wikipedia.org/wiki/RD-107" rel="noopener">Wikipedia — RD-107</a> · <a href="https://ntrs.nasa.gov/api/citations/20100035254/downloads/20100035254.pdf" rel="noopener">Cannon, NASA MSFC — Liquid Propulsion: Propellant Feed System Design (NPSH·인듀서·씰)</a> · <a href="https://hdl.handle.net/2060/19710025474" rel="noopener">Keller &amp; Jakobsen, NASA — Liquid Rocket Engine Turbopump Inducers (1971)</a> · <a href="https://www.klabs.org/DEI/References/design_guidelines/design_series/1269msfc.pdf" rel="noopener">NASA MSFC — High Performance Liquid Oxygen Turbopumps</a> · <a href="https://www.intechopen.com/chapters/44854" rel="noopener">Nosaka &amp; Kato — Cryogenic Tribology in High-Speed Bearings and Shaft Seals of Rocket Turbopumps (2013)</a> · <a href="https://www.nasa.gov/wp-content/uploads/2024/04/gfssp-turbopump-aiaa1999.pdf" rel="noopener">NASA — Numerical Prediction of Transient Axial Thrust and Internal Flows in a Rocket Engine Turbopump</a> · <a href="https://commons.wikimedia.org/wiki/File:Turbopump_Installation_(94-434-8).jpeg" rel="noopener">NASA Stennis — RS-25 HPFTP installation (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:F1_turbopump.png" rel="noopener">NASA — F1 turbopump cutaway (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:SpaceX_Merlin_and_sea-level_Raptor_at_Hawthorne.jpg" rel="noopener">Brandon De Young — SpaceX Merlin and sea-level Raptor (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:%D0%A2%D1%83%D1%80%D0%B1%D0%BE%D0%BD%D0%B0%D1%81%D0%BE%D1%81%D0%BD%D1%8B%D0%B9_%D0%B0%D0%B3%D1%80%D0%B5%D0%B3%D0%B0%D1%82_%D0%96%D0%A0%D0%94_%D0%A0%D0%94-107_%D0%B8_%D0%A0%D0%94-108.jpg" rel="noopener">U51N433 — RD-107/108 turbopump (Wikimedia Commons)</a> · <a href="p26-ch04.html">26편 4장. ACM과 극저온 터보익스팬더</a> · <a href="p26-ch03.html">26편 3장. 고압 · 저압 터빈</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p26-ch04.html">
+          <span class="k">이전 글</span>
+          <span class="t">26편 4장. 공기 순환 기계(ACM)와 극저온 터보익스팬더 — 역브레이튼 · 부트스트랩, 줄-톰슨 vs 터보익스팬더</span>
+        </a>
+        <a class="next" href="p26-ch06.html">
+          <span class="k">다음 글</span>
+          <span class="t">26편 6장. 터보차저 · 비속도(Specific Speed) · 1D 사이클 통합 계산 — 26편 완결</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#p25-outline">25편 목차</a> · <a href="index.html#p26-outline">26편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224r"></script>
+</body>
+</html>

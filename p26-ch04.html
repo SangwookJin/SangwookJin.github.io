@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>26편 4장. 공기 순환 기계(ACM)와 극저온 터보익스팬더 — 역브레이튼 · 부트스트랩, 줄-톰슨 vs 터보익스팬더 — 바람과 불의 공학</title>
+<meta name="description" content="26편 4장 — ACM과 극저온 터보익스팬더: 부트스트랩 3륜(압축기 45.7·터빈 56.0·팬 10.4 kJ/kg, 터빈 2.15→0.8 bar 283.15 K→227.4 K −45.7 °C, 냉각 0.5 kg/s 34.0 kW)·4륜 컨덴싱(터빈 2·물 제거 루프, COP 순항 0.65 vs 0.68·지상 0.17 vs 0.33)·보잉 787 무블리드(전기 CAC 4대, ACM 2대), 줄-톰슨 밸브 vs 터보익스팬더(5→1 bar 300 K: 299 K ΔT 1.0 K vs 211.5 K −61.6 °C 88.9 kJ/kg·2 kg/s 177.8 kW = 88배), 역전 온도(N2 607 K·H2 202 K·He 40 K), 공기분리·헬륨 액화·LNG, 손계산 2문항. 도해 2·실사 4·표 2·수식 카드 3·스크립트 turbomachinery_compare_1d.py 457행·CSV 226행.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p26-ch04.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="26편 4장. 공기 순환 기계(ACM)와 극저온 터보익스팬더 — 역브레이튼 · 부트스트랩, 줄-톰슨 vs 터보익스팬더">
+<meta property="og:description" content="ACM 3륜 부트스트랩 −45.7 °C·4륜 컨덴싱·787 무블리드, 터보익스팬더 5→1 bar 211.5 K·88.9 kJ/kg(줄-톰슨 1.0 K 대비 88배), 역전 온도 N2 607 K·H2 202 K·He 40 K, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p26-ch04.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p26-ch04-fig1-acm-cycle.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "26편 4장. 공기 순환 기계(ACM)와 극저온 터보익스팬더 — 역브레이튼 · 부트스트랩, 줄-톰슨 vs 터보익스팬더",
+  "description": "ACM 3륜 부트스트랩 −45.7 °C·4륜 컨덴싱·787 무블리드, 터보익스팬더 5→1 bar 211.5 K·88.9 kJ/kg(줄-톰슨 1.0 K 대비 88배), 역전 온도 N2 607 K·H2 202 K·He 40 K, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p26-ch04.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p26-ch04.html",
+  "image": "https://sangwookjin.github.io/assets/img/p26-ch04-fig1-acm-cycle.png",
+  "articleSection": "26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p26-outline">26편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p26-outline">26편 · 터보머시너리 총람</a>
+        </nav>
+      <header class="article-head">
+        <p class="eyebrow">26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프 · 4장</p>
+        <span class="chip">26편 · 4장</span>
+        <h1>공기 순환 기계(ACM)와 극저온 터보익스팬더 — <span style="white-space:nowrap">역브레이튼 · 부트스트랩,</span> <span style="white-space:nowrap">줄-톰슨 vs 터보익스팬더</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 30분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">여객기 객실을 22 °C로 맞추는 <strong>ACM(공기순환기, air cycle machine)</strong>은 프레온 냉장고가 아니라 <strong>작은 제트엔진의 반대</strong>다 — 블리드 공기를 한 번 더 압축하고 냉각한 뒤 <strong>터빈에서 팽창시켜 −45.7 °C</strong>의 냉기를 만든다. 같은 원리를 극저온으로 밀어붙인 것이 <strong>터보익스팬더</strong>다 — 공기 5→1 bar 팽창에서 <strong>211.5 K(−61.6 °C)</strong>와 <strong>88.9 kJ/kg</strong>의 일을 동시에 뽑는다. 줄-톰슨 밸브로 같은 팽창을 하면 <strong>ΔT 1.0 K</strong>에 그친다(88배 차이). 이 장은 <strong>2륜·3륜·4륜 ACM과 보잉 787 무블리드</strong>, 그리고 <strong>줄-톰슨 밸브 vs 터보익스팬더</strong>를 계산으로 견준다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 기내(機內)의 여름 — ACM이 있는 자리</h2>
+        <p>고도 10 km를 나는 여객기의 바깥 공기는 <strong>−50 °C</strong>쯤 된다. 그런데 객실은 22 °C 정도로 따뜻해야 하고, 승객·전자장비·압축된 공기의 열까지 빼내야 한다. 그래서 비행기는 오히려 <strong>냉방</strong>이 필요하다. 이 일을 하는 계통이 <strong>환경제어계통(ECS, environmental control system)</strong>, 그 심장이 <strong>공기순환기(ACM, air cycle machine)</strong>다.</p>
+        <p>기존여객기는 엔진 압축기에서 뽑은 <strong>블리드 공기(bleed air)</strong>를 쓴다. 압축기 중간 단에서 뽑은 공기는 <strong>약 200~250 °C, 2.5 bar 내외</strong>다. 엔진 쪽 <strong>프리쿨러(pre-cooler)</strong>로 180~200 °C까지 1차로 식힌 뒤 기체 안 <strong>팩(pack)</strong>으로 보낸다. 팩 안에서 <strong>1차 열교환기 → 압축기 → 2차 열교환기 → 터빈</strong>을 차례로 지나며 <strong>−20 ~ −45 °C의 냉기</strong>가 되고, 따뜻한 블리드 일부와 섞어 22 °C · 0.8 atm 안팎으로 객실에 넣는다.</p>
+        <p>왜 <strong>프레온 증기압축식 냉장고</strong>를 쓰지 않을까? 이유는 셋이다. ① 작동유체가 <strong>공기</strong>라 냉매 누설·오존·화재 문제가 없다. ② 증발·응축 같은 <strong>상변화가 없어</strong> −45 °C는 물론 −60 °C 이하도 그대로 만들 수 있다. ③ <strong>블리드 공기</strong>는 이미 엔진이 압축해 놓은, ‘버리기 아까운’ 압력 에너지를 갖고 있다 — 터빈으로 팽창시켜 그 에너지를 <strong>냉기 + 축 일</strong>로 다시 받는다. 대신 성적계수(COP)는 프레온식보다 낮다(부트스트랩 3륜 순항 <strong>0.65</strong>, 4륜 <strong>0.68</strong> 내외 — COBEM 2007 열역학 모델). 비행기에서는 ‘가볍고 작고 믿을 것’이 COP보다 중요하다.</p>
+
+        <h2 id="sec2">2. 역브레이튼 사이클 — 압축하고, 식히고, 팽창시킨다</h2>
+        <p>제트엔진의 브레이튼 사이클은 <strong>압축 → 연소(가열) → 팽창</strong>으로 <strong>일을 얻는다</strong>. ACM은 방향을 뒤집어 <strong>압축 → 냉각 → 팽창</strong>으로 <strong>냉기를 얻는다</strong> — <strong>역브레이튼 사이클(reverse Brayton cycle)</strong>이다. 공기에 일을 넣어 온도를 올렸다가(압축), 바깥 공기로 열을 빼고(열교환기), <strong>터빈에서 일을 뽑으며 팽창</strong>시키면 남은 공기의 온도가 뚝 떨어진다.</p>
+        <p>핵심은 <strong>‘팽창하며 일을 뽑는다’</strong>는 점이다. 공기 한 kg을 2.15 bar · 283 K에서 0.8 bar로 팽창시키면 이상적으로 <strong>213.5 K</strong>까지 내려가고, 터빈 효율 0.80이면 <strong>227.4 K(−45.7 °C)</strong> · 팽창 일 <strong>56.0 kJ/kg</strong>이 나온다(식 4-1). 이 일은 <strong>같은 축의 압축기</strong>(45.7 kJ/kg)와 <strong>팬</strong>(10.4 kJ/kg, 18.5 %)을 돌리는 데 그대로 쓰인다. 터빈이 일을 빼앗은 만큼 공기가 차가워지고, 그 일은 압축기·팬이 가져간다 — 에너지가 사라진 것이 아니라 <strong>‘일과 냉기’로 나뉘어 나온다</strong>(프롤로그 식 0-3).</p>
+
+        <section class="formula-card" id="eq-4-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-1</span><h3 class="formula-card__title">팽창 터빈의 냉각과 일 — ACM 터빈 2.15→0.8 bar</h3></div>
+          <p class="formula-card__where">이상(등엔트로피) 팽창 · 실제 출구 온도 · 단위 질량당 일</p>
+          <p class="formula-card__why">터빈이 축 일을 뽑아 가면 남은 공기의 엔탈피가 그만큼 줄어 온도가 내려간다. 압력비가 클수록, 터빈 효율이 높을수록 더 차가워진다. ACM의 ‘영하 공기’도 터보익스팬더의 ‘극저온’도 이 식 하나로 계산한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">이상 팽창 (등엔트로피)</span><span class="eq-body"><i>T</i><sub>2s</sub> = <i>T</i><sub>1</sub>·(<i>p</i><sub>2</sub>/<i>p</i><sub>1</sub>)<sup>(<i>γ</i>−1)/<i>γ</i></sup></span></div>
+            <div class="eq-line"><span class="eq-label">실제 출구 온도</span><span class="eq-body"><i>T</i><sub>2</sub> = <i>T</i><sub>1</sub> − η<sub>t</sub>·(<i>T</i><sub>1</sub> − <i>T</i><sub>2s</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">팽창 일</span><span class="eq-body"><i>w</i><sub>t</sub> = <i>c</i><sub>p</sub>·(<i>T</i><sub>1</sub> − <i>T</i><sub>2</sub>) = η<sub>t</sub>·<i>c</i><sub>p</sub>·(<i>T</i><sub>1</sub> − <i>T</i><sub>2s</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">ACM 터빈 (2.15→0.8 bar)</span><span class="eq-body"><i>T</i><sub>1</sub> 283.15 K → <i>T</i><sub>2s</sub> <strong>213.5 K</strong> → <i>T</i><sub>2</sub> <strong>227.4 K (−45.7 °C)</strong></span></div>
+            <div class="eq-line"><span class="eq-label">팽창 일</span><span class="eq-body"><i>w</i><sub>t</sub> = 1.005 × (283.15 − 227.4) = <strong>56.0 kJ/kg</strong></span></div>
+            <div class="eq-line"><span class="eq-label">같은 식으로 터보익스팬더</span><span class="eq-body">300 K · 5→1 bar → <i>T</i><sub>2s</sub> <strong>189.4 K</strong>, <i>T</i><sub>2</sub> <strong>211.5 K (−61.6 °C)</strong>, <i>w</i> <strong>88.9 kJ/kg</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>1</sub>, <i>T</i><sub>2</sub></td><td><span class="sym-term">터빈 입구·출구 온도</span> <span class="sym-origin">(turbine inlet / exit temperature)</span><br><span class="sym-desc">T<sub>2s</sub>는 이상(등엔트로피) 출구 온도</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>1</sub>, <i>p</i><sub>2</sub></td><td><span class="sym-term">터빈 입구·출구 압력</span> <span class="sym-origin">(inlet / exit pressure)</span><br><span class="sym-desc">p<sub>1</sub>/p<sub>2</sub>가 팽창비</span></td><td class="sym-unit-cell">bar, Pa</td></tr>
+            <tr><td class="sym-cell"><i>γ</i></td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">공기 1.4 → 지수 (γ−1)/γ = 0.2857</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">η<sub>t</sub></td><td><span class="sym-term">터빈 단열 효율</span> <span class="sym-origin">(turbine adiabatic efficiency)</span><br><span class="sym-desc">이상 팽창 일의 몇 할을 실제로 뽑았나. 0.78~0.90</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>w</i><sub>t</sub>, <i>c</i><sub>p</sub></td><td><span class="sym-term">단위 질량당 팽창 일, 정압비열</span> <span class="sym-origin">(specific expansion work, specific heat at constant pressure)</span></td><td class="sym-unit-cell">kJ/kg · J/(kg·K)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 같은 식이 4장의 두 주인공을 한 번에 설명한다 — 압력비 2.69의 ACM 터빈은 227.4 K(−45.7 °C), 압력비 5의 터보익스팬더는 211.5 K(−61.6 °C). 압력비가 2배 가까이 커서 <strong>ΔT가 88.5 K</strong>로 커진다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p26-ch04-fig1-acm-cycle.png" width="1600" height="1000" loading="lazy" decoding="async" alt="ACM 공기순환기 도해. 위 (a) 3륜 부트스트랩 ACM은 왼쪽부터 1차 열교환기, 압축기(1.7→2.3 bar), 2차 열교환기, 터빈(2.15→0.8 bar)을 지나 −45.7 °C 냉기가 객실로 가고, 아래 램 공기 통로에 팬이 있으며 세 회전체가 한 축에 붙어 있다. 터빈 일 56.0 kJ/kg 중 압축기 45.7, 팬 10.4(18.5 %)가 쓰인다. 아래 (b) 4륜 컨덴싱 ACM은 리히터·콘덴서·물분리기 루프와 터빈 2개를 갖고, 보잉 787 무블리드 설명 상자가 있다. (c) 3륜과 4륜의 COP·대표 기종 비교표.">
+          <figcaption>그림 4-1. <strong>ACM(공기순환기)의 회로</strong> — (a) 3륜 부트스트랩: 1차 열교환기(PHE) → 압축기 → 2차 열교환기(SHE) → 터빈의 순서로 블리드 공기가 왼쪽에서 오른쪽으로 흐르고, 터빈 일이 같은 축의 압축기(45.7 kJ/kg)와 팬(10.4 kJ/kg, 18.5 %)을 돌린다. 램 공기는 PHE·SHE를 식히고 팬을 지나 배출된다. (b) 4륜 컨덴싱(터빈 2개 + 압축기 + 팬)은 물 제거 루프를 더해 더 차게 만들고, 보잉 787은 전기 캐빈 컴프레서(CAC)로 블리드를 없앴다. (c) 3륜 vs 4륜의 COP와 대표 기종.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch04-photo1-ac-pack.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="전시장에 놓인 여객기용 공기조화 팩(ACM 팩) 사진. 금색·은색 배관과 열교환기, 원통형 터빈·압축기 하우징, 검은 램 공기 덕트가 한 덩어리로 붙어 있다.">
+          <figcaption>그림 4-2. <strong>여객기 공기조화 팩(air conditioning pack)</strong> — 중국 COMAC C919용으로 Liebherr가 만든 팩(2013 파리 에어쇼 전시). 왼쪽 아래 원통들이 ACM의 터빈·압축기이고, 그 뒤로 열교환기와 램 공기 덕트가 붙어 있다. ‘압축기·터빈·팬 한 축’이 실제로는 이렇게 납작한 상자에 들어간다.<span class="credit">사진: Olivier Cleynen, <a href="https://commons.wikimedia.org/wiki/File:Air_conditioning_pack_of_Comac_C919_(1).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 세 가지 구조 — 2륜 부트스트랩 · 3륜 · 4륜 컨덴싱</h2>
+        <p>ACM의 이름은 <strong>‘축에 무엇이 붙어 있느냐’</strong>로 갈린다. <strong>단순 사이클(simple cycle)</strong>은 터빈 + 팬(2륜)이다. 가장 가볍지만 지상에서 효율이 낮아 현대 여객기에는 잘 쓰이지 않는다. <strong>부트스트랩 사이클(bootstrap cycle)</strong>은 팬 대신 <strong>압축기</strong>를 달아(2륜) 블리드 공기를 한 번 더 눌러 열교환기에서 식힌 뒤 터빈에 넣는다. 열교환기가 하나 더 필요하지만(2차 열교환기) 같은 팽창비에서 더 차가운 공기를 얻는다 — <strong>‘스스로(자기 배출 공기로) 도는’</strong> 구성이라 부트스트랩이라는 이름이 붙었다.</p>
+        <p>여기에 <strong>팬을 더한 것이 3륜(three-wheel)</strong>이다 — 압축기 · 터빈 · 팬이 한 축에 붙어 있다. 1980년대부터 A320 · Boeing 757 · 767의 표준이 됐다. 팬이 램 공기를 열교환기로 밀어 넣으므로 지상에서도 따로 전동 팬이 필요 없다. 터빈이 뽑은 일의 <strong>약 85 %는 압축기</strong>, 나머지 <strong>15 % 안팎이 팬</strong>이 가져간다(우리 예제의 18.5 %도 같은 결).</p>
+        <p><strong>4륜(four-wheel) 컨덴싱 ACM</strong>은 <strong>터빈 2개 + 압축기 + 팬</strong>이다. Boeing 777에 처음 들어갔고 787에도 이어진다. 3륜과의 차이는 <strong>물 제거 루프</strong>다 — 2차 열교환기를 나온 공기를 <strong>리히터(reheater) → 콘덴서(condenser) → 물분리기(water extractor)</strong>로 보내 수분을 응축해 빼낸 뒤, 두 번째 터빈에서 <strong>나눠 팽창</strong>시킨다. 물을 미리 빼면 터빈에서 얼어 막히지 않고, 압력비를 두 단에 나눠 <strong>엔트로피 생성(손실)을 줄인다</strong>. 지상 운전에서 COP가 3륜 0.17 → 4륜 0.33으로 거의 두 배가 된다(COBEM 2007).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. ACM 네 가지 구성 — 축에 붙은 것, 물 제거, 대표 기종</caption>
+            <thead><tr><th>구성</th><th>한 축에 붙은 것</th><th>물 제거</th><th>특징 · 대표 기종</th></tr></thead>
+            <tbody>
+              <tr><th>단순 (simple)</th><td>터빈 + 팬 (2륜)</td><td>없음</td><td>가장 가볍고 단순 · 지상 효율 낮음 · 초기 항공기</td></tr>
+              <tr><th>부트스트랩 (bootstrap)</th><td>터빈 + 압축기 (2륜)</td><td>없음</td><td>압축기로 한 번 더 눌러 더 차게 · 2차 열교환기 · 지상용 전동 팬 필요</td></tr>
+              <tr><th>3륜 (simple/bootstrap)</th><td>터빈 + 압축기 + 팬</td><td>없음(또는 고압 물분리기)</td><td>표준 구성 · COP 순항 0.65 · A320 · 737 · 757 · 767</td></tr>
+              <tr><th>4륜 컨덴싱 (condensing)</th><td>터빈 2 + 압축기 + 팬</td><td>리히터 · 콘덴서 · 물분리기</td><td>더 차고 COP 지상 0.33 · 777 · 787</td></tr>
+              <tr><th>787 무블리드 (no-bleed)</th><td colspan="2">전기 CAC 4대(팩당 2대) → 저압 팩(4륜 ACM 2대 + 전동 램 팬)</td><td>엔진 블리드 없음 · 모터 회전수로 유량 조절 · 전력 수요 ↑</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. ACM 4종과 787 무블리드. 787은 엔진 블리드를 없애고 전기 캐빈 컴프레서(CAC, cabin air compressor)로 밖 공기를 압축해 저압 팩으로 보낸다 — 여전히 공기순환기(ACM)로 식히지만, 압축은 기계(엔진 샤프트)가 아니라 <strong>모터</strong>가 한다. COP 값은 COBEM 2007 열역학 모델의 순항·지상 조건.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch04-photo2-acm-sh60.jpg" width="1000" height="1400" loading="lazy" decoding="async" alt="항공모함 격납고에서 정비사가 헬멧과 함께 SH-60F 시호크 헬리콥터의 공기순환기(ACM)를 청소하고 있는 사진.">
+          <figcaption>그림 4-3. <strong>SH-60F 시호크의 공기순환기(ACM)</strong>를 손보는 미 해군 정비사(2010, USS 조지 워싱턴). 전투기·헬리콥터의 ACM은 여객기 팩보다 작지만 같은 원리 — 블리드 공기를 팽창시켜 조종석과 장비 칸을 식힌다.<span class="credit">사진: U.S. Navy / Phillip Pavlovich, <a href="https://commons.wikimedia.org/wiki/File:US_Navy_100527-N-7282P-025_Aviation_Structural_Mechanic_Airman_Sammy_Alexander_cleans_out_an_air_cycling_machine_for_an_SH-60F_Sea_Hawk_helicopter.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 부트스트랩 팩의 계산 — 압축기 45.7, 터빈 56.0, 팬 10.4 kJ/kg</h2>
+        <p>A320 계열 팩의 예시 값으로 계산해 보자. 프리쿨러를 지난 블리드 공기는 <strong>1차 열교환기에서 403 K(130 °C) · 1.7 bar</strong>로 식는다. ACM 압축기가 이를 <strong>2.3 bar</strong>로 누르면(압력비 1.353) 이상 온도 439.4 K, 효율 0.80이면 <strong>448.4 K</strong> — 압축 일은 <strong>45.7 kJ/kg</strong>이다. 2차 열교환기에서 다시 식은 공기(2.15 bar · 283 K)가 터빈에서 0.8 bar로 팽창해 <strong>227.4 K(−45.7 °C)</strong>가 된다(식 4-1). 터빈 일 <strong>56.0 kJ/kg</strong> 중 압축기 몫 45.7을 빼면 <strong>10.4 kJ/kg(18.5 %)</strong>이 팬으로 간다(식 4-2).</p>
+        <p>이 냉기를 <strong>22 °C(295.15 K) 객실 기준</strong>으로 보면 1 kg당 냉각 능력은 1.005 × (295.15 − 227.4) = <strong>68.1 kJ/kg</strong>이다. 유량 0.5 kg/s라면 터빈 28.0 kW, 압축기 22.8 kW, 팬 5.2 kW가 돌고, 냉각 능력은 <strong>34.0 kW</strong>가 된다. 보통 팩 하나가 공기 0.4~0.6 kg/s를 처리하므로 이 숫자가 바로 여객기 팩 한 대의 규모다.</p>
+        <p>터빈 출구를 <strong>0.75 bar</strong>까지 더 낮추면 어떻게 될까? 같은 283 K에서 팽창비가 2.69 → 2.87로 커져 출구 온도가 <strong>−48.9 °C</strong>(2.4 K 더 차게)로 내려가고 팽창 일은 59.2 kJ/kg이 된다. 하지만 터빈 뒤 압력이 낮아지면 <strong>객실 압력(0.8 atm)</strong>과의 차가 줄어 객실로 밀어 넣기 어렵고, 압축기·팬이 가져갈 몫도 커진다 — 그래서 ‘얼마나 더 팽창시킬 수 있나’는 <strong>출구 압력 하한</strong>이 정한다.</p>
+
+        <section class="formula-card" id="eq-4-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-2</span><h3 class="formula-card__title">부트스트랩 ACM의 일 균형과 냉각 능력 — 터빈 일의 어디로 가나</h3></div>
+          <p class="formula-card__where">한 축의 일 균형 · 팬 몫 · 냉각 능력 · 압축기 출구 온도</p>
+          <p class="formula-card__why">ACM은 자기 터빈 일로 자기 압축기를 돌리는 ‘닫힌 축’이다. 축은 정상 상태에서 균형을 이루므로, 터빈 일 = 압축기 일 + 팬 일 + 손실이 된다. 냉각 능력은 터빈 출구 공기가 객실 온도에서 가질 수 있는 열 몫이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">압축기 출구 온도</span><span class="eq-body"><i>T</i><sub>2</sub> = <i>T</i><sub>1</sub> + [<i>T</i><sub>1</sub>·PR<sup>(<i>γ</i>−1)/<i>γ</i></sup> − <i>T</i><sub>1</sub>] / η<sub>c</sub></span></div>
+            <div class="eq-line"><span class="eq-label">압축기 일</span><span class="eq-body"><i>w</i><sub>c</sub> = <i>c</i><sub>p</sub>·(<i>T</i><sub>2</sub> − <i>T</i><sub>1</sub>) = 1.005 × (448.4 − 403) = <strong>45.7 kJ/kg</strong></span></div>
+            <div class="eq-line"><span class="eq-label">축의 일 균형</span><span class="eq-body"><i>w</i><sub>t</sub> = <i>w</i><sub>c</sub> + <i>w</i><sub>fan</sub> + 손실  →  <i>w</i><sub>fan</sub> = 56.0 − 45.7 = <strong>10.4 kJ/kg</strong> (18.5 %)</span></div>
+            <div class="eq-line"><span class="eq-label">냉각 능력 (1 kg)</span><span class="eq-body"><i>q</i><sub>cool</sub> = <i>c</i><sub>p</sub>·(<i>T</i><sub>cab</sub> − <i>T</i><sub>2</sub>) = 1.005 × (295.15 − 227.4) = <strong>68.1 kJ/kg</strong></span></div>
+            <div class="eq-line"><span class="eq-label">유량 0.5 kg/s</span><span class="eq-body"><i>P</i><sub>t</sub> <strong>28.0</strong> · <i>P</i><sub>c</sub> <strong>22.8</strong> · <i>P</i><sub>fan</sub> <strong>5.2 kW</strong> → <i>Q</i><sub>cool</sub> <strong>34.0 kW</strong></span></div>
+            <div class="eq-line"><span class="eq-label">성적계수 (정의)</span><span class="eq-body">COP = <i>q</i><sub>cool</sub> / (투입 일)  →  블리드식은 ‘투입 일’을 엔진이 대신 낸다</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>1</sub>, <i>T</i><sub>2</sub></td><td><span class="sym-term">압축기 입구·출구 온도</span> <span class="sym-origin">(compressor inlet / exit temperature)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">PR</td><td><span class="sym-term">압축기 압력비</span> <span class="sym-origin">(pressure ratio)</span><br><span class="sym-desc">2.3 / 1.7 = 1.353</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">η<sub>c</sub>, η<sub>t</sub></td><td><span class="sym-term">압축기·터빈 단열 효율</span> <span class="sym-origin">(compressor · turbine adiabatic efficiency)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>w</i><sub>c</sub>, <i>w</i><sub>t</sub>, <i>w</i><sub>fan</sub></td><td><span class="sym-term">압축기·터빈·팬의 단위 질량당 일</span> <span class="sym-origin">(specific work of compressor, turbine, fan)</span></td><td class="sym-unit-cell">kJ/kg</td></tr>
+            <tr><td class="sym-cell"><i>q</i><sub>cool</sub>, <i>T</i><sub>cab</sub></td><td><span class="sym-term">단위 질량당 냉각 능력, 객실 기준 온도</span> <span class="sym-origin">(specific cooling capacity, cabin temperature)</span></td><td class="sym-unit-cell">kJ/kg · K</td></tr>
+            <tr><td class="sym-cell">COP</td><td><span class="sym-term">성적계수</span> <span class="sym-origin">(coefficient of performance)</span><br><span class="sym-desc">냉각 능력 ÷ 투입 일</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> ‘COP 0.65’는 냉각 능력 65 kJ을 얻는 데 100 kJ의 일이 든다는 뜻으로, 프레온 냉장고(COP 3~4)보다 훨씬 나쁘게 보인다. 그러나 ACM은 <strong>블리드 공기를 버리지 않고</strong> 쓴다 — 엔진이 이미 압축해 둔 압력 에너지의 일부를 돌려받는 것이라, ‘전체 시스템’으로 보면 계산이 달라진다.</p>
+        </section>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch04-photo3-ecs-bay.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="수호이 슈퍼제트 시험기의 기체 배 안, 열린 패널 안쪽에서 공조 계통의 배관·덕트·히터 같은 장치들이 보이는 사진.">
+          <figcaption>그림 4-4. <strong>수호이 슈퍼제트(SSJ100)의 공조 계통(Air conditioning systems)</strong>이 들어 있는 기체 배. 엔진 쪽에서 들어온 블리드 공기가 이 칸의 밸브·열교환기·ACM을 지나 객실로 간다 — 여객기가 아니라 <em>팩(pack) 격실</em>이 따로 있는 이유는 높이·무게·정비성 때문이다.<span class="credit">사진: A. Katranzhi, <a href="https://commons.wikimedia.org/wiki/File:Air_conditioning_systems_of_a_Sukhoi_Superjet.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 극저온으로 — 터보익스팬더란 무엇인가</h2>
+        <p>ACM이 ‘공기를 조금 차게(영하 40 °C)’ 만드는 데 만족하지 않고, <strong>같은 원리를 훨씬 큰 압력비와 훨씬 낮은 온도로</strong> 밀고 가면 <strong>터보익스팬더(turboexpander)</strong>가 된다. 고압 가스를 <strong>터빈에서 팽창시켜 일을 뽑으면서</strong> 그 만큼 온도를 떨어뜨리는 회전 기계다. 공기 5 bar · 300 K를 1 bar로 팽창시키면 이상적으로 189.4 K, 효율 0.80이면 <strong>211.5 K(−61.6 °C)</strong>가 되고 <strong>88.9 kJ/kg</strong>의 일이 나온다 — 2 kg/s면 <strong>177.8 kW</strong>다.</p>
+        <p>터보익스팬더가 일하는 곳은 셋이다. ① <strong>공기분리(ASU, air separation unit)</strong>: 공기를 압축·냉각해 터보익스팬더로 큰 냉각을 만든 뒤 일부를 액화해 <strong>액체 산소(−183 °C)·액체 질소(−196 °C)</strong>를 분리 정제한다. ② <strong>LNG·천연가스 처리</strong>: 압력이 높은 천연가스를 팽창시키며 NGL을 회수하거나, LNG 수입 터미널에서 <strong>압력 에너지를 전기로 되찾고</strong>(발전기 구동) 냉기도 함께 얻는다. ③ <strong>헬륨·수소 액화</strong>: −269 °C(헬륨) · −253 °C(수소)의 극저온 플랜트에서 <strong>익스팬더 없이는 액화가 사실상 불가능</strong>하다.</p>
+        <p>크기와 회전수도 제각각이다. 공기분리용 큰 축류 익스팬더는 <strong>1단에 3.5 MW까지</strong>, 회전수는 <strong>10,000 rpm 이하</strong>, 단열 효율 <strong>85~92 %</strong>, 압력비 2~15다. 작은 헬륨 익스팬더는 <strong>수만~10만 rpm</strong>으로 돌며 기체 베어링을 쓰고, 헬륨 터빈의 효율은 82 % 안팎으로 공기보다 낮다. 헬륨 액화기 한 대에 익스팬더가 <strong>2~10개</strong> 들어간다.</p>
+        <p>LNG 대형 플랜트는 대부분 <strong>혼합냉매 줄-톰슨 사이클</strong>을 쓰지만, 중소형이나 <strong>압력 회수</strong> 목적에는 <strong>익스팬더 기반 사이클</strong>(개방형 Claude, 폐쇄형 역브레이튼)이 쓰인다. 액화 효율(이론값 대비)이 30 % 아래로 낮은 편이지만, 전체 설비가 단순하고 전기를 회수할 수 있다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p26-ch04-photo4-lox-plant.jpg" width="1000" height="1333" loading="lazy" decoding="async" alt="철망 울타리 너머로 보이는 액체산소 공장. 흰 증기가 뿜어져 나오고 뒤에 배관과 탱크가 있으며, 노란 산소 경고 표지판이 붙어 있다.">
+          <figcaption>그림 4-5. <strong>액체산소(LOX) 공장</strong> — 공기분리 설비(ASU)의 바깥 모습. 안쪽의 차가운 상자(cold box) 속에서 터보익스팬더가 공기를 팽창시켜 냉각을 만들고, 줄-톰슨 밸브가 마지막으로 액화시킨다. 90 K(−183 °C)의 액체산소가 이렇게 생산된다.<span class="credit">사진: Alan Hughes, <a href="https://commons.wikimedia.org/wiki/File:Liquid_oxygen_plant_-_geograph.org.uk_-_7961875.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 줄-톰슨 밸브 vs 터보익스팬더 — 같은 팽창, 88배 다른 냉각</h2>
+        <p>가장 쉬운 압력 낮추기 방법은 <strong>밸브를 조금 여는 것</strong>이다. <strong>줄-톰슨(JT) 밸브</strong>에서는 일을 뽑지 않으므로 <strong>엔탈피가 일정(등엔탈피)</strong>하다. 실제 기체는 이 과정에서 조금 차가워지는데(줄-톰슨 효과), <strong>줄-톰슨 계수</strong> μ<sub>JT</sub> × 압력 강하(Δp)만큼이다. 질소 300 K 부근에서 μ ≈ 0.25 K/bar이므로 5→1 bar(Δp 4 bar)에서는 <strong>ΔT 1.0 K</strong>, 299 K가 될 뿐이다. 이상기체로 보면 <strong>ΔT가 0</strong>이다 — 압력 에너지가 전부 마찰열로 사라진다.</p>
+        <p>공통의 함정이 하나 더 있다 — <strong>역전 온도(inversion temperature)</strong>다. 줄-톰슨 팽창은 기체가 역전 온도보다 <strong>차가울 때만</strong> 냉각된다. 질소는 607 K라 상온에서도 냉각되지만, <strong>수소 202 K · 헬륨 40 K</strong>는 상온(300 K)에서 밸브를 지나면 <strong>오히려 뜨거워진다</strong>. 그래서 헬륨·수소 액화는 액체질소나 익스팬더로 먼저 식혀야 한다.</p>
+        <p><strong>터보익스팬더</strong>는 팽창을 <strong>등엔트로피에 가깝게</strong> 하고, 그 사이 <strong>일을 뽑아</strong> 가스에서 엔탈피를 빼앗는다. T-s 선도(그림 4-6)에서 등엔탈피선은 오른쪽으로 <strong>거의 수평</strong>이고, 등엔트로피선은 <strong>곧게 아래로</strong> 떨어진다. 같은 5→1 bar에서 <strong>ΔT 88.5 K vs 1.0 K — 88배</strong>다. 익스팬더의 ‘등엔트로피 팽창은 온도와 무관하게 늘 냉각된다’는 성질이 헬륨·수소 액화를 가능하게 한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p26-ch04-fig2-jt-vs-expander.png" width="1600" height="1000" loading="lazy" decoding="async" alt="줄-톰슨 밸브와 터보익스팬더 비교 도해. 왼쪽 위는 5 bar 300 K 고압 공기가 스로틀 밸브를 지나 299 K가 되거나 터보익스팬더를 지나 211.5 K가 되어 발전기에 177.8 kW를 주는 두 갈래 그림이다. 오른쪽 위 T-s 선도에는 5 bar·1 bar 등압선과 수평의 줄-톰슨선, 수직의 등엔트로피선이 있다. 아래에는 수치 비교표와 절대 온도·역전 온도 막대그래프(질소 607 K, 수소 202 K, 헬륨 40 K)가 있다.">
+          <figcaption>그림 4-6. <strong>줄-톰슨 밸브 vs 터보익스팬더</strong>(공기 300 K · 5→1 bar · η 0.80). (a) 장치 두 갈래 — 밸브는 299 K에 그치고, 익스팬더는 211.5 K와 177.8 kW(2 kg/s)를 함께 준다. (b) T-s 선도: 등엔탈피선은 거의 수평(줄-톰슨), 등엔트로피 이상 팽창은 수직으로 189.4 K까지 내려가고 실제는 엔트로피가 111 J/(kg·K) 늘어 211.5 K에서 멈춘다. (c) 수치 비교. (d) 역전 온도 — 300 K에서 H<sub>2</sub>·He은 줄-톰슨 팽창으로 냉각되지 않는다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-4-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-3</span><h3 class="formula-card__title">줄-톰슨 팽창과 역전 온도 — 밸브가 식히는 양은 얼마인가</h3></div>
+          <p class="formula-card__where">줄-톰슨 계수 μ<sub>JT</sub> · 등엔탈피 온도 변화 · 역전 온도</p>
+          <p class="formula-card__why">밸브 팽창은 일을 뽑지 않아 엔탈피가 그대로다. 실제 기체의 분자 간 인력이 ‘압력이 줄면 온도를 떨어뜨리는’ 작은 효과를 낸다. 질소는 상온에서 0.25 K/bar, 수소·헬륨은 역전 온도 위라 부호가 반대(가열)다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">μ<sub>JT</sub> = (∂<i>T</i>/∂<i>p</i>)<sub>h</sub>  (엔탈피 일정)</span></div>
+            <div class="eq-line"><span class="eq-label">밸브 냉각 (작은 압력 강하)</span><span class="eq-body">Δ<i>T</i> ≈ μ<sub>JT</sub>·Δ<i>p</i>  →  질소 0.25 × 4 bar = <strong>1.0 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">이상기체</span><span class="eq-body">μ<sub>JT</sub> = 0 → Δ<i>T</i> = <strong>0</strong>  (등엔탈피 = 등온)</span></div>
+            <div class="eq-line"><span class="eq-label">역전 온도</span><span class="eq-body">질소 <strong>607 K</strong> · 수소 <strong>202 K</strong> · 헬륨 <strong>40 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">300 K에서</span><span class="eq-body">질소는 μ &gt; 0 (냉각 ✓) · 수소·헬륨은 μ &lt; 0 (가열 ✗)</span></div>
+            <div class="eq-line"><span class="eq-label">익스팬더와 비교 (5→1 bar)</span><span class="eq-body">Δ<i>T</i> 88.5 K ÷ 1.0 K = <strong>88배</strong> · 일 88.9 kJ/kg</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">μ<sub>JT</sub></td><td><span class="sym-term">줄-톰슨 계수</span> <span class="sym-origin">(Joule–Thomson coefficient)</span><br><span class="sym-desc">엔탈피 일정할 때 압력 1 bar당 온도 변화</span></td><td class="sym-unit-cell">K/bar</td></tr>
+            <tr><td class="sym-cell"><i>T</i>, <i>p</i>, <i>h</i></td><td><span class="sym-term">온도, 압력, 엔탈피</span> <span class="sym-origin">(temperature, pressure, specific enthalpy)</span></td><td class="sym-unit-cell">K · bar · J/kg</td></tr>
+            <tr><td class="sym-cell">Δ<i>p</i></td><td><span class="sym-term">밸브 앞뒤 압력 차</span> <span class="sym-origin">(pressure drop)</span><br><span class="sym-desc">5→1 bar면 4 bar</span></td><td class="sym-unit-cell">bar</td></tr>
+            <tr><td class="sym-cell">역전 온도</td><td><span class="sym-term">줄-톰슨 냉각이 가열로 바뀌는 온도</span> <span class="sym-origin">(inversion temperature)</span></td><td class="sym-unit-cell">K</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 200 bar에서 1 bar로 한 번에 팽창하면 질소·공기도 ΔT ≈ 50 K가 되어 의미가 생긴다. 그러나 압력비가 5배 남짓인 터보익스팬더·ACM 구간에서는 밸브 냉각이 1 K 수준이다 — 그래서 같은 구간에서는 <strong>익스팬더가 압도적</strong>이다.</p>
+        </section>
+
+        <h2 id="sec7">7. 설비별로 보면 — 공기분리 · 헬륨 액화 · LNG</h2>
+        <p>실제 플랜트에서는 밸브와 익스팬더를 <strong>함께</strong> 쓴다. 대표적인 것이 <strong>클로드(Claude) 액화 사이클</strong>이다 — 압축기 → 여러 개의 열교환기 → <strong>터보익스팬더로 큰 냉각</strong> → 마지막에 <strong>줄-톰슨 밸브로 액화</strong>. 1902년 Georges Claude가 발명했고, 회전식 익스팬더를 쓰면 카피차(Kapitza) 사이클이라 부른다. 마지막 압력 낮추기를 굳이 밸브로 하는 이유는, <strong>2상(액체+기체) 유동이 터빈 날개에 치명적</strong>이기 때문이다. 그래서 익스팬더는 ‘기체 상태’에서 큰 온도 강하를 맡고, 액체를 만드는 마지막 한 수는 밸브가 한다.</p>
+        <p><strong>공기분리</strong>는 이 사이클을 매일 수백만 톤 단위로 돌린다. 공기를 압축·정화해 차가운 상자에 넣고, 터보익스팬더로 팽창시켜 냉각을 얻은 다음, 압력과 온도를 낮춰 산소·질소·아르곤을 증류 탑에서 나눈다. <strong>헬륨 액화기</strong>는 액체질소 프리쿨링(77 K) + 익스팬더 2~10개 + 마지막 JT 밸브의 3단 구성이고, 1 W의 4.2 K 냉각을 얻으려면 액체 헬륨이 시간당 1.38 L 증발하는 양에 해당한다. <strong>LNG</strong>는 대형 플랜트가 혼합냉매 J-T를 쓰지만, 터미널에서 LNG를 기화시켜 보내는 <strong>압력 회수 익스팬더</strong>가 전기를 뽑는다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-2. 터보익스팬더가 일하는 현장 — 온도, 압력비, 익스팬더의 몫</caption>
+            <thead><tr><th>현장</th><th>온도 영역</th><th>압력비</th><th>익스팬더의 몫</th></tr></thead>
+            <tbody>
+              <tr><th>공기분리 (ASU)</th><td>−196 ~ −183 °C (77~90 K)</td><td>2~15</td><td>큰 냉각 담당 · 큰 축류 1단 3.5 MW · 85~92 % · 10,000 rpm 이하</td></tr>
+              <tr><th>헬륨 액화</th><td>−269 °C (4.2 K)</td><td>수~수십</td><td>액체질소 프리쿨링 뒤 익스팬더 2~10개 · 기체 베어링 · 수만~10만 rpm</td></tr>
+              <tr><th>수소 액화</th><td>−253 °C (20 K)</td><td>수~수십</td><td>역전 온도(202 K) 아래로 먼저 식히는 역할 · 소형 고속</td></tr>
+              <tr><th>LNG 처리 · 압력 회수</th><td>−162 °C (111 K) ~ 상온</td><td>2~10</td><td>NGL 회수, 압력 에너지를 발전기로 · 중소형 플랜트의 냉각</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-2. 터보익스팬더의 현장별 역할. 대형 공기분리 익스팬더의 효율 85~92 %·압력비 2~15·10,000 rpm 이하는 Ullmann’s Encyclopedia of Industrial Chemistry(Cryogenic Technology)와 NIST 냉동 방법 리뷰를 따랐다. 헬륨 터빈은 82 % 이하로 조금 낮다.</figcaption>
+        </figure>
+
+        <h2 id="sec8">8. 손계산 예제 2문항</h2>
+        <p>4장의 두 식(ACM 부트스트랩, 줄-톰슨 vs 익스팬더)을 손으로 풀어 보자. <code>turbomachinery_compare_1d.py</code>의 <code>ch04_ex1</code>·<code>ch04_ex2</code>와 226행 CSV로 확인할 수 있다.</p>
+        <div class="callout">
+          <strong>예제 1. A320 부트스트랩 ACM — 압축기 45.7, 터빈 56.0, 팬 10.4 kJ/kg</strong>
+          블리드 공기가 1차 열교환기를 지나 <i>T</i><sub>1</sub> = 403 K, 1.7 bar가 됐다. ACM 압축기가 PR 1.353으로 누르고(η<sub>c</sub> 0.80), 2차 열교환기에서 2.15 bar · 283.15 K로 식은 공기가 터빈에서 0.8 bar로 팽창한다(η<sub>t</sub> 0.80). <i>c</i><sub>p</sub> 1.005 kJ/(kg·K), <i>γ</i> 1.4. (1) 압축기 출구 온도와 압축 일은? (2) 터빈 출구 온도와 팽창 일은? (3) 팬이 가져가는 일과 비율은? (4) 유량 0.5 kg/s면 냉각 능력은 몇 kW인가(객실 22 °C 기준)? (5) 터빈 출구 압력을 0.75 bar로 더 낮추면 출구 온도와 일은?
+        </div>
+        <p><strong>풀이.</strong> (1) <i>T</i><sub>2s</sub> = 403 × 1.353<sup>0.2857</sup> = 439.4 K → <i>T</i><sub>2</sub> = 403 + (439.4 − 403)/0.80 = <strong>448.4 K</strong>; <i>w</i><sub>c</sub> = 1.005 × 45.4 = <strong>45.7 kJ/kg</strong>. (2) <i>T</i><sub>2s</sub> = 283.15 × (0.8/2.15)<sup>0.2857</sup> = 213.5 K → <i>T</i><sub>2</sub> = 283.15 − 0.80 × (283.15 − 213.5) = <strong>227.4 K(−45.7 °C)</strong>; <i>w</i><sub>t</sub> = 1.005 × (283.15 − 227.4) = <strong>56.0 kJ/kg</strong>. (3) <i>w</i><sub>fan</sub> = 56.0 − 45.7 = <strong>10.4 kJ/kg</strong> = <strong>18.5 %</strong>. (4) <i>q</i><sub>cool</sub> = 1.005 × (295.15 − 227.4) = 68.1 kJ/kg → 0.5 × 68.1 = <strong>34.0 kW</strong>. (5) 2.15→0.75 bar: <i>T</i><sub>2</sub> = <strong>224.2 K(−48.9 °C)</strong>, <i>w</i><sub>t</sub> = <strong>59.2 kJ/kg</strong> — 다만 터빈 출구 압력이 객실 압력(0.8 atm)과 가까워져 밀어 넣기 어려워진다.</p>
+        <div class="callout">
+          <strong>예제 2. 같은 5→1 bar 팽창 — 줄-톰슨 밸브 vs 터보익스팬더</strong>
+          300 K, 5 bar의 공기를 1 bar까지 팽창시킨다. 터보익스팬더 η<sub>t</sub> 0.80, 공기 <i>c</i><sub>p</sub> 1.005 kJ/(kg·K), <i>γ</i> 1.4. 줄-톰슨 계수는 0.25 K/bar로 본다. (1) 등엔트로피 출구 온도는? (2) 실제 출구 온도와 팽창 일은? (3) 유량 2 kg/s일 때 일률은? (4) 같은 팽창을 줄-톰슨 밸브로 하면 출구 온도는? (5) 왜 헬륨 액화에는 이 밸브를 쓸 수 없나?
+        </div>
+        <p><strong>풀이.</strong> (1) <i>T</i><sub>2s</sub> = 300 × (1/5)<sup>0.2857</sup> = <strong>189.4 K</strong>(−83.8 °C). (2) <i>T</i><sub>2</sub> = 300 − 0.80 × (300 − 189.4) = <strong>211.5 K(−61.6 °C)</strong>; <i>w</i> = 1.005 × 88.5 = <strong>88.9 kJ/kg</strong>. (3) 88.9 × 2 = <strong>177.8 kW</strong>. (4) Δ<i>T</i> ≈ 0.25 × 4 = <strong>1.0 K</strong> → <strong>299 K</strong> — 익스팬더 ΔT의 1/88이다. (5) 헬륨의 역전 온도는 40 K라 300 K의 헬륨은 밸브에서 오히려 뜨거워진다 → 액체질소 프리쿨링과 익스팬더로 40 K 아래로 먼저 식혀야 한다(수소도 202 K).</p>
+
+        <h2 id="sec9">9. 정리 — 그리고 5장으로</h2>
+        <p>4장의 답을 한 줄로 줄이면 이렇다. <strong>ACM은 블리드 공기를 압축→냉각→팽창시켜 −45.7 °C 냉기를 만드는 역브레이튼 기계로, 터빈 일(56.0 kJ/kg)이 같은 축의 압축기(45.7)와 팬(10.4, 18.5 %)을 돌린다. 3륜이 여객기 표준이고 4륜 컨덴싱은 물 제거 루프와 터빈 2단으로 더 차고 COP가 높으며, 787은 전기 CAC로 블리드를 없앴다. 터보익스팬더는 같은 원리를 극저온으로 밀어붙인 기계로, 5→1 bar에서 211.5 K(−61.6 °C)와 88.9 kJ/kg을 준다 — 줄-톰슨 밸브(ΔT 1.0 K)와는 88배 차이며, H<sub>2</sub>·He의 역전 온도(202 K · 40 K) 때문에 액화에는 익스팬더가 필수다.</strong></p>
+        <p>5장에서는 냉기를 만드는 대신 <strong>−253 °C의 액체수소를 400~600기압으로 밀어 올리는</strong> 기계로 간다. <strong>로켓 터보펌프</strong>다 — 한 축에 액체산소(−183 °C) 펌프와 600~800 °C 프리버너 터빈이 붙어 있고, 인듀서·캐비테이션·NPSH, 헬륨 퍼지 간추진제 씰, 축추력 밸런스 피스톤이 그 안에 들어 있다. RS-25 HPFTP(35,360 rpm · 53 MW · 45 MPa)와 F-1(39.6 MW · 5,492 rpm), Merlin·Raptor를 계산으로 비교한다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>turbomachinery_compare_1d.py</code>를 실행해 <code>ch04_acm/turb_Tout_C −45.7</code>과 <code>fan_share 18.5</code>를 예제 1과 맞춰 본다. ② <code>ch04_expander/dT_expander 88.5</code>와 <code>dT_JT 1.0</code>을 꺼내 “팽창비 5에서 밸브는 왜 안 되나”를 한 줄로 설명해 본다. ③ 그림 4-1(a)에서 블리드 공기와 램 공기의 경로를 손가락으로 따라가 본다. ④ <code>ch04_ex1/turb_Tout_p075 −48.9</code>를 보고, 출구 압력을 더 낮추지 못하는 이유를 말해 본다. ⑤ 그림 4-6(b)의 T-s 선도에서 ①→②s(수직)·①→②(기울기)·①→②′(수평) 세 선을 구분해 본다.</div>
+
+        <h2 id="sec10">10. 다운로드</h2>
+        <p>이 장의 표·예제 수치는 2부 통합 스크립트·CSV에 들어 있다(<code>ch04_acm</code>·<code>ch04_expander</code>·<code>ch04_ex1</code>·<code>ch04_ex2</code> 절). <code>python3 turbomachinery_compare_1d.py</code>로 다시 만들 수 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">turbomachinery_compare_1d.py — 26편 2부 통합 계산기 (4~6장)</span>
+            <span class="dl-card__d">ch04_acm(ACM 압축기·터빈·팬 일과 냉각 능력), ch04_expander(줄-톰슨 vs 터보익스팬더), ch05_hpftp·ch05_f1(로켓 터보펌프 양정·비속도·NPSH), ch06_turbo·ch06_ns(터보차저 1D·비속도 9대 비교), 손계산 예제 6문항과 스윕을 계산한다.</span>
+            <span class="dl-card__meta">turbomachinery_compare_1d.py · 24,813 B · 457행<br>sha256 8004acf8…29c742</span>
+            <a class="dl-btn" href="assets/downloads/turbomachinery_compare_1d.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 226행 × 5열</span>
+            <span class="dl-card__t">turbomachinery_compare_1d.csv — 2부 표·예제 수치</span>
+            <span class="dl-card__d">section · name · value · unit · note. 예: ch04_acm/turb_Tout_C −45.7 °C, fan_share 18.5 %, ch04_expander/T_out 211.5 K, dT_JT 1.0 K, ch05_hpftp/Ns 20.8, ch05_f1/NPSH_LOX 31.0 m, ch06_ns/AxComp_Ns 172.9.</span>
+            <span class="dl-card__meta">turbomachinery_compare_1d.csv · 9,699 B · 226행<br>sha256 eda7dbf2…016485</span>
+            <a class="dl-btn" href="assets/downloads/turbomachinery_compare_1d.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://en.wikipedia.org/wiki/Air_cycle_machine" rel="noopener">Wikipedia — Air cycle machine</a> · <a href="http://imartinez.etsiae.upm.es/tc3/Aircraft%20ECS.pdf" rel="noopener">Martínez, UPM — Aircraft Environmental Control System</a> · <a href="http://abcm.org.br/anais/cobem/2007/pdf/COBEM2007-2507.pdf" rel="noopener">Conceição et al., COBEM 2007 — Thermodynamic Study of Aircraft Air Conditioning Air Cycle Machines: 3-Wheel × 4-Wheel</a> · <a href="https://iifiir.org/en/fridoc/thermal-performance-of-three-wheel-and-split-wheel-air-cycle-systems-148957" rel="noopener">Singh Negi &amp; Ranganayakulu, Int. J. Refrigeration 2024 — Three-wheel and split-wheel air cycle systems (787 EECS)</a> · <a href="https://v1prep.com/library/b787-no-bleed-architecture.html" rel="noopener">Boeing 787 No-Bleed Architecture (CAC 4대·ACM 2대)</a> · <a href="https://www.cryoengconsult.com/articlesmaster/cryogenic-refrigeration-part-iv-refrigeration-by-work-expansion" rel="noopener">Limb, Cryogenic Refrigeration Part IV — Refrigeration by Work Expansion</a> · <a href="https://staff.univ-batna2.dz/sites/default/files/khama_reda/files/article_cryogenic_technology.pdf" rel="noopener">Windmeier — Cryogenic Technology, Ullmann’s Encyclopedia of Industrial Chemistry</a> · <a href="https://trc.nist.gov/cryogenics/Papers/Review/2020-Review_of_Refrigeration_Methods.pdf" rel="noopener">NIST — Review of Refrigeration Methods (2020)</a> · <a href="https://cold-facts.org/2015/09/22/turboexpanders/" rel="noopener">Cold Facts — Turboexpanders</a> · <a href="https://commons.wikimedia.org/wiki/File:Air_conditioning_pack_of_Comac_C919_(1).jpg" rel="noopener">Olivier Cleynen — Air conditioning pack of Comac C919 (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:US_Navy_100527-N-7282P-025_Aviation_Structural_Mechanic_Airman_Sammy_Alexander_cleans_out_an_air_cycling_machine_for_an_SH-60F_Sea_Hawk_helicopter.jpg" rel="noopener">U.S. Navy — SH-60F air cycling machine (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Air_conditioning_systems_of_a_Sukhoi_Superjet.jpg" rel="noopener">A. Katranzhi — Air conditioning systems of a Sukhoi Superjet (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Liquid_oxygen_plant_-_geograph.org.uk_-_7961875.jpg" rel="noopener">Alan Hughes — Liquid oxygen plant (Wikimedia Commons)</a> · <a href="p26-prologue.html">26편 프롤로그. 회전날개 하나로 압력을 올리고, 일을 뽑고, 얼리고</a> · <a href="p26-ch03.html">26편 3장. 고압 · 저압 터빈</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p26-ch03.html">
+          <span class="k">이전 글</span>
+          <span class="t">26편 3장. 고압 · 저압 터빈 — 충동/반동도 · 단결정(SX) 블레이드 · 필름 냉각</span>
+        </a>
+        <a class="next" href="p26-ch05.html">
+          <span class="k">다음 글</span>
+          <span class="t">26편 5장. 로켓 터보펌프 — 지옥을 돌리는 소형 발전소</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#p25-outline">25편 목차</a> · <a href="index.html#p26-outline">26편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224r"></script>
+</body>
+</html>
