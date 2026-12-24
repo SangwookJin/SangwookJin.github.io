@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>22편 5장. Python 1D 사이클 · 스파이크 계산 실전 (총정리) — 바람과 불의 공학</title>
+<meta name="description" content="22편 5장 — Python 1D 사이클·스파이크 계산 실전: sr71_j58_cycle_1d.py·515행 CSV. M 0~3.2 전 구간 T0 678 K·회복률 0.809·스파이크 26→0 in·블리드 20 %·실효 압력비 8.8→2.79·정정 회전수 4,823 rpm·F 40.7 kN(9,160 lbf)·TSFC 1.71(공개 1.9), 그래프 도해 3·사진 4·표 3·수식 카드 6·손계산 2문항.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p22-ch05.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="22편 5장. Python 1D 사이클 · 스파이크 계산 실전 (총정리)">
+<meta property="og:description" content="sr71_j58_cycle_1d.py·515행 CSV, M 0~3.2 정체온도·회복률·스파이크·블리드·πc·N_corr·TSFC 곡선, 그래프 3장, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p22-ch05.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p22-ch05-plot1-state.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="22편 · SR-71과 J58 — 마하 3.2를 뚫은 추진 시스템 완전 해부">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "22편 5장. Python 1D 사이클 · 스파이크 계산 실전 (총정리)",
+  "description": "sr71_j58_cycle_1d.py·515행 CSV, M 0~3.2 정체온도·회복률·스파이크·블리드·πc·N_corr·TSFC 곡선, 그래프 3장, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p22-ch05.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p22-ch05.html",
+  "image": "https://sangwookjin.github.io/assets/img/p22-ch05-plot1-state.png",
+  "articleSection": "22편 · SR-71과 J58 — 마하 3.2를 뚫은 추진 시스템 완전 해부",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p22-outline">22편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p22-outline">22편 · SR-71과 J58 완전 해부</a>
+        </nav>
+        <p class="eyebrow">22편 · SR-71과 J58 — 마하 3.2를 뚫은 추진 시스템 완전 해부 · 5장</p>
+        <span class="chip">22편 · 5장</span>
+        <h1>Python 1D 사이클 · 스파이크 계산 실전 (총정리)</h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 32분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">1~4장의 숫자를 한 줄의 파이썬 코드로 다시 만든다. 마하 0.0에서 3.2까지 0.1 마하 간격으로 훑으며 <strong>정체온도와 정체압</strong>, <strong>스파이크 위치</strong>, <strong>흡입구 회복률</strong>, <strong>4단 블리드 분기율</strong>, <strong>실효 압력비와 정정 회전수</strong>, 그리고 <strong>정미 추력과 TSFC</strong>를 계산한다. 새 스크립트 <code>sr71_j58_cycle_1d.py</code>와 515행 CSV, 세 장의 그래프가 이 장의 결과물이다. 마지막에는 M 2.2와 3.2를 직접 비교하고, 순항 연료 소모율과 1시간 비행 거리를 CSV로 검산한다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 무엇을 계산하는가 — 0 → 3.2 마하 전 구간 훑기</h2>
+        <p>1부의 <code>sr71_j58_analysis.py</code>는 대표 지점(마하 3.2, 25.9 km 등)을 콕 집어 계산했다. 5장은 시야를 넓혀 <strong>이륙에서 순항까지 전 구간</strong>을 스윕한다. 마하 0.0부터 3.2까지 0.1씩 33개 점을 잡고, 각 점에서 ① <strong>전온도 T<sub>0</sub> · 전압 p<sub>0</sub></strong>, ② <strong>스파이크 이동 위치 X<sub>s</sub></strong>(0~26 in), ③ <strong>경사·수직 충격파 회복률 η<sub>r</sub></strong>, ④ <strong>4단 블리드 분기율 b</strong>(0~20 %), ⑤ <strong>정정 회전수 N<sub>corr</sub> · 실효 압력비 π<sub>c</sub></strong>, ⑥ <strong>정미 추력 F<sub>n</sub> · 연료유량 · TSFC</strong>를 계산한다.</p>
+        <p>중요한 것은 ‘계산이 실제와 똑같다’가 아니다. 공개된 기준점(마하 3.2 54/17.6/28.4 %, 회복률 0.809, TSFC 공개값 1.9 lb/(lbf·h), 정지 추력 34,000 lbf)과 <strong>같은 방향·같은 규모</strong>로 나오는지 확인하는 것이다. 모델의 가정과 상수는 아래 표 5-1에 모두 적었다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 1D 사이클 모델의 가정과 상수 (sr71_j58_cycle_1d.py)</caption>
+            <thead><tr><th>항목</th><th>값</th><th>근거·비고</th></tr></thead>
+            <tbody>
+              <tr><th>대기</th><td>USSA 1976, 0~32 km</td><td>1부 스크립트와 동일</td></tr>
+              <tr><th>상승 스케줄 h(M)</th><td>M 0~0.3: 0 km → M 0.75: 7.6 km → M 1.6: 13 km → M 2.2: 18 km → M 2.8: 23.5 km → M 3.2: 25.9 km</td><td>급유 고도 25,000 ft(7.6 km)·M 0.75에서 순항 85,000 ft까지 <strong>선형 보간한 대표 가정</strong></td></tr>
+              <tr><th>스파이크 X<sub>s</sub></th><td>M ≤ 1.6: 26 in 전진 / 1.6~3.2: 0 in까지 후퇴(0.1 M당 1.6 in)</td><td>Lockheed 스케줄(1장)</td></tr>
+              <tr><th>회복률 η<sub>r</sub></th><td>M ≤ 1.0: 1.0 · 1.0~1.6: 정규충격파 · 1.6~2.0: 선형 천이 · 2.0 이상: Oswatitsch 3경사 최적 × 1.019</td><td>M 3.2에서 0.794 × 1.019 = 0.809 (40 : 1)</td></tr>
+              <tr><th>블리드 b</th><td>M ≤ 2.2: 0 / 2.2~3.0: 0 → 0.20 선형 / 3.0 이상: 0.20</td><td>밸브 개방 시작 M 2.2, 순항 20 %</td></tr>
+              <tr><th>압축기</th><td>π<sub>c</sub> 상한 8.8, T<sub>t3</sub> 상한 950 K, η<sub>c</sub> 0.85</td><td>T<sub>t3</sub> 950 K는 공개된 실효 π<sub>c</sub> 2.4~3의 중앙값</td></tr>
+              <tr><th>연소기·터빈</th><td>T<sub>t4</sub> 1,363 K(1,090 °C), η<sub>b</sub> 0.98, η<sub>t</sub> 0.90, 압력손실 4 %</td><td>2장의 연속 TIT 한계</td></tr>
+              <tr><th>애프터버너·노즐</th><td>T<sub>t7</sub> 2,000 K(습식), η<sub>n</sub> 0.90, 압력손실 7 %</td><td>연속 1,800 °C 아래 대표값</td></tr>
+              <tr><th>공기 유량</th><td>정지 136.08 kg/s(300 lb/s), 포획 면적 A<sub>c</sub> 1.737 m²(18.7 ft²)</td><td>M ≥ 1.6에서는 포획 면적이 상한(56.9 kg/s)</td></tr>
+              <tr><th>연료</th><td>JP-7 LHV 43.5 MJ/kg</td><td>3장</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1. 실행: <code>python3 sr71_j58_cycle_1d.py</code>. 표준 라이브러리만 쓰고, 맨 위 상수(TT3_MAX, TT7_WET, ETA_N, MDOT_REF 등)를 바꾸면 다른 조건이 바로 계산된다.</figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 1D 모델의 구조 — 스테이션 0에서 노즐 출구까지</h2>
+        <p>계산은 고전적인 <strong>1차원(1D) 터보제트 사이클</strong>이다. 자유류(0) → 흡입구 출구·압축기 입구(2) → 압축기 출구(3) → 연소기·터빈 출구(5) → 애프터버너 출구(7) → 노즐 출구(e)로 이어지며, 각 스테이션의 <strong>전압·전온도</strong>를 순서대로 갱신한다. 스파이크와 흡입구는 1장, 블리드 튜브는 2장, 연료·냉각은 3장, 애프터버너·이젝터는 4장에서 온 값이다.</p>
+        <p>모델의 ‘두 가지 제어 법칙’이 결과의 성격을 정한다. 하나는 <strong>스파이크 스케줄</strong>(마하 1.6까지 26 in 전진, 그 뒤 0.1 마하마다 1.6 in 후퇴), 다른 하나는 <strong>압축기 출구온도 상한 950 K</strong>이다. 마하가 올라 전온도가 커지면 같은 π<sub>c</sub> 8.8로는 T<sub>t3</sub>가 한계를 넘으므로, 950 K를 지키는 선에서 π<sub>c</sub>를 자동으로 낮춘다(마하 2.5부터). 이 두 법칙만으로 ‘마하 3.2에서 엔진이 가스발생기로 물러나는’ 그림이 재현된다.</p>
+
+        <section class="formula-card" id="eq-5-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-1</span><h3 class="formula-card__title">전온도와 전압 — 흡입구 앞의 램 압축</h3></div>
+          <p class="formula-card__where">흡입구 · 등엔트로피</p>
+          <p class="formula-card__why">마하 M, 고도 h의 정온도 T와 정압 p에서 전온도 T<sub>0</sub>와 전압비 p<sub>0</sub>/p를 구한다. 회복률 η<sub>r</sub>을 곱하면 압축기 입구의 전압 p<sub>t2</sub>가 된다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">T<sub>0</sub> = T (1 + 0.2 M²) · p<sub>0</sub>/p = (1 + 0.2 M²)<sup>3.5</sup> · p<sub>t2</sub> = η<sub>r</sub> p<sub>0</sub></span></div>
+            <div class="eq-line"><span class="eq-label">M 2.2 · 18 km</span><span class="eq-body">T 216.65 K → T<sub>0</sub> = <strong>426.4 K</strong>; p 7.50 kPa → p<sub>0</sub>/p = 10.70 → p<sub>0</sub> = 80.3 kPa</span></div>
+            <div class="eq-line"><span class="eq-label">M 3.2 · 25.9 km</span><span class="eq-body">T 222.55 K → T<sub>0</sub> = <strong>678.3 K</strong>; p 2.186 kPa → p<sub>0</sub>/p = 49.44 → p<sub>0</sub> = 108.1 kPa</span></div>
+            <div class="eq-line"><span class="eq-label">압축기 입구 (M 3.2)</span><span class="eq-body">η<sub>r</sub> 0.809 → p<sub>t2</sub> = <strong>87.4 kPa</strong> (해면의 86 %)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">T, p</td><td><span class="sym-term">정온도, 정압</span> <span class="sym-origin">(static temperature / pressure)</span><br><span class="sym-desc">USSA 1976 고도별 값</span></td><td class="sym-unit-cell">K · Pa</td></tr>
+            <tr><td class="sym-cell">T<sub>0</sub>, p<sub>0</sub></td><td><span class="sym-term">전온도, 전압</span> <span class="sym-origin">(total / stagnation temperature, pressure)</span><br><span class="sym-desc">‘총온도·총압력’이라고도 한다</span></td><td class="sym-unit-cell">K · kPa</td></tr>
+            <tr><td class="sym-cell">M</td><td><span class="sym-term">마하수</span> <span class="sym-origin">(Mach number)</span><br><span class="sym-desc">비행 속도 ÷ 그 고도의 음속</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">η<sub>r</sub></td><td><span class="sym-term">흡입구 총압 회복률</span> <span class="sym-origin">(total pressure recovery)</span><br><span class="sym-desc">충격파·마찰 손실을 반영한 비, 식 5-3</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">p<sub>t2</sub></td><td><span class="sym-term">압축기 입구 전압</span> <span class="sym-origin">(compressor face total pressure)</span><br><span class="sym-desc">마하 3.2에서 87.4 kPa (해면의 86 %)</span></td><td class="sym-unit-cell">kPa</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 18 km에서 25.9 km로 올라가면 정온도는 거의 그대로(216.7 → 222.6 K)지만 정압은 7.50 → 2.19 kPa로 3.4분의 1이 된다. 그래서 전온도는 1.59배, 전압은 1.35배밖에 안 늘어도 전압비(p<sub>0</sub>/p)는 4.62배가 커진다 — 고도가 램 압축의 ‘배율’을 키워 준다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-5-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-2</span><h3 class="formula-card__title">스파이크 이동 스케줄 X<sub>s</sub>(M) — 26 in를 마하에 배분한다</h3></div>
+          <p class="formula-card__where">흡입구 · 기하</p>
+          <p class="formula-card__why">스파이크는 마하 1.6까지 완전 전진(26 in)으로 있고, 1.6을 넘으면 마하 3.2에서 0 in(완전 후퇴)에 닿을 때까지 일정한 비율로 움직인다. 0.1 마하당 1.6 in다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">X<sub>s</sub> = 26 in (M ≤ 1.6) · 26 × (3.2 − M)/(3.2 − 1.6) (1.6 &lt; M &lt; 3.2) · 0 in (M ≥ 3.2)</span></div>
+            <div class="eq-line"><span class="eq-label">M 2.2</span><span class="eq-body">26 × 1.0/1.6 = <strong>16.25 in</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 2.5 · 2.8 · 3.0</span><span class="eq-body"><strong>11.38 · 6.50 · 3.25 in</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 3.2</span><span class="eq-body"><strong>0 in</strong> (완전 후퇴 — 포획 면적 +112 %, 목 면적 −54 %)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">X<sub>s</sub></td><td><span class="sym-term">스파이크 후퇴량</span> <span class="sym-origin">(spike translation)</span><br><span class="sym-desc">0 in = 완전 후퇴, 26 in = 완전 전진(원뿔 최대 돌출)</span></td><td class="sym-unit-cell">in</td></tr>
+            <tr><td class="sym-cell">M</td><td><span class="sym-term">마하수</span> <span class="sym-origin">(Mach number)</span><br><span class="sym-desc">비행 마하수</span></td><td class="sym-unit-cell">—</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 1부의 그림 1-3(스파이크 위치별 충격파)과 같은 스케줄이다. 스파이크가 뒤로 갈수록 원뿔이 카울 립 안으로 들어가 포획 면적이 커지고, 목 면적은 줄어든다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-5-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-3</span><h3 class="formula-card__title">흡입구 회복률 대표 곡선 — 정규충격파에서 Oswatitsch 최적으로</h3></div>
+          <p class="formula-card__where">흡입구 · 충격파</p>
+          <p class="formula-card__why">마하 1.0 이하는 손실이 없고(1.0), 1.0~1.6은 정규충격파 1회의 회복률이다. 1.6을 넘으면 스파이크가 후퇴하며 충격계가 목 안으로 ‘시동’되고, 2.0 이상은 Oswatitsch 3경사 최적값에 SR-71 보정 1.019를 곱한다(마하 3.2에서 0.794 × 1.019 = 0.809).</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정규충격파</span><span class="eq-body">p<sub>02</sub>/p<sub>01</sub> = [ (γ+1)M² / ((γ−1)M²+2) ]<sup>γ/(γ−1)</sup> · [ (γ+1) / (2γM² − (γ−1)) ]<sup>1/(γ−1)</sup></span></div>
+            <div class="eq-line"><span class="eq-label">M 1.6</span><span class="eq-body">정규충격파 → <strong>0.895</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 2.0 · 2.5 · 3.0</span><span class="eq-body">Oswatitsch 3경사 × 1.019 → <strong>0.980 · 0.939 · 0.851</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 3.2</span><span class="eq-body">0.794 × 1.019 = <strong>0.809</strong> (40 : 1)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">p<sub>02</sub>/p<sub>01</sub></td><td><span class="sym-term">충격파 전후 전압비</span> <span class="sym-origin">(total pressure ratio across shock)</span><br><span class="sym-desc">충격파 뒤 전압 ÷ 앞 전압</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">M</td><td><span class="sym-term">충격파 앞 마하수</span> <span class="sym-origin">(upstream Mach number)</span><br><span class="sym-desc">여기서는 비행 마하수</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">1.4</span></td><td class="sym-unit-cell">—</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 마하 1.6→2.0 구간은 스파이크 후퇴·시동 천이 구간이라 정규충격파 0.895에서 0.980까지 선형 보간했다. 실제로는 말단 충격파가 목 안에 들어가며 회복률이 한 번에 올라간다 — 이 모델의 단순화다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-5-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-4</span><h3 class="formula-card__title">압축기 출구온도와 정정 회전수 — 열 한계가 압력비를 낮춘다</h3></div>
+          <p class="formula-card__where">압축기 · 제어 법칙</p>
+          <p class="formula-card__why">압축기 효율 0.85로 π<sub>c</sub>만큼 압축하면 전온도가 T<sub>t3</sub>가 된다. T<sub>t3</sub>가 950 K를 넘지 않도록 π<sub>c</sub>를 깎고, 정정 회전수는 압축기 입구 전온도의 제곱근에 반비례한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">T<sub>t3</sub> = T<sub>t2</sub> [ 1 + (π<sub>c</sub><sup>0.2857</sup> − 1) / η<sub>c</sub> ] · π<sub>c</sub> = [ 1 + (950/T<sub>t2</sub> − 1) η<sub>c</sub> ]<sup>3.5</sup> · N<sub>corr</sub> = 7,400 / √(T<sub>t2</sub>/288.15)</span></div>
+            <div class="eq-line"><span class="eq-label">M 0.0</span><span class="eq-body">π<sub>c</sub> <strong>8.8</strong> · N<sub>corr</sub> <strong>7,400 rpm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 2.2 (T<sub>t2</sub> 426.4 K)</span><span class="eq-body">π<sub>c</sub> <strong>8.8</strong> (한계 미달) · N<sub>corr</sub> <strong>6,083 rpm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 2.5 · 2.8 · 3.0</span><span class="eq-body">π<sub>c</sub> <strong>7.84 · 4.94 · 3.70</strong> (950 K 상한 작동)</span></div>
+            <div class="eq-line"><span class="eq-label">M 3.2 (T<sub>t2</sub> 678.3 K)</span><span class="eq-body">π<sub>c</sub> <strong>2.79</strong> · T<sub>t3</sub> 950 K · N<sub>corr</sub> <strong>4,823 rpm</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">T<sub>t2</sub>, T<sub>t3</sub></td><td><span class="sym-term">압축기 입구·출구 전온도</span> <span class="sym-origin">(compressor inlet / exit total temperature)</span><br><span class="sym-desc">입구 = T<sub>0</sub>, 출구는 950 K가 상한</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">π<sub>c</sub></td><td><span class="sym-term">실효 압력비</span> <span class="sym-origin">(effective pressure ratio)</span><br><span class="sym-desc">이륙 8.8 → 마하 3.2 2.79</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">η<sub>c</sub></td><td><span class="sym-term">압축기 효율</span> <span class="sym-origin">(compressor efficiency)</span><br><span class="sym-desc">0.85</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">N<sub>corr</sub></td><td><span class="sym-term">정정 회전수</span> <span class="sym-origin">(corrected rotational speed)</span><br><span class="sym-desc">최대 7,400 rpm을 √(T<sub>t2</sub>/288.15)로 나눈 값</span></td><td class="sym-unit-cell">rpm</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 950 K는 2장의 ‘마하 3.2에서 실효 압력비 2.4~3’을 재현하도록 고른 상한이다(950 K → 2.79). 900 K로 두면 2.36, 1,000 K로 두면 3.27이 된다. 어느 쪽이든 ‘압축기가 거의 일하지 않는’ 결론은 같다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-5-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-5</span><h3 class="formula-card__title">공기 유량과 블리드 분기율 — 엔진이 먹는 양 vs 들어오는 양</h3></div>
+          <p class="formula-card__where">유량 · 바이패스</p>
+          <p class="formula-card__why">엔진은 정정 유량(정지 136.08 kg/s)을 원하고, 흡입구는 포획 면적 1.737 m²로 공기를 잡는다. 초음속에서는 둘 중 작은 쪽이 실제 유량이 된다. 4단 블리드 분기율은 마하 2.2에서 열려 3.0에서 20 %에 닿는다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">ṁ<sub>dem</sub> = 136.08 × δ / √θ (δ = p<sub>t2</sub>/101,325, θ = T<sub>t2</sub>/288.15) · ṁ<sub>cap</sub> = ρ V<sub>0</sub> A<sub>c</sub> · ṁ = min(ṁ<sub>dem</sub>, ṁ<sub>cap</sub>) (M ≥ 1.6)</span></div>
+            <div class="eq-line"><span class="eq-label">M 3.2 포획</span><span class="eq-body">0.03422 × 957 × 1.737 = <strong>56.9 kg/s</strong> (요구 76.5 kg/s → 포획이 상한)</span></div>
+            <div class="eq-line"><span class="eq-label">블리드</span><span class="eq-body">b = 0 (M ≤ 2.2) → 0.20 × (M − 2.2)/0.8 (2.2~3.0) → <strong>0.20</strong> (M ≥ 3.0) → 11.4 kg/s (튜브당 1.90 kg/s)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">ṁ<sub>dem</sub></td><td><span class="sym-term">엔진 요구 공기 유량</span> <span class="sym-origin">(engine demand mass flow)</span><br><span class="sym-desc">정정 유량 일정 — 정지 136.08 kg/s</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">ṁ<sub>cap</sub></td><td><span class="sym-term">포획 유량</span> <span class="sym-origin">(captured mass flow)</span><br><span class="sym-desc">ρ V<sub>0</sub> A<sub>c</sub>, A<sub>c</sub> 1.737 m² (18.7 ft²)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">δ, θ</td><td><span class="sym-term">압력비, 온도비</span> <span class="sym-origin">(pressure / temperature ratio)</span><br><span class="sym-desc">해면 표준(101,325 Pa, 288.15 K) 기준</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">b</td><td><span class="sym-term">4단 블리드 분기율</span> <span class="sym-origin">(fourth-stage bleed fraction)</span><br><span class="sym-desc">전체 공기 중 튜브로 뽑는 몫</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">A<sub>c</sub>, ρ</td><td><span class="sym-term">포획 면적, 공기 밀도</span> <span class="sym-origin">(capture area, density)</span><br><span class="sym-desc">25.9 km에서 ρ 0.03422 kg/m³</span></td><td class="sym-unit-cell">m² · kg/m³</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 마하 1.0~1.6은 아음속 입구라 엔진이 요구하는 양을 흡입구가 맞춰 준다(유선관이 조절됨). 마하 1.6을 넘으면 포획 면적이 상한이 되고, 마하 3.2에서는 56.9 kg/s가 실제 유량이 된다 — 1부 1장·2장의 값과 같다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-5-6">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-6</span><h3 class="formula-card__title">연료 유량 · 정미 추력 · TSFC — 사이클의 마지막 회계</h3></div>
+          <p class="formula-card__where">연소기 · 애프터버너 · 노즐</p>
+          <p class="formula-card__why">코어 공기를 1,363 K로 올리는 연료(주연소기)와, 혼합기를 2,000 K로 올리는 연료(애프터버너)를 더해 총 연료 유량을 구하고, 식 4-2의 배기속도로 정미 추력과 TSFC를 낸다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">연료</span><span class="eq-body">ṁ<sub>f</sub> = (1−b)ṁ c<sub>p,h</sub>(1,363 − T<sub>t3</sub>)/(η<sub>b</sub> LHV) + ṁ c<sub>p,mix</sub>(2,000 − T<sub>mix</sub>)/(η<sub>b</sub> LHV)</span></div>
+            <div class="eq-line"><span class="eq-label">M 3.2 대입</span><span class="eq-body">주연소 0.51 + 애프터버너 1.46 = <strong>1.97 kg/s</strong> (기당, 7,096 kg/h)</span></div>
+            <div class="eq-line"><span class="eq-label">정미 추력</span><span class="eq-body">F<sub>n</sub> = ṁ[(1+f)V<sub>e</sub> − V<sub>0</sub>] = 56.9 × (1.0346 × 1,617 − 957) = <strong>40.75 kN</strong> (9,160 lbf)</span></div>
+            <div class="eq-line"><span class="eq-label">TSFC</span><span class="eq-body">35,304 × ṁ<sub>f</sub>/F<sub>n</sub> = 35,304 × 1.97/40,750 = <strong>1.71 lb/(lbf·h)</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">c<sub>p,h</sub>, c<sub>p,mix</sub></td><td><span class="sym-term">연소가스·혼합가스 정압 비열</span> <span class="sym-origin">(hot gas / mixture specific heat)</span><br><span class="sym-desc">1.150 · 1.121 kJ/(kg·K)</span></td><td class="sym-unit-cell">kJ/(kg·K)</td></tr>
+            <tr><td class="sym-cell">T<sub>t3</sub>, T<sub>mix</sub></td><td><span class="sym-term">압축기 출구·혼합 전온도</span> <span class="sym-origin">(compressor exit / mixed total temperature)</span><br><span class="sym-desc">950 K · 1,022 K (M 3.2)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">η<sub>b</sub>, LHV</td><td><span class="sym-term">연소 효율, 저위발열량</span> <span class="sym-origin">(combustion efficiency, lower heating value)</span><br><span class="sym-desc">0.98 · 43.5 MJ/kg</span></td><td class="sym-unit-cell">— · MJ/kg</td></tr>
+            <tr><td class="sym-cell">f</td><td><span class="sym-term">연료–공기비</span> <span class="sym-origin">(fuel-air ratio)</span><br><span class="sym-desc">1.97/56.9 = 0.0346</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">V<sub>e</sub>, V<sub>0</sub></td><td><span class="sym-term">배기속도, 비행속도</span> <span class="sym-origin">(exhaust / flight velocity)</span><br><span class="sym-desc">1,617 · 957 m/s (M 3.2)</span></td><td class="sym-unit-cell">m/s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 계수 35,304는 kg/(N·s)를 lb/(lbf·h)로 바꾸는 수다(1 lb/(lbf·h) = 28.3 g/(kN·s)). 모델 TSFC 1.71은 공개값 1.9 lb/(lbf·h)와 같은 범위다. 모델 연료 유량 7,096 kg/h/기는 공개값 21,000 lb/h(9,525 kg/h)보다 25 % 적다 — 냉각·보조계통 연료와 설치 손실이 빠져서다.</p>
+        </section>
+
+        <h2 id="sec3">3. 결과 1 — 정체온도 · 회복률 · 스파이크 이동</h2>
+        <p>그림 5-1이 첫 번째 결과다. 왼쪽 (a)는 정체온도 T<sub>0</sub>다. 마하 0.75(7.6 km, 급유 고도)에서 279 K로 잠깐 낮아졌다가(고도가 올라가 정온도가 내려가서), 마하 1.6에서 328 K, 마하 2.2에서 426 K, 마하 3.2에서 <strong>678.3 K(405 °C)</strong>에 닿는다. 가운데 (b)는 회복률이다. 마하 1.0까지 1.0, 마하 1.6에서 정규충격파 0.895로 떨어졌다가 스파이크가 후퇴하는 1.6~2.0에서 0.980으로 오르고, 그 뒤 마하 3.2까지 0.809로 내려간다. 오른쪽 (c)는 스파이크 이동이다 — 마하 1.6까지 26 in에 머물다가 직선으로 후퇴해 마하 3.2에서 0 in가 된다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p22-ch05-plot1-state.png" width="1600" height="576" loading="lazy" decoding="async" alt="마하 0에서 3.2까지 세 패널 그래프. (a) 정체온도가 279켈빈에서 678켈빈까지 오르는 곡선, (b) 흡입구 회복률이 마하 1.6에서 0.895로 떨어졌다가 0.980으로 오르고 마하 3.2에서 0.809가 되는 곡선, (c) 스파이크 위치가 마하 1.6까지 26인치에 머물다 마하 3.2에서 0인치가 되는 곡선.">
+          <figcaption>그림 5-1. 마하 0 → 3.2 상승 구간의 (a) 정체온도 T<sub>0</sub>, (b) 흡입구 총압 회복률 η<sub>r</sub>, (c) 스파이크 후퇴량 X<sub>s</sub>. 수치: <code>sr71_j58_cycle_1d.py</code> · <code>sr71_j58_cycle_1d.csv</code>.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 결과 2 — 실효 압력비 · 블리드 분기율 · TSFC</h2>
+        <p>그림 5-2는 1D 사이클의 ‘두 번째 유로’가 언제 열리는지 보여 준다. (a) 실효 압력비 π<sub>c</sub>는 마하 2.5까지 8.8에 머물다가, T<sub>t3</sub> 950 K 상한에 걸려 7.84(2.5) → 4.94(2.8) → 3.70(3.0) → <strong>2.79(3.2)</strong>로 내려간다. (b) 4단 블리드 분기율은 마하 2.2에서 0 %로 시작해 마하 3.0에서 <strong>20 %</strong>에 닿는다. (c) TSFC는 이륙 1.45에서 마하 1.3~2.2에서 1.47~1.57로 가장 낮아졌다가, 마하 2.5 이후 다시 올라 마하 3.2에서 <strong>1.71 lb/(lbf·h)</strong>가 된다 — ‘마하 3.2가 연료를 제일 많이 먹는 구간’이라는 직관과 달리, 추력 1 lbf당으로는 오히려 이륙보다 조금 나쁜 정도다(면적당 속도가 크기 때문).</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p22-ch05-plot2-cycle.png" width="1600" height="576" loading="lazy" decoding="async" alt="마하 0에서 3.2까지 세 패널 그래프. (a) 실효 압력비가 8.8에서 2.79로 내려가는 곡선, (b) 블리드 분기율이 마하 2.2에서 0퍼센트로 시작해 20퍼센트로 오르는 곡선, (c) TSFC가 1.45에서 1.71로 변하는 곡선.">
+          <figcaption>그림 5-2. (a) 실효 압력비 π<sub>c</sub>(950 K 상한 작동), (b) 4단 블리드 분기율 b, (c) 추력비연료소비율 TSFC. 1D 모델(식 5-4~5-6)의 결과다.</figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 결과 3 — 흡입구 · 코어 · 이젝터 추력 분배 곡선</h2>
+        <p>그림 5-3은 마하수에 따른 추력 분배다. 1D 사이클만으로 세 몫(외부 압력·내부 압력·노즐)을 정확히 가르기는 어려워, 이 그래프는 <strong>공개된 기준점을 잇는 개념도</strong>다. 마하 0.5는 저속 구간 근사(엔진 85 %), 마하 2.2는 문헌값 <strong>13 / 73 / 14 %</strong>, 마하 3.2는 문헌값 <strong>54 / 17.6 / 28.4 %</strong>를 쓰고 그 사이는 선형으로 보간했다. 1장·4장에서 본 ‘흡입구가 주역이 되는 반전’이 한 장에 들어온다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p22-ch05-plot3-split.png" width="1600" height="814" loading="lazy" decoding="async" alt="마하수에 따른 흡입구, 엔진 코어, 이젝터 노즐의 추력 분배 곡선. 마하 2.2에서 13, 73, 14퍼센트이고 마하 3.2에서 54, 17.6, 28.4퍼센트로 흡입구 몫이 엔진을 넘어선다.">
+          <figcaption>그림 5-3. 마하수에 따른 추력 분배(흡입구 · 엔진 코어 · 이젝터 노즐). 마하 2.2·3.2는 문헌값(Peter Law, AEHS 2013 / Langston 2013), 마하 0~0.5는 저속 근사이며 그 사이는 선형 보간한 개념도다.</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 결과 4 — 정미 추력 · 연료 유량 · 전 구간 표</h2>
+        <p>표 5-2는 스크립트가 내놓은 대표 지점의 값이다. 눈여겨볼 것은 네 가지다. 첫째, 정지 상태의 정미 추력이 <strong>152.8 kN(34,343 lbf)</strong>로 공개된 비설치 최대 추력 34,000 lbf와 1 % 안에 든다(설치 추력 25,500 lbf는 흡입구 덕트 손실을 따로 넣어야 나온다). 둘째, 마하 3.2의 정미 추력은 한 기당 <strong>40.7 kN(9,160 lbf)</strong>이고 두 기를 합치면 81.5 kN(18,320 lbf)이다 — 1부 1장에서 인용한 순항 항력 14,000 lbf(62.3 kN)보다 31 % 크다. 1D 이상 사이클이 냉각·설치 손실을 빼고 계산해서 생기는 차이다. 셋째, 연료 유량은 한 기당 <strong>7,096 kg/h</strong>(1.97 kg/s)로, 공개값 21,000 lb/h(9,525 kg/h)보다 25 % 적다. 넷째, TSFC는 이륙 1.45에서 마하 3.2 1.71로 오르며, 공개값 1.9와 같은 범위다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-2. 마하 0 → 3.2 대표 지점 계산 결과 (sr71_j58_cycle_1d.csv)</caption>
+            <thead><tr><th>마하</th><th>고도 km</th><th>T<sub>0</sub> K</th><th>X<sub>s</sub> in</th><th>η<sub>r</sub></th><th>b</th><th>π<sub>c</sub></th><th>N<sub>corr</sub> rpm</th><th>F<sub>n</sub> kN (lbf)</th><th>TSFC</th></tr></thead>
+            <tbody>
+              <tr><th>0.0</th><td>0.0</td><td>288.1</td><td>26.0</td><td>1.000</td><td>0</td><td>8.80</td><td>7,400</td><td>152.8 (34,343)</td><td>1.45</td></tr>
+              <tr><th>0.5</th><td>3.4</td><td>279.5</td><td>26.0</td><td>1.000</td><td>0</td><td>8.80</td><td>7,400</td><td>112.2 (25,224)</td><td>1.57</td></tr>
+              <tr><th>1.2</th><td>10.5</td><td>283.6</td><td>26.0</td><td>0.993</td><td>0</td><td>8.80</td><td>7,400</td><td>84.8 (19,072)</td><td>1.54</td></tr>
+              <tr><th>1.6</th><td>13.0</td><td>327.6</td><td>26.0</td><td>0.895</td><td>0</td><td>8.80</td><td>6,940</td><td>79.9 (17,971)</td><td>1.57</td></tr>
+              <tr><th>2.0</th><td>16.3</td><td>390.0</td><td>19.5</td><td>0.980</td><td>0</td><td>8.80</td><td>6,361</td><td>84.9 (19,077)</td><td>1.55</td></tr>
+              <tr><th>2.2</th><td>18.0</td><td>426.4</td><td>16.2</td><td>0.977</td><td>0</td><td>8.80</td><td>6,083</td><td>82.2 (18,477)</td><td>1.57</td></tr>
+              <tr><th>2.5</th><td>20.8</td><td>489.2</td><td>11.4</td><td>0.939</td><td>7.5 %</td><td>7.84</td><td>5,680</td><td>70.1 (15,750)</td><td>1.63</td></tr>
+              <tr><th>2.8</th><td>23.5</td><td>565.3</td><td>6.5</td><td>0.889</td><td>15 %</td><td>4.94</td><td>5,283</td><td>58.0 (13,036)</td><td>1.67</td></tr>
+              <tr><th>3.0</th><td>24.7</td><td>619.8</td><td>3.3</td><td>0.851</td><td>20 %</td><td>3.70</td><td>5,046</td><td>48.5 (10,894)</td><td>1.70</td></tr>
+              <tr><th>3.2</th><td>25.9</td><td>678.3</td><td>0.0</td><td>0.809</td><td>20 %</td><td>2.79</td><td>4,823</td><td>40.7 (9,160)</td><td>1.71</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-2. T<sub>0</sub>는 전온도, X<sub>s</sub>는 스파이크 후퇴량, η<sub>r</sub>은 총압 회복률, b는 4단 블리드 분기율, π<sub>c</sub>는 실효 압력비, N<sub>corr</sub>은 정정 회전수, F<sub>n</sub>은 기당 정미 추력, TSFC 단위는 lb/(lbf·h). 33점 전체는 CSV의 <code>curve</code> 구간에 있다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-3. 순항(마하 3.2 · 25.9 km) 1시간 비행의 연료와 거리 — 1D 모델 vs 공개값</caption>
+            <thead><tr><th>항목</th><th>1D 모델(기당)</th><th>1D 모델(두 기)</th><th>공개값 기준</th></tr></thead>
+            <tbody>
+              <tr><th>비행 속도</th><td colspan="2">957 m/s = <strong>3,445 km/h</strong></td><td>마하 3.2 · 85,000 ft</td></tr>
+              <tr><th>연료 유량</th><td>7,096 kg/h</td><td>14,193 kg/h</td><td>21,000 lb/h = 9,525 kg/h/기 → 19,051 kg/h</td></tr>
+              <tr><th>1시간 비행 거리</th><td colspan="2"><strong>3,445 km</strong></td><td>3,445 km</td></tr>
+              <tr><th>km당 연료</th><td>—</td><td><strong>4.12 kg/km</strong></td><td>5.53 kg/km (3장)</td></tr>
+              <tr><th>최대 연료 36.3 t 지속 시간</th><td colspan="2">2.56 h → 8,800 km</td><td>1.90 h → 6,562 km</td></tr>
+              <tr><th>TSFC</th><td colspan="2">1.71 lb/(lbf·h) = 48.4 g/(kN·s)</td><td>1.9 lb/(lbf·h) (Wikipedia)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-3. CSV의 <code>cruise</code>·<code>summary</code> 구간에서 나온 값. 1D 모델은 냉각·보조계통 연료를 넣지 않아 연료 유량이 25 % 적고, 그만큼 지속 시간·거리가 길게 나온다. 두 값을 나란히 두고 쓰는 것이 정직하다.</figcaption>
+        </figure>
+
+        <p>표 5-2의 숫자는 결국 조종석 계기와 기체 위에서 확인된다. SR-71의 조종석은 앞자리(조종사)와 뒷자리(정찰·시스템 담당관, RSO)로 나뉘고, 계기판에는 압축기 입구 온도(CIT)·압력(CIP)·노즐 위치·스파이크 위치가 따로 표시됐다. 1D 모델이 계산한 T<sub>t2</sub> 678 K(약 405 °C)가 바로 조종사가 마하 3.2에서 지켜본 CIT이고, π<sub>c</sub> 2.79와 스파이크 0 in는 그 옆의 계기들이 가리키는 값이다. NASA가 시험대(844·831)로 쓴 기체들은 이 계기들 위에 연구용 장비를 더 얹은 것이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p22-ch05-photo1-nasa844.jpg" width="1300" height="1019" loading="lazy" decoding="async" alt="캘리포니아 테하차피 산맥 위를 기수 왼쪽으로 비행하는 NASA 844 SR-71A. 검은 기체 위에 흰 NASA 표식이 보인다.">
+          <figcaption>그림 5-4. NASA 844(SR-71A)가 1992년 9월 캘리포니아 테하차피 산맥 위를 순항하는 모습. NASA는 공군에서 빌린 SR-71A 두 대와 SR-71B 한 대를 고속·고고도 시험대로 썼다. 마하 3.2 순항에서 이 기체의 T<sub>t2</sub>는 678 K, CIT는 405 °C였다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:SR-71_in_flight.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p22-ch05-photo2-sr71b.jpg" width="1300" height="908" loading="lazy" decoding="async" alt="캘리포니아 사막 위를 비행하는 NASA의 SR-71B 훈련기. 조종석 뒤에 훈련용으로 올라간 뒷좌석 돔이 보인다.">
+          <figcaption>그림 5-5. 1991년 7월 25일 팜데일 공장 42에서 에드워즈의 NASA 에임스–드라이든 비행연구시설로 향하는 SR-71B(일련번호 61-7956). NASA에 빌려준 세 대 중 유일한 복좌 훈련기로, 5장의 모델이 가정한 마하 0.75 급유 고도·1.6 스파이크 후퇴·3.2 순항을 조종사들이 이 기체로 익혔다.<span class="credit">사진: NASA Dryden Flight Research Center (EC91-372-13), <a href="https://commons.wikimedia.org/wiki/File:SR-71B_NASA_in_flight_1991.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p22-ch05-photo3-cockpit.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="스미스소니언 우드바–하지 센터에 전시된 SR-71의 조종석 바깥 모습. 검은 캐노피 창과 기체 옆면의 구조 표식이 보인다.">
+          <figcaption>그림 5-6. 스티븐 F. 우드바–하지 센터(스미스소니언)에 전시된 SR-71의 조종석. 마하 3 비행에서는 압력복과 헬멧을 갖추고, 캐노피 바깥의 열과 압력 표식을 확인했다. 조종실 공기 역시 JP-7 열교환기를 거쳐 식혔다(3장).<span class="credit">사진: Jonathan Cutrer, <a href="https://commons.wikimedia.org/wiki/File:SR-71_Cockpit_(48927333707).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p22-ch05-photo4-cockpit-instr.jpg" width="900" height="1307" loading="lazy" decoding="async" alt="SR-71 조종사 조종석 안의 계기판과 조종간, 주황색 이젝션 시트가 세로 사진으로 담겨 있다.">
+          <figcaption>그림 5-7. SR-71 조종사 자리의 계기·조종간·이젝션 시트(박물관 전시). 압축기 입구 온도(CIT)·압력(CIP), 스파이크 위치, 노즐·애프터버너 지시계가 계기판에 모여 있다. 표 5-2의 T<sub>0</sub>·X<sub>s</sub>·π<sub>c</sub>는 이 계기들이 가리키는 값이다.<span class="credit">사진: Bill Abbott, <a href="https://commons.wikimedia.org/wiki/File:SR-71_Pilots_cockpit,_instruments,_stick,_ejection_seat_(4527966172).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">sr71_j58_cycle_1d.py — SR-71/J58 1D 사이클·스파이크 스윕</span>
+            <span class="dl-card__d">USSA 1976·대표 상승 스케줄, θ–β–M 경사 충격파·정규충격파·Oswatitsch 최적 회복률(식 5-3), 스파이크 스케줄(식 5-2), 압축기 T<sub>t3</sub>·정정 회전수(식 5-4), 유량·블리드(식 5-5), 연료·추력·TSFC(식 5-6)를 마하 0~3.2 33점에 대해 계산한다.</span>
+            <span class="dl-card__meta">sr71_j58_cycle_1d.py · 14,968 B<br>sha256 9b6f3e52…</span>
+            <a class="dl-btn" href="assets/downloads/sr71_j58_cycle_1d.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 515행 × 5열</span>
+            <span class="dl-card__t">sr71_j58_cycle_1d.csv — 전 구간 곡선·요약·추력 분배</span>
+            <span class="dl-card__d">section(curve · summary · cruise · thrust_split) · name · value · unit · note. 예: curve/T0 678.3 K, curve/eta_r 0.809, curve/pi_c 2.79, curve/F_n 40.75 kN, summary/M3.2_TSFC 1.708, cruise/distance_1h 3445 km.</span>
+            <span class="dl-card__meta">sr71_j58_cycle_1d.csv · 20,684 B · 515행<br>sha256 34be27bb…</span>
+            <a class="dl-btn" href="assets/downloads/sr71_j58_cycle_1d.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 sr71_j58_cycle_1d.py</code>. 맨 위 상수(<code>TT3_MAX</code>, <code>TT7_WET</code>, <code>ETA_N</code>, <code>MDOT_REF</code>)와 <code>SCHEDULE</code>(상승 스케줄)만 바꾸면 다른 조건이 바로 계산된다. 1부의 <code>sr71_j58_analysis.py</code>(91행 CSV)와 함께 쓰면 22편의 모든 숫자를 재현할 수 있다.</p>
+
+        <h2 id="sec7">7. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. M 2.2(블리드 밸브 개방 시작점) vs M 3.2 — 전온도와 압력비 비교</strong>
+          스케줄에 따라 마하 2.2는 18.0 km(정온도 216.65 K, 정압 7.50 kPa), 마하 3.2는 25.9 km(정온도 222.55 K, 정압 2.186 kPa)다. (1) 두 지점의 전온도 T<sub>0</sub>를 구하라. (2) 전압비 p<sub>0</sub>/p와 전압 p<sub>0</sub>를 구하라. (3) T<sub>0</sub>와 p<sub>0</sub>는 각각 몇 배인가? (4) 그런데 전압비는 몇 배나 커지는가? 왜 p<sub>0</sub>의 증가(1.35배)보다 전압비의 증가(4.62배)가 훨씬 큰가?
+        </div>
+        <p><strong>풀이.</strong> (1) M 2.2: 216.65 × (1 + 0.2 × 2.2²) = 216.65 × 1.968 = <strong>426.4 K</strong>; M 3.2: 222.55 × 3.048 = <strong>678.3 K</strong>. (2) M 2.2: 1.968<sup>3.5</sup> = <strong>10.70</strong>, p<sub>0</sub> = 7.50 × 10.70 = <strong>80.3 kPa</strong>; M 3.2: 3.048<sup>3.5</sup> = <strong>49.44</strong>, p<sub>0</sub> = 2.186 × 49.44 = <strong>108.1 kPa</strong>. (3) T<sub>0</sub>는 678.3/426.4 = <strong>1.59배</strong>, p<sub>0</sub>는 108.1/80.3 = <strong>1.35배</strong>. (4) 전압비는 49.44/10.70 = <strong>4.62배</strong>. 그 이유는 18.0 km에서 25.9 km로 올라가며 <strong>주위 정압이 7.50 → 2.186 kPa로 3.43분의 1</strong>로 떨어졌기 때문이다. 1.35 × 3.43 = 4.62. 즉 마하 3.2의 ‘40 : 1’ 회복률은 <strong>압력비 49.4를 깎아 만든 것</strong>이고, 그 깎는 정도(η<sub>r</sub> 0.81)가 곧 흡입구 설계의 성적표다(1.6에서 0.895 → 3.2에서 0.809).</p>
+        <div class="callout">
+          <strong>예제 2. CSV 데이터로 순항 연료 소모율과 1시간 비행 거리 검산</strong>
+          <code>sr71_j58_cycle_1d.csv</code>의 M 3.2 줄에서 공기 유량 56.9 kg/s, 연료 유량 1.97 kg/s(기당), 정미 추력 40.75 kN, V<sub>e</sub> 1,617 m/s, 고도 25.9 km의 음속 299 m/s다. (1) 마하 3.2의 비행 속도와 1시간 거리를 구하라. (2) 두 엔진의 시간당 연료 소모량과 km당 연료를 구하라. (3) TSFC를 검산하라. (4) 최대 연료 36.3 t을 다 쓴다면 몇 시간·몇 km를 가는가? 공개값(21,000 lb/h/기)과 비교하라.
+        </div>
+        <p><strong>풀이.</strong> (1) V<sub>0</sub> = 3.2 × 299 = <strong>957 m/s</strong> = 957 × 3.6 = <strong>3,445 km/h</strong> → 1시간에 <strong>3,445 km</strong>. (2) 기당 1.97 × 3,600 = 7,092 kg/h(CSV의 반올림 전 값은 7,096 kg/h) → 두 기 <strong>14,193 kg/h</strong>; km당 14,193/3,445 = <strong>4.12 kg/km</strong>. (3) TSFC = 35,304 × (1.97/40,750) = 35,304 × 4.83×10<sup>−5</sup> = <strong>1.71 lb/(lbf·h)</strong> = 1.71 × 28.3 = <strong>48.4 g/(kN·s)</strong> — 공개값 1.9 lb/(lbf·h)(53.8 g/(kN·s))보다 10 %쯤 좋다. (4) 36,287 ÷ 14,193 = <strong>2.56 h</strong> → 2.56 × 3,445 = <strong>8,800 km</strong>. 공개값 21,000 lb/h/기(두 기 19,051 kg/h)로는 36,287 ÷ 19,051 = 1.90 h, 6,562 km(3장)다. 차이 25 %는 모델에 없는 냉각·보조계통 연료와 설치 손실 몫이다.</p>
+
+        <h2 id="sec8">8. 정리 — 그리고 6장으로</h2>
+        <p>5장의 답을 한 줄로 줄이면 이렇다. <strong>마하가 오르면 정체온도는 279 K에서 678 K로, 흡입구 회복률은 1.0에서 0.809로 변한다. 압축기는 950 K 상한에 눌려 실효 압력비를 8.8에서 2.79로 낮추고, 정정 회전수는 7,400에서 4,823 rpm으로 떨어진다. 그 자리를 4단 블리드 20 %와 애프터버너, 그리고 이젝터 노즐이 메운다. 정미 추력은 마하 3.2에서 한 기당 9,160 lbf(40.7 kN)로 항력과 같은 규모이고, TSFC 1.71은 공개값 1.9와 같은 범위다.</strong></p>
+        <p>이제 마지막 장이다. 6장에서는 지상에서 이 모든 것을 시작하는 <strong>이륙·급유·딥 기동</strong>, 그리고 <strong>NASA 드라이든의 YF-12·SR-71 시험</strong>과 <strong>LASRE·SR-72(TBCC)</strong>로 이어지는 교훈을 다루고, 22편 시리즈를 마무리한다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>sr71_j58_cycle_1d.py</code>를 실행해 표 5-2의 값이 그대로 나오는지 확인한다. ② <code>TT3_MAX</code>를 900·1,000 K로 바꿔 마하 3.2의 π<sub>c</sub>가 2.36·3.27로 변하는지 본다. ③ <code>SCHEDULE</code>의 마하 2.2 고도를 18 km에서 20 km로 바꿔 T<sub>0</sub>·p<sub>0</sub>·F가 어떻게 변하는지 비교한다. ④ CSV의 <code>curve</code> 구간에서 <code>F_n</code>을 골라 마하 1.6~2.0의 작은 골(정규충격파 회복률 하락)을 찾아본다. ⑤ <code>ETA_N</code>을 0.85·0.95로 바꿔 TSFC가 1.71에서 어떻게 움직이는지 적어 보고, 왜 노즐 효율이 TSFC를 좌우하는지 설명해 본다.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.enginehistory.org/Convention/2013/SR-71Propul/SR-71Propul.shtml" rel="noopener">Peter Law — SR-71 Propulsion System (AEHS 2013)</a> · <a href="https://www.enginehistory.org/Convention/2014/SR-71Inlts/SR-71Inlts.shtml" rel="noopener">J. T. Anderson — SR-71 Mixed Compression Inlet (AEHS 2014)</a> · <a href="https://www.enginehistory.org/GasTurbines/P&amp;W/me-2013-dec3.pdf" rel="noopener">Lee Langston, <em>Mechanical Engineering</em> 2013</a> · <a href="https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird" rel="noopener">Wikipedia — Lockheed SR-71 Blackbird</a> · <a href="https://en.wikipedia.org/wiki/Pratt_%26_Whitney_J58" rel="noopener">Wikipedia — Pratt &amp; Whitney J58 (TSFC 1.9)</a> · <a href="https://en.wikipedia.org/wiki/Thrust-specific_fuel_consumption" rel="noopener">Wikipedia — Thrust-specific fuel consumption (J58 1.9 lb/(lbf·h))</a> · <a href="https://ntrs.nasa.gov/api/citations/20090007797/downloads/20090007797.pdf" rel="noopener">NASA NTRS 20090007797 — Design and Development of the Blackbird</a> · <a href="p22-ch01.html">22편 1장. 이동 스파이크 흡입구</a> · <a href="p22-ch02.html">22편 2장. J58 엔진 속살</a> · <a href="p22-ch03.html">22편 3장. JP-7 연료 · TEB · 고온 냉각</a> · <a href="p22-ch04.html">22편 4장. 애프터버너 · 이젝터 노즐 · 추력 분배</a> · <a href="p16-ch01.html">16편 1장. 터보제트 1D 사이클</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p22-ch04.html">
+          <span class="k">이전 글</span>
+          <span class="t">22편 4장. 애프터버너 · 이젝터 노즐 · 추력 분배의 비밀</span>
+        </a>
+        <a class="next" href="p22-ch06.html">
+          <span class="k">다음 글</span>
+          <span class="t">22편 6장. 비행 운용 · NASA 시험 · SR-72(TBCC)로 이어진 교훈</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224i"></script>
+</body>
+</html>

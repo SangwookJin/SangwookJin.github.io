@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>22편 4장. 애프터버너 · 이젝터 노즐 · 추력 분배의 비밀 — 바람과 불의 공학</title>
+<meta name="description" content="22편 4장 — M 3.2 추력 분배(흡입구 54 %·엔진 17.6 %·이젝터 28.4 %)와 애프터버너를 켠 채 순항하는 이유(이상 열효율 64.8 %), 6개 튜브 냉각·링 플레임홀더·TEB, 3차 공기·블로인 도어·후미 플랩(Hastelloy X), 배기속도 1,617 m/s·면적비 4.38·TSFC 1.71, 손계산 2문항. 도해 2·사진 4·표 1·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p22-ch04.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="22편 4장. 애프터버너 · 이젝터 노즐 · 추력 분배의 비밀">
+<meta property="og:description" content="M 3.2 추력 분배 54/17.6/28.4 %, 연속 애프터버너의 경제성(열효율 64.8 %), 6개 튜브 냉각·TEB, 3차 공기·블로인 도어 이젝터 노즐, V_e 1,617 m/s·면적비 4.38·TSFC 1.71, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p22-ch04.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p22-ch04-fig1-ejector-nozzle.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="22편 · SR-71과 J58 — 마하 3.2를 뚫은 추진 시스템 완전 해부">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "22편 4장. 애프터버너 · 이젝터 노즐 · 추력 분배의 비밀",
+  "description": "M 3.2 추력 분배 54/17.6/28.4 %, 연속 애프터버너의 경제성(열효율 64.8 %), 6개 튜브 냉각·TEB, 3차 공기·블로인 도어 이젝터 노즐, V_e 1,617 m/s·면적비 4.38·TSFC 1.71, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p22-ch04.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p22-ch04.html",
+  "image": "https://sangwookjin.github.io/assets/img/p22-ch04-fig1-ejector-nozzle.png",
+  "articleSection": "22편 · SR-71과 J58 — 마하 3.2를 뚫은 추진 시스템 완전 해부",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p22-outline">22편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p22-outline">22편 · SR-71과 J58 완전 해부</a>
+        </nav>
+        <p class="eyebrow">22편 · SR-71과 J58 — 마하 3.2를 뚫은 추진 시스템 완전 해부 · 4장</p>
+        <span class="chip">22편 · 4장</span>
+        <h1>애프터버너 · 이젝터 노즐 · 추력 분배의 비밀</h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 30분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">마하 3.2에서 추력 100 %는 셋이 나눠 갖는다 — <strong>흡입구 54 %</strong>, <strong>J58 엔진 17.6 %</strong>, <strong>이젝터 노즐 28.4 %</strong>. 엔진은 ‘가스발생기’에 가깝고, 불꽃은 <strong>애프터버너</strong>에서 계속 탄다. 왜 순항 내내 애프터버너를 켜 두는 것이 오히려 경제적인가? 6개 바이패스 튜브에서 온 차가운 공기는 무엇을 식히는가? <strong>3차 공기</strong>와 <strong>블로인 도어</strong>는 어떻게 ‘공기로 만든 노즐’을 만드는가? 이 장은 추력의 회계와 배기 노즐의 속을 들여다본다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 추력의 회계 — 54 %는 엔진 밖에서 나온다</h2>
+        <p>피터 로(Peter Law)가 2013년 항공엔진역사학회(AEHS, Aircraft Engine Historical Society)에서 발표한 SR-71 추진계통 자료에는 충격적인 숫자가 있다. 마하 3.2 순항에서 <strong>흡입구가 전체 추력의 54 %</strong>, <strong>이젝터 노즐이 28.4 %</strong>, <strong>J58 엔진 본체는 17.6 %</strong>를 낸다는 것이다. “엔진 없이도 날 수 있겠다”고 누가 말해도 이상하지 않을 숫자다.</p>
+        <p>이 분배는 마법이 아니다. 해설에 따르면 <strong>0–1 구간</strong>(스파이크 원뿔과 카울의 바깥·앞면)은 공기를 받는 면이 앞으로 미는 <strong>음(-)의 몫</strong>이고, <strong>1–2 구간</strong>(흡입구 내부 확산부 벽)은 압축된 공기가 밀어내는 <strong>양(+)의 몫</strong>이다. 둘을 더한 <strong>0–2가 흡입구 몫</strong>이다. <strong>2–3이 엔진 코어</strong>(압축기·연소기·터빈), <strong>3–4가 이젝터 노즐</strong>(애프터버너 배기 + 2·3차 공기)이다. 로(Law)의 AEHS 도표(AEHS 2013 ‘Thrust Production’)에서 마하 3.2의 세 몫은 <strong>54 / 17.6 / 28.4 %</strong>이고, 마하 2.2에서는 <strong>13 / 73 / 14 %</strong>다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. SR-71 추력의 회계 — 스테이션 0–1–2–3–4가 나눠 갖는 몫</caption>
+            <thead><tr><th>구간(스테이션)</th><th>힘의 정체</th><th>마하 2.2</th><th>마하 3.2</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>0–1 (외부)</th><td>스파이크·카울 바깥과 앞면에 작용하는 압력(앞면 항력)</td><td>−5 % 내외</td><td>−8 % 내외</td><td>뒤로 미는 몫</td></tr>
+              <tr><th>1–2 (내부)</th><td>흡입구 내부 확산부 벽을 앞으로 미는 압력</td><td>+18 % 내외</td><td>+62 % 내외</td><td>램 압축이 만든 힘</td></tr>
+              <tr><th>0–2 = 흡입구</th><td><strong>스파이크 원뿔 + 내부 확산부 합계</strong></td><td><strong>13 %</strong></td><td><strong>54 %</strong></td><td>“원뿔이 추력의 절반”</td></tr>
+              <tr><th>2–3 = 엔진</th><td>9단 압축기 · 8캔 연소기 · 2단 터빈 코어</td><td>73 %</td><td>17.6 %</td><td>가스발생기</td></tr>
+              <tr><th>3–4 = 이젝터 노즐</th><td>애프터버너 배기 + 2·3차 공기, 후미 플랩</td><td>14 %</td><td>28.4 %</td><td>열을 속도로 바꾸는 곳</td></tr>
+              <tr><th>합계</th><td>—</td><td>100 %</td><td>100 %</td><td>문헌값 그대로</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. 출처: Peter Law, <em>SR-71 Propulsion System</em> (AEHS 2013), Lee Langston, <em>Mechanical Engineering</em> (2013. 12), Wikipedia「Lockheed SR-71 Blackbird」. 0–1·1–2의 분해값은 AEHS 도표 판독 근사이고, 공개된 기준점은 마하 2.2의 13/73/14 %와 마하 3.2의 54/17.6/28.4 %다.</figcaption>
+        </figure>
+
+        <p>속도가 낮을 때는 이야기가 반대다. 이륙·저속에서는 <strong>J58 엔진과 애프터버너가 추력의 대부분</strong>을 낸다. 흡입구는 공기를 가져오는 통로에 가깝고, 이젝터 노즐도 겨우 출구를 채운다. 마하가 오르면 램 압축이 ‘공짜 일’을 하기 시작해 흡입구 몫이 커지고, 엔진은 점점 뒤로 물러난다. 그림 4-1은 그 변화를 마하 0.5 · 2.0 · 3.2 세 지점에서 겹친 막대로 보여 준다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p22-ch04-fig2-thrust-split-bars.png" width="1600" height="880" loading="lazy" decoding="async" alt="마하 0.5, 2.0, 3.2에서 흡입구·엔진 코어·이젝터 노즐의 추력 분배를 100퍼센트 누적 막대로 비교한 차트. 마하 0.5는 8, 85, 7퍼센트, 마하 2.0은 13, 73, 14퍼센트, 마하 3.2는 54, 17.6, 28.4퍼센트다.">
+          <figcaption>그림 4-1. 마하 0.5 / 2.0 / 3.2 추력 분배 누적 막대. 마하 2.2(13/73/14 %)와 3.2(54/17.6/28.4 %)가 공개된 기준점이고, 마하 0.5는 저속 구간 근사, 마하 2.0은 마하 2.2 값으로 근사했다. 출처: Peter Law(AEHS 2013), Langston(2013).</figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 왜 애프터버너를 켠 채 순항하는가 — ‘경제적’의 반전</h2>
+        <p>보통 애프터버너는 이륙이나 전투에서 잠깐 쓰는 ‘부스터’다. 그런데 J58은 설계 요구 조건부터 <strong>마하 3.2에서 100,000 ft까지 연속 운전</strong>이었고, 랭스턴(Langston)은 “이 성능은 애프터버너를 간헐적으로 쓰는 대신 <strong>계속 켜 둔 연속 연소(continuous engine afterburner operation)</strong>로만 얻을 수 있었다 — 군용이든 민수든 제트엔진 역사에서 처음 있는 일”이라고 적었다.</p>
+        <p>이유는 간단하다. 마하 3.2에서 압축기 입구 공기는 이미 <strong>678 K(405 °C)</strong>다. 이 공기를 압축기로 8.8배 압축하면 출구는 1,366 K가 되어 연속 터빈 입구 온도(1,363 K)와 같아진다 — 연소할 여유가 없다. 그래서 실효 압력비를 2.4~3까지 낮춰 압축기 출구를 900 K 안팎으로 붙잡는다. 이 상태에서 코어는 공기를 ‘돌리는’ 일만 하고, 추력은 <strong>가장 뜨거운 곳에서 열을 더하는 애프터버너</strong>가 만든다. 위키백과가 인용한 특허 설명은 더 노골적이다 — “마하 3.2에서 가스발생기는 <strong>압력비 0.9로 끌림(drag) 항목</strong>이 된다. 최소 애프터버너로도 그 끌림을 상쇄할 수 없다.”</p>
+        <p>그런데 왜 이게 ‘경제적’인가? 세 가지로 나눠 볼 수 있다.</p>
+        <p><strong>첫째, 압축은 공짜에 가깝다.</strong> 마하 3.2에서 흡입구가 만들어 주는 전체 압력비는 <strong>49.4배</strong>(회복률 0.81을 넣으면 40배)이다. 이상 브레이튼 사이클의 열효율은 압력비가 클수록 오르는데, 38.6배면 <strong>64.8 %</strong>, 이륙 때의 8.8배(46.3 %)보다 훨씬 높다(식 4-1). 터보제트가 이 압력비를 압축기로 만들려면 일을 엄청나게 써야 하지만, SR-71은 <strong>속도로</strong> 그 압력비를 공짜로 얻었다.</p>
+        <p><strong>둘째, 열은 높은 온도에서 더할수록 효과가 크다.</strong> 같은 열량이라도 점화 온도가 높을수록 배기 속도가 커진다. 678 K의 공기를 더 압축하는 대신, 애프터버너에서 2,000 K급으로 데우면 공기 1 kg당 속도(운동량)를 가장 효율적으로 얻는다. 그래서 <strong>추력 1 lbf당 연료</strong>는 오히려 나빠지지 않고, 비행 거리당으로 보면 <strong>연료 1 kg으로 0.18 km(3장 6,562 km ÷ 36.3 t)</strong>를 간다 — 3,445 km/h로 날아가니 ‘시간당 8,000 gal’이라는 소문과 별개로 km당 소비는 5.53 kg/km로, 대형 여객기 전체 소비량과 같은 수준이다(3장 식 3-4).</p>
+        <p><strong>셋째, 연료가 냉각수를 겸한다.</strong> 마하 3.2에서 애프터버너 라이너와 노즐은 1,800 °C 연속 화염을 견뎌야 한다. JP-7은 연소 전에 열교환기와 노즐 액추에이터 라인을 식히며 그 열을 ‘공짜로’ 흡수한다(3장). 즉 <strong>연료는 두 번 일한다</strong> — 한 번은 열을 빼앗으며, 한 번은 애프터버너에서 타면서.</p>
+        <p>정리하면 이렇다. 마하 3.2에서 애프터버너를 끄면 엔진은 추력이 아니라 항력이 된다. 켜고 순항하는 것은 ‘낭비’가 아니라, <strong>가장 뜨거운 자리에서 열을 더해 가장 높은 압력비를 속도로 바꾸는</strong> 최선의 선택이다. 그 애프터버너가 어떻게 생겼는지 들어가 보자.</p>
+
+        <section class="formula-card" id="eq-4-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-1</span><h3 class="formula-card__title">이상 브레이튼 사이클의 열효율 — 압력비가 클수록 좋다</h3></div>
+          <p class="formula-card__where">사이클 · 열효율</p>
+          <p class="formula-card__why">압축은 속도로 공짜에 가깝게 얻고(마하 3.2에서 전체 압력비 38.6), 열은 애프터버너에서 더한다. 이 ‘램 압축 + 열 추가’가 얼마나 효율적인지 이상 사이클로 어림한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">η<sub>th</sub> = 1 − (1/π)<sup>(γ−1)/γ</sup></span></div>
+            <div class="eq-line"><span class="eq-label">마하 3.2 (π ≈ 38.6)</span><span class="eq-body">38.6<sup>0.2857</sup> = 2.84 → 1 − 1/2.84 = <strong>64.8 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">이륙 (π = 8.8)</span><span class="eq-body">8.8<sup>0.2857</sup> = 1.861 → 1 − 1/1.861 = <strong>46.3 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">비교 (π = 20)</span><span class="eq-body">20<sup>0.2857</sup> = 2.353 → <strong>57.5 %</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">η<sub>th</sub></td><td><span class="sym-term">이상 열효율</span> <span class="sym-origin">(ideal thermal efficiency)</span><br><span class="sym-desc">공기 1 kg이 받은 열 중 일로 바뀌는 몫</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">π</td><td><span class="sym-term">사이클 압력비</span> <span class="sym-origin">(pressure ratio)</span><br><span class="sym-desc">여기서는 애프터버너 출구 전압 ÷ 주위 정압 p<sub>t7</sub>/p<sub>a</sub></span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">공기·연소가스 1.4 (근사)</span></td><td class="sym-unit-cell">—</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 64.8 %는 실제 효율이 아니라 상한이다. 실제 사이클은 압축기·터빈·노즐 효율과 압력 손실로 30~40 %대에 머문다. 그래도 <strong>이륙 압력비 8.8의 46.3 %보다 18 %포인트 높다</strong>는 사실이 ‘왜 마하 3.2 순항이 감당할 만한가’의 답이다.</p>
+        </section>
+
+        <h2 id="sec3">3. 애프터버너 해부 — 차가운 공기가 먼저 라이너를 식히고, 함께 탄다</h2>
+        <p>J58의 애프터버너는 ‘긴 원통 안에 불을 붙이는 곳’이 아니다. 구조는 이렇게 생겼다. 2장에서 본 <strong>6개 바이패스 튜브</strong>가 4단 압축기 뒤에서 뽑은 공기(전체의 20 %)를 애프터버너 입구로 보낸다. 이 공기는 코어를 거치지 않아 <strong>상대적으로 차갑다</strong>(680~730 K대). 먼저 <strong>라이너(liner, 연소관 안벽)</strong>와 <strong>세라믹 열차단 코팅(TBC, thermal barrier coating)</strong> 사이를 지나며 벽을 식히고, 그 다음에야 연료와 섞여 애프터버너 안에서 함께 탄다. 랭스턴은 “3,200 °F 배기에 계속 노출되는 애프터버너 관은 압축기 블리드 공기 덕에 <strong>‘선의로(benevolently)’ 냉각됐다</strong>”고 적었다.</p>
+        <p>불을 붙잡는 것은 <strong>링 플레임홀더(ring flameholder)</strong>다. 지름 방향으로 도는 고리 모양의 화염 안정판이 덕트 안에 들어가, 빠른 공기 속에서도 불꽃이 떠내려가지 않게 붙잡는다. 라이너와 플레임홀더에는 흰색 세라믹 코팅이 입혀져 있고, 최대 애프터버너에서는 <strong>라이너가 벚꽃빛으로 달아오른다</strong>고 한다. 연속 운전 온도는 약 <strong>1,800 °C(3,200 °F)</strong>다 — 1부에서 인용한 ‘화염 1,760 °C’와 같은 범위다.</p>
+        <p>점화는 <strong>전기 스파크가 아니라 화학</strong>이다. JP-7은 성냥으로도 안 붙는 연료라, 3장에서 본 <strong>트라이에틸보레인(TEB, triethylborane)</strong>을 계량 분사해 불씨를 만든다. 기당 600 cm³ 탱크로 <strong>최소 16발</strong>. 공중급유를 마칠 때마다 엔진과 애프터버너를 다시 켜야 하니, <strong>16발은 곧 임무의 재시동 횟수</strong>이기도 하다. TEB 불꽃의 산화 보론(BO<sub>2</sub>) 녹색 빛은 시동 때만 보이고, 애프터버너가 붙으면 JP-7의 주황빛 불꽃으로 바뀐다.</p>
+        <p>그 효과는 수치로도 남아 있다. 원래 ‘서지 방지용 블리드’였던 4단 블리드가 튜브를 통해 애프터버너로 직행하도록 바꾼 뒤, 공기 유량 <strong>+22 %</strong>, 순추력 <strong>+19 %</strong>, 순항 연료 소비 <strong>−20 %</strong>의 이득이 났다 — 랭스턴이 인용한 P&amp;W 프레더릭 램지 사(FRDC) 엔지니어 밥 애버네시(Bob Abernethy)의 성능 연구와, 빌 웹(Bill Webb) 전 FRDC 부사장의 회고다. 애프터버너 한 곳에 <strong>냉각·연소·서지 방지</strong> 세 가지가 묶인 셈이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p22-ch04-photo1-takeoff.jpg" width="1300" height="826" loading="lazy" decoding="async" alt="안개 낀 활주로에서 애프터버너를 켜고 이륙하는 SR-71A의 뒤쪽 모습. 두 엔진의 배기에서 밝은 주황색 불꽃과 충격 다이아몬드가 뻗어 나간다.">
+          <figcaption>그림 4-3. 1983년 영국 RAF 마일든홀에서 애프터버너를 켜고 이륙하는 SR-71A(제4파견대, 제9전략정찰비행단). 안개 속에서도 두 엔진의 배기 불꽃이 뚜렷하다 — 이륙에서는 엔진과 애프터버너가 추력의 대부분을 낸다.<span class="credit">사진: TSgt. Jose Lopez, USAF, <a href="https://commons.wikimedia.org/wiki/File:SR-71A_taking_off_with_afterburner_RAF_Mildenhall_1983.JPEG" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p22-ch04-photo2-afterburn.jpg" width="1300" height="731" loading="lazy" decoding="async" alt="황혼의 하늘을 배경으로 기수 왼쪽을 향한 SR-71이 최대 애프터버너를 켜고 길고 밝은 주황색 배기 불꽃을 뿜는 모습.">
+          <figcaption>그림 4-4. 1993년 3월 9일 NASA 드라이든 비행연구시설의 첫 야간·과학 비행 임무에서 최대 애프터버너를 켠 SR-71. 조종사 스티브 이시마엘(Steve Ishmael)과 비행 엔지니어 마르타 본마이어(Marta Bohn-Meyer)가 탑승했고, 기수에는 별·소행성·혜성을 찍는 자외선 카메라가 실렸다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:SR-71_Blackbird_afterburn.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 3차 공기와 블로인 도어 이젝터 노즐 — 공기가 만드는 노즐 벽</h2>
+        <p>3장 끝에서 잠깐 본 이젝터는 <strong>흡입구의 반대 일을 하는 장치</strong>다. 흡입구가 마하 3.2의 공기를 <strong>마하 0.4까지 늦춰 압력을 올리는</strong> 장치라면, 이젝터는 터빈을 나온 <strong>마하 0.4의 배기를 다시 마하 3.0+까지 가속</strong>하는 장치다. 배기 속도는 비행 속도(957 m/s)보다 커야 추력이 남는다.</p>
+        <p>이 노즐은 <strong>블로인 도어 이젝터 노즐(blow-in door ejector nozzle, BIDE)</strong>이다. 이름 그대로 ‘빨어 들어오는 문’이 달려 있다. 구조를 세 부분으로 나눠 보자.</p>
+        <p><strong>① 1차 노즐과 블로인 도어.</strong> 애프터버너 출구에는 가변 면적의 1차 노즐이 있고, 그 둘레에는 <strong>블로인 도어 고리</strong>가 있다. 마하 1.2 아래 저속에서는 이 문이 <strong>스프링 압력으로 열려</strong> 바깥 공기(3차 공기, tertiary air — ‘세 번째 공기’)를 덕트 안으로 빨어들인다. 3차 공기는 주로 <strong>동체 뒤쪽 나셀 주위의 흡입구(석션 도어, suck-in doors)</strong>에서 오고, 여기에 흡입구 카울 블리드(쇼크 트랩 블리드)와 애프트 바이패스 공기가 더해진다. 저속에서는 1차 노즐 출구 압력이 주변보다 높아 배기가 과팽창(impingement shock)할 수 있는데, 이 3차 공기가 배기 둘레를 감싸 <strong>완충재</strong>가 된다.</p>
+        <p><strong>② 2차 공기와 고정 슈라우드.</strong> 나셀 안쪽에서 엔진 케이스와 나셀 벽 사이를 흐르는 <strong>2차 공기(secondary air)</strong>는 흡입구의 카울 경계층 블리드(쇼크 트랩)와 앞단 바이패스에서 온다. 이 공기는 엔진 바깥을 식히며 뒤로 흐르고, 이젝터의 ‘펌핑’을 돕는다. 노즐 바깥 껍데기(슈라우드)는 고정된 수렴–발산 통이다.</p>
+        <p><strong>③ 자유 부유 후미 플랩.</strong> 이젝터의 맨 뒤에는 <strong>하스텔로이 X(Hastelloy X)</strong>로 만든 후미 플랩이 <strong>레네 41(Rene 41)</strong> 강 링에 경첩으로 매달려 있다. 이 플랩은 구동 장치 없이 <strong>안팎 압력차에 따라 스스로 떠서</strong> 위치를 정한다(자유 부유, free-floating). 마하 1.2까지는 거의 닫혀 있다가 마하 2.4에서 완전히 열리고, 그 뒤로는 면적이 더 커지지 않는다 — 외경이 나셀보다 커지면 항력이 늘기 때문이다.</p>
+        <p>속도에 따라 이 장치들이 어떻게 바뀌는지가 그림 4-2다. 왼쪽(이륙, 마하 0.3)에서는 <strong>블로인 도어가 열려 3차 공기가 들어오고 후미 플랩은 닫혀</strong> 있다. 오른쪽(순항, 마하 3.2)에서는 <strong>램 압력이 블로인 도어를 닫아(M 1.5) 3차 공기 유입이 없고, 후미 플랩이 활짝 열려</strong> 큰 출구를 만든다. 이때 노즐 바깥 벽 역할을 하는 것은 <strong>2차 공기(냉각 공기막)</strong>다. 뜨거운 배기는 차가운 공기막에 둘러싸여 직접 금속 벽에 닿지 않고 팽창한다 — <strong>‘에어로다이나믹 발산 노즐(aerodynamic divergent nozzle)’</strong>이다. 고체 벽이 아니라 흐르는 공기가 노즐 형상을 만드는 셈이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p22-ch04-fig1-ejector-nozzle.png" width="1600" height="1190" loading="lazy" decoding="async" alt="이젝터 노즐 단면 비교 도해. 위 패널 A는 이륙 마하 0.3으로 블로인 도어가 열려 3차 공기가 위아래에서 들어오고 후미 플랩이 거의 닫혀 있다. 아래 패널 B는 마하 3.2 순항으로 블로인 도어가 닫히고 냉각 공기막이 배기 둘레를 감싸며 후미 플랩이 활짝 열려 있다. 유동은 왼쪽에서 오른쪽.">
+          <figcaption>그림 4-2. 이젝터 노즐 · 3차 공기 · 블로인 도어 단면 비교(유동 왼쪽 → 오른쪽, 단면 도식·축척 아님). A) 이륙·저속(M 0.3): 블로인 도어 열림 → 3차 공기 유입, 후미 플랩 닫힘, 배기 속도 1,150 m/s. B) 초음속 순항(M 3.2): 블로인 도어 닫힘(램 압력), 2차 공기(냉각 공기막)가 발산 노즐 벽을 만들고 후미 플랩 완전 열림, 배기 속도 1,617 m/s · 노즐 압력비 38.6. 출처: Peter Law(AEHS 2013), Langston(2013), Wikipedia「Lockheed SR-71 Blackbird」.</figcaption>
+        </figure>
+
+        <p>이 구조는 한 시대를 대표하는 발명이었다. 프랫 앤드 휘트니의 엔지니어 <strong>스튜어트 해밀턴(Stuart Hamilton)</strong>이 1950년대 말에 특허를 낸 ‘가변 면적 배기 노즐’이 원형이고, SR-71에서는 노즐을 엔진이 아니라 <strong>기체(나셀)에 붙여</strong> 구조를 가볍게 만들었다. 같은 방식이 F-111과 콩코드에도 쓰였다. 마하 3.2·80,000 ft에서 이 노즐이 견뎌야 하는 압력비는 <strong>외부 압력의 31배 이상</strong>으로 알려져 있고, 우리 1D 모델은 38.6배를 준다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p22-ch04-photo3-exhaust-detail.jpg" width="1300" height="965" loading="lazy" decoding="async" alt="미국 공군 국립박물관에 전시된 SR-71의 배기 노즐 안쪽을 뒤에서 본 근접 사진. 동심원 모양의 라이너와 후미 플랩 고리가 보인다.">
+          <figcaption>그림 4-5. 미 공군 국립박물관(오하이오 데이턴)에 전시된 SR-71의 배기구 안쪽. 동심원으로 겹친 구조가 애프터버너 라이너와 이젝터 노즐, 후미 플랩이다. 가운데 원형 통로가 엔진 배기이고, 바깥 고리가 냉각 공기와 플랩이 붙는 슈라우드다.<span class="credit">사진: Roland Turner, <a href="https://commons.wikimedia.org/wiki/File:Lockheed_SR-71_jet_exhaust_detail,_National_Museum_of_the_US_Air_Force,_Dayton,_Ohio,_USA._(31485223097).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p22-ch04-photo4-engine-rear.jpg" width="900" height="1350" loading="lazy" decoding="async" alt="스미스소니언 우드바–하지 센터에 전시된 SR-71의 엔진을 뒤에서 들여다본 세로 사진. 안쪽에 노즐 플랩과 라이너의 동심원 고리들이 보이고 바깥은 노란색 보호 덮개로 둘러져 있다.">
+          <figcaption>그림 4-6. 스티븐 F. 우드바–하지 센터(스미스소니언)에 전시된 SR-71의 엔진·노즐을 뒤에서 본 모습. 안쪽의 여러 겹 고리가 1차 노즐과 이젝터 슈라우드, 후미 플랩이며, 바깥의 노란 덮개는 전시용 캡이다.<span class="credit">사진: Jonathan Cutrer, <a href="https://commons.wikimedia.org/wiki/File:SR-71_Engine_from_the_rear_(48929708383).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 수식으로 보는 애프터버너와 이젝터 노즐</h2>
+        <p>4장의 숫자를 손으로 다시 만들어 보자. 먼저 노즐이 열을 속도로 바꾸는 식(식 4-2), 그 속도가 ‘이상 팽창’에서 얼마나 큰 면적을 필요로 하는지(식 4-3), 그리고 정미 추력과 연료 소비율(식 4-4)이다.</p>
+
+        <section class="formula-card" id="eq-4-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-2</span><h3 class="formula-card__title">노즐 배기속도 — 열을 속도로 바꾸는 식</h3></div>
+          <p class="formula-card__where">노즐 · 에너지</p>
+          <p class="formula-card__why">애프터버너 출구의 뜨거운 가스가 주위 압력까지 팽창할 때 얻는 속도다. CP-1 모델의 T<sub>t7</sub> 2,000 K, 혼합 비열 1.121 kJ/(kg·K), 노즐 효율 0.90, 압력비 38.6을 넣는다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">V<sub>e</sub> = √[ 2 η<sub>n</sub> c<sub>p</sub> T<sub>t7</sub> { 1 − (p<sub>a</sub>/p<sub>t7</sub>)<sup>(γ−1)/γ</sup> } ]</span></div>
+            <div class="eq-line"><span class="eq-label">마하 3.2 (p<sub>t7</sub>/p<sub>a</sub> 38.6)</span><span class="eq-body">2 × 0.90 × 1,121 × 2,000 × (1 − 38.6<sup>−0.2857</sup>) = 2.615×10<sup>6</sup> → <strong>V<sub>e</sub> = 1,617 m/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">이상 (η<sub>n</sub> = 1)</span><span class="eq-body">√(2.615×10<sup>6</sup>/0.90) = <strong>1,705 m/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">이륙 (p<sub>t7</sub>/p<sub>a</sub> 3.1 · c<sub>p</sub> 1,150)</span><span class="eq-body">2 × 0.90 × 1,150 × 2,000 × (1 − 3.1<sup>−0.2857</sup>) = 1.144×10<sup>6</sup> → <strong>1,070 m/s</strong> (모델 1,073 m/s)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">V<sub>e</sub></td><td><span class="sym-term">노즐 출구 배기속도</span> <span class="sym-origin">(exhaust exit velocity)</span><br><span class="sym-desc">비행 속도 957 m/s보다 커야 추력이 남는다</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell">η<sub>n</sub></td><td><span class="sym-term">노즐 효율</span> <span class="sym-origin">(nozzle efficiency)</span><br><span class="sym-desc">이젝터·마찰 손실을 묶은 값, 0.90</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">c<sub>p</sub></td><td><span class="sym-term">혼합가스 정압 비열</span> <span class="sym-origin">(specific heat at constant pressure)</span><br><span class="sym-desc">코어 1.150 · 블리드 1.005의 80:20 혼합 → 1.121</span></td><td class="sym-unit-cell">kJ/(kg·K)</td></tr>
+            <tr><td class="sym-cell">T<sub>t7</sub></td><td><span class="sym-term">애프터버너 출구 전온도</span> <span class="sym-origin">(afterburner exit total temperature)</span><br><span class="sym-desc">습식 2,000 K (약 1,727 °C)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">p<sub>t7</sub>, p<sub>a</sub></td><td><span class="sym-term">노즐 입구 전압, 주위 정압</span> <span class="sym-origin">(nozzle total pressure, ambient pressure)</span><br><span class="sym-desc">비 38.6 (25.9 km) · 3.1 (해면 정지)</span></td><td class="sym-unit-cell">Pa (비는 —)</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">1.4 (근사)</span></td><td class="sym-unit-cell">—</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 배기 속도 1,617 m/s는 비행 속도 957 m/s보다 660 m/s 빠르다. 이 차이가 바로 ‘정미 비추력’이다. 이륙에서는 배기 속도가 1,070 m/s 안팎이지만 비행 속도가 0에 가까워 추력이 더 크다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-4-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-3</span><h3 class="formula-card__title">이상 팽창의 출구 마하수와 면적비 — 노즐이 얼마나 벌어져야 하나</h3></div>
+          <p class="formula-card__where">노즐 · 등엔트로피 팽창</p>
+          <p class="formula-card__why">압력비 38.6을 주위 압력까지 완전히 팽창시키려면 출구는 목(throat)보다 몇 배 넓어야 하는가? 등엔트로피 관계로 출구 마하수와 면적비를 구한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">출구 마하수</span><span class="eq-body">M<sub>e</sub> = √{ [2/(γ−1)] × (π<sup>(γ−1)/γ</sup> − 1) } = √{5 × (2.84 − 1)} = <strong>3.03</strong></span></div>
+            <div class="eq-line"><span class="eq-label">면적비 정의</span><span class="eq-body">A<sub>e</sub>/A* = (1/M<sub>e</sub>) [ (2/(γ+1)) (1 + (γ−1)/2 · M<sub>e</sub>²) ]<sup>(γ+1)/(2(γ−1))</sup></span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body">(1/3.03) × [0.8333 × 2.84]<sup>3</sup> = 0.330 × 13.26 = <strong>4.38배</strong></span></div>
+            <div class="eq-line"><span class="eq-label">이륙 (π 3.1)</span><span class="eq-body">M<sub>e</sub> = 1.38 · A<sub>e</sub>/A* = <strong>1.10배</strong> — 거의 원통형</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">M<sub>e</sub></td><td><span class="sym-term">노즐 출구 마하수</span> <span class="sym-origin">(exit Mach number)</span><br><span class="sym-desc">마하 3.2 순항에서 약 3.03</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">A<sub>e</sub>, A*</td><td><span class="sym-term">출구 면적, 목 면적</span> <span class="sym-origin">(exit area, throat area)</span><br><span class="sym-desc">면적비 4.38은 이상값; 실제 플랩은 외경 제한으로 일부만 연다</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell">π</td><td><span class="sym-term">노즐 압력비</span> <span class="sym-origin">(nozzle pressure ratio)</span><br><span class="sym-desc">p<sub>t7</sub>/p<sub>a</sub> = 38.6</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">1.4 (근사)</span></td><td class="sym-unit-cell">—</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 출구 마하수 3.03은 로(Law)가 말한 “이젝터가 배기를 마하 3.0+까지 가속한다”와 정확히 맞는다. 다만 SR-71의 후미 플랩은 마하 2.4에서 면적이 멈춘다 — 완전 팽창(4.4배)에는 못 미치지만, 외경을 키워 항력을 늘리는 것보다 이득이 크다고 판단한 설계다. 그래서 배기는 약간 과소팽창한다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-4-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-4</span><h3 class="formula-card__title">정미 추력과 추력비연료소비율 — 열과 질량의 회계</h3></div>
+          <p class="formula-card__where">추력 · 연료 소비</p>
+          <p class="formula-card__why">마하 3.2에서 한 기의 정미 추력은 공기 유량 56.9 kg/s, 연료 1.97 kg/s, 식 4-2의 배기속도로 계산한다. 여기서 TSFC를 뽑아 ‘시간당 연료’와 ‘km당 연료’를 구분해 본다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">연료–공기비</span><span class="eq-body">f = ṁ<sub>f</sub> / ṁ<sub>a</sub> = 1.97 / 56.9 = <strong>0.0346</strong></span></div>
+            <div class="eq-line"><span class="eq-label">정미 추력</span><span class="eq-body">F<sub>n</sub> = ṁ<sub>a</sub>[(1 + f)V<sub>e</sub> − V<sub>0</sub>] = 56.9 × (1.0346 × 1,617 − 957) = <strong>40.7 kN</strong> (9,160 lbf)</span></div>
+            <div class="eq-line"><span class="eq-label">TSFC</span><span class="eq-body">ṁ<sub>f</sub> / F<sub>n</sub> = 1.97 / 40,750 = 4.83×10<sup>−5</sup> kg/(N·s) → ×35,304 = <strong>1.71 lb/(lbf·h)</strong> (48.4 g/(kN·s))</span></div>
+            <div class="eq-line"><span class="eq-label">km당 연료</span><span class="eq-body">두 기 14,193 kg/h ÷ 3,445 km/h = <strong>4.12 kg/km</strong> (공개 연료유량 21,000 lb/h/기로는 5.53 kg/km)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">F<sub>n</sub></td><td><span class="sym-term">정미 추력</span> <span class="sym-origin">(net thrust)</span><br><span class="sym-desc">배기 모멘텀에서 유입 공기 모멘텀을 뺀 힘</span></td><td class="sym-unit-cell">N (kN)</td></tr>
+            <tr><td class="sym-cell">ṁ<sub>a</sub>, ṁ<sub>f</sub></td><td><span class="sym-term">공기 질량유량, 연료 질량유량</span> <span class="sym-origin">(air / fuel mass flow)</span><br><span class="sym-desc">56.9 kg/s, 1.97 kg/s (한 기, 1D 모델)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">f</td><td><span class="sym-term">연료–공기비</span> <span class="sym-origin">(fuel-air ratio)</span><br><span class="sym-desc">0.0346</span></td><td class="sym-unit-cell">—</td></tr>
+            <tr><td class="sym-cell">V<sub>0</sub></td><td><span class="sym-term">비행 속도</span> <span class="sym-origin">(flight velocity)</span><br><span class="sym-desc">25.9 km 마하 3.2에서 957 m/s</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell">TSFC</td><td><span class="sym-term">추력비연료소비율</span> <span class="sym-origin">(thrust-specific fuel consumption)</span><br><span class="sym-desc">추력 1 lbf를 1시간 내는 데 쓰는 연료의 lb</span></td><td class="sym-unit-cell">lb/(lbf·h)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 모델 TSFC 1.71은 공개값 1.9 lb/(lbf·h)와 같은 범위다. 모델의 연료 유량 7,096 kg/h/기는 공개값 21,000 lb/h(9,525 kg/h)보다 25 % 낮다 — 모델이 냉각·보조계통 연료와 설치 손실을 넣지 않은 이상 사이클이기 때문이다(5장에서 자세히). 그래도 <strong>추력 1 lbf당으로는 여객기(0.5~0.6)의 3배쯤 쓰지만, 3,445 km/h로 4배 가까이 빠르니 km당으로는 5.53 kg/km로 대형 여객기 전체 소비와 같은 수준</strong>이라는 감각이 중요하다.</p>
+        </section>
+
+        <h2 id="sec6">6. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. 추력 분배 3요소 합계·비율 검산(34,000 lbf급 기준 환산)</strong>
+          마하 3.2에서 흡입구 54 %, 엔진 코어 17.6 %, 이젝터 노즐 28.4 %다. (1) 세 몫의 합이 100 %가 되는지 확인하라. (2) 기준 추력을 기당 34,000 lbf로 두면 세 몫은 각각 몇 lbf인가? (3) 흡입구 몫은 엔진 몫의 몇 배인가? (4) 두 엔진 합계(68,000 lbf) 기준으로 바꾸면? (5) 마하 2.2(13/73/14 %)와 비교해 가장 크게 줄어든 몫은?
+        </div>
+        <p><strong>풀이.</strong> (1) 54 + 17.6 + 28.4 = <strong>100.0 %</strong>. (2) 흡입구 34,000 × 0.54 = <strong>18,360 lbf</strong>(약 81.7 kN); 엔진 34,000 × 0.176 = <strong>5,984 lbf</strong>(약 26.6 kN); 노즐 34,000 × 0.284 = <strong>9,656 lbf</strong>(약 42.9 kN). 합 = 18,360 + 5,984 + 9,656 = <strong>34,000 lbf</strong>. (3) 54 / 17.6 = <strong>3.07배</strong> — 흡입구가 엔진의 3배 넘게 낸다. (4) 두 배 = 흡입구 36,720 · 엔진 11,968 · 노즐 19,312 lbf(합 68,000 lbf). 다만 34,000 lbf는 <strong>정지 해면 최대 애프터버너 추력(비설치)</strong>이고, 마하 3.2 순항에서 한 기의 정미 추력은 1D 모델로 약 9,160 lbf(40.7 kN)다 — 34,000 lbf는 ‘분배의 비율’을 기계에 옮겨 보는 기준일 뿐이다. (5) 엔진 몫이 73 → 17.6 %로 <strong>−55.4 %포인트</strong> 줄었고, 흡입구가 13 → 54 %로 <strong>+41 %포인트</strong> 늘었다(노즐 14 → 28.4 %).</p>
+        <div class="callout">
+          <strong>예제 2. 이젝터 노즐 팽창비와 이상 배기속도 계산</strong>
+          애프터버너 출구 전온도 2,000 K, 혼합 비열 1.121 kJ/(kg·K), γ 1.4, 노즐 효율 0.90. 마하 3.2(25.9 km)에서 노즐 압력비 p<sub>t7</sub>/p<sub>a</sub>는 38.6이다. (1) 이상 팽창 출구 마하수와 면적비 A<sub>e</sub>/A*를 구하라. (2) 이상 배기속도와 실제 배기속도를 구하라. (3) 공기 유량 56.9 kg/s, 연료–공기비 0.0346, 비행 속도 957 m/s일 때 정미 추력은? (4) 배기 속도가 비행 속도보다 얼마나 빠른가(정미 비추력)?
+        </div>
+        <p><strong>풀이.</strong> (1) 38.6<sup>0.2857</sup> = 2.84 → M<sub>e</sub> = √{5 × 1.84} = <strong>3.03</strong>; A<sub>e</sub>/A* = (1/3.03) × [0.8333 × 2.84]³ = 0.330 × 13.26 = <strong>4.38</strong>. (2) 이상 V<sub>e</sub> = √(2 × 1,121 × 2,000 × (1 − 1/2.84)) = √(4.484×10<sup>6</sup> × 0.6479) = <strong>1,705 m/s</strong>; 실제 = 1,705 × √0.90 = <strong>1,617 m/s</strong>. (3) F<sub>n</sub> = 56.9 × (1.0346 × 1,617 − 957) = 56.9 × 715.9 = <strong>40,735 N ≈ 40.7 kN</strong>(9,160 lbf). (4) 1.0346 × 1,617 − 957 = <strong>716 m/s</strong>의 정미 비추력(kg 공기 1 kg/s당 716 N). 이 716 N/(kg/s)에 56.9 kg/s를 곱한 것이 40.7 kN이다.</p>
+
+        <h2 id="sec7">7. 정리 — 그리고 5장으로</h2>
+        <p>4장의 답을 한 줄로 줄이면 이렇다. <strong>마하 3.2의 추력은 흡입구(54 %)와 이젝터 노즐(28.4 %)이 대부분 만들고, J58 엔진은 17.6 %로 가스발생기 역할을 한다. 애프터버너는 순항 내내 켜 두는 ‘주 연소기’이고, 6개 튜브에서 온 차가운 블리드 공기가 라이너와 노즐 벽을 식히며 함께 탄다. 저속에서 3차 공기를 들이는 블로인 도어는 램 압력이 닫고, 후미 플랩이 열려 큰 출구를 만든다 — 그 안에서 냉각 공기막이 ‘공기로 만든 발산 노즐’이 된다.</strong></p>
+        <p>이제 남은 것은 이 모든 것을 한 줄의 파이썬 코드로 다시 계산해 보는 일이다. 5장에서 스크립트 <code>sr71_j58_cycle_1d.py</code>를 만들고, 마하 0에서 3.2까지 정체온도·회복률·스파이크 위치·블리드 분기율·실효 압력비·정정 회전수·정미 추력·TSFC를 한 번에 훑는다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>sr71_j58_cycle_1d.py</code>를 실행해 마하 3.2 줄의 T<sub>0</sub> 678.3 K, 회복률 0.809, π<sub>c</sub> 2.79, F 40.7 kN, TSFC 1.71이 4장의 값과 같은지 확인한다. ② <code>TT7_WET</code>을 1,800·2,000·2,200 K로 바꿔 TSFC와 배기속도가 어떻게 변하는지 본다. ③ 식 4-1의 π에 8.8·20·38.6을 넣어 46.3·57.5·64.8 %가 나오는지 손으로 계산한다. ④ 식 4-3에서 p<sub>t7</sub>/p<sub>a</sub>를 3.1과 38.6으로 넣어 면적비 1.10과 4.38을 확인한다. ⑤ 그림 4-2에서 블로인 도어가 닫히는 속도(M 1.5)와 후미 플랩이 완전히 열리는 속도(M 2.4)를 본문에서 찾아 말로 설명해 본다.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.enginehistory.org/Convention/2013/SR-71Propul/SR-71Propul.shtml" rel="noopener">Peter Law — SR-71 Propulsion System (AEHS 2013, 발표 슬라이드 330 ‘Thrust Production’)</a> · <a href="https://www.enginehistory.org/GasTurbines/P&amp;W/me-2013-dec3.pdf" rel="noopener">Lee Langston, <em>Mechanical Engineering</em> 2013 — Powering Out of Trouble</a> · <a href="https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird" rel="noopener">Wikipedia — Lockheed SR-71 Blackbird (propulsion, ejector nozzle)</a> · <a href="https://en.wikipedia.org/wiki/Pratt_%26_Whitney_J58" rel="noopener">Wikipedia — Pratt &amp; Whitney J58</a> · <a href="https://doi.org/10.4271/740832" rel="noopener">P. W. Herrick, SAE 740832 (1974) — J58/YF-12 Ejector Nozzle Performance</a> · <a href="https://aerospacenotes.com/propulsion-1/ejector-nozzle/" rel="noopener">Aerospace Notes — Blow-In Door Ejector Nozzle (BIDE)</a> · <a href="https://ntrs.nasa.gov/api/citations/20090007797/downloads/20090007797.pdf" rel="noopener">NASA NTRS 20090007797 — Design and Development of the Blackbird</a> · <a href="p22-ch03.html">22편 3장. JP-7 연료 · TEB 녹색 불꽃 · 고온 냉각과 소재</a> · <a href="p22-ch05.html">22편 5장. Python 1D 사이클 · 스파이크 계산 실전</a> · <a href="p20-ch04.html">20편 4장. 초음속 노즐 설계 — 팽창비·특성선·이젝터</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p22-ch03.html">
+          <span class="k">이전 글</span>
+          <span class="t">22편 3장. JP-7 연료 · TEB 녹색 불꽃 · 고온 냉각과 소재</span>
+        </a>
+        <a class="next" href="p22-ch05.html">
+          <span class="k">다음 글</span>
+          <span class="t">22편 5장. Python 1D 사이클 · 스파이크 계산 실전 (총정리)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224i"></script>
+</body>
+</html>
