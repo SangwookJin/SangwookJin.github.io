@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>24편 1장. 가스터빈 주연소기 — 캔 · 캔-애뉼러 · 애뉼러와 저공해 연소(RQL · LPP) — 바람과 불의 공학</title>
+<meta name="description" content="24편 1장 — 가스터빈 주연소기: 캔(Can)·캔-애뉼러·애뉼러(Annular) 3대 구조와 역사(J79 17캔·JT8D 9캔→JT9D·CFM56 환형), 부피 비교(캔 10기 53.0 L vs 애뉼러 14.3 L), 일차/2차/희석/냉각 공기 분배 30/25/27/18 %와 φ 1.39→0.76→0.51→0.42, RQL(농후 φ 1.2~1.6→퀵 퀀치 41.6 %→묽은 φ 0.6) vs LPP(φ 0.45~0.50, 1,753~1,866 K), 열 NOx 지수(2,300 K 103배)와 CO 상충 곡선, 손계산 2문항. 도해 2·실사 4·표 2·수식 카드 3.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p24-ch01.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="24편 1장. 가스터빈 주연소기 — 캔 · 캔-애뉼러 · 애뉼러와 저공해 연소(RQL · LPP)">
+<meta property="og:description" content="캔·캔-애뉼러·애뉼러 3대 구조, 공기 분배 30/25/27/18 %와 φ 1.39→0.76→0.51→0.42, RQL vs LPP, NOx/CO 상충 곡선, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p24-ch01.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p24-ch01-fig1-three-architectures.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "24편 1장. 가스터빈 주연소기 — 캔 · 캔-애뉼러 · 애뉼러와 저공해 연소(RQL · LPP)",
+  "description": "캔·캔-애뉼러·애뉼러 3대 구조, 공기 분배 30/25/27/18 %와 φ 1.39→0.76→0.51→0.42, RQL vs LPP, NOx/CO 상충 곡선, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p24-ch01.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p24-ch01.html",
+  "image": "https://sangwookjin.github.io/assets/img/p24-ch01-fig1-three-architectures.png",
+  "articleSection": "24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p24-outline">24편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p24-outline">24편 · 연소기 총람</a>
+        </nav>
+        <p class="eyebrow">24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지 · 1장</p>
+        <span class="chip">24편 · 1장</span>
+        <h1>가스터빈 주연소기 — 캔 · 캔-애뉼러 · 애뉼러와 <span style="white-space:nowrap">저공해 연소</span>(RQL · LPP)</h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 26분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">압축기를 나온 <strong>700 K 공기 25 kg/s</strong>를 <strong>1,700 K</strong>로 올리는 방이 주연소기다. 공기를 한꺼번에 다 넣으면 전체 당량비가 <strong>φ 0.42</strong>로 너무 묽어 불이 붙지 않는다. 그래서 공기를 <strong>주연소실 30 % · 2차 25 % · 희석 27 % · 냉각 18 %</strong>로 나눠 넣는다. 이 장은 그 방을 <strong>캔 · 캔-애뉼러 · 애뉼러</strong> 세 모양으로 나누고, 공기가 들어오는 순서대로 <strong>φ가 1.39 → 0.76 → 0.51 → 0.42</strong>로 묽어지는 과정을 따라간 뒤, <strong>RQL · LPP</strong>가 NOx와 CO 사이의 줄다리기를 어떻게 푸는지 본다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 주연소기가 사는 자리 — 700 K를 1,700 K로, 1.9초에 한 번</h2>
+        <p>터보팬의 코어는 압축기에서 끝나는 것이 아니다. 압축기 출구 공기는 아직 <strong>700 K·2.4 MPa</strong>이고, 터빈은 그대로는 견디지 못할 만큼 뜨거워야 일을 낸다. 그 사이에서 공기를 데우는 것이 <strong>주연소기(main combustor)</strong>다. 120 kN급 터보팬 코어의 30 MW 예시에서, 25 kg/s의 공기가 14.3리터 방을 지나는 시간은 <strong>2.70 ms</strong>. 1초에 370번, 공기가 방을 갈아치운다.</p>
+        <p>이 방이 풀어야 할 문제는 다섯이다. ① 불을 붙이고 붙잡기(스월러·재순환 영역 — 2장), ② 섞기(희석 공기와 패턴 팩터 — 2장), ③ 빠르게 태우기(체류 2.70 ms), ④ 벽 지키기(라이너 냉각 — 2장), ⑤ 압력을 덜 잃기(전체 4 %). 이 다섯은 서로 당긴다. 설계 계산을 깊이 다룬 <a href="p17-ch08.html">11편 8장</a>이 그 줄다리기를 숫자로 보여 준다. 여기서는 <strong>모양(구조)</strong>과 <strong>공기의 순서</strong>, 그리고 <strong>공해 물질</strong>에 초점을 맞춘다.</p>
+        <p>배기로 나오는 것은 CO<sub>2</sub>와 H<sub>2</sub>O만이 아니다. 국부가 뜨거우면 <strong>열 NOx(NO, NO<sub>2</sub>)</strong>가 생기고, 국부가 차가우면 또는 시간이 모자라면 <strong>CO와 미연 탄화수소</strong>가 남는다. 공해 규제는 1970년대 이후 항공기 엔진(NOx — ICAO CAEP 기준)과 지상 발전용 가스터빈 모두에서 단계적으로 조여 왔고, 그 답이 이 장 뒤반부의 <strong>RQL</strong>과 <strong>LPP</strong>다.</p>
+
+        <h2 id="sec2">2. 세 가지 구조 — 캔 · 캔-애뉼러 · 애뉼러</h2>
+        <p>초기 제트 엔진(Whittle W.2B, Jumo 004)의 연소실은 원통형 <strong>캔(can)</strong> 여러 개를 축 둘레에 따로따로 달아 놓은 모양이었다. 1950~60년대의 유명한 J79는 <strong>17개의 캔</strong>을, JT8D는 <strong>9개의 캔</strong>을 가졌다. 캔마다 자기 디퓨저·연료 노즐·라이너·점화 플러그가 따로 있어, 한 기를 뽑아 정비하거나 시험대에서 따로 시험하기가 쉽다. 대신 캔 수만큼 케이싱·배관·센서가 늘고, 캔 사이의 공간이 낭비되며, 표면적이 커서 <strong>냉각 공기가 더 든다</strong>.</p>
+        <p>절충이 <strong>캔-애뉼러(can-annular)</strong>다. 캔 여러 기를 하나의 환형 케이싱 둘레에 둘러 끼워, 캔의 정비성과 애뉼러의 짧은 길이를 함께 얻는다. 캔끼리는 작은 <strong>연결관(interconnector)</strong>으로 이어 점화가 옆 캔으로 번지게 한다. 대신 구조가 복잡하고, 캔 수만큼 노즐·센서·씰이 늘어난다.</p>
+        <p>현대 고바이패스 터보팬의 표준은 <strong>애뉼러(annular)</strong> — 축 둘레를 한 바퀴 감는 단일 고리 라이너다. 평균지름 0.46 m·높이 0.055 m·길이 0.18 m면 부피가 <strong>14.3 L</strong>뿐이다. 같은 유량을 캔 10기(지름 0.15 m × 길이 0.30 m = 53.0 L)로 감당하면 부피가 <strong>3.7배</strong>가 된다. 표면적/부피비가 가장 작아 냉각 공기가 적게 들고, 출구 온도가 고르며, 짧고 가볍다. 대신 라이너 하나가 큰 단일 부품이라 개발·시험이 어렵고, 손상 시 통째로 정비해야 한다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch01-photo1-jt8d-can.jpg" width="1300" height="1663" loading="lazy" decoding="async" alt="하얀 배경 위에 세워진 원통형 연소기 캔의 사진. 아래쪽에 둥근 바닥이 있고, 위로 갈수록 벌어지는 회색 금속 관이며 군데군데 작은 구멍과 볼트 구멍이 나 있다.">
+          <figcaption>그림 1-1. <strong>JT8D 터보팬의 캔형 연소기 라이너</strong>(NASA 루이스 연구소 자료, 1977년 촬영). 원통형 캔 하나가 자기 디퓨저·노즐·라건을 가진 독립된 방이다. JT8D는 이런 캔을 9개 나란히 둘러 달았다.<span class="credit">사진: Martin Brown / NASA Lewis, <a href="https://commons.wikimedia.org/wiki/File:JT-8D_COMBUSTOR_-_NARA_-_17468221.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch01-photo2-jt9d-annular.jpg" width="1300" height="889" loading="lazy" decoding="async" alt="박물관에 전시된 프랫 앤 휘트니 JT9D 터보팬의 절개 모델 사진. 왼쪽의 압축기에서 나온 공기가 고리 모양의 연소실로 들어가고, 연소실 안쪽에 빨간색 화살표가 흐름 방향을 표시하며, 오른쪽에 터빈이 보인다.">
+          <figcaption>그림 1-2. <strong>P&amp;W JT9D 터보팬의 환형(annular) 연소실</strong> 절개 모델(뮌헨 도이체 박물관). 공기는 왼쪽→오른쪽. 고리 모양 라이너 하나에 연료 노즐 여러 개가 같은 고리를 공유한다.<span class="credit">사진: Olivier Cleynen, <a href="https://commons.wikimedia.org/wiki/File:Cannular_combustor_on_a_Pratt_%26_Whitney_JT9D_turbofan.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p24-ch01-fig1-three-architectures.png" width="1600" height="960" loading="lazy" decoding="async" alt="가스터빈 주연소기 세 구조를 나란히 비교한 도해. 왼쪽 캔은 원통형 라이너 세 개를 따로 그렸고, 가운데 캔-애뉼러는 환형 케이싱 둘레에 짧은 캔들을 둘렀고, 오른쪽 애뉼러는 축 둘레를 한 바퀴 감는 고리 라이너 하나에 스월러 여러 개와 희석 구멍을 그렸다. 각 구조의 장단점과 대표 엔진이 적혀 있다.">
+          <figcaption>그림 1-3. 주연소기 3대 구조(공기 왼쪽 → 오른쪽). 캔은 독립 방, 캔-애뉼러는 환형 케이싱 둘레의 캔, 애뉼러는 단일 고리다. 아래 장단점과 대표 엔진은 표 1-1과 같다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 주연소기 3대 구조 비교</caption>
+            <thead><tr><th>구조</th><th>장점</th><th>단점</th><th>대표 엔진</th><th>부피 예</th></tr></thead>
+            <tbody>
+              <tr><th>캔<br>Can</th><td>정비·교체가 쉽다(한 기씩 뽑아낸다) · 시험·개량이 작은 단위로 가능 · 캔마다 연료를 따로 조절</td><td>무겁고 길다 · 표면적이 커 냉각 공기가 더 든다 · 출구 온도 분포가 고르지 않다</td><td>J79(17캔) · JT8D(9캔) · 초기 제트(Whittle·Jumo 004)</td><td>10캔(지름 0.15 m × 길이 0.30 m) 53.0 L</td></tr>
+              <tr><th>캔-애뉼러<br>Can-Annular</th><td>캔의 정비성 + 애뉼러의 짧은 길이 · 연결관으로 점화 전파</td><td>구조 복잡 · 무게·비용이 중간 · 연결관·씰 관리 · 노즐·센서가 캔 수만큼 는다</td><td>JT3D · JT4 · 초기 대형 터보팬</td><td>—</td></tr>
+              <tr><th>애뉼러<br>Annular</th><td>짧고 가볍다 · 표면적/부피비 최소 → 냉각 공기 절약 · 출구 온도가 고르다 · 현대 고바이패스 표준</td><td>큰 단일 부품 → 개발·시험이 어렵다 · 손상 시 통째로 정비 · 점화·화염 전파 설계가 까다롭다</td><td>JT9D · CFM56 · GE90 · F100·F110</td><td>14.3 L(평균지름 0.46 m·높이 0.055 m·길이 0.18 m)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 1-1. 애뉼러 14.3 L 기준으로 캔 10기는 53.0 L(3.7배)다. 값은 <code>combustor_overview.py</code>(<code>ch01/V_can10_total</code>)로 계산했다.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 일차 · 중간 · 희석 공기 분배 — 당량비를 어디서 묽히나</h2>
+        <p>애뉼러 연소기의 전체 당량비는 <strong>φ 0.42</strong>다. 화학양론(φ = 1)의 절반도 안 된다. 이 묽은 공기에 연료를 바로 뿌리면 불이 붙지 않는다. 그래서 공기는 한꺼번에 들어오지 않는다.</p>
+        <p><strong>① 주연소실(primary zone)</strong>: 전체 공기의 <strong>30 %</strong>만 들어간다. 여기에 연료 전부가 들어가므로 국부 당량비는 φ = 0.42 / 0.30 = <strong>1.39</strong> — 농후하다. 스월러가 만든 재순환 영역 안에서 불꽃이 산다.<br>
+        <strong>② 2차(중간) 공기(intermediate zone)</strong>: <strong>25 %</strong>가 더해져 누적 공기 몫이 55 %가 되고, φ는 <strong>0.76</strong>으로 떨어진다. 이 구역에서 남은 CO와 탄화수소가 주로 산화된다.<br>
+        <strong>③ 희석 공기(dilution zone)</strong>: <strong>27 %</strong>를 더해 누적 82 %, φ <strong>0.51</strong>. 온도를 1,700 K로 맞추고 출구 온도 분포를 고르게 한다.<br>
+        <strong>④ 냉각 공기(cooling air)</strong>: 나머지 <strong>18 %</strong>는 라이너 벽을 따라 흐르며 벽을 지킨다(2장). 전체로 합치면 φ <strong>0.42</strong>.</p>
+        <p>이 분배는 ‘농후하게 점화 → 묽게 마무리’라는 한 줄기 원리다. 뒤에 나오는 RQL도 이 원리를 노골적으로 이용한 것이다.</p>
+
+        <section class="formula-card" id="eq-1-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-1</span><h3 class="formula-card__title">당량비 φ와 누적 공기 몫 — 같은 연료가 어디서 얼마나 묽어지나</h3></div>
+          <p class="formula-card__where">정의 · 공기 분배 · 국부 당량비</p>
+          <p class="formula-card__why">당량비 φ는 실제 연료–공기비를 화학양론비로 나눈 값이다. φ = 1이면 정확히 타는 비율, 1보다 크면 농후(산소 부족), 작으면 희박(연료 부족)이다. 공기를 순서대로 넣으면 누적 공기 몫 f가 늘고, 국부 φ = φ<sub>overall</sub> / f 로 떨어진다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">φ = (<i>ṁ</i><sub>f</sub> / <i>ṁ</i><sub>a</sub>) / (<i>F</i>/<i>A</i>)<sub>st</sub></span></div>
+            <div class="eq-line"><span class="eq-label">화학양론비 (Jet A)</span><span class="eq-body">(<i>F</i>/<i>A</i>)<sub>st</sub> = 0.0680 → 0.708 / 25 = 0.02832 → φ = <strong>0.416</strong></span></div>
+            <div class="eq-line"><span class="eq-label">누적 공기 몫</span><span class="eq-body"><i>f</i> = Σ(공기 몫) · 국부 φ = φ<sub>overall</sub> / <i>f</i></span></div>
+            <div class="eq-line"><span class="eq-label">주연소실 (30 %)</span><span class="eq-body">φ = 0.416 / 0.30 = <strong>1.39</strong> · 7.5 kg/s</span></div>
+            <div class="eq-line"><span class="eq-label">2차 +25 % (누적 55 %)</span><span class="eq-body">φ = 0.416 / 0.55 = <strong>0.76</strong> · 6.25 kg/s</span></div>
+            <div class="eq-line"><span class="eq-label">희석 +27 % (누적 82 %)</span><span class="eq-body">φ = 0.416 / 0.82 = <strong>0.51</strong> · 6.75 kg/s</span></div>
+            <div class="eq-line"><span class="eq-label">냉각 +18 % (누적 100 %)</span><span class="eq-body">φ = 0.416 / 1.00 = <strong>0.42</strong> · 4.5 kg/s</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">φ</td><td><span class="sym-term">당량비</span> <span class="sym-origin">(equivalence ratio)</span><br><span class="sym-desc">1=화학양론 · &gt;1 농후 · &lt;1 희박</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">(<i>F</i>/<i>A</i>)<sub>st</sub></td><td><span class="sym-term">화학양론 연료–공기비</span> <span class="sym-origin">(stoichiometric fuel–air ratio)</span><br><span class="sym-desc">Jet A-1 0.0680 (공기:연료 ≈ 14.7:1)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>f</sub>, <i>ṁ</i><sub>a</sub></td><td><span class="sym-term">연료 유량, 공기 유량</span> <span class="sym-origin">(fuel / air mass flow rate)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>f</i></td><td><span class="sym-term">누적 공기 몫</span> <span class="sym-origin">(cumulative air fraction)</span><br><span class="sym-desc">주연소실·2차·희석·냉각 공기를 차례로 더한 값</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">φ<sub>overall</sub></td><td><span class="sym-term">전체 당량비</span> <span class="sym-origin">(overall equivalence ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> ‘2차(중간) 공기’는 문헌에 따라 <em>intermediate</em> 또는 <em>secondary</em>로 부른다. 2000년대 이후의 저공해 연소기는 이 30/25/27/18 분배를 그대로 쓰지 않고, 앞단을 두 겹(Twin Annular)으로 나누어 저출력에서는 한 겹만 태우는 <strong>스테이징(staging)</strong>을 쓴다. 원리는 같다 — 국부를 농후하게 점화하고 빨리 묽힌다.</p>
+        </section>
+
+        <h2 id="sec4">4. 저공해 연소 — thermal NOx와 CO는 서로 반대 방향으로 움직인다</h2>
+        <p>연소실에서 나오는 대표 공해 물질은 <strong>NOx</strong>와 <strong>CO</strong>다. 둘은 온도에 대해 정반대로 움직인다.</p>
+        <p><strong>열 NOx(thermal NOx)</strong>는 공기 중의 N<sub>2</sub>와 O<sub>2</sub>가 높은 온도에서 반응해 생기는 NO다(젤도비치 기구: N<sub>2</sub> + O → NO + N, N + O<sub>2</sub> → NO + O, N + OH → NO + H). 반응 속도가 온도에 <strong>지수적으로</strong> 민감해서, 1,800 K에서 2,300 K로 오르면 상대지수가 <strong>103배</strong>가 된다(식 1-3, <code>ch01_curve</code>). 1,850 K 부근이 ‘열 NOx 문턱’으로 흔히 이야기된다.</p>
+        <p><strong>CO</strong>는 반대로 <strong>온도가 낮거나 머무는 시간이 짧으면</strong> 끝까지 타지 못해 남는다. 1,700 K에서 CO 상대지수는 0.29, 1,900 K에서는 0.006으로 50배 줄어든다. 즉 <strong>뜨거우면 NOx, 차가우면 CO</strong>다. 그래서 ‘온도를 균일하게, 1,800 K 안팎으로, 충분히 머물게’가 저공해 연소의 목표가 된다. 그러나 균일한 1,800 K는 1,700 K 가스로는 안정이 약하고, 안정을 위해 농후한 곳을 만들면 그곳이 뜨거워져 NOx가 튄다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p24-ch01-fig2-air-split-nox.png" width="1600" height="651" loading="lazy" decoding="async" alt="두 칸 그래프. 왼쪽은 애뉼러 연소기의 누적 공기 몫에 따른 국부 당량비가 1.39에서 0.76, 0.51, 0.42로 떨어지는 곡선이고 주연소실 30퍼센트, 2차 25퍼센트, 희석 27퍼센트, 냉각 18퍼센트 구역이 색으로 나뉘어 있다. 오른쪽은 온도에 따라 열 NOx 지수(로그)가 지수적으로 오르고 잔류 CO는 1,700켈빈에서 급격히 떨어지는 상충 곡선이며, 1,750~1,850켈빈 LPP 목표 구간이 강조되어 있다.">
+          <figcaption>그림 1-4. (a) 공기 분배와 국부 당량비 — 주연소실만 φ 1.39로 화학양론 위에 있고, 2차·희석 공기를 만나며 0.76 → 0.51 → 0.42로 묽어진다. (b) 열 NOx 지수(실선, 로그)와 잔류 CO 지수(점선) — 온도가 높으면 NOx, 낮으면 CO. 곡선은 <code>combustor_overview.py</code>의 상대지수(어림)이며 조건은 본문에 적었다.</figcaption>
+        </figure>
+
+        <h3>RQL — Rich-burn, Quick-quench, Lean-burn</h3>
+        <p><strong>RQL</strong>은 이름 그대로 <strong>농후 연소 → 급랭 → 묽은 연소</strong>다. 첫 구역(농후단)은 연료 전부를 공기의 <strong>26~35 %</strong>에만 태워 φ 1.2~1.6으로 만든다. 산소가 거의 없으니 온도가 높아도 NOx가 잘 생기지 않는다. 이어서 <strong>퀵 퀀치(quick-quench)</strong> 구역에서 남은 공기를 <strong>한꺼번에</strong> 쏟아 넣어 φ 0.6 안팎의 묽은 상태로 <strong>빠르게</strong> 넘긴다. 여기서 ‘빠르게’가 핵심이다. 천천히 섞으면 중간에 φ≈1인 뜨거운 덩어리(화학양론 hotspot)가 생겨 그곳에서 NOx가 튄다. φ 1.5에서 φ 0.6으로 가려면 전체 공기의 <strong>41.6 %</strong>를 퀵 퀀치 구역에서 더 넣어야 한다(식 1-2). 마지막 묽은 구역에서 남은 CO를 태운다.</p>
+
+        <section class="formula-card" id="eq-1-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-2</span><h3 class="formula-card__title">RQL 공기 배분 — 농후단과 퀵 퀀치에 공기를 얼마나 주나</h3></div>
+          <p class="formula-card__where">Rich-burn · Quick-quench · Lean-burn</p>
+          <p class="formula-card__why">연료 전부가 농후단으로 들어가므로, 농후단의 당량비는 전체 당량비를 ‘농후단에 넣는 공기 몫’으로 나눈 값이 된다. φ<sub>rich</sub> = 1.5로 두면 공기의 28 %가 농후단으로 가고, φ 0.6의 묽은 연소로 넘기려면 누적 69 %까지 공기를 더 넣어야 한다. 그 차이가 퀵 퀀치 공기다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">농후단 공기 몫</span><span class="eq-body"><i>f</i><sub>rich</sub> = φ<sub>overall</sub> / φ<sub>rich</sub></span></div>
+            <div class="eq-line"><span class="eq-label">φ<sub>rich</sub> 1.2 · 1.4 · 1.6</span><span class="eq-body"><i>f</i><sub>rich</sub> = 34.7 % · 29.7 % · <strong>26.0 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">묽은 연소 φ 0.6</span><span class="eq-body"><i>f</i><sub>lean</sub> = 0.416 / 0.60 = <strong>69.4 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">퀵 퀀치 공기 (φ 1.5 기준)</span><span class="eq-body">69.4 % − 27.8 % = <strong>41.6 %</strong>를 급격히 투입</span></div>
+            <div class="eq-line"><span class="eq-label">나머지</span><span class="eq-body">묽은 연소·냉각에 30.6 %</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>f</i><sub>rich</sub></td><td><span class="sym-term">농후단 공기 몫</span> <span class="sym-origin">(rich-zone air fraction)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">φ<sub>rich</sub></td><td><span class="sym-term">농후단 당량비</span> <span class="sym-origin">(rich-zone equivalence ratio)</span><br><span class="sym-desc">1.2~1.6에서 운전</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>f</i><sub>lean</sub></td><td><span class="sym-term">묽은 연소 시작 공기 몫</span> <span class="sym-origin">(lean-burn air fraction)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">φ<sub>overall</sub></td><td><span class="sym-term">전체 당량비</span> <span class="sym-origin">(overall equivalence ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 퀵 퀀치의 성패는 ‘얼마나 빨리’에 달려 있다. 문헌의 RQL 연구는 급랭 구역의 혼합 시간을 <strong>체류시간의 수분의 1</strong>로 줄여 화학양론 hotspot의 체류를 없애는 데 집중한다. 퀵 퀀치 공기가 42 %나 되니, 그 구멍의 면적·배치·차압이 곧 NOx 성적을 정한다.</p>
+        </section>
+
+        <h3>LPP — Lean Premixed Prevaporized</h3>
+        <p><strong>LPP</strong>는 반대로 간다. 연료를 미리 <strong>증발(prevaporize)</strong>시키고 공기와 <strong>균일하게 섞어(premix)</strong>, <strong>묽게(lean)</strong> 태운다. φ 0.45~0.50이면 해리 무시 단열 어림으로 연소 구역 온도가 <strong>1,753~1,866 K</strong> — 열 NOx 문턱 아래다. 대신 두 가지 숙제가 있다. ① 예열된 700 K·2.4 MPa 공기 안에서 Jet A 증기가 <strong>자발점화(autoignition)</strong>하거나 화염이 <strong>역화(flashback)</strong>할 수 있어, 예혼합관의 체류 시간을 자발점화 지연보다 짧게 지켜야 한다. ② 온도를 낮게 잡으면 CO 산화가 느려지므로, 체류시간과 후단 연소로 CO를 태워야 한다. 그래서 실무에서는 LPP의 아이디어를 <strong>부분 예혼합(partially premixed)</strong>이나 <strong>Lean-Lean 스테이징</strong>으로 타협한 설계(예: TAPS 계열)가 항공 엔진에 쓰인다. LPP는 천연가스 지상 터빈에서 먼저 성숙했다.</p>
+
+        <section class="formula-card" id="eq-1-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 1-3</span><h3 class="formula-card__title">열 NOx 지수와 CO 상대지수 — 온도가 지배하는 상충</h3></div>
+          <p class="formula-card__where">젤도비치(열 NOx) 어림 · CO 산화 어림 · 해리 무시 단열 온도</p>
+          <p class="formula-card__why">열 NOx는 온도에 지수적으로 늘고, CO는 온도가 낮으면 체류시간 안에 다 타지 못해 남는다. 같은 체류시간(2.69 ms)에서 두 지수를 견주면 RQL·LPP의 운전 온도를 고르는 기준이 된다. 지수식 계수는 문헌의 차수를 줄인 ‘상대 비교용’ 어림이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">단열 어림 (해리 무시)</span><span class="eq-body"><i>T</i><sub>pz</sub> = <i>T</i><sub>3</sub> + η<sub>b</sub> · φ · (<i>F</i>/<i>A</i>)<sub>st</sub> · LHV / [(1 + φ(<i>F</i>/<i>A</i>)<sub>st</sub>) · <i>c</i><sub>p</sub>]</span></div>
+            <div class="eq-line"><span class="eq-label">열 NOx 지수</span><span class="eq-body"><i>I</i><sub>NOx</sub> = exp[−38,370 × (1/<i>T</i> − 1/1,800)]</span></div>
+            <div class="eq-line"><span class="eq-label">CO 지수</span><span class="eq-body"><i>I</i><sub>CO</sub> = exp(−τ / τ<sub>CO</sub>) · τ<sub>CO</sub> = 0.5 ms · exp[20,000 × (1/<i>T</i> − 1/1,900)]</span></div>
+            <div class="eq-line"><span class="eq-label">LPP 온도 (η 0.99)</span><span class="eq-body">φ 0.45 → <strong>1,753 K</strong> · 0.48 → <strong>1,821 K</strong> · 0.50 → <strong>1,866 K</strong> · 0.55 → <strong>1,979 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">열 NOx 지수 (1,800 K = 1)</span><span class="eq-body">1,850 K 1.78 · 1,900 K 3.07 · 2,000 K 8.43 · <strong>2,300 K 103</strong></span></div>
+            <div class="eq-line"><span class="eq-label">CO 지수 (1,500 K = 1)</span><span class="eq-body">1,700 K <strong>0.291</strong> · 1,800 K 0.069 · 1,900 K <strong>0.0064</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>I</i><sub>NOx</sub></td><td><span class="sym-term">열 NOx 상대지수</span> <span class="sym-origin">(relative thermal NOx index)</span><br><span class="sym-desc">1,800 K에서 1. 젤도비치 기구 온도 의존성 어림</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>I</i><sub>CO</sub></td><td><span class="sym-term">잔류 CO 상대지수</span> <span class="sym-origin">(relative CO index)</span><br><span class="sym-desc">1,500 K에서 1. 체류 2.69 ms 기준</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">38,370 K</td><td><span class="sym-term">열 NOx 활성화 온도</span> <span class="sym-origin">(activation temperature, E/R)</span><br><span class="sym-desc">젤도비치 반응의 온도 민감도를 나타내는 상수</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">τ, τ<sub>CO</sub></td><td><span class="sym-term">체류시간, CO 산화 시간</span> <span class="sym-origin">(residence time / CO oxidation time)</span></td><td class="sym-unit-cell">ms</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>pz</sub></td><td><span class="sym-term">주연소 구역 온도</span> <span class="sym-origin">(primary-zone temperature)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">η<sub>b</sub>, φ</td><td><span class="sym-term">연소 효율, 당량비</span> <span class="sym-origin">(combustion efficiency / equivalence ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 실제 화학에서는 해리(dissociation) 때문에 화학양론 부근의 온도가 이 어림보다 낮게 머문다(2,300 K 안팎). 그래서 식의 단열 어림은 <strong>φ 0.6 이하의 묽은 구역</strong>에서만 믿고, 뜨거운 국부는 문헌의 실측값(2,200~2,400 K)으로 본다. ‘상대지수’는 절대 농도(ppm)가 아니라 같은 자로 두 운전점을 견주기 위한 값이다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-2. 저공해 연소 세 방식 비교 — 관행 확산 화염 · RQL · LPP</caption>
+            <thead><tr><th>방식</th><th>연소 구역 상태</th><th>대표 온도·φ</th><th>NOx</th><th>CO·안정성</th><th>숙제</th></tr></thead>
+            <tbody>
+              <tr><th>관행 확산 화염<br>(diffusion)</th><td>연료와 공기를 따로 넣어 섞으며 탄다. 국부에 φ≈1 뜨거운 점</td><td>국부 2,300 K 안팎</td><td>높다 (지수 103, 1,800 K의 100배)</td><td>안정이 좋다. CO는 체류로 해결</td><td>NOx 규제 강화로 점차 밀려남</td></tr>
+              <tr><th>RQL</th><td>농후(φ 1.2~1.6) → 급랭(공기 42 %) → 묽은 연소(φ 0.6)</td><td>농후단 산소 부족 · 묽은 단 1,900 K 안팎</td><td>낮다</td><td>CO는 묽은 단에서 태운다. 안정성 중간</td><td>퀵 퀀치 혼합 속도 · 구멍 배치</td></tr>
+              <tr><th>LPP</th><td>연료 증발·예혼합 후 묽게 탄다(φ 0.45~0.55)</td><td>1,753~1,979 K (해리 무시 어림)</td><td>가장 낮다</td><td>낮은 온도에서 CO·희박 꺼짐 위험</td><td>자발점화·역화 · 예혼합관 길이 · CO</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 1-2. 세 방식의 온도·당량비 값은 <code>combustor_overview.py</code>(<code>ch01/LPP</code>, <code>ch01/RQL</code>)에서 나온 어림이다. 1,979 K(φ 0.55)는 문턱을 넘으므로 LPP는 보통 φ 0.5 이하에서 운전한다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch01-photo3-fourburner.jpg" width="1300" height="975" loading="lazy" decoding="async" alt="시험실 안에서 연구원과 정비사가 커다란 원통형 연소기 시험 리그 옆에 서 있다. 왼쪽에는 배관과 계측기, 뒤쪽에는 시험실 벽과 설비가 보인다.">
+          <figcaption>그림 1-5. NASA 루이스 연구소(현 글렌) ‘4-버너 구역’의 <strong>선진 연소기 시험 리그</strong>(1966년). 연소기 개발은 이렇게 한 구역·한 캔 단위의 리그 시험에서 시작한다.<span class="credit">사진: NASA Glenn Research Center, <a href="https://commons.wikimedia.org/wiki/File:Advanced_Combustor_in_the_Four_Burner_Area_(GRC-1966-C-01252).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch01-photo4-lowpoll.jpg" width="1300" height="1039" loading="lazy" decoding="async" alt="저공해 연소기 연구 자료 사진. 왼쪽에는 연료와 공기를 섞어 태우는 긴 연소관 그림과 작은 불꽃 사진들이, 오른쪽에는 항공기와 여러 가지 연소 방식의 삽화가 배치되어 있다.">
+          <figcaption>그림 1-6. NASA 루이스의 <strong>저공해 연소기(low pollutant combustor)</strong> 연구 자료(1977년 촬영). 왼쪽의 관 모양 선행 증발·예혼합부와 불꽃 사진이 LPP 계열 연구의 흔적을 보여 준다.<span class="credit">사진: Donald Huebler / NASA Lewis, <a href="https://commons.wikimedia.org/wiki/File:LOW_POLLUTANT_COMBUSTOR_-_NARA_-_17418742.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. 공기 분배 — 30 / 25 / 27 / 18 %에서 φ는 어떻게 변하나</strong>
+          애뉼러 연소기가 공기 25 kg/s, Jet A-1 0.708 kg/s(화학양론비 0.0680)를 받는다. 공기를 주연소실 30 %, 2차 25 %, 희석 27 %, 냉각 18 % 순서로 넣는다. (1) 전체 당량비 φ<sub>overall</sub>을 구하라. (2) 각 단계가 끝난 뒤의 누적 공기 몫과 국부 φ를 구하라. (3) 주연소실에 들어가는 공기 유량과 그 안의 연료–공기비를 구하라. (4) 주연소실 φ가 1보다 크다는 사실이 왜 필요한지 한 줄로.
+        </div>
+        <p><strong>풀이.</strong> (1) (0.708 / 25) / 0.0680 = 0.02832 / 0.0680 = <strong>0.416</strong>. (2) 주연소실 f = 0.30 → φ = 0.416 / 0.30 = <strong>1.39</strong>; 2차 후 f = 0.55 → <strong>0.757</strong>; 희석 후 f = 0.82 → <strong>0.508</strong>; 냉각 후 f = 1.00 → <strong>0.416</strong>. (3) 0.30 × 25 = <strong>7.5 kg/s</strong>; 연료–공기비 = 0.708 / 7.5 = <strong>0.0944</strong> (화학양론비의 1.39배). (4) 전체 φ 0.42의 아주 묽은 혼합기는 불이 붙지 않기 때문이다. 주연소실만 1.39로 농후하게 점화한 뒤 2차·희석 공기로 빨리 묽힌다.</p>
+        <div class="callout">
+          <strong>예제 2. RQL과 LPP — 공기 몫과 온도, NOx 지수</strong>
+          같은 조건(φ<sub>overall</sub> 0.416)에서 다음을 구하라. (1) RQL 농후단을 φ 1.5로 두면 공기의 몇 %가 농후단으로 가는가? (2) 묽은 연소를 φ 0.6으로 하려면 누적 공기 몫 몇 %까지, 퀵 퀀치 공기는 몇 %를 넣어야 하는가? (3) LPP를 φ 0.48로 운전하면 해리 무시 단열 어림 온도는? (4) 열 NOx 지수가 1,800 K에서 1일 때 2,300 K는 몇 배인가? (5) 1,700 K와 1,900 K의 CO 상대지수(체류 2.69 ms)를 구하라.
+        </div>
+        <p><strong>풀이.</strong> (1) f<sub>rich</sub> = 0.416 / 1.5 = 0.278 → <strong>27.8 %</strong>. (2) f<sub>lean</sub> = 0.416 / 0.6 = 0.694 → <strong>69.4 %</strong>; 퀵 퀀치 공기 = 69.4 − 27.8 = <strong>41.6 %</strong>. (3) ΔT = φ·FAR<sub>st</sub>·LHV·η / [(1+φ·FAR<sub>st</sub>)·c<sub>p</sub>] = 0.48 × 0.068 × 43.0×10<sup>6</sup> × 0.99 / [(1 + 0.0326) × 1,200] = 1,121 K → T = 700 + 1,121 = <strong>1,821 K</strong>. (4) exp[−38,370 × (1/2,300 − 1/1,800)] = exp(4.63) = <strong>103배</strong>. (5) <strong>0.291</strong>과 <strong>0.0064</strong> — 50배 차이. 그래서 LPP는 낮은 온도로 NOx를 줄이고, CO는 체류시간으로 뒤처리한다.</p>
+
+        <h2 id="sec6">6. 정리 — 그리고 2장으로</h2>
+        <p>1장의 답을 한 줄로 줄이면 이렇다. <strong>주연소기는 공기를 ‘농후하게 점화 → 묽게 마무리’의 순서로 나눠 넣는 방이며, 모양(캔·캔-애뉼러·애뉼러)은 정비성과 무게·냉각의 저울이고, 공해 물질은 온도 균일도와 급랭·체류의 문제다.</strong> 관행 확산 화염은 안정하지만 2,300 K의 뜨거운 점에서 NOx를 내고, RQL은 농후단으로 NOx를 피한 뒤 급랭하고, LPP는 애초에 온도를 문턱 아래로 낮춘다.</p>
+        <p>2장에서는 이 방의 벽과 불꽃을 지키는 기술을 본다. 1,700 K 가스 옆에서 1,100 K 금속 벽을 지키는 <strong>루버 필름 냉각 · 이퓨전 냉각 · TBC</strong>, 불꽃을 붙잡는 <strong>스월러와 중심 재순환 영역</strong>, 그리고 <strong>꺼짐·역화·패턴 팩터</strong>다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>combustor_overview.py</code>를 실행해 <code>ch01/split_primary/phi_local 1.38824</code>와 <code>ch01/RQL/quench_air_extra_pct 41.6471</code>를 예제와 맞춰 본다. ② <code>ch01/LPP/phi_0.5/T_pz</code>가 1,866 K인지 확인하고, φ 0.55(1,979 K)와 견주어 왜 LPP가 φ 0.5 아래에서 운전하는지 말해 본다. ③ 그림 1-4(b)에서 1,800 K와 1,900 K의 NOx 지수를 읽고, ‘100 K 차이’가 몇 배인지 어림해 본다. ④ 그림 1-3의 캔과 애뉼러 라이너 중 표면적이 더 큰 쪽이 어느 쪽인지 생각하고, 캔 10기(53 L)와 애뉼러(14.3 L)의 부피 차이를 냉각 공기와 연결해 본다. ⑤ 11편 8장의 30 MW 예시(700 K·25 kg/s·14.3 L)와 이 장의 식 1-1을 겹쳐 읽으면 ‘같은 방을 구조와 공해의 눈으로 다시 본’ 셈이 된다.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.grc.nasa.gov/www/k-12/airplane/combst1.html" rel="noopener">NASA Glenn — Combustor</a> · <a href="https://ntrs.nasa.gov/citations/19750014206" rel="noopener">NASA NTRS — Low-Pollution Combustor Concepts (LPP/RQL 계열 연구 보고)</a> · <a href="https://commons.wikimedia.org/wiki/File:JT-8D_COMBUSTOR_-_NARA_-_17468221.jpg" rel="noopener">NASA Lewis / NARA — JT-8D combustor (1977)</a> · <a href="https://commons.wikimedia.org/wiki/File:LOW_POLLUTANT_COMBUSTOR_-_NARA_-_17418742.jpg" rel="noopener">NASA Lewis / NARA — Low pollutant combustor (1977)</a> · <a href="https://doi.org/10.1016/0360-1285(92)90016-7" rel="noopener">Correa, Prog. Energy Combust. Sci. 18 (1992) — A review of NOx formation under gas-turbine combustion conditions</a> · <a href="p17-ch08.html">11편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지</a> · <a href="p24-prologue.html">24편 프롤로그. 연소기가 왜 ‘바람 속에 불을 묶어 두는 방’인가</a> · <a href="p23-prologue.html">23편 프롤로그. 공기흡입구 총람</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p24-prologue.html">
+          <span class="k">이전 글</span>
+          <span class="t">24편 프롤로그. 연소기가 왜 ‘바람 속에 불을 묶어 두는 방’인가</span>
+        </a>
+        <a class="next" href="p24-ch02.html">
+          <span class="k">다음 글</span>
+          <span class="t">24편 2장. 라이너 냉각 · 스월러 · 화염 안정화</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224l"></script>
+</body>
+</html>

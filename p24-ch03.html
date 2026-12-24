@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>24편 3장. 애프터버너(재열기) — 플레임홀더와 스크리치(Screech) 억제 — 바람과 불의 공학</title>
+<meta name="description" content="24편 3장 — 애프터버너(재열기): ΔF vs TSFC(900→1,900 K, V_e 872 m/s, 추력 +82 %, TSFC 2.31배; 2,100 K +96 %·2.48배), 디퓨저·스프레이 바·V-거터/링 플레임홀더(후류 6.94 ms)·연료 단계화, 스크리치(1~3 kHz 횡방향 음향 — 반경 모드 c/2h 2,129 Hz·접선 모드 1.841c/πD 832 Hz·Rayleigh 기준), 다공질 스크리치 라이너(헬름홀츠 공진 15/25/40 mm → 1,718/1,331/1,052 Hz), 손계산 2문항. 도해 2·실사 4·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p24-ch03.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="24편 3장. 애프터버너(재열기) — 플레임홀더와 스크리치(Screech) 억제">
+<meta property="og:description" content="ΔF vs TSFC(추력 +82 % vs 연료 2.31배), 스프레이 바·V-거터·연료 단계화, 스크리치 횡방향 음향 모드와 헬름홀츠 스크리치 라이너, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p24-ch03.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p24-ch03-fig1-afterburner.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "24편 3장. 애프터버너(재열기) — 플레임홀더와 스크리치(Screech) 억제",
+  "description": "ΔF vs TSFC(추력 +82 % vs 연료 2.31배), 스프레이 바·V-거터·연료 단계화, 스크리치 횡방향 음향 모드와 헬름홀츠 스크리치 라이너, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p24-ch03.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p24-ch03.html",
+  "image": "https://sangwookjin.github.io/assets/img/p24-ch03-fig1-afterburner.png",
+  "articleSection": "24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p24-outline">24편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p24-outline">24편 · 연소기 총람</a>
+        </nav>
+        <p class="eyebrow">24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지 · 3장</p>
+        <span class="chip">24편 · 3장</span>
+        <h1>애프터버너(재열기) — 플레임홀더와 <span style="white-space:nowrap">스크리치(Screech) 억제</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 25분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">터빈을 지난 가스에는 아직 <strong>산소가 15 % 안팎</strong> 남아 있다. 그 가스에 연료를 한 번 더 뿌려 <strong>900 K를 1,900 K</strong>로 올리면 배기 속도가 <strong>45 %</strong> 늘고 추력은 <strong>82 %</strong> 커진다. 대신 연료는 <strong>2.3배</strong> 먹는다. 이 장은 그 ‘저울(ΔF vs TSFC)’, 디퓨저·<strong>스프레이 바</strong>·<strong>V-거터/링 플레임홀더</strong>, 그리고 애프터버너를 괴롭히는 <strong>스크리치(고주파 횡방향 음향 불안정)</strong>와 <strong>다공질 스크리치 라이너</strong>를 다룬다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 왜 애프터버너가 연료를 더 먹고도 추력을 크게 키우는가</h2>
+        <p>애프터버너(afterburner)는 ‘재열기(reheat)’라고도 부른다. 터빈 뒤에 별도의 불꽃 방을 하나 더 붙인 것이다. 추력은 <strong><i>F</i> = <i>ṁ</i>(<i>V</i><sub>e</sub> − <i>V</i><sub>0</sub>)</strong>이다. 비행 속도 <i>V</i><sub>0</sub>가 고정이면 추력을 키우는 길은 배기 속도 <i>V</i><sub>e</sub>를 키우는 것뿐이다. 그리고 노즐을 지나는 가스의 <i>V</i><sub>e</sub>는 <strong>√<i>T</i><sub>t7</sub></strong>에 비례한다.</p>
+        <p>예시 하나를 보자. 공기 60 kg/s, 마하 0.9(10 km, <i>V</i><sub>0</sub> = 269.5 m/s), 건조 배기 속도 600 m/s, 건조 연료 0.55 kg/s인 엔진이 있다. 건조 추력은 60 × (600 − 269.5) = <strong>19.8 kN</strong>, TSFC는 0.55 × 3,600 / 19,830 = <strong>0.100 kg/(N·h)</strong>(0.98 lb/(lbf·h))다. 여기에 애프터버너로 <i>T</i><sub>t7</sub>을 900 K에서 <strong>1,900 K</strong>로 올리면 배기 속도는 √(1,900/900) = 1.453배인 <strong>872 m/s</strong>, 추력은 <strong>36.1 kN(+82 %)</strong>가 된다. 연료는 1.76 kg/s를 더 넣어 총 2.31 kg/s — TSFC는 <strong>0.230(2.31배)</strong>가 된다.</p>
+        <p>정리하면 <strong>추력은 2배 가까이, 연료 소비율은 2.5배 안팎</strong>이다. 즉 애프터버너는 ‘경제적인’ 장치가 아니다. 그런데도 쓰는 이유는 <strong>순간 출력</strong>이다 — 이륙, 초음속 돌파, 전투 기동처럼 몇 분 동안 ‘힘’이 절실할 때, 무게를 거의 늘리지 않고 엔진 체적 안에서 두 배의 추력을 꺼내는 유일한 방법이다. 22편 4장은 SR-71이 마하 3.2 순항에서 <strong>애프터버너를 켠 채로</strong> 날아야 했던 특수한 경우(터보제트+애프터버너가 램제트처럼 일함)를 따로 다뤘다.</p>
+
+        <section class="formula-card" id="eq-3-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-1</span><h3 class="formula-card__title">애프터버너 추력 증강과 TSFC — <i>V</i><sub>e</sub>는 √<i>T</i>에 비례한다</h3></div>
+          <p class="formula-card__where">추력 · 배기 속도 · 연료 소비율(TSFC)</p>
+          <p class="formula-card__why">노즐 압력비가 같으면 배기 속도는 정온도의 제곱근에 비례한다. 온도를 900 K에서 1,900 K로 올리면 속도는 1.45배, 추력은 <i>V</i><sub>e</sub> − <i>V</i><sub>0</sub>의 차이 때문에 더 크게(82 %) 오른다. 그러나 연료는 온도 상승분에 비례해 더 들기 때문에 TSFC는 2.3배가 된다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">추력</span><span class="eq-body"><i>F</i> = <i>ṁ</i> · (<i>V</i><sub>e</sub> − <i>V</i><sub>0</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">배기 속도 비</span><span class="eq-body"><i>V</i><sub>e,AB</sub> / <i>V</i><sub>e,dry</sub> ≈ √(<i>T</i><sub>t7AB</sub> / <i>T</i><sub>t7</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">애프터버너 연료</span><span class="eq-body"><i>ṁ</i><sub>f,AB</sub> = <i>ṁ</i> · <i>c</i><sub>p</sub> · (<i>T</i><sub>t7AB</sub> − <i>T</i><sub>t7</sub>) / (η<sub>b</sub> · LHV)</span></div>
+            <div class="eq-line"><span class="eq-label">TSFC</span><span class="eq-body">TSFC = <i>ṁ</i><sub>f,total</sub> · 3,600 / <i>F</i> &nbsp;[kg/(N·h)]</span></div>
+            <div class="eq-line"><span class="eq-label">건조 (900 K)</span><span class="eq-body"><i>V</i><sub>e</sub> 600 m/s · <i>F</i> <strong>19.83 kN</strong> · TSFC <strong>0.0998</strong></span></div>
+            <div class="eq-line"><span class="eq-label">AB 1,900 K</span><span class="eq-body"><i>V</i><sub>e</sub> 871.8 m/s · <i>F</i> <strong>36.14 kN (+82.2 %)</strong> · TSFC <strong>0.2304 (2.31×)</strong></span></div>
+            <div class="eq-line"><span class="eq-label">AB 2,100 K</span><span class="eq-body"><i>V</i><sub>e</sub> 916.5 m/s · <i>F</i> <strong>38.82 kN (+95.8 %)</strong> · TSFC <strong>0.2471 (2.48×)</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>F</i></td><td><span class="sym-term">추력</span> <span class="sym-origin">(thrust)</span></td><td class="sym-unit-cell">N · kN</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i></td><td><span class="sym-term">질량유량</span> <span class="sym-origin">(mass flow rate)</span><br><span class="sym-desc">공기 60 kg/s(연료 무게는 무시)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>V</i><sub>e</sub>, <i>V</i><sub>0</sub></td><td><span class="sym-term">배기 속도, 비행 속도</span> <span class="sym-origin">(exhaust velocity / flight velocity)</span><br><span class="sym-desc"><i>V</i><sub>0</sub> 269.5 m/s (M 0.9·10 km)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>t7</sub>, <i>T</i><sub>t7AB</sub></td><td><span class="sym-term">터빈 출구(애프터버너 입구) 정온도, 애프터버너 출구 정온도</span> <span class="sym-origin">(turbine exit / afterburner exit stagnation temperature)</span><br><span class="sym-desc">900 K → 1,900~2,200 K</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">TSFC</td><td><span class="sym-term">추력 비연료소비율</span> <span class="sym-origin">(thrust specific fuel consumption)</span><br><span class="sym-desc">1 N 추력을 1시간 내는 데 드는 연료 kg</span></td><td class="sym-unit-cell">kg/(N·h)</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>f,AB</sub></td><td><span class="sym-term">애프터버너 연료 유량</span> <span class="sym-origin">(afterburner fuel flow)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">η<sub>b</sub>, LHV</td><td><span class="sym-term">연소 효율, 저위발열량</span> <span class="sym-origin">(combustion efficiency / lower heating value)</span></td><td class="sym-unit-cell">– · J/kg</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 0.100 kg/(N·h)는 0.98 lb/(lbf·h)로, 전투기 터보팬의 건조 TSFC(대개 0.7~1.0 lb/(lbf·h))와 맞는 범위다. 실기에서는 노즐 목 면적이 가변으로 열려 온도 상승을 흡수한다(25편에서 다룰 가변 노즐). 애프터버너에 한 번 켜면 연료는 <strong>확산 화염</strong>처럼 타므로 η<sub>b</sub> 0.95 안팎에서 놀기 쉽다.</p>
+        </section>
+
+        <h2 id="sec2">2. 애프터버너 해부 — 디퓨저 · 스프레이 바 · 플레임홀더 · 스크리치 라이너</h2>
+        <p>애프터버너는 공기가 <strong>터빈 출구</strong>에서 나올 때 이미 900 K로 뜨거운 데다, 속도도 400~500 m/s로 빠르다. 불을 붙이려면 먼저 속도를 줄여야 한다 — <strong>디퓨저</strong>가 유로를 넓혀 속도를 낮추고, 그 뒤에 <strong>스프레이 바(spray bar)</strong>가 연료를 안개처럼 뿌린다. 연료를 받은 혼합기가 통과하는 길목에 <strong>플레임홀더(flameholder)</strong>라는 장애물을 세운다. 가장 흔한 모양이 <strong>V-거터(V-gutter)</strong>와 이를 고리로 만든 <strong>링 플레임홀더(ring flameholder)</strong>다. 벽에는 <strong>스크리치 라이너(다공질 음향 댐퍼)</strong>, 맨 끝에는 <strong>가변 노즐</strong>이 붙는다.</p>
+        <p><strong>연료 단계화(staging)</strong>는 스프레이 바를 몇 구역으로 나누어, 필요할 때만 구역별로 켜는 것이다. 첫 단계(파일럿)는 플레임홀더 바로 앞에 조금 뿌려 확실하게 불을 붙이고, 다음 단계는 더 뒤·바깥 링으로 뿌려 추력을 키운다. 이렇게 하면 <strong>점화 안정성</strong>과 <strong>낮은 출력에서의 연료 낭비·온도 불균일</strong>을 함께 다스릴 수 있다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch03-photo1-flameholder.jpg" width="1300" height="864" loading="lazy" decoding="async" alt="항공모함 격납고 안에서 한 정비사가 F/A-18E 슈퍼 호넷 엔진의 애프터버너 플레임홀더 안쪽을 들여다보며 점검하는 사진. 금속 링과 여러 개의 판이 방사형으로 배치되어 있고 정비사가 가운데 서 있다.">
+          <figcaption>그림 3-1. F/A-18E <strong>슈퍼 호넷</strong> 엔진의 애프터버너 <strong>플레임홀더</strong>를 점검하는 정비사(미 해군, 2003년). 꽃잎처럼 둘러선 판과 고리가 불꽃을 붙잡는 스크린이다.<span class="credit">사진: 미 해군 / Photographer’s Mate 3rd Class Barbara Snider, <a href="https://commons.wikimedia.org/wiki/File:US_Navy_030201-N-9605S-028_Aviation_Machinist%27s_Mate_2nd_Class_Lloyd_Keeling,_from_Exeter,_Calif.,_inspects_the_flame_holder_of_the_afterburner_to_an_F-A-18E.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch03-photo2-adour-ab.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="박물관에 전시된 롤스로이스 아두르 터보팬의 절개 모델 사진. 오른쪽 위에서 아래 왼쪽으로 가스가 흐르며, 가운데 애프터버너 안에 네 개의 원형 연소 링과 스프레이 바가 보이고, 오른쪽에 노즐이 있다.">
+          <figcaption>그림 3-2. <strong>롤스로이스 터보메카 아두르(Adour)</strong> 터보팬을 자른 단면(파리 항공박물관). 가운데 애프터버너 안에 <strong>네 개의 원형 연소 링</strong>과 스프레이 바가 보인다. 순항 중에는 여기서 연소가 없고, 압력 손실만 생긴다.<span class="credit">사진: Olivier Cleynen, <a href="https://commons.wikimedia.org/wiki/File:Afterburner_of_sectioned_Rolls-Royce_Turbom%C3%A9ca_Adour_turbofan_(2).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p24-ch03-fig1-afterburner.png" width="1600" height="940" loading="lazy" decoding="async" alt="애프터버너 단면 도해. 왼쪽 터빈 출구에서 900켈빈 가스가 나와 디퓨저를 지나고, 스프레이 바의 노즐들이 연료를 뿌리며, V자 모양 플레임홀더와 링 플레임홀더 뒤에 재순환 후류가 생기고, 주황색 화염 안정 영역(1,900켈빈, 파이 0.43)을 지나, 위아래 다공질 스크리치 라이너와 음향 댐퍼 공동을 지나, 맨 오른쪽 가변 노즐로 나간다. 아래에는 추력의 저울, V-거터가 불을 붙잡는 법, 내부 손실과 그늘이 세 상자로 정리되어 있다.">
+          <figcaption>그림 3-3. 애프터버너 단면(공기 왼쪽 → 오른쪽). 터빈 출구(900 K·O<sub>2</sub> 약 15 %) → 디퓨저 → 스프레이 바 → V-거터/링 플레임홀더 → 화염(1,900 K·φ 0.43) → 스크리치 라이너 → 가변 노즐. 아래 세 상자: 추력의 저울(ΔF vs TSFC), V-거터의 재순환 후류, 내부 손실과 스크리치.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. V-거터와 링 플레임홀더 — 막음판 뒤의 ‘촛불’이 불을 붙잡는다</h2>
+        <p>애프터버너에 들어오는 가스는 이미 <strong>900 K</strong>라 점화 자체는 쉽다. 어려운 것은 <strong>꺼지지 않게 붙잡는 것</strong>이고, 거기에도 체류시간이 필요하다. 플레임홀더는 유로에 놓인 <strong>막음판</strong>이다. 그 꼭짓점이 다가오는 공기를 막아 <strong>재순환 후류</strong>를 만들고, 뒤에 갇힌 뜨거운 가스가 ‘촛불’이 되어 가장자리 전단층을 따라 화염이 번진다.</p>
+        <p>V-거터의 <strong>폭 w</strong>(또는 링의 레이디얼 폭)가 클수록 후류가 깊고 체류가 길다. 후류 길이를 5w, 재순환 구역의 대표 속도를 0.3U라 어림하면 체류시간은 <strong>τ ≈ 5w / (0.3U)</strong>다. w 50 mm·U 120 m/s면 <strong>6.9 ms</strong> — 연소실 전체를 지나는 시간(2~3 ms)보다도 길다. 대신 거터는 장애물이므로 <strong>건조 시(애프터버너 꺼짐)</strong>에는 총압력 손실 1.5~2 %를 그냥 낸다. 켜졌을 때는 디퓨저로 속도를 줄여 전체 손실을 4 % 안팎으로 묶는다. 막음비(drag)는 2w/H(H 0.20 m)로 어림하며 w 50 mm면 0.5다.</p>
+
+        <section class="formula-card" id="eq-3-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-2</span><h3 class="formula-card__title">애프터버너 당량비 φ<sub>AB</sub>와 후류 체류시간 — 연료량과 붙잡을 시간</h3></div>
+          <p class="formula-card__where">에너지 수지 · φ<sub>AB</sub> · V-거터 후류</p>
+          <p class="formula-card__why">연료량은 ‘900 K에서 T<sub>t7AB</sub>까지 올리는 열’을 η<sub>b</sub> LHV로 나눈 값이다. 그 연료가 터빈을 지난 가스의 남은 산소로 탈 수 있어야 하므로 φ<sub>AB</sub>를 확인한다. 그리고 불을 붙잡을 시간은 거터 폭 w가 정한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">연료량</span><span class="eq-body"><i>ṁ</i><sub>f,AB</sub> = <i>ṁ</i> · <i>c</i><sub>p</sub> · Δ<i>T</i> / (η<sub>b</sub> · LHV)</span></div>
+            <div class="eq-line"><span class="eq-label">당량비</span><span class="eq-body">φ<sub>AB</sub> = (<i>ṁ</i><sub>f,AB</sub> / <i>ṁ</i>) / (<i>F</i>/<i>A</i>)<sub>st</sub></span></div>
+            <div class="eq-line"><span class="eq-label">Δ<i>T</i> 1,000 K (900→1,900)</span><span class="eq-body"><i>ṁ</i><sub>f,AB</sub> = 60 × 1,200 × 1,000 / (0.95 × 43.0×10<sup>6</sup>) = <strong>1.762 kg/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">φ<sub>AB</sub> (1,900 K)</span><span class="eq-body">(1.762 / 60) / 0.0680 = <strong>0.432</strong></span></div>
+            <div class="eq-line"><span class="eq-label">φ<sub>AB</sub> (2,100 K)</span><span class="eq-body">Δ<i>T</i> 1,200 K → 2.115 kg/s → φ<sub>AB</sub> = <strong>0.518</strong></span></div>
+            <div class="eq-line"><span class="eq-label">후류 체류시간</span><span class="eq-body">τ<sub>wake</sub> ≈ 5<i>w</i> / (0.3<i>U</i>) · w 50 mm·U 120 m/s → <strong>6.94 ms</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">φ<sub>AB</sub></td><td><span class="sym-term">애프터버너 당량비</span> <span class="sym-origin">(afterburner equivalence ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">Δ<i>T</i></td><td><span class="sym-term">애프터버너 온도 상승</span> <span class="sym-origin">(afterburner temperature rise)</span><br><span class="sym-desc"><i>T</i><sub>t7AB</sub> − <i>T</i><sub>t7</sub> = 1,000~1,300 K</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>w</i></td><td><span class="sym-term">플레임홀더 폭</span> <span class="sym-origin">(flameholder width)</span><br><span class="sym-desc">V-거터 홈의 폭·링의 레이디얼 폭</span></td><td class="sym-unit-cell">m · mm</td></tr>
+            <tr><td class="sym-cell"><i>U</i></td><td><span class="sym-term">플레임홀더 앞 유속</span> <span class="sym-origin">(approach velocity)</span><br><span class="sym-desc">120 m/s 가정</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell">τ<sub>wake</sub></td><td><span class="sym-term">후류 체류시간</span> <span class="sym-origin">(wake residence time)</span></td><td class="sym-unit-cell">ms</td></tr>
+            <tr><td class="sym-cell"><i>c</i><sub>p</sub>, LHV</td><td><span class="sym-term">정압 비열, 저위발열량</span> <span class="sym-origin">(specific heat / lower heating value)</span></td><td class="sym-unit-cell">J/(kg·K) · J/kg</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> φ<sub>AB</sub> 0.43~0.56은 ‘화학양론의 절반’이다. 터빈에서 연료를 이미 태웠기 때문에 남은 산소가 15 % 안팎이라 <strong>φ<sub>AB</sub>를 1까지 올릴 수 없다</strong>. 온도 한도(노즐·터빈 재질)도 2,000~2,200 K 안팎에서 선을 긋는다. 그래서 애프터버너는 ‘연료를 더 넣는다’기보다 ‘남은 산소에 연료를 맞춰 넣는다’가 정확한 말이다.</p>
+        </section>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch03-photo3-f15e-ab.jpg" width="1300" height="1250" loading="lazy" decoding="async" alt="하늘을 배경으로 위쪽으로 치솟는 F-15E 전투기의 아래쪽 전면 사진. 날개 아래 무장이 보이고, 동체 뒤쪽 두 노즐에서 밝은 주황색 애프터버너 불꽃이 뿜어져 나온다.">
+          <figcaption>그림 3-4. 애프터버너를 켜고 상승하는 <strong>F-15E 스트라이크 이글</strong>. 두 노즐에서 나오는 불꽃은 스프레이 바 뒤·플레임홀더 뒤에서 안정된 확산 화염이다. 이 순간 TSFC는 건조의 2.5배 안팎이다.<span class="credit">사진: Tony Hisgett, <a href="https://commons.wikimedia.org/wiki/File:F-15E_Afterburners_On_(6110127890).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 스크리치(Screech) — 불꽃이 소리를 키우는 고주파 횡방향 음향 불안정</h2>
+        <p>애프터버너를 켜면 때때로 귀를 찢는 <strong>고주파 소리</strong>가 들린다. <strong>스크리치(screech)</strong>는 1~3 kHz 안팎의 <strong>횡방향(덕트 단면을 가로지르는) 음향 모드</strong>가 연소 열방출과 맞물려 커지는 현상이다. 조건은 <strong>Rayleigh 기준</strong>이다 — 압력 맥동 <i>p′</i>와 열방출 맥동 <i>q′</i>가 <strong>같은 위상</strong>이면(∫ <i>p′ q′</i> dt &gt; 0) 음향 에너지가 세지고, 그 에너지가 다시 연료 분사·혼합을 흔들어 <i>q′</i>를 키운다. 되먹임 고리다. 결과는 큰 소음, 벽·플레임홀더의 피로 균열, 거터 파손이다.</p>
+        <p>주파수는 덕트의 <strong>단면 치수</strong>가 정한다. 환형 덕트(유로 고리 간격 h)의 반경 방향 1차 모드는 <strong><i>f</i> = <i>c</i> / (2h)</strong>, 원형 덕트의 첫 접선(회전) 모드는 <strong><i>f</i> = 1.841 <i>c</i> / (π<i>D</i>)</strong>다. 1,900 K 가스의 음속 <i>c</i> = √(1.33 × 287 × 1,900) = <strong>852 m/s</strong>다. h 0.20 m면 2,129 Hz, D 0.6 m면 832 Hz — 바로 1~3 kHz 스크리치 대역이다.</p>
+
+        <section class="formula-card" id="eq-3-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-3</span><h3 class="formula-card__title">횡방향 음향 모드 주파수와 Rayleigh 기준</h3></div>
+          <p class="formula-card__where">환형 덕트 반경 방향 모드 · 원형 덕트 접선 모드 · 에너지 증가 조건</p>
+          <p class="formula-card__why">소리는 덕트 단면 안에서 정상파를 이룬다. 고리 간격 h나 지름 D가 작을수록 모드 주파수가 올라간다. 그 주파수가 연료 분사·화염 응답의 고유 진동과 겹치고 위상까지 맞으면 스크리치가 커진다. 억제의 첫걸음은 ‘이 덕트의 모드 주파수가 몇 Hz인지 아는 것’이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">음속 (1,900 K)</span><span class="eq-body"><i>c</i> = √(γ R T) = √(1.33 × 287 × 1,900) = <strong>852 m/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">반경 방향 1차</span><span class="eq-body"><i>f</i> = <i>c</i> / (2<i>h</i>) · h 0.15 · 0.20 · 0.25 m → <strong>2,839 · 2,129 · 1,703 Hz</strong></span></div>
+            <div class="eq-line"><span class="eq-label">접선(회전) 1차</span><span class="eq-body"><i>f</i> = 1.841 <i>c</i> / (π<i>D</i>) · D 0.5 · 0.6 · 0.8 m → <strong>998 · 832 · 624 Hz</strong></span></div>
+            <div class="eq-line"><span class="eq-label">Rayleigh 기준</span><span class="eq-body">∫ <i>p′</i> · <i>q′</i> dt &gt; 0 → 음향 에너지 증가(스크리치)</span></div>
+            <div class="eq-line"><span class="eq-label">억제의 세 길</span><span class="eq-body">① 라이너(공동 흡수) ② 위상 흩뜨리기(연료 단계화·거터 간격) ③ 모드 이동(덕트·노즐 형상)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>f</i></td><td><span class="sym-term">음향 모드 주파수</span> <span class="sym-origin">(acoustic mode frequency)</span></td><td class="sym-unit-cell">Hz</td></tr>
+            <tr><td class="sym-cell"><i>c</i></td><td><span class="sym-term">가스 음속</span> <span class="sym-origin">(speed of sound)</span><br><span class="sym-desc">γ 1.33 · R 287 · T 1,900 K</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>h</i></td><td><span class="sym-term">환형 덕트 고리 간격</span> <span class="sym-origin">(annulus height)</span><br><span class="sym-desc">(D<sub>outer</sub> − D<sub>inner</sub>) / 2</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell"><i>D</i></td><td><span class="sym-term">덕트 지름</span> <span class="sym-origin">(duct diameter)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell"><i>p′</i>, <i>q′</i></td><td><span class="sym-term">압력 맥동, 열방출 맥동</span> <span class="sym-origin">(pressure / heat-release fluctuation)</span></td><td class="sym-unit-cell">Pa · W/m³</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">고온 연소 가스 1.33 가정(공기 1.4)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 접선 모드의 상수 1.841은 원형 덕트 베셀 함수 J′₁의 첫 근이다. 환형 덕트는 안팎 벽이 있어 반경 방향 모드(고리 간격 h가 파장의 절반)가 추가로 생기며, 실제 스크리치는 이 두 가족이 섞인 <strong>스피닝(spinning) 모드</strong>로 나타나기도 한다.</p>
+        </section>
+
+        <p><strong>스크리치 라이너(screech liner)</strong>는 이 소리를 ‘먹는’ 구조다. 덕트 벽을 <strong>다공질 판</strong>(구멍 지름 3 mm·다공률 1 %·두께 1.6 mm)으로 바꾸고, 그 뒤에 깊이 15~40 mm의 <strong>밀폐 공동</strong>을 둔다. 구멍 + 공동 하나하나가 작은 <strong>헬름홀츠 공진기(Helmholtz resonator)</strong>처럼 동작해, 공진 주파수 근처의 음향 에너지를 구멍 안 공기의 점성·와류 손실로 열로 바꾼다. 25 mm 공동이면 공진 주파수는 <strong>1,331 Hz</strong> — 바로 위의 반경 모드 2,129 Hz나 접선 모드 832 Hz 사이의 스크리치 대역에 맞출 수 있다.</p>
+
+        <section class="formula-card" id="eq-3-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-4</span><h3 class="formula-card__title">스크리치 라이너의 헬름홀츠 공진 주파수</h3></div>
+          <p class="formula-card__where">다공질 판 + 뒤 공동 · 음향 댐퍼 · 공진 설계</p>
+          <p class="formula-card__why">작은 구멍의 공기 기둥(질량)과 뒤 공동의 공기(스프링)가 용수철-질량계처럼 진동한다. 그 고유 주파수 근처에서 음향파가 구멍을 오가며 점성·와류로 에너지를 잃는다. 공동 깊이를 바꾸면 공진 주파수를 옮길 수 있어, 스크리치 모드에 맞춰 설계한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">헬름홀츠 주파수</span><span class="eq-body"><i>f</i><sub>H</sub> = (<i>c</i> / 2π) · √( <i>A</i> / (<i>V</i> · <i>L</i><sub>eff</sub>) )</span></div>
+            <div class="eq-line"><span class="eq-label">구멍 면적</span><span class="eq-body"><i>A</i> = π<i>d</i>²/4 = π × (3 mm)²/4 = <strong>7.07 mm²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">유효 길이</span><span class="eq-body"><i>L</i><sub>eff</sub> = <i>t</i> + 0.85<i>d</i> = 1.6 + 2.55 = <strong>4.15 mm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">공동 부피 (깊이 25 mm)</span><span class="eq-body"><i>V</i> = <i>A</i> / 다공률 × 깊이 = 7.07 mm² / 0.01 × 25 mm = <strong>17.7 cm³</strong></span></div>
+            <div class="eq-line"><span class="eq-label">깊이 15 · 25 · 40 mm</span><span class="eq-body"><i>f</i><sub>H</sub> = <strong>1,718 · 1,331 · 1,052 Hz</strong></span></div>
+            <div class="eq-line"><span class="eq-label">맞추는 예</span><span class="eq-body">깊이 25 mm(1,331 Hz) ↔ 반경 모드 2,129 Hz 대역·접선 모드 832 Hz 대역</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>f</i><sub>H</sub></td><td><span class="sym-term">헬름홀츠 공진 주파수</span> <span class="sym-origin">(Helmholtz resonance frequency)</span></td><td class="sym-unit-cell">Hz</td></tr>
+            <tr><td class="sym-cell"><i>A</i></td><td><span class="sym-term">구멍 단면적</span> <span class="sym-origin">(hole area)</span></td><td class="sym-unit-cell">m² · mm²</td></tr>
+            <tr><td class="sym-cell"><i>V</i></td><td><span class="sym-term">뒤 공동 부피</span> <span class="sym-origin">(backing cavity volume)</span><br><span class="sym-desc">구멍 하나가 담당하는 셀의 부피</span></td><td class="sym-unit-cell">m³ · cm³</td></tr>
+            <tr><td class="sym-cell"><i>L</i><sub>eff</sub></td><td><span class="sym-term">구멍 유효 길이</span> <span class="sym-origin">(effective neck length)</span><br><span class="sym-desc">t + 0.85d (판 두께 + 끝단 보정)</span></td><td class="sym-unit-cell">mm</td></tr>
+            <tr><td class="sym-cell"><i>d</i>, <i>t</i></td><td><span class="sym-term">구멍 지름, 판 두께</span> <span class="sym-origin">(hole diameter / sheet thickness)</span><br><span class="sym-desc">3 mm · 1.6 mm</span></td><td class="sym-unit-cell">mm</td></tr>
+            <tr><td class="sym-cell">다공률</td><td><span class="sym-term">구멍 면적 ÷ 판 면적</span> <span class="sym-origin">(porosity)</span><br><span class="sym-desc">1 % 가정</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 실제 댐퍼는 주파수 폭을 넓히기 위해 공동 깊이를 구역별로 다르게 깔거나(2~3단), 구멍 뒤에 망·점성 재료를 댄다. 위 식은 단일 공동의 공진 주파수이고, 흡수 대역폭은 대략 공진 주파수의 ±20~30 %로 본다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p24-ch03-fig2-screech-liner.png" width="1600" height="940" loading="lazy" decoding="async" alt="스크리치와 스크리치 라이너 도해. 왼쪽 A는 환형 덕트 단면의 두 가지 횡방향 모드로, 반경 방향 1차 모드는 위 절반이 빨간 웃돌이, 아래 절반이 파란 웃돌이이고 h 0.20미터에서 2,129헤르츠이며, 접선 회전 모드는 네 구역이 번갈아 색칠되고 D 0.6미터에서 832헤르츠이다. 오른쪽 B는 다공질 판과 뒤 공동 25밀리미터, 헬름홀츠 공진식과 깊이별 주파수 막대, 맨 아래에는 Rayleigh 기준과 억제 세 가지가 적혀 있다.">
+          <figcaption>그림 3-5. 스크리치와 스크리치 라이너. A — 환형 덕트의 반경 방향 모드(<i>f</i> = <i>c</i>/2<i>h</i>)와 접선(회전) 모드(<i>f</i> = 1.841<i>c</i>/π<i>D</i>), 1,900 K에서 <i>c</i> 852 m/s. B — 다공질 판(구멍 3 mm·다공률 1 %)과 뒤 공동 25 mm가 헬름홀츠 공진기로 1,331 Hz를 흡수한다. 맨 아래: Rayleigh 기준과 억제 세 가지.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch03-photo4-xf9-ab.jpg" width="1300" height="865" loading="lazy" decoding="async" alt="전시장에 놓인 IHI XF9-1 시제 터보팬의 절개 모델 사진. 오른쪽에 애프터버너 구역이 보이고, 뒤쪽에 추력편향 노즐의 꽃잎이 붙어 있으며, 왼쪽에는 검은색 안내판이 있다.">
+          <figcaption>그림 3-6. 일본 IHI <strong>XF9-1</strong> 시제 터보팬 절개 모델(2024 국제항공우주전, 도쿄). 오른쪽 애프터버너 구역과 <strong>XVN3-1 추력편향 노즐</strong>이 보인다 — 애프터버너 뒤에는 온도를 견디는 가변 노즐이 함께 설계된다(25편).<span class="credit">사진: Hunini, <a href="https://commons.wikimedia.org/wiki/File:Afterburner_section_%26_XVN3-1_thrust_vectoring_nozzle_of_IHI_XF9-1_prototype_turbofan_engine_(cutaway_model)_left_side_view_in_IHI_booth_of_JA2024_at_Tokyo_Big_Sight_October_19,_2024.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. 애프터버너 — 900 K를 2,100 K로 올리면</strong>
+          공기 60 kg/s, <i>V</i><sub>0</sub> = 269.5 m/s, 건조 배기 속도 600 m/s, 건조 연료 0.55 kg/s, <i>T</i><sub>t7</sub> = 900 K다. 애프터버너로 <i>T</i><sub>t7AB</sub> = 2,100 K까지 올린다(η<sub>b</sub> 0.95, LHV 43.0 MJ/kg, <i>c</i><sub>p</sub> 1,200 J/(kg·K), 화학양론비 0.0680). (1) 배기 속도와 추력을 구하라. (2) 추력 증가율은? (3) 애프터버너 연료량과 φ<sub>AB</sub>를 구하라. (4) 총 TSFC는? (5) 건조 TSFC와 견주라.
+        </div>
+        <p><strong>풀이.</strong> (1) <i>V</i><sub>e</sub> = 600 × √(2,100/900) = 600 × 1.528 = <strong>916.5 m/s</strong>; <i>F</i> = 60 × (916.5 − 269.5) = <strong>38.82 kN</strong>. (2) 건조 <i>F</i> = 60 × (600 − 269.5) = 19.83 kN → (38.82/19.83 − 1) = <strong>+95.8 %</strong>. (3) <i>ṁ</i><sub>f,AB</sub> = 60 × 1,200 × 1,200 / (0.95 × 43.0×10<sup>6</sup>) = <strong>2.115 kg/s</strong>; φ<sub>AB</sub> = (2.115/60)/0.0680 = <strong>0.518</strong>. (4) 총 연료 0.55 + 2.115 = 2.665 kg/s → TSFC = 2.665 × 3,600 / 38,820 = <strong>0.247 kg/(N·h)</strong>. (5) 건조 TSFC = 0.55 × 3,600 / 19,830 = <strong>0.0998</strong> → 애프터버너는 건조의 <strong>2.48배</strong>다.</p>
+        <div class="callout">
+          <strong>예제 2. 스크리치 — 음향 모드와 헬름홀츠 라이너</strong>
+          애프터버너 가스 1,900 K(γ 1.33, R 287 J/(kg·K)), 환형 덕트 고리 간격 h = 0.20 m, 평균 지름 D = 0.6 m다. 스크리치 라이너는 구멍 3 mm·판 두께 1.6 mm·다공률 1 %·공동 깊이 25 mm다. (1) 가스 음속을 구하라. (2) 반경 방향 1차 모드와 접선 1차 모드의 주파수를 구하라. (3) 헬름홀츠 공진 주파수를 구하라. (4) 라이너가 어느 모드에 더 가까운가? (5) 관련 억제책을 한 줄로.
+        </div>
+        <p><strong>풀이.</strong> (1) <i>c</i> = √(1.33 × 287 × 1,900) = <strong>852 m/s</strong>. (2) 반경: <i>f</i> = 852 / (2 × 0.20) = <strong>2,129 Hz</strong>; 접선: 1.841 × 852 / (π × 0.6) = <strong>832 Hz</strong>. (3) <i>A</i> = 7.07 mm² = 7.07×10<sup>−6</sup> m², <i>L</i><sub>eff</sub> = 4.15 mm = 4.15×10<sup>−3</sup> m, <i>V</i> = 7.07/0.01 × 25 = 17,675 mm³ = 1.768×10<sup>−5</sup> m³ → <i>A</i>/(<i>V</i>·<i>L</i><sub>eff</sub>) = 7.07×10<sup>−6</sup> / (1.768×10<sup>−5</sup> × 4.15×10<sup>−3</sup>) = 96.3 → √96.3 = 9.81 → <i>f</i><sub>H</sub> = (852/2π) × 9.81 = <strong>1,331 Hz</strong>. (4) 1,331 Hz는 접선 모드 832 Hz보다 반경 모드 2,129 Hz에 가깝다(차이 798 vs 499 Hz). 공동 깊이를 15 mm로 줄이면 1,718 Hz가 되어 반경 모드에 더 가까워진다. (5) 라이너 공동 깊이·다공률을 스크리치 모드에 맞추고, 연료 단계화·거터 간격으로 위상을 흩뜨리며, 덕트·노즐 형상으로 모드를 옮긴다.</p>
+
+        <h2 id="sec6">6. 정리 — 그리고 4장으로</h2>
+        <p>3장의 답을 한 줄로 줄이면 이렇다. <strong>애프터버너는 ‘터빈 뒤에 남은 산소로 배기 속도를 √<i>T</i>만큼 키우는 재열기’이며, 추력은 2배·연료는 2.5배의 저울 위에 서 있다.</strong> 불꽃은 <strong>V-거터/링 플레임홀더</strong>의 재순환 후류가 붙잡고, <strong>스크리치</strong>는 덕트 단면의 횡방향 음향 모드가 열방출과 위상을 맞출 때 생기며, <strong>다공질 라이너</strong>의 헬름홀츠 공동이 그 소리를 먹는다.</p>
+        <p>4장에서는 공기를 ‘기계로 압축하지 않고 속도로 압축하는’ <strong>램제트·이중모드 램제트(DMRJ)·스크램제트</strong> 연소기로 간다. <a href="sup2-ch10.html">9편 10장</a>·<a href="sup2-ch11.html">11장</a>의 1D 해석을 지도 위에 올려 놓고, 캐비티·스트럿·격리부를 본다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>combustor_overview.py</code>를 실행해 <code>ch03/AB_1900/gain_pct 82.2329</code>와 <code>ch03/AB_2100/gain_pct 95.7686</code>를 본문 표와 맞춰 본다. ② <code>ch03/AB_1900/TSFC_ratio 2.30728</code>을 보고 “추력 +82 % vs 연료 2.31배”를 한 문장으로 정리해 본다. ③ <code>ch03/liner/depth_25mm/f 1330.78</code>과 <code>ch03/acoustics/radial_h_0.20/f 2129.22</code>를 비교해, 공동 깊이를 15 mm로 바꾸면 1,718 Hz가 되어 반경 모드에 더 가까워지는지 확인한다. ④ <code>ch03/gutter/w_50mm/tau_wake 6.94444</code> ms를 1장의 연소실 체류시간(2.70 ms)과 견주어, 왜 애프터버너에 플레임홀더가 필요한지 설명해 본다. ⑤ 22편 4장(SR-71 J58 애프터버너)과 이 장의 그림 3-3을 나란히 보며, 같은 부품이 ‘마하 3.2 순항’과 ‘전투기 재열기’에서 어떻게 다르게 쓰이는지 적어 본다.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.grc.nasa.gov/www/k-12/airplane/afterburn.html" rel="noopener">NASA Glenn — Afterburner</a> · <a href="https://commons.wikimedia.org/wiki/File:US_Navy_030201-N-9605S-028_Aviation_Machinist%27s_Mate_2nd_Class_Lloyd_Keeling,_from_Exeter,_Calif.,_inspects_the_flame_holder_of_the_afterburner_to_an_F-A-18E.jpg" rel="noopener">U.S. Navy — F/A-18E afterburner flame holder inspection (030201-N-9605S-028)</a> · <a href="https://commons.wikimedia.org/wiki/File:Afterburner_of_sectioned_Rolls-Royce_Turbom%C3%A9ca_Adour_turbofan_(2).jpg" rel="noopener">Olivier Cleynen — Adour afterburner section (Wikimedia Commons)</a> · <a href="https://ntrs.nasa.gov/citations/19750014206" rel="noopener">NASA NTRS — Afterburner screech / acoustic liner studies</a> · <a href="p22-ch04.html">22편 4장. 애프터버너 · 이젝터 노즐 · 추력 분배의 비밀</a> · <a href="p17-ch08.html">11편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지</a> · <a href="p24-ch02.html">24편 2장. 라이너 냉각 · 스월러 · 화염 안정화</a> · <a href="p24-prologue.html">24편 프롤로그. 연소기가 왜 ‘바람 속에 불을 묶어 두는 방’인가</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p24-ch02.html">
+          <span class="k">이전 글</span>
+          <span class="t">24편 2장. 라이너 냉각 · 스월러 · 화염 안정화</span>
+        </a>
+        <a class="next" href="p5-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">12편 프롤로그. 사건과 사람이 하늘을 밀어 올렸다 — 12편을 여는 이야기</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224l"></script>
+</body>
+</html>

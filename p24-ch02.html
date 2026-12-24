@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>24편 2장. 라이너 냉각 · 스월러 · 화염 안정화 — 바람과 불의 공학</title>
+<meta name="description" content="24편 2장 — 라이너 냉각·스월러·화염 안정화: 루버 필름 냉각(η 0.60·T_aw 1,100 K·q 630 kW/m²), 이퓨전(발한) 냉각(η 0.70·1,000 K), TBC YSZ 250 μm(ΔT 157.5 K·금속 942.5 K·이퓨전+TBC 822.5 K), 스월러와 중심 재순환 영역(CRZ) — 선회 수 S=(2/3)tanθ(45° 0.667·S>0.6 문턱), 꺼짐(φ LBO 0.45)·역화(여유 150배)·패턴 팩터 PF/OTDF(1,900 K 0.20), 손계산 2문항. 도해 2·실사 4·표 1·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p24-ch02.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="24편 2장. 라이너 냉각 · 스월러 · 화염 안정화">
+<meta property="og:description" content="루버 필름·이퓨전·TBC(YSZ 250 μm 157.5 K), 스월러·선회 수 S·중심 재순환 영역(CRZ), 꺼짐·역화·패턴 팩터(OTDF), 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p24-ch02.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p24-ch02-fig1-swirler-crz.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "24편 2장. 라이너 냉각 · 스월러 · 화염 안정화",
+  "description": "루버 필름·이퓨전·TBC(YSZ 250 μm 157.5 K), 스월러·선회 수 S·중심 재순환 영역(CRZ), 꺼짐·역화·패턴 팩터(OTDF), 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p24-ch02.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p24-ch02.html",
+  "image": "https://sangwookjin.github.io/assets/img/p24-ch02-fig1-swirler-crz.png",
+  "articleSection": "24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p24-outline">24편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p24-outline">24편 · 연소기 총람</a>
+        </nav>
+        <p class="eyebrow">24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지 · 2장</p>
+        <span class="chip">24편 · 2장</span>
+        <h1>라이너 냉각 · 스월러 · <span style="white-space:nowrap">화염 안정화</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 26분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">1,700 K의 가스 옆에서 금속 벽은 <strong>1,100 K</strong> 이하로 버텨야 한다. 냉각 공기(700 K)는 ‘에너지’보다 <strong>덮개</strong>로 일한다 — 루버 필름 냉각, 촘촘한 이퓨전 냉각, 그리고 세라믹 <strong>TBC(YSZ)</strong>. 불꽃 쪽에서는 <strong>스월러</strong>가 공기를 돌려 중심에 <strong>재순환 영역(CRZ)</strong>을 만들고, 그 안에서 불이 떠나지 않는다. 이 장은 벽과 불꽃을 지키는 기술, 그리고 <strong>꺼짐 · 역화 · 패턴 팩터</strong>를 다룬다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 왜 벽이 안 녹는가 — 1,700 K 가스와 1,100 K 금속 사이</h2>
+        <p>연소실 안은 1,700 K다. 니켈 합금(인코넬 계열) 라이너가 오래 버티는 온도는 <strong>1,100 K 안팎</strong>이다. 600 K의 차이를 벽을 통해 흘려보내는 열유속은 대류 <strong>800 W/(m²·K) × 600 K = 480 kW/m²</strong>에 복사 <strong>150 kW/m²</strong>를 더한 <strong>630 kW/m²</strong>다. 이 열을 그냥 통과시키면 벽이 뜨거워진다. 그러나 냉각 공기(700 K)를 벽 가까이에 막으로 붙이면, 벽이 보는 기준 온도가 내려간다.</p>
+        <p>냉각 공기가 해야 할 일은 두 가지다. ① 벽을 <strong>덮는 막(film)</strong>을 만들고, ② 그 막이 끊기지 않게 압력을 유지한다. 흥미로운 점은 <strong>에너지 계산만으로는 냉각 공기가 거의 필요 없다</strong>는 것이다. 18 %의 냉각 공기가 0.18 m를 지나며 데워지는 온도는 수 K에 불과하다. 그런데도 18 %를 쓰는 이유는 ‘덮개’를 끊김 없이 유지하기 위해서다. 그래서 냉각 설계는 열역학보다 <strong>구멍 배치와 압력 차</strong>의 싸움이다.</p>
+        <p>이 절에서 먼저 볼 것은 <strong>스월러</strong>다. 라이너 벽의 열부하를 정하는 것이 ‘불꽃이 벽에 얼마나 가까이 붙어 있느냐’이고, 그 불꽃의 자리를 정하는 것이 스월러와 재순환 영역이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch02-photo1-swirler-dome.jpg" width="1300" height="1031" loading="lazy" decoding="async" alt="원형 금속 케이싱을 열어 놓은 연소기 입구 디퓨저와 연료 매니폴드 사진. 가운데 원형 돔에 여러 개의 연료 노즐 자리가 있고, 뒤쪽으로 디퓨저와 배관이 이어진다.">
+          <figcaption>그림 2-1. <strong>연소기 입구 디퓨저와 연료 매니폴드</strong>(NASA 루이스 연구소, 1980년). 디퓨저가 압축기 출구의 빠른 공기를 늦추고, 매니폴드가 연료를 노즐로 나눠 보낸다. 노즐 자리마다 스월러가 붙어 불꽃을 붙잡는다.<span class="credit">사진: Daniel Laity / NASA Lewis, <a href="https://commons.wikimedia.org/wiki/File:COMBUSTOR_INLET_DIFFUSER_AND_FUEL_MANIFOLD_OF_COMBUSTOR_-_NARA_-_17500279.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 스월러와 중심 재순환 영역(CRZ) — 선회 수 S가 화염을 붙잡는다</h2>
+        <p><strong>스월러(swirler)</strong>는 연료 노즐 둘레에 기울어진 베인(vane)을 둘러, 들어오는 공기에 <strong>접선 방향 속도</strong>를 주는 장치다. 공기 속도 <i>U</i>가 베인 각도 θ로 비스듬히 통과하면 축방향 <i>U</i><sub>a</sub> = <i>U</i> cosθ, 접선방향 <i>U</i><sub>t</sub> = <i>U</i> sinθ가 된다. 45° 베인·60 m/s라면 둘 다 42.4 m/s다.</p>
+        <p>돌기 시작한 공기는 원심력 때문에 바깥쪽 압력이 높아지고, 중심 축방향 압력이 낮아진다. 그 압력 차가 하류의 가스를 도로 끌어들여, 노즐 바로 뒤에 <strong>도넛 모양의 소용돌이 기둥</strong>을 만든다. 이것이 <strong>중심 재순환 영역(Central Recirculation Zone, CRZ)</strong>이다. 강도를 재는 수가 <strong>선회 수(Swirl Number) S</strong>다. 베인 각도로 만든 평판 스월러는 <strong>S = (2/3) tanθ</strong>로 어림한다. θ 30°면 0.385, 45°면 <strong>0.667</strong>, 60°면 1.155다. 경험칙으로 <strong>S &gt; 0.6</strong>이면 CRZ가 생긴다.</p>
+        <p>CRZ가 있는 까닭에 불이 꺼지지 않는다. ① 돌리는 힘이 생기고 → ② 중심 압력이 낮아져 하류 가스가 되돌아오고 → ③ 방금 탄 <strong>뜨거운 가스</strong>가 신선한 혼합기를 계속 데워 점화한다. ④ 체류시간이 <strong>0.2~0.5 ms</strong> 더 늘어 Da를 1에서 5~6으로 올린다(1장·프롤로그 식 0-3). ⑤ 대신 너무 세면(θ 60°, S 1.15) 압력 손실과 역화 위험이 커진다. 그래서 실무의 스월러는 대개 S 0.5~0.8 사이에 앉는다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p24-ch02-fig1-swirler-crz.png" width="1600" height="980" loading="lazy" decoding="async" alt="연소기 돔과 스월러·중심 재순환 영역 도해. 왼쪽 디퓨저에서 공기가 들어와 가운데 스월러를 통과하고, 노즐 뒤에 위아래 두 덩어리의 중심 재순환 영역이 형성되며, 아래쪽에는 소용돌이 화살표가 있다. 라이너 벽을 따라 막냉각 공기 막이 흐르고, 뒤쪽에서 2차·희석 제트가 안쪽으로 뿜어지며, 맨 오른쪽으로 터빈으로 나가는 화살표가 있다. 아래 왼쪽에는 베인 각도 30도, 45도, 60도의 선회 수 0.38, 0.67, 1.15와 S=0.6 문턱 막대 그래프, 아래 오른쪽에는 재순환 영역이 화염을 붙잡는 여섯 단계 설명이 있다.">
+          <figcaption>그림 2-2. 스월러와 중심 재순환 영역(공기 왼쪽 → 오른쪽). 스월러를 지난 공기가 노즐 뒤에 CRZ를 만들고, 그 안에서 뜨거운 가스가 신선한 혼합기를 점화한다. 아래 왼쪽: 베인 각도별 선회 수 S = (2/3) tanθ — S 0.6이 CRZ 생성 문턱이다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch02-photo2-swirl-nozzle.jpg" width="1300" height="1022" loading="lazy" decoding="async" alt="하얀 배경에 놓인 F-100 엔진의 부분 선회 연료 노즐 사진. 왼쪽에 원형 플랜지가 있고, 가운데 긴 관을 지나 오른쪽 끝에 둥근 노즐 헤드가 있으며, 헤드에는 작은 구멍들과 소용돌이 기구가 보인다. 아래에 NASA 루이스 미터 눈금자가 있다.">
+          <figcaption>그림 2-3. <strong>F-100 엔진의 부분 선회(partial swirl) 연료 노즐</strong>(NASA 루이스). 노즐 끝의 소용돌이 기구가 연료와 공기에 회전을 주어, 연료 노즐 하나가 곧 스월러 역할을 겸한다.<span class="credit">사진: NASA Lewis / NARA, <a href="https://commons.wikimedia.org/wiki/File:F-100_PARTIAL_SWIRL_FUEL_NOZZLE_-_NARA_-_17471627.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-2-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-1</span><h3 class="formula-card__title">선회 수 S — 베인 각도가 중심 재순환 영역을 만든다</h3></div>
+          <p class="formula-card__where">평판 베인 스월러 · 각운동량 플럭스 비 · CRZ 문턱</p>
+          <p class="formula-card__why">스월러가 공기에 준 ‘돌리는 힘(각운동량)’이 ‘밀어 내는 힘(축방향 운동량)’에 비해 얼마나 큰가를 재는 수다. 일반 정의는 각운동량 플럭스 ÷ (반경 × 축방향 운동량 플럭스)이고, 평판 베인에서는 (2/3)tanθ로 줄어든다. S가 0.6을 넘으면 중심 압력이 낮아져 하류 가스가 되돌아온다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">평판 베인</span><span class="eq-body">S = (2/3) · tanθ</span></div>
+            <div class="eq-line"><span class="eq-label">일반 정의</span><span class="eq-body">S = <i>G</i><sub>θ</sub> / (<i>R</i> · <i>G</i><sub>z</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">속도 성분</span><span class="eq-body"><i>U</i><sub>t</sub> = <i>U</i> sinθ · <i>U</i><sub>a</sub> = <i>U</i> cosθ</span></div>
+            <div class="eq-line"><span class="eq-label">값 (θ 30° · 45° · 60°)</span><span class="eq-body">S = 0.385 · <strong>0.667</strong> · 1.155</span></div>
+            <div class="eq-line"><span class="eq-label">θ 45° · U 60 m/s</span><span class="eq-body"><i>U</i><sub>t</sub> = <i>U</i><sub>a</sub> = <strong>42.4 m/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">CRZ 문턱</span><span class="eq-body"><strong>S &gt; 0.6</strong> → 중심 재순환 영역 형성</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">S</td><td><span class="sym-term">선회 수</span> <span class="sym-origin">(swirl number)</span><br><span class="sym-desc">각운동량 플럭스 ÷ (반경 × 축방향 운동량 플럭스)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">θ</td><td><span class="sym-term">베인 각도</span> <span class="sym-origin">(vane angle)</span><br><span class="sym-desc">축에서 기울어진 각. 평판 베인 근사</span></td><td class="sym-unit-cell">deg</td></tr>
+            <tr><td class="sym-cell"><i>G</i><sub>θ</sub>, <i>G</i><sub>z</sub></td><td><span class="sym-term">각운동량·축방향 운동량 플럭스</span> <span class="sym-origin">(angular / axial momentum flux)</span></td><td class="sym-unit-cell">N·m · N</td></tr>
+            <tr><td class="sym-cell"><i>R</i></td><td><span class="sym-term">스월러 반경</span> <span class="sym-origin">(swirler radius)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell"><i>U</i>, <i>U</i><sub>t</sub>, <i>U</i><sub>a</sub></td><td><span class="sym-term">합성 속도, 접선·축방향 성분</span> <span class="sym-origin">(total, tangential, axial velocity)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell">CRZ</td><td><span class="sym-term">중심 재순환 영역</span> <span class="sym-origin">(Central Recirculation Zone)</span><br><span class="sym-desc">노즐 뒤 중심에 하류 가스가 되돌아오는 소용돌이 기둥</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 실제 스월러는 베인 외에도 <strong>스월 컵(swirl-cup)</strong>, <strong>레이디얼 베인</strong>, <strong>듀얼 스월러(안쪽·바깥쪽 반대 회전)</strong> 등이 있다. 듀얼 스월러는 두 소용돌이의 전단층에서 혼합을 높이고 CRZ를 더 강하게 만든다. S가 너무 작으면(θ 30°·S 0.38) CRZ가 없어 불꽃이 벽 쪽 모서리로 밀려 라이너를 태운다.</p>
+        </section>
+
+        <h2 id="sec3">3. 라이너 냉각 — 루버 필름 vs 이퓨전 + TBC</h2>
+        <p><strong>루버 필름 냉각(film cooling)</strong>은 벽에 경사진 구멍(루버) 하나를 뚫어, 냉각 공기를 벽면을 따라 흐르게 하는 가장 기본적인 방법이다. 벽에서 온도의 기준은 <strong>단열 막온도 <i>T</i><sub>aw</sub></strong>다. 냉각 효율 <strong>η</strong>가 0.60이면, 1,700 K 가스와 700 K 냉각 공기 사이에서 <i>T</i><sub>aw</sub> = 1,700 − 0.60 × (1,700 − 700) = <strong>1,100 K</strong>가 된다. 이 막은 구멍에서 멀어질수록 희석되고 섞이며 약해지므로, 구멍을 촘촘히 두거나 간격을 짧게 끊는다.</p>
+        <p><strong>이퓨전(발한) 냉각(effusion cooling)</strong>은 벽에 수백 개의 작은 경사 구멍을 촘촘히 뚫어, 냉각 공기를 벽 전체에서 ‘스며 나오게’ 한다. 구멍이 작고 많아 막이 끊기지 않으며 효율이 0.70까지 오른다 → <i>T</i><sub>aw</sub> = <strong>1,000 K</strong>. 여기에 한 겹을 더 두는 <strong>이중벽(충돌·임핀지먼트 + 이퓨전)</strong>은 바깥 셸의 충돌 구멍이 안쪽 라이너 뒷면을 때려 열을 빼고, 내벽의 발한 구멍으로 공기가 나와 고른 막을 만든다.</p>
+        <p><strong>TBC(열차폐 코팅, Thermal Barrier Coating)</strong>는 금속 위에 세라믹을 입힌다. 대표 재료는 <strong>YSZ</strong>(yttria-stabilized zirconia — 이트리아로 안정화한 지르코니아, ZrO<sub>2</sub>에 Y<sub>2</sub>O<sub>3</sub> 7~8 wt%). 열전도율이 <strong>약 1.0 W/(m·K)</strong>로 금속(10~20)의 10분의 1이다. 두께 250 μm면 630 kW/m²의 열유속에서 <strong>Δ<i>T</i> = q t / k = 157.5 K</strong>를 벽 앞에서 먼저 떨어낸다. 필름 냉각(<i>T</i><sub>aw</sub> 1,100 K)과 겹치면 금속이 <strong>942.5 K</strong>까지 내려가고, 이퓨전(1,000 K) + TBC면 <strong>822.5 K</strong>가 된다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p24-ch02-fig2-cooling-wall.png" width="1600" height="960" loading="lazy" decoding="async" alt="라이너 냉각 두 방식을 그린 단면 도해. 왼쪽 A는 루버 필름 냉각으로, 금속 벽을 비스듬히 통과한 경사 구멍에서 냉각 공기가 나와 윗면을 따라 막을 이루고, 1,700켈빈 연소 가스와 700켈빈 냉각 공기, 1,100켈빈의 단열 막온도를 숫자로 적었다. 오른쪽 B는 이퓨전 냉각과 TBC로, 세라믹 TBC 250마이크로미터 층 아래 금속 라이너에 촘촘한 경사 발한홀이 있고 바깥 셸의 충돌구멍을 지난 공기가 스며 나온다. 맨 아래에는 700켈빈에서 1,700켈빈까지 온도 사다리가 점으로 표시되어 있다.">
+          <figcaption>그림 2-4. 벽을 지키는 두 가지(가스 왼쪽 → 오른쪽). A 루버 필름 냉각 — 경사 구멍 하나로 막을 만든다(η 0.60 · <i>T</i><sub>aw</sub> 1,100 K · q 630 kW/m²). B 이퓨전 + TBC — 충돌 → 발한(스며 나옴) → TBC 250 μm가 157.5 K를 먼저 떨어낸다(η 0.70 · <i>T</i><sub>aw</sub> 1,000 K · 금속 942.5 K).</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch02-photo3-tbc-liner.jpg" width="1300" height="1025" loading="lazy" decoding="async" alt="하얀 배경 위에 놓인 원통형 연소기 라이너와 돔의 사진. 겉면이 어두운 회색 코팅으로 덮여 있고, 아래쪽에 NASA 루이스의 미터 눈금자가 놓여 있다.">
+          <figcaption>그림 2-5. NASA 열차폐 코팅(<strong>TBC</strong>)을 분사 도포한 <strong>연소기 라이너와 돔</strong>(NASA 루이스, 1978년). 금속 표면이 아니라 세라믹이 먼저 1,700 K 가스를 본다.<span class="credit">사진: Donald Huebler / NASA Lewis, <a href="https://commons.wikimedia.org/wiki/File:COMBUSTOR_LINER_AND_COMBUSTOR_DOME_SHOWING_SPRAYED_NASA_TBC_COATING_-_NARA_-_17422779.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch02-photo4-liners.jpg" width="1300" height="1016" loading="lazy" decoding="async" alt="하얀 배경 위에 나란히 놓인 세 개의 원통형 연소기 라이너 사진. 금속 링 표면에 촘촘한 작은 구멍들이 줄지어 나 있고, 위쪽 가장자리에 푸른색과 붉은색 띠가 있다.">
+          <figcaption>그림 2-6. <strong>연소기 라이너 세 가지</strong>(NASA 루이스, 1978년). 표면의 촘촘한 구멍이 2차·희석 공기와 냉각 공기를 보내는 자리다. 구멍의 크기·간격·각도가 막냉각과 패턴 팩터를 정한다.<span class="credit">사진: Greg LeCrone / NASA Lewis, <a href="https://commons.wikimedia.org/wiki/File:COMBUSTOR_LINERS_-_NARA_-_17445693.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-2-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-2</span><h3 class="formula-card__title">막냉각 효율 η과 단열 막온도 <i>T</i><sub>aw</sub></h3></div>
+          <p class="formula-card__where">루버 필름 냉각 · 이퓨전 냉각 · 열유속</p>
+          <p class="formula-card__why">벽이 가스로부터 실제로 ‘보는’ 온도는 가스 온도가 아니라 냉각 막이 섞인 단열 막온도 <i>T</i><sub>aw</sub>다. η가 1이면 벽이 냉각 공기 온도(700 K)를 보고, 0이면 가스 온도(1,700 K)를 본다. η는 구멍 형상·간격·분사비로 정해지며, 필름 0.5~0.6, 이퓨전 0.7 안팎이 대표값이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">η = (<i>T</i><sub>g</sub> − <i>T</i><sub>aw</sub>) / (<i>T</i><sub>g</sub> − <i>T</i><sub>c</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">단열 막온도</span><span class="eq-body"><i>T</i><sub>aw</sub> = <i>T</i><sub>g</sub> − η · (<i>T</i><sub>g</sub> − <i>T</i><sub>c</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">열유속</span><span class="eq-body">q = <i>h</i> · (<i>T</i><sub>g</sub> − <i>T</i><sub>aw</sub>) + q<sub>rad</sub></span></div>
+            <div class="eq-line"><span class="eq-label">필름 (η 0.60)</span><span class="eq-body"><i>T</i><sub>aw</sub> = 1,700 − 0.60 × 1,000 = <strong>1,100 K</strong> · q = 800 × 600 + 150k = <strong>630 kW/m²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">이퓨전 (η 0.70)</span><span class="eq-body"><i>T</i><sub>aw</sub> = <strong>1,000 K</strong> · q = 800 × 700 + 150k = <strong>710 kW/m²</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">η</td><td><span class="sym-term">막냉각 효율</span> <span class="sym-origin">(film / adiabatic cooling effectiveness)</span><br><span class="sym-desc">0~1. 클수록 벽이 차갑다</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>g</sub>, <i>T</i><sub>c</sub></td><td><span class="sym-term">연소 가스 온도, 냉각 공기 온도</span> <span class="sym-origin">(hot gas / coolant temperature)</span><br><span class="sym-desc">1,700 K · 700 K</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>aw</sub></td><td><span class="sym-term">단열 막온도</span> <span class="sym-origin">(adiabatic wall temperature)</span><br><span class="sym-desc">냉각 막이 가스와 섞인 뒤 벽이 보는 기준 온도</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>h</i></td><td><span class="sym-term">대류 열전달 계수</span> <span class="sym-origin">(convective heat transfer coefficient)</span><br><span class="sym-desc">800 W/(m²·K) 가정</span></td><td class="sym-unit-cell">W/(m²·K)</td></tr>
+            <tr><td class="sym-cell">q<sub>rad</sub></td><td><span class="sym-term">복사 열유속</span> <span class="sym-origin">(radiative heat flux)</span><br><span class="sym-desc">150 kW/m² 가정</span></td><td class="sym-unit-cell">kW/m²</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 이퓨전은 η가 높은 대신 <strong>열유속 자체가 조금 더 크다</strong>(1,000 K와 1,100 K 차이). 그래도 금속 온도가 낮아지는 것이 이득이다. 막냉각은 구멍에서 멀어질수록 η가 떨어지므로, 구멍 간격을 짧게 하고 이퓨전처럼 여러 줄로 깐다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-2-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-3</span><h3 class="formula-card__title">TBC 열저항 — 세라믹 250 μm가 먼저 157.5 K를 떨어낸다</h3></div>
+          <p class="formula-card__where">1차원 정상 열전도 · YSZ · EB-PVD/APS</p>
+          <p class="formula-card__why">금속 위에 전도율이 낮은 세라믹 층을 입히면, 같은 열유속 q가 흐를 때 세라믹 양단에 ΔT = q·t/k의 온도 차가 생긴다. 이만큼 금속이 보는 온도가 내려간다. 두께 t를 키우면 ΔT가 커지지만, 층이 두꺼울수록 박리·잔류 응력이 커져 250~350 μm가 실용 범위다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">1차원 열전도</span><span class="eq-body">Δ<i>T</i><sub>TBC</sub> = <i>q</i> · <i>t</i> / <i>k</i></span></div>
+            <div class="eq-line"><span class="eq-label">YSZ 물성</span><span class="eq-body"><i>k</i> ≈ <strong>1.0 W/(m·K)</strong> (APS 0.8~1.2 · EB-PVD 1.5~2.0)</span></div>
+            <div class="eq-line"><span class="eq-label">t 0.25 mm · q 630 kW/m²</span><span class="eq-body">Δ<i>T</i> = 630,000 × 0.00025 / 1.0 = <strong>157.5 K</strong> → 금속 1,100 − 158 = <strong>942.5 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">t 0.15 mm · 0.35 mm</span><span class="eq-body">Δ<i>T</i> = 94.5 K · 220.5 K → 금속 1,005.5 K · 879.5 K</span></div>
+            <div class="eq-line"><span class="eq-label">이퓨전 + TBC 0.25 mm</span><span class="eq-body">q 710 kW/m² → Δ<i>T</i> = <strong>177.5 K</strong> → 금속 <strong>822.5 K</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">Δ<i>T</i><sub>TBC</sub></td><td><span class="sym-term">TBC 양단 온도 차</span> <span class="sym-origin">(temperature drop across the TBC)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>q</i></td><td><span class="sym-term">열유속</span> <span class="sym-origin">(heat flux)</span><br><span class="sym-desc">630~710 kW/m²</span></td><td class="sym-unit-cell">W/m²</td></tr>
+            <tr><td class="sym-cell"><i>t</i></td><td><span class="sym-term">TBC 두께</span> <span class="sym-origin">(coating thickness)</span><br><span class="sym-desc">0.15~0.35 mm</span></td><td class="sym-unit-cell">m · mm</td></tr>
+            <tr><td class="sym-cell"><i>k</i></td><td><span class="sym-term">열전도율</span> <span class="sym-origin">(thermal conductivity)</span><br><span class="sym-desc">YSZ 1.0 W/(m·K) 가정</span></td><td class="sym-unit-cell">W/(m·K)</td></tr>
+            <tr><td class="sym-cell">TBC</td><td><span class="sym-term">열차폐 코팅</span> <span class="sym-origin">(Thermal Barrier Coating)</span><br><span class="sym-desc">APS: 대기 플라즈마 분사 · EB-PVD: 전자빔 증착</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">YSZ</td><td><span class="sym-term">이트리아 안정화 지르코니아</span> <span class="sym-origin">(yttria-stabilized zirconia)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 실제 TBC 시스템은 세라믹 위에 가스가 스며들지 않도록 ‘얇은 금속 본드코트’를 금속 쪽에 둔다. EB-PVD(전자빔 증착)는 기둥 모양 미세구조로 변형을 견디고, APS(대기 플라즈마 분사)는 층상 구조로 전도율이 더 낮다. 위 계산은 세라믹 층만의 1차원 열저항이다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. 라이너 벽을 지키는 세 가지 방법 비교</caption>
+            <thead><tr><th>방법</th><th>원리</th><th>대표 효율·온도</th><th>장점</th><th>한계</th></tr></thead>
+            <tbody>
+              <tr><th>루버 필름 냉각</th><td>벽의 경사 구멍에서 냉각 공기를 벽면을 따라 흘려 막을 만든다</td><td>η 0.60 · <i>T</i><sub>aw</sub> 1,100 K · q 630 kW/m²</td><td>구조가 단순 · 압력 손실 작음</td><td>구멍에서 멀어지면 막이 약해진다</td></tr>
+              <tr><th>이퓨전(발한) 냉각</th><td>수백 개의 작은 경사 구멍으로 벽 전체에서 공기가 스며 나온다</td><td>η 0.70 · <i>T</i><sub>aw</sub> 1,000 K · q 710 kW/m²</td><td>막이 끊기지 않는다 · 냉각 공기를 고르게 쓴다</td><td>가공(구멍) 많고 압력 손실이 조금 크다</td></tr>
+              <tr><th>TBC (YSZ)</th><td>금속 위에 세라믹 250 μm를 입혀 온도 차를 먼저 떨어낸다</td><td>Δ<i>T</i> 157.5 K · 필름+TBC 금속 942.5 K · 이퓨전+TBC 822.5 K</td><td>냉각 공기를 더 쓰지 않고 금속을 식힌다</td><td>박리·열 피로 · 두께 한계(0.25~0.35 mm)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-1. 세 방법은 경쟁이 아니라 <strong>겹쳐 쓴다</strong> — 이퓨전 위에 TBC를 입히면 금속 822.5 K까지 내려간다(<code>ch02/tbc_effusion/T_metal</code>).</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 꺼짐 · 역화 · 패턴 팩터 — 불꽃이 떠나거나, 넘치거나, 한쪽만 뜨겁거나</h2>
+        <p>화염 안정화의 실패는 세 가지 모습으로 나타난다.</p>
+        <p><strong>① 꺼짐(blowout / lean blowout, LBO)</strong> — 공기 유량이 커지거나 연료가 줄어 φ가 <strong>희박 꺼짐 한계</strong>(대표 φ 0.45) 아래로 내려가면 CRZ가 신선한 혼합기를 데울 틈이 없어 불이 꺼진다. Da가 1 근처로 내려가는 것과 같은 이야기다(프롤로그 식 0-3).</p>
+        <p><strong>② 역화(flashback)</strong> — 반대로 <strong>화염 속도 <i>S</i><sub>L</sub></strong>이 국부 유동 속도를 넘으면, 불이 스월러·노즐·예혼합관 안으로 거꾸로 들어간다. Jet A-공기의 층류 화염 속도는 φ 0.6에서 0.4 m/s 안팎이고 스월러 통과 속도는 60 m/s라 여유가 <strong>150배</strong>지만, 저출력·고온·수소 혼합처럼 화염 속도가 커지면 위험해진다. 그래서 LPP(1장)는 예혼합관 설계가 까다롭다.</p>
+        <p><strong>③ 패턴 팩터(pattern factor, PF, 또는 OTDF)</strong> — 연소실 출구 온도는 평균이 아니라 <strong>최댓값</strong>이 터빈을 태운다. PF = (출구 최고 온도 − 평균) ÷ (평균 − 압력기 출구 온도)다. 평균 1,700 K·<i>T</i><sub>3</sub> 700 K에서 최고가 1,900 K면 PF = 200 / 1,000 = <strong>0.20</strong>이고, 1,950 K면 0.25다. 항공용 가스터빈은 PF 0.15~0.25를 목표로 하고, 그 값을 좌우하는 것이 <strong>희석 공기 구멍의 배치·침투 깊이</strong>다(11편 8장의 희석 제트 계산).</p>
+
+        <section class="formula-card" id="eq-2-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-4</span><h3 class="formula-card__title">패턴 팩터 PF(OTDF) — 평균이 아니라 최댓값이 터빈을 태운다</h3></div>
+          <p class="formula-card__where">출구 온도 분포 · OTDF · RTDF</p>
+          <p class="formula-card__why">출구 평균 온도가 1,700 K로 맞아도 한 귀퉁이가 1,900 K면 그 한 곳이 터빈 노즐의 수명을 정한다. PF는 ‘최고점이 평균 위로 얼마나 튀었나’를 ‘연소실이 올린 온도(평균 − 입구)’로 나눈 값이다. 1에 가까우면 온도가 거의 균일하다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">PF = (<i>T</i><sub>max</sub> − <i>T</i><sub>avg</sub>) / (<i>T</i><sub>avg</sub> − <i>T</i><sub>3</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">예 (최고 1,900 K)</span><span class="eq-body">PF = (1,900 − 1,700) / (1,700 − 700) = <strong>0.20</strong></span></div>
+            <div class="eq-line"><span class="eq-label">최고 1,850 · 1,950 · 2,000 K</span><span class="eq-body">PF = 0.15 · 0.25 · 0.30</span></div>
+            <div class="eq-line"><span class="eq-label">방사형(RTDF)</span><span class="eq-body">RTDF = (<i>T</i><sub>max,r</sub> − <i>T</i><sub>avg</sub>) / (<i>T</i><sub>avg</sub> − <i>T</i><sub>3</sub>) — 반경 방향 최고로 같은 꼴</span></div>
+            <div class="eq-line"><span class="eq-label">설계 목표</span><span class="eq-body">항공용 PF <strong>0.15 ~ 0.25</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">PF</td><td><span class="sym-term">패턴 팩터</span> <span class="sym-origin">(pattern factor)</span><br><span class="sym-desc">OTDF(Overall Temperature Distribution Factor)와 같은 꼴</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>max</sub>, <i>T</i><sub>avg</sub></td><td><span class="sym-term">출구 최고 온도, 평균 온도</span> <span class="sym-origin">(maximum / average exit temperature)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>3</sub></td><td><span class="sym-term">압축기 출구(연소기 입구) 온도</span> <span class="sym-origin">(compressor delivery temperature)</span><br><span class="sym-desc">700 K</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">RTDF</td><td><span class="sym-term">반경 방향 온도 분포 계수</span> <span class="sym-origin">(Radial Temperature Distribution Factor)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> PF를 낮추는 가장 직접적인 방법은 <strong>희석 공기를 출구 가까이에서 고르게 섞는 것</strong>이다. 희석 제트의 운동량비 J와 침투 깊이(구멍 지름의 √J배)가 그 도구다 — 11편 8장에서 지름 8 mm 구멍 128개·제트 88 m/s·J 4.2로 계산한 그 이야기다. 이 장은 ‘최댓값이 수명을 정한다’는 관점만 기억하면 된다.</p>
+        </section>
+
+        <h2 id="sec5">5. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. 스월러 — 베인 45°, 유속 60 m/s</strong>
+          평판 베인 스월러에 공기가 <i>U</i> = 60 m/s로 들어간다. 베인 각도 45°다. (1) 선회 수 S를 구하라. (2) 중심 재순환 영역이 생기는가? (3) 접선·축방향 속도를 구하라. (4) 베인 각도를 30°로 낮추면 S는 얼마이며 어떤 일이 생기는가?
+        </div>
+        <p><strong>풀이.</strong> (1) S = (2/3) tan45° = (2/3) × 1 = <strong>0.667</strong>. (2) S 0.6을 넘으므로 <strong>CRZ가 생긴다</strong>. (3) <i>U</i><sub>t</sub> = 60 × sin45° = 42.4 m/s, <i>U</i><sub>a</sub> = 60 × cos45° = <strong>42.4 m/s</strong>. (4) S = (2/3) tan30° = <strong>0.385</strong> &lt; 0.6 → CRZ가 없어져 불꽃이 벽·모서리 쪽으로 밀리고 라이너 열부하가 커진다.</p>
+        <div class="callout">
+          <strong>예제 2. 냉각 — 막냉각·이퓨전·TBC와 패턴 팩터</strong>
+          연소 가스 1,700 K, 냉각 공기 700 K, 대류 계수 800 W/(m²·K), 복사 150 kW/m²다. (1) 필름 냉각 η 0.60일 때 <i>T</i><sub>aw</sub>와 열유속 q를 구하라. (2) 이퓨전 η 0.70이면? (3) 필름 냉각 벽에 YSZ TBC 0.25 mm(k 1.0 W/(m·K))를 입히면 금속 온도는? (4) 평균 출구 1,700 K·<i>T</i><sub>3</sub> 700 K에서 최고 온도가 1,900 K면 PF는? (5) 최고 2,000 K면?
+        </div>
+        <p><strong>풀이.</strong> (1) <i>T</i><sub>aw</sub> = 1,700 − 0.60 × 1,000 = <strong>1,100 K</strong>; q = 800 × (1,700 − 1,100) + 150,000 = 480,000 + 150,000 = <strong>630 kW/m²</strong>. (2) <i>T</i><sub>aw</sub> = <strong>1,000 K</strong>; q = 800 × 700 + 150,000 = <strong>710 kW/m²</strong>. (3) Δ<i>T</i> = 630,000 × 0.00025 / 1.0 = <strong>157.5 K</strong> → 1,100 − 157.5 = <strong>942.5 K</strong>. (4) PF = (1,900 − 1,700) / (1,700 − 700) = <strong>0.20</strong>. (5) PF = 300 / 1,000 = <strong>0.30</strong> — 목표(0.15~0.25)를 넘는다.</p>
+
+        <h2 id="sec6">6. 정리 — 그리고 3장으로</h2>
+        <p>2장의 답을 한 줄로 줄이면 이렇다. <strong>벽은 ‘덮개’로 지키고(막냉각·이퓨전·TBC), 불꽃은 ‘소용돌이’로 붙잡고(스월러·CRZ), 안정화의 실패는 꺼짐·역화·패턴 팩터 세 가지로 나타난다.</strong> 45° 스월러 하나가 S 0.667을 만들고, 250 μm 세라믹이 금속에서 157.5 K를 떨어내며, 출구 최고 온도 200 K 차이가 PF 0.20을 정한다.</p>
+        <p>3장에서는 이 원리들이 <strong>애프터버너</strong>에서 어떻게 다시 쓰이는지 본다. 터빈 뒤의 짧은 유로에 안개를 뿌리고 <strong>V-거터</strong>로 불을 붙잡으며, 1~3 kHz의 <strong>스크리치</strong>를 <strong>다공질 라이너</strong>로 잠재운다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>combustor_overview.py</code>를 실행해 <code>ch02/swirl/vane_45/S 0.666667</code>과 <code>ch02/tbc/t_0.25mm/dT 157.5</code>를 예제와 맞춰 본다. ② <code>ch02/cool_film/T_aw 1100</code>과 <code>ch02/cool_effusion/T_aw 1000</code>을 보고, η가 0.1 오를 때 벽이 100 K 식는다는 것을 확인한다. ③ <code>ch02/pattern/Tmax_1950/PF 0.25</code>를 찾아 PF 0.15~0.25 목표가 최고 온도로는 1,850~1,950 K에 해당함을 말해 본다. ④ 그림 2-2에서 베인 각도 30°와 60°의 S 값이 0.38과 1.15인데, 왜 실무가 0.5~0.8 사이를 고르는지 두 위험(CRZ 없음 vs 압력 손실·역화)을 들어 설명해 본다. ⑤ <code>ch02/flashback/margin_ratio 150</code>을 보고, 스월러 속도 60 m/s가 화염 속도 0.4 m/s보다 얼마나 큰지 직접 계산해 본다.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/citations/19750014206" rel="noopener">NASA NTRS — Combustor liner cooling / film cooling studies</a> · <a href="https://doi.org/10.1126/science.1068606" rel="noopener">Padture, Gell &amp; Jordan, Science 296 (2002) — Thermal barrier coatings for gas-turbine engine applications</a> · <a href="https://commons.wikimedia.org/wiki/File:COMBUSTOR_LINER_AND_COMBUSTOR_DOME_SHOWING_SPRAYED_NASA_TBC_COATING_-_NARA_-_17422779.jpg" rel="noopener">NASA Lewis / NARA — Combustor liner and dome showing sprayed NASA TBC coating (1978)</a> · <a href="https://commons.wikimedia.org/wiki/File:F-100_PARTIAL_SWIRL_FUEL_NOZZLE_-_NARA_-_17471627.jpg" rel="noopener">NASA Lewis / NARA — F-100 partial swirl fuel nozzle (1979)</a> · <a href="https://commons.wikimedia.org/wiki/File:COMBUSTOR_LINERS_-_NARA_-_17445693.jpg" rel="noopener">NASA Lewis / NARA — Combustor liners (1978)</a> · <a href="p17-ch08.html">11편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지</a> · <a href="p24-ch01.html">24편 1장. 가스터빈 주연소기 — 캔·캔-애뉼러·애뉼러와 저공해 연소</a> · <a href="p24-prologue.html">24편 프롤로그. 연소기가 왜 ‘바람 속에 불을 묶어 두는 방’인가</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p24-ch01.html">
+          <span class="k">이전 글</span>
+          <span class="t">24편 1장. 가스터빈 주연소기 — 캔 · 캔-애뉼러 · 애뉼러와 저공해 연소(RQL · LPP)</span>
+        </a>
+        <a class="next" href="p24-ch03.html">
+          <span class="k">다음 글</span>
+          <span class="t">24편 3장. 애프터버너(재열기) — 플레임홀더와 스크리치(Screech) 억제</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224l"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>24편 프롤로그. 연소기가 왜 ‘바람 속에 불을 묶어 두는 방’인가 — 바람과 불의 공학</title>
+<meta name="description" content="24편 「연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지」 프롤로그. 다섯 가족 연소기 지도(표 0-1), 핵심 지표 4가지(연소 효율 ηb·전체 압력 손실 Δp0/p0·다엠콜러 수 Da·열발생률 q), 전 7편 로드맵(4/7 발행), 손계산 2문항, 스크립트 combustor_overview.py·CSV 359행. 도해 3·실사 3·표 2·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p24-prologue.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="24편 프롤로그. 연소기가 왜 ‘바람 속에 불을 묶어 두는 방’인가">
+<meta property="og:description" content="연소기 다섯 가족 지도(가스터빈→애프터버너→램/스크램→로켓→RDE), 네 가지 자(ηb·Δp0/p0·Da·q), 전 7편 로드맵, 손계산 2문항, 스크립트·CSV 359행.">
+<meta property="og:url" content="https://sangwookjin.github.io/p24-prologue.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p24-prologue-fig1-combustor-map.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "24편 프롤로그. 연소기가 왜 ‘바람 속에 불을 묶어 두는 방’인가",
+  "description": "연소기 다섯 가족 지도(가스터빈→애프터버너→램/스크램→로켓→RDE), 네 가지 자(ηb·Δp0/p0·Da·q), 전 7편 로드맵, 손계산 2문항, 스크립트·CSV 359행.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p24-prologue.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p24-prologue.html",
+  "image": "https://sangwookjin.github.io/assets/img/p24-prologue-fig1-combustor-map.png",
+  "articleSection": "24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p24-outline">24편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p24-outline">24편 · 연소기 총람</a>
+        </nav>
+        <p class="eyebrow">24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지 · 프롤로그</p>
+        <span class="chip">24편 · 프롤로그</span>
+        <h1>연소기가 왜 <span style="white-space:nowrap">‘바람 속에 불을 묶어 두는 방’</span>인가</h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 25분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">엔진에서 일을 하는 것은 결국 <strong>불</strong>이다. 흡입구가 공기를 모아 압축하고(23편), 노즐이 뜨거운 가스를 내보내는(20편) 사이에서, <strong>연소기(combustor)</strong>는 압축기 출구의 <strong>700 K 공기</strong>를 <strong>1,700~2,500 K</strong>의 가스로 바꾸는 방이다. 그런데 그 방에 들어오는 공기는 빠르고, 방은 작고, 벽은 녹지 않아야 하며, 압력은 덜 잃어야 한다. 이 프롤로그는 <strong>가스터빈 → 애프터버너 → 램/스크램 → 로켓 → RDE/PDE</strong> 다섯 가족의 지도(표 0-1), 연소기를 재는 <strong>네 가지 자(연소 효율 · 압력 손실 · 다엠콜러 수 · 열발생률)</strong>, 그리고 <strong>전 7편 로드맵</strong>을 펼친다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 연소기가 하는 네 가지 일 — “작은 방에 발전소를 넣는다”</h2>
+        <p>연소실에 들어가는 공기는 보통 빠르지 않다. 가스터빈 주연소기 안의 기준 속도는 <strong>26 m/s</strong> 남짓이다(11편 8장). 하지만 그 방에서 해야 하는 일은 웬만한 발전소 부럽지 않다 — 120 kN급 터보팬의 코어가 받는 공기 <strong>25 kg/s</strong>를 <strong>700 K에서 1,700 K까지</strong> 올리면, 풀어야 할 열이 <strong>30 MW</strong>다. 14.3리터짜리 방에서 그만큼을 낸다.</p>
+        <p>그래서 연소기의 일은 네 가지로 나뉜다.</p>
+        <p><strong>① 불을 붙이고 붙잡기</strong> — 들어오는 공기는 전체 당량비 <strong>φ 0.42</strong>로 아주 묽다. 이대로는 불이 붙지 않는다. 그래서 공기를 전부 한꺼번에 넣지 않고 <strong>주연소실에 30 %만</strong> 보내 φ 1.39로 농후하게 만든 뒤, 스월러로 만든 <strong>재순환 영역</strong>에 불을 묶어 둔다(2장).</p>
+        <p><strong>② 섞고 기화시키기</strong> — 액체 연료(제트유·등유·액체수소)는 방울로 뿌려지고, 증발하고, 공기와 섞여야 탄다. 액체 로켓은 아예 <strong>분사기(injector)</strong> 하나가 성능을 좌우한다(5장).</p>
+        <p><strong>③ 빠르게 태우기</strong> — 가스터빈은 체류시간 <strong>2.70 ms</strong>, 스크램제트는 <strong>0.71 ms</strong>, RDE는 <strong>0.24 ms</strong>다. 그 시간 안에 연료가 산소를 만나 끝까지 타야 한다.</p>
+        <p><strong>④ 벽을 지키고, 압력을 덜 잃기</strong> — 1,700 K 가스 옆의 금속 벽은 1,100 K 이하로 지켜야 하고(2장), 연소실을 지나며 잃는 총압력은 가스터빈이 <strong>4 %</strong> 안팎이다. 이 넷은 서로 당긴다. 빨리 태우려면 방을 작게 해야 하고, 작으면 벽이 뜨겁고, 식히려면 공기를 빼앗아야 하며, 공기를 빼면 섞기와 희석이 나빠진다.</p>
+        <p>이 줄다리기는 <strong>가스터빈·애프터버너·램/스크램·로켓·폭굉</strong> 모두에서 똑같이 벌어진다. 다른 것은 <strong>들어오는 공기의 속도</strong>, <strong>산화제의 출처</strong>, 그리고 <strong>불을 얼마나 오래 붙잡을 수 있는가</strong>뿐이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p24-prologue-photo1-rde.jpg" width="1300" height="762" loading="lazy" decoding="async" alt="시험대에 매달린 회전폭굉 엔진의 구리색 원형 연소실을 옆에서 찍은 사진. 주황색 센서선이 여러 가닥 연결되어 있고, 뒤로 시험 설비가 보인다.">
+          <figcaption>그림 0-1. NASA 마셜 우주비행센터의 <strong>회전폭굉 엔진(Rotating Detonation Engine, RDE)</strong> 원형 시험체(2022년). 폭굉파가 환형 연소실을 한 방향으로 돌며 연소하는, 이 편의 마지막 가족이다(6장).<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:NASA_RDE.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 전체 연소기 지도 — 다섯 가족, 하나의 질문</h2>
+        <p>연소기를 가르는 첫 번째 열쇠는 <strong>산화제가 어디서 오는가</strong>다. 가스터빈·애프터버너·램제트·스크램제트는 공기를 삼키고, 로켓은 자기 산화제(산소 탱크 또는 고체 산화제 그레인)를 싣는다. 두 번째 열쇠는 <strong>유동의 속도</strong>다. 램제트와 스크램제트는 들어오는 공기가 이미 초음속이고, 그 속도가 압축 일을 대신한다(23편).</p>
+        <p>세 번째 열쇠는 <strong>불을 얼마나 오래 붙잡는가</strong>다. 가스터빈은 <strong>2.70 ms</strong>, 애프터버너는 <strong>3.21 ms</strong>를 벌어 쓰지만, 스크램제트는 <strong>0.71 ms</strong>, RDE는 <strong>0.24 ms</strong>밖에 없다. 그래서 스크램제트에는 <strong>캐비티·스트럿</strong>이, RDE에는 <strong>폭굉파</strong>가 있다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 0-1. 연소기 전체 지도 — 다섯 가족과 대표 조건 (모든 값은 <code>combustor_overview.py</code>로 계산)</caption>
+            <thead><tr><th>가족 (대표 조건)</th><th>연료 · 산화제</th><th>연소실 입구 → 출구</th><th>체류시간 τ</th><th>부피당 열발생률 q</th><th>압력 손실</th><th>대표 · 이 편</th></tr></thead>
+            <tbody>
+              <tr><th>가스터빈 주연소기<br>25 kg/s</th><td>Jet A-1 + 공기</td><td>700 K · 2.4 MPa → 1,700 K</td><td><strong>2.70 ms</strong></td><td>2,129 MW/m³<br>(93.8 MW/(m³·atm))</td><td>4 %</td><td>CFM56 · GE90 · JT9D<br><strong>1 · 2장</strong></td></tr>
+              <tr><th>애프터버너<br>60 kg/s</th><td>Jet A + 터빈 출구 여분 산소(O<sub>2</sub> 약 15 %)</td><td>900 K → 1,900 K · φ 0.43</td><td><strong>3.21 ms</strong></td><td>217 MW/m³</td><td>4 % (켜짐)</td><td>F-15 · F-22 · SR-71<br><strong>3장</strong> (22편 4장)</td></tr>
+              <tr><th>램제트 · M 3.0</th><td>Jet A + 공기</td><td>600 K → 2,100 K · φ 0.50</td><td>1.99 ms</td><td>731 MW/m³</td><td>8 %</td><td>개념 · 시험<br><strong>4장</strong></td></tr>
+              <tr><th>스크램제트 · M 6.0<br>3.14 kg/s</th><td>JP-7 + 공기</td><td>790 K → 2,500 K · φ 0.41</td><td><strong>0.71 ms</strong></td><td>941 MW/m³<br>(754 MW/(m³·atm))</td><td>10 %</td><td>X-51A(M 5.1) · X-43A(M 9.6)<br><strong>4장</strong> (9편 10·11장)</td></tr>
+              <tr><th>액체 로켓<br>RS-25급 486 kg/s</th><td>LH<sub>2</sub> + LOX</td><td>20.6 MPa · 3,500 K</td><td>2.27 ms</td><td><strong>69.4 GW/m³</strong></td><td>20 % (인젝터 차압)</td><td>RS-25 · F-1<br><strong>5장</strong></td></tr>
+              <tr><th>고체 로켓<br>SRB급 4,060 kg/s</th><td>AP/HTPB 그레인</td><td>5.4 MPa · 자유 부피 약 20 m³</td><td>약 0.8 ms</td><td>1.87 GW/m³</td><td>2 %</td><td>Space Shuttle SRB<br><strong>5장</strong></td></tr>
+              <tr><th>RDE · PDE<br>H<sub>2</sub> 2 kg/s</th><td>H<sub>2</sub> + 공기</td><td>1.5 MPa · 2,500 K</td><td><strong>0.24 ms</strong></td><td>24.8 GW/m³</td><td>5 %</td><td>NASA RDRE<br><strong>6장</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 0-1. 체류시간 τ = ρ V<sub>c</sub> / ṁ 으로 연소실 출구(또는 입구) 조건에서 어림했다. 부피 V<sub>c</sub>와 압력은 각 가족의 대표값이며, 조건이 바뀌면 값도 바뀐다. 압력 손실의 로켓 20 %는 ‘손실’이 아니라 분사기가 압력을 나눠 쓰는 설계 몫(인젝터 차압 15~25 %)이다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p24-prologue-photo2-f15-afterburner.jpg" width="825" height="829" loading="lazy" decoding="async" alt="이륙 중인 F-15 전투기의 뒷모습. 두 노즐에서 밝은 주황색 애프터버너 불꽃과 충격파 마름모가 뻗어 나가고, 하늘은 맑다.">
+          <figcaption>그림 0-2. 애프터버너를 켜고 이륙하는 <strong>F-15 이글</strong>. 터빈을 지난 가스에 연료를 한 번 더 뿌려 1,900 K 안팎으로 올리면 배기 속도가 45 % 늘고 추력은 80 % 넘게 커진다 — 대신 연료도 2.3배 먹는다(3장).<span class="credit">사진: Frank Kovalchek, <a href="https://commons.wikimedia.org/wiki/File:USAF_F-15_taking_off_using_afterburners_(2501424230).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p24-prologue-fig1-combustor-map.png" width="1600" height="1060" loading="lazy" decoding="async" alt="다섯 가족 연소기 지도. 가스터빈 주연소기, 애프터버너, 램제트·스크램제트, 로켓 연소기, RDE·PDE가 위에서 아래로 놓여 있고, 각 가족의 연료, 조건, 대표 값(체류시간·열발생률·압력 손실), 대표 기체와 담당 장이 적혀 있다. 오른쪽에는 체류시간을 로그 눈금 막대로 비교한다.">
+          <figcaption>그림 0-3. 연소기 전체 지도 — 다섯 가족과 같은 질문. 왼쪽 색 띠가 가족, 가운데가 조건과 대표 값, 오른쪽 로그 막대가 체류시간(0.24~3.21 ms)이다. 1부(프롤로그+1~3장)는 위 두 줄(가스터빈·애프터버너)을 다룬다.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 자 ① 연소 효율 η<sub>b</sub> — 연료가 낸 열을 얼마나 받았나</h2>
+        <p>연소기의 성적표 첫 칸은 <strong>연소 효율(combustion efficiency)</strong> <strong>η<sub>b</sub></strong>다. 연료를 태워 나온 실제 온도 상승이, 완전 연소했을 때의 이론(단열) 온도 상승의 얼마인가를 잰다. 1에 가까울수록 연료를 다 태웠다는 뜻이다.</p>
+        <p>에너지 수지는 한 줄이다. 공기 <i>ṁ</i><sub>a</sub>가 <i>T</i><sub>t3</sub>에서 <i>T</i><sub>t4</sub>로 오르며 받은 열이, 연료 <i>ṁ</i><sub>f</sub>가 낸 열의 η<sub>b</sub>배와 같다. 30 MW 예시에서 η<sub>b</sub>가 0.99면 <strong>30.14 MW</strong>가 공기에 들어가 <i>T</i><sub>t4</sub>가 <strong>1,704.7 K</strong>가 되고, 0.95면 <strong>28.92 MW</strong>·<strong>1,664.1 K</strong>가 된다. 4 % 차이가 <strong>40.6 K</strong> — 터빈이 받는 온도의 차이다.</p>
+        <p>가족별로 보면 가스터빈 0.99, 로켓 0.96, 애프터버너 0.95, 램제트 0.90, 스크램제트 0.80이다. 스크램제트의 0.80은 ‘기술이 모자라서’가 아니라 <strong>0.71 ms</strong> 안에 끝내야 해서다.</p>
+
+        <section class="formula-card" id="eq-0-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 0-1</span><h3 class="formula-card__title">연소 효율 η<sub>b</sub> — 실제 온도 상승 ÷ 이론 온도 상승</h3></div>
+          <p class="formula-card__where">정의 · 에너지 수지 · 연료 유량</p>
+          <p class="formula-card__why">연소실에 넣은 연료의 화학 에너지 중 실제로 공기를 데우는 몫을 잰다. η<sub>b</sub>가 0.99면 연료의 99 %가 탔다. 1 % 손실이라도 30 MW 중 0.3 MW이고, 이는 터빈 입구 온도를 40 K 낮춘다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">η<sub>b</sub> = (<i>T</i><sub>t4</sub> − <i>T</i><sub>t3</sub>) / (<i>T</i><sub>t4,ad</sub> − <i>T</i><sub>t3</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">에너지 수지</span><span class="eq-body"><i>ṁ</i><sub>a</sub> · <i>c</i><sub>p</sub> · (<i>T</i><sub>t4</sub> − <i>T</i><sub>t3</sub>) = η<sub>b</sub> · <i>ṁ</i><sub>f</sub> · LHV</span></div>
+            <div class="eq-line"><span class="eq-label">연료 유량</span><span class="eq-body"><i>ṁ</i><sub>f</sub> = <i>ṁ</i><sub>a</sub> · <i>c</i><sub>p</sub> · (<i>T</i><sub>t4</sub> − <i>T</i><sub>t3</sub>) / (η<sub>b</sub> · LHV)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (30 MW 예시)</span><span class="eq-body"><i>ṁ</i><sub>f</sub> = 25 × 1,200 × 1,000 / (0.99 × 43.0×10<sup>6</sup>) = <strong>0.705 kg/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">η<sub>b</sub> 0.99 → 0.95</span><span class="eq-body">Q 30.14 → 28.92 MW · <i>T</i><sub>t4</sub> 1,704.7 → <strong>1,664.1 K</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">η<sub>b</sub></td><td><span class="sym-term">연소 효율</span> <span class="sym-origin">(combustion efficiency)</span><br><span class="sym-desc">0~1. 연료가 낸 열 중 공기에 들어간 몫</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>t3</sub>, <i>T</i><sub>t4</sub></td><td><span class="sym-term">연소기 입구·출구 정온도</span> <span class="sym-origin">(combustor inlet / exit stagnation temperature)</span><br><span class="sym-desc">정온도 = 흐름을 멈춰 세웠을 때의 온도</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>t4,ad</sub></td><td><span class="sym-term">단열 화염온도</span> <span class="sym-origin">(adiabatic flame temperature)</span><br><span class="sym-desc">손실 없이 완전 연소했을 때의 온도</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>a</sub>, <i>ṁ</i><sub>f</sub></td><td><span class="sym-term">공기 유량, 연료 유량</span> <span class="sym-origin">(air / fuel mass flow rate)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>c</i><sub>p</sub></td><td><span class="sym-term">정압 비열</span> <span class="sym-origin">(specific heat at constant pressure)</span><br><span class="sym-desc">연소 가스 어림 1,200 J/(kg·K)</span></td><td class="sym-unit-cell">J/(kg·K)</td></tr>
+            <tr><td class="sym-cell">LHV</td><td><span class="sym-term">저위발열량</span> <span class="sym-origin">(lower heating value)</span><br><span class="sym-desc">물이 수증기로 남을 때의 발열량. Jet A-1 43.0 MJ/kg</span></td><td class="sym-unit-cell">J/kg</td></tr>
+            <tr><td class="sym-cell">Q</td><td><span class="sym-term">열방출률</span> <span class="sym-origin">(heat release rate)</span><br><span class="sym-desc">Q = η<sub>b</sub> ṁ<sub>f</sub> LHV</span></td><td class="sym-unit-cell">W</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> η<sub>b</sub>는 출구의 CO·미연 탄화수소(연소 불완전)와 라이너로 빠지는 열(손실)을 함께 반영한다. 가스터빈 주연소기는 <strong>η<sub>b</sub> ≥ 0.99</strong>가 설계 목표이고, 스크램제트는 체류시간이 짧아 0.80 안팎에서도 ‘선방’으로 본다(9편 11장).</p>
+        </section>
+
+        <h2 id="sec4">4. 자 ② 전체 압력 손실 Δ<i>p</i><sub>0</sub>/<i>p</i><sub>0</sub> — 통과의 값</h2>
+        <p>연소실은 공기를 받아들이면서 <strong>총압력(정체압)</strong>을 조금 잃는다. 난류 혼합·급확대·구멍과 냉각 틈의 저항이 그 원인이다. 이 비를 <strong>전체 압력 손실(total pressure loss)</strong>이라 한다. 가스터빈 주연소기 관행은 <strong>3~5 %</strong>(이 편 예시 4 % = 96 kPa)이고, 애프터버너는 건조 시 1.5~2 %, 켜짐 4 % 안팎, 스크램제트는 10 % 안팎, 로켓 인젝터는 <strong>차압(Δ<i>p</i>/<i>p</i><sub>c</sub>) 15~25 %</strong>를 설계 몫으로 쓴다.</p>
+        <p>압력 손실은 그대로 <strong>터빈이 일할 몫</strong>을 깎는다. 4 %를 잃으면 터빈 팽창비의 4 %가 사라지고, 이는 사이클의 일과 추력에 고스란히 반영된다. 그래서 ‘손실을 줄이려면 입구·출구를 매끄럽게’ 하고 싶지만, 손실을 줄이는 가장 쉬운 길(공기를 덜 넣고 구멍을 줄이기)은 <strong>희석·냉각을 망가뜨린다</strong>. 4 %는 그 줄다리기의 타협점이다.</p>
+
+        <section class="formula-card" id="eq-0-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 0-2</span><h3 class="formula-card__title">전체 압력 손실 Δ<i>p</i><sub>0</sub>/<i>p</i><sub>0</sub> — 연소기가 통과의 값으로 내는 비용</h3></div>
+          <p class="formula-card__where">정의 · 손실 계수 · 압력 손실의 절대값</p>
+          <p class="formula-card__why">연소실 입구 정체압 <i>p</i><sub>t3</sub>과 출구 정체압 <i>p</i><sub>t4</sub>의 차이를 입구 값으로 나눈 비다. 압축기가 애써 올린 압력 중 연소기가 갉아먹는 몫이다. 손실 계수(ζ)로 보면 기준 동압(½ρV<sub>ref</sub>²)의 몇 배인지로 표현한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">Δ<i>p</i><sub>0</sub> / <i>p</i><sub>0</sub> = (<i>p</i><sub>t3</sub> − <i>p</i><sub>t4</sub>) / <i>p</i><sub>t3</sub></span></div>
+            <div class="eq-line"><span class="eq-label">손실 계수</span><span class="eq-body">Δ<i>p</i><sub>0</sub> = ζ · ½ · <i>ρ</i><sub>ref</sub> · <i>V</i><sub>ref</sub>²</span></div>
+            <div class="eq-line"><span class="eq-label">예 (가스터빈)</span><span class="eq-body"><i>p</i><sub>t3</sub> = 2.4 MPa, 4 % → Δ<i>p</i><sub>0</sub> = <strong>96 kPa</strong></span></div>
+            <div class="eq-line"><span class="eq-label">기준 동압 (V<sub>ref</sub> 26.3 m/s)</span><span class="eq-body">½ × 11.94 × 26.3² = <strong>4.13 kPa</strong> → ζ = 96 / 4.13 = <strong>23.2</strong></span></div>
+            <div class="eq-line"><span class="eq-label">예 (로켓 인젝터)</span><span class="eq-body">Δ<i>p</i> / <i>p</i><sub>c</sub> = 20 % · <i>p</i><sub>c</sub> 20.6 MPa → <strong>4.12 MPa</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>p</i><sub>t3</sub>, <i>p</i><sub>t4</sub></td><td><span class="sym-term">연소기 입구·출구 정체압</span> <span class="sym-origin">(combustor inlet / exit total pressure)</span></td><td class="sym-unit-cell">Pa · MPa</td></tr>
+            <tr><td class="sym-cell">Δ<i>p</i><sub>0</sub></td><td><span class="sym-term">전체 압력 손실</span> <span class="sym-origin">(overall total pressure loss)</span><br><span class="sym-desc">흐름을 멈춰 세운 압력(총압)의 감소</span></td><td class="sym-unit-cell">Pa · kPa</td></tr>
+            <tr><td class="sym-cell">ζ</td><td><span class="sym-term">손실 계수</span> <span class="sym-origin">(loss coefficient)</span><br><span class="sym-desc">기준 동압의 몇 배를 잃는가</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i><sub>ref</sub>, <i>V</i><sub>ref</sub></td><td><span class="sym-term">기준 밀도, 기준 속도</span> <span class="sym-origin">(reference density / velocity)</span><br><span class="sym-desc">압축기 출구 밀도 11.94 kg/m³, 기준 속도 26.3 m/s</span></td><td class="sym-unit-cell">kg/m³ · m/s</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>c</sub></td><td><span class="sym-term">연소실 압력(로켓)</span> <span class="sym-origin">(chamber pressure)</span></td><td class="sym-unit-cell">MPa</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> ‘전체’ 압력 손실은 냉각·희석 구멍의 차압(라이너 차압, 보통 2~4 %)과 급확대·마찰을 모두 더한 값이다. 11편 8장의 120 kN급 예시에서 기준 속도 26.3 m/s·동압 4.1 kPa·ζ 23.2가 나온 것도 같은 계산이다.</p>
+        </section>
+
+        <h2 id="sec5">5. 자 ③ 체류시간과 다엠콜러 수 Da — 불이 붙을 시간이 있나</h2>
+        <p>연소실의 부피는 “얼마나 오래 머무는가”로 정한다. 공기가 연소실을 지나는 시간 <strong>체류시간(residence time)</strong> τ는 <strong>τ = ρ V<sub>c</sub> / ṁ</strong>으로 어림한다. 30 MW 애뉼러 예시에서 14.3 L·출구 밀도 4.71 kg/m³·25 kg/s면 <strong>2.70 ms</strong>다.</p>
+        <p>이 시간이 화학 반응 시간 τ<sub>chem</sub>보다 넉넉해야 불이 끝까지 탄다. 그 비가 <strong>다엠콜러 수(Damköhler number)</strong> <strong>Da = τ / τ<sub>chem</sub></strong>다. Da가 1보다 크면 머무는 시간이 반응 시간보다 길고, 1에 가까우면 ‘붙는 시간과 머무는 시간이 같다’는 뜻이라 조금만 흔들려도 꺼진다. Jet A의 τ<sub>chem</sub>을 0.5 ms로 두면 가스터빈 주연소기는 <strong>Da 5.4</strong>, 스크램제트(0.71 ms)는 <strong>Da 1.42</strong>다. 그래서 스크램제트에는 <strong>캐비티</strong>가 있어 국부 체류를 늘린다(11편 8장·9편 10장).</p>
+
+        <section class="formula-card" id="eq-0-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 0-3</span><h3 class="formula-card__title">체류시간 τ와 다엠콜러 수 Da — 머무는 시간 ÷ 타는 시간</h3></div>
+          <p class="formula-card__where">체류시간 · 다엠콜러 수 · 꺼짐(blowout)의 경계</p>
+          <p class="formula-card__why">연소실 부피를 키우면 체류시간이 늘어 Da가 커지고 안정해진다. 그러나 부피가 커지면 길고 무거워지고 벽 열부하도 는다. Da는 “이 연소실이 이 연료·이 속도에서 버틸 수 있는가”를 재는 첫 번째 잣대다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">체류시간</span><span class="eq-body">τ<sub>res</sub> = <i>ρ</i> · <i>V</i><sub>c</sub> / <i>ṁ</i></span></div>
+            <div class="eq-line"><span class="eq-label">다엠콜러 수</span><span class="eq-body">Da = τ<sub>res</sub> / τ<sub>chem</sub></span></div>
+            <div class="eq-line"><span class="eq-label">가스터빈 (14.3 L)</span><span class="eq-body">τ = 4.71 × 0.0143 / 25 = <strong>2.70 ms</strong> → Da = 2.70 / 0.50 = <strong>5.39</strong></span></div>
+            <div class="eq-line"><span class="eq-label">스크램제트 (M 6)</span><span class="eq-body">τ = 0.558 × 0.004 / 3.14 = <strong>0.71 ms</strong> → Da = <strong>1.42</strong> (JP-7)</span></div>
+            <div class="eq-line"><span class="eq-label">RDE (H<sub>2</sub>)</span><span class="eq-body">τ = 0.236 ms → Da = 0.236 / 0.005 = <strong>47.3</strong></span></div>
+            <div class="eq-line"><span class="eq-label">안정 조건</span><span class="eq-body">Da ≫ 1 안정 · Da ≈ 1 <strong>꺼짐(blowout) 경계</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">τ<sub>res</sub></td><td><span class="sym-term">체류시간</span> <span class="sym-origin">(residence time)</span><br><span class="sym-desc">가스가 연소실에 머무는 시간</span></td><td class="sym-unit-cell">s · ms</td></tr>
+            <tr><td class="sym-cell">τ<sub>chem</sub></td><td><span class="sym-term">화학 반응 시간</span> <span class="sym-origin">(chemical reaction time)</span><br><span class="sym-desc">Jet A 0.5 ms · CH<sub>4</sub> 0.2 ms · H<sub>2</sub> 0.005 ms(폭굉)</span></td><td class="sym-unit-cell">ms</td></tr>
+            <tr><td class="sym-cell">Da</td><td><span class="sym-term">다엠콜러 수</span> <span class="sym-origin">(Damköhler number)</span><br><span class="sym-desc">체류시간 ÷ 화학 반응 시간</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>V</i><sub>c</sub></td><td><span class="sym-term">연소실 부피</span> <span class="sym-origin">(combustor volume)</span></td><td class="sym-unit-cell">m³</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i></td><td><span class="sym-term">가스 밀도</span> <span class="sym-origin">(gas density)</span><br><span class="sym-desc">스크램제트 0.558 kg/m³(790 K·126.5 kPa)</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i></td><td><span class="sym-term">질량유량</span> <span class="sym-origin">(mass flow rate)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> τ<sub>chem</sub>은 온도·압력·연료에 따라 크게 달라지는 값이라, 위 숫자는 ‘같은 자로 비교하기 위한’ 어림이다. 그래서 표 0-1의 Da는 절대값보다 <strong>가족 사이의 순서</strong>(스크램제트 1.42 &lt; 가스터빈 5.4 ≪ 액체 로켓 114)로 읽는 것이 안전하다.</p>
+        </section>
+
+        <h2 id="sec6">6. 자 ④ 열발생률과 부하 매개변수 — 작은 방에 넣은 발전소</h2>
+        <p>부피당 열발생률은 <strong>q = Q / V<sub>c</sub></strong>다. 가스터빈 주연소기는 <strong>2,129 MW/m³</strong>(압력 1기압당으로 환산하면 93.8 MW/(m³·atm)), 스크램제트는 <strong>941 MW/m³</strong>, 액체 로켓은 <strong>69.4 GW/m³</strong>다. 로켓이 가스터빈보다 <strong>33배</strong>는 더 빽빽하게 태운다.</p>
+        <p>그런데 압력이 다르면 비교가 어긋난다. 압력이 높으면 반응 속도가 빨라 같은 부피에서 더 많이 태울 수 있으므로, 압력으로 나눈 <strong>q<sub>p</sub> = q/(p/p<sub>0</sub>)</strong>나 <strong>부하 매개변수 θ = ṁ<sub>a</sub>/(V<sub>c</sub>·p<sub>3</sub>)</strong>를 함께 본다. 이렇게 보면 액체 로켓(0.34 GW/(m³·atm))과 가스터빈(93.8 MW/(m³·atm))의 차이는 3.6배로 줄어든다. 로켓의 ‘무서운’ 열발생률의 절반은 <strong>20 MPa라는 높은 압력</strong>이 만든 것이다.</p>
+
+        <section class="formula-card" id="eq-0-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 0-4</span><h3 class="formula-card__title">부피당 열발생률 q와 부하 매개변수 θ</h3></div>
+          <p class="formula-card__where">열발생률 · 압력 환산 · 부하 매개변수(loading parameter)</p>
+          <p class="formula-card__why">연소실이 ‘얼마나 작은 방에서 얼마나 많은 열을 내는가’를 잰다. 압력이 높으면 같은 부피에서 더 태울 수 있으므로 압력으로 나눈 값(q<sub>p</sub>, θ)이 연소기끼리 공평한 자가 된다. 스크램제트처럼 짧은 시간에 태워야 하는 곳은 이 값이 아주 크다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">열발생률</span><span class="eq-body">q = Q / <i>V</i><sub>c</sub> = <i>ṁ</i><sub>f</sub> · LHV / <i>V</i><sub>c</sub></span></div>
+            <div class="eq-line"><span class="eq-label">압력 환산</span><span class="eq-body">q<sub>p</sub> = q / (<i>p</i><sub>3</sub> / <i>p</i><sub>0</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">부하 매개변수</span><span class="eq-body">θ = <i>ṁ</i><sub>a</sub> / (<i>V</i><sub>c</sub> · <i>p</i><sub>3</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">가스터빈</span><span class="eq-body">q = 30.44 MW / 0.0143 m³ = <strong>2,129 MW/m³</strong> · q<sub>p</sub> = 93.8 MW/(m³·atm) · θ = 0.76</span></div>
+            <div class="eq-line"><span class="eq-label">스크램제트</span><span class="eq-body">q = 3.764 MW / 0.004 m³ = <strong>941 MW/m³</strong> · q<sub>p</sub> = <strong>754 MW/(m³·atm)</strong> · θ = 6.21</span></div>
+            <div class="eq-line"><span class="eq-label">액체 로켓</span><span class="eq-body">q = 8.328 GW / 0.12 m³ = <strong>69.4 GW/m³</strong> · q<sub>p</sub> = 0.341 GW/(m³·atm) · θ = 0.20</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">q</td><td><span class="sym-term">부피당 열발생률</span> <span class="sym-origin">(volumetric heat release rate)</span><br><span class="sym-desc">연소실 1 m³가 내는 열</span></td><td class="sym-unit-cell">MW/m³ · GW/m³</td></tr>
+            <tr><td class="sym-cell">q<sub>p</sub></td><td><span class="sym-term">압력 환산 열발생률</span> <span class="sym-origin">(heat release rate per unit volume and pressure)</span></td><td class="sym-unit-cell">MW/(m³·atm)</td></tr>
+            <tr><td class="sym-cell">θ</td><td><span class="sym-term">부하 매개변수</span> <span class="sym-origin">(loading parameter)</span><br><span class="sym-desc">단위 부피·단위 압력당 공기 유량. 문헌은 지수 n≈1.75 꼴로도 쓴다</span></td><td class="sym-unit-cell">kg/(s·m³·kPa)</td></tr>
+            <tr><td class="sym-cell">Q</td><td><span class="sym-term">열방출률</span> <span class="sym-origin">(heat release rate)</span></td><td class="sym-unit-cell">MW · GW</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>3</sub>, <i>p</i><sub>0</sub></td><td><span class="sym-term">연소기 입구 압력, 표준 대기압</span> <span class="sym-origin">(combustor inlet pressure / standard atmosphere)</span></td><td class="sym-unit-cell">kPa · MPa</td></tr>
+            <tr><td class="sym-cell">LHV</td><td><span class="sym-term">저위발열량</span> <span class="sym-origin">(lower heating value)</span></td><td class="sym-unit-cell">J/kg</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> θ를 문헌의 <strong>Lefebvre 부하 매개변수</strong>와 같은 꼴로 쓰려면 θ = ṁ<sub>a</sub>/(V<sub>c</sub> P<sub>3</sub><sup>n</sup>)에서 n≈1.75를 쓴다. 이 편은 가족 비교를 쉽게 하려고 n = 1(단위 부피·압력당 유량)로 두었다. 스크램제트의 θ 6.21이 다른 가족의 10배 안팎인 것이 ‘0.71 ms의 압박’을 그대로 보여 준다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p24-prologue-fig2-four-metrics.png" width="1600" height="980" loading="lazy" decoding="async" alt="연소기 네 가지 지표를 그린 네 칸 도해. A는 연소 효율 막대(가스터빈 0.99, 로켓 0.96, 애프터버너 0.95, 램제트 0.90, 스크램제트 0.80), B는 압력 손실 막대(가스터빈 4퍼센트, 애프터버너 4퍼센트, 램제트 8퍼센트, 스크램제트 10퍼센트, 로켓 인젝터 20퍼센트), C는 다엠콜러 수 로그 막대(1.42에서 114), D는 부피당 열발생률 로그 막대(0.217에서 69.4 기가와트 매 세제곱미터)이다.">
+          <figcaption>그림 0-4. 연소기를 재는 네 가지 자 — A 연소 효율 η<sub>b</sub>, B 전체 압력 손실 Δ<i>p</i><sub>0</sub>/<i>p</i><sub>0</sub>, C 다엠콜러 수 Da(로그), D 부피당 열발생률 q(로그). 수식 카드 0-1~0-4의 핵심만 그림으로 줄였다.</figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 24편 로드맵 — 전 7편 중 4편 발행</h2>
+        <p>24편은 프롤로그와 전 6장으로 이루어진다. <strong>2026-12-24 1부(프롤로그 + 1~3장, 4 / 7)가 발행</strong>됐다. 1장은 가스터빈 주연소기(캔·캔-애뉼러·애뉼러, 공기 분배, RQL·LPP), 2장은 라이너 냉각·스월러·화염 안정화, 3장은 애프터버너와 스크리치 억제다. 2부는 4장 램제트·DMRJ·스크램제트, 5장 액체·고체·하이브리드 로켓 연소기와 연소 불안정, 6장 회전폭굉(RDE)·펄스폭굉(PDE)과 Python 1D 비교로 24편을 닫는다.</p>
+        <p>기존 글과 겹치는 부분은 깊이보다 <strong>지도와 비교</strong>에 두었다. 가스터빈 연소기 설계 계산은 <a href="p17-ch08.html">11편 8장</a>, DMRJ·X-51A 1D 해석은 <a href="sup2-ch10.html">9편 10장</a>·<a href="sup2-ch11.html">11장</a>, J58 애프터버너는 <a href="p22-ch04.html">22편 4장</a>, 흡입구는 <a href="p23-prologue.html">23편</a>, 노즐은 <a href="p20-prologue.html">20편</a>과 나란히 읽도록 상호 링크했다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p24-prologue-photo3-rs25.jpg" width="1100" height="1368" loading="lazy" decoding="async" alt="시험대에 세로로 매달린 RS-25 엔진의 아래에서 위로 찍은 사진. 노즐 출구가 둥글게 보이고, 엔진 주변에 시험 설비와 배관이 있으며, 아래로 밝은 불꽃과 연기가 퍼진다.">
+          <figcaption>그림 0-5. RS-25(옛 우주왕복선 주 엔진)의 지상 연소 시험. 액체 로켓 연소실은 20 MPa·3,500 K에서 부피당 <strong>69.4 GW/m³</strong>를 낸다 — 가스터빈의 33배다(5장).<span class="credit">사진: NASA &amp; Aerojet Rocketdyne, <a href="https://commons.wikimedia.org/wiki/File:RS-25_Engine_Hot_Fire_Test.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 0-2. 24편 「연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지」 전 7편 로드맵</caption>
+            <thead><tr><th>장</th><th>제목</th><th>핵심 내용</th><th>발행</th></tr></thead>
+            <tbody>
+              <tr><th>프롤로그</th><td>연소기가 왜 ‘바람 속에 불을 묶어 두는 방’인가</td><td>다섯 가족 지도(표 0-1), 네 가지 자(η<sub>b</sub>·Δ<i>p</i><sub>0</sub>/<i>p</i><sub>0</sub>·Da·q), 로드맵</td><td>발행</td></tr>
+              <tr><th>1장</th><td>가스터빈 주연소기 — 캔 · 캔-애뉼러 · 애뉼러와 저공해 연소(RQL · LPP)</td><td>3대 구조와 역사, 일차/중간/희석 공기 분배와 φ, RQL vs LPP — thermal NOx와 CO 상충 곡선</td><td>발행</td></tr>
+              <tr><th>2장</th><td>라이너 냉각 · 스월러 · 화염 안정화</td><td>루버 필름 · 이퓨전 · TBC(YSZ), 선회 수 S와 중심 재순환 영역(CRZ), 꺼짐·역화·패턴 팩터(OTDF)</td><td>발행</td></tr>
+              <tr><th>3장</th><td>애프터버너(재열기) — 플레임홀더와 스크리치(Screech) 억제</td><td>ΔF vs TSFC, V-거터/링 플레임홀더·스프레이 바·연료 단계화, 스크리치(횡방향 음향)와 다공질 라이너 댐퍼</td><td>발행</td></tr>
+              <tr><th>4장</th><td>램제트 · 이중모드 램제트(DMRJ) · 스크램제트</td><td>캐비티(앞벽 수직·뒷벽 22°)·스트럿·벽면 인젝터, 격리부와 열적 폐색, 모드 천이, 9편 10·11장의 1D 해석과 연결</td><td>예정</td></tr>
+              <tr><th>5장</th><td>액체·고체·하이브리드 로켓 연소기 — 인젝터와 연소 불안정</td><td>충돌·전단·동축 인젝터, 분무·혼합, 1T/2T 불안정·배플·헬름홀츠, 고체 그레인·하이브리드 후퇴율</td><td>예정</td></tr>
+              <tr><th>6장</th><td>회전폭굉(RDE) · 펄스폭굉(PDE) + Python 1D 비교</td><td>C-J 폭굉속도·셀 크기, RDE·PDE 원리와 추진 성능, 1D 비교 스크립트·CSV, 24편 완결</td><td>예정</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 0-2. 24편은 프롤로그 + 전 6장. 2026-12-24 <strong>1부(프롤로그 + 1~3장, 4 / 7) 발행</strong>.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p24-prologue-fig3-roadmap.png" width="1600" height="800" loading="lazy" decoding="async" alt="24편 로드맵 도해. 왼쪽에 프롤로그 카드, 오른쪽에 1장부터 6장까지 여섯 장 카드가 격자로 놓여 있고, 1~3장은 발행, 4~6장은 예정으로 표시되어 있으며 1부 4/7 발행이라고 적혀 있다.">
+          <figcaption>그림 0-6. 24편 전 7편(프롤로그 + 1~6장) 로드맵 — 2026-12-24 <strong>4 / 7 발행</strong>. 1부가 가스터빈 구조·공기 분배·저공해 연소, 냉각·스월러·안정화, 애프터버너·스크리치를 다룬다.</figcaption>
+        </figure>
+
+        <h2 id="sec8">8. 손계산 예제 2문항</h2>
+        <p>프롤로그의 두 식을 손으로 풀어 보자. 모든 수치는 <code>combustor_overview.py</code>와 359행 CSV로 다시 확인할 수 있다.</p>
+        <div class="callout">
+          <strong>예제 1. 연소 효율 η<sub>b</sub> — 30 MW 주연소기에서 0.99 vs 0.95</strong>
+          120 kN급 터보팬 코어가 공기 <i>ṁ</i><sub>a</sub> = 25 kg/s를 700 K·2.4 MPa로 받아 1,700 K까지 올린다. 연료는 Jet A-1(LHV 43.0 MJ/kg) 0.708 kg/s를 넣고, 연소 가스 비열은 1,200 J/(kg·K)로 두자. (1) η<sub>b</sub> = 0.99일 때 공기에 들어간 열과 출구 온도를 구하라. (2) η<sub>b</sub>가 0.95로 떨어지면 출구 온도는 몇 K 내려가는가? (3) 1,700 K를 그대로 지키려면 연료를 몇 kg/s 더 넣어야 하는가?
+        </div>
+        <p><strong>풀이.</strong> (1) Q = η<sub>b</sub> <i>ṁ</i><sub>f</sub> LHV = 0.99 × 0.708 × 43.0×10<sup>6</sup> = <strong>30.14 MW</strong>; ΔT = 30.14×10<sup>6</sup> / (25 × 1,200) = 1,004.7 K → <i>T</i><sub>t4</sub> = 700 + 1,004.7 = <strong>1,704.7 K</strong>. (2) Q = 0.95 × 0.708 × 43.0 = 28.92 MW → ΔT = 964.1 K → <i>T</i><sub>t4</sub> = <strong>1,664.1 K</strong>로 <strong>40.6 K</strong> 내려간다. (3) 1,700 K를 유지하려면 <i>ṁ</i><sub>f</sub> = 25 × 1,200 × 1,000 / (0.95 × 43.0×10<sup>6</sup>) = <strong>0.735 kg/s</strong> → <strong>0.027 kg/s</strong>(약 3.8 %) 더.</p>
+        <div class="callout">
+          <strong>예제 2. 체류시간 τ와 다엠콜러 수 Da — 방을 키우면 무엇이 바뀌나</strong>
+          가스터빈 주연소기 부피가 14.3 L, 출구 조건 1,700 K·2.3 MPa(밀도 4.71 kg/m³), 공기 유량 25 kg/s다. Jet A의 화학 반응 시간을 0.5 ms로 두자. (1) 체류시간과 Da를 구하라. (2) 부피를 10 L로 줄이면 τ와 Da는? (3) 20 L로 늘리면? (4) Da가 2 아래로 내려가면 어떤 위험이 커지는지 한 줄로.
+        </div>
+        <p><strong>풀이.</strong> (1) τ = 4.71 × 0.0143 / 25 = <strong>2.70 ms</strong>; Da = 2.70 / 0.5 = <strong>5.39</strong>. (2) 10 L: τ = 4.71 × 0.010 / 25 = <strong>1.89 ms</strong>; Da = <strong>3.77</strong>. (3) 20 L: τ = <strong>3.77 ms</strong>; Da = <strong>7.54</strong>. (4) Da가 2 아래로 내려가면 희박 꺼짐(blowout)이나 불완전 연소(CO 급증)의 위험이 커진다 — 체류가 반응보다 넉넉하지 않게 된다.</p>
+
+        <h2 id="sec9">9. 다운로드 — 이 편의 계산 스크립트와 CSV</h2>
+        <p>1부의 모든 숫자(표 0-1의 가족별 τ·q·θ, 압력 손실, 네 지표, 1장 공기 분배·RQL/LPP, 2장 선회 수·냉각·TBC·패턴 팩터, 3장 애프터버너·음향 모드·헬름홀츠 라이너)는 아래 한 스크립트에서 나온다. 표준 라이브러리만 쓰므로 <code>python3 combustor_overview.py</code> 한 줄이면 CSV를 다시 쓰고 요약을 출력한다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">combustor_overview.py — 24편 1부 통합 계산기</span>
+            <span class="dl-card__d">연소 효율·압력 손실·체류시간·다엠콜러 수·열발생률, 가족별 대표 조건(가스터빈·애프터버너·램/스크램·액체·고체 로켓·RDE), 애뉼러 공기 분배와 φ, RQL·LPP 당량비, NOx/CO 상대지수 곡선, 선회 수 S, 막냉각·이퓨전·TBC 열저항, 패턴 팩터, 애프터버너 추력 증강·TSFC, 횡방향 음향 모드와 헬름홀츠 라이너 주파수를 계산한다.</span>
+            <span class="dl-card__meta">combustor_overview.py · 22,758 B<br>sha256 5fcb796d…09eb4d</span>
+            <a class="dl-btn" href="assets/downloads/combustor_overview.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 359행 × 5열</span>
+            <span class="dl-card__t">combustor_overview.csv — 1부 표·예제 수치 전체</span>
+            <span class="dl-card__d">section · name · value · unit · note. 예: prologue_map/gas_turbine_annular/tau_res 2.69598 ms, prologue_map/afterburner/q_vol 216.541 MW/m3, prologue_map/liquid_rocket_RS25/q_vol 69.4 GW/m3, prologue_map/RDE/tau_res 0.236399 ms, ch01/RQL/quench_air_extra_pct 41.6471 %, ch01_curve/T_2300/nox_index 102.9, ch02/tbc/t_0.25mm/dT 157.5 K, ch03/AB_2100/gain_pct 95.7686 %.</span>
+            <span class="dl-card__meta">combustor_overview.csv · 17,518 B · 359행<br>sha256 734e404e…5076b9</span>
+            <a class="dl-btn" href="assets/downloads/combustor_overview.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 combustor_overview.py</code>. 맨 위 상수(<code>LHV_JETA</code>, <code>FAR_ST</code>, <code>CP_GAS</code>)와 <code>main()</code>의 대표 조건(유량·온도·압력·부피)만 바꾸면 다른 조건이 바로 계산된다.</p>
+
+        <h2 id="sec10">10. 정리 — 그리고 1장으로</h2>
+        <p>프롤로그의 답을 한 줄로 줄이면 이렇다. <strong>연소기는 ‘작은 방에 발전소를 넣고, 바람을 묶어 두는’ 곳이며, 그 성적은 연소 효율·압력 손실·다엠콜러 수·열발생률 네 가지 자로 잰다.</strong> 가스터빈은 2.70 ms·2,129 MW/m³·Δp 4 %로 ‘느긋하게 빽빽하게’, 스크램제트는 0.71 ms·941 MW/m³·Da 1.42로 ‘짧고 거칠게’, 로켓은 69.4 GW/m³·Δp 20 %로 ‘극한의 압력으로’ 태운다.</p>
+        <p>이제 1장에서 가스터빈 주연소기의 세 가지 구조 — 캔·캔-애뉼러·애뉼러 — 와 공기 분배(φ 1.39 → 0.76 → 0.51 → 0.42), 그리고 RQL·LPP 저공해 연소의 NOx/CO 상충 곡선을 본다. 2장에서 냉각·스월러·안정화, 3장에서 애프터버너와 스크리치를 본다. 2부 4~6장(램/스크램, 로켓, RDE/PDE)은 이어서 집필한다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>combustor_overview.py</code>를 실행해 <code>prologue_map/gas_turbine_annular/q_vol 2128.95</code>와 <code>liquid_rocket_RS25/q_vol 69.4</code>가 표 0-1과 맞는지 본다. ② <code>prologue_map/RDE/tau_res 0.236399 ms</code>를 보고, 같은 방(2.26×10⁻⁴ m³)을 가스터빈처럼 25 kg/s로 채우면 τ가 얼마나 줄지 계산해 본다. ③ NASA Glenn의 Combustor 페이지에서 ‘burner’ 그림을 찾아 이 프롤로그의 네 가지 자를 어디에 대는지 적어 본다. ④ 그림 0-3 오른쪽 로그 막대에서 내가 좋아하는 엔진(F-15·F-22·SR-71·X-51A·RS-25)이 어느 가족·어느 τ인지 찾아본다. ⑤ 11편 8장과 22편 4장을 먼저 읽었다면, 이 프롤로그의 2,129 MW/m³와 217 MW/m³가 그 글의 어느 숫자와 이어지는지 확인한다.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.grc.nasa.gov/www/k-12/airplane/combst1.html" rel="noopener">NASA Glenn — Combustor (How does a jet engine combustor work?)</a> · <a href="https://www.grc.nasa.gov/www/k-12/airplane/burner.html" rel="noopener">NASA Glenn — Burner</a> · <a href="https://commons.wikimedia.org/wiki/File:NASA_RDE.jpg" rel="noopener">NASA Marshall — Rotating Detonation Engine (Wikimedia Commons)</a> · <a href="https://www.nasa.gov/centers/marshall/feature/nasa-validates-revolutionary-propulsion-design-for-deep-space-missions" rel="noopener">NASA — NASA Validates Revolutionary Propulsion Design for Deep Space Missions (RDRE, 2022)</a> · <a href="p17-ch08.html">11편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지</a> · <a href="sup2-ch10.html">9편 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석</a> · <a href="p22-ch04.html">22편 4장. 애프터버너 · 이젝터 노즐 · 추력 분배의 비밀</a> · <a href="p23-prologue.html">23편 프롤로그. 흡입구가 왜 ‘엔진의 숨통’이자 마하 3+ 추력의 절반인가</a> · <a href="p20-prologue.html">20편 프롤로그. 초음속 노즐 설계·제작·실험 실전 가이드</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p23-ch06.html">
+          <span class="k">이전 글</span>
+          <span class="t">23편 6장. Python 1D 흡입구 설계 · 성능 비교와 시험 계측 실전</span>
+        </a>
+        <a class="next" href="p24-ch01.html">
+          <span class="k">다음 글</span>
+          <span class="t">24편 1장. 가스터빈 주연소기 — 캔 · 캔-애뉼러 · 애뉼러와 저공해 연소(RQL · LPP)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224l"></script>
+</body>
+</html>
