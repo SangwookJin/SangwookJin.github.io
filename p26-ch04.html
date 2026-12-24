@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>26편 4장. 공기 순환 기계(ACM)와 극저온 터보익스팬더 — 역브레이튼 · 부트스트랩, 줄-톰슨 vs 터보익스팬더 — 바람과 불의 공학</title>
-<meta name="description" content="26편 4장 — ACM과 극저온 터보익스팬더: 부트스트랩 3륜(압축기 45.7·터빈 56.0·팬 10.4 kJ/kg, 터빈 2.15→0.8 bar 283.15 K→227.4 K −45.7 °C, 냉각 0.5 kg/s 34.0 kW)·4륜 컨덴싱(터빈 2·물 제거 루프, COP 순항 0.65 vs 0.68·지상 0.17 vs 0.33)·보잉 787 무블리드(전기 CAC 4대, ACM 2대), 줄-톰슨 밸브 vs 터보익스팬더(5→1 bar 300 K: 299 K ΔT 1.0 K vs 211.5 K −61.6 °C 88.9 kJ/kg·2 kg/s 177.8 kW = 88배), 역전 온도(N2 607 K·H2 202 K·He 40 K), 공기분리·헬륨 액화·LNG, 손계산 2문항. 도해 2·실사 4·표 2·수식 카드 3·스크립트 turbomachinery_compare_1d.py 457행·CSV 226행.">
+<title>18편 4장. 공기 순환 기계(ACM)와 극저온 터보익스팬더 — 역브레이튼 · 부트스트랩, 줄-톰슨 vs 터보익스팬더 — 바람과 불의 공학</title>
+<meta name="description" content="18편 4장 — ACM과 극저온 터보익스팬더: 부트스트랩 3륜(압축기 45.7·터빈 56.0·팬 10.4 kJ/kg, 터빈 2.15→0.8 bar 283.15 K→227.4 K −45.7 °C, 냉각 0.5 kg/s 34.0 kW)·4륜 컨덴싱(터빈 2·물 제거 루프, COP 순항 0.65 vs 0.68·지상 0.17 vs 0.33)·보잉 787 무블리드(전기 CAC 4대, ACM 2대), 줄-톰슨 밸브 vs 터보익스팬더(5→1 bar 300 K: 299 K ΔT 1.0 K vs 211.5 K −61.6 °C 88.9 kJ/kg·2 kg/s 177.8 kW = 88배), 역전 온도(N2 607 K·H2 202 K·He 40 K), 공기분리·헬륨 액화·LNG, 손계산 2문항. 도해 2·실사 4·표 2·수식 카드 3·스크립트 turbomachinery_compare_1d.py 457행·CSV 226행.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
@@ -14,12 +14,12 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="바람과 불의 공학">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="26편 4장. 공기 순환 기계(ACM)와 극저온 터보익스팬더 — 역브레이튼 · 부트스트랩, 줄-톰슨 vs 터보익스팬더">
+<meta property="og:title" content="18편 4장. 공기 순환 기계(ACM)와 극저온 터보익스팬더 — 역브레이튼 · 부트스트랩, 줄-톰슨 vs 터보익스팬더">
 <meta property="og:description" content="ACM 3륜 부트스트랩 −45.7 °C·4륜 컨덴싱·787 무블리드, 터보익스팬더 5→1 bar 211.5 K·88.9 kJ/kg(줄-톰슨 1.0 K 대비 88배), 역전 온도 N2 607 K·H2 202 K·He 40 K, 손계산 2문항.">
 <meta property="og:url" content="https://sangwookjin.github.io/p26-ch04.html">
 <meta property="og:image" content="https://sangwookjin.github.io/assets/img/p26-ch04-fig1-acm-cycle.png">
 <meta property="article:published_time" content="2026-12-24">
-<meta property="article:section" content="26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프">
+<meta property="article:section" content="18편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -29,7 +29,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "26편 4장. 공기 순환 기계(ACM)와 극저온 터보익스팬더 — 역브레이튼 · 부트스트랩, 줄-톰슨 vs 터보익스팬더",
+  "headline": "18편 4장. 공기 순환 기계(ACM)와 극저온 터보익스팬더 — 역브레이튼 · 부트스트랩, 줄-톰슨 vs 터보익스팬더",
   "description": "ACM 3륜 부트스트랩 −45.7 °C·4륜 컨덴싱·787 무블리드, 터보익스팬더 5→1 bar 211.5 K·88.9 kJ/kg(줄-톰슨 1.0 K 대비 88배), 역전 온도 N2 607 K·H2 202 K·He 40 K, 손계산 2문항.",
   "inLanguage": "ko",
   "datePublished": "2026-12-24",
@@ -37,7 +37,7 @@
   "url": "https://sangwookjin.github.io/p26-ch04.html",
   "mainEntityOfPage": "https://sangwookjin.github.io/p26-ch04.html",
   "image": "https://sangwookjin.github.io/assets/img/p26-ch04-fig1-acm-cycle.png",
-  "articleSection": "26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프",
+  "articleSection": "18편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프",
   "author": {
     "@type": "Person",
     "name": "진상욱",
@@ -63,7 +63,7 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="./">홈</a>
       <a href="prologue.html">프롤로그</a>
-      <a href="index.html#p26-outline">26편 목차</a>
+      <a href="index.html#p26-outline">18편 목차</a>
       <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
       <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
@@ -77,11 +77,11 @@
   <div class="wrap">
     <article>
         <nav class="breadcrumb" aria-label="계층 위치">
-          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p26-outline">26편 · 터보머시너리 총람</a>
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p26-outline">18편 · 터보머시너리 총람</a>
         </nav>
       <header class="article-head">
-        <p class="eyebrow">26편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프 · 4장</p>
-        <span class="chip">26편 · 4장</span>
+        <p class="eyebrow">18편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프 · 4장</p>
+        <span class="chip">18편 · 4장</span>
         <h1>공기 순환 기계(ACM)와 극저온 터보익스팬더 — <span style="white-space:nowrap">역브레이튼 · 부트스트랩,</span> <span style="white-space:nowrap">줄-톰슨 vs 터보익스팬더</span></h1>
         <div class="article-meta">
           <span>2026. 12. 24.</span>
@@ -277,7 +277,7 @@
         <div class="dl-grid">
           <div class="dl-card">
             <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
-            <span class="dl-card__t">turbomachinery_compare_1d.py — 26편 2부 통합 계산기 (4~6장)</span>
+            <span class="dl-card__t">turbomachinery_compare_1d.py — 18편 2부 통합 계산기 (4~6장)</span>
             <span class="dl-card__d">ch04_acm(ACM 압축기·터빈·팬 일과 냉각 능력), ch04_expander(줄-톰슨 vs 터보익스팬더), ch05_hpftp·ch05_f1(로켓 터보펌프 양정·비속도·NPSH), ch06_turbo·ch06_ns(터보차저 1D·비속도 9대 비교), 손계산 예제 6문항과 스윕을 계산한다.</span>
             <span class="dl-card__meta">turbomachinery_compare_1d.py · 24,813 B · 457행<br>sha256 8004acf8…29c742</span>
             <a class="dl-btn" href="assets/downloads/turbomachinery_compare_1d.py" download>스크립트 내려받기</a>
@@ -291,17 +291,17 @@
           </div>
         </div>
 
-        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://en.wikipedia.org/wiki/Air_cycle_machine" rel="noopener">Wikipedia — Air cycle machine</a> · <a href="http://imartinez.etsiae.upm.es/tc3/Aircraft%20ECS.pdf" rel="noopener">Martínez, UPM — Aircraft Environmental Control System</a> · <a href="http://abcm.org.br/anais/cobem/2007/pdf/COBEM2007-2507.pdf" rel="noopener">Conceição et al., COBEM 2007 — Thermodynamic Study of Aircraft Air Conditioning Air Cycle Machines: 3-Wheel × 4-Wheel</a> · <a href="https://iifiir.org/en/fridoc/thermal-performance-of-three-wheel-and-split-wheel-air-cycle-systems-148957" rel="noopener">Singh Negi &amp; Ranganayakulu, Int. J. Refrigeration 2024 — Three-wheel and split-wheel air cycle systems (787 EECS)</a> · <a href="https://v1prep.com/library/b787-no-bleed-architecture.html" rel="noopener">Boeing 787 No-Bleed Architecture (CAC 4대·ACM 2대)</a> · <a href="https://www.cryoengconsult.com/articlesmaster/cryogenic-refrigeration-part-iv-refrigeration-by-work-expansion" rel="noopener">Limb, Cryogenic Refrigeration Part IV — Refrigeration by Work Expansion</a> · <a href="https://staff.univ-batna2.dz/sites/default/files/khama_reda/files/article_cryogenic_technology.pdf" rel="noopener">Windmeier — Cryogenic Technology, Ullmann’s Encyclopedia of Industrial Chemistry</a> · <a href="https://trc.nist.gov/cryogenics/Papers/Review/2020-Review_of_Refrigeration_Methods.pdf" rel="noopener">NIST — Review of Refrigeration Methods (2020)</a> · <a href="https://cold-facts.org/2015/09/22/turboexpanders/" rel="noopener">Cold Facts — Turboexpanders</a> · <a href="https://commons.wikimedia.org/wiki/File:Air_conditioning_pack_of_Comac_C919_(1).jpg" rel="noopener">Olivier Cleynen — Air conditioning pack of Comac C919 (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:US_Navy_100527-N-7282P-025_Aviation_Structural_Mechanic_Airman_Sammy_Alexander_cleans_out_an_air_cycling_machine_for_an_SH-60F_Sea_Hawk_helicopter.jpg" rel="noopener">U.S. Navy — SH-60F air cycling machine (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Air_conditioning_systems_of_a_Sukhoi_Superjet.jpg" rel="noopener">A. Katranzhi — Air conditioning systems of a Sukhoi Superjet (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Liquid_oxygen_plant_-_geograph.org.uk_-_7961875.jpg" rel="noopener">Alan Hughes — Liquid oxygen plant (Wikimedia Commons)</a> · <a href="p26-prologue.html">26편 프롤로그. 회전날개 하나로 압력을 올리고, 일을 뽑고, 얼리고</a> · <a href="p26-ch03.html">26편 3장. 고압 · 저압 터빈</a>.</p>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://en.wikipedia.org/wiki/Air_cycle_machine" rel="noopener">Wikipedia — Air cycle machine</a> · <a href="http://imartinez.etsiae.upm.es/tc3/Aircraft%20ECS.pdf" rel="noopener">Martínez, UPM — Aircraft Environmental Control System</a> · <a href="http://abcm.org.br/anais/cobem/2007/pdf/COBEM2007-2507.pdf" rel="noopener">Conceição et al., COBEM 2007 — Thermodynamic Study of Aircraft Air Conditioning Air Cycle Machines: 3-Wheel × 4-Wheel</a> · <a href="https://iifiir.org/en/fridoc/thermal-performance-of-three-wheel-and-split-wheel-air-cycle-systems-148957" rel="noopener">Singh Negi &amp; Ranganayakulu, Int. J. Refrigeration 2024 — Three-wheel and split-wheel air cycle systems (787 EECS)</a> · <a href="https://v1prep.com/library/b787-no-bleed-architecture.html" rel="noopener">Boeing 787 No-Bleed Architecture (CAC 4대·ACM 2대)</a> · <a href="https://www.cryoengconsult.com/articlesmaster/cryogenic-refrigeration-part-iv-refrigeration-by-work-expansion" rel="noopener">Limb, Cryogenic Refrigeration Part IV — Refrigeration by Work Expansion</a> · <a href="https://staff.univ-batna2.dz/sites/default/files/khama_reda/files/article_cryogenic_technology.pdf" rel="noopener">Windmeier — Cryogenic Technology, Ullmann’s Encyclopedia of Industrial Chemistry</a> · <a href="https://trc.nist.gov/cryogenics/Papers/Review/2020-Review_of_Refrigeration_Methods.pdf" rel="noopener">NIST — Review of Refrigeration Methods (2020)</a> · <a href="https://cold-facts.org/2015/09/22/turboexpanders/" rel="noopener">Cold Facts — Turboexpanders</a> · <a href="https://commons.wikimedia.org/wiki/File:Air_conditioning_pack_of_Comac_C919_(1).jpg" rel="noopener">Olivier Cleynen — Air conditioning pack of Comac C919 (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:US_Navy_100527-N-7282P-025_Aviation_Structural_Mechanic_Airman_Sammy_Alexander_cleans_out_an_air_cycling_machine_for_an_SH-60F_Sea_Hawk_helicopter.jpg" rel="noopener">U.S. Navy — SH-60F air cycling machine (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Air_conditioning_systems_of_a_Sukhoi_Superjet.jpg" rel="noopener">A. Katranzhi — Air conditioning systems of a Sukhoi Superjet (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Liquid_oxygen_plant_-_geograph.org.uk_-_7961875.jpg" rel="noopener">Alan Hughes — Liquid oxygen plant (Wikimedia Commons)</a> · <a href="p26-prologue.html">18편 프롤로그. 회전날개 하나로 압력을 올리고, 일을 뽑고, 얼리고</a> · <a href="p26-ch03.html">18편 3장. 고압 · 저압 터빈</a>.</p>
       </div>
 
       <nav class="pager" aria-label="글 이동">
         <a class="prev" href="p26-ch03.html">
           <span class="k">이전 글</span>
-          <span class="t">26편 3장. 고압 · 저압 터빈 — 충동/반동도 · 단결정(SX) 블레이드 · 필름 냉각</span>
+          <span class="t">18편 3장. 고압 · 저압 터빈 — 충동/반동도 · 단결정(SX) 블레이드 · 필름 냉각</span>
         </a>
         <a class="next" href="p26-ch05.html">
           <span class="k">다음 글</span>
-          <span class="t">26편 5장. 로켓 터보펌프 — 지옥을 돌리는 소형 발전소</span>
+          <span class="t">18편 5장. 로켓 터보펌프 — 지옥을 돌리는 소형 발전소</span>
         </a>
       </nav>
     </article>
@@ -311,10 +311,10 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
     <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
-    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#p25-outline">25편 목차</a> · <a href="index.html#p26-outline">26편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">20편 목차</a> · <a href="index.html#p10-outline">21편 목차</a> · <a href="index.html#p7-outline">23편 목차</a> · <a href="index.html#sup3-outline">24편 목차</a> · <a href="index.html#p6-outline">25편 목차</a> · <a href="index.html#p11-outline">26편 목차</a> · <a href="index.html#p12-outline">27편 목차</a> · <a href="index.html#p13-outline">28편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p21-outline">13편 목차</a> · <a href="index.html#p22-outline">14편 목차</a> · <a href="index.html#p23-outline">15편 목차</a> · <a href="index.html#p24-outline">16편 목차</a> · <a href="index.html#p25-outline">17편 목차</a> · <a href="index.html#p26-outline">18편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 
-<script src="assets/app.js?v=20261225a"></script>
+<script src="assets/app.js?v=20261225b"></script>
 </body>
 </html>

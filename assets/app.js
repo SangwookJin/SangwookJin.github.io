@@ -115,7 +115,7 @@
     var tree = document.getElementById("explorer-tree");
     if (!tree) return;
     var side = document.getElementById("explorer-side");
-    /* v2: 4책·8권·19편+별책 계층 트리 (책 > 권 > 편 > 장) — data-tree 키가 바뀌어 저장 상태를 새로 시작한다 */
+    /* v2: 4책·8권·28편+별책 계층 트리 (책 > 권 > 편 > 장) — data-tree 키가 바뀌어 저장 상태를 새로 시작한다 */
     var KEY = "thermo-blog-explorer-tree-v2";
     var folders = Array.prototype.slice.call(tree.querySelectorAll("details"));
 
