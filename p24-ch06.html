@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>24편 6장. 회전폭굉(RDE) · 펄스폭굉(PDE)과 Python 1D 전 연소기 비교 — 24편 완결 — 바람과 불의 공학</title>
+<meta name="description" content="24편 6장(완결) — 디플라그레이션 vs 디토네이션(ZND, C-J 1,970 m/s·압력비 15.6~17.8), 험프리 사이클과 압력 이득(η 48.2→57.8 %·등가 압력비 20.5), PDE 한계와 RDE 환형 연소실(f = V_CJ/(πD): D 0.10 m 6,271 Hz), NASA MSFC RDRE 251 s·5,800 lbf(2023)·일본 S-520-34(2024)·비너스 2025 발표, combustor_compare_1d.py·CSV 305행 5대 연소기 1D 비교(압력비·q·τ·Δp0/p0), 손계산 2문항(f·L*), 24편 완결. 도해 2·실사 2·표 2·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p24-ch06.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="24편 6장. 회전폭굉(RDE) · 펄스폭굉(PDE)과 Python 1D 전 연소기 비교 — 24편 완결">
+<meta property="og:description" content="디토네이션·험프리 사이클·압력 이득(PGC), PDE와 RDE(6,271 Hz)·최신 시험(2023~25), 5대 연소기 1D 비교 스크립트·CSV 305행, 손계산 2문항, 24편 완결 소감.">
+<meta property="og:url" content="https://sangwookjin.github.io/p24-ch06.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p24-ch06-fig1-rde-cycle.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "24편 6장. 회전폭굉(RDE) · 펄스폭굉(PDE)과 Python 1D 전 연소기 비교 — 24편 완결",
+  "description": "디토네이션·험프리 사이클·압력 이득(PGC), PDE와 RDE(6,271 Hz)·최신 시험(2023~25), 5대 연소기 1D 비교 스크립트·CSV 305행, 손계산 2문항, 24편 완결 소감.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p24-ch06.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p24-ch06.html",
+  "image": "https://sangwookjin.github.io/assets/img/p24-ch06-fig1-rde-cycle.png",
+  "articleSection": "24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p24-outline">24편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p24-outline">24편 · 연소기 총람</a>
+        </nav>
+      <header class="article-head">
+        <p class="eyebrow">24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지 · 6장</p>
+        <span class="chip">24편 · 6장</span>
+        <h1>회전폭굉(RDE) · 펄스폭굉(PDE)과 <span style="white-space:nowrap">Python 1D 전 연소기 비교 — 24편 완결</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 27분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">지금까지의 불은 모두 <strong>아음속으로 밀려가며</strong> 탔다(디플라그레이션). 충격파가 반응을 끌고 가는 <strong>초음속 폭굉(디토네이션)</strong>을 쓰면 열역학적 값이 달라진다. <strong>펄스폭굉(PDE)</strong>의 한계(밸브·소음·진동)를 <strong>회전폭굉(RDE)</strong>이 어떻게 넘는지, 그리고 24편의 다섯 가족을 <strong>하나의 1D 계산</strong>(<code>combustor_compare_1d.py</code>)으로 나란히 세워 24편을 닫는다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 디플라그레이션 vs 디토네이션 — 밀려가며 타는 불, 끌고 가는 불</h2>
+        <p>1~5장의 모든 연소는 <strong>디플라그레이션(deflagration)</strong>이다. 화염면이 열전도·확산으로 앞의 혼합기를 데워 점화하고, 그 화염면은 <strong>아음속</strong>으로 밀려간다. 압력은 거의 그대로다. 가스터빈의 확산 화염, 스크램제트의 캐비티 화염, 로켓의 분무 화염 — 다 여기에 속한다.</p>
+        <p><strong>디토네이션(detonation)</strong>은 다르다. 앞에 <strong>충격파(shock)</strong>가 서고, 그 뒤 <strong>반응대(reaction zone)</strong>에서 타는 열이 충격파를 다시 먹인다. 충격파가 혼합기를 <strong>압축</strong>하며 데워 점화하므로 화염이 <strong>초음속(M<sub>CJ</sub> 5~6)</strong>으로 스스로 전파한다 — 화염이 ‘도망가는’ 게 아니라 ‘따라잡아’ 태운다. 압력은 순간적으로 <strong>15~20배</strong> 뛴다. 이 폭굉파의 구조를 <strong>ZND 모형</strong>(Zeldovich–von Neumann–Döring)이라 한다: 선행 충격파 → 폰 노이만 봉우리 → 유도 구간(10~100 μm) → C-J 평면(M = 1) → 테일러 팽창.</p>
+        <p>폭굉의 속도는 <strong>C-J(Chapman–Jouguet) 조건</strong>이 정한다. 이상 기체(비열비 γ, 단위 질량당 열 q)로 어림하면 <strong>V<sub>CJ</sub> ≈ √(2(γ²−1)q)</strong>다. 수소-공기 φ 0.8(q 2.80 MJ/kg)에 γ<sub>eff</sub> 1.25를 넣으면 <strong>1,835 m/s</strong>(M<sub>CJ</sub> 5.59), 압력비 <strong>17.8배</strong>, 온도 3,045 K다. 문헌의 수소-공기 대표값은 <strong>1,970 m/s · 15.6배</strong>로, 차이는 생성물의 해리로 비열비가 변하기 때문이다(탄화수소-공기는 1,600~1,800 m/s, 수소-산소는 2,800 m/s 안팎).</p>
+
+        <section class="formula-card" id="eq-6-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-1</span><h3 class="formula-card__title">C-J 폭굉 — 폭굉 속도와 순간 압력비</h3></div>
+          <p class="formula-card__why">충격파 뒤 반응대 끝에서 유동이 음속(C-J 평면, M<sub>2</sub> = 1)이 되는 것이 폭굉의 정상 조건이다. 일정 비열비 이상 기체로 풀면, 폭굉 속도는 열방출량 q만의 함수에 가깝고(V<sub>CJ</sub> ≈ √(2(γ²−1)q)), 순간 압력비는 (1+γM<sub>CJ</sub>²)/(1+γ)가 된다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">C-J 속도 (어림)</span><span class="eq-body"><i>V</i><sub>CJ</sub> ≈ √( 2(γ² − 1) <i>q</i> )</span></div>
+            <div class="eq-line"><span class="eq-label">폭굉 마하</span><span class="eq-body"><i>M</i><sub>CJ</sub> = <i>V</i><sub>CJ</sub> / <i>a</i><sub>1</sub> · <i>a</i><sub>1</sub> = √(γ <i>R</i> <i>T</i><sub>1</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">순간 압력비</span><span class="eq-body"><i>p</i><sub>2</sub> / <i>p</i><sub>1</sub> = (1 + γ <i>M</i><sub>CJ</sub>²) / (1 + γ)</span></div>
+            <div class="eq-line"><span class="eq-label">H<sub>2</sub>-공기 φ 0.8</span><span class="eq-body"><i>q</i> = 0.8 × 0.0292 × 120×10⁶ = <strong>2.803 MJ/kg</strong></span></div>
+            <div class="eq-line"><span class="eq-label">일정 γ 어림 (γ 1.25)</span><span class="eq-body"><i>M</i><sub>CJ</sub> <strong>5.59</strong> · <i>V</i><sub>CJ</sub> <strong>1,835 m/s</strong> · <i>p</i><sub>2</sub>/<i>p</i><sub>1</sub> <strong>17.8</strong> · <i>T</i><sub>2</sub> 3,045 K</span></div>
+            <div class="eq-line"><span class="eq-label">문헌 대표값</span><span class="eq-body"><i>V</i><sub>CJ</sub> <strong>1,970 m/s</strong> · <i>p</i><sub>2</sub>/<i>p</i><sub>1</sub> <strong>15.6</strong> (해리로 γ가 변함)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>V</i><sub>CJ</sub></td><td><span class="sym-term">C-J 폭굉 속도</span> <span class="sym-origin">(Chapman–Jouguet detonation velocity)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>CJ</sub></td><td><span class="sym-term">폭굉 마하수 (미연 가스 음속 기준)</span> <span class="sym-origin">(detonation Mach number)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>q</i></td><td><span class="sym-term">단위 질량당 열방출</span> <span class="sym-origin">(heat release per unit mass)</span><br><span class="sym-desc">φ × FAR<sub>st</sub> × LHV</span></td><td class="sym-unit-cell">J/kg · MJ/kg</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">미연 가스 1.4 · 고온 생성물 유효값 1.25</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>a</i><sub>1</sub>, <i>T</i><sub>1</sub></td><td><span class="sym-term">미연 가스 음속, 온도</span> <span class="sym-origin">(sound speed / temperature of reactants)</span><br><span class="sym-desc">300 K → 328~347 m/s</span></td><td class="sym-unit-cell">m/s · K</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>1</sub>, <i>p</i><sub>2</sub></td><td><span class="sym-term">폭굉 전·후 정압</span> <span class="sym-origin">(pressure ahead of / behind the detonation)</span></td><td class="sym-unit-cell">Pa · MPa</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> V<sub>CJ</sub> ≈ √(2(γ²−1)q)는 ‘일정 비열비’ 어림이다. 실제 폭굉은 생성물이 해리(解離)되어 γ가 1.2 안팎으로 떨어지고, 그래서 V<sub>CJ</sub>는 문헌값이 이 어림보다 조금 크거나 작게 나온다. 맛보기 공식은 ‘q가 2배면 V<sub>CJ</sub>는 √2배’라는 감각을 주는 데 쓴다.</p>
+        </section>
+
+        <h2 id="sec2">2. 열역학 압력 이득(PGC) — 험프리 · ZND · Fickett–Jacobs</h2>
+        <p>폭굉이 왜 이득일까? 이상 사이클을 견주면 보인다. 가스터빈·램제트는 <strong>브레이턴(Brayton) 사이클</strong> — 압축한 뒤 <strong>정압(일정 압력)</strong>에서 열을 더한다. 험프리(Humphrey) 사이클은 같은 압축 뒤 <strong>정적(일정 부피)</strong>에서 열을 더한다. 부피를 고정한 채 열을 넣으면 <strong>압력이 함께 올라간다</strong>: 압력비 10·열 1.0 MJ/kg이면 T<sub>3</sub>는 1,575 K에서 1,973 K로, 압력은 연소 중 <strong>3.41배</strong> 오른다. 같은 열로 더 높은 압력에서 팽창하니 열효율이 오른다 — <strong>48.2 % → 57.8 %(+9.6 %p)</strong>, <strong>압력비 20.5짜리 브레이턴과 맞먹는다</strong>. 이것이 <strong>압력 이득 연소(pressure gain combustion, PGC)</strong>의 원형이다.</p>
+        <p>폭굉은 이 ‘정적 가열’을 충격파로 실현하는 방법이다. 충격파가 혼합기를 압축한 뒤(폰 노이만 봉우리) 반응이 그 압축 상태에서 열을 놓으므로, <strong>험프리 사이클에 가깝다</strong>. ZND 모형이 폭굉의 내부 구조를, <strong>Fickett–Jacobs(FJ) 사이클</strong>(폭굉 → 등엔트로피 팽창 → 등압 방열)이 폭굉의 이상 사이클을 세운다. 다만 실제 RDE의 시간 평균 총압력은 아직 이론만큼 오르지 않는다 — 지금까지 실험 보고는 <strong>−5 %에서 +8 %</strong> 사이로 갈린다. ‘압력 이득’은 잠재력이지, 아직 보장된 성적표가 아니다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 브레이턴 vs 험프리 — 같은 압축비·같은 열(1.0 MJ/kg, T<sub>1</sub> 300 K, γ 1.4)에서</caption>
+            <thead><tr><th>압력비 r<sub>p</sub></th><th>T<sub>2</sub> (압축 후)</th><th>T<sub>3</sub> 브레이턴</th><th>T<sub>3</sub> 험프리</th><th>험프리의 압력 상승 p<sub>3</sub>/p<sub>2</sub></th><th>η 브레이턴</th><th>η 험프리</th><th>차이</th><th>등가 브레이턴 압력비</th></tr></thead>
+            <tbody>
+              <tr><th>5</th><td>475.1 K</td><td>1,470.5 K</td><td>1,868.6 K</td><td>3.93배</td><td>36.9 %</td><td>50.0 %</td><td>+13.1 %p</td><td>11.3</td></tr>
+              <tr><th>10</th><td>579.2 K</td><td>1,574.6 K</td><td>1,972.7 K</td><td>3.41배</td><td>48.2 %</td><td>57.8 %</td><td>+9.6 %p</td><td>20.5</td></tr>
+              <tr><th>20</th><td>706.1 K</td><td>1,701.4 K</td><td>2,099.6 K</td><td>2.97배</td><td>57.5 %</td><td>64.5 %</td><td>+7.0 %p</td><td>37.5</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-1. 험프리의 이득(+13.1 → +7.0 %p)은 압력비가 낮을수록 크다 — 그래서 압력비가 낮은 <strong>로켓·미사일·RDE</strong>에서 PGC가 더 매력적이다. ‘등가 브레이턴 압력비’는 같은 η를 주는 브레이턴의 r<sub>p</sub>다. 전부 <code>combustor_compare_1d.py</code>에서 계산된다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-6-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-2</span><h3 class="formula-card__title">브레이턴 vs 험프리 — 정압 가열과 정적 가열의 효율</h3></div>
+          <p class="formula-card__why">같은 압축비 r<sub>p</sub>, 같은 열 q에서 브레이턴(정압 가열)과 험프리(정적 가열)의 열효율을 계산한다. 정적 가열은 온도를 q/c<sub>v</sub>만큼, 압력은 T<sub>3</sub>/T<sub>2</sub>만큼 올린다. 이 압력 상승이 효율 차이로 나타난다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">압축 후</span><span class="eq-body"><i>T</i><sub>2</sub> = <i>T</i><sub>1</sub> <i>r</i><sub>p</sub><sup>(γ−1)/γ</sup></span></div>
+            <div class="eq-line"><span class="eq-label">브레이턴 (정압)</span><span class="eq-body"><i>T</i><sub>3B</sub> = <i>T</i><sub>2</sub> + <i>q</i>/<i>c</i><sub>p</sub> · η<sub>B</sub> = 1 − <i>r</i><sub>p</sub><sup>−(γ−1)/γ</sup></span></div>
+            <div class="eq-line"><span class="eq-label">험프리 (정적)</span><span class="eq-body"><i>T</i><sub>3H</sub> = <i>T</i><sub>2</sub> + <i>q</i>/<i>c</i><sub>v</sub> · <i>p</i><sub>3</sub>/<i>p</i><sub>2</sub> = <i>T</i><sub>3H</sub>/<i>T</i><sub>2</sub></span></div>
+            <div class="eq-line"><span class="eq-label">험프리 효율</span><span class="eq-body"><i>T</i><sub>4H</sub> = <i>T</i><sub>3H</sub> (<i>p</i><sub>1</sub>/<i>p</i><sub>3</sub>)<sup>(γ−1)/γ</sup> · η<sub>H</sub> = 1 − <i>c</i><sub>p</sub>(<i>T</i><sub>4H</sub> − <i>T</i><sub>1</sub>) / <i>q</i></span></div>
+            <div class="eq-line"><span class="eq-label">r<sub>p</sub> 5 · 10 · 20</span><span class="eq-body">η<sub>B</sub> <strong>36.9 · 48.2 · 57.5 %</strong> → η<sub>H</sub> <strong>50.0 · 57.8 · 64.5 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">이득 · 등가 r<sub>p</sub></span><span class="eq-body"><strong>+13.1 · +9.6 · +7.0 %p</strong> · 등가 브레이턴 <strong>11.3 · 20.5 · 37.5</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>r</i><sub>p</sub></td><td><span class="sym-term">압축비(압력비)</span> <span class="sym-origin">(compression / pressure ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">η<sub>B</sub>, η<sub>H</sub></td><td><span class="sym-term">브레이턴·험프리 열효율</span> <span class="sym-origin">(thermal efficiency, Brayton / Humphrey)</span></td><td class="sym-unit-cell">– · %</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>1</sub>, <i>T</i><sub>2</sub>, <i>T</i><sub>3</sub>, <i>T</i><sub>4</sub></td><td><span class="sym-term">흡입·압축 후·가열 후·팽창 후 온도</span> <span class="sym-origin">(states of the cycle)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>3</sub>/<i>p</i><sub>2</sub></td><td><span class="sym-term">정적 가열의 순간 압력비</span> <span class="sym-origin">(pressure ratio across isochoric heat addition)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>q</i>, <i>c</i><sub>p</sub>, <i>c</i><sub>v</sub></td><td><span class="sym-term">단위 질량당 열, 정압·정적 비열</span> <span class="sym-origin">(heat added / specific heats)</span></td><td class="sym-unit-cell">J/kg · J/(kg·K)</td></tr>
+            <tr><td class="sym-cell">등가 r<sub>p</sub></td><td><span class="sym-term">같은 η<sub>H</sub>를 주는 브레이턴 압력비</span> <span class="sym-origin">(Brayton-equivalent pressure ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 여기서 q 1.0 MJ/kg은 해리와 손실을 뺀 ‘유효 열’이다. 실제 수소-공기 폭굉은 q가 2.8 MJ/kg까지 크지만 해리로 상당 부분이 되돌아온다. FJ 사이클은 이 험프리 위에 ‘폭굉’ 단계를 얹은 것이고, 압축 직후(T<sub>1</sub> 578.7 K)에서 폭굉 마하 3.19 · 압력비 6.34 · T<sub>2</sub> 2,291 K로 계산된다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p24-ch06-fig1-rde-cycle.png" width="1600" height="1030" loading="lazy" decoding="async" alt="디플라그레이션과 디토네이션, 험프리 사이클, RDE 환형 연소실 세 패널 도해. A는 아음속 화염면과 충격파·반응대·C-J 평면·테일러 팽창을 그린 디토네이션 구조, B는 압력-부피 선도에 브레이턴의 정압 가열과 험프리 정적 가열, 압력비 10에서 효율 48.2퍼센트와 57.8퍼센트, 등가 압력비 20.5를 적었고, C는 환형 연소실을 축 방향 분사(왼쪽에서 오른쪽)와 두 폭굉파가 원주를 도는 모습, 주파수 공식, NASA와 일본의 최신 시험 소식이 적혀 있다.">
+          <figcaption>그림 6-1. <strong>A</strong> 디플라그레이션(아음속)과 디토네이션(초음속)의 파동 구조. <strong>B</strong> 압력–부피 선도 — 정압 가열(브레이턴) vs 정적 가열(험프리), r<sub>p</sub> 10에서 η 48.2 % → 57.8 %. <strong>C</strong> RDE 환형 연소실 — 축 방향 분사(왼쪽 → 오른쪽)와 원주 방향 폭굉파, f = N·V<sub>CJ</sub>/(πD).</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 펄스폭굉(PDE) — 간헐적으로 ‘쾅’ 하고 태운다</h2>
+        <p>폭굉으로 추진하려면 ‘데토네이션 튜브’ 끝에서 혼합기를 폭굉시키면 된다. 한 번의 주기: <strong>밸브 열림 → 혼합기 채움 → 점화 → 폭굉(디플래그레이션에서 폭굉으로 넘어가는 DDT: deflagration-to-detonation transition) → 배기 → 다시 채움</strong>. 주기는 채우고 비우는 시간이 정하므로 <strong>초당 수십~수백 번(50~100 Hz 안팎)</strong>이 현실적 한계다.</p>
+        <p>PDE의 약점은 네 가지다. ① <strong>밸브</strong> — 초당 수십 번 여닫는 밸브(또는 무밸브 설계의 역류)의 수명과 신뢰성. ② <strong>DDT 거리</strong> — 점화에서 폭굉까지 자라는 데 필요한 튜브 길이(수십 cm)가 그냥 무게다. ③ <strong>소음·진동</strong> — 폭굉 한 번이 <strong>180~200 dB</strong>급 충격파를 만들고, 힘은 방향이 아니라 시간에 따라 ‘쾅쾅’으로 나온다. ④ <strong>추력의 끊김</strong> — 여러 튜브를 묶어 평활화해도 완전히 매끄럽지 않다. 2008년 스케일드 컴포지츠가 경비행기 롱-EZ에 PDE를 달아 시험 비행한 사례가 있지만, 이는 개발 시험 단계다.</p>
+
+        <h2 id="sec4">4. 회전폭굉(RDE) — ‘간헐’을 ‘연속’으로 바꾼 환형 연소실</h2>
+        <p>RDE는 <strong>덫을 얇은 고리(환형)로 만들고</strong>, 고리 안에 폭굉파를 <strong>계속 돌게</strong> 한다. 신선한 혼합기는 왼쪽(분사기 판)에서 축 방향으로 들어오고, 폭굉파는 원주 방향으로 돌며 들어오는 혼합기를 차례로 태운다. 고온 생성물은 오른쪽(노즐)으로 배기된다. <strong>밸브도, 매 주기의 채움·비움도, DDT도 없다</strong> — 한 번 점화하면 스스로 유지된다.</p>
+        <p>폭굉파의 주파수는 <strong>고리 둘레를 도는 시간의 역수</strong>다. <strong>f = N·V<sub>CJ</sub>/(πD)</strong>(N은 동시에 도는 파의 수, D는 환형 평균 지름). 수소-공기 V<sub>CJ</sub> 1,970 m/s로 D 0.10 m면 <strong>6,271 Hz</strong>(한 바퀴 0.159 ms), D 0.15 m면 4,181 Hz, 2파면 두 배다. <strong>초당 수천 번</strong> 폭굉이 돌며 열방출이 연소실 음향 모드보다 훨씬 빠르게 이어진다 — 이 ‘빠름’이 RDE를 안정적으로 만들기도 하고, 열부하·분사 설계를 어렵게 만들기도 한다.</p>
+        <p>아직 남은 숙제는 <strong>분사와 압력</strong>이다. 폭굉파가 지나갈 때마다 연소실 압력이 순간적으로 15~20배 뛰므로, 연료·산화제가 그 압력에 밀려 들어오지 못하거나 역류할 수 있다. 그래서 RDE 분사기는 ‘폭굉파 뒤의 낮은 압력 구간’에 맞춰 혼합기를 밀어 넣는 정밀한 설계가 필요하다. 그리고 이론이 말하는 압력 이득(PGC)은 아직 실험에서 −5 ~ +8 % 범위로 갈린다.</p>
+
+        <section class="formula-card" id="eq-6-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-3</span><h3 class="formula-card__title">RDE 폭굉파 주파수 — f = N·V<sub>CJ</sub>/(πD)</h3></div>
+          <p class="formula-card__why">폭굉파가 원주(둘레 πD)를 한 바퀴 도는 시간이 한 주기다. 파가 N개면 주파수는 N배다. V<sub>CJ</sub>는 혼합기가 정하므로(수소-공기 1,970 m/s), <strong>지름 D가 주파수를 정한다</strong> — 작은 고리는 더 빠르게 돈다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">1파 주파수</span><span class="eq-body"><i>f</i> = <i>V</i><sub>CJ</sub> / (π <i>D</i>)</span></div>
+            <div class="eq-line"><span class="eq-label">N파</span><span class="eq-body"><i>f</i> = <i>N</i> · <i>V</i><sub>CJ</sub> / (π <i>D</i>)</span></div>
+            <div class="eq-line"><span class="eq-label">D 0.10 m · 1파</span><span class="eq-body">1,970 / (π × 0.10) = <strong>6,271 Hz</strong> · 주기 0.159 ms</span></div>
+            <div class="eq-line"><span class="eq-label">D 0.15 · 0.20 m</span><span class="eq-body"><strong>4,181 Hz</strong> · <strong>3,135 Hz</strong></span></div>
+            <div class="eq-line"><span class="eq-label">D 0.10 m · 2파</span><span class="eq-body">2 × 6,271 = <strong>12,541 Hz</strong></span></div>
+            <div class="eq-line"><span class="eq-label">모형 V<sub>CJ</sub> 1,835 m/s</span><span class="eq-body">D 0.10 m → 5,839 Hz (문헌값과 7 % 차)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>f</i></td><td><span class="sym-term">폭굉파 회전 주파수</span> <span class="sym-origin">(detonation wave rotation frequency)</span></td><td class="sym-unit-cell">Hz</td></tr>
+            <tr><td class="sym-cell"><i>N</i></td><td><span class="sym-term">동시에 도는 폭굉파 수(파 모드)</span> <span class="sym-origin">(number of waves)</span><br><span class="sym-desc">1~4 흔함</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>V</i><sub>CJ</sub></td><td><span class="sym-term">C-J 폭굉 속도</span> <span class="sym-origin">(C-J detonation velocity)</span><br><span class="sym-desc">H<sub>2</sub>-공기 1,970 m/s</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>D</i></td><td><span class="sym-term">환형 연소실 평균 지름</span> <span class="sym-origin">(mean annulus diameter)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">π<i>D</i></td><td><span class="sym-term">원주(둘레)</span> <span class="sym-origin">(circumference)</span></td><td class="sym-unit-cell">m</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 실제 RDE는 D, N, 그리고 V<sub>CJ</sub>가 혼합기·압력·온도에 따라 조금씩 달라 1~15 kHz 사이에서 운전된다. 일본 S-520-34 실험(아래)은 진동 센서 신호에서 1파·2파 모드가 모두 유지된 것을 확인했다.</p>
+        </section>
+
+        <p>최신 동향을 <strong>‘시험·발표’와 ‘운용’을 구분해</strong> 정리하면 이렇다(2023~2025).</p>
+        <p><strong>미국 NASA</strong> — 2022년 여름 마셜 우주비행센터(MSFC)에서 <strong>RDRE 첫 연소 시험</strong>(In Space LLC·퍼듀 대학과 공동, 4,000 lbf 넘는 추력을 1분 가까이). 2023년 가을에는 <strong>3D 프린팅(구리합금 GRCop-42) 전면급 RDRE</strong>를 <strong>251초</strong> 연소해 <strong>5,800 lbf</strong> 넘는 추력을 냈다. NASA 글렌과 비너스 에어로스페이스가 스케일업을 함께 연구한다. <strong>AFRL(미 공군연구소)</strong>은 RDE를 미사일에 쓰는 ‘이펙터(effector)’로 계약을 이어 왔고, 2025년 3월에는 <strong>RTX(프랫&휘트니)</strong>가 AFRL 계약으로 만든 스케일업 RDE 시험을 발표했다 — “지상 통합 시험과 비행 시험은 ‘앞으로’”. <strong>비너스 에어로스페이스</strong>는 2024년 2월 드론 시험 비행(과산화수소 단일추진제로 RDRE 시스템의 한 축을 검증)에 이어, 2025년 5월 뉴멕시코 스페이스포트 아메리카에서 <strong>RDE를 단 지상 발사 로켓</strong>을 7초 연소(1,600~2,000 lbf, 마하 0.5, 고도 4,400 ft, 낙하산 회수)로 날렸다고 발표했다(회사 발표·개발 시험).</p>
+        <p><strong>일본</strong> — 나고야 대학·무로란 공업대·게이오 대학·JAXA 팀이 관측 로켓으로 잇달아 실증했다. 2021년 7월 <strong>S-520-31</strong>(기체 메탄/기체 산소 RDE)로 <strong>우주에서 편향폭굉엔진을 처음 작동</strong>(RDE 6초). 2024년 11월 14일 <strong>S-520-34</strong>(액체 에탄올/액체 아산화질소 RDE)로 <strong>세계 최초로 액체 추진제 폭굉엔진을 우주에서 작동</strong>(약 7초 연소, 평균 추력 415±52 N, 비추력 244±28 s, 고도 217 km). 2025년에는 JAXA 우주전략기금으로 나고야 대학이 ‘폭굉 엔진 연구 거점’을 열고, 3차 비행(S-520-36)과 <strong>궤도 실증</strong>을 예고했다. <strong>어느 나라도 아직 운용 배치는 없다 — 모두 지상·비행 시험 단계다.</strong></p>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch06-photo1-rdre-2023.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="시험대 위 수평으로 놓인 3D 프린팅 회전폭굉 로켓 엔진이 오른쪽으로 파란빛과 흰빛이 섞인 긴 배기 불꽃을 뿜는 사진. 주변에 배관과 프레임이 보인다.">
+          <figcaption>그림 6-2. NASA 마셜 우주비행센터의 <strong>3D 프린팅 RDRE(회전폭굉 로켓 엔진)</strong> 251초 연소 시험(2023년 가을, 구리합금 GRCop-42). 5,800 lbf 넘는 추력을 냈다 — 착륙선 착륙이나 심우주 연소 같은 긴 연소 요구에 다가섰다는 평가다.<span class="credit">사진: NASA Marshall Space Flight Center, <a href="https://commons.wikimedia.org/wiki/File:3D-printed_Rotating_Detonation_Rocket_Engine_Test_(09-27-2023-HF-12_062).tiff" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch06-photo2-nasa-rde.jpg" width="1300" height="762" loading="lazy" decoding="async" alt="시험대에 설치된 회전폭굉 엔진 시제가 왼쪽으로 짧고 밝은 배기 불꽃을 뿜는 사진. 엔진 주변에 배관과 계측기, 프레임이 복잡하게 얽혀 있다.">
+          <figcaption>그림 6-3. NASA 마셜의 <strong>회전폭굉 엔진(RDE) 시제</strong> 시험(2022년). 프롤로그에서도 한 번 소개한 사진이다 — 환형 연소실에서 폭굉파가 원주를 돌며 연소가 유지된다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:NASA_RDE.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec5">5. Python 1D 전 연소기 비교 — 다섯 가족을 한 그림에</h2>
+        <p>24편의 모든 숫자는 두 스크립트에서 나온다. 1부의 <code>combustor_overview.py</code>(359행 CSV)가 가스터빈·애프터버너·램/스크램·로켓·RDE의 대표 조건과 네 가지 지표를 계산했고, 2부의 새 스크립트 <code>combustor_compare_1d.py</code>(305행 CSV)가 레일리 유동·열폐색, 고체·하이브리드, 음향 모드, c*·L*, C-J·험프리 사이클, 그리고 <strong>5대 연소기 1D 비교</strong>를 계산한다. 표준 라이브러리만 쓰므로 내려받아 <code>python3 combustor_compare_1d.py</code> 한 줄이면 CSV를 다시 쓴다.</p>
+        <p>비교의 네 가지 자는 이렇다. <strong>압력비</strong> = 연소실 압력 ÷ 그 고도(또는 해면)의 주위 대기압 — ‘연소기가 몇 기압에서 일하나’. <strong>열발생 밀도 q</strong> = 부피당 열발생률(GW/m³). <strong>체류시간 τ</strong> = 가스가 연소실을 지나는 시간(ms). <strong>Δp<sub>0</sub>/p<sub>0</sub></strong> = 연소기를 통과하며 잃는(또는 얻는) 총압력의 비(%, 음수 = 손실, 양수 = 이득).</p>
+
+        <section class="formula-card" id="eq-6-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-4</span><h3 class="formula-card__title">5대 연소기 1D 비교의 네 가지 자 — 정의와 대표 조건</h3></div>
+          <p class="formula-card__why">가족마다 조건이 달라(고도·압력·유량) ‘한 그림’에 올리려면 자를 맞춰야 한다. 압력비는 같은 고도의 주위 압력으로 나누고, q·τ는 1부 프롤로그 표 0-1의 값을 그대로 이어 쓴다. Δp<sub>0</sub>/p<sub>0</sub>만 부호로 손실(−)과 이득(+)을 가른다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">압력비</span><span class="eq-body"><i>PR</i> = <i>p</i><sub>comb</sub> / <i>p</i><sub>amb</sub>(고도)</span></div>
+            <div class="eq-line"><span class="eq-label">열발생 밀도</span><span class="eq-body"><i>q</i> = <i>Q</i> / <i>V</i> &nbsp;[GW/m³]</span></div>
+            <div class="eq-line"><span class="eq-label">체류시간</span><span class="eq-body">τ = ρ <i>V</i> / <i>ṁ</i> &nbsp;[ms]</span></div>
+            <div class="eq-line"><span class="eq-label">압력 손실/이득</span><span class="eq-body">Δ<i>p</i><sub>0</sub>/<i>p</i><sub>0</sub> = (<i>p</i><sub>04</sub> − <i>p</i><sub>03</sub>) / <i>p</i><sub>03</sub></span></div>
+            <div class="eq-line"><span class="eq-label">압력비</span><span class="eq-body">가스터빈 <strong>22.7</strong> · 애프터버너 <strong>11.3</strong> · 램 <strong>31.0</strong> · 스크램 <strong>50.4</strong> · 액체 <strong>203</strong> · 고체 <strong>53.3</strong> · RDE <strong>14.8</strong></span></div>
+            <div class="eq-line"><span class="eq-label">q · τ</span><span class="eq-body">액체 69.4 GW/m³·2.27 ms · RDE 24.8 GW/m³·0.24 ms · 스크램 0.94·0.71</span></div>
+            <div class="eq-line"><span class="eq-label">Δp<sub>0</sub>/p<sub>0</sub></span><span class="eq-body">−4 · −4 · −8 · −10 · −20 · −2 % &nbsp;→&nbsp; <strong>RDE +3 % (−5~+8 %)</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>PR</i></td><td><span class="sym-term">연소실 압력비</span> <span class="sym-origin">(combustor pressure ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>comb</sub>, <i>p</i><sub>amb</sub></td><td><span class="sym-term">연소실 압력, 주위 대기압</span> <span class="sym-origin">(chamber pressure / ambient pressure)</span><br><span class="sym-desc">고도별 ISA로 계산</span></td><td class="sym-unit-cell">MPa</td></tr>
+            <tr><td class="sym-cell"><i>Q</i>, <i>V</i></td><td><span class="sym-term">열방출률, 연소실 부피</span> <span class="sym-origin">(heat release rate / combustor volume)</span></td><td class="sym-unit-cell">W · m³</td></tr>
+            <tr><td class="sym-cell">ρ</td><td><span class="sym-term">연소실 가스 밀도</span> <span class="sym-origin">(gas density)</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>03</sub>, <i>p</i><sub>04</sub></td><td><span class="sym-term">연소기 입구·출구 총압력</span> <span class="sym-origin">(inlet / exit stagnation pressure)</span></td><td class="sym-unit-cell">MPa</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> RDE의 Δp<sub>0</sub>/p<sub>0</sub>만 부호가 다르다(+3 %, 실험 보고 −5~+8 % 범위). <strong>음수는 모든 관행 연소기가 ‘압력을 잃는다’</strong>는 뜻이고, 폭굉 연소만 이 부호를 바꿀 잠재력이 있다 — 식 6-2의 험프리 효율 이득(+7~13 %p)이 그 근거다. 다만 그림의 RDE 값은 아직 ‘이론과 실험의 중간’이다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-2. 5대 연소기 1D 비교 — <code>combustor_compare_1d.py</code>의 <code>ch06_compare</code> 절</caption>
+            <thead><tr><th>가족</th><th>대표 조건</th><th>p<sub>comb</sub> (MPa)</th><th>p<sub>amb</sub> (MPa)</th><th>압력비</th><th>q (GW/m³)</th><th>τ (ms)</th><th>Δp<sub>0</sub>/p<sub>0</sub></th></tr></thead>
+            <tbody>
+              <tr><th>가스터빈</th><td>주연소기 · 해면</td><td>2.3</td><td>0.101</td><td>22.7</td><td>2.13</td><td>2.70</td><td>−4 %</td></tr>
+              <tr><th>애프터버너</th><td>켜짐 · 10 km</td><td>0.30</td><td>0.0264</td><td>11.3</td><td>0.217</td><td>3.21</td><td>−4 %</td></tr>
+              <tr><th>램/스크램</th><td>램제트 M 3 · 12 km</td><td>0.60</td><td>0.0193</td><td>31.0</td><td>0.731</td><td>1.99</td><td>−8 %</td></tr>
+              <tr><th>램/스크램</th><td>스크램제트 M 6 · 25 km</td><td>0.1265</td><td>0.00251</td><td>50.4</td><td>0.941</td><td>0.71</td><td>−10 %</td></tr>
+              <tr><th>로켓</th><td>액체 RS-25급 · 해면</td><td>20.6</td><td>0.101</td><td>203</td><td>69.4</td><td>2.27</td><td>−20 %</td></tr>
+              <tr><th>로켓</th><td>고체 SRB급 · 해면</td><td>5.4</td><td>0.101</td><td>53.3</td><td>1.87</td><td>0.80</td><td>−2 %</td></tr>
+              <tr><th>RDE</th><td>H<sub>2</sub>-공기 · 해면</td><td>1.5</td><td>0.101</td><td>14.8</td><td>24.8</td><td>0.236</td><td><strong>+3 %</strong> (−5~+8 %)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-2. 가스터빈·애프터버너·램/스크램·액체·고체·RDE의 조건과 q·τ는 1부 프롤로그 표 0-1 및 <code>combustor_overview.py</code>와 같은 값이다. 압력비와 Δp<sub>0</sub>/p<sub>0</sub>는 이 스크립트가 더했다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p24-ch06-fig2-compare.png" width="1600" height="960" loading="lazy" decoding="async" alt="다섯 가족 일곱 연소기의 1D 비교 네 칸 막대그래프. (a) 로그 눈금 압력비는 가스터빈 23, 애프터버너 11, 램 31, 스크램 50, 액체 로켓 203, 고체 53, RDE 15이다. (b) 부피당 열발생률은 액체 로켓 69.4, RDE 24.8 기가와트 매 세제곱미터가 가장 높고 애프터버너 0.216이 가장 낮다. (c) 체류시간은 애프터버너 3.21밀리초에서 RDE 0.24밀리초까지이다. (d) 전체 압력 손실과 이득 막대는 관행 연소기가 음수(손실)이고 RDE만 해칭 표시와 오차 막대와 함께 플러스 3퍼센트로 그려져 있다.">
+          <figcaption>그림 6-4. 5대 연소기 1D 비교(<code>combustor_compare_1d.py</code>·305행 CSV). <strong>(a)</strong> 압력비(로그) — 로켓 203, 스크램 50, 고체 53, 램 31, 가스터빈 23, RDE 15, 애프터버너 11. <strong>(b)</strong> q(로그) — 액체 로켓 69.4 · RDE 24.8 GW/m³. <strong>(c)</strong> τ(로그) — 애프터버너 3.21 ms ↔ RDE 0.24 ms. <strong>(d)</strong> Δp<sub>0</sub>/p<sub>0</sub> — 관행 연소기는 모두 음수, RDE만 +3 %(−5~+8 %) 해칭.</figcaption>
+        </figure>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">combustor_compare_1d.py — 24편 2부 통합 계산기</span>
+            <span class="dl-card__d">레일리 유동·열폐색(정온도비·정압비·총압비·최대 가열), 11 km 비행 마하 3~7의 폐색 온도·수격 충격파·MIL 회복률, 램제트 M 3 설계점과 스크램제트 M 6의 출구 마하, 고체 연소속도 r = a p<sup>n</sup>과 압력 평형 지수, 하이브리드 회귀율, 로켓 음향 모드 1L/1T/1R, 인젝터 차압·분사 속도, RS-25·F-1의 c*·L*·τ, C-J 폭굉, 브레이턴 vs 험프리 사이클, RDE 주파수, 5대 연소기 1D 비교를 계산한다.</span>
+            <span class="dl-card__meta">combustor_compare_1d.py · 24,488 B<br>sha256 e8a7f345…6c61cd</span>
+            <a class="dl-btn" href="assets/downloads/combustor_compare_1d.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 305행 × 5열</span>
+            <span class="dl-card__t">combustor_compare_1d.csv — 2부 표·예제 수치 전체</span>
+            <span class="dl-card__d">section · name · value · unit · note. 예: ch04_ramjet/Mc_design 0.26808, ch04_crossover/flight_M_where_T0star_Mc2.5_is_2400K 5.85913, ch05_solid/r_at_5MPa 5.2694, ch05_cstar/RS25/Lstar_m 0.658512, ch06_cj/H2_air_phi0.8/V_CJ_literature 1970, ch06_cycle/rp10/eta_humphrey 0.578121, ch06_compare/RDE/dp0_over_p0 0.03.</span>
+            <span class="dl-card__meta">combustor_compare_1d.csv · 19,107 B · 305행<br>sha256 ab504889…acf5dd</span>
+            <a class="dl-btn" href="assets/downloads/combustor_compare_1d.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">1부의 <a href="assets/downloads/combustor_overview.py">combustor_overview.py</a>·<a href="assets/downloads/combustor_overview.csv">359행 CSV</a>와 함께 쓰면 24편의 모든 숫자를 다시 만들 수 있다. 실행: <code>python3 combustor_compare_1d.py</code>.</p>
+
+        <h2 id="sec6">6. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. RDE 폭굉파 주파수 — f = V<sub>CJ</sub>/(πD)</strong>
+          수소-공기 φ 0.8 RDE의 환형 평균 지름이 <i>D</i> = 0.10 m다. 문헌 C-J 속도 <i>V</i><sub>CJ</sub> = 1,970 m/s, 미연 가스 300 K의 음속은 347 m/s다. (1) 폭굉 마하 <i>M</i><sub>CJ</sub>를 구하라. (2) 1파일 때 폭굉파 주파수와 한 바퀴 도는 시간을 구하라. (3) <i>D</i> = 0.15 m면? (4) 2파 모드면? (5) 일정 비열비 모형(γ<sub>eff</sub> 1.25)으로 <i>V</i><sub>CJ</sub>를 계산하면 1,835 m/s·<i>M</i><sub>CJ</sub> 5.59·압력비 17.8이다. 이 값으로 <i>D</i> 0.10 m의 주파수를 구해 (2)와 견주라.
+        </div>
+        <p><strong>풀이.</strong> (1) <i>M</i><sub>CJ</sub> = 1,970 / 347 = <strong>5.67</strong>. (2) <i>f</i> = 1,970/(π × 0.10) = <strong>6,271 Hz</strong>; 주기 = 1/6,271 = <strong>0.159 ms</strong>. (3) 1,970/(π × 0.15) = <strong>4,181 Hz</strong>. (4) 2 × 6,271 = <strong>12,541 Hz</strong>. (5) 1,835/(π × 0.10) = <strong>5,839 Hz</strong> — 문헌값과 7 % 차이. 차이는 해리로 γ가 변하고, 실측 V<sub>CJ</sub>가 어림보다 조금 크기 때문이다. 실제 RDE는 이렇게 계산한 값 근처(1~15 kHz)에서 1파·2파 모드를 오간다.</p>
+        <div class="callout">
+          <strong>예제 2. L* = V<sub>c</sub>/A<sub>t</sub> 체류시간 검산 — 2.5 kg/s 소형 LOX/RP-1 추진기</strong>
+          소형 액체 로켓: <i>p</i><sub>c</sub> = 2.0 MPa, <i>ṁ</i> = 2.5 kg/s, <i>c</i>* = 1,750 m/s, <i>T</i><sub>c</sub> = 3,500 K, 분자량 22 g/mol, <i>L</i>* = 1.10 m. (1) 노즐 목 면적 <i>A</i><sub>t</sub>와 목 지름 <i>D</i><sub>t</sub>를 구하라. (2) 연소실 부피 <i>V</i><sub>c</sub>를 구하라. (3) 연소실 가스 밀도 ρ<sub>c</sub>와 체류시간 τ = ρ<sub>c</sub>V<sub>c</sub>/ṁ를 구하라. (4) 같은 값을 τ = ρ<sub>c</sub><i>c</i>*<i>L</i>*/<i>p</i><sub>c</sub>로 검산하라. (5) <i>L</i>*를 0.80 m로 줄이면 τ는? LOX/RP-1 전형 범위(1.0~1.3 m)와 견주라.
+        </div>
+        <p><strong>풀이.</strong> (1) <i>A</i><sub>t</sub> = <i>ṁ</i><i>c</i>*/<i>p</i><sub>c</sub> = 2.5 × 1,750 / 2.0×10⁶ = <strong>2.19×10⁻³ m²</strong>; <i>D</i><sub>t</sub> = √(4A/π) = <strong>0.0528 m</strong>. (2) <i>V</i><sub>c</sub> = <i>A</i><sub>t</sub> × <i>L</i>* = 2.19×10⁻³ × 1.10 = <strong>2.41×10⁻³ m³(2.41 L)</strong>. (3) ρ<sub>c</sub> = 2.0×10⁶ × 0.022/(8.314 × 3,500) = <strong>1.51 kg/m³</strong>; τ = 1.51 × 2.41×10⁻³ / 2.5 = <strong>1.46 ms</strong>. (4) ρ<sub>c</sub><i>c</i>*<i>L</i>*/<i>p</i><sub>c</sub> = 1.51 × 1,750 × 1.10 / 2.0×10⁶ = <strong>1.46 ms</strong> — 같다(정의가 같기 때문). (5) <i>L</i>* 0.80 m면 τ = 1.46 × 0.80/1.10 = <strong>1.06 ms</strong> — 전형 범위 1.0~1.3 m의 아래 끝이고, LOX/RP-1은 증발·혼합에 시간이 더 들어 0.8 m는 짧은 편이다.</p>
+
+        <h2 id="sec7">7. 24편 완결 — 다섯 가족, 네 가지 자, 그리고 한 장의 지도</h2>
+        <p>24편을 한 장으로 접으면 이렇다. <strong>연소기는 ‘작은 방에 발전소를 넣고 바람을 묶어 두는 곳’이고, 그 방은 다섯 가족으로 나뉜다</strong> — 가스터빈 주연소기(2.7 ms·2.1 GW/m³·Δp 4 %), 애프터버너(900→1,900 K, 추력 +82 % vs TSFC 2.3배), 램/스크램(레일리 열폐색과의 줄다리기, M 5~6에서 모드 전환), 로켓(69 GW/m³·20 MPa, 인젝터와 그레인이 성적을 정한다), RDE/PDE(폭굉으로 압력 이득을 노린다). <strong>네 가지 자</strong> — 연소 효율 η<sub>b</sub>·전체 압력 손실 Δp<sub>0</sub>/p<sub>0</sub>·다엠콜러 수 Da·열발생률 q — 가 모든 가족을 같은 척도로 잰다.</p>
+        <p>1~5장을 관통한 세 줄기 교훈을 꼽자면 이렇다. <strong>첫째, 체류시간이 모든 것을 정한다.</strong> Da = τ<sub>res</sub>/τ<sub>chem</sub>이 1에 가까운 스크램제트(0.71 ms·Da 1.42)는 캐비티가 필요하고, Da 114인 액체 로켓은 방이 작아도 타는 대신 불안정과 냉각을 감당한다. <strong>둘째, 열은 마하를 1로 민다.</strong> 레일리 열폐색(4장)은 램→스크램 전환의 이유이자 스크램제트 연소관이 확산되어야 하는 이유다. <strong>셋째, 압력은 늘 ‘잃는’ 것이다 — 아직은.</strong> 관행 연소기는 모두 총압력을 잃는다(−2 ~ −20 %). 폭굉 연소(RDE)만 이 부호를 바꿀 잠재력이 있지만, 실험은 아직 −5~+8 %에서 갈린다.</p>
+        <p>다음 편(12편)은 시선을 하늘의 역사로 돌린다. 12편 「사건과 사람이 하늘을 밀어 올렸다」 프롤로그에서 만나자. 24편 「연소기 총람」 — 프롤로그와 전 6장, 7 / 7 발행 완료다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>combustor_compare_1d.py</code>를 실행해 <code>ch06_cj/RDE_D100mm/f_1wave 6270.7</code>과 <code>ch06_cj/H2_air_phi0.8/V_CJ_literature 1970</code>, <code>ch06_cycle/rp10/eta_humphrey 0.578121</code>·<code>eta_brayton 0.482053</code>을 표 6-1·예제 1과 맞춰 본다. ② <code>ch06_compare</code> 절에서 일곱 연소기의 <code>pressure_ratio</code>와 <code>dp0_over_p0</code>를 뽑아, 그림 6-4의 어느 막대인지 하나씩 짚어 본다. ③ RDE의 Δp<sub>0</sub>/p<sub>0</sub> +3 %를 ‘−5~+8 %’ 범위로 바꿔 보면, 결론(“아직 운용 배치 없음”)이 왜 그런지 느껴질 것이다. ④ 1부 프롤로그의 표 0-1과 이 장의 표 6-2를 나란히 놓고, 같은 값(τ·q)과 새로 더한 값(압력비·Δp<sub>0</sub>/p<sub>0</sub>)을 구분해 본다. ⑤ <code>combustor_compare_1d.py</code>의 맨 위 상수(<code>GAMMA</code>, <code>CP_GAS</code>, <code>FAR_ST_H2</code>)를 바꿔 수소 대신 메탄(q 2.0 MJ/kg 안팎)으로 다시 계산하면 V<sub>CJ</sub>와 주파수가 어떻게 바뀌는지 본다.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.nasa.gov/centers-and-facilities/marshall/nasas-3d-printed-rotating-detonation-rocket-engine-test-a-success/" rel="noopener">NASA — NASA’s 3D-printed Rotating Detonation Rocket Engine Test a Success (2023-12-20)</a> · <a href="https://www.nasa.gov/centers/marshall/feature/nasa-validates-revolutionary-propulsion-design-for-deep-space-missions" rel="noopener">NASA — NASA Validates Revolutionary Propulsion Design for Deep Space Missions (2022)</a> · <a href="https://www.rtx.com/news/2025/03/04/more-power-no-moving-parts-rotating-detonation-engine" rel="noopener">RTX — More power, no moving parts: the quest to fly a rotating detonation engine (2025-03-04)</a> · <a href="https://www.jaxa.jp/press/2024/11/20241114-1_j.html" rel="noopener">JAXA — 観測ロケットS-520-34号機実験の実施結果 (2024-11-14)</a> · <a href="https://en.nagoya-u.ac.jp/news/articles/news_1420/" rel="noopener">Nagoya University — Research hub on detonation engines with JAXA funding (2025-06-20)</a> · <a href="https://commons.wikimedia.org/wiki/File:3D-printed_Rotating_Detonation_Rocket_Engine_Test_(09-27-2023-HF-12_062).tiff" rel="noopener">NASA MSFC — 3D-printed RDRE Test (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:NASA_RDE.jpg" rel="noopener">NASA — Rotating Detonation Engine (Wikimedia Commons)</a> · <a href="p24-prologue.html">24편 프롤로그. 연소기가 왜 ‘바람 속에 불을 묶어 두는 방’인가</a> · <a href="p24-ch04.html">24편 4장. 램제트 · DMRJ · 스크램제트</a> · <a href="p24-ch05.html">24편 5장. 액체·고체·하이브리드 로켓 연소기</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p24-ch05.html">
+          <span class="k">이전 글</span>
+          <span class="t">24편 5장. 액체·고체·하이브리드 로켓 연소기 — 인젝터 4가족과 연소 불안정</span>
+        </a>
+        <a class="next" href="p5-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">12편 프롤로그. 사건과 사람이 하늘을 밀어 올렸다 — 12편을 여는 이야기</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224m"></script>
+</body>
+</html>

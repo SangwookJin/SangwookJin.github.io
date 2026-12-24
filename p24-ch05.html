@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>24편 5장. 액체·고체·하이브리드 로켓 연소기 — 인젝터 4가족과 연소 불안정 — 바람과 불의 공학</title>
+<meta name="description" content="24편 5장 — 로켓 연소기: 인젝터 4가족(충돌형 F-1 6,300구멍·동축 선회 RS-25 600요소·핀틀·샤워헤드, 차압 20 %에 LOX 50 m/s vs H₂ 457 m/s), 고체 그레인(별·핀·슬롯·관)과 r = a p^n(a 3.0 mm/s·n 0.35, 5 MPa 5.27 mm/s, p ∝ A_b^1.54), 하이브리드 rdot = a G^n(G 2배→1.57배, 포트 50→80 mm→0.54배), 불안정 3종(처깅 10~50·버징 100~1,000·스크리밍 1,000 Hz~, 1T 1,846 Hz·1R 3,842 Hz, F-1 13구획 배플), c*·L*(RS-25 c* 2,361 m/s·L* 0.659 m·τ 0.68 ms; F-1 L* 1.14 m·τ 1.42 ms), 손계산 2문항. 도해 2·실사 4·표 3·수식 카드 5.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p24-ch05.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="24편 5장. 액체·고체·하이브리드 로켓 연소기 — 인젝터 4가족과 연소 불안정">
+<meta property="og:description" content="인젝터 4가족(충돌·동축 선회·핀틀·샤워헤드), 고체 그레인과 r = a p^n, 하이브리드 회귀율, 불안정 3종과 배플·음향 공동, c*·L* 설계 기준, 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p24-ch05.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p24-ch05-fig1-injectors.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "24편 5장. 액체·고체·하이브리드 로켓 연소기 — 인젝터 4가족과 연소 불안정",
+  "description": "인젝터 4가족(충돌·동축 선회·핀틀·샤워헤드), 고체 그레인과 r = a p^n, 하이브리드 회귀율, 불안정 3종과 배플·음향 공동, c*·L* 설계 기준, 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p24-ch05.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p24-ch05.html",
+  "image": "https://sangwookjin.github.io/assets/img/p24-ch05-fig1-injectors.png",
+  "articleSection": "24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p24-outline">24편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p24-outline">24편 · 연소기 총람</a>
+        </nav>
+      <header class="article-head">
+        <p class="eyebrow">24편 · 연소기 총람 — 가스터빈 · 애프터버너 · 램/스크램 · 로켓 · RDE까지 · 5장</p>
+        <span class="chip">24편 · 5장</span>
+        <h1>액체·고체·하이브리드 로켓 연소기 — <span style="white-space:nowrap">인젝터 4가족과 연소 불안정</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 28분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">로켓은 공기를 먹지 않는다. 산화제를 스스로 싣고 <strong>20 MPa·3,500 K</strong>에서 태운다. 이 장은 그 방에 추진제를 밀어 넣는 <strong>인젝터 네 가족</strong>(충돌형·동축 선회·핀틀·샤워헤드), <strong>고체 그레인</strong>(별·핀·슬롯)과 연소속도 법칙 <strong>r = a p<sup>n</sup></strong>, <strong>하이브리드 회귀율</strong>, 그리고 로켓을 찢는 <strong>연소 불안정 3종</strong>(처깅·버징·스크리밍)과 <strong>배플·음향 공동</strong>, <strong>특성속도 c*·특성길이 L*</strong>를 다룬다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 로켓 연소실의 조건 — 산화제를 스스로 싣는다</h2>
+        <p>가스터빈 연소실은 700 K·2 MPa 공기를 받아 1,700 K로 올린다. 로켓은 다르다. 들어오는 연료와 산화제가 <strong>상온의 액체나 고체</strong>이고, 연소실은 <strong>수 MPa에서 20 MPa, 온도는 3,000~3,500 K</strong>다. 그 안에서 <strong>부피당 열발생률(1부 프롤로그의 q)</strong>은 액체 로켓이 69 GW/m³로 가스터빈(2.1 GW/m³)의 <strong>33배</strong>다. 방이 그만큼 작고 날카롭다.</p>
+        <p>연료·산화제를 넣는 방법에 따라 세 가족으로 나뉜다. <strong>액체 로켓</strong>은 액체 연료와 액체 산화제를 <strong>인젝터</strong>로 뿌려 섞는다(RS-25 · F-1). <strong>고체 로켓</strong>은 산화제와 연료가 한 덩어리 <strong>그레인(grain)</strong>에 섞여 있고, 타는 표면이 스스로 줄어든다(SRB · 소형 로켓). <strong>하이브리드</strong>는 고체 연료(그레인)에 액체·기체 산화제를 흘려보낸다(N<sub>2</sub>O/HTPB 등). 세 가족의 대표 조건을 1부의 숫자 그대로 표 5-1에 늘어놓았다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 로켓 연소기 세 가족 — 1부 프롤로그 대표 조건과 이 장의 계산 조건</caption>
+            <thead><tr><th>가족</th><th>추진제</th><th>연소실 압력</th><th>출구 온도</th><th>체류시간 τ</th><th>부피당 열발생률 q</th><th>대표</th></tr></thead>
+            <tbody>
+              <tr><th>액체 로켓</th><td>LOX/LH<sub>2</sub> · LOX/RP-1 · NTO/MMH</td><td>7~20.6 MPa</td><td>3,500~3,600 K</td><td>0.68~2.27 ms</td><td>69.4 GW/m³ (RS-25급)</td><td>RS-25 · F-1 · LMDE</td></tr>
+              <tr><th>고체 로켓</th><td>AP/PBAN-Al(SRB) · AP/HTPB</td><td>4~7 MPa</td><td>3,000~3,600 K</td><td>0.5~1 ms</td><td>1.87 GW/m³ (SRB급)</td><td>셔틀 SRB · 소형 부스터</td></tr>
+              <tr><th>하이브리드</th><td>HTPB/GOX · HTPB/N<sub>2</sub>O · 파라핀/N<sub>2</sub>O</td><td>1~4 MPa</td><td>2,600~3,200 K</td><td>0.5~1.5 ms</td><td>0.5~2 GW/m³</td><td>시험 모터 · 우주선 탑재 시험</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1. 액체의 τ 0.68 ms는 RS-25 실측 치수(목 93.02 in²·주입구 지름 17.74 in·길이 14.7 in)에서 계산한 값이고, 2.27 ms는 1부 프롤로그가 부피 0.12 m³로 넉넉히 잡은 어림이다(§6 참조). 고체·하이브리드의 숫자는 대표 어림이다.</figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 액체 로켓 인젝터 4가족 — 충돌형 · 동축 선회 · 핀틀 · 샤워헤드</h2>
+        <p>인젝터(injector)는 연소실 맨 앞의 <strong>판</strong>이다. 작은 구멍 수백~수천 개로 연료와 산화제를 뿌려 <strong>안개(분무)</strong>로 만들고 섞는다. 이 판의 설계가 연소 효율·안정성·벽 냉각을 모두 좌우한다. 방식은 크게 네 가족이다.</p>
+        <p><strong>① 충돌형(impinging)</strong> — 두 줄기의 제트를 비스듬히 부딪쳐 안개로 만든다. 단순하고 혼합이 좋아 <strong>F-1</strong>은 44인치(1.12 m) 판에 <strong>구멍 6,300개</strong>를 뚫었다. <strong>② 동축 선회(coaxial swirl)</strong> — 가운데 액체 산화제 기둥(LOX 포스트)을 두고 바깥에 고속 기체 연료를 <strong>소용돌이</strong>로 둘러 전단(shear)으로 섞는다. <strong>RS-25</strong>는 <strong>동축 요소 600개</strong>로 20 MPa·3,500 K를 만든다. 액체 수소의 낮은 밀도와 강한 냉각을 감당하기에 맞는 방식이다. <strong>③ 핀틀(pintle)</strong> — 가운데 <strong>바늘</strong>이 있고 바깥 고리 틈으로 산화제가, 바늘 구멍으로 연료가 나와 서로 부딪힌다. 바늘을 앞뒤로 움직이면 유로가 열리고 닫혀 <strong>추력을 조절</strong>할 수 있다 — 아폴로 달 착륙선 하강 엔진(TRW)에서 시작해 오늘 상업 로켓 엔진 다수가 쓴다. <strong>④ 샤워헤드(showerhead)</strong> — 판에 뚫린 여러 구멍에서 나란히 분사한다. 단순하고 차압이 작지만 혼합이 느려 큰 엔진에는 부족하다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p24-ch05-fig1-injectors.png" width="1600" height="1024" loading="lazy" decoding="async" alt="로켓 인젝터 네 가족 단면 도해. 왼쪽 위 충돌형은 인젝터 판의 두 구멍에서 산화제와 연료 두 줄기가 비스듬히 나와 한 점에서 부딪힌 뒤 오른쪽으로 분무 부챗살이 퍼지고, F-1 구멍 6,300개와 배플 13구역이 적혀 있다. 오른쪽 위 동축 선회는 가운데 액체 산화제 기둥을 소용돌이 연료가 감싸 전단으로 섞으며 RS-25 동축 요소 600개가 적혀 있다. 왼쪽 아래 핀틀은 가운데 바늘과 고리 틈에서 산화제와 연료가 나와 서로 부딪히는 고리 분무를 만들고, 오른쪽 아래 샤워헤드는 판의 여러 구멍에서 나란히 분사한다. 맨 아래에 네 가족 비교표가 있다.">
+          <figcaption>그림 5-1. 인젝터 네 가족 단면(추진제 왼쪽 → 오른쪽). <strong>A</strong> 충돌형 — 두 제트의 충돌점 뒤로 분무가 퍼진다. <strong>B</strong> 동축 선회 — 가운데 LOX 기둥 + 소용돌이 연료. <strong>C</strong> 핀틀 — 바늘을 움직여 유량을 조절한다. <strong>D</strong> 샤워헤드 — 병렬 제트의 확산 혼합.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch05-photo1-f1-injector.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="박물관에 세워진 F-1 인젝터 판의 정면 사진. 원형 판의 금속 표면에 작은 구멍이 수천 개 뚫려 있고, 가운데에서 방사형으로 솟은 배플 판들이 판을 여러 구역으로 나누고 있다.">
+          <figcaption>그림 5-2. <strong>F-1 인젝터 판</strong>(정면). 아폴로 11호 새턴 V 1단 엔진에서 나온 44인치(1.12 m)·1,200 lb 판으로, 2013년 대서양 바닥에서 건져 올렸다. 구멍 6,300개로 LOX와 등유를 뿌렸고, 솟아 있는 <strong>구리 배플</strong>(원형 2개 + 방사형 12개)이 판을 13개 구획으로 나눠 불안정을 억제했다.<span class="credit">사진: JVorpe, <a href="https://commons.wikimedia.org/wiki/File:F-1_Injector_Plate_(Front).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch05-photo2-pintle.jpg" width="1200" height="1069" loading="lazy" decoding="async" alt="핀틀 인젝터의 냉각 유동 시험 사진. 위쪽 금속 배관에서 흰 안개 같은 분무가 아래로 넓게 퍼지고 있고, 가운데 원통형 핀틀 끝에서 분무가 고리 모양으로 퍼져 나간다.">
+          <figcaption>그림 5-3. <strong>핀틀 인젝터</strong>의 냉유동(cold flow) 시험 — 안쪽(연료)과 바깥쪽(산화제) 두 유로가 모두 흐르며 고리 모양 분무를 만든다. 가운데 바늘을 움직여 유량을 조절할 수 있어 착륙·연착륙 같은 스로틀 임무에 쓰인다.<span class="credit">사진: Christopher Nilsen, <a href="https://commons.wikimedia.org/wiki/File:Pintle_injector,_inner_and_outer_flow.png" rel="noopener">Wikimedia Commons</a>, CC0 (축소)</span></figcaption>
+        </figure>
+
+        <p>인젝터 설계의 첫 수는 <strong>차압(Δp)</strong>이다. 연소실 압력의 <strong>15~25 %</strong>를 인젝터 앞뒤에 걸어야 연소실 압력 맥동이 분사 유량을 흔들지 못한다(1부 프롤로그의 Δp<sub>0</sub>/p<sub>0</sub> 20 %가 바로 이 값이다). 차압이 정해지면 분사 속도가 정해지고, 속도가 정해지면 분무가 연소실을 지나는 시간과 혼합이 정해진다.</p>
+
+        <section class="formula-card" id="eq-5-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-1</span><h3 class="formula-card__title">인젝터 차압과 분사 속도 — 구멍 하나하나의 베르누이</h3></div>
+          <p class="formula-card__why">인젝터 구멍은 작은 오리피스다. 앞뒤 차압 Δp가 유속을 만든다. 액체(LOX·RP-1)는 밀도가 커서 같은 차압이라도 수십 m/s, 기체 수소는 수백 m/s가 된다 — 이 속도 차가 동축 인젝터에서 ‘전단’을 만든다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">차압 설계</span><span class="eq-body">Δ<i>p</i> = (0.15 ~ 0.25) · <i>p</i><sub>c</sub> &nbsp;→&nbsp; RS-25 20 %: 0.20 × 19.75 = <strong>3.95 MPa</strong></span></div>
+            <div class="eq-line"><span class="eq-label">분사 속도</span><span class="eq-body"><i>v</i> = <i>C</i><sub>d</sub> · √( 2Δ<i>p</i> / ρ ) · <i>C</i><sub>d</sub> 0.6</span></div>
+            <div class="eq-line"><span class="eq-label">RS-25 LOX</span><span class="eq-body"><i>v</i> = 0.6 × √(2 × 3.95×10⁶ / 1,141) = <strong>49.9 m/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">RS-25 연료과잉 H<sub>2</sub> 가스</span><span class="eq-body">ρ 13.6 kg/m³ → <i>v</i> = 0.6 × √(2 × 3.95×10⁶ / 13.6) = <strong>457 m/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">F-1 (p<sub>c</sub> 7.0 MPa · 20 %)</span><span class="eq-body">LOX <strong>29.7 m/s</strong> · RP-1(ρ 810) <strong>35.3 m/s</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">Δ<i>p</i></td><td><span class="sym-term">인젝터 차압</span> <span class="sym-origin">(injector pressure drop)</span></td><td class="sym-unit-cell">Pa · MPa</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>c</sub></td><td><span class="sym-term">연소실 압력</span> <span class="sym-origin">(chamber pressure)</span><br><span class="sym-desc">RS-25 19.75 MPa · F-1 7.0 MPa</span></td><td class="sym-unit-cell">Pa · MPa</td></tr>
+            <tr><td class="sym-cell"><i>v</i></td><td><span class="sym-term">분사 속도</span> <span class="sym-origin">(injection velocity)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell">ρ</td><td><span class="sym-term">추진제 밀도</span> <span class="sym-origin">(propellant density)</span><br><span class="sym-desc">LOX 1,141 · RP-1 810 · H<sub>2</sub> 가스 13.6 kg/m³</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+            <tr><td class="sym-cell"><i>C</i><sub>d</sub></td><td><span class="sym-term">오리피스 유량계수</span> <span class="sym-origin">(discharge coefficient)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> F-1은 구멍 6,300개로 2,578 kg/s를 뿌려 구멍 하나당 0.41 kg/s, RS-25는 600요소로 502 kg/s를 뿌려 요소당 0.84 kg/s다. 같은 차압 20 %에서도 LOX는 50 m/s, 수소 가스는 457 m/s — <strong>9배의 속도 차</strong>가 동축 인젝터의 혼합 원동력이다(LOX 제트는 수소 제트보다 한 자릿수 느리다, NASA 1984).</p>
+        </section>
+
+        <h2 id="sec3">3. 고체 로켓 그레인 — 별형·핀형·슬롯형과 연소속도 법칙 r = a p<sup>n</sup></h2>
+        <p>고체 로켓은 인젝터가 없다. <strong>그레인(grain)</strong>의 <strong>타는 표면(연소 면적 A<sub>b</sub>)</strong>이 인젝터다. 표면이 불꽃에 닿아 <strong>산화제와 연료가 함께 타는 경계면</strong>에서 연소가 일어난다. 그래서 추력 곡선은 그레인의 <strong>단면 모양</strong>이 정한다.</p>
+        <p><strong>① 별형(star)</strong> — 내공을 별 모양으로 파면, 별 꼭짓점이 사라지는 만큼 홈이 넓어져 <strong>연소 면적이 거의 일정(중립)</strong>하다. 셔틀 SRB는 앞쪽 구획을 <strong>11각 별형</strong>으로 만들어 이륙 52초 동안 높은 추력(‘발사 고추력’)을 냈고, 가운데·뒤 구획은 원통 다공(원추형)으로 이어 타 2분을 버텼다. <strong>② 핀형(fin)</strong> — 원통 안에 방사형 홈(핀)을 넣어 <strong>초기 면적이 크다</strong>. 핀 끝부터 타 버리며 면적이 줄어(점감) 이륙 고추력에 어울린다. 핀+원통(휘노실, finocyl)으로 중립화한다. <strong>③ 슬롯형(slot)</strong> — 길이방향 홈으로 초기 면적을 키우고, 별형처럼 <strong>중립</strong>으로 설계한다. <strong>④ 관형(tube)</strong> — 속 빈 원통의 안쪽만 태우면 포트가 넓어지며 면적이 <strong>계속 증가(점증)</strong>한다. 점증은 압력도 같이 올려 케이스를 두껍게 만들어야 해서, 실제로는 슬롯이나 인히비터(연소 억제제)로 중립에 가깝게 보정한다.</p>
+        <p>연소 속도는 <strong>압력의 거듭제곱</strong>이다. <strong>r = a p<sup>n</sup></strong> — 압력이 2배면 r은 2<sup>0.35</sup> = 1.27배다. 그리고 발생 유량(ρ<sub>p</sub>A<sub>b</sub>r)과 노즐 배출 유량이 균형을 이루므로 <strong>p<sub>c</sub> ∝ (A<sub>b</sub>/A<sub>t</sub>)<sup>1/(1−n)</sup></strong>가 된다. 1/(1−0.35) = 1.54 — 면적이 15 % 늘면 압력은 24 % 오른다. ‘중립’을 맞추는 일이 곧 압력 안정을 맞추는 일이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p24-ch05-fig2-grains.png" width="1600" height="1000" loading="lazy" decoding="async" alt="고체 그레인 형상과 압력 곡선 도해. 왼쪽 네 칸에 별형(중립), 핀형(점감), 슬롯형(중립), 관형(점증) 단면이 있고 오른쪽에 연소 면적과 압력의 정규화 곡선(중립은 일정, 점감은 내려가고, 점증은 올라간다)이 있다. 아래에는 연소속도 법칙 r=a p^n 그래프(3에서 10메가파스칼까지 4.41에서 6.72밀리미터 매초)와 압력 평형 지수 1.54, 하이브리드 회귀율 rdot=a G^n 예시(100에서 400까지 1.00에서 2.46밀리미터 매초)가 적혀 있다.">
+          <figcaption>그림 5-4. 고체 그레인 네 형상과 연소 면적·압력 곡선. <strong>별형·슬롯형</strong>은 중립(A<sub>b</sub> 일정 → p 일정), <strong>핀형</strong>은 초기 고추력 뒤 점감, <strong>관형</strong>은 점증(p ∝ A<sub>b</sub><sup>1.54</sup>). 아래: r = a p<sup>n</sup>(a 3.0 mm/s·n 0.35)와 하이브리드 rdot = a G<sup>n</sup>.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-5-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-2</span><h3 class="formula-card__title">고체 연소속도 법칙 r = a p<sup>n</sup>과 압력 평형 — 그레인이 압력을 정한다</h3></div>
+          <p class="formula-card__why">고체 추진제의 표면 후퇴 속도 r은 압력의 거듭제곱이다. 압력지수 n이 작을수록(0.2~0.4) 압력 변화에 둔감해 안정적이다. 발생 유량과 노즐 배출 유량을 같게 놓으면 ‘면적이 압력을 정하는’ 법칙이 나온다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">연소속도</span><span class="eq-body"><i>r</i> = <i>a</i> · <i>p</i><sup><i>n</i></sup> &nbsp;(<i>r</i> mm/s · <i>p</i> MPa · AP/HTPB 대표 어림 <i>a</i> 3.0 · <i>n</i> 0.35)</span></div>
+            <div class="eq-line"><span class="eq-label">질량 평형</span><span class="eq-body">ρ<sub>p</sub> <i>A</i><sub>b</sub> <i>a</i> <i>p</i><sup><i>n</i></sup> = <i>C</i><sub>d</sub> <i>A</i><sub>t</sub> <i>p</i> / √(<i>R</i> <i>T</i><sub>c</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">압력 법칙</span><span class="eq-body"><i>p</i><sub>c</sub> ∝ (<i>A</i><sub>b</sub> / <i>A</i><sub>t</sub>)<sup>1/(1−<i>n</i>)</sup> · 지수 = 1/(1−0.35) = <strong>1.54</strong></span></div>
+            <div class="eq-line"><span class="eq-label">3 · 5 · 6.9 · 10 MPa</span><span class="eq-body"><i>r</i> = <strong>4.41 · 5.27 · 5.90 · 6.72 mm/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">압력 2배</span><span class="eq-body"><i>r</i> 비 = 2<sup>0.35</sup> = <strong>1.27배</strong></span></div>
+            <div class="eq-line"><span class="eq-label">웹 40 mm · 5 MPa</span><span class="eq-body">연소 시간 = 40 / 5.27 = <strong>7.6 s</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>r</i></td><td><span class="sym-term">연소속도(표면 후퇴 속도)</span> <span class="sym-origin">(burn rate / regression rate)</span></td><td class="sym-unit-cell">mm/s</td></tr>
+            <tr><td class="sym-cell"><i>a</i>, <i>n</i></td><td><span class="sym-term">연소속도 계수, 압력지수</span> <span class="sym-origin">(burn-rate coefficient / pressure exponent)</span><br><span class="sym-desc">조성·촉매·온도에 따라 달라짐(문헌 n 0.2~0.6)</span></td><td class="sym-unit-cell">mm/s · –</td></tr>
+            <tr><td class="sym-cell"><i>p</i>, <i>p</i><sub>c</sub></td><td><span class="sym-term">연소실 압력</span> <span class="sym-origin">(chamber pressure)</span></td><td class="sym-unit-cell">MPa</td></tr>
+            <tr><td class="sym-cell">ρ<sub>p</sub></td><td><span class="sym-term">추진제 밀도</span> <span class="sym-origin">(propellant density)</span><br><span class="sym-desc">AP/HTPB 1,700~1,800 kg/m³</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+            <tr><td class="sym-cell"><i>A</i><sub>b</sub>, <i>A</i><sub>t</sub></td><td><span class="sym-term">연소 면적, 노즐 목 면적</span> <span class="sym-origin">(burning area / throat area)</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell"><i>C</i><sub>d</sub>, <i>R</i>, <i>T</i><sub>c</sub></td><td><span class="sym-term">노즐 유량계수, 기체상수, 연소실 온도</span> <span class="sym-origin">(discharge coefficient / gas constant / chamber temperature)</span></td><td class="sym-unit-cell">– · J/(kg·K) · K</td></tr>
+            <tr><td class="sym-cell">웹(web)</td><td><span class="sym-term">그레인의 타는 두께</span> <span class="sym-origin">(web thickness)</span></td><td class="sym-unit-cell">mm</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> a와 n은 조성·촉매(산화철 등)·초기 온도로 크게 바뀐다. 셔틀 SRB 추진제(AP/PBAN-Al)의 목표 연소속도는 0.368 in/s(9.4 mm/s)였고, 조성에 산화철 촉매를 넣어 맞췄다. 위 a 3.0·n 0.35는 AP/HTPB 계열의 대표 어림값이다.</p>
+        </section>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch05-photo4-srb-dm2.jpg" width="1300" height="1016" loading="lazy" decoding="async" alt="야외 시험장에서 수평으로 누운 거대한 고체 로켓 모터가 오른쪽으로 거대한 흰 불꽃과 연기를 뿜는 사진. 뒤쪽에 낮은 건물과 언덕이 있다.">
+          <figcaption>그림 5-5. 1978년 <strong>셔틀 고체 로켓 부스터(SRB) DM-2 정지 시험</strong>(유타 주 티오콜 시험장). SRB 앞 구획의 11각 별형 그레인이 이륙 추력을 만들고, 가운데·뒤 구획의 원통 다공 그레인이 2분 연소를 이어 간다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:Static_Test_Firing_DM-2_for_Solid_Rocket_Booster_-_GPN-2000-000053.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 하이브리드 — 확산 화염이 고체 표면을 갉아 먹는다</h2>
+        <p>하이브리드는 고체 연료(그레인)의 <strong>포트(내공)</strong>로 액체·기체 산화제를 흘려보낸다. 불꽃은 포트 안 <strong>확산 화염</strong>으로 서고, 고체 표면은 그 불꽃의 열로 <strong>계속 갉아(회귀)</strong> 나간다. 고체 로켓처럼 폭발할 위험이 없고, 액체 로켓처럼 밸브로 끄고 켤 수 있다. 대신 <strong>회귀율(regression rate)</strong>이 느려(수 mm/s) 추력이 작고, 연소 중에 <strong>산화제 유량에 대한 연료 유량(O/F 비)</strong>이 변한다.</p>
+        <p>회귀율은 산화제의 <strong>질량 플럭스 G<sub>ox</sub></strong>(단위 면적당 초당 산화제 kg)의 거듭제곱이다 — <strong>rdot = a G<sub>ox</sub><sup>n</sup></strong>(n 0.5~0.8). 산화제 유량을 2배로 해도 회귀율은 1.57배밖에 안 오른다. 더 곤란한 것은 <strong>포트가 커지면</strong> 같은 유량에서 G가 떨어져 회귀율이 <strong>스스로 줄어든다</strong>는 점이다. 같은 0.5 kg/s로 포트 지름이 50 → 80 mm가 되면 G는 255 → 99 kg/(m²·s), 회귀율은 0.54배로 식는다 — 그래서 하이브리드는 ‘약한 점감’을 보인다. 최근에는 <strong>나선형 포트·다중 포트·파라핀(액화 연료)</strong>으로 회귀율을 몇 배로 올린다.</p>
+
+        <section class="formula-card" id="eq-5-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-3</span><h3 class="formula-card__title">하이브리드 연료 회귀율 rdot = a G<sub>ox</sub><sup>n</sup> — 플럭스가 회귀를 정한다</h3></div>
+          <p class="formula-card__why">확산 화염의 열류는 산화제 플럭스 G<sub>ox</sub>에 비례하고, 고체 표면 열분해(기화)가 그 열을 먹는다. 그래서 회귀율은 G<sub>ox</sub>의 거듭제곱(n 0.5~0.8)이 된다. 포트가 커지면 G가 떨어져 회귀율이 식는 ‘기하학적 점감’이 저절로 생긴다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">회귀율</span><span class="eq-body">rdot = <i>a</i> · <i>G</i><sub>ox</sub><sup><i>n</i></sup> &nbsp;(rdot mm/s · <i>G</i><sub>ox</sub> kg/(m²·s) · HTPB 계열 대표 어림 <i>a</i> 0.050 · <i>n</i> 0.65)</span></div>
+            <div class="eq-line"><span class="eq-label">플럭스</span><span class="eq-body"><i>G</i><sub>ox</sub> = <i>ṁ</i><sub>ox</sub> / (π<i>D</i>²/4)</span></div>
+            <div class="eq-line"><span class="eq-label">G 100 · 200 · 400</span><span class="eq-body">rdot = <strong>1.00 · 1.57 · 2.46 mm/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">G 2배</span><span class="eq-body">rdot 비 = 2<sup>0.65</sup> = <strong>1.57배</strong></span></div>
+            <div class="eq-line"><span class="eq-label">포트 50 → 80 mm (ṁ<sub>ox</sub> 0.5 kg/s)</span><span class="eq-body"><i>G</i> = <strong>255 → 99 kg/(m²·s)</strong> · rdot 비 = <strong>0.54배</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">rdot</td><td><span class="sym-term">연료 회귀율</span> <span class="sym-origin">(fuel regression rate)</span><br><span class="sym-desc">고체 표면이 바깥으로 갉히는 속도</span></td><td class="sym-unit-cell">mm/s</td></tr>
+            <tr><td class="sym-cell"><i>G</i><sub>ox</sub></td><td><span class="sym-term">산화제 질량 플럭스</span> <span class="sym-origin">(oxidizer mass flux)</span></td><td class="sym-unit-cell">kg/(m²·s)</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>ox</sub></td><td><span class="sym-term">산화제 유량</span> <span class="sym-origin">(oxidizer mass flow rate)</span><br><span class="sym-desc">예 0.5 kg/s</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>D</i></td><td><span class="sym-term">포트 지름</span> <span class="sym-origin">(port diameter)</span></td><td class="sym-unit-cell">m · mm</td></tr>
+            <tr><td class="sym-cell"><i>a</i>, <i>n</i></td><td><span class="sym-term">회귀 계수, 플럭스 지수</span> <span class="sym-origin">(regression coefficient / flux exponent)</span><br><span class="sym-desc">HTPB 계열 대표 어림, 문헌 n 0.5~0.8</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 같은 추진제계라도 나선형(swirl) 분사, 다중 포트, 액화(파라핀) 연료는 회귀율을 몇 배로 올린다. 그림 5-6의 퍼듀 대학 3D 프린팅 그레인은 나선형 포트로 표면적과 플럭스를 함께 키운 예다.</p>
+        </section>
+
+        <figure class="photo">
+          <img src="assets/img/p24-ch05-photo3-hybrid-grain.jpg" width="1300" height="871" loading="lazy" decoding="async" alt="검은 배경 위에 놓인 금색 3D 프린팅 하이브리드 연료 그레인 사진. 원통 안에 나선형으로 꼬인 포트 두 가닥이 뚫려 있고, 아래쪽에 1인치 눈금 막대가 있다.">
+          <figcaption>그림 5-6. 퍼듀 대학이 시험한 <strong>3D 프린팅 하이브리드 연료 그레인</strong>(나선형 포트, 1 in 눈금). 그레인이 연소실 벽을 겸하도록 만들었고, 산화제는 N<sub>2</sub>O를 쓴다. 나선형 포트가 산화제를 돌려 표면과의 열전달(회귀율)을 키운다.<span class="credit">사진: Matt Steiner and Kees08, <a href="https://commons.wikimedia.org/wiki/File:3D_Printed_Hybrid_Rocket_Fuel_Grain.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 연소 불안정 3종 — 처깅 · 버징 · 스크리밍, 그리고 배플 · 음향 공동</h2>
+        <p>로켓 연소실은 ‘조종되는 폭발’이다. 연소실 압력이 운 좋게는 수 % 흔들리지만, 운 나쁘면 흔들림이 커져 <strong>연소실을 수 ms 만에 뚫는다</strong>. NASA의 기록에 따르면 F-1은 초기 시험에서 한 번의 불안정이 추력실을 순식간에 태워 버렸고, 2년 반 동안 11번의 불안정 폭발성 사고를 겪었다. 불안정은 <strong>주파수</strong>로 세 가족으로 나눈다.</p>
+        <p><strong>① 처깅(chugging, 저주파, 10~50 Hz 안팎 &lt; 100 Hz)</strong> — 공급계(펌프–관–연소실)가 하나의 용수철-질량계처럼 울린다. 연소실 압력이 오르면 유량이 줄고, 유량이 줄면 압력이 내려가는 되먹임이다. <strong>② 버징(buzzing, 중주파, 100~1,000 Hz)</strong> — 연소실의 1차 세로(종) 모드나 인젝터·공급계의 결합으로 생긴다. <strong>③ 스크리밍(screaming, 고주파, 1,000 Hz 이상~수십 kHz)</strong> — 연소실의 <strong>횡방향(세로가 아닌) 음향 모드</strong>가 열방출과 위상을 맞추는 불안정이다. 3장의 애프터버너 스크리치와 같은 Rayleigh 기준(∫p′q′dt &gt; 0)이다.</p>
+        <p>주파수는 <strong>연소실 치수</strong>가 정한다. 원통 연소실의 세로 1차는 <strong>f = c/(2L)</strong>, 접선(회전) 1차는 <strong>f = 1.841c/(πD)</strong>, 반경 1차는 <strong>f = 3.832c/(πD)</strong>다. 3,500 K 연소 가스(γ 1.2 · 분자량 22 g/mol)의 음속은 <strong>1,260 m/s</strong>다. 지름 0.40 m·길이 0.60 m면 1L 1,050 Hz, 1T 1,846 Hz, 1R 3,842 Hz — 모두 ‘스크리밍’ 대역이다. F-1급(D 1.0 m·L 1.1 m)은 1L 573 Hz, 1T 738 Hz, 1R 1,537 Hz다.</p>
+
+        <section class="formula-card" id="eq-5-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-4</span><h3 class="formula-card__title">로켓 연소실의 음향 모드 — 세로 1L · 접선 1T · 반경 1R</h3></div>
+          <p class="formula-card__why">원통 연소실의 강체벽 음향 모드는 베셀 함수의 근으로 정해진다. 세로 모드는 길이 L, 횡방향(접선·반경) 모드는 지름 D가 정한다. 불안정을 잡으려면 먼저 ‘이 연소실의 모드가 몇 Hz인지’를 계산하고, 배플이나 음향 공동의 치수를 거기에 맞춘다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">음속 (3,500 K)</span><span class="eq-body"><i>c</i> = √(γ <i>R</i> <i>T</i><sub>c</sub>) = √(1.2 × (8,314/0.022) × 3,500) = <strong>1,260 m/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">세로 1차 1L</span><span class="eq-body"><i>f</i><sub>1L</sub> = <i>c</i> / (2<i>L</i>) · L 0.60 m → <strong>1,050 Hz</strong> · F-1(L 1.10) → <strong>573 Hz</strong></span></div>
+            <div class="eq-line"><span class="eq-label">접선 1차 1T</span><span class="eq-body"><i>f</i><sub>1T</sub> = 1.841 <i>c</i> / (π<i>D</i>) · D 0.40 m → <strong>1,846 Hz</strong> · F-1(D 1.00) → <strong>738 Hz</strong></span></div>
+            <div class="eq-line"><span class="eq-label">반경 1차 1R</span><span class="eq-body"><i>f</i><sub>1R</sub> = 3.832 <i>c</i> / (π<i>D</i>) · D 0.40 m → <strong>3,842 Hz</strong> · F-1 → <strong>1,537 Hz</strong></span></div>
+            <div class="eq-line"><span class="eq-label">1/4파 공동 (1T 대응)</span><span class="eq-body">깊이 = <i>c</i> / (4<i>f</i><sub>1T</sub>) = 1,260 / (4 × 1,846) = <strong>0.171 m</strong></span></div>
+            <div class="eq-line"><span class="eq-label">처깅 어림</span><span class="eq-body"><i>f</i><sub>chug</sub> = (1/2π) √( γ <i>p</i><sub>c</sub> <i>A</i><sub>l</sub> / (<i>V</i><sub>c</sub> ρ<sub>l</sub> <i>L</i><sub>l</sub>) ) · 7 MPa·0.05 m³·1 m → <strong>4~30 Hz</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>f</i><sub>1L</sub>, <i>f</i><sub>1T</sub>, <i>f</i><sub>1R</sub></td><td><span class="sym-term">세로(종) · 접선 · 반경 1차 음향 모드 주파수</span> <span class="sym-origin">(first longitudinal / tangential / radial acoustic mode)</span></td><td class="sym-unit-cell">Hz</td></tr>
+            <tr><td class="sym-cell"><i>c</i></td><td><span class="sym-term">연소 가스 음속</span> <span class="sym-origin">(speed of sound of combustion gas)</span><br><span class="sym-desc">γ 1.2 · MW 22 g/mol · 3,500 K</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>L</i>, <i>D</i></td><td><span class="sym-term">연소실 길이, 지름</span> <span class="sym-origin">(chamber length / diameter)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">1.841, 3.832</td><td><span class="sym-term">강체 원형 덕트 베셀 함수 J′<sub>1</sub>, J′<sub>0</sub>의 첫 근</span> <span class="sym-origin">(roots of Bessel derivatives)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>A</i><sub>l</sub>, <i>L</i><sub>l</sub></td><td><span class="sym-term">공급관 단면적, 길이</span> <span class="sym-origin">(feed line area / length)</span><br><span class="sym-desc">예 0.005 m² · 1 m</span></td><td class="sym-unit-cell">m² · m</td></tr>
+            <tr><td class="sym-cell"><i>V</i><sub>c</sub>, ρ<sub>l</sub></td><td><span class="sym-term">연소실 부피, 액체 추진제 밀도</span> <span class="sym-origin">(chamber volume / liquid density)</span><br><span class="sym-desc">0.05 m³ · LOX 1,141 kg/m³</span></td><td class="sym-unit-cell">m³ · kg/m³</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 처깅 주파수는 공급관 길이·부피·유량에 크게 흔들려 ‘수~수십 Hz’ 범위로만 잡는다. 억제의 첫 수는 <strong>인젝터 차압을 키우기</strong>(Δp/p<sub>c</sub> 15~25 % 유지, 30 % 이상은 과함), <strong>공급관에 어큐뮬레이터·댐퍼</strong>를 다는 것이다. 버징·스크리밍은 아래 표의 배플·음향 공동이 맡는다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-2. 로켓 연소 불안정 3종 — 주파수 대역 · 원인 · 억제</caption>
+            <thead><tr><th>이름</th><th>주파수 대역</th><th>울리는 것</th><th>억제</th><th>실례</th></tr></thead>
+            <tbody>
+              <tr><th>처깅 (chugging)</th><td>10~50 Hz (수~100 Hz)</td><td>공급계(펌프–관–연소실)의 질량-스프링 결합</td><td>인젝터 차압 ↑ · 어큐뮬레이터 · 공급관 길이·탄성 조절</td><td>대부분 대형 액체 엔진의 초기 시험</td></tr>
+              <tr><th>버징 (buzzing)</th><td>100~1,000 Hz</td><td>세로(종) 모드 · 인젝터/공급계 결합</td><td>인젝터 패턴 변경 · 안티펄세이터 · 배플</td><td>F-1급 1L 573 Hz 대역</td></tr>
+              <tr><th>스크리밍 (screaming)</th><td>1,000 Hz ~ 수십 kHz</td><td>접선(1T)·반경(1R) 횡방향 음향 모드 + 열방출(Rayleigh)</td><td><strong>배플</strong>(구획 분할) · <strong>음향 공동</strong>(1/4파·헬름홀츠) · 인젝터 세분화</td><td>F-1: 13구획 배플(2원형+12방사, 높이 3 in)로 해결</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-2. 주파수 경계는 문헌마다 다르다(버징/스크리밍 경계를 400~1,000 Hz로 잡기도 한다). 핵심은 ‘<strong>저주파는 공급계, 고주파는 연소실 음향</strong>’이라는 구분이다.</figcaption>
+        </figure>
+
+        <p><strong>배플(baffle)</strong>은 인젝터 판 위에 솟은 판이다. 연소실을 여러 구획으로 나눠 <strong>접선(1T) 음향 모드가 판을 가로질러 한 바퀴 돌지 못하게</strong> 막는다. F-1은 구리 배플(원형 2개 + 방사형 12개, 높이 3 in)로 판을 13구획으로 나눴다. 15가지 배플 배치(구획 3~81개, 높이 3~10 in)를 시험한 끝에 고른 것이다. RS-25는 600요소 중 75요소를 배플로 세워 6구획으로 나눈다. 그리고 <strong>폭탄 시험</strong> — 연소실 가운데에 작은 폭약을 터뜨려 불안정을 강제로 일으킨 뒤 <strong>45 ms 안에 가라앉히는지</strong>로 안정성을 증명했다. <strong>음향 공동(acoustic cavity)</strong>은 인젝터 판이나 벽에 판 1/4파장 깊이(1,846 Hz면 0.17 m — 깊다) 또는 헬름홀츠 구멍-공동을 두어 그 주파수의 음향 에너지를 흡수하는 방법이다. 3장에서 본 스크리치 라이너와 같은 원리다.</p>
+
+        <h2 id="sec6">6. 특성속도 c*와 특성길이 L* — 로켓다운 두 자</h2>
+        <p>로켓 연소실의 성적은 두 수로 잰다. <strong>특성속도 c*</strong>(characteristic velocity)는 ‘연소실이 압력을 얼마나 잘 만드나’이고, <strong>특성길이 L*</strong>(characteristic length)는 ‘그 일을 하는 방의 부피가 얼마나 큰가’다. 둘 다 <strong>노즐 목 면적 A<sub>t</sub></strong>로 나눈 값이어서, 엔진 크기와 무관하게 비교된다.</p>
+        <p>c* = p<sub>c</sub>A<sub>t</sub>/ṁ은 <strong>추진제 조합과 연소 효율</strong>의 지표다(이론값은 √(R T<sub>c</sub>)/Γ). 로켓다운 말로 하면 “노즐 목에 들어가는 가스 1 kg이 얼마나 많은 압력·온도(추진력)를 갖고 있나”다. L* = V<sub>c</sub>/A<sub>t</sub>는 <strong>연소실 부피를 목 면적으로 나눈 길이</strong>로, 혼합·연소가 끝나기에 충분한 ‘체류’를 보장한다. 체류시간은 τ = ρ<sub>c</sub>V<sub>c</sub>/ṁ = ρ<sub>c</sub>c*L*/p<sub>c</sub>로 L*에 비례한다 — L*가 짧으면 연소 효율(c*)이 떨어지고, 길면 무겁고 냉각할 면적이 는다.</p>
+
+        <section class="formula-card" id="eq-5-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-5</span><h3 class="formula-card__title">특성속도 c* · 특성길이 L* · 체류시간 τ</h3></div>
+          <p class="formula-card__why">c*는 연소실 압력과 노즐 목 면적, 유량만으로 정의되는 ‘연소의 성적표’다. 이론값 √(RT<sub>c</sub>)/Γ와 비교해 c* 효율을 낸다. L*는 연소실 부피를 목 면적으로 나눈 길이이고, 체류시간은 L*에 비례한다. RS-25와 F-1의 실측 치수로 두 수를 계산해 보자.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">특성속도</span><span class="eq-body"><i>c</i>* = <i>p</i><sub>c</sub> <i>A</i><sub>t</sub> / <i>ṁ</i> &nbsp;·&nbsp; 이론값 <i>c</i>*<sub>id</sub> = √(<i>R T</i><sub>c</sub>) / Γ, Γ = √γ (2/(γ+1))<sup>(γ+1)/(2(γ−1))</sup></span></div>
+            <div class="eq-line"><span class="eq-label">특성길이</span><span class="eq-body"><i>L</i>* = <i>V</i><sub>c</sub> / <i>A</i><sub>t</sub></span></div>
+            <div class="eq-line"><span class="eq-label">체류시간</span><span class="eq-body">τ = ρ<sub>c</sub> <i>V</i><sub>c</sub> / <i>ṁ</i> = ρ<sub>c</sub> <i>c</i>* <i>L</i>* / <i>p</i><sub>c</sub> &nbsp;·&nbsp; ρ<sub>c</sub> = <i>p</i><sub>c</sub> <i>M</i> / (<i>R</i><sub>u</sub> <i>T</i><sub>c</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">RS-25 치수</span><span class="eq-body"><i>A</i><sub>t</sub> 93.02 in² = <strong>0.0600 m²</strong> (D<sub>t</sub> 0.276 m) · 주입구 D 17.74 in · 길이 14.7 in → <i>V</i><sub>c</sub> <strong>0.0395 m³</strong></span></div>
+            <div class="eq-line"><span class="eq-label">RS-25 계산</span><span class="eq-body"><i>c</i>* = 19.75×10⁶ × 0.0600 / 502 = <strong>2,361 m/s</strong> (이론 2,388 → η<sub>c*</sub> <strong>0.989</strong>)</span></div>
+            <div class="eq-line"><span class="eq-label">RS-25 L* · τ</span><span class="eq-body"><i>L</i>* = 0.0395 / 0.0600 = <strong>0.659 m</strong> · ρ<sub>c</sub> 8.60 kg/m³ → τ = <strong>0.677 ms</strong></span></div>
+            <div class="eq-line"><span class="eq-label">F-1 치수 · 계산</span><span class="eq-body"><i>A</i><sub>t</sub> 961.4 in² = <strong>0.620 m²</strong> (D<sub>t</sub> 0.889 m) · <i>c</i>* = 7.0×10⁶ × 0.620 / 2,578 = <strong>1,684 m/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">F-1 L* · τ</span><span class="eq-body"><i>L</i>* 1.14 m (LOX/RP-1 전형 1.02~1.27 m) → <i>V</i><sub>c</sub> 0.707 m³ · ρ<sub>c</sub> 5.19 → τ = <strong>1.42 ms</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>c</i>*</td><td><span class="sym-term">특성속도</span> <span class="sym-origin">(characteristic velocity)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell">Γ</td><td><span class="sym-term">비열비 함수</span> <span class="sym-origin">(Vandenkerckhove function)</span><br><span class="sym-desc">γ 1.13(수소 과잉 연소 가스) → 0.635</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>L</i>*</td><td><span class="sym-term">특성길이</span> <span class="sym-origin">(characteristic length)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell"><i>V</i><sub>c</sub>, <i>A</i><sub>t</sub></td><td><span class="sym-term">연소실 부피, 노즐 목 면적</span> <span class="sym-origin">(chamber volume / throat area)</span></td><td class="sym-unit-cell">m³ · m²</td></tr>
+            <tr><td class="sym-cell">ρ<sub>c</sub></td><td><span class="sym-term">연소실 가스 밀도</span> <span class="sym-origin">(chamber gas density)</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+            <tr><td class="sym-cell"><i>M</i>, <i>R</i><sub>u</sub></td><td><span class="sym-term">분자량, 보통 기체상수</span> <span class="sym-origin">(molecular weight / universal gas constant)</span><br><span class="sym-desc">RS-25 13 g/mol · 8.314 J/(mol·K)</span></td><td class="sym-unit-cell">kg/mol · J/(mol·K)</td></tr>
+            <tr><td class="sym-cell">τ</td><td><span class="sym-term">연소실 체류시간</span> <span class="sym-origin">(chamber residence time)</span></td><td class="sym-unit-cell">ms</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 1부 프롤로그는 RS-25의 연소실 부피를 0.12 m³로 넉넉히 잡아 τ 2.27 ms를 얻었다(가족 비교용). 실측 치수(목 93.02 in²·주입구 D 17.74 in·길이 14.7 in → 원뿔대 부피 0.0395 m³)로 계산하면 <strong>L* 0.66 m · τ 0.68 ms</strong>다. 둘 다 ‘1 ms 안팎’으로 로켓 연소실의 체류가 가스터빈의 1/4~1/40이라는 점을 보인다. L* 설계 기준은 표 5-3에 정리했다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-3. L* 설계 기준표 — 추진제계에 따른 전형 범위와 계산 예</caption>
+            <thead><tr><th>추진제계</th><th>전형 L* [m]</th><th>체류시간 어림</th><th>계산 예</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>LOX / LH<sub>2</sub></th><td>0.6~1.0</td><td>0.6~1.2 ms</td><td>RS-25 <strong>0.659 m</strong> · τ 0.68 ms</td><td>수소는 반응이 빨라 L*가 짧다 · 냉각 채널 430개</td></tr>
+              <tr><th>LOX / RP-1</th><td>1.0~1.3</td><td>1.1~1.6 ms</td><td>F-1 <strong>1.14 m</strong> · τ 1.42 ms</td><td>등유는 증발·혼합에 시간이 더 든다</td></tr>
+              <tr><th>NTO / MMH (자발)</th><td>0.5~0.9</td><td>0.4~0.9 ms</td><td>—</td><td>접촉 즉시 반응 — L*가 짧다</td></tr>
+              <tr><th>하이브리드 (HTPB/nitrous)</th><td>0.5~1.5</td><td>0.5~1.5 ms</td><td>—</td><td>확산 화염 — 포트 길이로 체류를 잡는다</td></tr>
+              <tr><th>고체 (AP/HTPB · AP/PBAN)</th><td>0.5~1.5 (어림)</td><td>0.5~1 ms</td><td>SRB급 τ 0.8 ms (1부)</td><td>L*보다 그레인·노즐 면적비로 설계</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-3. LOX/LH<sub>2</sub>·LOX/RP-1·NTO/MMH의 범위는 로켓 엔진 설계 교과서(Huzel &amp; Huang 계열)의 전형값을 따랐고, RS-25·F-1의 계산 값은 이 장 식 5-5로 직접 구한 값이다. 고체·하이브리드의 L*는 ‘체류 감각’을 주기 위한 어림이다.</figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. 고체 그레인 — 연소속도와 압력 평형</strong>
+          AP/HTPB 추진제의 연소속도가 <i>r</i> = 3.0 (<i>p</i>/MPa)<sup>0.35</sup> mm/s(<i>p</i>는 MPa)라고 하자. 그레인은 별형(중립)으로 연소 면적 <i>A</i><sub>b</sub>가 일정하고, 웹 두께는 40 mm, 노즐 목 면적은 고정이다. (1) 연소실 압력이 5 MPa일 때 연소속도와 전체 연소 시간을 구하라. (2) 압력을 10 MPa로 올리면 r은 몇 배·몇 mm/s가 되는가? (3) 이 추진제의 압력지수가 0.35일 때, 연소 면적이 15 % 늘면 압력은 몇 % 오르는가? (4) 핀형(점감)과 관형(점증) 중 어느 쪽이 이 지수에서 압력 변화가 더 큰가?
+        </div>
+        <p><strong>풀이.</strong> (1) <i>r</i> = 3.0 × 5<sup>0.35</sup> = 3.0 × 1.756 = <strong>5.27 mm/s</strong>; 연소 시간 = 40 / 5.27 = <strong>7.6 s</strong>. (2) 3.0 × 10<sup>0.35</sup> = 3.0 × 2.239 = <strong>6.72 mm/s</strong>; 비 = 2<sup>0.35</sup> = <strong>1.27배</strong>. (3) <i>p</i> ∝ <i>A</i><sub>b</sub><sup>1/(1−n)</sup> = <i>A</i><sub>b</sub><sup>1.538</sup> → 1.15<sup>1.538</sup> = <strong>1.24배(24 % 상승)</strong>. (4) A<sub>b</sub>가 줄어드는 <strong>핀형(점감)</strong>이 압력이 더 급격히 떨어지는 쪽(시동 직후 고압 → 후반 저압)이고, 관형(점증)은 반대로 압력이 급상승해 케이스 강도에 부담이 된다. 그래서 실제 부스터는 별형·슬롯형(중립)이나 핀+원통(휘노실)으로 중립화한다.</p>
+        <div class="callout">
+          <strong>예제 2. RS-25의 c* · L* · 체류시간 — 실측 치수로 검산</strong>
+          RS-25 주연소실: 노즐 목 면적 <i>A</i><sub>t</sub> = 93.02 in², 주입구 지름 17.74 in, 주입구–목 길이 14.7 in, 수축비 2.66. 운전점은 <i>p</i><sub>c</sub> = 19.75 MPa, <i>ṁ</i> = 502 kg/s, <i>T</i><sub>c</sub> = 3,590 K, γ 1.13, 분자량 13 g/mol이다. (1) <i>A</i><sub>t</sub>와 목 지름 <i>D</i><sub>t</sub>를 m·m<sup>2</sup>로 구하라. (2) 주입구 면적과 연소실 부피(원뿔대 어림)를 구하라. (3) <i>c</i>*와 이론값을 구해 η<sub>c*</sub>를 구하라. (4) <i>L</i>*와 ρ<sub>c</sub>, 체류시간 τ를 구하라. (5) L*를 0.40 m로 줄이면 τ는?
+        </div>
+        <p><strong>풀이.</strong> (1) <i>A</i><sub>t</sub> = 93.02 × 0.00064516 = <strong>0.0600 m²</strong>; <i>D</i><sub>t</sub> = √(4A/π) = <strong>0.276 m</strong>. (2) <i>A</i><sub>in</sub> = 2.66 × 0.0600 = 0.1596 m²; 길이 0.373 m → 원뿔대 부피 <i>V</i><sub>c</sub> = L(A<sub>in</sub> + A<sub>t</sub> + √(A<sub>in</sub>A<sub>t</sub>))/3 = 0.373 × (0.1596+0.0600+0.0979)/3 = <strong>0.0395 m³</strong>. (3) <i>c</i>* = 19.75×10⁶ × 0.0600 / 502 = <strong>2,361 m/s</strong>; Γ = √1.13 × (2/2.13)<sup>2.13/0.26</sup> = 0.635 → <i>c</i>*<sub>id</sub> = √(639.5 × 3,590)/0.635 = <strong>2,388 m/s</strong>; η<sub>c*</sub> = <strong>0.989</strong>. (4) <i>L</i>* = 0.0395 / 0.0600 = <strong>0.659 m</strong>; ρ<sub>c</sub> = 19.75×10⁶ × 0.013/(8.314 × 3,590) = <strong>8.60 kg/m³</strong>; τ = 8.60 × 0.0395 / 502 = <strong>0.68 ms</strong>. (5) L* 0.40 m면 V<sub>c</sub> 0.024 m³ → τ = 8.60 × 0.024/502 = <strong>0.41 ms</strong> — LOX/LH<sub>2</sub> 전형 하한(0.6 m) 아래라 혼합·연소가 덜 끝날 위험이 있다.</p>
+
+        <h2 id="sec8">8. 정리 — 그리고 6장으로</h2>
+        <p>5장의 답을 한 줄로 줄이면 이렇다. <strong>로켓 연소실은 작은 방(체류 0.7~1.4 ms)에 69 GW/m³를 넣는 곳이며, 성적은 인젝터(차압 15~25 %·분사 속도)와 그레인(연소 면적 A<sub>b</sub>·r = a p<sup>n</sup>)이 정한다. 불안정은 저주파 공급계(처깅)와 고주파 연소실 음향(스크리밍)으로 갈리며, 후자는 배플·음향 공동·차압으로 잡는다. c*는 연소의 성적표, L*는 방의 길이다.</strong></p>
+        <p>마지막 6장은 ‘연소’ 자체를 바꿔 본다. 아음속으로 밀려가며 타는 <strong>디플라그레이션</strong> 대신, 충격파가 끌고 가는 초음속 <strong>디토네이션</strong>을 쓰면 어떻게 될까? <strong>펄스폭굉(PDE)</strong>과 <strong>회전폭굉(RDE)</strong>, 그리고 이 편의 다섯 가족을 하나의 1D 계산(<code>combustor_compare_1d.py</code>)으로 나란히 세우는 <strong>5대 연소기 비교</strong>로 24편을 닫는다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>combustor_compare_1d.py</code>를 실행해 <code>ch05_solid/r_at_5MPa 5.2694</code>, <code>ch05_solid/r_at_10MPa 6.71616</code>, <code>ch05_solid/pressure_exponent_1_over_1mn 1.53846</code>을 예제 1과 맞춰 본다. ② <code>ch05_hybrid/G_at_port_50mm 254.648</code>과 <code>G_at_port_80mm 99.4718</code>, <code>rdot_ratio_50_to_80mm 0.542805</code>를 보고, 하이브리드가 왜 ‘약한 점감’이 되는지 한 문장으로 설명해 본다. ③ <code>ch05_acoustics/D0.40_L0.60/1T 1845.7</code>과 <code>F1_D1.00_L1.10/1T 738.282</code>을 나란히 놓고, F-1이 1,000 Hz 대신 738 Hz(버징/스크리밍 경계)에 걸렸다는 것을 확인한다. ④ <code>ch05_cstar/RS25/Lstar_m 0.658512</code>와 <code>F1/Lstar_m 1.14</code>를 표 5-3의 범위와 비교한다. ⑤ <code>ch05_injector/v_RS25_LOX_20pct 49.9254</code>와 <code>v_RS25_H2rich_gas_20pct 457.294</code>의 9배 차가 동축 인젝터의 ‘전단’에 왜 중요한지 생각해 본다.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://www.nasa.gov/history/solving-combustion-instability-and-saving-americas-first-trips-to-the-moon/" rel="noopener">NASA History — Solving Combustion Instability and Saving America’s First Trips to the Moon (2019)</a> · <a href="http://heroicrelics.org/info/f-1/f-1-injector-baffles.html" rel="noopener">Heroic Relics — F-1 Engine Injector Baffles</a> · <a href="https://www.enginehistory.org/Rockets/SSME/SSMEorientation.pdf" rel="noopener">Space Shuttle Main Engine Orientation (1998)</a> · <a href="https://commons.wikimedia.org/wiki/File:F-1_Injector_Plate_(Front).jpg" rel="noopener">JVorpe — F-1 Injector Plate (Front), Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Pintle_injector,_inner_and_outer_flow.png" rel="noopener">Christopher Nilsen — Pintle injector cold flow, Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:3D_Printed_Hybrid_Rocket_Fuel_Grain.jpg" rel="noopener">Matt Steiner and Kees08 — 3D Printed Hybrid Rocket Fuel Grain, Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Static_Test_Firing_DM-2_for_Solid_Rocket_Booster_-_GPN-2000-000053.jpg" rel="noopener">NASA — Static Test Firing DM-2 for Solid Rocket Booster, Wikimedia Commons</a> · <a href="https://www.nasa.gov/history/rogersrep/v2appl2.htm" rel="noopener">NASA — Rogers Commission Report Vol. 2, Appendix L (SRB grain design)</a> · <a href="p17-ch08.html">11편 8장. 연소기 설계 — 가스터빈 라이너·스월러·냉각부터 스크램제트 캐비티·스트럿까지</a> · <a href="p24-prologue.html">24편 프롤로그. 연소기가 왜 ‘바람 속에 불을 묶어 두는 방’인가</a> · <a href="p24-ch03.html">24편 3장. 애프터버너(재열기) — 플레임홀더와 스크리치(Screech) 억제</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p24-ch04.html">
+          <span class="k">이전 글</span>
+          <span class="t">24편 4장. 램제트 · 이중모드 램제트(DMRJ) · 스크램제트 — 속도로 압축한 공기에 불을 묶는 세 연소기</span>
+        </a>
+        <a class="next" href="p24-ch06.html">
+          <span class="k">다음 글</span>
+          <span class="t">24편 6장. 회전폭굉(RDE) · 펄스폭굉(PDE)과 Python 1D 전 연소기 비교 — 24편 완결</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224m"></script>
+</body>
+</html>
