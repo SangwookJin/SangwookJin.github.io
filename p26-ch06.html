@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>18편 6장. 터보차저 · 비속도(Specific Speed) · 1D 사이클 통합 계산 — 18편 완결 — 바람과 불의 공학</title>
-<meta name="description" content="18편 6장 — 터보차저·비속도·1D 통합 계산: 터보차저 1D(압축기 0.25 kg/s PR 2.0 η 0.75 → 385.0 K 87.5 kJ/kg 21.9 kW·터빈 0.26 kg/s 950 K PR 1.6 η 0.72 → 874.7 K 86.6 kJ/kg 22.5 kW, 110,000 rpm U_tip 345.6 m/s, 균형 PR 1.58), 웨이스트게이트·VGT·트윈스크롤·e-터보·볼 베어링, 비속도 Ns=N√Q/H^0.75 9대 비교(터보익스팬더 16.0·RS-25 HPFTP 20.8·F-1 터빈 23.5·ACM 터빈 28.0·원심 압축기 49.1·터보차저 압축기 68.8·터보차저 터빈 76.3·축류 터빈 83.7·축류 압축기 172.9), 스윕(ACM PR 2~4 → −30.8~−64.2 °C·원심 PR 1.5~6 → Ns 95.7~26.9), 18편 완결 정리, 손계산 2문항. 도해 2·실사 3·표 3·수식 카드 3·스크립트 turbomachinery_compare_1d.py 457행·CSV 226행.">
+<title>17편 6장. 터보차저 · 비속도(Specific Speed) · 1D 사이클 통합 계산 — 17편 완결 — 바람과 불의 공학</title>
+<meta name="description" content="17편 6장 — 터보차저·비속도·1D 통합 계산: 터보차저 1D(압축기 0.25 kg/s PR 2.0 η 0.75 → 385.0 K 87.5 kJ/kg 21.9 kW·터빈 0.26 kg/s 950 K PR 1.6 η 0.72 → 874.7 K 86.6 kJ/kg 22.5 kW, 110,000 rpm U_tip 345.6 m/s, 균형 PR 1.58), 웨이스트게이트·VGT·트윈스크롤·e-터보·볼 베어링, 비속도 Ns=N√Q/H^0.75 9대 비교(터보익스팬더 16.0·RS-25 HPFTP 20.8·F-1 터빈 23.5·ACM 터빈 28.0·원심 압축기 49.1·터보차저 압축기 68.8·터보차저 터빈 76.3·축류 터빈 83.7·축류 압축기 172.9), 스윕(ACM PR 2~4 → −30.8~−64.2 °C·원심 PR 1.5~6 → Ns 95.7~26.9), 17편 완결 정리, 손계산 2문항. 도해 2·실사 3·표 3·수식 카드 3·스크립트 turbomachinery_compare_1d.py 457행·CSV 226행.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
@@ -14,12 +14,12 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="바람과 불의 공학">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="18편 6장. 터보차저 · 비속도(Specific Speed) · 1D 사이클 통합 계산 — 18편 완결">
-<meta property="og:description" content="터보차저 21.9/22.5 kW·110,000 rpm·웨이스트게이트·VGT·e-터보, 비속도 Ns 9대 비교 16.0~172.9, 원심 10~80·혼류 80~160·축류 160~800, Python 1D 스크립트·CSV, 18편 완결, 손계산 2문항.">
+<meta property="og:title" content="17편 6장. 터보차저 · 비속도(Specific Speed) · 1D 사이클 통합 계산 — 17편 완결">
+<meta property="og:description" content="터보차저 21.9/22.5 kW·110,000 rpm·웨이스트게이트·VGT·e-터보, 비속도 Ns 9대 비교 16.0~172.9, 원심 10~80·혼류 80~160·축류 160~800, Python 1D 스크립트·CSV, 17편 완결, 손계산 2문항.">
 <meta property="og:url" content="https://sangwookjin.github.io/p26-ch06.html">
 <meta property="og:image" content="https://sangwookjin.github.io/assets/img/p26-ch06-fig1-ns-map.png">
 <meta property="article:published_time" content="2026-12-24">
-<meta property="article:section" content="18편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프">
+<meta property="article:section" content="17편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -29,15 +29,15 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "18편 6장. 터보차저 · 비속도(Specific Speed) · 1D 사이클 통합 계산 — 18편 완결",
-  "description": "터보차저 21.9/22.5 kW·110,000 rpm·웨이스트게이트·VGT·e-터보, 비속도 Ns 9대 비교 16.0~172.9, 원심 10~80·혼류 80~160·축류 160~800, Python 1D 스크립트·CSV, 18편 완결, 손계산 2문항.",
+  "headline": "17편 6장. 터보차저 · 비속도(Specific Speed) · 1D 사이클 통합 계산 — 17편 완결",
+  "description": "터보차저 21.9/22.5 kW·110,000 rpm·웨이스트게이트·VGT·e-터보, 비속도 Ns 9대 비교 16.0~172.9, 원심 10~80·혼류 80~160·축류 160~800, Python 1D 스크립트·CSV, 17편 완결, 손계산 2문항.",
   "inLanguage": "ko",
   "datePublished": "2026-12-24",
   "dateModified": "2026-12-24",
   "url": "https://sangwookjin.github.io/p26-ch06.html",
   "mainEntityOfPage": "https://sangwookjin.github.io/p26-ch06.html",
   "image": "https://sangwookjin.github.io/assets/img/p26-ch06-fig1-ns-map.png",
-  "articleSection": "18편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프",
+  "articleSection": "17편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프",
   "author": {
     "@type": "Person",
     "name": "진상욱",
@@ -63,7 +63,7 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="./">홈</a>
       <a href="prologue.html">프롤로그</a>
-      <a href="index.html#p26-outline">18편 목차</a>
+      <a href="index.html#p26-outline">17편 목차</a>
       <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
       <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
@@ -77,18 +77,18 @@
   <div class="wrap">
     <article>
         <nav class="breadcrumb" aria-label="계층 위치">
-          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p26-outline">18편 · 터보머시너리 총람</a>
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-3">제3책 · 추진 핵심 부품 총람</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-7">제7권 · 회전기 · 추진제</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p26-outline">17편 · 터보머시너리 총람</a>
         </nav>
       <header class="article-head">
-        <p class="eyebrow">18편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프 · 6장</p>
-        <span class="chip">18편 · 6장</span>
-        <h1>터보차저 · 비속도(Specific Speed) · 1D 사이클 통합 계산 — <span style="white-space:nowrap">18편 완결</span></h1>
+        <p class="eyebrow">17편 · 터보머시너리 총람 — 팬 · 압축기 · 터빈 · ACM · 터보익스팬더 · 터보펌프 · 6장</p>
+        <span class="chip">17편 · 6장</span>
+        <h1>터보차저 · 비속도(Specific Speed) · 1D 사이클 통합 계산 — <span style="white-space:nowrap">17편 완결</span></h1>
         <div class="article-meta">
           <span>2026. 12. 24.</span>
           <span>약 30분</span>
           <span>진상욱</span>
         </div>
-        <p class="article-lead">자동차 배기 가스로 공기를 불어넣는 <strong>터보차저</strong>는 ‘배기 터빈 + 압축기’를 한 축에 붙인 가장 흔한 터보머시너리다. 이 장은 터보차저를 1D로 계산해(<strong>압축기 21.9 kW · 터빈 22.5 kW · 110,000 rpm</strong>) 웨이스트게이트·VGT·e-터보를 정리하고, 마지막으로 지금까지 나온 모든 기계를 <strong>비속도 N<sub>s</sub> 하나로 한 장에 줄 세운다</strong> — 터보익스팬더 <strong>16</strong>에서 9단 축류 압축기 한 단 <strong>173</strong>까지. <strong>Python 1D 스크립트</strong>로 회전수·동력·비속도를 통합 계산하고 <strong>18편을 완결</strong>한다.</p>
+        <p class="article-lead">자동차 배기 가스로 공기를 불어넣는 <strong>터보차저</strong>는 ‘배기 터빈 + 압축기’를 한 축에 붙인 가장 흔한 터보머시너리다. 이 장은 터보차저를 1D로 계산해(<strong>압축기 21.9 kW · 터빈 22.5 kW · 110,000 rpm</strong>) 웨이스트게이트·VGT·e-터보를 정리하고, 마지막으로 지금까지 나온 모든 기계를 <strong>비속도 N<sub>s</sub> 하나로 한 장에 줄 세운다</strong> — 터보익스팬더 <strong>16</strong>에서 9단 축류 압축기 한 단 <strong>173</strong>까지. <strong>Python 1D 스크립트</strong>로 회전수·동력·비속도를 통합 계산하고 <strong>17편을 완결</strong>한다.</p>
       </header>
 
       <div class="prose">
@@ -241,13 +241,13 @@
           <figcaption>그림 6-5. <strong>Python 1D 비교 결과</strong>(<code>turbomachinery_compare_1d.py</code>·CSV에서 생성). (a) 회전수 vs 동력(둘 다 로그) — 터보차저의 22 kW와 로켓 터보펌프의 53 MW는 2,400배 차이고, 회전수는 5,500 rpm에서 110,000 rpm까지 20배 차다. (b) 비속도 N<sub>s</sub> 막대 — 16.0 ~ 172.9. 터보차저 압축기(68.8)와 터빈(76.3)이 같은 축에서 한 자리에 모인다.</figcaption>
         </figure>
 
-        <h2 id="sec7">7. 18편 완결 — 회전날개 하나로 압력을 올리고, 일을 뽑고, 얼리고, 밀어 올렸다</h2>
-        <p>18편은 <strong>오일러 터보기계 방정식 Δh<sub>0</sub> = U<sub>2</sub>C<sub>θ2</sub> − U<sub>1</sub>C<sub>θ1</sub> 하나</strong>로 시작해 여섯 가족을 모두 계산했다. 1부는 <strong>팬·축류/원심 압축기</strong>(단당 PR 1.377 vs 3.902 · GE90 팬 비틀림 30.8° · 팁 상대 마하 1.257), <strong>서지·실속과 안정 제어</strong>(서지 마진 31.8 % · IGV/VSV · 블리드 밸브 · 다축), <strong>고압·저압 터빈</strong>(충동 R=0 vs 반동 R=0.5 · TIT +100 K → 효율 +1.19 %p · 필름 냉각 · TBC 157.5 K · 단결정 CMSX-4 · 크리프 수명 10배)을 다뤘다. 2부는 <strong>ACM과 터보익스팬더</strong>(−45.7 °C · 211.5 K · 줄-톰슨 1.0 K 대비 88배 · 3륜/4륜/787 무블리드), <strong>로켓 터보펌프</strong>(RS-25 HPFTP 35,360 rpm · 53 MW · 45 MPa · NPSH 31.0 m · 흡입 비속도 526 · He 퍼지 씰), 그리고 <strong>터보차저와 비속도</strong>(1D 21.9/22.5 kW · N<sub>s</sub> 16.0~172.9)로 끝맺는다.</p>
+        <h2 id="sec7">7. 17편 완결 — 회전날개 하나로 압력을 올리고, 일을 뽑고, 얼리고, 밀어 올렸다</h2>
+        <p>17편은 <strong>오일러 터보기계 방정식 Δh<sub>0</sub> = U<sub>2</sub>C<sub>θ2</sub> − U<sub>1</sub>C<sub>θ1</sub> 하나</strong>로 시작해 여섯 가족을 모두 계산했다. 1부는 <strong>팬·축류/원심 압축기</strong>(단당 PR 1.377 vs 3.902 · GE90 팬 비틀림 30.8° · 팁 상대 마하 1.257), <strong>서지·실속과 안정 제어</strong>(서지 마진 31.8 % · IGV/VSV · 블리드 밸브 · 다축), <strong>고압·저압 터빈</strong>(충동 R=0 vs 반동 R=0.5 · TIT +100 K → 효율 +1.19 %p · 필름 냉각 · TBC 157.5 K · 단결정 CMSX-4 · 크리프 수명 10배)을 다뤘다. 2부는 <strong>ACM과 터보익스팬더</strong>(−45.7 °C · 211.5 K · 줄-톰슨 1.0 K 대비 88배 · 3륜/4륜/787 무블리드), <strong>로켓 터보펌프</strong>(RS-25 HPFTP 35,360 rpm · 53 MW · 45 MPa · NPSH 31.0 m · 흡입 비속도 526 · He 퍼지 씰), 그리고 <strong>터보차저와 비속도</strong>(1D 21.9/22.5 kW · N<sub>s</sub> 16.0~172.9)로 끝맺는다.</p>
         <p>6장의 답을 한 줄로 줄이면 이렇다. <strong>터보차저는 배기 터빈(22.5 kW)이 같은 축의 압축기(21.9 kW)를 돌리는 가장 흔한 쌍둥이 회전기이고, 비속도 N<sub>s</sub>는 지금까지 나온 모든 기계를 ‘원심 10~80 · 혼류 80~160 · 축류 160~800’이라는 한 장의 지도에 줄 세운다. 터보익스팬더(16.0)에서 축류 압축기 한 단(172.9)까지, 이 편의 모든 기계가 같은 오일러 방정식의 자식이다.</strong></p>
 
         <figure class="table-figure">
           <table class="data-table">
-            <caption>표 6-3. 18편 「터보머시너리 총람」 한 장 요약 — 프롤로그 + 6장</caption>
+            <caption>표 6-3. 17편 「터보머시너리 총람」 한 장 요약 — 프롤로그 + 6장</caption>
             <thead><tr><th>장</th><th>주제</th><th>가장 중요한 숫자 하나</th></tr></thead>
             <tbody>
               <tr><th>프롤로그</th><td>오일러 방정식 · 속도 삼각형 · 여섯 가족 지도</td><td>Δh<sub>0</sub> = U<sub>2</sub>C<sub>θ2</sub> − U<sub>1</sub>C<sub>θ1</sub> · φ · ψ · R</td></tr>
@@ -259,10 +259,10 @@
               <tr><th>6장</th><td>터보차저 · 비속도 · 1D 통합 계산</td><td>터보차저 21.9/22.5 kW · N<sub>s</sub> 16.0 ~ 172.9 · 9대 비교</td></tr>
             </tbody>
           </table>
-          <figcaption>표 6-3. 18편 전 7편 정리. 18편 전체: 도해 14 · 실사 25 · 표 16 · 수식 카드 23 · 손계산 14문항, <code>turbomachinery_overview.py</code> 476행·235행 CSV, <code>turbomachinery_compare_1d.py</code> 457행·226행 CSV.</figcaption>
+          <figcaption>표 6-3. 17편 전 7편 정리. 17편 전체: 도해 14 · 실사 25 · 표 16 · 수식 카드 23 · 손계산 14문항, <code>turbomachinery_overview.py</code> 476행·235행 CSV, <code>turbomachinery_compare_1d.py</code> 457행·226행 CSV.</figcaption>
         </figure>
 
-        <p>다음 <strong>19편</strong>은 ‘회전기계’에서 ‘연료와 추진제’로 간다. 같은 에너지를 어떤 물질에 담아 태우는지 — 연료의 발열량·밀도·비열, 냉각과 보관, 그리고 추진제가 만드는 온도와 속도를 다룬다. 18편에서 ‘일을 어떻게 주고받는가’를 끝냈다면, 19편은 ‘무엇으로 일을 만드는가’를 본다.</p>
+        <p>다음 <strong>18편</strong>은 ‘회전기계’에서 ‘연료와 추진제’로 간다. 같은 에너지를 어떤 물질에 담아 태우는지 — 연료의 발열량·밀도·비열, 냉각과 보관, 그리고 추진제가 만드는 온도와 속도를 다룬다. 17편에서 ‘일을 어떻게 주고받는가’를 끝냈다면, 18편은 ‘무엇으로 일을 만드는가’를 본다.</p>
 
         <h2 id="sec8">8. 손계산 예제 2문항</h2>
         <p>6장의 두 식(터보차저 1D, 비속도)을 손으로 풀어 보자. <code>turbomachinery_compare_1d.py</code>의 <code>ch06_ex1</code>·<code>ch06_ex2</code>와 226행 CSV로 확인할 수 있다.</p>
@@ -277,8 +277,8 @@
         </div>
         <p><strong>풀이.</strong> (1) <i>Q</i> = 2/5.807 = 0.344 m³/s, <i>H</i> = 111,100/9.80665 = 11,329 m → 30,000 × 0.587 / 11,329<sup>0.75</sup> = <strong>16.0</strong>(원심). (2) <i>Q</i> = 0.189 m³/s, <i>H</i> = 7,128 m → 50,000 × 0.435 / 7,128<sup>0.75</sup> = <strong>28.0</strong>. (3) <i>Q</i> = 5.0 m³/s, <i>H</i> = 8,860 m → 20,000 × 2.236 / 8,860<sup>0.75</sup> = <strong>49.1</strong>. (4) <i>Q</i> = 25.0 m³/s, <i>H</i> = 23.9 kJ/kg ÷ 9.80665 = 2,438 m → 12,000 × 5.0 / 2,438<sup>0.75</sup> = <strong>172.9</strong>(축류). (5) 같은 유량·양정에서 N<sub>s</sub>는 회전수에 비례 → <strong>31.8</strong>. (6) 2→1 bar: Δh<sub>s</sub> 51.1 kJ/kg, <i>Q</i> = 0.5/(2×10⁵/(287.05×283)) = 0.203 m³/s, <i>H</i> = 5,213 m → <strong>36.7</strong>.</p>
 
-        <h2 id="sec9">9. 정리 — 18편의 끝</h2>
-        <p>6장의 답을 다시 한 번 줄이면 이렇다. <strong>터보차저는 한 축의 터빈과 압축기로 배기 에너지를 공기 압축으로 되살리는 기계이며(21.9 kW vs 22.5 kW), 웨이스트게이트·VGT·트윈스크롤·e-터보가 부스트를 조절한다. 비속도 N<sub>s</sub> = N·√Q/H<sup>0.75</sup>는 모양(원심 10~80 · 혼류 80~160 · 축류 160~800)을 정하는 한 자로, 터보익스팬더 16.0부터 9단 축류 압축기 한 단 172.9까지 이 편의 모든 기계를 같은 지도에 올린다.</strong> 18편은 이것으로 전 7편이 완결됐다.</p>
+        <h2 id="sec9">9. 정리 — 17편의 끝</h2>
+        <p>6장의 답을 다시 한 번 줄이면 이렇다. <strong>터보차저는 한 축의 터빈과 압축기로 배기 에너지를 공기 압축으로 되살리는 기계이며(21.9 kW vs 22.5 kW), 웨이스트게이트·VGT·트윈스크롤·e-터보가 부스트를 조절한다. 비속도 N<sub>s</sub> = N·√Q/H<sup>0.75</sup>는 모양(원심 10~80 · 혼류 80~160 · 축류 160~800)을 정하는 한 자로, 터보익스팬더 16.0부터 9단 축류 압축기 한 단 172.9까지 이 편의 모든 기계를 같은 지도에 올린다.</strong> 17편은 이것으로 전 7편이 완결됐다.</p>
 
         <div class="callout">
           <strong>집에서 해 보기</strong>
@@ -289,7 +289,7 @@
         <div class="dl-grid">
           <div class="dl-card">
             <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
-            <span class="dl-card__t">turbomachinery_compare_1d.py — 18편 2부 통합 계산기 (4~6장)</span>
+            <span class="dl-card__t">turbomachinery_compare_1d.py — 17편 2부 통합 계산기 (4~6장)</span>
             <span class="dl-card__d">ch06_turbo(터보차저 압축기·터빈·축 균형·비속도), ch06_ns(비속도 9대 비교), ch06_ex1·ch06_ex2(손계산 검산), ch06_sweep_acm·ch06_sweep_comp(팽창비·압력비 스윕), ch04·ch05 절을 계산한다.</span>
             <span class="dl-card__meta">turbomachinery_compare_1d.py · 24,813 B · 457행<br>sha256 8004acf8…29c742</span>
             <a class="dl-btn" href="assets/downloads/turbomachinery_compare_1d.py" download>스크립트 내려받기</a>
@@ -303,17 +303,17 @@
           </div>
         </div>
 
-        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://en.wikipedia.org/wiki/Turbocharger" rel="noopener">Wikipedia — Turbocharger</a> · <a href="https://doi.org/10.1016/j.rser.2016.12.125" rel="noopener">Feneley, Pesyridis &amp; Andwari, Renewable and Sustainable Energy Reviews — Variable Geometry Turbocharger Technologies for Exhaust Energy Recovery and Boosting: A Review (2017)</a> · <a href="https://www.mdpi.com/1996-1073/17/6/1484" rel="noopener">Suciu et al., Energies 2024 — Review of the Integration of Hybrid Electric Turbochargers for Mass-Produced Road Vehicles</a> · <a href="https://doi.org/10.1177/14680874241272762" rel="noopener">Shoman et al., Int. J. Engine Research 2024 — Wastegate control strategy in electrically assisted turbochargers</a> · <a href="https://doi.org/10.1115/gt2010-22549" rel="noopener">Casey, Zwyssig &amp; Robinson, ASME GT2010 — The Cordier Line for Mixed Flow Compressors</a> · <a href="https://www.conceptsnrec.com/blog/specific-speed-performance-effects" rel="noopener">Anderson, Concepts NREC — Specific Speed Performance Effects</a> · <a href="https://doi.org/10.3390/en8087986" rel="noopener">Capata &amp; Sciubba, Energies 2015 — Experimental Fitting of the Re-Scaled Balje Maps</a> · <a href="https://www.rcet.org.in/uploads/academics/regulation2021/rohini_76320282856.pdf" rel="noopener">RCET — Rotodynamic Pumps (specific speed ranges)</a> · <a href="https://commons.wikimedia.org/wiki/File:Turbocharger_3.jpg" rel="noopener">Tiia Monto — Turbocharger 3 (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Turbo_charger_with_wastegate.jpg" rel="noopener">Panoha — Turbo charger with wastegate (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Abgasturbolader_Schiffsmotor4.jpg" rel="noopener">Karl-Heinz Hochhaus — Abgasturbolader Schiffsmotor (Wikimedia Commons)</a> · <a href="p26-ch05.html">18편 5장. 로켓 터보펌프</a> · <a href="p26-ch04.html">18편 4장. ACM과 극저온 터보익스팬더</a> · <a href="p26-prologue.html">18편 프롤로그</a>.</p>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://en.wikipedia.org/wiki/Turbocharger" rel="noopener">Wikipedia — Turbocharger</a> · <a href="https://doi.org/10.1016/j.rser.2016.12.125" rel="noopener">Feneley, Pesyridis &amp; Andwari, Renewable and Sustainable Energy Reviews — Variable Geometry Turbocharger Technologies for Exhaust Energy Recovery and Boosting: A Review (2017)</a> · <a href="https://www.mdpi.com/1996-1073/17/6/1484" rel="noopener">Suciu et al., Energies 2024 — Review of the Integration of Hybrid Electric Turbochargers for Mass-Produced Road Vehicles</a> · <a href="https://doi.org/10.1177/14680874241272762" rel="noopener">Shoman et al., Int. J. Engine Research 2024 — Wastegate control strategy in electrically assisted turbochargers</a> · <a href="https://doi.org/10.1115/gt2010-22549" rel="noopener">Casey, Zwyssig &amp; Robinson, ASME GT2010 — The Cordier Line for Mixed Flow Compressors</a> · <a href="https://www.conceptsnrec.com/blog/specific-speed-performance-effects" rel="noopener">Anderson, Concepts NREC — Specific Speed Performance Effects</a> · <a href="https://doi.org/10.3390/en8087986" rel="noopener">Capata &amp; Sciubba, Energies 2015 — Experimental Fitting of the Re-Scaled Balje Maps</a> · <a href="https://www.rcet.org.in/uploads/academics/regulation2021/rohini_76320282856.pdf" rel="noopener">RCET — Rotodynamic Pumps (specific speed ranges)</a> · <a href="https://commons.wikimedia.org/wiki/File:Turbocharger_3.jpg" rel="noopener">Tiia Monto — Turbocharger 3 (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Turbo_charger_with_wastegate.jpg" rel="noopener">Panoha — Turbo charger with wastegate (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Abgasturbolader_Schiffsmotor4.jpg" rel="noopener">Karl-Heinz Hochhaus — Abgasturbolader Schiffsmotor (Wikimedia Commons)</a> · <a href="p26-ch05.html">17편 5장. 로켓 터보펌프</a> · <a href="p26-ch04.html">17편 4장. ACM과 극저온 터보익스팬더</a> · <a href="p26-prologue.html">17편 프롤로그</a>.</p>
       </div>
 
       <nav class="pager" aria-label="글 이동">
         <a class="prev" href="p26-ch05.html">
           <span class="k">이전 글</span>
-          <span class="t">18편 5장. 로켓 터보펌프 — 지옥을 돌리는 소형 발전소</span>
+          <span class="t">17편 5장. 로켓 터보펌프 — 지옥을 돌리는 소형 발전소</span>
         </a>
         <a class="next" href="p27-prologue.html">
           <span class="k">다음 글</span>
-          <span class="t">19편 프롤로그. 연료와 추진제는 뭐가 다를까? — 연료 · 산화제 · 추진제, LHV · 에너지 밀도 · 비추력</span>
+          <span class="t">18편 프롤로그. 연료와 추진제는 뭐가 다를까? — 연료 · 산화제 · 추진제, LHV · 에너지 밀도 · 비추력</span>
         </a>
       </nav>
     </article>
@@ -323,7 +323,7 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
     <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
-    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">20편 목차</a> · <a href="index.html#p10-outline">21편 목차</a> · <a href="index.html#p7-outline">23편 목차</a> · <a href="index.html#sup3-outline">24편 목차</a> · <a href="index.html#p6-outline">25편 목차</a> · <a href="index.html#p11-outline">26편 목차</a> · <a href="index.html#p12-outline">27편 목차</a> · <a href="index.html#p13-outline">28편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p21-outline">13편 목차</a> · <a href="index.html#p22-outline">14편 목차</a> · <a href="index.html#p23-outline">15편 목차</a> · <a href="index.html#p24-outline">16편 목차</a> · <a href="index.html#p25-outline">17편 목차</a> · <a href="index.html#p26-outline">18편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-star">★ 특별 심화</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">★ 챌린지 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 
