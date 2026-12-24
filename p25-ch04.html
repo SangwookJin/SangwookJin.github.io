@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>25편 4장. 고도보상 노즐 — 에어로스파이크 · 듀얼벨 · 확장-디펠렉션(E-D) — 바람과 불의 공학</title>
+<meta name="description" content="25편 4장 — 고도보상 노즐: 고정 벨의 한계(ε 8 설계 NPR 59.3 vs ε 40 설계 NPR 479·13.8 km, 해수면 ε 40 p_e/p_a 0.144 → ε 18.05 박리 C_F 1.549), 에어로스파이크(XRS-2200 204,420 lbf·266,230 lbf·Isp 339→436.5 s·10 추력실/면·58:1·1999~2001 스테니스 시험·드라이든 환형 2004), 듀얼벨(DLR 변곡각 5~25°·전이 NPR 82/100/114·스니크 전이·히스테리시스), 확장-디펠렉션(E-D, 핀틀 열린/닫힌 후류), 설계 고도와 이상 고도보상 C_F, 손계산 2문항. 도해 2·실사 3·표 3·수식 카드 3.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p25-ch04.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="25편 4장. 고도보상 노즐 — 에어로스파이크 · 듀얼벨 · 확장-디펠렉션(E-D)">
+<meta property="og:description" content="고정 벨 ε 8·40의 설계점과 박리, 에어로스파이크 XRS-2200, 듀얼벨 전이, E-D 핀틀 후류, 이상 고도보상 C_F(0~30 km +7.1 %), 손계산 2문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p25-ch04.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p25-ch04-fig1-four-altitude-nozzles.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="25편 · 노즐 총람 — 아음속 · 가변 C-D · TVC · 고도보상 노즐까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "25편 4장. 고도보상 노즐 — 에어로스파이크 · 듀얼벨 · 확장-디펠렉션(E-D)",
+  "description": "고정 벨 ε 8·40의 설계점과 박리, 에어로스파이크 XRS-2200, 듀얼벨 전이, E-D 핀틀 후류, 이상 고도보상 C_F(0~30 km +7.1 %), 손계산 2문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p25-ch04.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p25-ch04.html",
+  "image": "https://sangwookjin.github.io/assets/img/p25-ch04-fig1-four-altitude-nozzles.png",
+  "articleSection": "25편 · 노즐 총람 — 아음속 · 가변 C-D · TVC · 고도보상 노즐까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p25-outline">25편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p25-outline">25편 · 노즐 총람</a>
+        </nav>
+      <header class="article-head">
+        <p class="eyebrow">25편 · 노즐 총람 — 아음속 · 가변 C-D · TVC · 고도보상 노즐까지 · 4장</p>
+        <span class="chip">25편 · 4장</span>
+        <h1>고도보상 노즐 — <span style="white-space:nowrap">에어로스파이크</span> · <span style="white-space:nowrap">듀얼벨</span> · <span style="white-space:nowrap">확장-디펠렉션(E-D)</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 30분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">로켓은 해수면에서 출발해 100 km 위로 올라간다. 주위 대기압은 <strong>101,325 Pa에서 0.03 Pa</strong>로, 300만 배 넘게 떨어진다. 고정된 벨 노즐은 이 모든 고도를 <strong>한 설계점</strong>으로만 맞출 수 있어, 해수면에서는 <strong>과대팽창</strong>, 높은 고도에서는 <strong>과소팽창</strong>으로 손해를 본다. 이 장은 대기압이 스스로 팽창 경계를 조절하게 만드는 세 가지 시도 — <strong>에어로스파이크</strong>, <strong>듀얼벨</strong>, <strong>확장-디펠렉션(E-D) 노즐</strong> — 의 원리와 청구서를 본다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 왜 고정 벨은 고도 사이에서 손해를 보나</h2>
+        <p>2장에서 면적비 <i>ε</i> = <i>A</i><sub>e</sub>/<i>A</i><sub>t</sub>를 정하면 설계점이 하나 정해진다고 했다. 로켓 배기(<i>γ</i> 1.2)로 <i>p</i><sub>c</sub> = 7 MPa를 쓰는 엔진을 예로 들면, <strong>ε 8</strong>의 설계 압력비 <strong>NPR(Nozzle Pressure Ratio, 노즐 압력비 = <i>p</i><sub>c</sub>/<i>p</i><sub>a</sub>)은 59.3</strong>이고, 해수면의 NPR은 69.1이다. 즉 ε 8은 해수면에서 <strong>약간 과소팽창</strong>(출구 압력이 대기보다 16.5 % 높다) 상태로, 손실이 작다. 그러나 ε을 <strong>40</strong>으로 키우면 설계 NPR이 <strong>479</strong>(설계 고도 13.8 km)가 되어, 해수면에서는 출구 압력이 대기의 <strong>0.144배</strong>까지 떨어진다. 과대팽창이 심해져 <strong>유동이 노즐 벽에서 박리</strong>하고(5장), 유효 면적비가 ε 18 정도로 잘려 추력계수는 1.549에 머문다 — ε 8의 1.598보다 오히려 낮다.</p>
+        <p>반대로 ε 8을 30 km 위에서 쓰면, 출구 압력이 대기보다 수천 배 높아 남은 압력을 <strong>노즐 밖에서</strong> 풀어야 한다(과소팽창). 진공에서 ε 8의 추력계수는 1.713인데, ε 40은 1.884, ε을 무한히 키운 이상값은 <strong>2.247</strong>이다. 하나의 벨로는 해수면과 진공을 동시에 맞출 수 없다 — 이것이 <strong>고도보상(altitude compensation)</strong> 문제다. 표 4-1이 면적비별 설계점과 진공 성능이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 로켓 배기 γ 1.2 · p<sub>c</sub> 7 MPa에서 면적비 ε별 설계점과 진공 성능 (<code>nozzle_altitude_comp.py</code>의 ch04_bell)</caption>
+            <thead><tr><th>ε = A<sub>e</sub>/A<sub>t</sub></th><th>출구 마하수 M<sub>e</sub></th><th>p<sub>e</sub>/p<sub>c</sub></th><th>설계 NPR</th><th>설계 고도(ISA)</th><th>설계점 C<sub>F</sub></th><th>진공 C<sub>F</sub></th><th>진공 I<sub>sp</sub></th></tr></thead>
+            <tbody>
+              <tr><th>8</th><td>3.12</td><td>0.01687</td><td>59.3</td><td>해수면 아래</td><td>1.578</td><td>1.713</td><td>314.5 s</td></tr>
+              <tr><th>12</th><td>3.41</td><td>0.00986</td><td>101.4</td><td>3.1 km</td><td>1.646</td><td>1.765</td><td>323.9 s</td></tr>
+              <tr><th>16</th><td>3.60</td><td>0.00677</td><td>147.7</td><td>6.0 km</td><td>1.689</td><td>1.797</td><td>329.9 s</td></tr>
+              <tr><th>20</th><td>3.76</td><td>0.00507</td><td>197.2</td><td>8.0 km</td><td>1.719</td><td>1.821</td><td>334.1 s</td></tr>
+              <tr><th>40</th><td>4.24</td><td>0.002087</td><td>479.1</td><td>13.8 km</td><td>1.801</td><td>1.884</td><td>345.9 s</td></tr>
+              <tr><th>80</th><td>4.73</td><td>0.00087</td><td>1,149.8</td><td>19.3 km</td><td>1.868</td><td>1.937</td><td>355.6 s</td></tr>
+              <tr><th>∞ (이상)</th><td>∞</td><td>0</td><td>∞</td><td>—</td><td>—</td><td>2.247</td><td>412.5 s</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. ε을 키우면 진공 성능은 오르지만 설계 고도가 올라가 해수면 손실이 커진다. 설계 고도는 p<sub>c</sub> 7 MPa에서 <i>p</i><sub>e</sub> = <i>p</i><sub>a</sub>가 되는 ISA 고도이며, ε 8은 설계 압력(118 kPa)이 해수면보다 높아 ‘해수면 아래’로 적었다. I<sub>sp</sub>는 <i>c</i>* 1,800 m/s 가정의 이상값(<i>C</i><sub>F</sub>·<i>c</i>*/<i>g</i><sub>0</sub>)이다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p25-ch04-fig1-four-altitude-nozzles.png" width="1600" height="1190" loading="lazy" decoding="async" alt="고도보상 노즐 네 종류를 저고도와 고고도 두 칸으로 나란히 비교한 도해. 1행 고정 벨은 해수면에서 제트가 거의 평행하고 고고도에서 크게 벌어지며 충격 다이아몬드가 생긴다. 2행 에어로스파이크는 해수면에서 대기압이 경계를 눌러 짧고, 고고도에서 스파이크 끝까지 팽창한다. 3행 듀얼벨은 해수면에서 변곡점에서 대칭 박리되고 고고도에서 확장부까지 풀플로로 흐른다. 4행 E-D 노즐은 해수면에서 핀틀 뒤 후류가 열리고 고고도에서 닫힌다.">
+          <figcaption>그림 4-1. 고도보상 노즐 4종의 저고도·고고도 비교 — ① 고정 벨(ε 8), ② 에어로스파이크, ③ 듀얼벨, ④ E-D(확장-디펠렉션). 왼쪽 열은 해수면(NPR 69), 오른쪽 열은 30 km↑(NPR 수천). 유동은 왼쪽 → 오른쪽.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-4-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-1</span><h3 class="formula-card__title">면적비 ε에서 설계 압력비와 설계 고도 — ‘어느 고도용 노즐인가’</h3></div>
+          <p class="formula-card__where">면적-마하 관계 · 출구 압력 · 설계 NPR · 설계 고도</p>
+          <p class="formula-card__why">면적비 ε을 정하면 초음속 출구 마하수 <i>M</i><sub>e</sub>가 정해지고, 등엔트로피 관계로 출구 압력 <i>p</i><sub>e</sub>가 정해진다. 출구 압력이 주위 대기압과 같아지는 고도가 그 노즐의 설계 고도다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">면적-마하</span><span class="eq-body"><i>ε</i> = (1/<i>M</i><sub>e</sub>)·[(2/(<i>γ</i>+1))·(1 + (<i>γ</i>−1)/2·<i>M</i><sub>e</sub><sup>2</sup>)]<sup>(<i>γ</i>+1)/(2(<i>γ</i>−1))</sup></span></div>
+            <div class="eq-line"><span class="eq-label">출구 압력</span><span class="eq-body"><i>p</i><sub>e</sub>/<i>p</i><sub>c</sub> = (1 + (<i>γ</i>−1)/2·<i>M</i><sub>e</sub><sup>2</sup>)<sup>−<i>γ</i>/(<i>γ</i>−1)</sup></span></div>
+            <div class="eq-line"><span class="eq-label">설계 압력비</span><span class="eq-body">NPR<sub>design</sub> = <i>p</i><sub>c</sub>/<i>p</i><sub>e</sub> = 1/(<i>p</i><sub>e</sub>/<i>p</i><sub>c</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">설계 고도</span><span class="eq-body"><i>p</i><sub>a</sub>(<i>z</i><sub>design</sub>) = <i>p</i><sub>c</sub>/NPR<sub>design</sub>  (ISA 대기압)</span></div>
+            <div class="eq-line"><span class="eq-label">ISA 대류권</span><span class="eq-body"><i>p</i> = <i>p</i><sub>0</sub>·(1 − <i>Lh</i>/<i>T</i><sub>0</sub>)<sup><i>g</i>/(<i>RL</i>)</sup> · <i>L</i> 0.0065 K/m · <i>T</i><sub>0</sub> 288.15 K</span></div>
+            <div class="eq-line"><span class="eq-label">ε 8 (γ 1.2)</span><span class="eq-body"><i>M</i><sub>e</sub> = <strong>3.12</strong> · <i>p</i><sub>e</sub>/<i>p</i><sub>c</sub> = 0.01687 · NPR<sub>design</sub> = <strong>59.3</strong></span></div>
+            <div class="eq-line"><span class="eq-label">ε 40 (γ 1.2)</span><span class="eq-body"><i>M</i><sub>e</sub> = <strong>4.24</strong> · <i>p</i><sub>e</sub>/<i>p</i><sub>c</sub> = 0.002087 · NPR<sub>design</sub> = <strong>479.1</strong> → <strong>13.8 km</strong></span></div>
+            <div class="eq-line"><span class="eq-label">ε 80 (γ 1.2)</span><span class="eq-body">NPR<sub>design</sub> = <strong>1,149.8</strong> → 설계 고도 <strong>19.3 km</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>ε</i>, <i>A</i><sub>e</sub>/<i>A</i><sub>t</sub></td><td><span class="sym-term">면적비(출구 면적 ÷ 목 면적)</span> <span class="sym-origin">(nozzle area ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>e</sub></td><td><span class="sym-term">출구 마하수</span> <span class="sym-origin">(exit Mach number)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>e</sub>, <i>p</i><sub>c</sub>, <i>p</i><sub>a</sub></td><td><span class="sym-term">출구 정압, 연소실 압력, 주위 대기압</span> <span class="sym-origin">(exit / chamber / ambient pressure)</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell">NPR<sub>design</sub></td><td><span class="sym-term">설계 노즐 압력비</span> <span class="sym-origin">(design nozzle pressure ratio)</span><br><span class="sym-desc">출구 압력이 대기와 같은 NPR</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>z</i><sub>design</sub></td><td><span class="sym-term">설계 고도 — 설계 NPR의 대기압에 해당하는 ISA 고도</span> <span class="sym-origin">(design altitude)</span></td><td class="sym-unit-cell">km</td></tr>
+            <tr><td class="sym-cell"><i>L</i>, <i>T</i><sub>0</sub>, <i>p</i><sub>0</sub></td><td><span class="sym-term">대류권 기온 감률(0.0065 K/m), 해수면 표준 온도·기압</span> <span class="sym-origin">(lapse rate, sea-level temperature / pressure)</span></td><td class="sym-unit-cell">K/m · K · Pa</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 위 설계 고도는 ‘이상’ 계산이다. 실제 엔진은 점성·다상 손실 때문에 설계점이 조금 낮아지고, 해수면에서 박리하지 않도록 <strong>출구 벽압을 Summerfield 기준(0.4 <i>p</i><sub>a</sub>) 위에 두는</strong> 정책을 쓴다(Vulcain 1, 5장).</p>
+        </section>
+
+        <section class="formula-card" id="eq-4-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-2</span><h3 class="formula-card__title">고정 벨의 운용 추력계수 — 과소·과대 팽창과 박리 절단</h3></div>
+          <p class="formula-card__where">고정 면적비 C<sub>F</sub> · 압력 항 · Summerfield 박리 절단</p>
+          <p class="formula-card__why">출구 압력 <i>p</i><sub>e</sub>가 대기압과 다르면 그 차이만큼 압력 항이 추력계수를 올리거나 깎는다. 과대팽창이 심해 <i>p</i><sub>w</sub>/<i>p</i><sub>a</sub>가 0.4 아래로 내려가면 유동이 박리해 유효 면적비가 <i>ε</i><sub>sep</sub>로 잘리고, 그 뒤는 압력 항이 음수로 돌아선다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">고정 면적비 C<sub>F</sub></span><span class="eq-body"><i>C</i><sub>F</sub> = <i>C</i><sub>F,mom</sub>(<i>ε</i>) + <i>ε</i>·(<i>p</i><sub>e</sub> − <i>p</i><sub>a</sub>)/<i>p</i><sub>c</sub> = <i>C</i><sub>F,mom</sub> + <i>ε</i>·(<i>p</i><sub>e</sub>/<i>p</i><sub>a</sub> − 1)/NPR</span></div>
+            <div class="eq-line"><span class="eq-label">박리 기준</span><span class="eq-body"><i>p</i><sub>w</sub>/<i>p</i><sub>a</sub> ≈ <strong>0.40</strong> (Summerfield) → 분리 시작</span></div>
+            <div class="eq-line"><span class="eq-label">박리 단면</span><span class="eq-body"><i>p</i><sub>sep</sub>/<i>p</i><sub>c</sub> = 0.40·<i>p</i><sub>a</sub>/<i>p</i><sub>c</sub> → 등엔트로피 <i>M</i><sub>sep</sub> → <i>ε</i><sub>sep</sub></span></div>
+            <div class="eq-line"><span class="eq-label">박리 뒤 C<sub>F</sub></span><span class="eq-body"><i>C</i><sub>F,sep</sub> = <i>C</i><sub>F,mom</sub>(<i>ε</i><sub>sep</sub>) + <i>ε</i><sub>sep</sub>·(0.40 − 1)·<i>p</i><sub>a</sub>/<i>p</i><sub>c</sub></span></div>
+            <div class="eq-line"><span class="eq-label">ε 40 · 해수면</span><span class="eq-body"><i>p</i><sub>e</sub>/<i>p</i><sub>a</sub> = 0.002087 × 69.08 = <strong>0.144</strong> (과대) → 박리</span></div>
+            <div class="eq-line"><span class="eq-label">박리 계산</span><span class="eq-body"><i>p</i><sub>sep</sub>/<i>p</i><sub>c</sub> = 0.00579 → <i>M</i><sub>sep</sub> = <strong>3.69</strong> · <i>ε</i><sub>sep</sub> = <strong>18.05</strong></span></div>
+            <div class="eq-line"><span class="eq-label">C<sub>F</sub> 비교</span><span class="eq-body">ε 40 박리 <strong>1.549</strong> vs 부착 가정 1.305 vs ε 8 <strong>1.598</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>C</i><sub>F</sub>, <i>C</i><sub>F,mom</sub></td><td><span class="sym-term">추력계수, 그중 모멘텀(분사) 항</span> <span class="sym-origin">(thrust coefficient / momentum term)</span><br><span class="sym-desc">C<sub>F</sub> = F/(p<sub>c</sub>·A<sub>t</sub>)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>w</sub></td><td><span class="sym-term">노즐 벽 정압</span> <span class="sym-origin">(nozzle wall static pressure)</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>sep</sub>, <i>M</i><sub>sep</sub>, <i>ε</i><sub>sep</sub></td><td><span class="sym-term">박리점의 벽압·마하수·그 단면의 면적비</span> <span class="sym-origin">(separation pressure, Mach number, area ratio)</span></td><td class="sym-unit-cell">Pa · – · –</td></tr>
+            <tr><td class="sym-cell">Summerfield</td><td><span class="sym-term">박리 판정 경험 기준</span> <span class="sym-origin">(Summerfield criterion)</span><br><span class="sym-desc"><i>p</i><sub>w</sub>/<i>p</i><sub>a</sub> ≈ 0.35~0.40</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> ‘부착 가정 1.305’는 ε 40이 박리 없이 벽을 따라 끝까지 흘렀다면 압력 항이 −0.50 가까이 깎여 오히려 더 나빴을 값이다. <strong>박리가 ε 18로 잘라 주기 때문에</strong> ε 40이 해수면에서 1.549까지 버틴다 — 박리는 손실이자 안전밸브다(5장).</p>
+        </section>
+
+        <h2 id="sec2">2. 에어로스파이크 — 대기압이 ‘노즐 벽’을 대신한다</h2>
+        <p><strong>에어로스파이크(aerospike)</strong>는 노즐 바깥 벽을 없애고, 중심에 <strong>스파이크(플러그)</strong>를 세운다. 연소실은 원통이 아니라 <strong>환형(고리 모양)</strong>이고, 가스는 고리 모양 목을 지나 스파이크 표면을 따라 바깥으로 팽창한다. 노즐의 ‘바깥 벽’ 역할은 스파이크 반대편의 <strong>주위 대기압</strong>이 한다. 해수면에서는 대기압이 높아 전단층(팽창 경계)을 스파이크 쪽으로 눌러 <strong>짧은 노즐</strong>처럼 되고, 고도가 오르면 대기압이 낮아져 같은 스파이크가 <strong>긴 노즐</strong>처럼 펴진다. 움직이는 부품 없이 고도가 바뀔 때마다 면적비가 저절로 바뀐다.</p>
+        <p>모양은 두 가지다. <strong>선형(linear)</strong>은 평평한 두 판(램프)의 양옆에 원형 목을 여러 개 붙인다. X-33용 <strong>XRS-2200</strong>은 한쪽 면에 <strong>추력실 10개</strong>(양면 20개), 전체 면적비 <strong>58:1</strong>, 연소실 압력 857 psia(약 5.9 MPa), 해수면 추력 <strong>204,420 lbf(909 kN)</strong>·진공 <strong>266,230 lbf(1,184 kN)</strong>, 비추력 <strong>339.0 s → 436.5 s</strong>였다. 1999년 12월 18일 첫 전출력(18 s) 시험 뒤 2000년 12월 쌍발 시험까지 갔지만, X-33 계획이 2001년 취소되며 <strong>비행하지 못한 시험 엔진</strong>으로 남았다.</p>
+        <p><strong>환형(toroidal)</strong>은 스파이크가 원뿔이고 환형 목 하나를 두른다. NASA 드라이든은 2004년 3월, <strong>잘라 내지 않은 환형 에어로스파이크</strong>를 단 고체 로켓을 <strong>26,000 ft(7.9 km)</strong>까지 쏘아 올려 비행 시험했다. 스파이크를 <strong>잘라 낸(truncated)</strong> 형상은 길이와 무게를 줄이는 대신, 잘린 단면 뒤의 <strong>기부(base) 압력</strong>이 추력을 일부 보탠다 — 이 기부 압력이 에어로스파이크의 핵심 변수다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p25-ch04-fig2-aerospike-principle.png" width="1600" height="1010" loading="lazy" decoding="async" alt="에어로스파이크 원리 도해. 위 왼쪽은 저고도에서 파란 대기압 화살표가 팽창 경계를 안쪽으로 눌러 유효 노즐이 짧아진 모습, 위 오른쪽은 고고도에서 같은 스파이크를 따라 제트가 끝까지 팽창하는 모습이다. 아래에는 잘린 스파이크의 기부 압력, 스파이크 첨단의 열부하, XRS-2200 공개 수치 상자가 있다.">
+          <figcaption>그림 4-2. 에어로스파이크의 원리와 대가 — 위 (a) 저고도·(b) 고고도, 아래 (c) 잘린 스파이크의 기부 압력·열부하·무게와 XRS-2200 공개 수치. 유동 왼쪽 → 오른쪽.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p25-ch04-photo1-xrs2200-twin.jpg" width="1300" height="1023" loading="lazy" decoding="async" alt="스테니스 우주센터 시험대에서 두 대의 선형 에어로스파이크 XRS-2200 엔진이 아래로 두 줄의 푸른 불꽃을 뿜는 사진. 위쪽에 둥근 램프 구조가 두 개 나란히 있고 시험대의 철골이 둘러싸고 있다.">
+          <figcaption>그림 4-3. <strong>XRS-2200 선형 에어로스파이크 두 대</strong>의 시험(NASA 스테니스 우주센터, 2001년 8월). 두 엔진의 <strong>차등 스로틀링</strong>만으로 피치·요·롤을 만들 수 있어, 짐벌 베어링·구동기·플렉시블 배관을 줄일 수 있었다.<span class="credit">사진: NASA Marshall Space Flight Center (복원: Papa Lima Whiskey), <a href="https://commons.wikimedia.org/wiki/File:Twin_Linear_Aerospike_XRS-2200_Engine_PLW_edit.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p25-ch04-photo2-aerospike-firing.jpg" width="1200" height="1243" loading="lazy" decoding="async" alt="시험대 위에서 선형 에어로스파이크 엔진의 세 추력실이 아래로 주황색 불꽃과 흰 연기를 뿜는 사진. 위쪽에 검은 램프 구조가 보이고 주위에 초록 나무와 철골이 있다.">
+          <figcaption>그림 4-4. 선형 에어로스파이크의 <strong>추력실 3개</strong> 시험(1997년, NASA 마셜). 인젝터·연소실·램프 조합을 확인하던 초기 시험으로, 뒤에 XRS-2200의 10개 추력실로 키워졌다.<span class="credit">사진: NASA/Dennis Olive, <a href="https://commons.wikimedia.org/wiki/File:Test_Firing_of_Linear_Aerospike_Engine_-_GPN-2000-000066.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p25-ch04-photo3-toroidal-aerospike.jpg" width="1300" height="861" loading="lazy" decoding="async" alt="발사대에 놓인 고체 로켓의 끝부분을 클로즈업한 사진. 회색 금속의 둥근 노즐 한가운데 원뿔형 스파이크가 솟아 있고 뒤쪽에 빨간 날개들이 붙어 있다.">
+          <figcaption>그림 4-5. <strong>잘라 내지 않은 환형 에어로스파이크</strong>를 단 고체 로켓(NASA 드라이든, 2004년 3월). 이 로켓은 26,000 ft(7.9 km)까지 올라가며 환형 스파이크의 비행 성능을 확인했다.<span class="credit">사진: Carla Thomas/NASA, <a href="https://commons.wikimedia.org/wiki/File:Non-truncated_toroidal_aerospike_nozzle.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 에어로스파이크의 청구서 — 기부 압력·열·무게·시험</h2>
+        <p>에어로스파이크는 공짜가 아니다. 첫째, <strong>기부 압력(base pressure)</strong>이다. 잘린 스파이크 뒤에는 <strong>재순환 기포</strong>가 생기고, 주변의 초음속 유동이 이 기포를 빨아들여(이젝터 효과) 기부 압력이 대기압보다 낮아질 수 있다. 기부가 받는 압력이 낮으면 그만큼 추력이 깎인다 — Rao가 1961년에 이미 짐작했고 1968년 시험으로 확인된 효과다.</p>
+        <p>둘째, <strong>열부하</strong>다. 스파이크 표면은 배기 가스에 직접 닿고, 특히 <strong>목과 첨단</strong>에 열유속이 몰린다. 그래서 스파이크 안에 재생냉각 채널을 파고 구리·니오븀 합금으로 만든다. 셋째, <strong>무게와 구조</strong>다. 긴 스파이크와 10~20개의 추력실, 그 둘레의 매니폴드·배관은 벨 노즐 하나보다 복잡하다. XRS-2200은 기체 구조와 엔진을 일체화해 무게를 줄이려 했지만, 1999년 복합재 액체수소 탱크의 균열 시험 등 기술 난제가 겹쳐 2001년 X-33 계획 자체가 취소됐다.</p>
+        <p>넷째, <strong>고도보상의 정도</strong>다. 에어로스파이크는 <strong>설계 압력비까지</strong>만 보상한다. NPR이 설계값을 넘으면 그 뒤로는 벨 노즐처럼 밖에서 팽창한다. 또 기부 압력·점성·복사 손실 때문에 이상 계산의 이득을 다 얻지는 못한다. 그래도 ‘하나의 노즐로 0~30 km를 연속으로 맞춘다’는 발상은 매력적이어서, NASA·미 공군·민간(예: 2024년 LEAP 71의 3D 프린팅 에어로스파이크 연소 시험)이 계속 시도하고 있다.</p>
+
+        <h2 id="sec4">4. 듀얼벨 — 정해 둔 고도에서 박리점이 점프한다</h2>
+        <p><strong>듀얼벨(dual-bell)</strong>은 벨 노즐에 <strong>변곡점(inflection)</strong>을 만들고 그 뒤에 <strong>확장부</strong>를 이어 붙인다. 저고도에서는 기저 노즐(예: ε 12)까지만 흐르고 <strong>변곡점에서 대칭으로 박리</strong>한다. 변곡점의 꺾임각이 박리점을 고정해 주므로 측하중이 작다. 고도가 올라 NPR이 <strong>전이 압력비</strong>에 이르면, 박리점이 변곡점에서 출구까지 <strong>몇 밀리초 만에</strong> 미끄러져 <strong>풀플로(full-flow, 확장부까지 ε 40)</strong>로 넘어간다. 설계점이 두 개(저고도 ε 12·고고도 ε 40)인 셈이다.</p>
+        <p>우리 계산(<i>p</i><sub>c</sub> 7 MPa)에서 전이 NPR을 100으로 잡으면 그 고도는 <strong>약 3.0 km</strong>다. 해수면에서는 기저 ε 12의 C<sub>F</sub> 1.591을, 20 km에서는 확장부 ε 40의 1.853을 쓴다. 실제 연구는 독일항공우주센터(DLR) 람폴드스하우젠의 냉간·열간 시험이 이끌었다 — 변곡각은 <strong>5~25°</strong>가 적당하고(너무 작으면 박리점이 고정되지 않고, 너무 크면 확장부가 지나치게 길어진다), Vulcain 2급 연구에서는 전이 NPR <strong>82·100·114</strong>를 설계값으로 잡았다. 전이 직전에는 박리점이 확장부로 조금씩 미끄러지는 <strong>스니크 전이(sneak transition)</strong>가 있어 측하중이 커지며, 이 구간을 줄이는 변곡 형상이 연구 주제다. 상승 때 전이한 유동은 하강 때 더 낮은 NPR에서 되돌아가는 <strong>히스테리시스</strong>도 있다(냉간 시험 예: 전이 91 → 복귀 68).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-2. 고도별 고정 벨(ε 8·ε 40)과 듀얼벨(기저 ε 12 → 확장 ε 40, 전이 NPR 100 가정)의 C<sub>F</sub>·I<sub>sp</sub> (<code>nozzle_altitude_comp.py</code>의 ch04_altitude·ch04_dualbell)</caption>
+            <thead><tr><th>고도</th><th>대기압 p<sub>a</sub></th><th>NPR</th><th>ε 8 C<sub>F</sub> (I<sub>sp</sub>)</th><th>ε 40 C<sub>F</sub> (I<sub>sp</sub>)</th><th>이상 고도보상 C<sub>F</sub> (I<sub>sp</sub>)</th><th>듀얼벨 모드</th></tr></thead>
+            <tbody>
+              <tr><th>0 km</th><td>101,325 Pa</td><td>69.1</td><td>1.598 (293.2 s)</td><td>1.549 (284.3 s) — 박리</td><td>1.599 (293.4 s)</td><td>저고도 ε 12 → 1.591</td></tr>
+              <tr><th>10 km</th><td>26,436 Pa</td><td>264.8</td><td>1.683 (308.9 s)</td><td>1.733 (318.1 s)</td><td>1.748 (320.8 s)</td><td>고고도 ε 40</td></tr>
+              <tr><th>20 km</th><td>5,475 Pa</td><td>1,278.6</td><td>1.707 (313.3 s)</td><td>1.853 (340.1 s)</td><td>1.875 (344.1 s)</td><td>고고도 ε 40</td></tr>
+              <tr><th>30 km</th><td>1,172 Pa</td><td>5,973.5</td><td>1.712 (314.2 s)</td><td>1.878 (344.6 s)</td><td>1.965 (360.7 s)</td><td>고고도 ε 40</td></tr>
+              <tr><th>50 km</th><td>75.9 Pa</td><td>92,170</td><td>1.713 (314.5 s)</td><td>1.884 (345.8 s)</td><td>2.073 (380.4 s)</td><td>고고도 ε 40</td></tr>
+              <tr><th>100 km</th><td>0.026 Pa</td><td>2.7×10<sup>8</sup></td><td>1.713 (314.5 s)</td><td>1.884 (345.9 s)</td><td>2.202 (404.2 s)</td><td>고고도 ε 40</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-2. 이상 고도보상은 매 고도에서 <i>p</i><sub>e</sub> = <i>p</i><sub>a</sub>로 완전팽창하는 <strong>상한</strong>이다(기부 압력·점성·복사 손실 없음). 0~30 km 평균으로 이상 고도보상은 ε 8보다 <strong>+7.1 %</strong>, ε 40보다 <strong>+2.0 %</strong> 높고, 0~100 km 전체로는 ε 8보다 <strong>+18.5 %</strong>, ε 40보다 <strong>+9.2 %</strong> 높다(ch04_summary).</figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 확장-디펠렉션(E-D) — 핀틀 뒤 후류가 열리고 닫힌다</h2>
+        <p><strong>확장-디펠렉션(Expansion-Deflection, E-D) 노즐</strong>은 1960년 G. V. R. Rao가 제안한 형상이다. 에어로스파이크처럼 <strong>환형 목</strong>을 쓰지만, 목이 축 바깥으로 기울어 있고 <strong>중심의 핀틀(pintle)</strong>과 <strong>바깥의 종 모양 슈라우드(shroud)</strong>가 고리 틈을 만든다. 유동은 목을 지나 핀틀 둘레에서 팽창하고 슈라우드에 부딪혀 축방향으로 꺾인다.</p>
+        <p>고도보상은 핀틀 뒤의 <strong>후류(wake)</strong>가 한다. 저고도에서는 핀틀 뒤로 바깥 공기가 들어와 <strong>열린 후류(open wake)</strong>가 되고 유효 출구 면적이 작다. 고도가 올라 <strong>핀틀 기부 압력 <i>p</i><sub>b</sub></strong>가 내려가면 전단층이 축 쪽으로 모여 후류가 <strong>닫히고(closed wake)</strong>, 유효 면적이 커진다. 그런데 이 전이가 Rao가 생각한 것처럼 매끄럽지 않다 — 최근 아리안그룹의 연구(EUCASS 2025)는 기부 압력이 어느 NPR에서 <strong>갑자기</strong> 떨어지며(ε≈150 노즐에서 NPR 400 부근) 전이가 한꺼번에 일어나고, 압축파가 슈라우드에 부딪히는 곳에서 국부 박리도 생길 수 있음을 보였다. 얇고 짧다는 장점은 분명하지만, 듀얼벨과 마찬가지로 <strong>전이 구간의 측하중 관리</strong>가 숙제다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-3. 고도보상 노즐 네 방식 비교 — 성숙도·장점·대가</caption>
+            <thead><tr><th>방식</th><th>고도보상 기구</th><th>설계점</th><th>장점</th><th>대가·난제</th><th>성숙도(공개 기준)</th></tr></thead>
+            <tbody>
+              <tr><th>고정 벨</th><td>없음(한 설계점)</td><td>1개</td><td>단순·가벼움·검증 완료</td><td>해수면 과대팽창 ↔ 고도 과소팽창</td><td>전 발사체의 표준</td></tr>
+              <tr><th>듀얼벨</th><td>변곡점 박리 → 풀플로 전이</td><td>2개</td><td>기존 벨 가공 연장, 두 고도에서 효율</td><td>스니크 전이·히스테리시스·측하중, 전이 NPR 예민</td><td>DLR 냉간·열간 시험까지(운용 비행 전)</td></tr>
+              <tr><th>E-D</th><td>핀틀 후류 열림 ↔ 닫힘</td><td>연속(2모드)</td><td>짧고 가벼움, 넓은 NPR 대응</td><td>기부 압력 급변·조기 전이·국부 박리</td><td>연구·시험 단계</td></tr>
+              <tr><th>에어로스파이크</th><td>대기압이 전단층·유효 면적 결정</td><td>연속(설계 NPR까지)</td><td>고도 연속 보상, 차등 스로틀로 TVC</td><td>기부 압력 손실·첨단 열부하·무게·기체 일체화</td><td>XRS-2200 지상 시험(1999~2001), 드라이든 환형 비행(2004)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-3. 어느 것도 아직 주류 발사체의 표준을 대신하지 못했다. 고정 벨의 단순함이 여전히 강하고, 고도보상은 ‘얻는 몇 %’와 ‘새로 생기는 측하중·열·무게’를 맞바꾸는 거래다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-4-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-3</span><h3 class="formula-card__title">이상 고도보상의 추력계수 — 매 고도 완전팽창하는 ‘상한’</h3></div>
+          <p class="formula-card__where">이상 C<sub>F</sub>(NPR) · 최적 면적비 · 진공 한계</p>
+          <p class="formula-card__why">고도가 바뀔 때마다 면적비를 그 NPR의 완전팽창 값으로 바꿀 수 있다면, 그때의 추력계수가 ‘이상 고도보상’이다. 실제 노즐이 넘을 수 없는 상한이며, 표 4-2의 세 번째 곡선이 이 값이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">NPR → M<sub>e</sub></span><span class="eq-body"><i>M</i><sub>e</sub> = √[(2/(<i>γ</i>−1))·(NPR<sup>(<i>γ</i>−1)/<i>γ</i></sup> − 1)]</span></div>
+            <div class="eq-line"><span class="eq-label">그때 면적비</span><span class="eq-body"><i>ε</i><sub>opt</sub> = (1/<i>M</i><sub>e</sub>)·[(2/(<i>γ</i>+1))·(1 + (<i>γ</i>−1)/2·<i>M</i><sub>e</sub><sup>2</sup>)]<sup>(<i>γ</i>+1)/(2(<i>γ</i>−1))</sup></span></div>
+            <div class="eq-line"><span class="eq-label">이상 C<sub>F</sub></span><span class="eq-body"><i>C</i><sub>F,id</sub> = √[(2<i>γ</i><sup>2</sup>/(<i>γ</i>−1))·(2/(<i>γ</i>+1))<sup>(<i>γ</i>+1)/(<i>γ</i>−1)</sup>·(1 − NPR<sup>−(<i>γ</i>−1)/<i>γ</i></sup>)]</span></div>
+            <div class="eq-line"><span class="eq-label">진공 한계</span><span class="eq-body">NPR → ∞: <i>C</i><sub>F,max</sub> = √[(2<i>γ</i><sup>2</sup>/(<i>γ</i>−1))·(2/(<i>γ</i>+1))<sup>(<i>γ</i>+1)/(<i>γ</i>−1)</sup>] = <strong>2.247</strong></span></div>
+            <div class="eq-line"><span class="eq-label">해수면 (NPR 69.1)</span><span class="eq-body"><i>ε</i><sub>opt</sub> = <strong>8.97</strong> · <i>C</i><sub>F,id</sub> = <strong>1.599</strong> (ε 8과 거의 같다)</span></div>
+            <div class="eq-line"><span class="eq-label">20 km (NPR 1,279)</span><span class="eq-body"><i>ε</i><sub>opt</sub> = <strong>87.1</strong> · <i>C</i><sub>F,id</sub> = <strong>1.875</strong></span></div>
+            <div class="eq-line"><span class="eq-label">30 km (NPR 5,973)</span><span class="eq-body"><i>ε</i><sub>opt</sub> = <strong>300</strong> · <i>C</i><sub>F,id</sub> = <strong>1.965</strong></span></div>
+            <div class="eq-line"><span class="eq-label">100 km</span><span class="eq-body"><i>C</i><sub>F,id</sub> = <strong>2.202</strong> · <i>I</i><sub>sp</sub> = <strong>404.2 s</strong> (<i>c</i>* 1,800 m/s)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>C</i><sub>F,id</sub></td><td><span class="sym-term">이상(완전팽창) 추력계수</span> <span class="sym-origin">(ideal thrust coefficient)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>ε</i><sub>opt</sub></td><td><span class="sym-term">그 NPR에서 완전팽창을 이루는 최적 면적비</span> <span class="sym-origin">(optimum area ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">NPR</td><td><span class="sym-term">노즐 압력비 <i>p</i><sub>c</sub>/<i>p</i><sub>a</sub></span> <span class="sym-origin">(nozzle pressure ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>C</i><sub>F,max</sub></td><td><span class="sym-term">진공 한계 추력계수(NPR → ∞)</span> <span class="sym-origin">(vacuum-limit thrust coefficient)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 30 km에서 완전팽창에 필요한 면적비가 <strong>300</strong>, 50 km에서는 <strong>2,783</strong>으로 폭발적으로 커진다. 실제 로켓이 이 면적비를 다 달 수 없는 이유이고, 에어로스파이크가 ‘대기압을 벽으로 써서’ 이 큰 면적비를 공짜로 얻으려는 발상인 것이다.</p>
+        </section>
+
+        <h2 id="sec6">6. 정리 — 그리고 5장으로</h2>
+        <p>4장의 답을 한 줄로 줄이면 이렇다. <strong>고정 벨은 한 고도만 맞출 수 있고, 에어로스파이크·E-D는 대기압으로 유효 면적을 연속으로 바꾸며, 듀얼벨은 정해 둔 NPR에서 두 번째 설계점으로 점프한다.</strong> 이상 고도보상의 이득은 0~30 km 평균으로 ε 8 대비 7 %, ε 40 대비 2 % 수준이고, 100 km까지 보면 18 %·9 %까지 벌어진다. 그러나 실제로는 기부 압력·열부하·무게·측하중이 그 이득을 깎는다.</p>
+        <p>5장에서는 <strong>로켓 노즐 그 자체</strong>로 들어간다. 3,000 K가 넘는 배기 옆에서 벽을 지키는 <strong>네 가지 냉각법</strong>(재생·복사·필름·삭마), 소재의 온도 한계(CuCrZr·인코넬·니오븀 C-103·탄소/탄소·페놀릭), 그리고 2장·4장에서 미뤄 둔 <strong>유동 분리와 측하중</strong>(FSS·RSS)을 정리한다. 마지막으로 새 파이썬 스크립트로 고도 0→100 km의 C<sub>F</sub>·I<sub>sp</sub> 곡선을 직접 그려 본다.</p>
+
+        <h2 id="sec7">7. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. 면적비 8과 40 — 설계점, 해수면 박리, 추력계수</strong>
+          로켓 배기 <i>γ</i> = 1.2, <i>p</i><sub>c</sub> = 7.0 MPa인 엔진이 있다. (1) 면적비 ε 8과 ε 40의 출구 마하수 <i>M</i><sub>e</sub>, <i>p</i><sub>e</sub>/<i>p</i><sub>c</sub>, 설계 NPR을 구하라. (2) 해수면(<i>p</i><sub>a</sub> = 101.3 kPa)에서 NPR과 각 노즐의 <i>p</i><sub>e</sub>/<i>p</i><sub>a</sub>를 구하고 과소·과대 팽창을 판정하라. (3) ε 40이 해수면에서 박리할 때 Summerfield 기준(<i>p</i><sub>w</sub>/<i>p</i><sub>a</sub> = 0.40)으로 박리 단면의 <i>M</i><sub>sep</sub>과 <i>ε</i><sub>sep</sub>를 구하라. (4) 박리 뒤 C<sub>F</sub>는 1.549, ε 8은 1.598이었다. 차이는 몇 %인가? (5) 이상 고도보상(해수면)의 C<sub>F</sub>는 얼마이며, 어느 노즐에 가장 가까운가?
+        </div>
+        <p><strong>풀이.</strong> (1) ε 8: <i>M</i><sub>e</sub> = <strong>3.12</strong>, <i>p</i><sub>e</sub>/<i>p</i><sub>c</sub> = <strong>0.01687</strong>, NPR<sub>design</sub> = <strong>59.3</strong>. ε 40: <i>M</i><sub>e</sub> = <strong>4.24</strong>, <i>p</i><sub>e</sub>/<i>p</i><sub>c</sub> = <strong>0.002087</strong>, NPR<sub>design</sub> = <strong>479.1</strong>. (2) 해수면 NPR = 7.0×10<sup>6</sup>/101,325 = <strong>69.1</strong>. ε 8: <i>p</i><sub>e</sub>/<i>p</i><sub>a</sub> = 0.01687 × 69.1 = <strong>1.165</strong> → 약 <strong>과소팽창</strong>(손실 작음). ε 40: 0.002087 × 69.1 = <strong>0.144</strong> → 심한 <strong>과대팽창</strong>. (3) <i>p</i><sub>sep</sub>/<i>p</i><sub>c</sub> = 0.40 × 101,325/7.0×10<sup>6</sup> = <strong>0.00579</strong>; (1 + 0.1<i>M</i>²)<sup>−6</sup> = 0.00579 → 1 + 0.1<i>M</i>² = 0.00579<sup>−1/6</sup> = 2.37 → <i>M</i><sub>sep</sub> = <strong>3.69</strong>; 면적비 = <strong>18.05</strong>. (4) (1.598 − 1.549)/1.598 = <strong>3.1 %</strong> 낮다. (5) 이상 고도보상 C<sub>F</sub> = <strong>1.599</strong>(최적 ε 8.97) — 해수면에서는 <strong>ε 8</strong>이 거의 최적이다.</p>
+        <div class="callout">
+          <strong>예제 2. 20 km와 100 km에서 — 고정 벨 vs 이상 고도보상</strong>
+          <i>p</i><sub>c</sub> = 7.0 MPa, <i>c</i>* = 1,800 m/s, <i>γ</i> = 1.2. (1) 20 km(<i>p</i><sub>a</sub> = 5,475 Pa)에서 NPR은? (2) ε 8·ε 40·이상 고도보상의 C<sub>F</sub>와 I<sub>sp</sub>를 각각 구하라. (3) 100 km에서 세 값의 C<sub>F</sub>는? (4) 20 km→100 km에서 ‘이상 고도보상’이 ε 40보다 얻는 I<sub>sp</sub> 이득은 몇 s·몇 %인가? (5) 이 이상값이 실제 에어로스파이크에서 그대로 나오지 않는 이유를 두 가지.
+        </div>
+        <p><strong>풀이.</strong> (1) NPR = 7.0×10<sup>6</sup>/5,475 = <strong>1,278.6</strong>. (2) ε 8: C<sub>F</sub> = <strong>1.707</strong>, I<sub>sp</sub> = 1.707 × 1,800/9.80665 = <strong>313.3 s</strong>; ε 40: <strong>1.853</strong>, <strong>340.1 s</strong>; 이상: <strong>1.875</strong>(ε<sub>opt</sub> 87.1), <strong>344.1 s</strong>. (3) 100 km: ε 8 <strong>1.713</strong>, ε 40 <strong>1.884</strong>, 이상 <strong>2.202</strong>. (4) I<sub>sp</sub>: 344.1 → 404.2 s, 차이 <strong>+60.1 s</strong>, (404.2 − 344.1)/344.1 = <strong>+17.5 %</strong>. (5) ① 기부 압력이 대기압보다 낮아지면 추력이 깎이고, ② 점성·복사·불완전 팽창으로 실제 C<sub>F</sub>가 이상보다 낮으며, 설계 NPR을 넘으면 보상도 멈춘다(스파이크 첨단 열부하·무게도 대가).</p>
+
+        <h2 id="sec8">8. 다운로드</h2>
+        <p>이 장의 표·예제 수치는 2부 통합 스크립트 <code>nozzle_altitude_comp.py</code>의 <code>ch04_*</code> 절과 고도 스윕(<code>altitude_sweep</code>)에 들어 있다. 1부의 <code>nozzle_overview.py</code>·CSV(287행)도 함께 내려받을 수 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">nozzle_altitude_comp.py — 25편 2부 통합 계산기 (3~5장)</span>
+            <span class="dl-card__d">ch04_bell(ε별 설계점·설계 고도·진공 C<sub>F</sub>), ch04_sea(해수면 부착·박리·이상 고도보상), ch04_altitude(0~100 km 여섯 고도), ch04_dualbell(듀얼벨 두 모드), ch04_summary(구간 평균 이득), altitude_sweep(1 km 간격 101행)을 계산한다.</span>
+            <span class="dl-card__meta">nozzle_altitude_comp.py · 19,381 B · 372행<br>sha256 94834ec4…426e755</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_altitude_comp.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 1,362행 × 5열</span>
+            <span class="dl-card__t">nozzle_altitude_comp.csv — 4장 표·예제 수치</span>
+            <span class="dl-card__d">section · name · value · unit · note. 예: ch04_bell/eps_40/design_NPR 479.06, ch04_bell/eps_40/design_altitude_km 13.77, ch04_sea/eps_40/eps_sep 18.05, ch04_sea/ideal_AC/CF 1.5986, ch04_summary/z_0_30km/avg_gain_AC_over_eps40_pct 1.99, altitude_sweep/z_20km/CF_ideal_AC 1.87487.</span>
+            <span class="dl-card__meta">nozzle_altitude_comp.csv · 62,347 B · 1,362행<br>sha256 3641d4ee…db48f37</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_altitude_comp.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>nozzle_altitude_comp.py</code>를 실행해 <code>ch04_bell/eps_40/design_NPR 479.06</code>과 <code>design_altitude_km 13.77</code>을 표 4-1과 맞춰 본다. ② <code>ch04_sea</code> 절에서 ε 40의 <code>p_e_over_pa 0.14421</code>과 <code>eps_sep 18.05</code>를 뽑아 예제 1과 견준다. ③ <code>altitude_sweep</code>에서 고도 0·20·30·100 km의 <code>CF_ideal_AC</code>와 <code>ideal_AC_eps_opt</code>를 뽑아, 면적비가 9 → 87 → 300 → 수백만으로 뛰는 것을 확인한다. ④ 그림 4-1의 네 노즐 중 ‘해수면에서 박리하는 것’과 ‘고도에서 유효 면적이 커지는 것’을 각각 짚어 본다. ⑤ <a href="p25-ch02.html">2장 그림 2-4</a>의 과소·적정·과대 팽창과 이 장의 표 4-2를 나란히 놓고, 같은 NPR 69.1에서 ε 8과 ε 40이 왜 다른 얼굴이 되는지 설명해 본다.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/api/citations/20020017580/downloads/20020017580.pdf" rel="noopener">NASA MSFC — X-33 XRS-2200 Linear Aerospike Engine Sea Level Plume Radiation (2002)</a> · <a href="https://en.wikipedia.org/wiki/Rocketdyne_XRS-2200" rel="noopener">Wikipedia — Rocketdyne XRS-2200</a> · <a href="https://ntrs.nasa.gov/api/citations/20110016255/downloads/20110016255.pdf" rel="noopener">NASA — X-33 Reusable Launch Vehicle Demonstrator, Spaceport and Range</a> · <a href="https://spacenews.com/x-33-linear-aerospike-engine-undergoes-first-full-power-test-at-stennis-space-center/" rel="noopener">NASA/Marshall — X-33 Linear Aerospike first full-power test (1999-12-21)</a> · <a href="https://commons.wikimedia.org/wiki/File:Non-truncated_toroidal_aerospike_nozzle.jpg" rel="noopener">Carla Thomas/NASA — Non-truncated toroidal aerospike nozzle (2004)</a> · <a href="https://elib.dlr.de/70896/1/jpc_inflection-geo.pdf" rel="noopener">DLR — Experimental investigation of the inflection geometry on dual bell nozzle flow behavior</a> · <a href="https://link.springer.com/chapter/10.1007/978-3-030-53847-7_25" rel="noopener">Génin, Schneider &amp; Stark — Dual-Bell Nozzle Design (2020)</a> · <a href="https://elib.dlr.de/107799/1/SP2016_3124642_StarkGenin.pdf" rel="noopener">DLR/ArianeGroup — Sea-level transitioning dual bell nozzles</a> · <a href="https://www.eucass.eu/doi/EUCASS2025-337.pdf" rel="noopener">Frey et al. — Expansion-Deflection (ED) Nozzles in Open Wake Operation (EUCASS 2025)</a> · <a href="https://doi.org/10.2514/6.2011-5688" rel="noopener">Taylor, Steelant &amp; Bond — Experimental comparison of Dual Bell and Expansion Deflection Nozzles (2011)</a> · <a href="https://commons.wikimedia.org/wiki/File:Twin_Linear_Aerospike_XRS-2200_Engine_PLW_edit.jpg" rel="noopener">NASA MSFC — Twin Linear Aerospike XRS-2200 Engine (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Test_Firing_of_Linear_Aerospike_Engine_-_GPN-2000-000066.jpg" rel="noopener">NASA/Dennis Olive — Test Firing of Linear Aerospike Engine (Wikimedia Commons)</a> · <a href="p25-ch02.html">25편 2장. 전투기 가변 수축-발산(C-D) 꽃잎형 노즐</a> · <a href="p25-ch03.html">25편 3장. 추력편향(TVC)</a> · <a href="p20-prologue.html">20편 프롤로그. 초음속 노즐 설계·제작·실험 실전 가이드</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p25-ch03.html">
+          <span class="k">이전 글</span>
+          <span class="t">25편 3장. 추력편향(TVC) — 짐벌 · 제트 베인 · 2D 패들 · 유체식</span>
+        </a>
+        <a class="next" href="p25-ch05.html">
+          <span class="k">다음 글</span>
+          <span class="t">25편 5장. 로켓 노즐의 냉각 · 소재 · 유동 분리(Side Load) — 25편 완결</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#p25-outline">25편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224o"></script>
+</body>
+</html>

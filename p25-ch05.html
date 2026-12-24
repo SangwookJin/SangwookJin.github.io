@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>25편 5장. 로켓 노즐의 냉각 · 소재 · 유동 분리(Side Load) — 25편 완결 — 바람과 불의 공학</title>
+<meta name="description" content="25편 5장 — 로켓 노즐 냉각·소재·유동 분리: 네 가지 냉각법(재생냉각 RS-25·Raptor·Merlin, 복사냉각 니오븀 C-103·C/C 1,650 °C, 필름 1~3 %·F-1 덤프냉각, 삭마 페놀릭 SRB·RS-68), 소재(CuCrZr 800 K·인코넬 718 973 K·Nb C-103 1,673 K·C/C 2,000 K·탄소 페놀릭 3,000 K), FSS·RSS와 측하중(Summerfield 0.35~0.40·ε 18.05 박리·Vulcain 1 0.4 bar·15 km), 새 스크립트 nozzle_altitude_comp.py(372행)·CSV 1,362행으로 0~100 km 고도 스윕 C_F/Isp(이상 고도보상 0~30 km +7.1 %·0~100 km +18.5 %), 25편 완결·20편 연결, 손계산 2문항. 도해 3·실사 5·표 3·수식 카드 4.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p25-ch05.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="25편 5장. 로켓 노즐의 냉각 · 소재 · 유동 분리(Side Load) — 25편 완결">
+<meta property="og:description" content="재생·복사·필름·삭마, CuCrZr·인코넬·C-103·C/C·페놀릭, FSS·RSS·Summerfield 0.35~0.40, 고도 0~100 km C_F/Isp 스윕, 25편 완결.">
+<meta property="og:url" content="https://sangwookjin.github.io/p25-ch05.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p25-ch05-fig3-altitude-sweep.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="25편 · 노즐 총람 — 아음속 · 가변 C-D · TVC · 고도보상 노즐까지">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "25편 5장. 로켓 노즐의 냉각 · 소재 · 유동 분리(Side Load) — 25편 완결",
+  "description": "재생·복사·필름·삭마, CuCrZr·인코넬·C-103·C/C·페놀릭, FSS·RSS·Summerfield 0.35~0.40, 고도 0~100 km C_F/Isp 스윕, 25편 완결.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "url": "https://sangwookjin.github.io/p25-ch05.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p25-ch05.html",
+  "image": "https://sangwookjin.github.io/assets/img/p25-ch05-fig3-altitude-sweep.png",
+  "articleSection": "25편 · 노즐 총람 — 아음속 · 가변 C-D · TVC · 고도보상 노즐까지",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p25-outline">25편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 바람을 만들고, 불을 다루다 — 시험·추진·설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석과 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p25-outline">25편 · 노즐 총람</a>
+        </nav>
+      <header class="article-head">
+        <p class="eyebrow">25편 · 노즐 총람 — 아음속 · 가변 C-D · TVC · 고도보상 노즐까지 · 5장</p>
+        <span class="chip">25편 · 5장</span>
+        <h1>로켓 노즐의 냉각 · 소재 · 유동 분리(Side Load) — <span style="white-space:nowrap">25편 완결</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 31분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">연소실은 <strong>3,500 K</strong>의 가스를 내보낸다. 구리는 <strong>1,358 K</strong>에서 녹고, 강은 <strong>1,700 K</strong> 무렵에 힘을 잃는다. 이 장은 그 옆에서 벽을 지키는 <strong>네 가지 냉각법</strong>(재생·복사·필름·삭마), <strong>소재의 온도 한계</strong>(CuCrZr·인코넬·니오븀 C-103·탄소/탄소·페놀릭), 그리고 과대팽창 끝에서 벽을 때리는 <strong>유동 분리와 측하중</strong>(FSS·RSS, Summerfield 기준)을 정리한다. 마지막에는 새 파이썬 스크립트로 <strong>고도 0→100 km의 C<sub>F</sub>·I<sub>sp</sub></strong>를 그려 25편을 닫는다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 문제의 크기 — 노즐 목에 몰리는 열</h2>
+        <p>2장에서 본 전투기 노즐은 가스 온도가 1,900 K였다. 로켓은 다르다. 액체산소·액체수소나 케로신을 태운 연소실은 <strong>3,000~3,600 K</strong>이고, 압력은 <strong>7~20 MPa</strong>다. 이 가스가 목을 지날 때 속도는 음속에 이르고, 벽면 경계층은 급격히 얇아진다. 열이 가장 많이 드는 곳은 <strong>노즐 목</strong>이다 — 면적은 좁고, 가스는 빠르고, 압력은 높다.</p>
+        <p>열유속을 어림해 보자. 목 근처 대류 열전달계수 <i>h</i><sub>g</sub>를 <strong>23,500 W/(m²·K)</strong>(89 kN급 연소실 계산의 대표값), 회복 온도 <i>T</i><sub>r</sub> = 3,500 K, 벽온 <i>T</i><sub>w</sub> = 700 K로 두면 열유속은 <strong>≈ 66 MW/m²</strong>다. 20편 4장의 Bartz 계산(<strong>49.2 MW/m²</strong>, 벽온 921 K)과 같은 규모다. 이 열을 몇 초~몇 분씩 버티려면 냉각과 소재를 함께 설계해야 한다.</p>
+
+        <section class="formula-card" id="eq-5-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-1</span><h3 class="formula-card__title">대류 열유속과 벽온 — q = h<sub>g</sub>(T<sub>r</sub> − T<sub>w</sub>)</h3></div>
+          <p class="formula-card__where">대류 열유속 · 열전달계수 · 회복 온도 · 벽온</p>
+          <p class="formula-card__why">노즐 벽으로 들어오는 열은 가스와 벽의 온도 차에 열전달계수를 곱한 값이다. 벽온을 낮게 유지할수록 열유속이 커지지만, 벽은 소재 한계 아래에 있어야 한다 — 그래서 냉각제로 열을 계속 빼내 ‘벽온’을 지킨다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">대류 열유속</span><span class="eq-body"><i>q</i><sub>conv</sub> = <i>h</i><sub>g</sub>·(<i>T</i><sub>r</sub> − <i>T</i><sub>w</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">총 열유속</span><span class="eq-body"><i>q</i> = <i>q</i><sub>conv</sub> + <i>q</i><sub>rad</sub>  (목 부근 <i>q</i><sub>rad</sub>은 ~5 %)</span></div>
+            <div class="eq-line"><span class="eq-label">예: 목 부근</span><span class="eq-body"><i>h</i><sub>g</sub> 23,500 W/(m²·K) · <i>T</i><sub>r</sub> 3,500 K · <i>T</i><sub>w</sub> 700 K</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body"><i>q</i> = 23,500 × (3,500 − 700) = <strong>65.8 MW/m²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">벽온을 바꾸면</span><span class="eq-body"><i>T</i><sub>w</sub> 600 K → <strong>68.2</strong> · 800 K → <strong>63.5 MW/m²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">20편 4장 Bartz</span><span class="eq-body"><i>q</i> <strong>49.2 MW/m²</strong> · <i>T</i><sub>wg</sub> <strong>921 K</strong> · σ<sub>vm</sub> 220 MPa</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>q</i><sub>conv</sub>, <i>q</i><sub>rad</sub></td><td><span class="sym-term">대류·복사 열유속</span> <span class="sym-origin">(convective / radiative heat flux)</span></td><td class="sym-unit-cell">W/m²</td></tr>
+            <tr><td class="sym-cell"><i>h</i><sub>g</sub></td><td><span class="sym-term">가스 쪽 대류 열전달계수</span> <span class="sym-origin">(gas-side heat transfer coefficient)</span></td><td class="sym-unit-cell">W/(m²·K)</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>r</sub></td><td><span class="sym-term">회복 온도 — 벽에 닿는 경계층의 유효 온도</span> <span class="sym-origin">(recovery temperature)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>w</sub></td><td><span class="sym-term">노즐 벽(가스 쪽) 온도</span> <span class="sym-origin">(wall temperature)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">σ<sub>vm</sub></td><td><span class="sym-term">폰 미제스 등가 응력</span> <span class="sym-origin">(von Mises stress)</span></td><td class="sym-unit-cell">Pa</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> <i>h</i><sub>g</sub>는 목에서 가장 크고 확산부로 가며 급격히 준다. 그래서 <strong>연소실·목은 재생냉각</strong>으로, 열유속이 작아지는 <strong>확장부 끝은 복사·필름·삭마</strong>로 나누어 맡기는 것이 일반적이다.</p>
+        </section>
+
+        <figure class="photo">
+          <img src="assets/img/p25-ch05-photo1-ssme-thermal.jpg" width="1300" height="1040" loading="lazy" decoding="async" alt="적외선 열화상으로 찍은 우주왕복선 주엔진 시험 사진. 벽과 배기 플룸이 보라색·빨간색·노란색 위색으로 보이고 왼쪽에 PSEUDO COLOR 0243_2라는 글자가 있다.">
+          <figcaption>그림 5-1. 적외선 열화상으로 본 <strong>RS-25(SSME)</strong> 시험(스테니스, 1985년). 가스 온도를 직접 재는 대신 배기 플룸과 표면의 복사를 읽어 국부 이상을 찾는다. 시험은 이런 열상 감시와 함께 진행된다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:Thermal_Image_Test_of_Space_Shuttle_Main_Engine_-_GPN-2000-000554.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 네 가지 냉각법 — 재생 · 복사 · 필름 · 삭마</h2>
+        <p><strong>① 재생냉각(regenerative cooling)</strong>은 가장 강력한 방법이다. 노즐 벽 안에 좁은 <strong>냉각 채널</strong>을 파고, 연소에 넣을 <strong>연료를 배기와 반대 방향으로</strong> 흘려 벽의 열을 흡수한 뒤 연소실로 보낸다. 열을 버리지 않고 연료의 엔탈피로 ‘재사용’하기 때문에 이름이 재생이다. RS-25·Raptor·Merlin 같은 대형 액체 엔진의 기본이며, 연소실 안라이너는 <strong>구리 합금</strong>(CuCrZr, RS-25는 NARloy-Z)으로 열을 빨리 옮기고 바깥은 <strong>인코넬·스테인리스 재킷</strong>으로 압력을 받는다.</p>
+        <p><strong>② 복사냉각(radiation cooling)</strong>은 냉각제를 흘리지 않고, 벽이 뜨거워진 만큼 <strong>복사로 우주에 열을 버리게</strong> 한다. 공기의 산소가 없는 진공·고고도에서만 쓰며, 열유속이 작은 <strong>확장부(노즐 연장부)</strong>에 알맞다. 소재는 <strong>니오븀 C-103</strong>(알루미나이드 코팅)과 <strong>탄소/탄소(C/C)</strong>다. RL10B-2의 C/C 확장부는 <strong>1,650 °C</strong> 부근에서 복사냉각으로 버티고, 무게는 100 kg이 안 된다.</p>
+        <p><strong>③ 필름(막)냉각(film cooling)</strong>은 벽면을 따라 <strong>차가운 유체 막</strong>을 흘려 가스와 벽 사이에 완충층을 만든다. 보통 추진제의 <strong>1~3 %</strong>를 벽면 슬롯·다공질 띠로 흘린다. F-1의 노즐 확장부(헤스텔로이-C 이중벽)는 <strong>터빈 배기 가스</strong>를 벽 사이로 흘리는 ‘덤프 냉각’을 썼고, RS-25와 고체 부스터(SRB)도 내벽에 막을 흘린다. 연소기 라이너의 루버·이퓨전 냉각(24편 2장)과 같은 원리다.</p>
+        <p><strong>④ 삭마(ablative) 냉각</strong>은 벽이 <strong>조금씩 타면서 열을 가져가게</strong> 한다. 탄소·실리카·유리 섬유에 페놀 수지를 함침해 만든 두꺼운 단열재가 열분해로 <strong>탄화층(char)</strong>을 이루고, 표면이 미세하게 떨어져 나가며 열을 빼앗는다. 우주왕복선 SRB, RS-68의 유리 페놀릭 확장부, 소형 고체·RCS 엔진이 대표다. 한 번 타면 못 돌아오므로 <strong>일회용·고체 모터</strong>에 알맞다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p25-ch05-fig1-cooling-four.png" width="1600" height="1104" loading="lazy" decoding="async" alt="로켓 노즐 네 가지 냉각법 단면 도해. 왼쪽 위 재생냉각은 벽 채널의 냉각제가 배기와 반대 방향으로 흐르고, 오른쪽 위 복사냉각은 벽에서 열이 복사로 나가며 1,600켈빈 316킬로와트 매 제곱미터, 1,800켈빈 506킬로와트 매 제곱미터가 적혀 있다. 왼쪽 아래 필름냉각은 벽 슬롯에서 찬 막을 흘리고, 오른쪽 아래 삭마는 탄화층이 열을 먹고 떨어져 나간다. 맨 아래에 소재별 사용 온도 사다리가 있다.">
+          <figcaption>그림 5-2. 로켓 노즐의 네 가지 냉각법 — (a) 재생냉각(냉각제는 배기와 반대 방향), (b) 복사냉각, (c) 필름(막)냉각, (d) 삭마. 아래는 소재별 사용 온도 한계 어림(CSV <code>ch05_material</code>).</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p25-ch05-photo2-srb-nozzle.jpg" width="1300" height="868" loading="lazy" decoding="async" alt="공장 안에 나란히 놓인 거대한 흰색 고체 로켓 부스터 노즐 두 개. 아래쪽에 작업복을 입은 사람이 서 있어 크기가 드러난다.">
+          <figcaption>그림 5-3. SLS(우주발사계획) 고체 부스터용 <strong>노즐 조립체</strong>(2017년, 오비탈 ATK). 고체 모터의 노즐은 탄소·실리카 페놀릭 <strong>삭마재</strong>로 내벽을 만들고, 목 삽입물은 흑연 계열로 견딘다 — 한 번 쓰고 버리는 설계다.<span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:186484-01_Nozzle_Assemblies_Complete_for_Exploration_Mission-1_Solid_Rocket_Boosters.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p25-ch05-photo3-merlin-niobium.jpg" width="1100" height="1306" loading="lazy" decoding="async" alt="전시장에 놓인 팰컨 9 2단용 멀린 엔진의 노즐을 가까이 찍은 사진. 넓게 벌어진 회갈색 금속 벨 표면에 가로줄이 있고 위쪽에 추력실과 배관이 보인다.">
+          <figcaption>그림 5-4. <strong>멀린(Merlin) 2단 엔진</strong>의 노즐(스티브 저벳슨 촬영, 2009년). 설명에 따르면 이 노즐은 <strong>니오븀</strong>제이며, 진공에서 팽창하는 확장부가 복사냉각으로 열을 버틴다. 니오븀은 두드리면 약해질 만큼 무르지만 1,400 °C급에서 견디는 금속이다.<span class="credit">사진: Steve Jurvetson, <a href="https://commons.wikimedia.org/wiki/File:Merlin_nozzle_4105129088_9659a4df4e_o.jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0 (축소)</span></figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-5-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-2</span><h3 class="formula-card__title">재생냉각의 냉각제 온도 상승 — ΔT = Q / (ṁ·c<sub>p</sub>)</h3></div>
+          <p class="formula-card__where">냉각 열량 · 냉각제 유량 · 비열 · 온도 상승</p>
+          <p class="formula-card__why">노즐 벽에서 냉각제가 흡수한 열량 Q는 냉각제의 유량과 비열로 나눈 만큼 온도를 올린다. 같은 열량이라도 비열이 큰 액체수소가 훨씬 적게 뜨거워진다 — 그래서 액체수소 엔진이 재생냉각에 유리하다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">냉각제 온도 상승</span><span class="eq-body"><i>ΔT</i> = <i>Q</i> / (<i>ṁ</i><sub>c</sub>·<i>c</i><sub>p</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">액체수소 (LH<sub>2</sub>)</span><span class="eq-body"><i>ṁ</i><sub>c</sub> 10 kg/s · <i>c</i><sub>p</sub> 14,300 J/(kg·K) · <i>Q</i> 5 MW → <strong>35.0 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">LH<sub>2</sub> · 10 MW</span><span class="eq-body"><i>ΔT</i> = <strong>69.9 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">액체메탄 (CH<sub>4</sub>)</span><span class="eq-body"><i>ṁ</i><sub>c</sub> 20 kg/s · <i>c</i><sub>p</sub> 3,480 J/(kg·K) · 5 MW → <strong>71.8 K</strong> · 10 MW → <strong>143.7 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">케로신 (RP-1)</span><span class="eq-body"><i>ṁ</i><sub>c</sub> 20 kg/s · <i>c</i><sub>p</sub> 2,000 J/(kg·K) · 5 MW → <strong>125.0 K</strong> · 10 MW → <strong>250.0 K</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>ΔT</i></td><td><span class="sym-term">냉각제 온도 상승</span> <span class="sym-origin">(coolant temperature rise)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>Q</i></td><td><span class="sym-term">냉각제가 흡수한 열량(열부하)</span> <span class="sym-origin">(heat load)</span></td><td class="sym-unit-cell">W</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>c</sub></td><td><span class="sym-term">냉각제 질량유량</span> <span class="sym-origin">(coolant mass flow rate)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>c</i><sub>p</sub></td><td><span class="sym-term">냉각제 정압비열</span> <span class="sym-origin">(specific heat at constant pressure)</span></td><td class="sym-unit-cell">J/(kg·K)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 케로신은 온도가 오르면 <strong>코킹(coking)</strong>으로 좁은 채널을 막을 수 있어, 벽온과 유속을 더 조심스럽게 잡는다. 메탄은 코킹이 적지만 비열이 케로신의 1.7배 정도로 유리하고, 액체수소는 비열이 7배 이상 커서 적은 유량으로도 벽을 식힌다(대신 밀도가 낮아 탱크가 커진다).</p>
+        </section>
+
+        <section class="formula-card" id="eq-5-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-3</span><h3 class="formula-card__title">복사냉각의 평형 온도 — q = εσ(T<sub>w</sub><sup>4</sup> − T<sub>∞</sub><sup>4</sup>)</h3></div>
+          <p class="formula-card__where">복사 열유속 · 방사율 · 슈테판–볼츠만 상수 · 평형 온도</p>
+          <p class="formula-card__why">냉각제 없이 벽이 버티려면, 벽으로 들어오는 열유속과 벽이 복사로 내보내는 열유속이 같아지는 온도에서 평형을 이룬다. 복사는 온도의 네제곱에 비례하므로 온도가 조금만 올라도 버리는 열이 급격히 는다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">복사 열유속</span><span class="eq-body"><i>q</i><sub>rad</sub> = <i>ε</i>·<i>σ</i>·(<i>T</i><sub>w</sub><sup>4</sup> − <i>T</i><sub>∞</sub><sup>4</sup>)</span></div>
+            <div class="eq-line"><span class="eq-label">평형 온도</span><span class="eq-body"><i>T</i><sub>w</sub> = [<i>q</i><sub>rad</sub>/(<i>εσ</i>) + <i>T</i><sub>∞</sub><sup>4</sup>]<sup>1/4</sup></span></div>
+            <div class="eq-line"><span class="eq-label">ε 0.85 · 1,400 K</span><span class="eq-body"><i>q</i><sub>rad</sub> = <strong>185.0 kW/m²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">1,600 K · 1,800 K</span><span class="eq-body"><strong>315.7 kW/m²</strong> · <strong>505.8 kW/m²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">2,000 K</span><span class="eq-body"><strong>771.0 kW/m²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">열유속 → 평형 온도</span><span class="eq-body">300 kW/m² → <strong>1,580 K</strong> · 500 → <strong>1,795 K</strong> · 800 → <strong>2,019 K</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>q</i><sub>rad</sub></td><td><span class="sym-term">복사 열유속</span> <span class="sym-origin">(radiative heat flux)</span></td><td class="sym-unit-cell">W/m²</td></tr>
+            <tr><td class="sym-cell"><i>ε</i></td><td><span class="sym-term">표면 방사율</span> <span class="sym-origin">(emissivity)</span><br><span class="sym-desc">여기서는 0.85로 가정(마감·산화 상태에 따라 다름)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>σ</i></td><td><span class="sym-term">슈테판–볼츠만 상수</span> <span class="sym-origin">(Stefan–Boltzmann constant)</span><br><span class="sym-desc">5.670×10<sup>−8</sup> W/(m²·K<sup>4</sup>)</span></td><td class="sym-unit-cell">W/(m²·K<sup>4</sup>)</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>w</sub>, <i>T</i><sub>∞</sub></td><td><span class="sym-term">벽온, 주위(우주) 온도</span> <span class="sym-origin">(wall / surroundings temperature)</span></td><td class="sym-unit-cell">K</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 표 계산은 주위 250 K를 가정했다. 진공에서는 <i>T</i><sub>∞</sub><sup>4</sup>가 0에 가까워 무시해도 된다. 계산대로라면 500 kW/m²를 복사로 버티려면 벽이 1,795 K가 되어야 하며, 이 온도는 니오븀 C-103(1,400 °C급)의 한계를 넘고 탄소/탄소(1,650~2,000 °C)의 영역이다.</p>
+        </section>
+
+        <h2 id="sec3">3. 소재 총정리 — CuCrZr · 인코넬 · 니오븀 C-103 · C/C · 페놀릭</h2>
+        <p>노즐 소재는 <strong>‘어느 온도에서 얼마나 버티는가’</strong>와 <strong>‘산소에 얼마나 산화하는가’</strong>로 고른다. 표 5-1이 다섯 가족의 역할과 한계다. 숫자는 어림이며 설계·코팅·두께에 따라 달라진다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 로켓 노즐 소재 다섯 가족 — 역할·사용 온도(어림)·장단점·대표 예 (<code>nozzle_altitude_comp.py</code>의 ch05_material)</caption>
+            <thead><tr><th>소재</th><th>주 역할</th><th>사용 한계(어림)</th><th>장점</th><th>약점·보호</th><th>대표</th></tr></thead>
+            <tbody>
+              <tr><th>CuCrZr<br>(구리 합금)</th><td>재생냉각 연소실·노즐 목 안라이너</td><td><strong>~800 K</strong><br>(527 °C)</td><td>열전도가 매우 커 열을 냉각제로 빨리 넘김</td><td>온도가 오르면 강도가 급감 · 인코넬 재킷으로 압력 지지</td><td>RS-25(NARloy-Z) · Raptor · Merlin · 20편 4장 예제</td></tr>
+              <tr><th>Inconel 718<br>(인코넬)</th><td>노즐 재킷·구조체·볼트·매니폴드</td><td><strong>~973 K</strong><br>(700 °C)</td><td>고온 강도·피로·가공성 균형</td><td>열전도가 구리의 1/20 수준 · 열유속 높은 곳은 단독 불가</td><td>RS-25 · Raptor 구조재</td></tr>
+              <tr><th>Nb C-103<br>(니오븀 합금)</th><td>복사냉각 노즐 확장부·연장부</td><td><strong>~1,673 K</strong><br>(1,400 °C)</td><td>고온 금속 중 가공성·용접성 좋음, 밀도 8.85 g/cm³</td><td>600 °C 이상 산소에서 산화 → <strong>알루미나이드 코팅(NAA-85)</strong> 필수 · 무름</td><td>RL10 확장부 · Apollo SPS 확장부 · Merlin 2단 노즐</td></tr>
+              <tr><th>탄소/탄소<br>(C/C)</th><td>복사냉각 확장부·연장부·삭마 목</td><td><strong>~2,000 K</strong><br>(1,727 °C)</td><td>매우 가벼움(1.4~2.2 g/cm³) · 고온 강도 · 열충격 강함</td><td>산소 분위기에서 산화 → SiC 코팅 또는 연료 과잉 · 제작 비싸다</td><td>RL10B-2 확장부(≈1,650 °C) · Vinci 확장부(C/C·C-SiC)</td></tr>
+              <tr><th>탄소 페놀릭<br>(삭마)</th><td>고체 모터·일회용 확장부 내벽</td><td><strong>~3,000 K</strong><br>(2,727 °C, 희생)</td><td>가장 뜨거운 가스도 <strong>타면서</strong> 버팀 · 대형 성형에 유리</td><td>일회용 · 탄화층 두께·무게 · 마모 분진</td><td>SRB · RS-68 확장부(유리 페놀릭) · RCS/OMS</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1. ‘사용 한계’는 구조 강도·산화·삭마를 모두 고려한 어림값이다. NASA(2019)에 따르면 냉각 없는 금속 확장부는 약 <strong>1,093 °C(2,000 °F)</strong>가 한계이고, 현재 C/C 확장부는 <strong>1,650 °C</strong> 부근, 연구 중인 소재는 <strong>2,343 °C</strong>까지를 목표로 한다. C/C 확장부는 금속·삭마 확장부보다 <strong>무게를 약 50 %</strong> 줄인다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p25-ch05-photo5-c103-sheet.jpg" width="1300" height="1056" loading="lazy" decoding="async" alt="밝은 회색 배경 위에 비스듬히 놓인 검은 금속 판 한 장. 오른쪽 아래에 작은 라벨이 붙어 있다.">
+          <figcaption>그림 5-5. <strong>C-103 니오븀 합금 판재</strong>(1974년 촬영, 미국 국립문서기록관리청). 니오븀에 하프늄 10 %·티타늄 1 %를 넣은 C-103은 복사냉각 노즐 확장부의 대표 금속이다. 열처리·용접이 비교적 쉬워 대형 벨 모양으로 성형한다.<span class="credit">사진: John Marton / NARA, <a href="https://commons.wikimedia.org/wiki/File:COLUMBIUM_SHEET_FROM_ALLOY_C-103_-_NARA_-_17421544.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p25-ch05-photo4-raptor.jpg" width="900" height="1600" loading="lazy" decoding="async" alt="하손에 전시된 스페이스X 해수면용 랩터 엔진의 옆모습. 아래에 좁고 긴 회색 벨 노즐이 있고 위쪽에 터보펌프와 연소실, 배관이 복잡하게 얽혀 있다.">
+          <figcaption>그림 5-6. <strong>스페이스X 랩터(Raptor)</strong> 해수면용 엔진(캘리포니아 호손, 2020년). 메탄·액체산소를 전유량 단계연소로 태우는 엔진으로, 연소실 압력이 <strong>250~300 bar급</strong>(버전·발표에 따라 다름)이라 벽 열유속이 극단적이다 — 구리 합금 안라이너의 재생냉각 채널이 이를 견딘다.<span class="credit">사진: Brandon De Young, <a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_1.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 유동 분리와 측하중 — FSS · RSS, Summerfield 기준</h2>
+        <p>2장과 4장에서 ‘과대팽창이 심하면 벽에서 유동이 박리한다’고 했다. 박리는 노즐 출구 압력이 대기보다 낮아 <strong>벽을 따라 흐르던 초음속 유동이 벽을 떠나</strong> 생긴다. 떨어진 유동은 비스듬한 충격파로 재압축되고, 그 뒤 벽면에는 <strong>재순환 기포</strong>가 생긴다. 이 기포가 원주 전체에 고르게 생기면 추력만 약간 줄지만, <strong>한쪽에서 먼저 떨어지고 다른 쪽에서 늦게 떨어지면</strong> 벽압이 좌우로 달라져 노즐이 옆으로 밀린다 — <strong>측하중(Side Load)</strong>이다.</p>
+        <p>박리에는 두 얼굴이 있다. <strong>자유 충격파 분리(FSS, Free Shock Separation)</strong>는 떨어진 유동이 <strong>다시 붙지 않는</strong> 가장 흔한 형태다. 잘린 이상 윤곽(TIC)이나 완만한 벨에서 지배적이며 측하중이 비교적 작다. <strong>제한 충격파 분리(RSS, Restricted Shock Separation)</strong>는 목 뒤에 <strong>내부 충격파</strong>가 있는 <strong>추력 최적화(포물선·TO) 노즐</strong>에서 생긴다. 내부 충격파와 마하 디스크가 상호작용해 유동을 다시 벽에 <strong>재부착</strong>시키고, 박리점과 재부착점 사이에 닫힌 기포가 갇힌다. NASA의 측하중 자료에 따르면 포물선 노즐은 NPR 16 부근에서 FSS → RSS로 전이하고 NPR 21 부근에서 재부착이 출구 근처에 이르며, 이 <strong>FSS ↔ RSS 왕복 전이</strong>가 큰 측하중의 원인이 된다. 반대로 TIC 노즐은 시동 과도 구간 내내 FSS를 유지해 측하중이 훨씬 작다.</p>
+        <p>그래서 실제 엔진은 <strong>정상 운용 중에 박리가 일어나지 않도록</strong> 설계한다. 유럽의 Vulcain 1 노즐은 해수면에서 출구 벽압이 <strong>0.4 bar</strong>가 되게 만들어(Summerfield 기준과 일치) 저고도에서 <strong>비설계 손실이 최대 15 %</strong>까지 생겨도 박리는 피하도록 했다. 이 노즐이 대기와 맞는 고도는 <strong>약 15 km(0.18 bar)</strong>다. 대신 시동과 정지 때 NPR이 0에서 올라가고 내려오는 동안은 어쩔 수 없이 박리 구간을 지나가며, Vulcain 1은 그때 <strong>FSS ↔ RSS 전이 측하중</strong>이 측정됐다. 시동과 정지의 경로가 달라 <strong>히스테리시스</strong>가 생기는 것도 이 때문이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p25-ch05-fig2-separation.png" width="1600" height="1010" loading="lazy" decoding="async" alt="유동 분리 도해. 왼쪽 위는 자유 충격파 분리로 박리점 뒤에 역류 기포가 생기고, 왼쪽 아래는 제한 충격파 분리로 내부 충격파와 마하 디스크 뒤에 닫힌 재부착 기포가 생긴다. 오른쪽 위는 NPR에 따른 측하중 모식 곡선으로 NPR 16 전이와 30 부근 출구 근처 박리에서 봉우리가 있고, 오른쪽 아래에는 Summerfield 기준, 해수면 박리점 마하수 3.69와 면적비 18.05, Vulcain 1 수치가 적혀 있다.">
+          <figcaption>그림 5-7. 과대팽창과 유동 분리 — (a) FSS, (b) RSS, (c) 시동·정지 때 측하중의 NPR 의존(모식), (d) 숫자로 보는 박리(Summerfield 0.35~0.40, 해수면 ε 18.05에서 박리, Vulcain 1). 유동 왼쪽 → 오른쪽.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-5-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-4</span><h3 class="formula-card__title">Summerfield 박리 기준 — p<sub>w</sub>/p<sub>a</sub> ≈ 0.35~0.40에서 박리점을 찾는다</h3></div>
+          <p class="formula-card__where">박리 기준 · 박리점 압력 · 등엔트로피 마하수 · 박리 면적비</p>
+          <p class="formula-card__why">노즐 벽을 따라 압력이 내려가다가 벽압 <i>p</i><sub>w</sub>가 대기압 <i>p</i><sub>a</sub>의 0.35~0.40배 아래로 내려가면 초음속 경계층이 역압 구배를 견디지 못하고 박리한다. 이 기준으로 박리점의 마하수와 면적비를 거꾸로 찾는다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">Summerfield 기준</span><span class="eq-body"><i>p</i><sub>w</sub>/<i>p</i><sub>a</sub> ≈ <strong>0.35~0.40</strong>  (γ 1.2~1.4)</span></div>
+            <div class="eq-line"><span class="eq-label">박리점 압력</span><span class="eq-body"><i>p</i><sub>sep</sub> = 0.40·<i>p</i><sub>a</sub> → <i>p</i><sub>sep</sub>/<i>p</i><sub>c</sub> = 0.40·<i>p</i><sub>a</sub>/<i>p</i><sub>c</sub></span></div>
+            <div class="eq-line"><span class="eq-label">등엔트로피 마하수</span><span class="eq-body"><i>M</i><sub>sep</sub> = √[(2/(<i>γ</i>−1))·{(<i>p</i><sub>sep</sub>/<i>p</i><sub>c</sub>)<sup>−(γ−1)/γ</sup> − 1}]</span></div>
+            <div class="eq-line"><span class="eq-label">박리 면적비</span><span class="eq-body"><i>ε</i><sub>sep</sub> = (1/<i>M</i><sub>sep</sub>)·[(2/(<i>γ</i>+1))·(1 + (<i>γ</i>−1)/2·<i>M</i><sub>sep</sub><sup>2</sup>)]<sup>(<i>γ</i>+1)/(2(<i>γ</i>−1))</sup></span></div>
+            <div class="eq-line"><span class="eq-label">해수면 · p<sub>c</sub> 7 MPa</span><span class="eq-body"><i>p</i><sub>sep</sub>/<i>p</i><sub>c</sub> = 0.40×101,325/7.0×10<sup>6</sup> = <strong>0.00579</strong></span></div>
+            <div class="eq-line"><span class="eq-label">결과</span><span class="eq-body"><i>M</i><sub>sep</sub> = <strong>3.69</strong> · <i>ε</i><sub>sep</sub> = <strong>18.05</strong></span></div>
+            <div class="eq-line"><span class="eq-label">Schmucker 기준</span><span class="eq-body"><i>p</i><sub>w</sub>/<i>p</i><sub>a</sub> = f(<i>M</i><sub>w</sub>, 곡률) — 국부 마하수·벽 곡률 포함</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>p</i><sub>w</sub>, <i>p</i><sub>a</sub></td><td><span class="sym-term">노즐 벽 정압, 주위 대기압</span> <span class="sym-origin">(wall static pressure, ambient pressure)</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>sep</sub>, <i>M</i><sub>sep</sub>, <i>ε</i><sub>sep</sub></td><td><span class="sym-term">박리점의 벽압·마하수·면적비</span> <span class="sym-origin">(separation pressure, Mach number, area ratio)</span></td><td class="sym-unit-cell">Pa · – · –</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>c</sub></td><td><span class="sym-term">연소실 압력</span> <span class="sym-origin">(chamber pressure)</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell">Summerfield</td><td><span class="sym-term">경험적 박리 기준</span> <span class="sym-origin">(Summerfield separation criterion)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">Schmucker</td><td><span class="sym-term">국부 마하수·곡률을 넣은 박리 기준</span> <span class="sym-origin">(Schmucker criterion)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> Summerfield는 어림이지만 설계 현장에서 가장 널리 쓰인다. 실제 박리점은 벽온·거칠기·필름 냉각·연소 불안정에 따라 흔들리며, DLR의 최신 기준(Stark, 2005)은 <i>p</i><sub>sep</sub>/<i>p</i><sub>a</sub>를 국부 마하수 <i>M</i><sub>a</sub>의 함수로 적는다. 어느 기준이든 ‘출구 압력이 대기의 0.35~0.4배 아래로 내려가면 박리 위험’이라는 뜻은 같다.</p>
+        </section>
+
+        <h2 id="sec5">5. 파이썬 스크립트로 본 고도 0→100 km — 고정 벨 ε 8·40 vs 이상 고도보상</h2>
+        <p>이제 4장의 표를 그림으로 키운다. 새 스크립트 <code>nozzle_altitude_comp.py</code>는 표준 대기(ISA 1976)를 0~100 km에서 계산하면서, <i>p</i><sub>c</sub> 7 MPa·<i>γ</i> 1.2·<i>c</i>* 1,800 m/s로 세 가지 노즐의 C<sub>F</sub>와 I<sub>sp</sub>를 1 km 간격으로 뽑는다 — <strong>고정 벨 ε 8</strong>, <strong>고정 벨 ε 40</strong>(해수면에서 Summerfield 0.40 기준으로 박리 절단), 그리고 <strong>이상 고도보상</strong>(매 고도에서 <i>p</i><sub>e</sub> = <i>p</i><sub>a</sub>로 완전팽창하는 에어로스파이크 근사의 상한).</p>
+        <p>숫자를 보면 고도보상의 거래가 분명해진다. <strong>해수면</strong>에서는 ε 8(1.598)과 이상(1.599)이 거의 같고, ε 40은 박리로 1.549까지 내려앉는다. <strong>20 km</strong>에서는 ε 40(1.853)이 ε 8(1.707)을 8.5 % 앞서고, 이상(1.875)과의 차이는 1.2 %다. <strong>30 km</strong>에서는 ε 40 1.878 vs 이상 1.965로 차이가 4.6 %로 벌어지고, <strong>100 km</strong>에서는 ε 40 1.884 vs 이상 2.202(404 s vs 346 s)로 17.5 %가 된다. 0~30 km 평균으로 이상 고도보상은 ε 8보다 <strong>+7.1 %</strong>, ε 40보다 <strong>+2.0 %</strong>이며, 0~100 km 전체로는 <strong>+18.5 %</strong>·<strong>+9.2 %</strong>다. 다만 이 값은 기부 압력·점성·복사 손실을 뺀 <strong>상한</strong>이므로, 실제 에어로스파이크의 이득은 이보다 작다(4장 3절).</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p25-ch05-fig3-altitude-sweep.png" width="1700" height="630" loading="lazy" decoding="async" alt="고도 0에서 100킬로미터까지의 두 패널 그래프. 왼쪽은 추력계수, 오른쪽은 비추력이다. 파란 실선 고정 벨 면적비 8은 고도 20킬로미터 부근에서 평평해지고, 주황 실선 면적비 40은 해수면에서 낮다가 상승해 1.88에 이르며, 초록 점선 이상 고도보상은 계속 올라 100킬로미터에서 2.20에 이른다. 왼쪽 0~7킬로미터는 면적비 40 박리 구간으로 붉게 칠해져 있다.">
+          <figcaption>그림 5-8. 고도 0→100 km에서 고정 벨(ε 8·ε 40) vs 이상 고도보상의 <strong>C<sub>F</sub></strong>(왼쪽)와 <strong>I<sub>sp</sub></strong>(오른쪽). <i>p</i><sub>c</sub> 7 MPa·<i>γ</i> 1.2·<i>c</i>* 1,800 m/s, ISA 표준 대기. 0~7 km의 붉은 띠는 ε 40이 Summerfield 기준으로 박리하는 구간이다. <code>nozzle_altitude_comp.py</code>·CSV(<code>altitude_sweep</code>)에서 그린다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-2. 고도 스윕 핵심 값 — 세 노즐의 C<sub>F</sub>와 I<sub>sp</sub> (CSV <code>altitude_sweep</code>·<code>ch04_summary</code>)</caption>
+            <thead><tr><th>고도</th><th>NPR</th><th>ε 8 C<sub>F</sub> (I<sub>sp</sub>)</th><th>ε 40 C<sub>F</sub> (I<sub>sp</sub>)</th><th>이상 고도보상 C<sub>F</sub> (I<sub>sp</sub>)</th><th>이상 − ε 40</th></tr></thead>
+            <tbody>
+              <tr><th>0 km</th><td>69.1</td><td>1.598 (293.2 s)</td><td>1.549 (284.3 s) 박리</td><td>1.599 (293.4 s)</td><td>+3.2 %</td></tr>
+              <tr><th>20 km</th><td>1,278.6</td><td>1.707 (313.3 s)</td><td>1.853 (340.1 s)</td><td>1.875 (344.1 s)</td><td>+1.2 %</td></tr>
+              <tr><th>30 km</th><td>5,973.5</td><td>1.712 (314.2 s)</td><td>1.878 (344.6 s)</td><td>1.965 (360.7 s)</td><td>+4.6 %</td></tr>
+              <tr><th>50 km</th><td>92,170</td><td>1.713 (314.5 s)</td><td>1.884 (345.8 s)</td><td>2.073 (380.4 s)</td><td>+10.0 %</td></tr>
+              <tr><th>100 km</th><td>2.7×10<sup>8</sup></td><td>1.713 (314.5 s)</td><td>1.884 (345.9 s)</td><td>2.202 (404.2 s)</td><td>+16.9 %</td></tr>
+              <tr><th>0~30 km 평균</th><td>—</td><td>1.684</td><td>1.768</td><td>1.803</td><td>+2.0 % (ε 8 대비 +7.1 %)</td></tr>
+              <tr><th>0~100 km 평균</th><td>—</td><td>1.704</td><td>1.848</td><td>2.019</td><td>+9.2 % (ε 8 대비 +18.5 %)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-2. 100 km에서 ‘이상 − ε 40’은 16.9 %(C<sub>F</sub> 기준)이고 I<sub>sp</sub>로는 345.9 → 404.2 s로 16.9 %다. 20 km에서 차이가 작은 것은 ε 40이 그 고도 부근에서 설계점(13.8 km)에 가깝기 때문이다.</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 25편을 닫으며 — ‘모든 노즐을 넓게’와 20편 ‘한 노즐을 깊이’</h2>
+        <p>이것으로 25편 <strong>「노즐 총람 — 아음속 · 가변 C-D · TVC · 고도보상 노즐까지」</strong>가 <strong>전 6편(프롤로그 + 1~5장) 완결</strong>됐다. 돌아보면 25편은 노즐의 다섯 가족을 한자리에 모았다.</p>
+        <ul>
+          <li><strong>1장</strong> — 여객기 아음속·천음속 노즐: 분리형 vs 혼합형(로브드 믹서), 라이트힐 U<sup>8</sup> 소음 법칙, 쉐브론(0.25 % 추력 vs 2.5~3 EPNdB), 콩코드 가변 노즐.</li>
+          <li><strong>2장</strong> — 전투기 가변 C-D 꽃잎형 노즐: 드라이↔애프터버너 목 1.54배, 과소·적정·과대 팽창, 이젝터·3차 공기, 스텔스 형상.</li>
+          <li><strong>3장</strong> — 추력편향(TVC): 짐벌·제트 베인·2D/축대칭 패들·유체식(LITVC), 편향각 δ의 벡터 분해와 모멘트.</li>
+          <li><strong>4장</strong> — 고도보상: 고정 벨의 한계, 에어로스파이크·듀얼벨·확장-디펠렉션(E-D), 설계 고도와 이상 고도보상.</li>
+          <li><strong>5장</strong> — 로켓 노즐의 냉각·소재·분리: 재생·복사·필름·삭마, CuCrZr·인코넬·C-103·C/C·페놀릭, FSS·RSS와 측하중, 고도 스윕.</li>
+        </ul>
+        <p>25편은 <strong>운용 기체별 노즐을 넓게</strong> 모으는 데 집중했다. 하나의 노즐을 처음부터 끝까지 설계·제작·시험하는 깊은 길은 <a href="p20-prologue.html">20편 「초음속 노즐 설계 · 제작 · 실험 실전 가이드」</a>(프롤로그 + 전 7장, 완결)가 맡는다. 20편 1·2장의 1D 설계·Rao 벨·특성선법(MOC), 3장의 축대칭 CFD, 4장의 CHT/FSI(Gen 4장의 열-구조 계산), 5장의 제작·검사, 6장의 시험, 7장의 <strong>Sivells 고엔탈피 노즐</strong>이 그 깊이다. 이 25편 5장에서 다시 만난 주제 — Bartz 열유속 49.2 MW/m²(20편 4장), Summerfield 박리(20편 3장·25편 2장), Sivells(20편 7장) — 를 20편의 해당 장과 짝지어 읽으면 ‘수식의 깊이’와 ‘기종의 넓이’가 서로를 채운다.</p>
+        <p>이제 총서는 <strong>4책 · 8권 · 25편 + 별책</strong>, 모두 <strong>203편</strong>이 됐다(제2책 78편 · 제4권 57편). 25편 전체는 프롤로그 + 5장이며, 도해 13장·실사 23장·표 12개·수식 카드 21개·손계산 12문항을 <code>nozzle_overview.py</code>(349행)·<code>nozzle_altitude_comp.py</code>(372행)와 CSV 두 벌(287행·1,362행)로 재현할 수 있다. 긴 여정을 함께 읽어 주셔서 고맙다.</p>
+
+        <h2 id="sec7">7. 정리</h2>
+        <p>5장의 답을 한 줄로 줄이면 이렇다. <strong>로켓 노즐은 ‘열을 어디로 보내는가’(재생·복사·필름·삭마)와 ‘어느 온도에서 버티는 소재인가’(CuCrZr·인코넬·C-103·C/C·페놀릭)로 지키고, 과대팽창의 끝에서는 Summerfield 기준(0.35~0.40)으로 박리와 측하중(FSS·RSS)을 관리한다.</strong> 고도 스윕은 그 거래를 숫자로 보여 준다 — 고정 벨 ε 8은 해수면에, ε 40은 14 km 위에 맞춰져 있고, 이상 고도보상은 0~30 km에서 ε 40보다 2 %, 0~100 km에서 9 % 더 얻을 수 있다. 그 2~9 %를 실제로 얻으려면 기부 압력·열·무게·측하중을 함께 이겨야 한다.</p>
+
+        <h2 id="sec8">8. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. 복사냉각 — 벽온과 소재 한계</strong>
+          방사율 <i>ε</i> = 0.85, 주위 온도 250 K로 보고 계산하라. (1) 벽온 1,600 K와 1,800 K에서 복사 열유속은? (2) 500 kW/m²의 열이 들어올 때 복사 평형 벽온은? (3) 그 온도는 니오븀 C-103(1,400 °C급)과 탄소/탄소(2,000 K)의 한계와 비교해 어느 쪽에 가까운가? (4) 500 kW/m²를 C-103으로 버티려면 무슨 조치가 필요한가 한 줄로. (5) 벽온을 1,600 K에서 1,800 K로 올리면 복사 열유속은 몇 % 늘어나는가?
+        </div>
+        <p><strong>풀이.</strong> (1) 1,600 K: 0.85 × 5.67×10<sup>−8</sup> × (1,600<sup>4</sup> − 250<sup>4</sup>) = <strong>315.7 kW/m²</strong>; 1,800 K: <strong>505.8 kW/m²</strong>. (2) <i>T</i> = [500,000/(0.85 × 5.67×10<sup>−8</sup>) + 250<sup>4</sup>]<sup>1/4</sup> = <strong>1,795 K</strong>. (3) C-103의 1,673 K를 넘고 탄소/탄소의 2,000 K 아래다 → <strong>탄소/탄소 쪽</strong>에 가깝다. (4) C-103을 쓰려면 <strong>알루미나이드 코팅(NAA-85)</strong> 등 산화 방지와 함께 <strong>필름 냉각·벽 두께·복사 면적</strong>으로 열유속을 낮춰야 한다. (5) 505.8/315.7 = <strong>1.60배</strong> → <strong>60 % 증가</strong>(온도의 네제곱 법칙: (1800/1600)<sup>4</sup> ≈ 1.60).</p>
+        <div class="callout">
+          <strong>예제 2. 해수면 박리 — ε 40은 어디서 잘리나</strong>
+          <i>γ</i> = 1.2, <i>p</i><sub>c</sub> = 7.0 MPa, <i>p</i><sub>a</sub> = 101.3 kPa, Summerfield 기준 <i>p</i><sub>w</sub>/<i>p</i><sub>a</sub> = 0.40. (1) 해수면 NPR과 ε 40의 <i>p</i><sub>e</sub>/<i>p</i><sub>a</sub>를 구하라. (2) 박리점의 <i>p</i><sub>sep</sub>/<i>p</i><sub>c</sub>는? (3) 박리점 마하수 <i>M</i><sub>sep</sub>과 면적비 <i>ε</i><sub>sep</sub>는? (4) 박리 뒤 C<sub>F</sub> 1.549가 ε 8의 1.598보다 몇 % 낮은가? (5) 같은 ε 40 노즐이 20 km에서 C<sub>F</sub> 1.853이 되는 까닭을 한 줄로.
+        </div>
+        <p><strong>풀이.</strong> (1) NPR = 7.0×10<sup>6</sup>/101,325 = <strong>69.1</strong>; <i>p</i><sub>e</sub>/<i>p</i><sub>a</sub> = 0.002087 × 69.1 = <strong>0.144</strong>. (2) <i>p</i><sub>sep</sub>/<i>p</i><sub>c</sub> = 0.40 × 101,325/7.0×10<sup>6</sup> = <strong>0.00579</strong>. (3) (1 + 0.1<i>M</i>²)<sup>−6</sup> = 0.00579 → 1 + 0.1<i>M</i>² = 2.37 → <i>M</i><sub>sep</sub> = <strong>3.69</strong>; ε = <strong>18.05</strong>. (4) (1.598 − 1.549)/1.598 = <strong>3.1 %</strong> 낮다. (5) 20 km에서는 <i>p</i><sub>a</sub>가 5,475 Pa로 낮아 <i>p</i><sub>e</sub>/<i>p</i><sub>a</sub>가 0.002087 × 1,278.6 = 2.67(과소팽창)이 되어 박리가 사라지고 ε 40 전체가 부착해 흐르기 때문이다.</p>
+
+        <h2 id="sec9">9. 다운로드</h2>
+        <p>이 장의 표·예제·그래프 수치는 모두 <code>nozzle_altitude_comp.py</code>와 <code>nozzle_altitude_comp.csv</code>에 들어 있다(<code>ch05_*</code>·<code>altitude_sweep</code> 절). 1부의 <code>nozzle_overview.py</code>·CSV(287행)와 함께 쓰면 25편 전체 수치를 재현할 수 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">nozzle_altitude_comp.py — 25편 2부 통합 계산기 (3~5장 + 고도 스윕)</span>
+            <span class="dl-card__d">ch05_radiation(복사 열유속·평형 온도), ch05_regen(LH2·CH4·RP-1 온도 상승), ch05_material(소재 온도 한계), ch05_separation(Summerfield 박리점), altitude_sweep(0~100 km 1 km 간격 C<sub>F</sub>·I<sub>sp</sub>)과 ch03_*·ch04_*를 계산한다. CSV 경로는 스크립트와 같은 폴더다.</span>
+            <span class="dl-card__meta">nozzle_altitude_comp.py · 19,381 B · 372행<br>sha256 94834ec4…426e755</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_altitude_comp.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 1,362행 × 5열</span>
+            <span class="dl-card__t">nozzle_altitude_comp.csv — 5장 표·예제·그래프 수치</span>
+            <span class="dl-card__d">section · name · value · unit · note. 예: ch05_radiation/T_1600K/q_rad_kW_m2 315.7, ch05_radiation/q_500kW_m2/T_eq_K 1794.8, ch05_regen/LH2/Q_5MW/dT_K 35.0, ch05_separation/sea_level/M_sep 3.688, ch05_separation/sea_level/eps_sep 18.05, altitude_sweep/z_100km/CF_ideal_AC 2.20206.</span>
+            <span class="dl-card__meta">nozzle_altitude_comp.csv · 62,347 B · 1,362행<br>sha256 3641d4ee…db48f37</span>
+            <a class="dl-btn" href="assets/downloads/nozzle_altitude_comp.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>nozzle_altitude_comp.py</code>를 실행해 <code>ch05_radiation/T_1600K/q_rad_kW_m2 315.7</code>과 <code>T_1800K/q_rad_kW_m2 505.8</code>을 예제 1과 맞춰 본다. ② <code>ch05_separation</code> 절에서 <code>sea_level/M_sep 3.688</code>과 <code>eps_sep 18.05</code>를 뽑아, 표 4-1의 ε 40 설계점(479·13.8 km)과 견준다. ③ <code>altitude_sweep</code>에서 0·20·30·100 km의 <code>CF_ideal_AC</code>와 <code>CF_eps40</code>을 뽑아 표 5-2의 차이를 계산해 본다. ④ 그림 5-8에서 붉은 박리 띠가 끝나는 고도(7~8 km)를 읽고, <code>eps40_attached</code>가 0에서 1로 바뀌는 고도와 맞는지 확인한다. ⑤ <a href="p20-ch04.html">20편 4장</a>의 Bartz 열유속 49.2 MW/m²·벽온 921 K와 이 장의 66 MW/m²·700 K를 비교해, “벽온을 낮게 잡을수록 열유속이 커진다”는 거래를 확인한다.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/api/citations/19770009165/downloads/19770009165.pdf" rel="noopener">NASA SP-8120 — Liquid Rocket Engine Nozzles (1977)</a> · <a href="https://ntrs.nasa.gov/api/citations/20160008869/downloads/20160008869.pdf" rel="noopener">NASA — Combustion Chambers, Nozzles, Expansion Nozzles (materials &amp; cooling survey)</a> · <a href="https://ntrs.nasa.gov/api/citations/20190033315/downloads/20190033315.pdf" rel="noopener">Valentine &amp; Gradl, NASA MSFC — Extreme-Temperature Carbon- and Ceramic-Matrix Composite Nozzle Extensions (2019)</a> · <a href="https://www.eucass.eu/component/docindexer/?id=2784&amp;task=download" rel="noopener">Lacoste, Lacombe &amp; Pichon — Thermostructural Composite Nozzles (EUCASS 2007)</a> · <a href="https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1139&amp;context=honorstheses" rel="noopener">Pearce — Conjugate Heat Transfer Analysis of Combined Regenerative and Discrete Film Cooling in a Rocket Nozzle</a> · <a href="https://www.lpre.de/resources/articles/Advanced_nozzles.pdf" rel="noopener">Hagemann et al. — Advanced Rocket Nozzles (Vulcain 1 wall pressure, Summerfield)</a> · <a href="https://ntrs.nasa.gov/api/citations/20100017649/downloads/20100017649.pdf" rel="noopener">NASA — Nozzle Side Load Technology</a> · <a href="https://doi.org/10.2514/6.1999-2762" rel="noopener">Frey, Terhardt &amp; Hagemann — Flow separation and side-load behavior of the Vulcain engine (1999)</a> · <a href="https://elib.dlr.de/49253/1/AIAA2005-3940.pdf" rel="noopener">Stark — Flow Separation in Rocket Nozzles, a Simple Criteria (AIAA 2005)</a> · <a href="https://commons.wikimedia.org/wiki/File:Thermal_Image_Test_of_Space_Shuttle_Main_Engine_-_GPN-2000-000554.jpg" rel="noopener">NASA — Thermal Image Test of Space Shuttle Main Engine (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:186484-01_Nozzle_Assemblies_Complete_for_Exploration_Mission-1_Solid_Rocket_Boosters.jpg" rel="noopener">NASA — SLS solid rocket booster nozzle assemblies (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Merlin_nozzle_4105129088_9659a4df4e_o.jpg" rel="noopener">Steve Jurvetson — Merlin nozzle (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_1.jpg" rel="noopener">Brandon De Young — SpaceX sea-level Raptor at Hawthorne (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:COLUMBIUM_SHEET_FROM_ALLOY_C-103_-_NARA_-_17421544.jpg" rel="noopener">John Marton / NARA — Columbium sheet from alloy C-103 (Wikimedia Commons)</a> · <a href="p20-ch04.html">20편 4장. 열·구조 연성(CHT·FSI)</a> · <a href="p20-prologue.html">20편 프롤로그. 초음속 노즐 설계·제작·실험 실전 가이드</a> · <a href="p25-prologue.html">25편 프롤로그. 노즐이 왜 ‘뜨거운 압력을 속도로 바꾸는 마지막 관문’인가</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p25-ch04.html">
+          <span class="k">이전 글</span>
+          <span class="t">25편 4장. 고도보상 노즐 — 에어로스파이크 · 듀얼벨 · 확장-디펠렉션(E-D)</span>
+        </a>
+        <a class="next" href="p5-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">12편 프롤로그. 사건과 사람이 하늘을 밀어 올렸다 — 12편을 여는 이야기</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p5-outline">12편 목차</a> · <a href="index.html#p10-outline">13편 목차</a> · <a href="index.html#p7-outline">14편 목차</a> · <a href="index.html#sup3-outline">15편 목차</a> · <a href="index.html#p6-outline">16편 목차</a> · <a href="index.html#p11-outline">17편 목차</a> · <a href="index.html#p12-outline">18편 목차</a> · <a href="index.html#p13-outline">19편 목차</a> · <a href="index.html#p20-outline">20편 목차</a> · <a href="index.html#p21-outline">21편 목차</a> · <a href="index.html#p22-outline">22편 목차</a> · <a href="index.html#p23-outline">23편 목차</a> · <a href="index.html#p24-outline">24편 목차</a> · <a href="index.html#p25-outline">25편 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261224o"></script>
+</body>
+</html>
