@@ -1,0 +1,805 @@
+﻿section,x,item,value,unit,note
+design,D_tip,원심 임펠러 외경,80.0,mm,대표 250 N급 RC 터보
+design,D_hub,보어(내경),20.0,mm,가운데 구멍 지름
+design,rpm,회전수,100000,rpm,기준 계산점
+design,omega,각속도,10472.0,rad/s,rpm x 2pi/60
+design,U_tip,날끝 원주속도,418.9,m/s,omega x R_tip
+design,T_s,성층권 15 km 정온,216.65,K,ISA
+design,PR,압력비,4.0,-,p_t3 / p_t2
+design,eta_c,등엔트로피 효율,0.8,-,압축기
+design,T_t3_over_T_t2,압축열 배율 T_t3/T_t2,1.641,-,PR^((gamma-1)/(gamma eta_c))
+design,disk_factor,평판 원판 응력 계수,0.00134875,m2,(3+nu)/4 [R^2 + ((1-nu)/(3+nu)) r^2]
+design,taper_factor,테이퍼 허브 보정,0.62,-,1차 대표값
+design,nu,포아송비,0.33,-,3소재 공통 가정
+design,t_avg,질량 추정 평균 두께,12.0,mm,질량·관성 추정용
+design,volume,임펠러 재료 체적,56.55,cm3,pi(R_tip^2-R_hub^2) t_avg
+material,al7075_t6,name,Al 7075-T6,-,
+material,al7075_t6,rho_kg_m3,2810,kg/m3,
+material,al7075_t6,rho_ratio_vs_Al,1.0,x,질량·관성·원심력 배율
+material,al7075_t6,Sy_RT_MPa,503,MPa,상온 항복강도
+material,al7075_t6,T_exit_limit_C,180,degC,출구(압축열 포함) 연속 한계
+material,al7075_t6,Sy_hot_MPa,260,MPa,고온 한계 온도에서의 강도
+material,al7075_t6,T_t2_limit_K,435,K,입구 정체온도 단기 한계
+material,al7075_t6,sigma_flat_MPa,415.6,MPa,평판 원판 최대 후프 응력
+material,al7075_t6,sigma_hub_MPa,257.7,MPa,테이퍼 보정 허브 응력
+material,al7075_t6,SF_RT,1.95,-,Sy_RT / sigma_hub
+material,al7075_t6,SF_hot,1.01,-,Sy_hot / sigma_hub
+material,al7075_t6,rpm_yield_RT,139714.0,rpm,sigma_hub = Sy_RT (SF 1.0)
+material,al7075_t6,rpm_yield_hot,100448.0,rpm,sigma_hub = Sy_hot
+material,al7075_t6,rpm_SF15_RT,114076.0,rpm,SF 1.5 유지 상한 (상온)
+material,al7075_t6,rpm_SF15_hot,82016.0,rpm,SF 1.5 유지 상한 (고온)
+material,al7075_t6,T_t2_from_exit_K,276.2,K,(T_exit+273.15)/1.641
+material,al7075_t6,M_limit_exit,1.17,-,출구 온도 한계 기준 M 상한 (15 km)
+material,al7075_t6,M_limit_short,2.24,-,입구 단기 한계 기준 M 상한 (15 km)
+material,al7075_t6,T_t3_at_short_C,441.0,degC,입구 단기 한계일 때 출구 온도
+material,al7075_t6,mass_kg,0.159,kg,12 mm 평균 두께 대표
+material,al7075_t6,inertia_kgm2,0.000135,kg m2,0.5 m (R_tip^2+R_hub^2)
+material,al7075_t6,spin_energy_kJ,7.41,kJ,0.5 I omega^2 at 100k rpm
+material,al7075_t6,spin_energy_ratio_vs_Al,1.0,x,
+material,ti6al4v,name,Ti-6Al-4V,-,
+material,ti6al4v,rho_kg_m3,4430,kg/m3,
+material,ti6al4v,rho_ratio_vs_Al,1.58,x,질량·관성·원심력 배율
+material,ti6al4v,Sy_RT_MPa,880,MPa,상온 항복강도
+material,ti6al4v,T_exit_limit_C,400,degC,출구(압축열 포함) 연속 한계
+material,ti6al4v,Sy_hot_MPa,580,MPa,고온 한계 온도에서의 강도
+material,ti6al4v,T_t2_limit_K,540,K,입구 정체온도 단기 한계
+material,ti6al4v,sigma_flat_MPa,655.2,MPa,평판 원판 최대 후프 응력
+material,ti6al4v,sigma_hub_MPa,406.2,MPa,테이퍼 보정 허브 응력
+material,ti6al4v,SF_RT,2.17,-,Sy_RT / sigma_hub
+material,ti6al4v,SF_hot,1.43,-,Sy_hot / sigma_hub
+material,ti6al4v,rpm_yield_RT,147180.0,rpm,sigma_hub = Sy_RT (SF 1.0)
+material,ti6al4v,rpm_yield_hot,119487.0,rpm,sigma_hub = Sy_hot
+material,ti6al4v,rpm_SF15_RT,120172.0,rpm,SF 1.5 유지 상한 (상온)
+material,ti6al4v,rpm_SF15_hot,97561.0,rpm,SF 1.5 유지 상한 (고온)
+material,ti6al4v,T_t2_from_exit_K,410.3,K,(T_exit+273.15)/1.641
+material,ti6al4v,M_limit_exit,2.11,-,출구 온도 한계 기준 M 상한 (15 km)
+material,ti6al4v,M_limit_short,2.73,-,입구 단기 한계 기준 M 상한 (15 km)
+material,ti6al4v,T_t3_at_short_C,613.0,degC,입구 단기 한계일 때 출구 온도
+material,ti6al4v,mass_kg,0.251,kg,12 mm 평균 두께 대표
+material,ti6al4v,inertia_kgm2,0.000213,kg m2,0.5 m (R_tip^2+R_hub^2)
+material,ti6al4v,spin_energy_kJ,11.68,kJ,0.5 I omega^2 at 100k rpm
+material,ti6al4v,spin_energy_ratio_vs_Al,1.58,x,
+material,inconel718,name,Inconel 718,-,
+material,inconel718,rho_kg_m3,8190,kg/m3,
+material,inconel718,rho_ratio_vs_Al,2.91,x,질량·관성·원심력 배율
+material,inconel718,Sy_RT_MPa,1035,MPa,상온 항복강도
+material,inconel718,T_exit_limit_C,650,degC,출구(압축열 포함) 연속 한계
+material,inconel718,Sy_hot_MPa,880,MPa,고온 한계 온도에서의 강도
+material,inconel718,T_t2_limit_K,923,K,입구 정체온도 단기 한계
+material,inconel718,sigma_flat_MPa,1211.4,MPa,평판 원판 최대 후프 응력
+material,inconel718,sigma_hub_MPa,751.0,MPa,테이퍼 보정 허브 응력
+material,inconel718,SF_RT,1.38,-,Sy_RT / sigma_hub
+material,inconel718,SF_hot,1.17,-,Sy_hot / sigma_hub
+material,inconel718,rpm_yield_RT,117392.0,rpm,sigma_hub = Sy_RT (SF 1.0)
+material,inconel718,rpm_yield_hot,108245.0,rpm,sigma_hub = Sy_hot
+material,inconel718,rpm_SF15_RT,95850.0,rpm,SF 1.5 유지 상한 (상온)
+material,inconel718,rpm_SF15_hot,88382.0,rpm,SF 1.5 유지 상한 (고온)
+material,inconel718,T_t2_from_exit_K,562.7,K,(T_exit+273.15)/1.641
+material,inconel718,M_limit_exit,2.83,-,출구 온도 한계 기준 M 상한 (15 km)
+material,inconel718,M_limit_short,4.04,-,입구 단기 한계 기준 M 상한 (15 km)
+material,inconel718,T_t3_at_short_C,1241.0,degC,입구 단기 한계일 때 출구 온도
+material,inconel718,mass_kg,0.463,kg,12 mm 평균 두께 대표
+material,inconel718,inertia_kgm2,0.000394,kg m2,0.5 m (R_tip^2+R_hub^2)
+material,inconel718,spin_energy_kJ,21.59,kJ,0.5 I omega^2 at 100k rpm
+material,inconel718,spin_energy_ratio_vs_Al,2.91,x,
+rpm_sweep,60000,al7075_t6_sigma_Mpa,92.8,MPa,테이퍼 보정 허브 응력
+rpm_sweep,60000,al7075_t6_SF_RT,5.42,-,
+rpm_sweep,60000,al7075_t6_SF_hot,2.8,-,
+rpm_sweep,60000,ti6al4v_sigma_Mpa,146.2,MPa,테이퍼 보정 허브 응력
+rpm_sweep,60000,ti6al4v_SF_RT,6.02,-,
+rpm_sweep,60000,ti6al4v_SF_hot,3.97,-,
+rpm_sweep,60000,inconel718_sigma_Mpa,270.4,MPa,테이퍼 보정 허브 응력
+rpm_sweep,60000,inconel718_SF_RT,3.83,-,
+rpm_sweep,60000,inconel718_SF_hot,3.25,-,
+rpm_sweep,62000,al7075_t6_sigma_Mpa,99.1,MPa,테이퍼 보정 허브 응력
+rpm_sweep,62000,al7075_t6_SF_RT,5.08,-,
+rpm_sweep,62000,al7075_t6_SF_hot,2.62,-,
+rpm_sweep,62000,ti6al4v_sigma_Mpa,156.2,MPa,테이퍼 보정 허브 응력
+rpm_sweep,62000,ti6al4v_SF_RT,5.64,-,
+rpm_sweep,62000,ti6al4v_SF_hot,3.71,-,
+rpm_sweep,62000,inconel718_sigma_Mpa,288.7,MPa,테이퍼 보정 허브 응력
+rpm_sweep,62000,inconel718_SF_RT,3.59,-,
+rpm_sweep,62000,inconel718_SF_hot,3.05,-,
+rpm_sweep,64000,al7075_t6_sigma_Mpa,105.5,MPa,테이퍼 보정 허브 응력
+rpm_sweep,64000,al7075_t6_SF_RT,4.77,-,
+rpm_sweep,64000,al7075_t6_SF_hot,2.46,-,
+rpm_sweep,64000,ti6al4v_sigma_Mpa,166.4,MPa,테이퍼 보정 허브 응력
+rpm_sweep,64000,ti6al4v_SF_RT,5.29,-,
+rpm_sweep,64000,ti6al4v_SF_hot,3.49,-,
+rpm_sweep,64000,inconel718_sigma_Mpa,307.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,64000,inconel718_SF_RT,3.36,-,
+rpm_sweep,64000,inconel718_SF_hot,2.86,-,
+rpm_sweep,66000,al7075_t6_sigma_Mpa,112.2,MPa,테이퍼 보정 허브 응력
+rpm_sweep,66000,al7075_t6_SF_RT,4.48,-,
+rpm_sweep,66000,al7075_t6_SF_hot,2.32,-,
+rpm_sweep,66000,ti6al4v_sigma_Mpa,177.0,MPa,테이퍼 보정 허브 응력
+rpm_sweep,66000,ti6al4v_SF_RT,4.97,-,
+rpm_sweep,66000,ti6al4v_SF_hot,3.28,-,
+rpm_sweep,66000,inconel718_sigma_Mpa,327.2,MPa,테이퍼 보정 허브 응력
+rpm_sweep,66000,inconel718_SF_RT,3.16,-,
+rpm_sweep,66000,inconel718_SF_hot,2.69,-,
+rpm_sweep,68000,al7075_t6_sigma_Mpa,119.2,MPa,테이퍼 보정 허브 응력
+rpm_sweep,68000,al7075_t6_SF_RT,4.22,-,
+rpm_sweep,68000,al7075_t6_SF_hot,2.18,-,
+rpm_sweep,68000,ti6al4v_sigma_Mpa,187.8,MPa,테이퍼 보정 허브 응력
+rpm_sweep,68000,ti6al4v_SF_RT,4.68,-,
+rpm_sweep,68000,ti6al4v_SF_hot,3.09,-,
+rpm_sweep,68000,inconel718_sigma_Mpa,347.3,MPa,테이퍼 보정 허브 응력
+rpm_sweep,68000,inconel718_SF_RT,2.98,-,
+rpm_sweep,68000,inconel718_SF_hot,2.53,-,
+rpm_sweep,70000,al7075_t6_sigma_Mpa,126.3,MPa,테이퍼 보정 허브 응력
+rpm_sweep,70000,al7075_t6_SF_RT,3.98,-,
+rpm_sweep,70000,al7075_t6_SF_hot,2.06,-,
+rpm_sweep,70000,ti6al4v_sigma_Mpa,199.1,MPa,테이퍼 보정 허브 응력
+rpm_sweep,70000,ti6al4v_SF_RT,4.42,-,
+rpm_sweep,70000,ti6al4v_SF_hot,2.91,-,
+rpm_sweep,70000,inconel718_sigma_Mpa,368.0,MPa,테이퍼 보정 허브 응력
+rpm_sweep,70000,inconel718_SF_RT,2.81,-,
+rpm_sweep,70000,inconel718_SF_hot,2.39,-,
+rpm_sweep,72000,al7075_t6_sigma_Mpa,133.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,72000,al7075_t6_SF_RT,3.77,-,
+rpm_sweep,72000,al7075_t6_SF_hot,1.95,-,
+rpm_sweep,72000,ti6al4v_sigma_Mpa,210.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,72000,ti6al4v_SF_RT,4.18,-,
+rpm_sweep,72000,ti6al4v_SF_hot,2.75,-,
+rpm_sweep,72000,inconel718_sigma_Mpa,389.3,MPa,테이퍼 보정 허브 응력
+rpm_sweep,72000,inconel718_SF_RT,2.66,-,
+rpm_sweep,72000,inconel718_SF_hot,2.26,-,
+rpm_sweep,74000,al7075_t6_sigma_Mpa,141.1,MPa,테이퍼 보정 허브 응력
+rpm_sweep,74000,al7075_t6_SF_RT,3.56,-,
+rpm_sweep,74000,al7075_t6_SF_hot,1.84,-,
+rpm_sweep,74000,ti6al4v_sigma_Mpa,222.5,MPa,테이퍼 보정 허브 응력
+rpm_sweep,74000,ti6al4v_SF_RT,3.96,-,
+rpm_sweep,74000,ti6al4v_SF_hot,2.61,-,
+rpm_sweep,74000,inconel718_sigma_Mpa,411.3,MPa,테이퍼 보정 허브 응력
+rpm_sweep,74000,inconel718_SF_RT,2.52,-,
+rpm_sweep,74000,inconel718_SF_hot,2.14,-,
+rpm_sweep,76000,al7075_t6_sigma_Mpa,148.8,MPa,테이퍼 보정 허브 응력
+rpm_sweep,76000,al7075_t6_SF_RT,3.38,-,
+rpm_sweep,76000,al7075_t6_SF_hot,1.75,-,
+rpm_sweep,76000,ti6al4v_sigma_Mpa,234.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,76000,ti6al4v_SF_RT,3.75,-,
+rpm_sweep,76000,ti6al4v_SF_hot,2.47,-,
+rpm_sweep,76000,inconel718_sigma_Mpa,433.8,MPa,테이퍼 보정 허브 응력
+rpm_sweep,76000,inconel718_SF_RT,2.39,-,
+rpm_sweep,76000,inconel718_SF_hot,2.03,-,
+rpm_sweep,78000,al7075_t6_sigma_Mpa,156.8,MPa,테이퍼 보정 허브 응력
+rpm_sweep,78000,al7075_t6_SF_RT,3.21,-,
+rpm_sweep,78000,al7075_t6_SF_hot,1.66,-,
+rpm_sweep,78000,ti6al4v_sigma_Mpa,247.2,MPa,테이퍼 보정 허브 응력
+rpm_sweep,78000,ti6al4v_SF_RT,3.56,-,
+rpm_sweep,78000,ti6al4v_SF_hot,2.35,-,
+rpm_sweep,78000,inconel718_sigma_Mpa,456.9,MPa,테이퍼 보정 허브 응력
+rpm_sweep,78000,inconel718_SF_RT,2.27,-,
+rpm_sweep,78000,inconel718_SF_hot,1.93,-,
+rpm_sweep,80000,al7075_t6_sigma_Mpa,164.9,MPa,테이퍼 보정 허브 응력
+rpm_sweep,80000,al7075_t6_SF_RT,3.05,-,
+rpm_sweep,80000,al7075_t6_SF_hot,1.58,-,
+rpm_sweep,80000,ti6al4v_sigma_Mpa,260.0,MPa,테이퍼 보정 허브 응력
+rpm_sweep,80000,ti6al4v_SF_RT,3.38,-,
+rpm_sweep,80000,ti6al4v_SF_hot,2.23,-,
+rpm_sweep,80000,inconel718_sigma_Mpa,480.7,MPa,테이퍼 보정 허브 응력
+rpm_sweep,80000,inconel718_SF_RT,2.15,-,
+rpm_sweep,80000,inconel718_SF_hot,1.83,-,
+rpm_sweep,82000,al7075_t6_sigma_Mpa,173.3,MPa,테이퍼 보정 허브 응력
+rpm_sweep,82000,al7075_t6_SF_RT,2.9,-,
+rpm_sweep,82000,al7075_t6_SF_hot,1.5,-,
+rpm_sweep,82000,ti6al4v_sigma_Mpa,273.2,MPa,테이퍼 보정 허브 응력
+rpm_sweep,82000,ti6al4v_SF_RT,3.22,-,
+rpm_sweep,82000,ti6al4v_SF_hot,2.12,-,
+rpm_sweep,82000,inconel718_sigma_Mpa,505.0,MPa,테이퍼 보정 허브 응력
+rpm_sweep,82000,inconel718_SF_RT,2.05,-,
+rpm_sweep,82000,inconel718_SF_hot,1.74,-,
+rpm_sweep,84000,al7075_t6_sigma_Mpa,181.8,MPa,테이퍼 보정 허브 응력
+rpm_sweep,84000,al7075_t6_SF_RT,2.77,-,
+rpm_sweep,84000,al7075_t6_SF_hot,1.43,-,
+rpm_sweep,84000,ti6al4v_sigma_Mpa,286.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,84000,ti6al4v_SF_RT,3.07,-,
+rpm_sweep,84000,ti6al4v_SF_hot,2.02,-,
+rpm_sweep,84000,inconel718_sigma_Mpa,529.9,MPa,테이퍼 보정 허브 응력
+rpm_sweep,84000,inconel718_SF_RT,1.95,-,
+rpm_sweep,84000,inconel718_SF_hot,1.66,-,
+rpm_sweep,86000,al7075_t6_sigma_Mpa,190.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,86000,al7075_t6_SF_RT,2.64,-,
+rpm_sweep,86000,al7075_t6_SF_hot,1.36,-,
+rpm_sweep,86000,ti6al4v_sigma_Mpa,300.5,MPa,테이퍼 보정 허브 응력
+rpm_sweep,86000,ti6al4v_SF_RT,2.93,-,
+rpm_sweep,86000,ti6al4v_SF_hot,1.93,-,
+rpm_sweep,86000,inconel718_sigma_Mpa,555.5,MPa,테이퍼 보정 허브 응력
+rpm_sweep,86000,inconel718_SF_RT,1.86,-,
+rpm_sweep,86000,inconel718_SF_hot,1.58,-,
+rpm_sweep,88000,al7075_t6_sigma_Mpa,199.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,88000,al7075_t6_SF_RT,2.52,-,
+rpm_sweep,88000,al7075_t6_SF_hot,1.3,-,
+rpm_sweep,88000,ti6al4v_sigma_Mpa,314.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,88000,ti6al4v_SF_RT,2.8,-,
+rpm_sweep,88000,ti6al4v_SF_hot,1.84,-,
+rpm_sweep,88000,inconel718_sigma_Mpa,581.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,88000,inconel718_SF_RT,1.78,-,
+rpm_sweep,88000,inconel718_SF_hot,1.51,-,
+rpm_sweep,90000,al7075_t6_sigma_Mpa,208.7,MPa,테이퍼 보정 허브 응력
+rpm_sweep,90000,al7075_t6_SF_RT,2.41,-,
+rpm_sweep,90000,al7075_t6_SF_hot,1.25,-,
+rpm_sweep,90000,ti6al4v_sigma_Mpa,329.1,MPa,테이퍼 보정 허브 응력
+rpm_sweep,90000,ti6al4v_SF_RT,2.67,-,
+rpm_sweep,90000,ti6al4v_SF_hot,1.76,-,
+rpm_sweep,90000,inconel718_sigma_Mpa,608.3,MPa,테이퍼 보정 허브 응력
+rpm_sweep,90000,inconel718_SF_RT,1.7,-,
+rpm_sweep,90000,inconel718_SF_hot,1.45,-,
+rpm_sweep,92000,al7075_t6_sigma_Mpa,218.1,MPa,테이퍼 보정 허브 응력
+rpm_sweep,92000,al7075_t6_SF_RT,2.31,-,
+rpm_sweep,92000,al7075_t6_SF_hot,1.19,-,
+rpm_sweep,92000,ti6al4v_sigma_Mpa,343.8,MPa,테이퍼 보정 허브 응력
+rpm_sweep,92000,ti6al4v_SF_RT,2.56,-,
+rpm_sweep,92000,ti6al4v_SF_hot,1.69,-,
+rpm_sweep,92000,inconel718_sigma_Mpa,635.7,MPa,테이퍼 보정 허브 응력
+rpm_sweep,92000,inconel718_SF_RT,1.63,-,
+rpm_sweep,92000,inconel718_SF_hot,1.38,-,
+rpm_sweep,94000,al7075_t6_sigma_Mpa,227.7,MPa,테이퍼 보정 허브 응력
+rpm_sweep,94000,al7075_t6_SF_RT,2.21,-,
+rpm_sweep,94000,al7075_t6_SF_hot,1.14,-,
+rpm_sweep,94000,ti6al4v_sigma_Mpa,359.0,MPa,테이퍼 보정 허브 응력
+rpm_sweep,94000,ti6al4v_SF_RT,2.45,-,
+rpm_sweep,94000,ti6al4v_SF_hot,1.62,-,
+rpm_sweep,94000,inconel718_sigma_Mpa,663.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,94000,inconel718_SF_RT,1.56,-,
+rpm_sweep,94000,inconel718_SF_hot,1.33,-,
+rpm_sweep,96000,al7075_t6_sigma_Mpa,237.5,MPa,테이퍼 보정 허브 응력
+rpm_sweep,96000,al7075_t6_SF_RT,2.12,-,
+rpm_sweep,96000,al7075_t6_SF_hot,1.09,-,
+rpm_sweep,96000,ti6al4v_sigma_Mpa,374.4,MPa,테이퍼 보정 허브 응력
+rpm_sweep,96000,ti6al4v_SF_RT,2.35,-,
+rpm_sweep,96000,ti6al4v_SF_hot,1.55,-,
+rpm_sweep,96000,inconel718_sigma_Mpa,692.2,MPa,테이퍼 보정 허브 응력
+rpm_sweep,96000,inconel718_SF_RT,1.5,-,
+rpm_sweep,96000,inconel718_SF_hot,1.27,-,
+rpm_sweep,98000,al7075_t6_sigma_Mpa,247.5,MPa,테이퍼 보정 허브 응력
+rpm_sweep,98000,al7075_t6_SF_RT,2.03,-,
+rpm_sweep,98000,al7075_t6_SF_hot,1.05,-,
+rpm_sweep,98000,ti6al4v_sigma_Mpa,390.2,MPa,테이퍼 보정 허브 응력
+rpm_sweep,98000,ti6al4v_SF_RT,2.26,-,
+rpm_sweep,98000,ti6al4v_SF_hot,1.49,-,
+rpm_sweep,98000,inconel718_sigma_Mpa,721.3,MPa,테이퍼 보정 허브 응력
+rpm_sweep,98000,inconel718_SF_RT,1.43,-,
+rpm_sweep,98000,inconel718_SF_hot,1.22,-,
+rpm_sweep,100000,al7075_t6_sigma_Mpa,257.7,MPa,테이퍼 보정 허브 응력
+rpm_sweep,100000,al7075_t6_SF_RT,1.95,-,
+rpm_sweep,100000,al7075_t6_SF_hot,1.01,-,
+rpm_sweep,100000,ti6al4v_sigma_Mpa,406.2,MPa,테이퍼 보정 허브 응력
+rpm_sweep,100000,ti6al4v_SF_RT,2.17,-,
+rpm_sweep,100000,ti6al4v_SF_hot,1.43,-,
+rpm_sweep,100000,inconel718_sigma_Mpa,751.0,MPa,테이퍼 보정 허브 응력
+rpm_sweep,100000,inconel718_SF_RT,1.38,-,
+rpm_sweep,100000,inconel718_SF_hot,1.17,-,
+rpm_sweep,102000,al7075_t6_sigma_Mpa,268.1,MPa,테이퍼 보정 허브 응력
+rpm_sweep,102000,al7075_t6_SF_RT,1.88,-,
+rpm_sweep,102000,al7075_t6_SF_hot,0.97,-,
+rpm_sweep,102000,ti6al4v_sigma_Mpa,422.7,MPa,테이퍼 보정 허브 응력
+rpm_sweep,102000,ti6al4v_SF_RT,2.08,-,
+rpm_sweep,102000,ti6al4v_SF_hot,1.37,-,
+rpm_sweep,102000,inconel718_sigma_Mpa,781.4,MPa,테이퍼 보정 허브 응력
+rpm_sweep,102000,inconel718_SF_RT,1.32,-,
+rpm_sweep,102000,inconel718_SF_hot,1.13,-,
+rpm_sweep,104000,al7075_t6_sigma_Mpa,278.7,MPa,테이퍼 보정 허브 응력
+rpm_sweep,104000,al7075_t6_SF_RT,1.8,-,
+rpm_sweep,104000,al7075_t6_SF_hot,0.93,-,
+rpm_sweep,104000,ti6al4v_sigma_Mpa,439.4,MPa,테이퍼 보정 허브 응력
+rpm_sweep,104000,ti6al4v_SF_RT,2.0,-,
+rpm_sweep,104000,ti6al4v_SF_hot,1.32,-,
+rpm_sweep,104000,inconel718_sigma_Mpa,812.3,MPa,테이퍼 보정 허브 응력
+rpm_sweep,104000,inconel718_SF_RT,1.27,-,
+rpm_sweep,104000,inconel718_SF_hot,1.08,-,
+rpm_sweep,106000,al7075_t6_sigma_Mpa,289.5,MPa,테이퍼 보정 허브 응력
+rpm_sweep,106000,al7075_t6_SF_RT,1.74,-,
+rpm_sweep,106000,al7075_t6_SF_hot,0.9,-,
+rpm_sweep,106000,ti6al4v_sigma_Mpa,456.5,MPa,테이퍼 보정 허브 응력
+rpm_sweep,106000,ti6al4v_SF_RT,1.93,-,
+rpm_sweep,106000,ti6al4v_SF_hot,1.27,-,
+rpm_sweep,106000,inconel718_sigma_Mpa,843.9,MPa,테이퍼 보정 허브 응력
+rpm_sweep,106000,inconel718_SF_RT,1.23,-,
+rpm_sweep,106000,inconel718_SF_hot,1.04,-,
+rpm_sweep,108000,al7075_t6_sigma_Mpa,300.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,108000,al7075_t6_SF_RT,1.67,-,
+rpm_sweep,108000,al7075_t6_SF_hot,0.87,-,
+rpm_sweep,108000,ti6al4v_sigma_Mpa,473.8,MPa,테이퍼 보정 허브 응력
+rpm_sweep,108000,ti6al4v_SF_RT,1.86,-,
+rpm_sweep,108000,ti6al4v_SF_hot,1.22,-,
+rpm_sweep,108000,inconel718_sigma_Mpa,876.0,MPa,테이퍼 보정 허브 응력
+rpm_sweep,108000,inconel718_SF_RT,1.18,-,
+rpm_sweep,108000,inconel718_SF_hot,1.0,-,
+rpm_sweep,110000,al7075_t6_sigma_Mpa,311.8,MPa,테이퍼 보정 허브 응력
+rpm_sweep,110000,al7075_t6_SF_RT,1.61,-,
+rpm_sweep,110000,al7075_t6_SF_hot,0.83,-,
+rpm_sweep,110000,ti6al4v_sigma_Mpa,491.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,110000,ti6al4v_SF_RT,1.79,-,
+rpm_sweep,110000,ti6al4v_SF_hot,1.18,-,
+rpm_sweep,110000,inconel718_sigma_Mpa,908.8,MPa,테이퍼 보정 허브 응력
+rpm_sweep,110000,inconel718_SF_RT,1.14,-,
+rpm_sweep,110000,inconel718_SF_hot,0.97,-,
+rpm_sweep,112000,al7075_t6_sigma_Mpa,323.2,MPa,테이퍼 보정 허브 응력
+rpm_sweep,112000,al7075_t6_SF_RT,1.56,-,
+rpm_sweep,112000,al7075_t6_SF_hot,0.8,-,
+rpm_sweep,112000,ti6al4v_sigma_Mpa,509.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,112000,ti6al4v_SF_RT,1.73,-,
+rpm_sweep,112000,ti6al4v_SF_hot,1.14,-,
+rpm_sweep,112000,inconel718_sigma_Mpa,942.1,MPa,테이퍼 보정 허브 응력
+rpm_sweep,112000,inconel718_SF_RT,1.1,-,
+rpm_sweep,112000,inconel718_SF_hot,0.93,-,
+rpm_sweep,114000,al7075_t6_sigma_Mpa,334.9,MPa,테이퍼 보정 허브 응력
+rpm_sweep,114000,al7075_t6_SF_RT,1.5,-,
+rpm_sweep,114000,al7075_t6_SF_hot,0.78,-,
+rpm_sweep,114000,ti6al4v_sigma_Mpa,528.0,MPa,테이퍼 보정 허브 응력
+rpm_sweep,114000,ti6al4v_SF_RT,1.67,-,
+rpm_sweep,114000,ti6al4v_SF_hot,1.1,-,
+rpm_sweep,114000,inconel718_sigma_Mpa,976.1,MPa,테이퍼 보정 허브 응력
+rpm_sweep,114000,inconel718_SF_RT,1.06,-,
+rpm_sweep,114000,inconel718_SF_hot,0.9,-,
+rpm_sweep,116000,al7075_t6_sigma_Mpa,346.7,MPa,테이퍼 보정 허브 응력
+rpm_sweep,116000,al7075_t6_SF_RT,1.45,-,
+rpm_sweep,116000,al7075_t6_SF_hot,0.75,-,
+rpm_sweep,116000,ti6al4v_sigma_Mpa,546.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,116000,ti6al4v_SF_RT,1.61,-,
+rpm_sweep,116000,ti6al4v_SF_hot,1.06,-,
+rpm_sweep,116000,inconel718_sigma_Mpa,1010.6,MPa,테이퍼 보정 허브 응력
+rpm_sweep,116000,inconel718_SF_RT,1.02,-,
+rpm_sweep,116000,inconel718_SF_hot,0.87,-,
+rpm_sweep,118000,al7075_t6_sigma_Mpa,358.8,MPa,테이퍼 보정 허브 응력
+rpm_sweep,118000,al7075_t6_SF_RT,1.4,-,
+rpm_sweep,118000,al7075_t6_SF_hot,0.72,-,
+rpm_sweep,118000,ti6al4v_sigma_Mpa,565.7,MPa,테이퍼 보정 허브 응력
+rpm_sweep,118000,ti6al4v_SF_RT,1.56,-,
+rpm_sweep,118000,ti6al4v_SF_hot,1.03,-,
+rpm_sweep,118000,inconel718_sigma_Mpa,1045.8,MPa,테이퍼 보정 허브 응력
+rpm_sweep,118000,inconel718_SF_RT,0.99,-,
+rpm_sweep,118000,inconel718_SF_hot,0.84,-,
+rpm_sweep,120000,al7075_t6_sigma_Mpa,371.1,MPa,테이퍼 보정 허브 응력
+rpm_sweep,120000,al7075_t6_SF_RT,1.36,-,
+rpm_sweep,120000,al7075_t6_SF_hot,0.7,-,
+rpm_sweep,120000,ti6al4v_sigma_Mpa,585.0,MPa,테이퍼 보정 허브 응력
+rpm_sweep,120000,ti6al4v_SF_RT,1.5,-,
+rpm_sweep,120000,ti6al4v_SF_hot,0.99,-,
+rpm_sweep,120000,inconel718_sigma_Mpa,1081.5,MPa,테이퍼 보정 허브 응력
+rpm_sweep,120000,inconel718_SF_RT,0.96,-,
+rpm_sweep,120000,inconel718_SF_hot,0.81,-,
+mach_sweep,0.0,T_t2_K,216.7,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,0.0,T_t2_C,-56.5,degC,
+mach_sweep,0.0,T_t3_K,355.5,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,0.0,T_t3_C,82.3,degC,
+mach_sweep,0.0,al7075_t6_exit_ok,1,0/1,출구 T_t3 <= 180 degC
+mach_sweep,0.0,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,0.0,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,0.0,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,0.0,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,0.0,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,0.1,T_t2_K,217.1,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,0.1,T_t2_C,-56.1,degC,
+mach_sweep,0.1,T_t3_K,356.2,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,0.1,T_t3_C,83.0,degC,
+mach_sweep,0.1,al7075_t6_exit_ok,1,0/1,출구 T_t3 <= 180 degC
+mach_sweep,0.1,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,0.1,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,0.1,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,0.1,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,0.1,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,0.2,T_t2_K,218.4,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,0.2,T_t2_C,-54.8,degC,
+mach_sweep,0.2,T_t3_K,358.3,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,0.2,T_t3_C,85.1,degC,
+mach_sweep,0.2,al7075_t6_exit_ok,1,0/1,출구 T_t3 <= 180 degC
+mach_sweep,0.2,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,0.2,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,0.2,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,0.2,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,0.2,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,0.3,T_t2_K,220.5,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,0.3,T_t2_C,-52.6,degC,
+mach_sweep,0.3,T_t3_K,361.8,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,0.3,T_t3_C,88.7,degC,
+mach_sweep,0.3,al7075_t6_exit_ok,1,0/1,출구 T_t3 <= 180 degC
+mach_sweep,0.3,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,0.3,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,0.3,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,0.3,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,0.3,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,0.4,T_t2_K,223.6,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,0.4,T_t2_C,-49.6,degC,
+mach_sweep,0.4,T_t3_K,366.8,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,0.4,T_t3_C,93.7,degC,
+mach_sweep,0.4,al7075_t6_exit_ok,1,0/1,출구 T_t3 <= 180 degC
+mach_sweep,0.4,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,0.4,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,0.4,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,0.4,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,0.4,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,0.5,T_t2_K,227.5,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,0.5,T_t2_C,-45.7,degC,
+mach_sweep,0.5,T_t3_K,373.2,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,0.5,T_t3_C,100.1,degC,
+mach_sweep,0.5,al7075_t6_exit_ok,1,0/1,출구 T_t3 <= 180 degC
+mach_sweep,0.5,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,0.5,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,0.5,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,0.5,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,0.5,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,0.6,T_t2_K,232.2,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,0.6,T_t2_C,-40.9,degC,
+mach_sweep,0.6,T_t3_K,381.0,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,0.6,T_t3_C,107.9,degC,
+mach_sweep,0.6,al7075_t6_exit_ok,1,0/1,출구 T_t3 <= 180 degC
+mach_sweep,0.6,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,0.6,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,0.6,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,0.6,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,0.6,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,0.7,T_t2_K,237.9,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,0.7,T_t2_C,-35.3,degC,
+mach_sweep,0.7,T_t3_K,390.3,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,0.7,T_t3_C,117.1,degC,
+mach_sweep,0.7,al7075_t6_exit_ok,1,0/1,출구 T_t3 <= 180 degC
+mach_sweep,0.7,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,0.7,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,0.7,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,0.7,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,0.7,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,0.8,T_t2_K,244.4,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,0.8,T_t2_C,-28.8,degC,
+mach_sweep,0.8,T_t3_K,400.9,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,0.8,T_t3_C,127.8,degC,
+mach_sweep,0.8,al7075_t6_exit_ok,1,0/1,출구 T_t3 <= 180 degC
+mach_sweep,0.8,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,0.8,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,0.8,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,0.8,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,0.8,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,0.9,T_t2_K,251.7,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,0.9,T_t2_C,-21.4,degC,
+mach_sweep,0.9,T_t3_K,413.0,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,0.9,T_t3_C,139.9,degC,
+mach_sweep,0.9,al7075_t6_exit_ok,1,0/1,출구 T_t3 <= 180 degC
+mach_sweep,0.9,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,0.9,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,0.9,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,0.9,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,0.9,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,1.0,T_t2_K,260.0,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,1.0,T_t2_C,-13.2,degC,
+mach_sweep,1.0,T_t3_K,426.5,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,1.0,T_t3_C,153.4,degC,
+mach_sweep,1.0,al7075_t6_exit_ok,1,0/1,출구 T_t3 <= 180 degC
+mach_sweep,1.0,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,1.0,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,1.0,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,1.0,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,1.0,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,1.1,T_t2_K,269.1,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,1.1,T_t2_C,-4.1,degC,
+mach_sweep,1.1,T_t3_K,441.5,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,1.1,T_t3_C,168.3,degC,
+mach_sweep,1.1,al7075_t6_exit_ok,1,0/1,출구 T_t3 <= 180 degC
+mach_sweep,1.1,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,1.1,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,1.1,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,1.1,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,1.1,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,1.2,T_t2_K,279.0,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,1.2,T_t2_C,5.9,degC,
+mach_sweep,1.2,T_t3_K,457.8,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,1.2,T_t3_C,184.7,degC,
+mach_sweep,1.2,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,1.2,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,1.2,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,1.2,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,1.2,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,1.2,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,1.3,T_t2_K,289.9,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,1.3,T_t2_C,16.7,degC,
+mach_sweep,1.3,T_t3_K,475.6,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,1.3,T_t3_C,202.4,degC,
+mach_sweep,1.3,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,1.3,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,1.3,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,1.3,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,1.3,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,1.3,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,1.4,T_t2_K,301.6,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,1.4,T_t2_C,28.4,degC,
+mach_sweep,1.4,T_t3_K,494.8,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,1.4,T_t3_C,221.6,degC,
+mach_sweep,1.4,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,1.4,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,1.4,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,1.4,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,1.4,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,1.4,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,1.5,T_t2_K,314.1,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,1.5,T_t2_C,41.0,degC,
+mach_sweep,1.5,T_t3_K,515.4,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,1.5,T_t3_C,242.3,degC,
+mach_sweep,1.5,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,1.5,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,1.5,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,1.5,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,1.5,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,1.5,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,1.6,T_t2_K,327.6,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,1.6,T_t2_C,54.4,degC,
+mach_sweep,1.6,T_t3_K,537.4,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,1.6,T_t3_C,264.3,degC,
+mach_sweep,1.6,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,1.6,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,1.6,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,1.6,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,1.6,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,1.6,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,1.7,T_t2_K,341.9,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,1.7,T_t2_C,68.7,degC,
+mach_sweep,1.7,T_t3_K,560.9,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,1.7,T_t3_C,287.8,degC,
+mach_sweep,1.7,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,1.7,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,1.7,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,1.7,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,1.7,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,1.7,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,1.8,T_t2_K,357.0,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,1.8,T_t2_C,83.9,degC,
+mach_sweep,1.8,T_t3_K,585.8,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,1.8,T_t3_C,312.6,degC,
+mach_sweep,1.8,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,1.8,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,1.8,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,1.8,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,1.8,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,1.8,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,1.9,T_t2_K,373.1,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,1.9,T_t2_C,99.9,degC,
+mach_sweep,1.9,T_t3_K,612.1,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,1.9,T_t3_C,338.9,degC,
+mach_sweep,1.9,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,1.9,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,1.9,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,1.9,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,1.9,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,1.9,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,2.0,T_t2_K,390.0,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,2.0,T_t2_C,116.8,degC,
+mach_sweep,2.0,T_t3_K,639.8,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,2.0,T_t3_C,366.7,degC,
+mach_sweep,2.0,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,2.0,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,2.0,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,2.0,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,2.0,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,2.0,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,2.1,T_t2_K,407.7,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,2.1,T_t2_C,134.6,degC,
+mach_sweep,2.1,T_t3_K,669.0,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,2.1,T_t3_C,395.8,degC,
+mach_sweep,2.1,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,2.1,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,2.1,ti6al4v_exit_ok,1,0/1,출구 T_t3 <= 400 degC
+mach_sweep,2.1,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,2.1,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,2.1,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,2.2,T_t2_K,426.4,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,2.2,T_t2_C,153.2,degC,
+mach_sweep,2.2,T_t3_K,699.5,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,2.2,T_t3_C,426.4,degC,
+mach_sweep,2.2,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,2.2,al7075_t6_short_ok,1,0/1,입구 T_t2 <= 435 K
+mach_sweep,2.2,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,2.2,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,2.2,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,2.2,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,2.3,T_t2_K,445.9,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,2.3,T_t2_C,172.7,degC,
+mach_sweep,2.3,T_t3_K,731.5,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,2.3,T_t3_C,458.4,degC,
+mach_sweep,2.3,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,2.3,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,2.3,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,2.3,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,2.3,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,2.3,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,2.4,T_t2_K,466.2,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,2.4,T_t2_C,193.1,degC,
+mach_sweep,2.4,T_t3_K,764.9,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,2.4,T_t3_C,491.8,degC,
+mach_sweep,2.4,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,2.4,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,2.4,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,2.4,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,2.4,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,2.4,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,2.5,T_t2_K,487.5,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,2.5,T_t2_C,214.3,degC,
+mach_sweep,2.5,T_t3_K,799.8,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,2.5,T_t3_C,526.6,degC,
+mach_sweep,2.5,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,2.5,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,2.5,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,2.5,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,2.5,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,2.5,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,2.6,T_t2_K,509.6,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,2.6,T_t2_C,236.4,degC,
+mach_sweep,2.6,T_t3_K,836.0,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,2.6,T_t3_C,562.9,degC,
+mach_sweep,2.6,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,2.6,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,2.6,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,2.6,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,2.6,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,2.6,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,2.7,T_t2_K,532.5,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,2.7,T_t2_C,259.4,degC,
+mach_sweep,2.7,T_t3_K,873.7,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,2.7,T_t3_C,600.5,degC,
+mach_sweep,2.7,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,2.7,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,2.7,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,2.7,ti6al4v_short_ok,1,0/1,입구 T_t2 <= 540 K
+mach_sweep,2.7,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,2.7,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,2.8,T_t2_K,556.4,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,2.8,T_t2_C,283.2,degC,
+mach_sweep,2.8,T_t3_K,912.8,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,2.8,T_t3_C,639.6,degC,
+mach_sweep,2.8,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,2.8,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,2.8,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,2.8,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,2.8,inconel718_exit_ok,1,0/1,출구 T_t3 <= 650 degC
+mach_sweep,2.8,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,2.9,T_t2_K,581.1,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,2.9,T_t2_C,307.9,degC,
+mach_sweep,2.9,T_t3_K,953.3,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,2.9,T_t3_C,680.2,degC,
+mach_sweep,2.9,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,2.9,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,2.9,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,2.9,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,2.9,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,2.9,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,3.0,T_t2_K,606.6,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,3.0,T_t2_C,333.5,degC,
+mach_sweep,3.0,T_t3_K,995.3,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,3.0,T_t3_C,722.1,degC,
+mach_sweep,3.0,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,3.0,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,3.0,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,3.0,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,3.0,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,3.0,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,3.1,T_t2_K,633.1,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,3.1,T_t2_C,359.9,degC,
+mach_sweep,3.1,T_t3_K,1038.6,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,3.1,T_t3_C,765.5,degC,
+mach_sweep,3.1,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,3.1,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,3.1,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,3.1,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,3.1,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,3.1,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,3.2,T_t2_K,660.3,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,3.2,T_t2_C,387.2,degC,
+mach_sweep,3.2,T_t3_K,1083.4,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,3.2,T_t3_C,810.3,degC,
+mach_sweep,3.2,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,3.2,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,3.2,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,3.2,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,3.2,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,3.2,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,3.3,T_t2_K,688.5,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,3.3,T_t2_C,415.4,degC,
+mach_sweep,3.3,T_t3_K,1129.6,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,3.3,T_t3_C,856.5,degC,
+mach_sweep,3.3,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,3.3,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,3.3,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,3.3,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,3.3,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,3.3,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,3.4,T_t2_K,717.5,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,3.4,T_t2_C,444.4,degC,
+mach_sweep,3.4,T_t3_K,1177.3,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,3.4,T_t3_C,904.1,degC,
+mach_sweep,3.4,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,3.4,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,3.4,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,3.4,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,3.4,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,3.4,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,3.5,T_t2_K,747.4,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,3.5,T_t2_C,474.3,degC,
+mach_sweep,3.5,T_t3_K,1226.3,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,3.5,T_t3_C,953.2,degC,
+mach_sweep,3.5,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,3.5,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,3.5,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,3.5,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,3.5,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,3.5,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,3.6,T_t2_K,778.2,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,3.6,T_t2_C,505.1,degC,
+mach_sweep,3.6,T_t3_K,1276.8,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,3.6,T_t3_C,1003.6,degC,
+mach_sweep,3.6,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,3.6,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,3.6,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,3.6,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,3.6,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,3.6,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,3.7,T_t2_K,809.8,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,3.7,T_t2_C,536.7,degC,
+mach_sweep,3.7,T_t3_K,1328.7,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,3.7,T_t3_C,1055.5,degC,
+mach_sweep,3.7,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,3.7,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,3.7,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,3.7,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,3.7,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,3.7,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,3.8,T_t2_K,842.3,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,3.8,T_t2_C,569.2,degC,
+mach_sweep,3.8,T_t3_K,1382.0,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,3.8,T_t3_C,1108.8,degC,
+mach_sweep,3.8,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,3.8,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,3.8,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,3.8,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,3.8,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,3.8,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,3.9,T_t2_K,875.7,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,3.9,T_t2_C,602.5,degC,
+mach_sweep,3.9,T_t3_K,1436.7,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,3.9,T_t3_C,1163.6,degC,
+mach_sweep,3.9,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,3.9,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,3.9,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,3.9,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,3.9,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,3.9,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,4.0,T_t2_K,909.9,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,4.0,T_t2_C,636.8,degC,
+mach_sweep,4.0,T_t3_K,1492.9,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,4.0,T_t3_C,1219.7,degC,
+mach_sweep,4.0,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,4.0,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,4.0,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,4.0,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,4.0,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,4.0,inconel718_short_ok,1,0/1,입구 T_t2 <= 923 K
+mach_sweep,4.1,T_t2_K,945.0,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,4.1,T_t2_C,671.9,degC,
+mach_sweep,4.1,T_t3_K,1550.5,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,4.1,T_t3_C,1277.3,degC,
+mach_sweep,4.1,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,4.1,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,4.1,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,4.1,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,4.1,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,4.1,inconel718_short_ok,0,0/1,입구 T_t2 <= 923 K
+mach_sweep,4.2,T_t2_K,981.0,K,"T_s (1 + 0.2 M^2), 15 km"
+mach_sweep,4.2,T_t2_C,707.8,degC,
+mach_sweep,4.2,T_t3_K,1609.5,K,"1.641 x T_t2 (PR 4.0, eta 0.80)"
+mach_sweep,4.2,T_t3_C,1336.3,degC,
+mach_sweep,4.2,al7075_t6_exit_ok,0,0/1,출구 T_t3 <= 180 degC
+mach_sweep,4.2,al7075_t6_short_ok,0,0/1,입구 T_t2 <= 435 K
+mach_sweep,4.2,ti6al4v_exit_ok,0,0/1,출구 T_t3 <= 400 degC
+mach_sweep,4.2,ti6al4v_short_ok,0,0/1,입구 T_t2 <= 540 K
+mach_sweep,4.2,inconel718_exit_ok,0,0/1,출구 T_t3 <= 650 degC
+mach_sweep,4.2,inconel718_short_ok,0,0/1,입구 T_t2 <= 923 K
+key_marks,al7075_t6,M_at_exit_limit,1.17,-,출구 180 degC
+key_marks,al7075_t6,T_t2_at_exit_limit_C,3.0,degC,
+key_marks,al7075_t6,M_at_short_limit,2.24,-,입구 435 K
+key_marks,al7075_t6,T_t3_at_short_limit_C,441.0,degC,압축열 포함 출구 온도
+key_marks,ti6al4v,M_at_exit_limit,2.11,-,출구 400 degC
+key_marks,ti6al4v,T_t2_at_exit_limit_C,137.0,degC,
+key_marks,ti6al4v,M_at_short_limit,2.73,-,입구 540 K
+key_marks,ti6al4v,T_t3_at_short_limit_C,613.0,degC,압축열 포함 출구 온도
+key_marks,inconel718,M_at_exit_limit,2.83,-,출구 650 degC
+key_marks,inconel718,T_t2_at_exit_limit_C,290.0,degC,
+key_marks,inconel718,M_at_short_limit,4.04,-,입구 923 K
+key_marks,inconel718,T_t3_at_short_limit_C,1241.0,degC,압축열 포함 출구 온도

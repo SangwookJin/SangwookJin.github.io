@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>★ 챌린지 7장(초안). RC 터빈 고온화 — 인코넬 vs 티타늄 vs 알루미늄 임펠러와 압축열 함정 — 바람과 불의 공학</title>
+<meta name="description" content="★ 챌린지 7장(초안) — RC 터빈 고온화: Al 7075-T6 vs Ti-6Al-4V vs Inconel 718 원심 임펠러 1차 계산(Ø80·Ø20 mm·100,000 rpm·U_tip 418.9 m/s·15 km 216.65 K·PR 4.0·η 0.80 → T_t3/T_t2 1.641). 허브 응력 258/406/751 MPa, SF 상온 1.95/2.17/1.38·고온 1.01/1.43/1.17(Ti 1등). 출구 한계 180/400/650°C → M 1.17/2.11/2.83, 입구 단기 435/540/923 K → M 2.24/2.73/4.04(출구 1,241°C 함정). 관성 2.91×·5축 CNC·G1.0 0.095 µm·주변부 200~300°C, 3단계 전략(순정 Al + 미니 J58 → Ti + 윤활·전방 냉각), 손계산 2문항, 스크립트·CSV.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-ch07.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="★ 챌린지 7장(초안). RC 터빈 고온화 — 인코넬 vs 티타늄 vs 알루미늄 임펠러와 압축열 함정">
+<meta property="og:description" content="인코넬로 바꾸면 운용 온도가 오르나? Al 7075-T6·Ti-6Al-4V·Inconel 718 허브 응력 258/406/751 MPa, SF 1.95/2.17/1.38·1.01/1.43/1.17(Ti 1등·인코넬 꼴찌), 압축열 1.641배로 출구 한계 180/400/650°C → M 1.17/2.11/2.83, M 4.04면 출구 1,241°C. 관성 2.91×·G1.0 0.095 µm·주변부 200~300°C. 1단계 순정 Al + 미니 J58 → 2단계 Ti-6Al-4V + 윤활·전방 냉각. 초안.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-ch07.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch07-fig1-rc-parts-map.png">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "★ 챌린지 7장(초안). RC 터빈 고온화 — 인코넬 vs 티타늄 vs 알루미늄 임펠러와 압축열 함정",
+  "description": "인코넬로 바꾸면 운용 온도가 오르나? Al 7075-T6·Ti-6Al-4V·Inconel 718 허브 응력 258/406/751 MPa, SF 1.95/2.17/1.38·1.01/1.43/1.17(Ti 1등·인코넬 꼴찌), 압축열 1.641배로 출구 한계 180/400/650°C → M 1.17/2.11/2.83, M 4.04면 출구 1,241°C. 관성 2.91×·G1.0 0.095 µm·주변부 200~300°C. 1단계 순정 Al + 미니 J58 → 2단계 Ti-6Al-4V + 윤활·전방 냉각. 초안.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "url": "https://sangwookjin.github.io/p21-ch07.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch07.html",
+  "image": "https://sangwookjin.github.io/assets/img/p21-ch07-fig1-rc-parts-map.png",
+  "articleSection": "★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">★ 챌린지 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-star">★ 특별 심화 · 다중복합 사이클 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">★ 챌린지 · 다중복합 사이클 챌린지 (초안)</a>
+        </nav>
+        <p class="eyebrow">★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험 · 7장 (초안)</p>
+        <span class="chip">★ 챌린지 · 7장 · 초안</span>
+        <h1>RC 터빈 고온화 — 인코넬 vs 티타늄 vs 알루미늄 임펠러와 <span style="white-space:nowrap">압축열 함정</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 25.</span>
+          <span>약 30분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead"><strong>초안(Draft)이다.</strong> ★ 챌린지 <strong>7장</strong>은 “RC(원격 조종, Radio Control) 터빈에서 운용 온도를 높이려고 부품을 <strong>인코넬(Inconel)</strong>로 바꾼다면?”이라는 질문 하나를 <strong>3소재(Al 7075-T6 · Ti-6Al-4V · Inconel 718) 정면 비교</strong>로 답한다. <strong>Ø80 mm · Ø20 mm · 100,000 rpm</strong> 원심 임펠러의 허브 응력은 <strong>258 · 406 · 751 MPa</strong>, 안전율(SF)은 <strong>Ti가 1등(상온 2.17 · 고온 1.43)</strong>이고 <strong>인코넬 718은 꼴찌(1.38 · 1.17)</strong>다. 게다가 압축열이 출구를 입구의 <strong>1.641배</strong>로 올리는 탓에, 입구 <strong>923 K(마하 4.04)</strong>를 버텨도 출구는 <strong>1,241 °C</strong> — 케이스·베어링·윤활이 먼저 전멸한다. 그래서 <strong>인코넬 임펠러는 비추천</strong>, 답은 <strong>1단계 순정 Al + 외부 바이패스(미니 J58) → 2단계 Ti-6Al-4V + 고온 윤활·전방 냉각</strong>이다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 질문 하나 — “부품을 인코넬로 바꾸면 운용 온도가 오르나?”</h2>
+        <p>질문은 짧았지만 답은 <strong>“어느 부품이냐”</strong>에서 갈렸다. 정지 부품은 이미 고온합금이고, 터빈 휠도 이미 인코넬이다. 남는 승부처는 <strong>압축기 임펠러</strong> 하나다.</p>
+        <p>그래서 7장은 임펠러를 <strong>Al 7075-T6 → Ti-6Al-4V → Inconel 718</strong>로 갈아 끼우며 <strong>허브 원심 응력 · 안전율 · 마하 한계</strong>를 같은 조건에서 계산한다.</p>
+        <p>답을 먼저 적으면 이렇다. ① <strong>원심 안전율 1등은 인코넬이 아니라 Ti-6Al-4V</strong>(상온 2.17 · 고온 1.43). ② <strong>인코넬 718은 밀도 2.91배</strong> 때문에 허브 응력 751 MPa, 안전율 <strong>꼴찌(1.38 · 1.17)</strong>다. ③ <strong>압축열</strong>이 출구 온도를 <strong>1.641배</strong>로 올려, 현실 상한은 <strong>Al M 1.17 · Ti M 2.11 · 인코넬 M 2.83</strong>이다. ④ <strong>압축열 함정</strong>: 입구 923 K(M 4.04)면 출구가 1,241 °C로 케이스·베어링·윤활이 먼저 죽는다. ⑤ 숨은 병목은 <strong>관성 2.91× · 5축 가공·G1.0 밸런싱 · 전방 주변부 200~300 °C</strong>다. ⑥ 그래서 순서는 <strong>주변부 → 임펠러 → 냉각 터빈</strong>이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 일곱 질문 → 7장의 답 (한 줄 요약과 핵심 숫자)</caption>
+            <thead><tr><th>질문</th><th>7장의 답</th><th>핵심 숫자</th><th>절 · 그림</th></tr></thead>
+            <tbody>
+              <tr><th>인코넬로 바꾸면 온도가 오르나?</th><td>부품마다 다르다 — 압축기 임펠러만이 승부처. 정지 부품·터빈 휠은 이미 고온합금</td><td>정지·터빈 이미 인코넬 → 실익 작음</td><td>2 · 7-1</td></tr>
+              <tr><th>임펠러 어디가 약한가?</th><td>가운데 구멍 가장자리(허브)의 후프 응력 — ‘밀도 × 회전수² × 반지름²’에 비례</td><td>258 / 406 / 751 MPa (Al / Ti / In)</td><td>3~4 · 7-2a</td></tr>
+              <tr><th>어느 소재가 제일 튼튼한가?</th><td>Ti-6Al-4V — 상온·고온 안전율 모두 1등. 인코넬 718은 밀도 탓에 꼴찌</td><td>SF 2.17 / 1.43 vs 1.38 / 1.17</td><td>4 · 7-2a</td></tr>
+              <tr><th>인코넬 임펠러면 마하 4까지?</th><td>아니다 — 압축열이 출구를 1,241 °C로 만든다</td><td>T<sub>t3</sub>/T<sub>t2</sub> 1.641 · M 4.04 → 1,241 °C</td><td>5 · 7-2b</td></tr>
+              <tr><th>현실 상한은?</th><td>출구 온도(T<sub>t3</sub>) 기준 — Al M 1.17 · Ti M 2.11 · 인코넬 M 2.83</td><td>180 / 400 / 650 °C</td><td>5 · 7-2b</td></tr>
+              <tr><th>숨은 병목은?</th><td>관성 2.91× · 5축 CNC·G1.0 밸런싱 · 전방 주변부 200~300 °C</td><td>21.59 kJ · 0.095 µm · 오일 코킹</td><td>6</td></tr>
+              <tr><th>그래서 뭘 하나?</th><td>1단계 순정 Al + 외부 바이패스(미니 J58) → 2단계 Ti-6Al-4V + 윤활·전방 냉각. 인코넬 임펠러는 비추천</td><td>관성 1.00× → 1.58× (인코넬 2.91×)</td><td>7 · 7-3</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 1-1. 일곱 질문은 모두 <strong>“회전체는 가벼워야 하고, 압축열은 출구에서 터진다”</strong>는 한 문장으로 모인다. 숫자는 7장 1차 계산(<code>impeller_material_trade.py</code>)의 값(초안).</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>5·6장과 이어지는 약속 세 가지 — 같은 RC 터보 · 같은 온도 한계 · 같은 M 0 → 4.5</strong>
+          ① <strong>같은 RC 터보</strong> — 5장 미니 J58의 “RC 터보 무개조 + 전방 외부 바이패스”를 그대로 받는다. 7장은 그 RC 터보의 <strong>임펠러 한 개</strong>만 따로 떼어 본다.<br>
+          ② <strong>같은 온도 한계</strong> — 5장의 <strong>T<sub>t2</sub> 435 K 교차 M 2.24</strong>(연속) · <strong>540 K 교차 M 2.73</strong>(일시)을 그대로 쓰고, 소재별로 출구 온도 한계를 더한다.<br>
+          ③ <strong>같은 M 0 → 4.5</strong> — 6장 RDE 로드맵이 “25 s 비행형”을 남겼듯, 7장은 “그 속도를 내는 엔진의 앞단”을 다룬다.
+        </div>
+
+        <h2 id="sec2">2. 부품 지도 — 정지 부품 · 터빈 휠 · 그리고 압축기 임펠러</h2>
+        <p>RC 터보제트(원격 조종 소형 터보제트 엔진)는 대부분 <strong>1단 원심 압축기</strong> 하나로 공기를 누른다. 앞에는 <strong>스타터·ECU(엔진 제어 장치, Engine Control Unit)·센서·오링</strong>, 가운데에는 <strong>베어링과 오일 윤활</strong>, 뒤에는 <strong>연소실 → NGV(노즐 안내익, Nozzle Guide Vane) → 터빈 휠 → 배기 콘</strong>이 줄지어 선다.</p>
+        <p>“인코넬로 바꾼다”는 말의 효과는 부품마다 완전히 다르다. 그림 7-1이 그 지도를 한 장에 담는다 — <strong>초록(임펠러)은 바꿀 값이 있고</strong>, <strong>노랑(연소실·NGV·배기 콘)과 주황(터빈 휠)은 이미 고온합금</strong>이며, <strong>빨강(전방 주변부·베어링)은 임펠러보다 먼저 한계</strong>다.</p>
+        <p>정지 부품은 원심력도 밸런스도 상관없다. 이미 고온 스테인리스·인코넬을 쓰는 모델이 많아 바꿔도 <strong>무게·가공비가 조금 늘 뿐</strong>이다. 터빈 휠은 250 N급에서도 <strong>인코넬 713LC 같은 니켈계 초합금 정밀 주조품</strong>이 흔하다.</p>
+        <p>그래서 진짜 질문은 하나로 좁혀진다. <strong>“알루미늄 압축기 임펠러를 더 뜨거운 소재로 바꾸면 얼마나 더 버티나?”</strong> — 3절부터 이걸 계산한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch07-fig1-rc-parts-map.png" width="1600" height="1700" loading="lazy" decoding="async" alt="RC 터보제트 단면 지도. A는 중심선 위아래로 대칭인 1단 원심 RC 터보 단면으로 왼쪽 흡입구에서 공기가 들어와 초록색 압축기 임펠러, 주황 화염의 연소실, 회색 노즐 안내익, 주황 터빈 휠, 배기 콘을 지나 오른쪽으로 배기된다. 앞쪽 중심체는 보라색 스타터·전방 베어링이고 위쪽에 ECU·센서 상자가 있으며, 축 위 앞뒤에 파란 베어링이 두 개 있다. 부품마다 1에서 6까지 번호 배지와 라벨이 있고, 왼쪽 위에 압축열 T_t3 = 1.641 × T_t2 라벨이 있다. B는 부품별 소재 교체 효과를 네 개 카드(초록 압축기 임펠러, 노랑 연소실·NGV·배기 콘, 주황 터빈 휠, 빨강 전방 주변부)로 나눈 표이고, C는 0에서 1300도까지 한계 온도 사다리로 Al 7075-T6 180도, 오일·오링·전자부 200~300도, Ti-6Al-4V 400도, Inconel 718 650도, 터빈 휠 900~1000도를 표시한다.">
+          <figcaption>그림 7-1. <strong>RC 터보제트 단면 지도 — 부품별 소재 교체 효과와 다음 병목 온도</strong> — (A) 흡입(왼) → ② 압축기 임펠러 → ③ 연소실 → ④ NGV·터빈 휠 → ⑥ 배기 콘 → 배기(오른). ① 전방 스타터·ECU·오링과 ⑤ 베어링·윤활은 <strong>200~300 °C에서 먼저 한계</strong>. (B) 초록은 교체 가치가 큰 임펠러, 노랑·주황은 이미 고온합금, 빨강은 먼저 죽는 주변부. (C) 임펠러 출구 연속 한계 — Al 180 °C · Ti 400 °C · Inconel 718 650 °C. 수치는 1차 계산(초안), 모식도.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. 부품별 — 지금 소재 · 인코넬 교체 효과 · 다음 병목</caption>
+            <thead><tr><th>부품</th><th>회전 / 정지</th><th>지금 소재(250 N급 RC 터보)</th><th>인코넬 교체 효과</th><th>다음 병목</th></tr></thead>
+            <tbody>
+              <tr><th>① 전방 스타터·ECU·오링</th><td>정지 · 부속</td><td>알루미늄 하우징 · 전자부 · 엘라스토머</td><td>원심력과 무관 — <strong>열 차단·냉각이 먼저</strong></td><td><strong>200~300 °C</strong></td></tr>
+              <tr><th>⑤ 베어링 · 윤활</th><td>회전</td><td>세라믹 볼 베어링 + 오일 혼합 윤활</td><td>소재보다 <strong>윤활·냉각</strong>이 문제</td><td><strong>200~300 °C</strong> (코킹)</td></tr>
+              <tr><th>② 압축기 임펠러</th><td>회전</td><td><strong>Al 7075-T6</strong></td><td><strong>큼</strong> — Ti로 SF 1.01 → 1.43, M 1.17 → 2.11</td><td>출구 T<sub>t3</sub> 180 → 400 °C</td></tr>
+              <tr><th>③ 연소실</th><td>정지</td><td>고온 스테인리스 · 인코넬</td><td>이미 고온합금 — 실익 작음</td><td>화염 · 냉각 설계</td></tr>
+              <tr><th>④ NGV</th><td>정지</td><td>니켈계 합금</td><td>이미 고온합금</td><td>산화 · 열피로</td></tr>
+              <tr><th>④ 터빈 휠</th><td>회전</td><td><strong>인코넬 713LC</strong> 정밀 주조</td><td>이미 인코넬 — 이득 거의 없음</td><td>냉각 유로 · SX(단결정) 부재</td></tr>
+              <tr><th>⑥ 배기 콘</th><td>정지</td><td>고온합금</td><td>이미 고온합금</td><td>열팽창 · 강도</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-1. 기종·시리즈마다 쓰는 소재는 다르다 — 위 표는 250 N급 1단 원심 RC 터보의 <strong>흔한 구성</strong>이고, 정확한 소재는 모델별 부품표로 확인해야 한다. 압축기 임펠러(②)만이 교체 가치가 뚜렷하다.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 기준 계산점 — Ø80 mm · Ø20 mm · 100,000 rpm</h2>
+        <p>계산은 대표 250 N급 RC 터보의 원심 임펠러 하나를 잡아둔다. <strong>외경 Ø80 mm, 보어(가운데 구멍) Ø20 mm, 100,000 rpm</strong> — 5장의 RC 터보와 같은 규모다.</p>
+        <p>각속도는 <strong>10,472 rad/s</strong>, 날끝 원주속도는 <strong>418.9 m/s</strong>다. 온도 계산은 <strong>성층권 15 km</strong>(ISA, T<sub>s</sub> = 216.65 K)를 기준으로 두고, 압축비 <strong>PR(압력비, Pressure Ratio) 4.0</strong>, 등엔트로피 효율 <strong>η<sub>c</sub> 0.80</strong>을 쓴다.</p>
+        <p>이 조건에서 압축기 출구 전온도는 입구의 <strong>1.641배</strong>(T<sub>t3</sub> / T<sub>t2</sub> 1.641)가 된다 — 이 한 숫자가 5절의 압축열 함정을 만든다.</p>
+
+        <section class="formula-card" id="eq-7-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 7-1</span><h3 class="formula-card__title">원심 응력 — 회전 원판의 후프 응력과 테이퍼 허브 보정</h3></div>
+          <p class="formula-card__where">D<sub>tip</sub> 80 mm · D<sub>hub</sub> 20 mm · 100,000 rpm · ν 0.33 · 테이퍼 보정 0.62×</p>
+          <p class="formula-card__why">회전하는 원판은 바깥으로 밀리는 원심력 때문에 가운데 구멍 가장자리(허브)에서 후프 응력이 가장 크다. 응력은 ‘밀도 × 각속도의 제곱 × 반지름의 제곱’에 비례한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">각속도</span><span class="eq-body"><i>ω</i> = 2π · rpm / 60 = 2π × 100,000 / 60 = <strong>10,472 rad/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">날끝 속도</span><span class="eq-body"><i>U</i><sub>tip</sub> = <i>ω R</i><sub>tip</sub> = 10,472 × 0.040 = <strong>418.9 m/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">평판 원판 후프 응력</span><span class="eq-body">σ<sub>flat</sub> = ρ <i>ω</i>² · (3+ν)/4 · [ <i>R</i><sub>tip</sub>² + ((1−ν)/(3+ν)) <i>R</i><sub>hub</sub>² ]</span></div>
+            <div class="eq-line"><span class="eq-label">괄호 계산</span><span class="eq-body">[ 0.040² + 0.2012 × 0.010² ] = 1.620×10⁻³ m² · (3+ν)/4 = 0.8325</span></div>
+            <div class="eq-line"><span class="eq-label">σ<sub>flat</sub> (Al)</span><span class="eq-body">2,810 × 10,472² × 0.8325 × 1.620×10⁻³ = <strong>415.6 MPa</strong></span></div>
+            <div class="eq-line"><span class="eq-label">허브 응력</span><span class="eq-body">σ<sub>hub</sub> = 0.62 × σ<sub>flat</sub> = 0.62 × 415.6 = <strong>257.7 MPa</strong></span></div>
+            <div class="eq-line"><span class="eq-label">Ti · Inconel</span><span class="eq-body">655.2 → <strong>406.2 MPa</strong> · 1,211.4 → <strong>751.0 MPa</strong> (밀도 비례)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">σ<sub>hub</sub> · σ<sub>flat</sub></td><td><span class="sym-term">허브 원심 응력 · 평판 원판 최대 후프 응력</span> <span class="sym-origin">(hub centrifugal stress / flat-disk hoop stress)</span><br><span class="sym-desc">테이퍼·날개 보정 0.62× — Al 257.7 / Ti 406.2 / Inconel 751.0 MPa</span></td><td class="sym-unit-cell">MPa</td></tr>
+            <tr><td class="sym-cell">ρ</td><td><span class="sym-term">밀도</span> <span class="sym-origin">(density)</span><br><span class="sym-desc">Al 2,810 · Ti 4,430 · Inconel 8,190 kg/m³</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+            <tr><td class="sym-cell"><i>ω</i> · rpm</td><td><span class="sym-term">각속도 · 분당 회전수</span> <span class="sym-origin">(angular velocity / revolutions per minute)</span><br><span class="sym-desc">100,000 rpm → 10,472 rad/s · U<sub>tip</sub> 418.9 m/s</span></td><td class="sym-unit-cell">rad/s · rpm</td></tr>
+            <tr><td class="sym-cell"><i>R</i><sub>tip</sub> · <i>R</i><sub>hub</sub></td><td><span class="sym-term">날끝 반지름 · 보어 반지름</span> <span class="sym-origin">(tip radius / bore radius)</span><br><span class="sym-desc">40 mm · 10 mm (외경 Ø80 · 보어 Ø20 mm)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">ν</td><td><span class="sym-term">포아송비</span> <span class="sym-origin">(Poisson’s ratio)</span><br><span class="sym-desc">0.33 — 세 소재 공통 가정</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 0.62는 테이퍼 허브와 날개가 응력을 나눠 갖는 효과를 <strong>1차 대표값</strong>으로 잡은 보정이다. 실제 값은 형상마다 달라 유한요소해석(FEA)으로 확인한다(9절).</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 기준 설계점 — 대표 250 N급 RC 터보 원심 임펠러 1차 계산</caption>
+            <thead><tr><th>항목</th><th>값</th><th>근거 · 비고</th></tr></thead>
+            <tbody>
+              <tr><th>임펠러 외경 · 보어</th><td><strong>Ø80 mm · Ø20 mm</strong></td><td>날끝 반지름 40 mm · 보어 반지름 10 mm</td></tr>
+              <tr><th>회전수</th><td><strong>100,000 rpm</strong></td><td>ω 10,472 rad/s · U<sub>tip</sub> 418.9 m/s</td></tr>
+              <tr><th>대기 조건</th><td>성층권 15 km · T<sub>s</sub> 216.65 K</td><td>ISA 등온 성층권</td></tr>
+              <tr><th>압력비 · 효율</th><td>PR 4.0 · η<sub>c</sub> 0.80</td><td>T<sub>t3</sub> / T<sub>t2</sub> = 1.641</td></tr>
+              <tr><th>포아송비 · 보정</th><td>ν 0.33 · 테이퍼 허브 0.62×</td><td>3소재 공통 가정</td></tr>
+              <tr><th>질량 기준 두께</th><td>평균 12 mm (균일 원판으로 봄)</td><td>체적 56.55 cm³ — 질량·관성 추정용</td></tr>
+              <tr><th>대표 기종</th><td>250 N급 1단 원심 RC 터보</td><td>5장 RC 터보와 같은 규모 · 6장 440 N 로켓의 모체</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-1. 모든 수치는 <strong>1차 계산(초안)</strong>이다. <code>impeller_material_trade.csv</code>의 <code>design</code> 구역 그대로.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 원심 응력 — 3소재 정면 비교: 1등은 티타늄, 꼴찌는 인코넬</h2>
+        <p>같은 형상·같은 회전수에서 허브 응력은 <strong>밀도에만 정비례</strong>한다. 그래서 허브 응력은 Al <strong>258 MPa</strong>, Ti <strong>406 MPa</strong>(1.58×), 인코넬 <strong>751 MPa</strong>(2.91×)로 벌어진다.</p>
+        <p>여기에 소재의 <strong>항복강도</strong>를 견줘 <strong>안전율(SF, Safety Factor)</strong>을 만든다. Al은 상온 1.95지만 고온(260 MPa)에서는 <strong>1.01</strong> — 딱 한계다. Ti는 <strong>2.17 · 1.43</strong>으로 두 줄 모두 1등, 인코넬은 강도가 가장 세도(1,035 MPa) 응력이 더 커서 <strong>1.38 · 1.17</strong>로 꼴찌다.</p>
+        <p>회전수를 바꾸면 응력은 <strong>회전수의 제곱</strong>으로 변한다. 120,000 rpm에서는 인코넬이 상온 항복을 넘고(0.96), Ti는 1.50으로 버틴다. 그림 7-2(a)가 그 곡선과 한계선이다.</p>
+
+        <section class="formula-card" id="eq-7-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 7-2</span><h3 class="formula-card__title">안전율과 회전수 한계 — 응력은 회전수의 제곱, 한계는 안전율의 제곱근</h3></div>
+          <p class="formula-card__where">σ<sub>hub</sub> Al 257.7 · Ti 406.2 · Inconel 751.0 MPa · Sy 상온 503 / 880 / 1,035 · 고온 260 / 580 / 880 MPa</p>
+          <p class="formula-card__why">안전율은 ‘재료가 버티는 힘 ÷ 실제로 걸리는 응력’이다. 응력이 회전수의 제곱에 비례하므로, 항복까지 남은 회전수는 안전율의 제곱근만큼 더 올라간다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">안전율</span><span class="eq-body">SF<sub>RT</sub> = <i>S</i><sub>y,RT</sub> / σ<sub>hub</sub> · SF<sub>hot</sub> = <i>S</i><sub>y,hot</sub> / σ<sub>hub</sub></span></div>
+            <div class="eq-line"><span class="eq-label">Al 7075-T6</span><span class="eq-body">503 / 257.7 = <strong>1.95</strong> · 260 / 257.7 = <strong>1.01</strong></span></div>
+            <div class="eq-line"><span class="eq-label">Ti-6Al-4V</span><span class="eq-body">880 / 406.2 = <strong>2.17</strong> · 580 / 406.2 = <strong>1.43</strong> (1등)</span></div>
+            <div class="eq-line"><span class="eq-label">Inconel 718</span><span class="eq-body">1,035 / 751.0 = <strong>1.38</strong> · 880 / 751.0 = <strong>1.17</strong> (꼴찌)</span></div>
+            <div class="eq-line"><span class="eq-label">항복 회전수</span><span class="eq-body">rpm<sub>y</sub> = rpm · √(<i>S</i><sub>y</sub> / σ<sub>hub</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">Al 고온 (SF 1.0)</span><span class="eq-body">100,000 × √(260 / 257.7) = <strong>100,448 rpm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">Ti · Inconel (고온)</span><span class="eq-body">100,000 × √(580/406.2) = <strong>119,487 rpm</strong> · √(880/751) = <strong>108,245 rpm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">SF 1.5 상한 (고온)</span><span class="eq-body">rpm<sub>y</sub> / √1.5 → Al 82,016 · Ti 97,561 · Inconel 88,382 rpm</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">SF<sub>RT</sub> · SF<sub>hot</sub></td><td><span class="sym-term">상온 · 고온 안전율</span> <span class="sym-origin">(safety factor at room / high temperature)</span><br><span class="sym-desc">1.0이면 항복 — 설계는 1.5 이상을 목표로 본다</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>S</i><sub>y,RT</sub> · <i>S</i><sub>y,hot</sub></td><td><span class="sym-term">상온 · 고온 항복강도</span> <span class="sym-origin">(yield strength at room / high temperature)</span><br><span class="sym-desc">Al 503 / 260 · Ti 880 / 580 · Inconel 1,035 / 880 MPa</span></td><td class="sym-unit-cell">MPa</td></tr>
+            <tr><td class="sym-cell">rpm<sub>y</sub></td><td><span class="sym-term">항복 회전수</span> <span class="sym-origin">(yield speed)</span><br><span class="sym-desc">σ<sub>hub</sub> = <i>S</i><sub>y</sub>가 되는 회전수 — 응력 ∝ rpm²</span></td><td class="sym-unit-cell">rpm</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> ‘고온’의 기준점은 소재별로 다르다(Al 180 °C · Ti 400 °C · Inconel 650 °C — 5절의 출구 한계). 그 온도에서의 항복강도를 쓴 값이다. 크리프(고온에서 천천히 늘어나는 현상)는 이 1차 계산에 없다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 3소재 정면 비교 — Ø80 mm · Ø20 mm · 100,000 rpm · 15 km 기준 (1차 계산)</caption>
+            <thead><tr><th>항목</th><th>Al 7075-T6</th><th>Ti-6Al-4V</th><th>Inconel 718</th></tr></thead>
+            <tbody>
+              <tr><th>밀도 [kg/m³] (질량·관성 배율)</th><td>2,810 (1.00×)</td><td>4,430 (1.58×)</td><td>8,190 (2.91×)</td></tr>
+              <tr><th>상온 · 고온 항복 [MPa]</th><td>503 · 260</td><td>880 · 580</td><td>1,035 · 880</td></tr>
+              <tr><th>평판 후프 응력 [MPa]</th><td>415.6</td><td>655.2</td><td>1,211.4</td></tr>
+              <tr><th>허브 보정 응력 [MPa]</th><td><strong>258</strong></td><td><strong>406</strong></td><td><strong>751</strong></td></tr>
+              <tr><th>SF 상온</th><td>1.95</td><td><strong>2.17 (1등)</strong></td><td>1.38 (꼴찌)</td></tr>
+              <tr><th>SF 고온</th><td>1.01</td><td><strong>1.43 (1등)</strong></td><td>1.17</td></tr>
+              <tr><th>출구 한계 T<sub>t3</sub> → M 상한</th><td>180 °C → M 1.17</td><td>400 °C → <strong>M 2.11</strong></td><td>650 °C → M 2.83</td></tr>
+              <tr><th>입구 단기 한계 → M 상한</th><td>435 K → M 2.24</td><td>540 K → M 2.73</td><td>923 K → M 4.04</td></tr>
+              <tr><th>그 입구 한계에서 출구 T<sub>t3</sub></th><td>441 °C</td><td>613 °C</td><td><strong>1,241 °C ✗</strong></td></tr>
+              <tr><th>질량 · 회전 에너지</th><td>0.159 kg · 7.41 kJ</td><td>0.251 kg · 11.68 kJ</td><td>0.463 kg · 21.59 kJ</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. 두 반전이 한눈에 보인다 — <strong>안전율 1등은 인코넬이 아니라 Ti-6Al-4V</strong>이고, 인코넬의 ‘입구 M 4.04’는 출구 1,241 °C로 실현 불가다. ‘출구 한계 → M’은 5절에서 유도한다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-2. 회전수 스윕 — 허브 응력 [MPa] 과 SF(상온 / 고온)</caption>
+            <thead><tr><th>회전수</th><th>Al 7075-T6</th><th>Ti-6Al-4V</th><th>Inconel 718</th></tr></thead>
+            <tbody>
+              <tr><th>60,000 rpm</th><td>92.8 · 5.42 / 2.80</td><td>146.2 · 6.02 / 3.97</td><td>270.4 · 3.83 / 3.25</td></tr>
+              <tr><th>80,000 rpm</th><td>164.9 · 3.05 / 1.58</td><td>260.0 · 3.38 / 2.23</td><td>480.7 · 2.15 / 1.83</td></tr>
+              <tr><th>100,000 rpm</th><td><strong>257.7 · 1.95 / 1.01</strong></td><td><strong>406.2 · 2.17 / 1.43</strong></td><td><strong>751.0 · 1.38 / 1.17</strong></td></tr>
+              <tr><th>120,000 rpm</th><td>371.1 · 1.36 / 0.70</td><td>585.0 · 1.50 / 0.99</td><td>1,081.5 · 0.96 / 0.81</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-2. 응력은 회전수의 제곱에 비례한다(80,000 → 120,000 rpm이면 2.25배). 100,000 rpm에서 Al의 고온 안전율이 1.01 — <strong>지금의 100,000 rpm이 이미 알루미늄의 경계</strong>다. 그림 7-2(a)의 원자료.</figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 압축열 함정 — T<sub>t3</sub>가 1.641배, M 4.04면 출구 1,241 °C</h2>
+        <p>공기는 마하의 제곱으로 뜨거워지고(1 + 0.2 M²), 압축기는 그것을 <strong>다시 1.641배</strong>로 올린다. 입구 <strong>T<sub>t2</sub></strong>만 보고 마하 한계를 정하면 안 되는 이유다.</p>
+        <p>비행 마하로 보면 <strong>T<sub>t2</sub></strong>는 <strong>M 1.17에서 276 K</strong>, <strong>M 2.11에서 410 K</strong>, <strong>M 4.04에서 923 K</strong>가 된다. 여기에 1.641을 곱한 출구 <strong>T<sub>t3</sub></strong>는 각각 <strong>180 °C · 400 °C · 1,241 °C</strong>다.</p>
+        <p>그래서 <strong>현실 상한은 출구 온도</strong>가 정한다 — Al <strong>M 1.17</strong>, Ti <strong>M 2.11</strong>, 인코넬 <strong>M 2.83</strong>. 인코넬의 <strong>입구 단기 한계 923 K(M 4.04)</strong>는 “임펠러 자체”만 보면 나오는 숫자이고, 그때 출구는 <strong>1,241 °C</strong>로 케이스·베어링·윤활이 먼저 전멸한다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch07-fig2-stress-compare.png" width="1600" height="1120" loading="lazy" decoding="async" alt="2패널 차트. 왼쪽 (a)는 회전수 60에서 120 krpm에 대한 허브 원심 응력 곡선 세 개(Al 7075-T6 파랑, Ti-6Al-4V 초록, Inconel 718 주황)와 각 소재의 상온 항복 실선, 고온 항복 점선, 100,000 rpm 기준점의 응력과 안전율 상자가 있다. 오른쪽 (b)는 비행 마하수 0에서 4.2에 대한 입구 정체 온도 T_t2 파란 곡선과 출구 정체 온도 T_t3 빨간 곡선, 그 사이 압축열 1.641배 띠, Al 180도·Ti 400도·Inconel 650도 출구 한계선, M 1.17·2.11·2.83 교차점, M 2.24·2.73·4.04 입구 단기 한계 사각형과 M 4.04에서 출구 1241도 지점이 표시된다.">
+          <figcaption>그림 7-2. <strong>원심 임펠러 3소재 1차 계산 — (a) 회전수 → 허브 응력, (b) 마하 → 입구 T<sub>t2</sub> vs 출구 T<sub>t3</sub></strong> — (a) 실선은 상온 항복, 점선은 고온 항복 — 100,000 rpm 점에서 Al 258 MPa(1.95/1.01) · Ti 406 MPa(2.17/1.43) · Inconel 751 MPa(1.38/1.17). (b) 빨간 띠가 압축열(×1.641), 원은 출구 한계 교차(M 1.17·2.11·2.83), 사각형은 입구 단기 한계(M 2.24·2.73·4.04), M 4.04의 출구 <strong>1,241 °C</strong>. 수치는 <code>impeller_material_trade.py</code>.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-7-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 7-3</span><h3 class="formula-card__title">압축 온도비와 정체 온도 — 압축열 1.641배의 출처</h3></div>
+          <p class="formula-card__where">PR 4.0 · η<sub>c</sub> 0.80 · γ 1.4 · 15 km T<sub>s</sub> 216.65 K</p>
+          <p class="formula-card__why">압축기는 일을 넣어 압력을 올리는 기계라 그 일이 열로 남는다 — 등엔트로피여도 온도가 오르고, 효율이 나쁘면 더 오른다. 비행 마하는 입구 공기를 (1 + 0.2 M²)배로 데운다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">온도비</span><span class="eq-body"><i>T</i><sub>t3</sub> / <i>T</i><sub>t2</sub> = PR<sup>(γ−1)/(γ η<sub>c</sub>)</sup></span></div>
+            <div class="eq-line"><span class="eq-label">지수</span><span class="eq-body">(γ−1) / (γ η<sub>c</sub>) = 0.4 / (1.4 × 0.80) = 0.357</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body">4<sup>0.357</sup> = <strong>1.641</strong> — 출구는 입구의 1.641배</span></div>
+            <div class="eq-line"><span class="eq-label">입구 정체온도</span><span class="eq-body"><i>T</i><sub>t2</sub> = <i>T</i><sub>s</sub> (1 + 0.2 M²)</span></div>
+            <div class="eq-line"><span class="eq-label">M 1.17 → Al 경계</span><span class="eq-body">216.65 × (1 + 0.274) = 276.0 K → <strong>452.8 K = 180 °C</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 2.11 → Ti 경계</span><span class="eq-body">216.65 × (1 + 0.890) = 409.6 K → <strong>672.0 K = 399 °C</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 4.04 → 함정</span><span class="eq-body">216.65 × (1 + 3.264) = 923.9 K → <strong>1,515.8 K = 1,243 °C</strong></span></div>
+            <div class="eq-line"><span class="eq-label">거꾸로 (출구 → 마하)</span><span class="eq-body">M = √[ (T<sub>t3</sub>/1.641)/T<sub>s</sub> − 1 ) / 0.2 ] → Inconel M 2.83</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">PR · η<sub>c</sub></td><td><span class="sym-term">압력비 · 등엔트로피 효율</span> <span class="sym-origin">(pressure ratio / isentropic efficiency)</span><br><span class="sym-desc">4.0 · 0.80 — 5장 RC 터보 기준</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">1.4 (공기)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">T<sub>t2</sub> · T<sub>t3</sub></td><td><span class="sym-term">압축기 입구·출구 정체 온도(총온도)</span> <span class="sym-origin">(compressor inlet / exit total temperature)</span><br><span class="sym-desc">‘멈춰 세웠을 때의 온도’ — 움직임 열 몫까지 더한 온도</span></td><td class="sym-unit-cell">K · °C</td></tr>
+            <tr><td class="sym-cell">T<sub>s</sub> · M</td><td><span class="sym-term">정온도(주변 온도) · 비행 마하수</span> <span class="sym-origin">(static temperature / flight Mach number)</span><br><span class="sym-desc">T<sub>s</sub> 216.65 K (15 km 성층권) · M 0~4.2</span></td><td class="sym-unit-cell">K · –</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 등엔트로피 압축이면 PR 4.0에서 <strong>1.319배</strong>(4<sup>0.286</sup>)지만, 실제 효율 0.80이면 <strong>1.641배</strong> — 남은 차이가 손실열이다. 대신 효율이 좋으면 그만큼 출구가 덜 뜨거워진다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 비행 마하 → 입구 T<sub>t2</sub> → 출구 T<sub>t3</sub> (15 km · PR 4.0 · η<sub>c</sub> 0.80)</caption>
+            <thead><tr><th>마하 M</th><th>T<sub>t2</sub> [K]</th><th>T<sub>t2</sub> [°C]</th><th>T<sub>t3</sub> [K]</th><th>T<sub>t3</sub> [°C]</th><th>판정</th></tr></thead>
+            <tbody>
+              <tr><th>0.0</th><td>216.7</td><td>−56</td><td>355.5</td><td>82</td><td>세 소재 모두 여유</td></tr>
+              <tr><th>1.0</th><td>260.0</td><td>−13</td><td>426.5</td><td>153</td><td>세 소재 모두 OK</td></tr>
+              <tr><th>1.17</th><td>276.0</td><td>3</td><td>452.8</td><td><strong>180</strong></td><td><strong>Al 출구 한계</strong></td></tr>
+              <tr><th>2.0</th><td>390.0</td><td>117</td><td>639.8</td><td>367</td><td>Al 초과 · Ti·Inconel OK</td></tr>
+              <tr><th>2.11</th><td>409.6</td><td>136</td><td>672.0</td><td><strong>399</strong></td><td><strong>Ti 출구 한계</strong></td></tr>
+              <tr><th>2.24</th><td>434.1</td><td>161</td><td>712.2</td><td>439</td><td>Al 입구 단기 한계 (435 K)</td></tr>
+              <tr><th>2.73</th><td>539.6</td><td>266</td><td>885.3</td><td>612</td><td>Ti 입구 단기 한계 (540 K)</td></tr>
+              <tr><th>2.83</th><td>563.7</td><td>291</td><td>924.8</td><td><strong>652</strong></td><td><strong>Inconel 출구 한계</strong></td></tr>
+              <tr><th>3.0</th><td>606.6</td><td>333</td><td>995.3</td><td>722</td><td>출구 650 °C 초과 — 세 소재 모두 불가</td></tr>
+              <tr><th>4.04</th><td>923.9</td><td>651</td><td>1,515.8</td><td><strong>1,243</strong></td><td>Inconel 입구 단기 한계 — <strong>출구 불가</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1. 같은 마하에서 출구 T<sub>t3</sub>는 입구 T<sub>t2</sub>보다 <strong>200~600 °C 높다</strong>. 그림 7-2(b)의 원자료 — <code>mach_sweep</code> 구역(0.1 간격)에서 옮겼다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-2. 두 한계 — 출구 온도 기준(현실 상한) vs 입구 단기 한계(임펠러 단독)</caption>
+            <thead><tr><th>소재</th><th>출구 한계 T<sub>t3</sub></th><th>→ 입구 T<sub>t2</sub></th><th>→ M (15 km)</th><th>입구 단기 한계</th><th>→ M</th><th>그때 출구 T<sub>t3</sub></th></tr></thead>
+            <tbody>
+              <tr><th>Al 7075-T6</th><td>180 °C</td><td>276 K (3 °C)</td><td><strong>M 1.17</strong></td><td>435 K</td><td>M 2.24</td><td>441 °C</td></tr>
+              <tr><th>Ti-6Al-4V</th><td>400 °C</td><td>410 K (137 °C)</td><td><strong>M 2.11</strong></td><td>540 K</td><td>M 2.73</td><td>613 °C</td></tr>
+              <tr><th>Inconel 718</th><td>650 °C</td><td>563 K (290 °C)</td><td><strong>M 2.83</strong></td><td>923 K</td><td>M 4.04</td><td><strong>1,241 °C ✗</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-2. <strong>설계에는 왼쪽 세 열(출구 기준)을 쓴다.</strong> 입구 단기 한계는 ‘임펠러 소재만’ 볼 때의 값이고, 그때 출구 온도가 케이스·베어링·윤활 한계를 훌쩍 넘는다(1,241 °C).</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>압축열 함정 — M 4.04 계산에서 빠지기 쉬운 것</strong>
+          ① 입구 923 K(650 °C)는 인코넬의 단기 한계지만, 압축기는 그 공기를 <strong>다시 1.641배</strong>로 올린다.<br>
+          ② 그래서 출구는 <strong>1,241 °C</strong> — 알루미늄 케이스(660 °C에서 녹음)·베어링 강·오일이 먼저 무너진다.<br>
+          ③ <strong>인코넬 임펠러의 실질 상한은 M 2.83</strong>(출구 650 °C)이고, Ti(M 2.11)보다 0.7 높을 뿐이다.
+        </div>
+
+        <h2 id="sec6">6. 숨은 병목 3가지 — 관성 2.91× · G1.0 · 주변부 200~300 °C</h2>
+        <p>임펠러를 인코넬로 바꾸면 응력·온도 말고도 세 가지가 따라온다. ① <strong>관성과 원심력이 2.91배</strong> — 같은 회전수를 올리는 데 드는 회전 에너지가 7.41 → 21.59 kJ로 커지고, 스로틀 응답이 느려진다.</p>
+        <p>② <strong>가공과 밸런싱</strong> — 인코넬 718은 가공이 어려운 합금이고, 100,000 rpm에서 요구되는 밸런싱 등급 <strong>G1.0</strong>은 허용 잔류 편심이 <strong>0.095 µm</strong>(머리카락의 약 1/700)다. 5축 CNC와 정밀 밸런싱 설비가 필요하다.</p>
+        <p>③ <strong>전방 주변부 200~300 °C</strong> — 스타터 모터·ECU·센서·오링·세라믹 볼 베어링·오일 혼합 윤활이 임펠러보다 먼저 한계에 온다. <strong>임펠러만 바꾸면 운용 온도는 그대로</strong>다.</p>
+
+        <section class="formula-card" id="eq-7-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 7-4</span><h3 class="formula-card__title">관성 · 회전 에너지 · G1.0 잔류 편심 — 무게가 주는 대가</h3></div>
+          <p class="formula-card__where">평균 두께 12 mm · V 56.55 cm³ · 100,000 rpm (ω 10,472 rad/s) · Al 0.159 · Ti 0.251 · Inconel 0.463 kg</p>
+          <p class="formula-card__why">회전체를 올리는 일(회전 에너지)과 관성은 질량에 비례한다. 질량이 커지면 스핀업이 느려지고, 밸런싱 허용 오차는 회전수에 반비례로 더 엄해진다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">체적 · 질량</span><span class="eq-body">V = π(<i>R</i><sub>tip</sub>² − <i>R</i><sub>hub</sub>²) t<sub>avg</sub> = 56.55 cm³ · m = ρV</span></div>
+            <div class="eq-line"><span class="eq-label">질량</span><span class="eq-body">Al 0.159 kg · Ti 0.251 kg · Inconel <strong>0.463 kg</strong></span></div>
+            <div class="eq-line"><span class="eq-label">관성</span><span class="eq-body">I = ½ m (<i>R</i><sub>tip</sub>² + <i>R</i><sub>hub</sub>²) → Al 1.35×10⁻⁴ kg·m²</span></div>
+            <div class="eq-line"><span class="eq-label">회전 에너지</span><span class="eq-body">E = ½ I ω² → Al <strong>7.41 kJ</strong> · Ti 11.68 · Inconel <strong>21.59 kJ</strong></span></div>
+            <div class="eq-line"><span class="eq-label">배율</span><span class="eq-body">E ∝ ρ → 1.00× · 1.58× · <strong>2.91×</strong> (밀도 배율과 같다)</span></div>
+            <div class="eq-line"><span class="eq-label">G1.0 편심</span><span class="eq-body">e = G / ω = 1 mm/s ÷ 10,472 rad/s = <strong>0.095 µm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">참고 (G2.5)</span><span class="eq-body">2.5 ÷ 10,472 = 0.239 µm — 머리카락(약 70 µm)의 1/290</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">I · E</td><td><span class="sym-term">관성모멘트 · 회전 에너지</span> <span class="sym-origin">(moment of inertia / rotational kinetic energy)</span><br><span class="sym-desc">100,000 rpm에서 E 7.41 / 11.68 / 21.59 kJ</span></td><td class="sym-unit-cell">kg·m² · kJ</td></tr>
+            <tr><td class="sym-cell">t<sub>avg</sub> · V</td><td><span class="sym-term">평균 두께 · 재료 체적</span> <span class="sym-origin">(average thickness / volume)</span><br><span class="sym-desc">12 mm · 56.55 cm³ — 균일 원판 가정</span></td><td class="sym-unit-cell">mm · cm³</td></tr>
+            <tr><td class="sym-cell">G · e</td><td><span class="sym-term">밸런싱 등급(ISO 1940) · 잔류 편심</span> <span class="sym-origin">(balance quality grade / residual eccentricity)</span><br><span class="sym-desc">G1.0 = 1 mm/s — e = G/ω</span></td><td class="sym-unit-cell">mm/s · µm</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 질량·관성은 <strong>같은 두께의 균일 원판</strong>으로 본 대표값이다(실제 임펠러는 날개·허브 형상이 있어 다르다). G1.0은 고속 스핀들·터보차저에 흔히 쓰는 등급으로, 100,000 rpm에서 이처럼 작은 편심을 요구한다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 숨은 병목 3가지 — 숫자 · 왜 문제인가 · 대응</caption>
+            <thead><tr><th>병목</th><th>숫자</th><th>왜 문제인가</th><th>대응</th></tr></thead>
+            <tbody>
+              <tr><th>① 관성 · 원심력 2.91×</th><td>회전 에너지 7.41 → 21.59 kJ · 허브 751 MPa</td><td>스핀업·스로틀 응답 ↓, 샤프트·베어링 진동 ↑</td><td>Ti(1.58×)로 절충 · SF 1.5 회전수 상한</td></tr>
+              <tr><th>② 5축 CNC · 동적 밸런싱</th><td>G1.0 → 잔류 편심 0.095 µm (100,000 rpm)</td><td>인코넬 718 가공 난도 · 공구 마모 · 시간·비용 폭증</td><td>정밀 주조 휠 · 밸런싱 설비 · Ti는 가공 난도 한 단계 낮음</td></tr>
+              <tr><th>③ 전방 주변부 200~300 °C</th><td>오일 코킹 · 오링 · ECU · 스타터 · 세라믹 베어링</td><td>임펠러가 650 °C를 버텨도 주변부가 먼저 한계</td><td>열차단 · 냉각 유량 · 고온 윤활(2단계)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-1. 세 병목은 모두 <strong>임펠러 밖</strong>에서 온다. 그래서 ‘임펠러만 인코넬’은 효과가 작다 — 그림 7-1의 빨강·주황 영역이다.</figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 실전 전략 3단계 — 순정 Al + 미니 J58 → Ti + 윤활·전방 냉각, 인코넬은 비추천</h2>
+        <p>지금 당장의 답은 <strong>1단계 — 순정 Al 임펠러 그대로 + 외부 바이패스(미니 J58)</strong>다. 5장의 밸브 0 / 48 / 90°, 코어 보호 유량 15 %, T<sub>t2</sub> 435 K 교차 <strong>M 2.24</strong>를 그대로 쓴다. 개조가 없어 리스크가 가장 낮다.</p>
+        <p>더 올릴 때는 <strong>2단계 — Ti-6Al-4V 임펠러 + 고온 윤활·전방 냉각</strong>이다. 임펠러(출구 400 °C → M 2.11)와 주변부(오일·오링 ≤ 250 °C)를 <strong>함께</strong> 올린다. 관성 1.58×가 대가다.</p>
+        <p><strong>3안 인코넬 718 임펠러는 비추천</strong>이다. 안전율은 꼴찌(1.38 · 1.17), 관성 2.91×, 실제 상한 M 2.83 — Ti보다 0.7 높자고 치르는 대가가 너무 크다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch07-fig3-upgrade-roadmap.png" width="1600" height="1600" loading="lazy" decoding="async" alt="3열 전략 결정도. 위쪽 띠에 1단계 순정 Al 7075-T6 + 외부 바이패스(미니 J58), 2단계 Ti-6Al-4V 임펠러 + 고온 윤활·전방 냉각, 3안 Inconel 718 임펠러 비추천이 왼쪽에서 오른쪽 화살표로 이어진다. 각 열에는 작은 RC 터보 단면 아이콘(바이패스 관, 전방 냉각 화살표, 경고 삼각형)과 임펠러·허브 응력·출구 한계·입구 한계·비용·결론 여덟 줄, 아래에 통과 기준 체크 박스가 있다. 맨 아래 왼쪽은 왜 인코넬 718 임펠러가 비추천인지 세 줄, 오른쪽은 마하 상한 막대 비교(출구 기준 대 입구 단기 기준)이다.">
+          <figcaption>그림 7-3. <strong>RC 터빈 고온화 3단계 전략 — 1단계 순정 Al + 미니 J58 → 2단계 Ti-6Al-4V + 윤활·전방 냉각 → 3안 Inconel 718(비추천)</strong> — 각 열 위쪽 아이콘은 그 단계에서 바뀌는 곳(바이패스 관 / 전방 냉각·고온 윤활 / 경고)을 표시한다. 아래 오른쪽 막대는 출구 기준(실선)과 입구 단기 한계(빈 막대)의 M 상한 — 인코넬의 M 4.04는 출구 1,241 °C로 실현 불가다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-1. 3단계 고온화 전략 — 한눈 비교 (1차 계산)</caption>
+            <thead><tr><th>단계</th><th>임펠러</th><th>대응 · 개조</th><th>운용 한계</th><th>대가</th><th>판정</th></tr></thead>
+            <tbody>
+              <tr><th>1단계 · 지금 당장</th><td>Al 7075-T6 (순정)</td><td>외부 바이패스(미니 J58) · 밸브 0 / 48 / 90° · 코어 15 %</td><td>T<sub>t2</sub> 435 K (M 2.24)</td><td>없음 (순정 부품)</td><td><strong>지금 당장의 정답</strong></td></tr>
+              <tr><th>2단계 · 더 올릴 때</th><td>Ti-6Al-4V</td><td>① Ti 임펠러 ② 고온 윤활·세라믹 베어링 ③ 전방 ECU 열차단·냉각</td><td>T<sub>t3</sub> 400 °C (M 2.11) · 입구 540 K (M 2.73)</td><td>관성 1.58× · 가공비 1.6~2×</td><td><strong>현실적 상한</strong></td></tr>
+              <tr><th>3안 · 인코넬 임펠러</th><td>Inconel 718</td><td>주변부를 그대로 두면 효과 없음</td><td>M 2.83 (출구 650 °C)</td><td>관성 2.91× · 5축 CNC·G1.0 · SF 1.38</td><td><strong>비추천</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 7-1. “소재를 올린다”보다 <strong>“주변부를 먼저 올리고, 다음에 Ti 임펠러”</strong>가 순서다. 관성·비용 배율은 1차 추정이다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>실천 순서 — 세 줄</strong>
+          ① <strong>주변부</strong>: 오일·오링·ECU·스타터의 200~300 °C 한계를 먼저 올린다(열차단·냉각·고온 윤활).<br>
+          ② <strong>임펠러</strong>: Al로 부족하면 Ti-6Al-4V(관성 1.58× · SF 2.17/1.43 · M 2.11).<br>
+          ③ <strong>그래도 안 되면</strong>: 임펠러 소재를 더 키우지 말고 <strong>냉각 터빈·바이패스 비율</strong>로 간다.
+        </div>
+
+        <h2 id="sec8">8. 소재 이야기 — Al 7075-T6 · Ti-6Al-4V · Inconel 718 그리고 713LC</h2>
+        <p><strong>Al 7075-T6</strong>는 알루미늄-아연-마그네슘 합금을 T6 열처리한 것이다. 가볍고(2,810 kg/m³) 가공이 쉬워 RC 압축기 임펠러의 표준이지만, <strong>고온에서 강도가 빠르게 떨어진다</strong>(180 °C를 넘기면).</p>
+        <p><strong>Ti-6Al-4V</strong>는 알루미늄-바나듐 티타늄 합금(5등급)이다. 알루미늄의 1.58배 무게로 항복강도 880 MPa과 400 °C급 연속 사용 온도를 얻는다 — 항공 압축기 날개·팬의 주력 소재다.</p>
+        <p><strong>Inconel 718</strong>은 니켈-크롬-철계 초합금이다. 650 °C까지 연속 사용할 수 있어 <strong>터빈 디스크·로켓 부품</strong>에 쓰지만, 압축기 임펠러처럼 <strong>돌아가는 얇은 원판</strong>에는 무겁다(8,190 kg/m³).</p>
+        <p>한편 RC 터보의 <strong>터빈 휠</strong>은 <strong>인코넬 713LC</strong>(저탄소 주조 니켈 초합금) 정밀 주조품이 흔하다. 이미 ‘인코넬’인 부품에 인코넬을 더 얹는 셈이고, 병목은 소재가 아니라 <strong>냉각 유로와 단결정(SX, Single Crystal) 블레이드 부재</strong>다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-1. 소재 물성 — 문헌 대표값과 이 장의 운용 한계 (1차)</caption>
+            <thead><tr><th>소재</th><th>밀도 [kg/m³]</th><th>항복강도 [MPa]</th><th>연속 사용 한계</th><th>특징 · 쓰임</th></tr></thead>
+            <tbody>
+              <tr><th>Al 7075-T6</th><td>2,810</td><td>503</td><td>~180 °C (이 장 가정)</td><td>알루미늄-아연-마그네슘 T6 — RC 압축기 임펠러의 표준</td></tr>
+              <tr><th>Ti-6Al-4V</th><td>4,430</td><td>880</td><td>~400 °C (이 장 가정)</td><td>알루미늄-바나듐 티타늄(5등급) — 항공 압축기·팬</td></tr>
+              <tr><th>Inconel 718</th><td>8,190</td><td>1,035</td><td>~650 °C (이 장 가정)</td><td>니켈-크롬-철 초합금 — 터빈 디스크·배기·로켓 부품</td></tr>
+              <tr><th>Inconel 713LC</th><td>7,910</td><td>(주조 합금)</td><td>~900~1,000 °C급</td><td>저탄소 주조 니켈 초합금 — 작은 터빈 휠 정밀 주조</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 8-1. 밀도·항복강도는 문헌 대표값이고, ‘연속 사용 한계’는 이 장의 계산에 넣은 <strong>가정값</strong>이다 — 실제 한계는 합금 상태·형상·하중에 따라 다르다(열린 결정 ③).</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch07-photo1-jetbeetle.jpg" width="768" height="878" loading="lazy" decoding="async" alt="붉은색 앞 케이싱과 은회색 원통 몸체를 가진 소형 모형 터보제트 엔진이 나무 받침 위에 놓여 있다. 정면 흡입구 안으로 금속색 압축기 임펠러 날개와 가운데 스피너가 보이고, 앞판 곳곳에 작은 볼트와 황동색 피팅이 있다.">
+          <figcaption>그림 7-4. <strong>JetBeetle MANTIS H250 — 소형(모형·무인기용) 터보제트 엔진</strong>(2014) — 정면 흡입구 안의 금속색 임펠러가 이 장의 주인공이다. 붉은 앞판에 스타터·센서·연료 피팅이 붙어 있다. 사진: FlugKerl2, <a href="https://commons.wikimedia.org/wiki/File:JetBeetle_MANTIS_H250.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch07-photo2-impeller.jpg" width="1300" height="1185" loading="lazy" decoding="async" alt="금속을 깎아 만든 원심 압축기 임펠러가 검은 바닥 위에 놓여 있다. 가운데 구멍 주위로 곡면 날개가 방사형으로 뻗어 나가며, 날개 사이의 바닥면에는 정밀 가공 자국이 줄지어 보인다.">
+          <figcaption>그림 7-5. <strong>원심 터보압축기 임펠러(1985년 제작, MAN 박물관 소장)</strong> — 가운데 보어(구멍) 주위로 날개가 방사형으로 뻗는다. 이 장에서 ‘허브’라 부른 곳이 보어 가장자리이고, 회전할 때 원심 응력이 가장 큰 자리다. 사진: Tiia Monto, <a href="https://commons.wikimedia.org/wiki/File:Impeller_2.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>사실 구분 — 어디까지 확인된 것인가</strong>
+          ① 250 N급 RC 터보의 임펠러 형상·회전수(Ø80 mm · 100,000 rpm)는 <strong>대표값</strong>이다 — 제조사 공개 사양이 아니라 1차 계산용 가정.<br>
+          ② 소재별 ‘연속 사용 한계’(180 · 400 · 650 °C)는 <strong>이 장의 가정</strong>이고, 실제는 합금·형상·하중에 따라 달라진다.<br>
+          ③ ‘이미 인코넬’(터빈 휠 713LC · 연소실 · NGV)은 <strong>250 N급 모형 기준의 흔한 구성</strong> — 모델별로 확인이 필요하다.
+        </div>
+
+        <h2 id="sec9">9. 1D 계산 — impeller_material_trade.py 하나로 전부 나온다</h2>
+        <p>이 장의 모든 숫자는 <code>impeller_material_trade.py</code> 하나에서 나온다. 기준 조건 · 3소재 비교 · 회전수 스윕(60,000~120,000 rpm) · 마하/압축열 스윕(0~4.2)을 계산해 CSV 한 장에 담는다.</p>
+        <p>모델은 <strong>평판 원판 후프 응력 × 0.62</strong>, 압축은 <strong>등엔트로피 온도비 PR<sup>0.357</sup></strong>, 질량은 <strong>12 mm 균일 원판</strong>이다. 초안이므로 유한요소해석(FEA)과 초과회전 시험으로 확인할 값이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-1. 모델 가정 — 한눈에 (초안)</caption>
+            <thead><tr><th>항목</th><th>값</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>기하</th><td>Ø80 mm · 보어 Ø20 mm · 평균 두께 12 mm</td><td>균일 원판 · V 56.55 cm³</td></tr>
+              <tr><th>회전</th><td>100,000 rpm · ω 10,472 rad/s · U<sub>tip</sub> 418.9 m/s</td><td>기준 계산점</td></tr>
+              <tr><th>응력 모델</th><td>회전 평판 원판 후프 응력 × 0.62 테이퍼 보정 · ν 0.33</td><td>1차 대표 보정값</td></tr>
+              <tr><th>소재 물성</th><td>표 8-1 (밀도 · 상온/고온 항복 · 연속 한계)</td><td>문헌 대표값 · 가정값</td></tr>
+              <tr><th>압축 모델</th><td>PR 4.0 · η<sub>c</sub> 0.80 · γ 1.4</td><td>T<sub>t3</sub>/T<sub>t2</sub> = 1.641</td></tr>
+              <tr><th>대기</th><td>성층권 15 km · T<sub>s</sub> 216.65 K</td><td>T<sub>t2</sub> = T<sub>s</sub>(1 + 0.2 M²)</td></tr>
+              <tr><th>관성 · 에너지</th><td>균일 원판 관성 ½ m(R<sub>tip</sub>² + R<sub>hub</sub>²) · 에너지 ½ I ω²</td><td>질량은 ρV</td></tr>
+              <tr><th>한계 판정</th><td>출구 T<sub>t3</sub> ≤ 연속 한계(현실 상한) · 입구 T<sub>t2</sub> ≤ 단기 한계</td><td>두 기준을 나눠 표시</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 9-1. 스크립트 첫머리 docstring에 같은 가정을 적어 두었다 — 숫자를 바꾸면 CSV가 통째로 다시 쓰인다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-2. 회전수 한계 — 항복 회전수(SF 1.0)와 SF 1.5 상한 [rpm]</caption>
+            <thead><tr><th>소재</th><th>항복 rpm (상온)</th><th>항복 rpm (고온)</th><th>SF 1.5 상한 (상온)</th><th>SF 1.5 상한 (고온)</th></tr></thead>
+            <tbody>
+              <tr><th>Al 7075-T6</th><td>139,700</td><td><strong>100,400</strong></td><td>114,100</td><td>82,000</td></tr>
+              <tr><th>Ti-6Al-4V</th><td><strong>147,200</strong></td><td><strong>119,500</strong></td><td>120,200</td><td><strong>97,600</strong></td></tr>
+              <tr><th>Inconel 718</th><td>117,400</td><td>108,200</td><td>95,900</td><td>88,400</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 9-2. 100,000 rpm 기준점에서 Al은 <strong>고온 항복 회전수 100,400 rpm</strong>에 딱 걸쳐 있다(SF 1.01). Ti는 고온에서도 119,500 rpm까지 버틴다 — 120,000 rpm 스윕에서 Ti SF 고온 0.99로 넘어간다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-3. 질량 · 관성 · 회전 에너지 (12 mm 균일 원판, 100,000 rpm)</caption>
+            <thead><tr><th>소재</th><th>질량 [kg]</th><th>관성 [kg·m²]</th><th>회전 에너지 [kJ]</th><th>배율</th></tr></thead>
+            <tbody>
+              <tr><th>Al 7075-T6</th><td>0.159</td><td>1.35×10⁻⁴</td><td>7.41</td><td>1.00×</td></tr>
+              <tr><th>Ti-6Al-4V</th><td>0.251</td><td>2.13×10⁻⁴</td><td>11.68</td><td>1.58×</td></tr>
+              <tr><th>Inconel 718</th><td>0.463</td><td>3.94×10⁻⁴</td><td>21.59</td><td><strong>2.91×</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 9-3. 회전 에너지 배율은 밀도 배율과 같다(같은 형상) — 인코넬 임펠러는 <strong>같은 회전수를 올리는 데 2.91배의 일</strong>이 든다.</figcaption>
+        </figure>
+
+        <h2 id="sec10">10. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. Al 7075-T6 임펠러의 허브 응력과 안전율은?</strong>
+          Ø80 mm · 보어 Ø20 mm · 100,000 rpm · ν 0.33 · 테이퍼 보정 0.62. Al의 상온 항복 503 MPa, 고온 항복 260 MPa다. (1) 허브 응력, (2) 상온·고온 안전율, (3) 고온에서 SF 1.0이 되는 회전수를 구하라.
+        </div>
+        <p><strong>풀이.</strong> (1) ω는 2π × 100,000 ÷ 60 → <strong>10,472 rad/s</strong>. 괄호 [R<sub>tip</sub>² + 0.2012 R<sub>hub</sub>²]는 0.0016 + 0.0000201 → 1.620×10⁻³ m², (3+ν)/4 → 0.8325. σ<sub>flat</sub>은 2,810 × 10,472² × 0.8325 × 1.620×10⁻³ → <strong>415.6 MPa</strong>, 허브 σ<sub>hub</sub>는 0.62 × 415.6 → <strong>257.7 MPa</strong>. (2) SF<sub>RT</sub>는 503 ÷ 257.7 → <strong>1.95</strong>, SF<sub>hot</sub>은 260 ÷ 257.7 → <strong>1.01</strong>. (3) 응력은 rpm²에 비례하므로 rpm<sub>y</sub>는 100,000 × √(260 ÷ 257.7) → <strong>100,448 rpm</strong> — <strong>100,000 rpm이 이미 알루미늄의 고온 경계</strong>다.</p>
+
+        <div class="callout">
+          <strong>예제 2. 압축열 1.641배 — 마하 경계는?</strong>
+          성층권 15 km(T<sub>s</sub> 216.65 K) · PR 4.0 · η<sub>c</sub> 0.80 · γ 1.4다. (1) 온도비 T<sub>t3</sub>/T<sub>t2</sub>, (2) Ti-6Al-4V 출구 한계 400 °C가 되는 입구 T<sub>t2</sub>와 마하, (3) 인코넬의 입구 단기 한계 923 K(650 °C)에 해당하는 마하와 그때 출구 온도를 구하라.
+        </div>
+        <p><strong>풀이.</strong> (1) 지수 (γ−1)/(γ η<sub>c</sub>)는 0.4 ÷ 1.12 → 0.357, 4<sup>0.357</sup> → <strong>1.641</strong>. (2) T<sub>t2</sub>는 (400 + 273.15) ÷ 1.641 → <strong>410.3 K(137 °C)</strong>. 410.3 ÷ 216.65 → 1.894, (1.894 − 1) ÷ 0.2 → 4.469, M은 √4.469 → <strong>2.11</strong>. (3) 923 ÷ 216.65 → 4.260, (4.260 − 1) ÷ 0.2 → 16.30, M은 √16.30 → <strong>4.04</strong>. 이때 출구 T<sub>t3</sub>는 923 × 1.641 → 1,515 K → <strong>1,241 °C</strong> — <strong>케이스·베어링·윤활 전멸, 불가</strong>다. 그래서 현실 상한은 출구 650 °C 기준 <strong>M 2.83</strong>이 된다.</p>
+
+        <h2 id="sec11">11. 다운로드 — 계산 스크립트와 결과 CSV</h2>
+        <p>이 장의 표·차트·로드맵 숫자는 아래 두 파일에서 나왔다. 스크립트는 표준 라이브러리만 쓰고, 첫머리 docstring에 가정·식·단위를 모두 적었다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">impeller_material_trade.py — RC 터빈 임펠러 3소재 1차 계산기</span>
+            <span class="dl-card__d">각속도·날끝 속도·평판 후프 응력·테이퍼 보정, 3소재(Al 7075-T6 · Ti-6Al-4V · Inconel 718) 안전율·회전수 한계, 압축열 온도비·마하 한계, 관성·회전 에너지·G1.0 편심, rpm 스윕(60,000~120,000)과 마하 스윕(0~4.2)을 계산해 CSV로 쓴다.</span>
+            <span class="dl-card__meta">impeller_material_trade.py · 13,337 B · 225줄<br>sha256 893d6e2e…33d8673e</span>
+            <a class="dl-btn" href="assets/downloads/impeller_material_trade.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 804행 × 6열</span>
+            <span class="dl-card__t">impeller_material_trade.csv — 기준 조건 · 3소재 · rpm · 마하 스윕</span>
+            <span class="dl-card__d">열: section · x · item · value · unit · note. 구역: design(기준 조건) · material(3소재 물성·응력·안전율·질량) · rpm_sweep(60,000~120,000 rpm, 2,000 간격) · mach_sweep(M 0~4.2, 0.1 간격) · key_marks(한계 교차점).</span>
+            <span class="dl-card__meta">impeller_material_trade.csv · 45,837 B · 804행 × 6열<br>sha256 50931411…1691c4cd</span>
+            <a class="dl-btn" href="assets/downloads/impeller_material_trade.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 impeller_material_trade.py</code>. 상단 <code>RPM</code>·<code>D_TIP</code>·<code>D_HUB</code>·<code>PR</code>·<code>ETA_C</code>·<code>TAPER</code>와 <code>MATS</code> 표(밀도·항복·한계 온도)만 바꾸면 다른 임펠러가 바로 계산된다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-1. 다운로드 파일 구성</caption>
+            <thead><tr><th>파일</th><th>내용</th><th>크기 · 행</th></tr></thead>
+            <tbody>
+              <tr><th>impeller_material_trade.py</th><td>1차 계산기(표준 라이브러리) — 기준 조건 · 3소재 비교 · rpm 스윕 · 마하/압축열 스윕 · 한계점</td><td>13,337 B · 225줄</td></tr>
+              <tr><th>impeller_material_trade.csv</th><td>design · material · rpm_sweep · mach_sweep · key_marks 다섯 구역</td><td>45,837 B · 804행 × 6열</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 11-1. 두 파일은 같은 스크립트에서 나온다 — 실행하면 스크립트와 같은 폴더에 CSV가 다시 쓰인다.</figcaption>
+        </figure>
+
+        <p>이 장의 답을 한 줄로 줄이면 이렇다. <strong>“인코넬로 바꿀 값이 있는 곳은 압축기 임펠러 하나이고, 그 임펠러의 1등은 Inconel 718이 아니라 Ti-6Al-4V(상온 2.17 · 고온 1.43 · 출구 400 °C → M 2.11)다. 인코넬 718은 밀도 2.91배로 안전율 꼴찌(1.38 · 1.17)이고, 입구 923 K(M 4.04)는 출구 1,241 °C로 불가다. 그래서 1단계 순정 Al + 미니 J58, 2단계 Ti-6Al-4V + 고온 윤활·전방 냉각이 정답이다.”</strong></p>
+        <p>숫자로 다시 묶으면 — Ø80/Ø20 mm · 100,000 rpm(ω 10,472 rad/s · U<sub>tip</sub> 418.9 m/s) · 허브 응력 258 / 406 / 751 MPa · SF 상온 1.95 / 2.17 / 1.38 · 고온 1.01 / 1.43 / 1.17 · T<sub>t3</sub>/T<sub>t2</sub> 1.641 · 출구 한계 180 / 400 / 650 °C → M 1.17 / 2.11 / 2.83 · 입구 단기 435 / 540 / 923 K → M 2.24 / 2.73 / 4.04(출구 1,241 °C) · 관성·에너지 0.159 / 0.251 / 0.463 kg · 7.41 / 11.68 / 21.59 kJ · G1.0 편심 0.095 µm다.</p>
+
+        <div class="callout">
+          <strong>미결 · 추후 확정 항목 (열린 결정)</strong>
+          ① <strong>대표 계산점 확정</strong> — Ø80/Ø20 mm · 100,000 rpm · 12 mm 평균 두께를 실제 기종의 공개 치수로 교체.<br>
+          ② <strong>테이퍼 보정 0.62의 실측</strong> — 실제 임펠러 형상으로 유한요소해석(FEA) 또는 초과회전 시험.<br>
+          ③ <strong>소재 한계 온도 확정</strong> — Al 180 °C · Ti 400 °C · Inconel 650 °C와 고온 항복값을 제조사 데이터시트로 교체.<br>
+          ④ <strong>PR 4.0 · η<sub>c</sub> 0.80 확정</strong> — 미니 J58 3모드의 모드별 PR을 넣어 다시 계산할지.<br>
+          ⑤ <strong>Ti 임펠러 제작법</strong> — 5축 CNC 단조재 가공 vs 주조 vs 적층제조(AM) 중 선택.<br>
+          ⑥ <strong>고온 윤활·베어링</strong> — 세라믹 볼 베어링 · 고온 오일 · 건식 윤활 중 어느 것, 한계 온도 실측.<br>
+          ⑦ <strong>전방 ECU·스타터 열차단 설계</strong> — 열차단 판 · 냉각 유량 · 센서 배치.<br>
+          ⑧ <strong>2단계 검증 순서</strong> — 지상 정적 시험에서 T<sub>t2</sub> 435 K → 540 K 상승 시험 시점.
+        </div>
+
+        <p>5장이 “RC 터보 하나로 마하 0 → 4.5까지”의 통합 설계도였다면, 7장은 그 <strong>앞단 임펠러 한 개</strong>를 떼어 소재와 압축열로 따진 것이다. 다음은 이 초안의 열린 결정을 닫아 <strong>7장 확정본</strong>으로 올리고, <code>impeller_material_trade.py</code>에 유한요소해석 결과와 실제 기종 치수를 넣는 일이다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>impeller_material_trade.py</code>에서 <code>PR</code>을 4.0 → 5.0으로 바꿔 T<sub>t3</sub>/T<sub>t2</sub>가 1.641 → 1.777로 오르는지 보기. ② <code>D_TIP</code>을 80 → 70 mm로 바꿔 U<sub>tip</sub> 418.9 → 366.5 m/s, 허브 응력이 (70/80)² 만큼(0.766배) 내려가는지 확인하기. ③ <code>RPM</code>을 100,000 → 90,000으로 바꿔 허브 응력이 0.81배(0.9²)가 되는지 확인하기. ④ 예제 1을 손으로 다시 풀어 415.6 → 257.7 MPa · SF 1.95 / 1.01 · 100,448 rpm을 얻기. ⑤ 그림 7-2(b)에서 마하 2.11과 2.83을 따라가 T<sub>t3</sub> 399 °C와 652 °C를 눈으로 확인하기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch05.html">★ 챌린지 5장(초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — RC 터보 하나로 마하 0 → 4.5까지</a> · <a href="p21-ch06.html">★ 챌린지 6장(초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드</a> · <a href="p21-ch01.html">★ 챌린지 1장. 지상연소 시험 — 직접연결식으로 터보·램·로켓·DMRJ 천이를 검증한다</a> · <a href="p21-ch02.html">★ 챌린지 2장. 등유 vs LCH₄ — 재생냉각·코킹·RC 터보 호환 연료 전략</a> · <a href="p21-ch03.html">★ 챌린지 3장. 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a> · <a href="p26-ch01.html">17편 1장. 압축기 — 축류와 원심, 슬립과 날개 비틀림</a> · <a href="p26-ch03.html">17편 3장. 터빈 — 냉각 블레이드 · 단결정(SX) · 열차폐 코팅(TBC)</a> · <a href="p25-ch05.html">16편 5장. 로켓 노즐의 냉각 · 소재 · 유동 분리(Side Load)</a> · Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:JetBeetle_MANTIS_H250.jpg" rel="noopener">JetBeetle MANTIS H250 (FlugKerl2, CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Impeller_2.jpg" rel="noopener">Impeller 2 (Tiia Monto, CC BY-SA 3.0)</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p21-ch06.html">
+          <span class="k">이전 글</span>
+          <span class="t">★ 챌린지 6장(초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드</span>
+        </a>
+        <a class="next" href="index.html#outline">
+          <span class="k">마지막 글 · 전체 목차로</span>
+          <span class="t">★ 챌린지 7장(초안) 완결 — 전체 목차로</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-star">★ 특별 심화</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">★ 챌린지 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261225h"></script>
+</body>
+</html>
