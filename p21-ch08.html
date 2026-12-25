@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>★ 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재 — 바람과 불의 공학</title>
+<meta name="description" content="★ 챌린지 8장(초안) — 35.0 kg · L 2.40 m · S_ref 0.30 m² · S_wet 1.95 m² 4성분 항력 1차 모델. M 1.1(6.5 km, q 37.3 kPa) 항력 726 N vs 공기흡입 218 N(−508 N), +400 N 로켓도 −108 N → 고도 8~10 km 상향(592/446 N, +26/+172 N) 또는 550~600 N 펄스. M 3.0(21 km) +26 N 첫 양수 전환, M 4.0~4.5 −17/−45 N → +2 km면 +57/+24 N. aero_db_v0.1.csv(M 14점 × α 8점 = 112행, C_L·C_D_on·C_D_off·C_m·L/D · v0.1→v0.5→v1.0). 건조 25.0 kg = 구조·TPS 13.2 + 추진 5.6 + 전장·회수 3.7 + 여유 2.5 (CFRP·Al 허니콤·Ti-6Al-4V·Inconel 625·C-SiC·W·TPS · 6.8 kg/m²). 립 3.29 MW/m²(R 2 mm) → 2,875 K · Ti 허용 9.9 kW/m² · 열확산 실리카 20 mm 960 s. 손계산 2문항, 스크립트·CSV.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-ch08.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="★ 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재">
+<meta property="og:description" content="천음속 골짜기 M 1.1(6.5 km) 항력 726 N vs 공기흡입 218 N(−508 N), +400 N도 −108 N. 고도 8~10 km 상향(592/446 N) 또는 550~600 N 펄스, M 3.0(21 km) +26 N 첫 양수, M 4.0~4.5 +2 km면 +57/+24 N. 공력 DB aero_db_v0.1.csv(M 14 × α 8 = 112행: C_L·C_D_on·C_D_off·C_m·L/D) · v0.1→v0.5→v1.0. 건조 25.0 kg = 구조·TPS 13.2 + 추진 5.6 + 전장·회수 3.7 + 여유 2.5, 립 3.29 MW/m² → 2,875 K, Ti 허용 9.9 kW/m². 초안.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-ch08.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch08-fig1-drag-thrust.png">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "★ 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재",
+  "description": "천음속 골짜기 M 1.1(6.5 km) 항력 726 N vs 공기흡입 218 N(−508 N), +400 N도 −108 N. 고도 8~10 km 상향(592/446 N) 또는 550~600 N 펄스, M 3.0(21 km) +26 N 첫 양수, M 4.0~4.5 +2 km면 +57/+24 N. 공력 DB aero_db_v0.1.csv(M 14 × α 8 = 112행: C_L·C_D_on·C_D_off·C_m·L/D) · v0.1→v0.5→v1.0. 건조 25.0 kg = 구조·TPS 13.2 + 추진 5.6 + 전장·회수 3.7 + 여유 2.5, 립 3.29 MW/m² → 2,875 K, Ti 허용 9.9 kW/m². 초안.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "url": "https://sangwookjin.github.io/p21-ch08.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch08.html",
+  "image": "https://sangwookjin.github.io/assets/img/p21-ch08-fig1-drag-thrust.png",
+  "articleSection": "★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">★ 챌린지 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-star">★ 특별 심화 · 다중복합 사이클 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">★ 챌린지 · 다중복합 사이클 챌린지 (초안)</a>
+        </nav>
+        <p class="eyebrow">★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험 · 8장 (초안)</p>
+        <span class="chip">★ 챌린지 · 8장 · 초안</span>
+        <h1>천음속 골짜기 726 N — 항력·추력 매칭 · <span style="white-space:nowrap">aero_db_v0.1</span> · 25 kg 구조·내열 소재</h1>
+        <div class="article-meta">
+          <span>2026. 12. 25.</span>
+          <span>약 32분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead"><strong>초안(Draft)이다.</strong> ★ 챌린지 <strong>3·4·5장</strong>이 남긴 숙제 두 개를 <strong>8장</strong>이 한 장에 묶는다 — ① <strong>M 0.5~4.5 항력 곡선과 추력 매칭</strong>, ② <strong>기체 구조·내열 소재(CFRP · Ti-6Al-4V · Inconel 625 · C-SiC · TPS) 25 kg 배분</strong>. 기준 기체는 그대로 <strong>35.0 kg · L 2.40 m · S_ref 0.30 m² · S_wet 1.95 m²</strong>다. 4성분 항력 1차 모델로 계산하면 <strong>M 1.1(6.5 km, q 37.3 kPa)에서 항력 726 N vs 공기흡입 218 N → −508 N</strong>, <strong>+400 N 로켓을 더해도 −108 N</strong>이다. <strong>M 3.0(21 km)에서 +26 N 첫 양수 전환</strong>, M 4.0~4.5는 다시 −17~−45 N. 해법은 <strong>고도 8~10 km 상향</strong>(8 km → 항력 592 N · +400 N과 +26 N) 또는 <strong>550~600 N 펄스</strong>다. 그리고 스컹크 웍스식 <strong>공력 테이블 <code>aero_db_v0.1.csv</code></strong>(M 14점 × α 8점 = 112행, C_L · C_D_on · C_D_off · C_m · L/D)를 다운로드로 내려놓는다 — 9장 3-DOF 궤적이 이 파일을 그대로 읽는다. 구조는 건조 25.0 kg을 <strong>구조·TPS 13.2 + 추진 5.6 + 전장·회수 3.7 + 성장 여유 2.5</strong>로 배분하고, <strong>2,350~2,875 K</strong>의 복사 평형 온도를 소재별로 나눠 맡긴다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 질문 두 개 — “천음속 골짜기 726 N은 어디서 오나?” · “25 kg은 무엇으로 만드나?”</h2>
+        <p>7장이 RC 터빈 임펠러 하나를 소재로 따졌다면, 8장은 시선을 <strong>기체 전체</strong>로 넓힌다. 3장이 형상을, 5장이 추력을 정해 놓았는데도 두 장 사이에 빈칸이 하나 남아 있었다. <strong>“그 형상이 그 속도에서 실제로 얼마의 항력을 먹고, 그 항력을 5장 추력이 이기는가?”</strong>다.</p>
+        <p>그리고 3·4장이 “35 kg, 건조 25.0 kg”이라는 예산표만 남기고 비워 둔 칸이 또 하나 있다. <strong>“25 kg을 무엇으로, 어디에, 얼마씩 쓸 것인가?”</strong>다. 3장은 립 열유속 최대 3.29 MW/m², 복사 평형 2,350~2,875 K까지 구해 놓고 소재 배분은 다음으로 넘겼다.</p>
+        <p>답을 먼저 적으면 이렇다. ① <strong>천음속 골짜기는 실재한다</strong> — M 1.1(6.5 km)에서 항력이 726 N까지 치솟아 공기흡입 218 N만으로는 <strong>−508 N</strong>이다. ② <strong>+400 N 로켓도 −108 N</strong>으로 모자란다 — <strong>고도를 8~10 km로 올리거나</strong> 펄스를 <strong>550~600 N</strong>으로 키워야 한다. ③ <strong>M 3.0(21 km)에서 +26 N</strong>으로 처음 양수가 되고, M 4.0~4.5는 −17~−45 N이라 <strong>고도 2 km 상향</strong>으로 닫는다. ④ 모든 계산의 출처는 <strong>CSV 한 장(<code>aero_db_v0.1.csv</code>)</strong>으로 묶는다. ⑤ 25.0 kg은 <strong>구조·TPS 13.2 + 추진 5.6 + 전장·회수 3.7 + 성장 여유 2.5</strong>로 나눈다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 여섯 질문 → 8장의 답 (한 줄 요약과 핵심 숫자)</caption>
+            <thead><tr><th>질문</th><th>8장의 답</th><th>핵심 숫자</th><th>절 · 그림</th></tr></thead>
+            <tbody>
+              <tr><th>천음속 항력이 얼마나 되나?</th><td>M 1.1(6.5 km · q 37.3 kPa)에서 PEAK — 조파 항력이 절반을 넘는다</td><td><strong>726 N</strong> · C_D 0.0649 (조파 0.0328)</td><td>3~4 · 8-1a</td></tr>
+              <tr><th>공기흡입으로 이기나?</th><td>아니다 — M 1.1~2.5 모두 음수, M 3.0에서 처음 양수</td><td>−508 N (M 1.1) → <strong>+26 N</strong> (M 3.0)</td><td>4 · 8-1a</td></tr>
+              <tr><th>+400 N 로켓으로 되나?</th><td>M 1.1·1.5는 여전히 모자라다. 고도 8~10 km 상향이 답</td><td>−108 N → 8 km에서 <strong>+26 N</strong>, 10 km +172 N</td><td>4 · 표 4-3</td></tr>
+              <tr><th>M 4.0~4.5는 왜 다시 마이너스?</th><td>동압 33 kPa가 유지되는데 추력이 241 N으로 내려간다</td><td>−17 / −45 N → +2 km면 +57 / +24 N</td><td>4 · 표 4-3</td></tr>
+              <tr><th>숫자가 서로 어긋나지 않게?</th><td>스컹크 웍스식 <strong>공력 DB 한 장</strong>이 모든 계산의 출처</td><td>112행 = M 14 × α 8 · v0.1 → v0.5 → v1.0</td><td>5 · 8-2</td></tr>
+              <tr><th>25 kg은 무엇으로?</th><td>구조·TPS 13.2 · 추진 5.6 · 전장·회수 3.7 · 여유 2.5. 열은 C-SiC·W·Inconel이 받고 CFRP·Ti는 그 뒤에 선다</td><td>6.8 kg/m² · 립 3.29 MW/m² → 2,875 K</td><td>6~7 · 8-3</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 1-1. 여섯 질문은 모두 <strong>“항력은 한 덩어리가 아니고, 속도·고도·받음각의 함수다”</strong>라는 한 문장으로 모인다. 숫자는 8장 1차 계산(<code>generate_aero_db_v01.py</code>)의 값(초안).</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>3·4·5장과 이어지는 약속 세 가지 — 같은 기체 · 같은 추력 · 같은 통로</strong>
+          ① <strong>같은 기체</strong> — 3장의 35.0 kg · L 2.40 m · S_ref 0.30 m² · 델타 날개폭 1.20 m(AR 1.65), 4장 기준선 시트의 건조 25.0 kg(여유 2.5 kg 포함)를 그대로 받는다.<br>
+          ② <strong>같은 추력</strong> — 5장 1D 통합 계산의 마하별 추력(공기흡입 210~359 N)과 보조 로켓 400 N(정통)·440 N(RDE)·가상 580 N(펄스)을 그대로 쓴다.<br>
+          ③ <strong>같은 통로</strong> — 5장의 상승 통로 고도(M 0.5 3 km → M 4.5 25.5 km)를 따라 표준대기를 읽는다. 8장은 이 통로 위에서 항력과 추력을 <strong>같은 마하·같은 고도</strong>에서 맞댄다.
+        </div>
+
+        <h2 id="sec2">2. 상승 통로 — M 0.5~4.5, 고도 3.0 → 25.5 km</h2>
+        <p>항력은 속도의 제곱과 공기 밀도에 함께 걸려 있다 — <strong>동압</strong> q(動壓, dynamic pressure, 움직임 압력)가 그 몫이다. 같은 마하라도 고도를 바꾸면 밀도가 달라지므로 동압이 달라진다. 그래서 “마하 몇에서 항력 몇 뉴턴”이라는 말은 <strong>고도를 함께 말할 때만</strong> 뜻이 있다.</p>
+        <p>5장이 잡은 통로는 마하가 오를수록 고도를 올리는 완만한 곡선이다 — M 0.5(3 km) → M 1.1(6.5 km) → M 2.0(14 km) → M 3.0(21 km) → M 4.5(25.5 km). 이 통로 위에서 동압은 <strong>12.3 → 37.3 → 41.6 → 29.5 → 33.0 kPa</strong>로 움직인다. 가장 무거운 동압은 <strong>M 1.5 · 10 km의 41.6 kPa</strong>이고, 천음속 골짜기 M 1.1은 그 바로 앞 37.3 kPa다.</p>
+        <p>표 2-1이 이 10개 점의 대기를 ISA(국제 표준 대기, International Standard Atmosphere)로 읽은 값이다. 레이놀즈 수 Re(慣性力 ÷ 粘性力)는 8×10⁶~3.3×10⁷으로 전 구간 난류 경계층이다 — 3절의 마찰 항력이 “난류 평판” 식을 쓸 수 있는 이유다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. 상승 통로 10점 — 마하 · 고도 · 대기 · 동압 · 레이놀즈 수 · 공기흡입 추력(5장)</caption>
+            <thead><tr><th>M</th><th>고도 [km]</th><th>T<sub>∞</sub> [K]</th><th>a [m/s]</th><th>V<sub>∞</sub> [m/s]</th><th>ρ [kg/m³]</th><th>q [kPa]</th><th>Re (L 2.4 m)</th><th>T<sub>air</sub> [N]</th></tr></thead>
+            <tbody>
+              <tr><th>0.5</th><td>3.0</td><td>268.6</td><td>328.6</td><td>164</td><td>0.9091</td><td>12.3</td><td>2.12×10⁷</td><td>230</td></tr>
+              <tr><th>0.8</th><td>5.0</td><td>255.6</td><td>320.5</td><td>256</td><td>0.7361</td><td>24.2</td><td>2.78×10⁷</td><td>210</td></tr>
+              <tr><th>1.1</th><td>6.5</td><td>245.9</td><td>314.4</td><td>346</td><td>0.6238</td><td><strong>37.3</strong></td><td>3.28×10⁷</td><td>218</td></tr>
+              <tr><th>1.5</th><td>10.0</td><td>223.1</td><td>299.5</td><td>449</td><td>0.4127</td><td><strong>41.6</strong></td><td>3.05×10⁷</td><td>232</td></tr>
+              <tr><th>2.0</th><td>14.0</td><td>216.7</td><td>295.1</td><td>590</td><td>0.2268</td><td>39.5</td><td>2.26×10⁷</td><td>249</td></tr>
+              <tr><th>2.5</th><td>18.0</td><td>216.7</td><td>295.1</td><td>738</td><td>0.1207</td><td>32.8</td><td>1.50×10⁷</td><td>335</td></tr>
+              <tr><th>3.0</th><td>21.0</td><td>217.7</td><td>295.8</td><td>887</td><td>0.0749</td><td><strong>29.5</strong></td><td>1.12×10⁷</td><td>359</td></tr>
+              <tr><th>3.5</th><td>22.5</td><td>219.2</td><td>296.8</td><td>1,039</td><td>0.0588</td><td>31.7</td><td>1.02×10⁷</td><td>325</td></tr>
+              <tr><th>4.0</th><td>24.0</td><td>220.7</td><td>297.8</td><td>1,191</td><td>0.0463</td><td>32.8</td><td>9.16×10⁶</td><td>290</td></tr>
+              <tr><th>4.5</th><td>25.5</td><td>222.2</td><td>298.8</td><td>1,345</td><td>0.0365</td><td>33.0</td><td>8.11×10⁶</td><td>241</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-1. 마하가 오르면 소리 속도 a는 300 m/s 근처로 거의 일정하지만 밀도 ρ는 25배 넘게 줄어든다 — 동압이 30~40 kPa 띠에 머무는 이유다. T<sub>air</sub>는 5장 표 8-3의 공기흡입 추력(터보·바이패스 램·DMRJ 합)이며, M 0.5·3.5는 표 사이 보간값이다.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 항력 4성분 — 마찰 · 조파 · 기저 · 유도</h2>
+        <p>항력(Drag)은 한 덩어리가 아니라 <strong>네 몫의 합</strong>이다. ① 표면 전체가 공기를 문지르는 <strong>마찰 항력</strong>, ② 천음속에서 충격파가 에너지를 써 버리는 <strong>조파 항력</strong>, ③ 동체 뒤가 비어 생기는 <strong>기저 항력</strong>, ④ 양력을 만들 때 뒤따라오는 <strong>유도 항력</strong>이다. 3·4장은 이를 “C_d 0.085” 한 숫자로 뭉쳐 보수적으로 쟀는데, 8장은 넷을 따로 센다 — <strong>어느 몫을 줄여야 하는지</strong> 보려고.</p>
+        <p>가장 눈에 띄는 것은 <strong>조파 항력</strong>이다. 마하 0.8까지 0이던 몫이 마하 0.8→1.15에서 0.042까지 솟구쳤다가, 초음속에서는 1/β(β는 마하각의 탄젠트) 비율로 천천히 줄어든다. M 1.1에서 조파 항력은 전체의 <strong>절반(0.0328/0.0649)</strong>이다. “천음속 골짜기”의 정체가 바로 이 몫이다.</p>
+
+        <section class="formula-card" id="eq-8-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 8-1</span><h3 class="formula-card__title">항력 4성분 — 마찰 · 조파 · 기저 · 유도를 따로 세어 더한다</h3></div>
+          <p class="formula-card__where">W 343.2 N (35.0 kg) · L 2.40 m · S_ref 0.30 m² · S_wet 1.95 m² · A_base 0.018 m² · AR 1.65 · FF 1.15</p>
+          <p class="formula-card__why">마찰은 젖은 표면 전체가 공기에 문지르는 몫이고, 조파는 충격파가 만드는 몫이며, 기저는 동체 뒤의 빈 공간이 만드는 몫이고, 유도는 양력에 따라오는 몫이다. 네 몫을 마하·고도·받음각의 함수로 적어 두면 어느 속도에서 무엇이 문제인지가 바로 보인다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">마찰</span><span class="eq-body">C<sub>Df</sub> = C<sub>f</sub> · FF · S<sub>wet</sub>/S<sub>ref</sub> · C<sub>f</sub> = 0.455/(log₁₀Re)<sup>2.58</sup> × (1+0.144 M²)<sup>−0.65</sup></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 1.1)</span><span class="eq-body">Re 3.28×10⁷ → C<sub>f</sub> 0.00587 → C<sub>Df</sub> = 0.00587 × 1.15 × 6.5 = <strong>0.0168</strong></span></div>
+            <div class="eq-line"><span class="eq-label">조파</span><span class="eq-body">M ≤ 0.8: 0 · 0.8 &lt; M &lt; 1.15: 0.042·((M−0.8)/0.35)<sup>1.6</sup> · M ≥ 1.15: 0.042·min(1, (0.568/β)<sup>0.55</sup>), β = √(M²−1)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 1.1 · 2.0)</span><span class="eq-body">0.042×(0.30/0.35)<sup>1.6</sup> = <strong>0.0328</strong> · 0.042×(0.568/1.732)<sup>0.55</sup> = <strong>0.0227</strong></span></div>
+            <div class="eq-line"><span class="eq-label">기저</span><span class="eq-body">C<sub>Db</sub> = C<sub>Db,local</sub> · A<sub>base</sub>/S<sub>ref</sub> · C<sub>Db,local</sub> = 0.12 (M≤0.8) · 0.25 (M≤1.2) · 0.25/M<sup>0.7</sup> (M&gt;1.2)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 1.1)</span><span class="eq-body">0.25 × 0.018/0.30 = <strong>0.0150</strong> (동력 ON 기준 — 기저 항력 전부 포함, 보수적)</span></div>
+            <div class="eq-line"><span class="eq-label">유도</span><span class="eq-body">C<sub>Di</sub> = K·C<sub>L</sub>² · K = 1/(π·AR·0.78) (M≤1) · 1/(π·AR·0.75)+0.03β (M&gt;1) · 1g C<sub>L</sub> = W/(q·S<sub>ref</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 1.1)</span><span class="eq-body">C<sub>L</sub> = 343.2/(37,300×0.30) = 0.0307 → K 0.275 → C<sub>Di</sub> = <strong>0.0003</strong></span></div>
+            <div class="eq-line"><span class="eq-label">합계 · 항력</span><span class="eq-body">0.0168 + 0.0328 + 0.0150 + 0.0003 = <strong>0.0649</strong> → D = q·S<sub>ref</sub>·C<sub>D</sub> = 37,300 × 0.30 × 0.0649 = <strong>726 N</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">C<sub>Df</sub> · C<sub>Dw</sub> · C<sub>Db</sub> · C<sub>Di</sub></td><td><span class="sym-term">마찰 · 조파 · 기저 · 유도 항력계수</span> <span class="sym-origin">(skin-friction / wave / base / induced drag coefficient)</span><br><span class="sym-desc">M 1.1에서 0.0168 · 0.0328 · 0.0150 · 0.0003</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">C<sub>f</sub> · FF</td><td><span class="sym-term">평판 마찰계수 · 형상 계수</span> <span class="sym-origin">(skin-friction coefficient / form factor)</span><br><span class="sym-desc">난류 평판 + 압축성 보정(마하 항) · 날렵한 형상 1.15</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">Re</td><td><span class="sym-term">레이놀즈 수</span> <span class="sym-origin">(Reynolds number)</span><br><span class="sym-desc">ρV L/μ · L 2.40 m 기준, 8.1×10⁶~3.28×10⁷ (전 구간 난류)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">S<sub>wet</sub> · S<sub>ref</sub> · A<sub>base</sub></td><td><span class="sym-term">젖은 표면적 · 기준 면적 · 동체 후면적</span> <span class="sym-origin">(wetted / reference / base area)</span><br><span class="sym-desc">1.95 m² · 0.30 m² · 0.018 m² (3장 기준 기체)</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell">β · AR</td><td><span class="sym-term">마하각 탄젠트 · 가로세로비</span> <span class="sym-origin">(Prandtl–Glauert β / aspect ratio)</span><br><span class="sym-desc">β = √(M²−1) · 이중 델타 유효 AR 1.65</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">K · C<sub>L</sub> · q</td><td><span class="sym-term">유도 항력 계수 · 양력계수 · 동압</span> <span class="sym-origin">(induced-drag factor / lift coefficient / dynamic pressure)</span><br><span class="sym-desc">1g 수평비행 C<sub>L</sub> = W/(q·S_ref) · q = ½ρV²</span></td><td class="sym-unit-cell">– · – · Pa</td></tr>
+            <tr><td class="sym-cell">D</td><td><span class="sym-term">항력</span> <span class="sym-origin">(drag)</span><br><span class="sym-desc">D = q·S_ref·C_D · M 1.1에서 726 N</span></td><td class="sym-unit-cell">N</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 이 모델은 <strong>1차 해석</strong>이다. 형상 계수 1.15는 날렵한 동체·날개의 대표값이고, 기저 항력은 동력 ON(배기 플룸이 기저를 채우는 상태)인데도 <strong>일부러 전부 넣었다</strong>(보수적). 동력 OFF는 기저가 35 % 더 커진다고 보고 표에는 C_D_off 열로 따로 담았다. CFD(v0.5)로 갈아 끼울 자리가 정확히 이 네 줄이다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 항력 4성분의 출처 — 무엇이 언제 지배하나</caption>
+            <thead><tr><th>성분</th><th>무엇이 만드나</th><th>지배 인자</th><th>M 1.1 · 6.5 km</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>마찰 C<sub>Df</sub></th><td>표면을 스치는 공기의 점성</td><td>Re · M · S<sub>wet</sub>/S<sub>ref</sub></td><td>0.0168 (26 %)</td><td>M 4.5에서도 0.0096 — 고속에서 1등</td></tr>
+              <tr><th>조파 C<sub>Dw</sub></th><td>충격파에 쓸려 나가는 압력 에너지</td><td>M (0.8~1.15 피크)</td><td><strong>0.0328 (51 %)</strong></td><td>M ≤ 0.8은 0 — 천음속의 주범</td></tr>
+              <tr><th>기저 C<sub>Db</sub></th><td>동체 뒤 저압(빈 공간)</td><td>A<sub>base</sub>/S<sub>ref</sub> · M</td><td>0.0150 (23 %)</td><td>M 1.2에서 정점, 초음속에서 감소</td></tr>
+              <tr><th>유도 C<sub>Di</sub></th><td>양력을 만드는 대가</td><td>K·C<sub>L</sub>²</td><td>0.0003 (0.4 %)</td><td>1g에서 거의 0 — 3g 기동이면 9배(0.0027)</td></tr>
+              <tr><th>합계 C<sub>D</sub></th><td>—</td><td>—</td><td><strong>0.0649 → 726 N</strong></td><td>L/D 0.47 (M 1.1) · 최대 6.31 (M 0.8 · α 8°)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-1. 천음속에서는 <strong>조파(51 %) + 기저(23 %)</strong>가 4분의 3을 차지한다 — 표면을 매끈하게 닦아도 이 구간은 거의 안 줄어든다. 마찰이 1등이 되는 것은 M 3 이상이다.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 항력 vs 추력 — 10개 통로점 매칭과 세 가지 해법</h2>
+        <p>이제 표 2-1의 열 개 점에서 항력과 5장 추력을 같은 자리에 놓는다. 결과는 <strong>한 번도 매끈하지 않다</strong> — M 0.5~0.8은 여유가 있고(+124 · +22 N), M 1.1에서 <strong>−508 N</strong>으로 곤두박질치며, M 2.5까지 음수, <strong>M 3.0에서 +26 N</strong>으로 처음 뒤집힌다. 그리고 M 4.0~4.5에서 다시 −17~−45 N으로 내려간다.</p>
+        <p>표 4-1이 그 매칭표다. 마지막 두 열은 보조 로켓을 더했을 때다 — 400 N 로켓은 M 1.1에서 −108 N, 1.5에서 −70 N으로 여전히 모자라고, 같은 유량의 RDE 440 N를 써도 −68 · −30 N이다. <strong>M 1.1~1.5는 “로켓만 더 세게”로는 안 닫힌다</strong>는 것이 이 표의 첫 번째 결론이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 항력 vs 추력 매칭 — 10개 통로점 (1차 해석 · 1g 수평비행) [N]</caption>
+            <thead><tr><th>M (고도)</th><th>동압 q [kPa]</th><th>C<sub>L</sub> (1g)</th><th>항력 D</th><th>공기흡입 T</th><th>여유</th><th>+400 N</th><th>+440 N RDE</th><th>+580 N 펄스</th></tr></thead>
+            <tbody>
+              <tr><th>0.5 (3 km)</th><td>12.3</td><td>0.093</td><td>106</td><td>230</td><td><strong>+124</strong></td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th>0.8 (5 km)</th><td>24.2</td><td>0.047</td><td>188</td><td>210</td><td><strong>+22</strong></td><td>+422</td><td>+462</td><td>+602</td></tr>
+              <tr><th>1.1 (6.5 km)</th><td>37.3</td><td>0.031</td><td><strong>726</strong></td><td>218</td><td><strong>−508</strong></td><td>−108</td><td>−68</td><td>+72</td></tr>
+              <tr><th>1.5 (10 km)</th><td>41.6</td><td>0.027</td><td>702</td><td>232</td><td>−470</td><td>−70</td><td>−30</td><td>+110</td></tr>
+              <tr><th>2.0 (14 km)</th><td>39.5</td><td>0.029</td><td>556</td><td>249</td><td>−307</td><td>+93</td><td>+133</td><td>+273</td></tr>
+              <tr><th>2.5 (18 km)</th><td>32.8</td><td>0.035</td><td>411</td><td>335</td><td>−76</td><td>+325</td><td>+365</td><td>+505</td></tr>
+              <tr><th>3.0 (21 km)</th><td>29.5</td><td>0.039</td><td>333</td><td>359</td><td><strong>+26</strong></td><td>+426</td><td>+466</td><td>+606</td></tr>
+              <tr><th>3.5 (22.5 km)</th><td>31.7</td><td>0.036</td><td>324</td><td>325</td><td>+1</td><td>+401</td><td>+441</td><td>+581</td></tr>
+              <tr><th>4.0 (24 km)</th><td>32.8</td><td>0.035</td><td>307</td><td>290</td><td>−17</td><td>+383</td><td>+423</td><td>+563</td></tr>
+              <tr><th>4.5 (25.5 km)</th><td>33.0</td><td>0.035</td><td>286</td><td>241</td><td>−45</td><td>+355</td><td>+395</td><td>+535</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. 여유 = 공기흡입 추력 − 항력. <strong>M 3.0의 +26 N이 유일한 자연 양수 전환점</strong>이고, M 1.1 골짜기는 로켓 400 N·RDE 440 N 모두로 못 메운다(펄스 580 N만 +72 N). 보조 로켓은 5장 약속대로 <strong>M 0.8~1.6 · 25 s</strong> 한정이다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-2. 항력 4성분 상세 — 어느 몫이 726 N을 만드는가</caption>
+            <thead><tr><th>M</th><th>C<sub>Df</sub> 마찰</th><th>C<sub>Dw</sub> 조파</th><th>C<sub>Db</sub> 기저</th><th>C<sub>Di</sub> 유도</th><th>C<sub>D</sub> 합</th><th>D [N]</th><th>L/D</th></tr></thead>
+            <tbody>
+              <tr><th>0.5</th><td>0.0195</td><td>0.0000</td><td>0.0072</td><td>0.0022</td><td>0.0289</td><td>106</td><td>3.23</td></tr>
+              <tr><th>0.8</th><td>0.0181</td><td>0.0000</td><td>0.0072</td><td>0.0006</td><td>0.0258</td><td>188</td><td>1.83</td></tr>
+              <tr><th>1.1</th><td>0.0168</td><td><strong>0.0328</strong></td><td>0.0150</td><td>0.0003</td><td><strong>0.0649</strong></td><td><strong>726</strong></td><td>0.47</td></tr>
+              <tr><th>1.5</th><td>0.0157</td><td>0.0289</td><td>0.0113</td><td>0.0002</td><td>0.0562</td><td>702</td><td>0.49</td></tr>
+              <tr><th>2.0</th><td>0.0147</td><td>0.0227</td><td>0.0092</td><td>0.0003</td><td>0.0469</td><td>556</td><td>0.62</td></tr>
+              <tr><th>2.5</th><td>0.0139</td><td>0.0195</td><td>0.0079</td><td>0.0004</td><td>0.0417</td><td>411</td><td>0.84</td></tr>
+              <tr><th>3.0</th><td>0.0129</td><td>0.0174</td><td>0.0070</td><td>0.0005</td><td>0.0377</td><td>333</td><td>1.03</td></tr>
+              <tr><th>3.5</th><td>0.0116</td><td>0.0158</td><td>0.0062</td><td>0.0005</td><td>0.0341</td><td>324</td><td>1.06</td></tr>
+              <tr><th>4.0</th><td>0.0105</td><td>0.0146</td><td>0.0057</td><td>0.0005</td><td>0.0312</td><td>307</td><td>1.12</td></tr>
+              <tr><th>4.5</th><td>0.0096</td><td>0.0136</td><td>0.0052</td><td>0.0005</td><td>0.0289</td><td>286</td><td>1.20</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-2. 1g 수평비행에서 L/D가 1을 넘는 것은 M 3.0부터다 — “천음속에서는 날개가 아니라 엔진이 이긴다”는 말이 이 표에서 나온다. 여기서 L/D는 1g 트림 값이고, 최대 양항비는 받음각 8°(M 0.8)에서 6.31이다(그림 8-1b).</figcaption>
+        </figure>
+
+        <p>두 번째 결론은 <strong>고도가 가장 싼 지렛대</strong>라는 것이다. 항력은 q에 정비례하고, q는 밀도에 비례한다 — 같은 마하에서 고도를 2~4 km 올리면 항력이 30~50 %씩 빠진다. 표 4-3이 그 민감도다.</p>
+
+        <section class="formula-card" id="eq-8-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 8-2</span><h3 class="formula-card__title">추력 여유와 양항비 — 여유는 추력 빼기 항력, 고도는 동압으로 항력을 바꾼다</h3></div>
+          <p class="formula-card__where">T 공기흡입 218 N (M 1.1) · 보조 400 / 440 / 580 N · q 37.3 kPa · S_ref 0.30 m² · 질량 35.0 kg</p>
+          <p class="formula-card__why">여유가 양수면 가속하고 음수면 감속한다. 같은 마하에서 고도를 올리면 밀도가 줄어 동압이 줄고, 항력도 같은 비율로 준다. 보조 로켓은 25 s 동안만 더해지므로 총 운동량(ΔV)으로 환산해 견준다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">추력 여유</span><span class="eq-body">ΔT = T(M) − D · D = q·S<sub>ref</sub>·C<sub>D</sub> · q = ½ρV² · V = M·a</span></div>
+            <div class="eq-line"><span class="eq-label">양항비</span><span class="eq-body">L/D = C<sub>L</sub> / C<sub>D</sub></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 1.1 · 6.5 km)</span><span class="eq-body">q 37.3 kPa → D 726 N → ΔT = 218 − 726 = <strong>−508 N</strong> · +400 N → <strong>−108 N</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 1.1 · 8 km)</span><span class="eq-body">q 30.2 kPa → D 592 N → +400 N 여유 <strong>+26 N</strong> · 10 km → 446 N → <strong>+172 N</strong></span></div>
+            <div class="eq-line"><span class="eq-label">펄스 크기</span><span class="eq-body">726 − 218 = 508 N여야 0 → +40 N 여유면 <strong>550 N</strong>, +70 N이면 <strong>580 N</strong></span></div>
+            <div class="eq-line"><span class="eq-label">운동량</span><span class="eq-body">ΔV = F·t / m → 400 N × 25 s ÷ 35 kg = <strong>286 m/s</strong> · 440 N 314 · 580 N <strong>414 m/s</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">ΔT · T(M)</td><td><span class="sym-term">추력 여유 · 마하별 추력</span> <span class="sym-origin">(thrust margin / thrust at Mach number)</span><br><span class="sym-desc">양수면 가속 · 5장 1D 추력표</span></td><td class="sym-unit-cell">N</td></tr>
+            <tr><td class="sym-cell">D · q · ρ</td><td><span class="sym-term">항력 · 동압 · 밀도</span> <span class="sym-origin">(drag / dynamic pressure / density)</span><br><span class="sym-desc">q = ½ρV² — 고도 상향이 항력을 줄이는 통로</span></td><td class="sym-unit-cell">N · Pa · kg/m³</td></tr>
+            <tr><td class="sym-cell">V · a · L/D</td><td><span class="sym-term">속도 · 소리 속도 · 양항비</span> <span class="sym-origin">(velocity / speed of sound / lift-to-drag ratio)</span><br><span class="sym-desc">V = M·a · 1g 트림 L/D는 표 4-2</span></td><td class="sym-unit-cell">m/s · m/s · –</td></tr>
+            <tr><td class="sym-cell">ΔV · t · m</td><td><span class="sym-term">속도 증분 · 분사 시간 · 질량</span> <span class="sym-origin">(velocity increment / burn time / mass)</span><br><span class="sym-desc">보조 로켓 25 s 한정(5장) · 중력·항력 손실 무시한 1차 값</span></td><td class="sym-unit-cell">m/s · s · kg</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> ΔV는 “로켓만 켰을 때 얻는 속도 증분”의 상한이다 — 25 s 동안 항력과 중력이 계속 빼먹으므로 실제 증분은 더 작다. 9장 3-DOF가 그 손실을 시간축으로 계산한다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-3. 고도 상향 민감도 — 같은 마하, 고도만 올리면 (1차 해석)</caption>
+            <thead><tr><th>M</th><th>고도 [km]</th><th>q [kPa]</th><th>항력 D [N]</th><th>여유 [N]</th><th>+400 N 여유</th><th>판정</th></tr></thead>
+            <tbody>
+              <tr><th>1.1</th><td>6.5 (기준)</td><td>37.3</td><td>726</td><td>−508</td><td>−108</td><td>불가</td></tr>
+              <tr><th>1.1</th><td>8.0</td><td>30.2</td><td>592</td><td>−374</td><td><strong>+26</strong></td><td>로켓으로 통과</td></tr>
+              <tr><th>1.1</th><td>10.0</td><td>22.4</td><td>446</td><td>−228</td><td><strong>+172</strong></td><td>여유 큼</td></tr>
+              <tr><th>1.1</th><td>12.0</td><td>16.4</td><td>333</td><td>−115</td><td>+285</td><td>포착 유량 확인 필요</td></tr>
+              <tr><th>1.5</th><td>12.0</td><td>30.4</td><td>521</td><td>−289</td><td><strong>+111</strong></td><td>로켓으로 통과</td></tr>
+              <tr><th>1.5</th><td>14.0</td><td>22.2</td><td>388</td><td>−156</td><td>+244</td><td>여유 큼</td></tr>
+              <tr><th>2.0</th><td>16.0</td><td>28.8</td><td>414</td><td>−165</td><td>+235</td><td>로켓으로 통과</td></tr>
+              <tr><th>4.0</th><td>26.0</td><td>24.1</td><td>233</td><td><strong>+57</strong></td><td>—</td><td>DMRJ 단독 통과</td></tr>
+              <tr><th>4.5</th><td>27.5</td><td>24.3</td><td>217</td><td><strong>+24</strong></td><td>—</td><td>DMRJ 단독 통과</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-3. <strong>고도 8~10 km 상향 또는 550~600 N 펄스</strong> — 7장을 넘겨받은 이 장의 첫 번째 처방이다. 단, 고도를 올리면 같은 유량을 담으려 흡입구가 커지고(5장 포착 면적 34.8 cm²), 1g C<sub>L</sub>이 커져 유도 항력이 조금 는다(표에 이미 포함). 흡입구 압력 회복·탈설계는 이 1차 모델 밖이다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch08-fig1-drag-thrust.png" width="1600" height="1320" loading="lazy" decoding="async" alt="2패널 차트. (a)는 마하 0.5에서 4.5까지의 항력을 마찰·조파·기저·유도 성분으로 쌓아 올린 면적과, 공기흡입 추력 및 400·440·580 N 보조 로켓을 더한 곡선을 함께 그렸다. 마하 1.1에서 항력이 726 N으로 뾰족하게 솟고 공기흡입 218 N과 크게 벌어지며 마하 3.0에서 333 N 대 359 N으로 처음 만난다. (b)는 공력 DB v0.1의 마하·받음각 격자에서 L/D 히트맵을 그리고, 마하 0.5·1.1·3.0의 받음각별 양력계수와 항력계수 곡선을 함께 보여 준다.">
+          <figcaption>그림 8-1. <strong>M 0.5~4.5 항력·추력 매칭과 공력 DB v0.1</strong> — (a) 항력 4성분을 쌓아 올린 면(마찰 연파랑 · 조파 주황 · 기저 노랑 · 유도 초록) 위에 공기흡입 추력(파랑 실선)과 보조 로켓 3안(파선)을 겹쳤다. <strong>M 1.1(6.5 km) 726 N</strong>이 뾰족한 봉우리이고, <strong>M 3.0(21 km) 333 vs 359 N</strong>이 첫 양수 전환이다. (b) <code>aero_db_v0.1.csv</code>만 읽어 그린 <strong>L/D 히트맵</strong> — 최대 6.31(M 0.8 · α 8°), M 1.1 · α 8°에서 3.30. 아래 작은 패널은 M 0.5 · 1.1 · 3.0의 α별 C<sub>L</sub>(실선)과 C<sub>D</sub>×10(파선)이다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>정직하게 짚어 둔다 — 3·4장 “천음속 638 N”과 8장 “726 N”은 왜 다른가</strong>
+          3·4장은 <strong>q 25 kPa · C<sub>d</sub> 0.085(한 덩어리)</strong>로 638 N을 잡았다. 8장은 <strong>6.5 km(q 37.3 kPa) · 4성분 C<sub>D</sub> 0.0649</strong>로 726 N을 얻었다. 기준이 둘 다 다르다 — 같은 q 25 kPa에서 8장 4성분 모델은 <strong>493 N</strong>(M 1.1 · 9.3 km)이고, 0.085는 보수적 상한이었다. 즉 <strong>638 N은 “나쁜 날의 상한”, 726 N은 “통로 6.5 km의 1차 값”</strong>이다. 이 두 숫자가 다르게 도는 것 자체가 5절 공력 DB를 만드는 이유다 — 다음부터는 <strong>한 파일</strong>만 본다.
+        </div>
+
+        <div class="callout">
+          <strong>처방 세 가지 — 천음속 골짜기를 넘는 가장 싼 순서</strong>
+          ① <strong>고도 8~10 km 상향</strong> — M 1.1에서 항력 726 → 592(8 km) → 446 N(10 km). 400 N 로켓과 함께면 +26 N / +172 N. 가장 값싼 해법이지만 흡입구·압력 회복 재설계가 따라온다.<br>
+          ② <strong>펄스 550~600 N</strong> — 6.5 km 그대로라면 726 − 218 = 508 N이 필요하다. 550 N이면 +42 N, 580 N이면 +72 N. 대신 25 s 분사 동안 운동량은 400 N 286 m/s → 580 N 414 m/s로 커진다(질량 35 kg 기준).<br>
+          ③ <strong>M 4.0~4.5는 고도 +2 km</strong> — 24 → 26 km에서 307 → 233 N(+57 N), 25.5 → 27.5 km에서 286 → 217 N(+24 N). DMRJ 단독으로 닫힌다.
+        </div>
+
+        <h2 id="sec5">5. 공력 테이블(Aero DB) — 스컹크 웍스식 단일 출처</h2>
+        <p>지금까지 숫자가 어긋난 자리가 한 번 있었다 — 4장의 650 N과 5장의 618 N, 그리고 이 장의 726 N. 문서마다 항력을 따로 계산하면 <strong>“어느 숫자가 진짜인가”</strong>가 매번 다시 올라온다. 스컹크 웍스가 기준선 시트를 한 장으로 고정했듯, 공력도 <strong>파일 한 장</strong>으로 고정한다. 이름이 <strong>공력 DB(공력 데이터베이스, Aerodynamic Database)</strong>, 파일이 <code>aero_db_v0.1.csv</code>다.</p>
+        <p>설계는 단순하다. <strong>마하 14점 × 받음각 8점 = 112행</strong>, 한 행에 <strong>C_L(양력) · C_D_on(동력 ON 항력) · C_D_off(동력 OFF 항력) · C_m(피칭 모멘트)</strong>와 양항비 두 개를 담는다. “<strong>동력 ON/OFF</strong>”를 나눈 이유는 9장 궤적이 <strong>추진 중(CD_on)</strong>과 <strong>활공·감속(CD_off)</strong>을 오가기 때문이고, <strong>C_m</strong>을 넣은 이유는 3장의 정적 안정 여유(SM 5.42 → 12.92 % L)를 표 안에 미리 새겨 두기 위해서다.</p>
+
+        <section class="formula-card" id="eq-8-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 8-3</span><h3 class="formula-card__title">공력 테이블을 만든 규칙 — 양력 기울기 · 유도 항력 · 정적 안정 여유</h3></div>
+          <p class="formula-card__where">M 0.3~5.0 (14점) × α −2°~+12° (8점) = 112행 · S_ref 0.30 m² · L_ref 2.40 m · MRC x 1.236 m</p>
+          <p class="formula-card__why">표는 격자 위의 숫자지만, 그 숫자를 만든 규칙은 세 줄이다. 양력은 받음각에 비례하고(기울기는 마하에 따라 천음속에서 꺾인다), 항력은 영양력 항력에 양력의 제곱을 더한 꼴이며, 피칭 모멘트는 정적 안정 여유만큼 양력에 비례해 기수를 숙인다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">양력 기울기</span><span class="eq-body">C<sub>Lα</sub>(M) = 2.6/√(1+0.15M²) × (1 − 0.15·e<sup>−((M−1.05)/0.18)²</sup>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 0.5 · 1.1 · 4.0)</span><span class="eq-body">C<sub>Lα</sub> 2.55 · <strong>2.06</strong> · 1.41 [1/rad] (천음속 딥 −15 %)</span></div>
+            <div class="eq-line"><span class="eq-label">양력</span><span class="eq-body">C<sub>L</sub>(M, α) = C<sub>Lα</sub>(M) · α[rad]</span></div>
+            <div class="eq-line"><span class="eq-label">항력 ON / OFF</span><span class="eq-body">C<sub>D,on</sub> = C<sub>D0,on</sub>(M) + K(M)·C<sub>L</sub>² · C<sub>D,off</sub> = C<sub>D0,on</sub> + 0.35·C<sub>Db</sub> + K·C<sub>L</sub>²</span></div>
+            <div class="eq-line"><span class="eq-label">피칭 모멘트</span><span class="eq-body">C<sub>m</sub> = −SM(M) · C<sub>L</sub> · SM = 5.42 % (M≤0.8) → 7.04 % (M 1.1) → 12.92 % (M≥2.0)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 1.1 · α 4°)</span><span class="eq-body">C<sub>L</sub> 0.1438 · C<sub>D,on</sub> <strong>0.07026</strong> · C<sub>D,off</sub> 0.07551 · C<sub>m</sub> −0.01012 · L/D 2.05</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 4.5 · α 8°)</span><span class="eq-body">C<sub>L</sub> 0.1807 · C<sub>D,on</sub> 0.04113 · C<sub>D,off</sub> 0.04297 · C<sub>m</sub> −0.02334 · L/D 4.39</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">C<sub>Lα</sub> · α</td><td><span class="sym-term">양력 기울기 · 받음각</span> <span class="sym-origin">(lift-curve slope / angle of attack)</span><br><span class="sym-desc">2.55~1.41 1/rad · −2°~+12° (라디안으로 변환해 곱)</span></td><td class="sym-unit-cell">1/rad · °</td></tr>
+            <tr><td class="sym-cell">C<sub>L</sub> · C<sub>D,on</sub> · C<sub>D,off</sub></td><td><span class="sym-term">양력계수 · 동력 ON/OFF 항력계수</span> <span class="sym-origin">(lift / powered / unpowered drag coefficient)</span><br><span class="sym-desc">OFF는 노즐 닫힘 → 기저 항력 ×1.35</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">C<sub>D0,on</sub> · K</td><td><span class="sym-term">영양력 항력 · 유도 항력 계수</span> <span class="sym-origin">(zero-lift drag / induced-drag factor)</span><br><span class="sym-desc">M 1.1에서 0.06469 · 0.275 (1/rad²)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">C<sub>m</sub> · SM</td><td><span class="sym-term">피칭 모멘트계수 · 정적 안정 여유</span> <span class="sym-origin">(pitching-moment coefficient / static margin)</span><br><span class="sym-desc">MRC x 1.236 m(이륙 무게중심) 기준 · SM은 L의 비</span></td><td class="sym-unit-cell">– · % L</td></tr>
+            <tr><td class="sym-cell">MRC</td><td><span class="sym-term">피칭 모멘트 기준점</span> <span class="sym-origin">(moment reference center)</span><br><span class="sym-desc">x 1.236 m — 이륙 무게중심(4장 기준선 시트)</span></td><td class="sym-unit-cell">m</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> v0.1은 <strong>선형 양력</strong>이다 — 실속(α 12° 이상)과 조종면 편향은 들어 있지 않다. 격자 밖(M 5.0 초과, α −2° 미만)은 <strong>외삽하지 않는다</strong>. 이 세 줄은 v0.5 CFD에서 비선형·조종면까지 확장할 자리다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch08-fig2-aerodb-workflow.png" width="1600" height="1070" loading="lazy" decoding="async" alt="공력 DB 단일 출처 아키텍처 도해. 왼쪽의 1차 해석 모델(기준 기체, 항력 4성분, 양력 기울기·안정 여유, 생성 스크립트)이 가운데의 aero_db_v0.1.csv 표(열 8개, 112행)를 만들고, 오른쪽의 네 소비자 — 3-DOF 궤적 시뮬레이션, 6-DOF·제어·HILS, 추력 여유·최적 고도, 구조 하중·열 — 가 이 파일을 읽는다. 아래에는 v0.1 1차 해석에서 v0.5 CFD, v1.0 풍동·비행 역산으로 가는 갱신 루프가 화살표로 이어지고, 새 버전을 끼우면 네 소비자가 같은 날 다시 계산된다고 적혀 있다.">
+          <figcaption>그림 8-2. <strong>공력 DB 단일 출처 아키텍처</strong> — ① 1차 해석 모델이 <code>aero_db_v0.1.csv</code>(112행)를 만들고, ③ 네 소비자(9장 3-DOF · 6-DOF/HILS · 추력 여유 · 구조 하중)가 같은 파일을 읽는다. ④ v0.1(1차) → v0.5(CFD) → v1.0(풍동·비행)으로 <strong>파일 이름만 바꿔 끼우면</strong> 네 소비자가 한 번에 같은 숫자로 다시 계산된다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. <code>aero_db_v0.1.csv</code> 스키마 — 열 8개 · 112행 (머리글 1줄 + 데이터 112줄)</caption>
+            <thead><tr><th>열</th><th>의미</th><th>범위 · 값</th><th>3-DOF(9장)에서 쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><th>M</th><td>비행 마하수</td><td>0.3 · 0.5 · 0.8 · 1.0 · 1.1 · 1.2 · 1.5 · 2.0 · 2.5 · 3.0 · 3.5 · 4.0 · 4.5 · 5.0 (14점)</td><td>보간 축</td></tr>
+              <tr><th>alpha_deg</th><td>받음각 [°]</td><td>−2 · 0 · 2 · 4 · 6 · 8 · 10 · 12 (8점)</td><td>보간 축</td></tr>
+              <tr><th>C_L</th><td>양력계수</td><td>−0.090 ~ +0.54 (선형 1차)</td><td>L = q·S_ref·C_L → 수직 가속도</td></tr>
+              <tr><th>C_D_on</th><td>동력 ON 항력계수</td><td>0.0267 ~ 0.092 (M 1.1 α 8° 정점)</td><td>추진 중 항력 D = q·S_ref·C_D</td></tr>
+              <tr><th>C_D_off</th><td>동력 OFF 항력계수</td><td>C_D_on + 0.35·C_Db (약 +3~8 %)</td><td>활공·감속 구간 항력</td></tr>
+              <tr><th>C_m</th><td>피칭 모멘트계수 (MRC 1.236 m)</td><td>−0.032 ~ +0.0049</td><td>트림 받음각·조종면 권한 (6-DOF)</td></tr>
+              <tr><th>L_over_D_on</th><td>양항비 (동력 ON)</td><td>최대 6.31 (M 0.8 · α 8°)</td><td>순항 성능·활공 거리</td></tr>
+              <tr><th>L_over_D_off</th><td>양항비 (동력 OFF)</td><td>최대 6.00</td><td>회수 활공 거리</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1. <strong>열 이름은 고정</strong>이고 참조값(S_ref 0.30 m² · L_ref 2.40 m · W 343.2 N · MRC 1.236 m)은 CSV 머리글이 아니라 <strong>9장 스크립트의 상수</strong>로 둔다 — 파일은 순수 숫자 표다. 격자 사이는 M·α <strong>이중선형 보간</strong>, 격자 밖은 외삽 금지.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-2. <code>aero_db_v0.1.csv</code>의 실제 행 (발췌 8행 — 파일 그대로)</caption>
+            <thead><tr><th>M</th><th>α [°]</th><th>C_L</th><th>C_D_on</th><th>C_D_off</th><th>C_m</th><th>L/D_on</th><th>L/D_off</th></tr></thead>
+            <tbody>
+              <tr><th>0.30</th><td>−2</td><td>−0.0902</td><td>0.03027</td><td>0.03279</td><td>+0.00489</td><td>−2.979</td><td>−2.750</td></tr>
+              <tr><th>0.50</th><td>4</td><td>0.1782</td><td>0.03457</td><td>0.03709</td><td>−0.00966</td><td>5.155</td><td>4.805</td></tr>
+              <tr><th>1.10</th><td>0</td><td>0.0000</td><td>0.06466</td><td>0.06991</td><td>0.00000</td><td>0.000</td><td>0.000</td></tr>
+              <tr><th>1.10</th><td>4</td><td>0.1438</td><td>0.07026</td><td>0.07551</td><td>−0.01012</td><td>2.047</td><td>1.904</td></tr>
+              <tr><th>1.10</th><td>8</td><td>0.2876</td><td>0.08707</td><td>0.09232</td><td>−0.02025</td><td>3.303</td><td>3.115</td></tr>
+              <tr><th>3.00</th><td>4</td><td>0.1184</td><td>0.04197</td><td>0.04440</td><td>−0.01530</td><td>2.821</td><td>2.667</td></tr>
+              <tr><th>4.50</th><td>8</td><td>0.1807</td><td>0.04113</td><td>0.04297</td><td>−0.02334</td><td>4.392</td><td>4.205</td></tr>
+              <tr><th>5.00</th><td>12</td><td>0.2499</td><td>0.05174</td><td>0.05344</td><td>−0.03228</td><td>4.829</td><td>4.675</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-2. <code>C_m</code>은 받음각이 양수면 음수다(기수를 숙이는 방향 = 정적으로 안정). <code>C_D_off</code>는 <code>C_D_on</code>보다 3~8 % 크다 — 노즐이 닫히면 기저 항력이 35 % 커지기 때문이다. α 0°는 양력 0이라 L/D가 0으로 적힌다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-3. 공력 DB 버전 관리 — v0.1 → v0.5 → v1.0</caption>
+            <thead><tr><th>버전</th><th>무엇으로 만드나</th><th>바뀌는 것</th><th>근거 · 검증</th></tr></thead>
+            <tbody>
+              <tr><th>v0.1 (오늘)</th><td>1차 해석 — 4성분 항력 · 선형 양력 · SM 상수</td><td>격자 112행 · <strong>±10~15 % 오차 가정</strong> · 실속·조종면 없음</td><td>이 장 <code>generate_aero_db_v01.py</code> · 대화 계산과 100 % 일치</td></tr>
+              <tr><th>v0.5 (CFD)</th><td>M·α 전점 RANS/Euler (천음속은 RANS, 초음속은 Euler)</td><td>충격파 위치·기저 압력·SERN 추력·분리까지</td><td>격자 수렴 지수 GCI 3단 · 17편·20편 절차</td></tr>
+              <tr><th>v1.0 (비행 확정)</th><td>풍동 계측 + 비행 역산(G3·G4)</td><td>천음속 골짜기·기저 항력·포착 유량 실측 보정</td><td>4장 게이트 G3(풍동)·G4(첫 비행) 통과 값</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-3. 버전은 <strong>파일 이름</strong>에 붙는다(<code>aero_db_v0.5.csv</code>). 9장 스크립트의 파일 이름 한 줄만 바꾸면 궤적 전체가 새 공력으로 다시 계산된다 — “숫자가 서로 다른 문서”가 생길 자리가 없어진다.</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 기체 구조·내열 소재 — 25.0 kg 건조 예산</h2>
+        <p>이제 두 번째 숙제다. 4장 기준선 시트는 건조 25.0 kg(성장 여유 2.5 kg 포함)을 “구조·추진·전장·회수”로 뭉쳐 두었다. 8장은 그 25.0 kg을 <strong>부위별 소재 배분표</strong>로 쪼갠다 — 어느 자리가 가장 뜨겁고, 그 자리에 어떤 소재가 서며, 얼마나 무거운가.</p>
+        <p>배분의 원칙은 셋이다. ① <strong>열이 센 곳부터 소재를 정한다</strong> — 정체점(코끝·립)은 복사 평형 2,350~2,875 K, 그 뒤는 900~1,200 K, 그 뒤는 100~250 °C로 온도가 계단처럼 내려간다. ② <strong>하중은 가벼운 것이 받는다</strong> — 주동체·날개의 굽힘은 CFRP/알루미늄 허니콤 샌드위치가, 열을 받는 구조는 Ti·Inconel이 맡는다. ③ <strong>여유 2.5 kg은 건드리지 않는다</strong> — 4장 R9의 천음속 여유 +12 N을 지키는 상한선이다.</p>
+
+        <section class="formula-card" id="eq-8-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 8-4</span><h3 class="formula-card__title">정체점 열유속 · 복사 평형 온도 · 소재가 버티는 열유속의 상한</h3></div>
+          <p class="formula-card__where">K 1.83×10⁻⁴ (SI, 지구 공기) · ε 0.85 · σ 5.670×10⁻⁸ W/(m²·K⁴) · R<sub>n</sub> 2 · 5 · 10 mm</p>
+          <p class="formula-card__why">뾰족한 정체점(코끝·흡입구 립)에 열이 몰린다. 그 열을 표면이 복사로 다 내보낸다고 보고 온도를 구하면 “어느 소재가 버티나”가 바로 나오고, 같은 식을 뒤집으면 “소재가 버티는 열유속의 상한”이 나온다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정체점 열유속</span><span class="eq-body">q<sub>s</sub> = K · √(ρ<sub>∞</sub>/R<sub>n</sub>) · V<sub>∞</sub>³</span></div>
+            <div class="eq-line"><span class="eq-label">복사 평형</span><span class="eq-body">T<sub>rad</sub> = ( q<sub>s</sub> / (εσ) )<sup>1/4</sup></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 6 · 30 km · R 2 mm)</span><span class="eq-body">q<sub>s</sub> <strong>3.29 MW/m²</strong> → T<sub>rad</sub> <strong>2,875 K</strong> (3장 표 5-3)</span></div>
+            <div class="eq-line"><span class="eq-label">반경을 키우면</span><span class="eq-body">R 10 mm → 3.29×√(2/10) = <strong>1.47 MW/m²</strong> → 2,351 K · R 5 mm → 2.08 → 2,564 K</span></div>
+            <div class="eq-line"><span class="eq-label">소재 상한</span><span class="eq-body">q<sub>allow</sub> = εσ·T<sub>limit</sub>⁴ → Ti 400 °C <strong>9.9 kW/m²</strong> · Inconel 625 650 °C 35 · C-SiC 1,400 °C 378 · W 2,900 K 3.41 MW/m²</span></div>
+            <div class="eq-line"><span class="eq-label">열확산 시간</span><span class="eq-body">t ≈ d²/α<sub>t</sub>, α<sub>t</sub> = k/(ρc) → 실리카 타일 20 mm <strong>960 s</strong> · Ti-6Al-4V 5 mm <strong>8.7 s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">뒤집어 보면</span><span class="eq-body">Ti가 1,500 K에서 버티려면 q ≤ 0.244 MW/m² → R = 2 mm×(3.29/0.244)² = <strong>364 mm</strong> (불가)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">q<sub>s</sub> · K</td><td><span class="sym-term">정체점 대류 열유속 · Sutton–Graves 상수</span> <span class="sym-origin">(stagnation-point convective heat flux / Sutton–Graves constant)</span><br><span class="sym-desc">1.83×10⁻⁴ (지구 공기, SI) · 3장 식 5-2와 같은 식</span></td><td class="sym-unit-cell">W/m² · kg<sup>½</sup>/m</td></tr>
+            <tr><td class="sym-cell">ρ<sub>∞</sub> · V<sub>∞</sub> · R<sub>n</sub></td><td><span class="sym-term">자유류 밀도 · 속도 · 정체점 반경</span> <span class="sym-origin">(freestream density / velocity / nose radius)</span><br><span class="sym-desc">열유속 ∝ √ρ · V³ · R<sup>−0.5</sup> — 반경이 2배면 √2배 줄어든다</span></td><td class="sym-unit-cell">kg/m³ · m/s · m</td></tr>
+            <tr><td class="sym-cell">T<sub>rad</sub> · ε · σ</td><td><span class="sym-term">복사 평형 온도 · 방사율 · 슈테판–볼츠만 상수</span> <span class="sym-origin">(radiative equilibrium temperature / emissivity / Stefan–Boltzmann constant)</span><br><span class="sym-desc">ε 0.85 (C-SiC·타일 코팅 대표값) · σ 5.670×10⁻⁸</span></td><td class="sym-unit-cell">K · – · W/(m²·K⁴)</td></tr>
+            <tr><td class="sym-cell">q<sub>allow</sub> · T<sub>limit</sub></td><td><span class="sym-term">소재가 복사로 버티는 열유속 · 연속 사용 온도</span> <span class="sym-origin">(allowable radiative heat flux / temperature limit)</span><br><span class="sym-desc">같은 식을 뒤집은 값 — 소재 선택의 첫 번째 관문</span></td><td class="sym-unit-cell">W/m² · K</td></tr>
+            <tr><td class="sym-cell">d · α<sub>t</sub> · k · ρ · c</td><td><span class="sym-term">두께 · 열확산 계수 · 열전도율 · 밀도 · 비열</span> <span class="sym-origin">(thickness / thermal diffusivity / conductivity / density / specific heat)</span><br><span class="sym-desc">α<sub>t</sub> = k/(ρc) — 열이 두께 d를 지나가는 데 걸리는 시간의 척도</span></td><td class="sym-unit-cell">m · m²/s · W/(m·K) · kg/m³ · J/(kg·K)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 이 식은 <strong>냉벽(cold wall) 1차</strong>이고, 표면이 복사로만 열을 내보낸다고 본다. 실제로는 경계층 열전달·촉매 재결합·낮은 방사율 코팅이 들어간다. 그래도 “<strong>Ti 단독으로는 3.29 MW/m²를 못 버틴다</strong>”는 결론은 이 식으로 충분하다 — Ti의 허용 열유속이 9.9 kW/m²로 열유속의 1/330이기 때문이다.</p>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch08-fig3-structure-tps.png" width="1600" height="1830" loading="lazy" decoding="async" alt="기체 구조·내열 소재 배치 단면도. 위 A는 기수 좌향의 2단계 형상 측단면으로, 기수 둔두 캡(C-SiC와 텅스텐), 흡입구 립과 8도 전압축 램프(Ti-6Al-4V와 C-SiC 선단), 주동체 표피(CFRP와 알루미늄 허니콤 샌드위치), 이중 델타 날개, JP-7 연료 탱크(Ti-6Al-4V), DMRJ 연소실과 배기 덕트(Inconel 625), SERN 램프(C-SiC CMC와 Inconel 625), TPS 열차단층이 번호로 표시되어 있다. 아래 B는 12행의 부위별 소재·설계 온도·질량 표이고, 오른쪽 C는 건조 25.0 kg 스택 막대(구조·TPS 53퍼센트, 추진 22퍼센트, 전장·회수 15퍼센트, 여유 10퍼센트)와 소재 범례다.">
+          <figcaption>그림 8-3. <strong>기체 구조·내열 소재 배치 단면도 — 건조 25.0 kg 배분</strong> — (A) 기수 좌향(←), 유동 →. ① 기수 캡 C-SiC+W(0.8 kg) → ② 립·램프 C-SiC+Ti(1.5) → ③ 주동체 CFRP/Al 허니콤(4.2) → ④ 날개 CFRP(2.1) → ⑤ 탱크 Ti-6Al-4V(1.3) → ⑥ SERN C-SiC CMC+Inconel(1.9) → ⑦ TPS 절연(1.4) → ⑧ DMRJ Inconel(1.6). (B) 12행 표가 부위·소재·온도·질량을 1:1로 받는다. (C) 구조·TPS 13.2 kg = S<sub>wet</sub> 1.95 m²당 <strong>6.8 kg/m²</strong>.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 건조 25.0 kg 배분표 — 부위 · 소재 · 설계 온도 · 질량 (초안)</caption>
+            <thead><tr><th>번호 · 부위</th><th>소재</th><th>설계 온도 · 환경</th><th>질량 [kg]</th></tr></thead>
+            <tbody>
+              <tr><th>① 기수 둔두 캡 (교체형)</th><td>C-SiC + W 팁 (R 10 mm)</td><td>2,350~2,875 K (복사 평형)</td><td>0.8</td></tr>
+              <tr><th>② 흡입구 립 · 전압축 램프</th><td>C-SiC 선단 + Ti-6Al-4V 카울</td><td>3.29 MW/m² @R 2 mm → 2,875 K</td><td>1.5</td></tr>
+              <tr><th>③ 주동체 표피 · 내부 골격</th><td>CFRP / Al 허니콤 샌드위치</td><td>100~250 °C (TPS 이면)</td><td>4.2</td></tr>
+              <tr><th>④ 날개 (이중 델타)</th><td>CFRP 스킨 + 탄소 스파</td><td>120~260 °C</td><td>2.1</td></tr>
+              <tr><th>⑤ 연료 탱크 · 재생냉각 배관</th><td>Ti-6Al-4V</td><td>JP-7 20~120 °C · 벽 ≤400 °C</td><td>1.3</td></tr>
+              <tr><th>⑥ SERN 램프 패널</th><td>C-SiC CMC + Inconel 625</td><td>900~1,200 K (냉각 650~900 K)</td><td>1.9</td></tr>
+              <tr><th>⑦ TPS 열차단 · 절연</th><td>실리카·코르크 + Al 포일</td><td>열면 ~1,000 K → 이면 ≤150 °C</td><td>1.4</td></tr>
+              <tr><th>⑧ DMRJ 연소실 · 배기 덕트</th><td>Inconel 625 (재생냉각)</td><td>연소 2,150 K · 벽 ≤900 K</td><td>1.6</td></tr>
+              <tr><th>— 미니 J58 · 보조 로켓 건조</th><td>Ti · Inconel · OFHC 구리</td><td>터보 1,140 K · 로켓 3,000 K</td><td>4.0</td></tr>
+              <tr><th>— 전장 · 전원 · FTS · 서보</th><td>Al 합금 · PCB · Li 배터리</td><td>≤60 °C (열차단 판 뒤)</td><td>2.1</td></tr>
+              <tr><th>— 회수 (낙하산 · 에어백 · 스키드)</th><td>나일론 · 실리카 · Al 합금</td><td>≤80 °C</td><td>1.6</td></tr>
+              <tr><th>— 성장 여유 (10 %)</th><td>— (미배정)</td><td>—</td><td>2.5</td></tr>
+              <tr><th>합계 (건조 질량)</th><td colspan="2">구조·TPS 13.2 + 추진 5.6 + 전장·회수 3.7 + 여유 2.5</td><td><strong>25.0</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-1. 4장 기준선 시트의 “건조 25.0 kg(추진·전장·회수 포함)”을 그대로 받아 부위별로 쪼갠 값이다. <strong>구조·TPS 13.2 kg ÷ S<sub>wet</sub> 1.95 m² = 6.8 kg/m²</strong> — CFRP 샌드위치 2~3 · Ti 구조 5~8 · TPS 2~4 kg/m² 범위 안의 보수적 값이다.</figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 소재 이야기 — CFRP · Al 허니콤 · Ti-6Al-4V · Inconel 625 · C-SiC · W · TPS</h2>
+        <p>같은 “구조재”라도 온도 앞에서는 완전히 다른 재료가 된다. 7장이 임펠러 하나에서 인코넬·티타늄·알루미늄을 갈랐듯, 8장은 기체 전체를 <strong>온도 순서</strong>로 줄 세운다. 맨 앞에 <strong>C-SiC(탄화규소 세라믹 기지 복합재, Carbon-fiber-reinforced Silicon Carbide)</strong>와 <strong>W(텅스텐)</strong>, 그 뒤에 <strong>CMC(세라믹 기지 복합재, Ceramic Matrix Composite)</strong>·<strong>Inconel 625(니켈 초합금)</strong>, 그 뒤에 <strong>Ti-6Al-4V(티타늄 합금)</strong>와 <strong>CFRP(탄소섬유 강화 플라스틱, Carbon Fiber Reinforced Polymer)</strong>, 마지막으로 <strong>TPS(열보호 시스템, Thermal Protection System)</strong> 절연이 선다.</p>
+        <p>여기서 꼭 짚어야 할 것이 하나 있다. 3장은 “립은 R 5~15 mm로 두고 1.5~2.1 MW/m² · 2,350~2,560 K을 견디는 세라믹·탄소복합 재료를 쓴다”고 했다. 8장에서 식 8-4로 확인하니 <strong>Ti-6Al-4V 단독으로는 3.29 MW/m²(2,875 K)를 절대 못 버틴다</strong> — Ti의 400 °C 한계에서 복사로 내보낼 수 있는 열유속이 9.9 kW/m²로 <strong>1/330</strong>이다(용융점 1,933 K에서도 0.35 MW/m²). 그래서 그림 8-3의 립은 <strong>C-SiC 선단 + Ti-6Al-4V 카울</strong>이다 — 정점의 열은 C-SiC가 받고, 하중은 그 뒤의 Ti가 진다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-1. 소재 7종 — 밀도 · 연속 사용 한계 · 복사로 버티는 열유속 · 쓰는 곳</caption>
+            <thead><tr><th>소재</th><th>ρ [kg/m³]</th><th>연속 한계</th><th>복사 허용 q</th><th>열확산 (10 mm)</th><th>8장에서 쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><th>W (텅스텐)</th><td>19,250</td><td>~2,900 K</td><td>3.41 MW/m²</td><td>~8 s</td><td>둔두 캡 끝 (0.1 kg 미만)</td></tr>
+              <tr><th>C-SiC (CMC)</th><td>2,700</td><td>1,400~1,600 °C (단기 2,000 K+)</td><td>378 kW/m² (2,000 K: 1.29 MW/m²)</td><td>12 s</td><td>둔두 캡 · 립 선단 · SERN 열면</td></tr>
+              <tr><th>Inconel 625</th><td>8,440</td><td>650 °C</td><td>35 kW/m²</td><td>35 s</td><td>연소실·배기 덕트 · SERN 구조</td></tr>
+              <tr><th>Ti-6Al-4V</th><td>4,430</td><td>400 °C</td><td>9.9 kW/m²</td><td>35 s</td><td>카울·램프 구조 · 연료 탱크 · 배관</td></tr>
+              <tr><th>CFRP (에폭시)</th><td>1,550</td><td>180 °C</td><td>2.0 kW/m²</td><td>310 s</td><td>동체 표피 · 날개 스킨·스파</td></tr>
+              <tr><th>Al 허니콤 5052</th><td>~80 (코어)</td><td>150 °C</td><td>1.5 kW/m²</td><td>—</td><td>동체 샌드위치 코어</td></tr>
+              <tr><th>실리카 TPS 타일</th><td>144</td><td>~1,260 °C (표면)</td><td>266 kW/m²</td><td><strong>960 s</strong></td><td>TPS 열차단 (표면 → 이면)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 7-1. “복사 허용 q”는 그 한계 온도에서 표면이 복사로 내보낼 수 있는 열유속(ε 0.85)이다. <strong>금속(Ti·Inconel)은 열용량은 크지만 복사 허용 열유속이 수십 kW/m²뿐</strong>이고, <strong>실리카 타일은 열용량이 거의 없지만(2.88 kJ/(m²·K)) 열전도가 낮아(0.06 W/(m·K)) 열을 960 s 동안 늦게 넘긴다</strong>.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch08-photo1-arcjet.jpg" width="1300" height="1305" loading="lazy" decoding="async" alt="하얀 실리카 타일 판을 금속 프레임에 끼워 아크 제트 시험대 앞에 세워 둔 모습. 타일 15장이 격자로 붙어 있고 왼쪽 프레임에서 금속 호스가 들어온다. 배경은 어두운 시험실이며 오른쪽에 주름진 공기 덕트가 보인다.">
+          <figcaption>그림 8-4. <strong>우주왕복선 TPS 타일 판을 아크 제트(arc jet)로 시험하는 장면</strong>(1974 · NASA 에임스) — 8장의 “소재가 버티는 열유속” 표를 실제로 재는 시험대다. 타일 한 장이 아니라 <strong>판과 이음매</strong>를 함께 태워 본다. 사진: NASA Ames Research Center / George Olczak, <a href="https://commons.wikimedia.org/wiki/File:Space_Shuttle_Tile_Thermal_Protection_System_testing_in_Ames_Arc_Jet_facilities_(ARC-1974-AC74-2000).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch08-photo2-silica-tile.jpg" width="1250" height="997" loading="lazy" decoding="async" alt="검은 코팅이 입혀진 사각 실리카 타일 한 장이 밝은 배경 위에 놓여 있다. 윗면은 검고 매트하며 노란 점선 글자가 찍혀 있고, 옆 단면은 하얀 섬유질 실리카 몸체가 드러나 있다.">
+          <figcaption>그림 8-5. <strong>실리카 TPS 타일 한 장</strong>(c. 1980 · 런던 과학박물관 소장) — 윗면의 검은 유리질 코팅이 복사(방사율)를 맡고, 흰 섬유질 몸체(밀도 144 kg/m³)가 열전도를 막는다. 20 mm 두께의 열확산 시간이 <strong>960 s</strong>인 이유가 이 흰 몸체다. 사진: Science Museum London, <a href="https://commons.wikimedia.org/wiki/File:Silica_Space_Shuttle_thermal_protection_(TPS)_tile,_c_1980._(9663807484).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0 (축소)</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>사실 구분 — 어디까지 확인된 것인가</strong>
+          ① 25.0 kg 배분(표 6-1)은 <strong>이 장의 1차 제안</strong>이다 — 제조사 중량표가 아니라 부위별 면적·면밀도로 나눈 초안.<br>
+          ② 소재 연속 한계 온도(Al 150 °C · CFRP 180 °C · Ti 400 °C · Inconel 650 °C · C-SiC 1,400 °C)는 <strong>대표값</strong>이고, 합금·코팅·하중에 따라 달라진다.<br>
+          ③ 복사 평형 온도는 <strong>냉벽 1차</strong>다 — 실제 표면은 경계층·촉매 재결합으로 조금 달라진다. 그럼에도 Ti 단독 불가 결론은 견고하다.<br>
+          ④ 사진 8-4·8-5는 <strong>우주왕복선 TPS</strong>(실리카 타일)로, 우리 기체의 C-SiC·CMC와는 다른 소재다 — “열을 복사로 내보내고 전도로 늦춘다”는 원리의 실물 사례로 넣었다.
+        </div>
+
+        <h2 id="sec8">8. 9장으로 넘기는 연결 — 3-DOF가 이 파일을 읽는 법</h2>
+        <p>공력 DB는 만드는 것으로 끝나지 않는다. 9장의 <strong>3-DOF(3자유도, Three Degrees of Freedom — 점질량: 위치 x·h와 속도)</strong> 궤적 시뮬레이션이 이 파일을 읽어 “실제로는 어떤 고도·동압·연료로 날아가는지”를 적분한다. 8장의 1g 매칭표(표 4-1)는 “어느 점에서 여유가 있나”를 보는 정적 표이고, 9장은 <strong>같은 표를 시간축으로 굴리는</strong> 동적 계산이다.</p>
+        <p>읽는 방법은 세 줄이다. ① 그 시점의 M·α에서 <code>C_L</code>·<code>C_D</code>를 격자 이중선형 보간으로 꺼낸다. ② <code>D = q·S_ref·C_D</code>와 <code>T(M)</code>(5장 추력표)로 가속도를 만든다. ③ 높이를 적분해 다시 q를 갱신한다 — 이 고리 형상이 9장의 전체 뼈대다. <code>C_m</code>은 6-DOF·제어(HILS, 하드웨어 폐루프 시뮬레이션, Hardware-In-the-Loop Simulation)에서 트림 받음각과 조종면 권한으로 쓰인다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-1. 공력 DB의 소비자 넷 — 무엇을 읽고 무엇을 돌려주나</caption>
+            <thead><tr><th>소비자</th><th>읽는 열</th><th>만드는 것</th><th>단계</th></tr></thead>
+            <tbody>
+              <tr><th>3-DOF 궤적 (9장)</th><td>C_D_on · C_D_off · C_L</td><td>M(t)·h(t)·연료·최대 q·열유속·다운레인지</td><td>v0.1로 지금</td></tr>
+              <tr><th>6-DOF · 제어 · HILS</th><td>C_m · C_L · C_Lα (기울기)</td><td>트림 α·조종면 권한·자세 게인·정적 안정 여유</td><td>v0.5</td></tr>
+              <tr><th>추력 여유 · 최적 고도</th><td>C_D_on · L/D_on</td><td>동압 띠 25~75 kPa 안의 최적 고도·펄스 크기</td><td>v0.1</td></tr>
+              <tr><th>구조 하중 · 열</th><td>C_L · C_D · L/D</td><td>날개 굽힘(n·q)·동체 하중·TPS 두께·소재 배분</td><td>v0.1</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 8-1. 기체 35 kg · 날개 반폭 0.6 m · 3g 기동이면 날개 뿌리 굽힘 모멘트 ≈ 3 × 343 N × 0.24 m ≈ <strong>120 N·m</strong> — CFRP 스파 한 쌍이 받는 1차 하중이다. 최대 동압은 M 1.5 · 10 km의 <strong>41.6 kPa</strong>다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>질량 민감도 — 질량 +10 %는 항력을 거의 안 늘린다 (1차 모델에서는)</strong>
+          같은 마하·고도에서 1g 수평비행 양력계수 C<sub>L</sub> = W/(q·S_ref)는 M 1.1에서 0.031로 아주 작다. 질량을 <strong>+10 %(38.5 kg)</strong>로 키워도 유도 항력은 0.0003 → 0.00036, <strong>항력은 726 → 727 N(+0.6 N)</strong>밖에 안 는다. 저속(M 0.5)에서는 106 → 108 N(+1.7 N · 1.6 %)이다. 질량이 진짜 아픈 곳은 다른 자리다 — <strong>실속 속도 39.5 → 41.4 m/s</strong>, 이륙 거리, 그리고 <strong>성장 여유 2.5 kg 상한</strong>(4장 R9: 25.0 → 27.5 kg이면 천음속 여유 −34 N). 이 장의 모델에서 항력은 “무게보다 <strong>동압과 마하</strong>”의 함수다.
+        </div>
+
+        <h2 id="sec9">9. 1D 계산 — <code>generate_aero_db_v01.py</code> 하나로 전부 나온다</h2>
+        <p>이 장의 모든 숫자 — 표 2-1의 대기, 표 4-1~4-3의 항력·여유, <code>aero_db_v0.1.csv</code>의 112행, 그림 8-1(a)의 곡선 — 은 스크립트 하나에서 나온다. 표준 라이브러리(<code>math</code>·<code>csv</code>)만 쓰고, 첫머리 docstring에 가정·식·단위를 모두 적었다.</p>
+        <p>실행하면 같은 폴더에 <code>aero_db_v0.1.csv</code>를 다시 쓰고, 화면에는 10개 통로점 매칭표 · 고도 민감도 · 격자 점검값이 찍힌다. 대화 중 계산과 <strong>소수점 첫째 자리까지 같은 값</strong>(726.3 · 701.9 · 556.2 · 410.5 · 333.2 · 324.3 · 307.4 · 285.8 N)이 나오는지가 첫 번째 검산이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-1. 다운로드 파일 구성</caption>
+            <thead><tr><th>파일</th><th>내용</th><th>크기 · 행</th></tr></thead>
+            <tbody>
+              <tr><th>aero_db_v0.1.csv</th><td>공력 DB — M 14점 × α 8점 = 112행 × 8열 (C_L · C_D_on · C_D_off · C_m · L/D)</td><td>5,828 B · 113줄</td></tr>
+              <tr><th>generate_aero_db_v01.py</th><td>재현 스크립트 — ISA 대기 · 항력 4성분 · 양력 기울기 · SM · CSV 작성 · 통로 매칭표 출력</td><td>10,985 B · 276줄</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 9-1. 두 파일은 같은 스크립트에서 나온다 — 실행하면 스크립트와 같은 폴더에 CSV가 다시 쓰인다. 상단의 <code>CORRIDOR</code>(마하·고도·추력 12줄)와 <code>M_GRID</code>·<code>ALPHA</code>(격자)만 바꾸면 다른 기체·다른 통로가 바로 계산된다.</figcaption>
+        </figure>
+
+        <h2 id="sec10">10. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. M 1.1 · 6.5 km — 항력과 여유는? 고도를 8 km로 올리면?</strong>
+          ρ 0.6238 kg/m³ · a 314.4 m/s · W 343.2 N · S_ref 0.30 m² · S_wet/S_ref 6.5 · A_base 0.018 m² · AR 1.65 · T_air 218 N. (1) 동압 q와 1g C<sub>L</sub>, (2) 항력 4성분과 항력 D, (3) 공기흡입 여유와 +400 N 여유, (4) 8 km(ρ 0.526 kg/m³ · a 308.1 m/s)로 올렸을 때 항력과 +400 N 여유를 구하라.
+        </div>
+        <p><strong>풀이.</strong> (1) V = 1.1 × 314.4 → <strong>346 m/s</strong>, q = ½ × 0.6238 × 346² → <strong>37.3 kPa</strong>. C<sub>L</sub> = 343.2 ÷ (37,300 × 0.30) → <strong>0.0307</strong>. (2) Re = ρVL/μ → 3.28×10⁷ → C<sub>f</sub> 0.00587 → C<sub>Df</sub> 0.0168. 조파는 0.042 × (0.30 ÷ 0.35)<sup>1.6</sup> → <strong>0.0328</strong>, 기저는 0.25 × 0.018 ÷ 0.30 → <strong>0.0150</strong>, 유도는 K 0.275 × 0.0307² → <strong>0.0003</strong>. 합 0.0649 → D = 37,300 × 0.30 × 0.0649 → <strong>726 N</strong>. (3) 여유 = 218 − 726 → <strong>−508 N</strong>, +400 N → <strong>−108 N</strong>. (4) 8 km에서 V = 1.1 × 308.1 → 338.9 m/s, q = ½ × 0.526 × 338.9² → <strong>30.2 kPa</strong>. C<sub>D</sub> 0.0655 → D = 30,200 × 0.30 × 0.0655 → <strong>592 N</strong>. +400 N 여유 = 218 + 400 − 592 → <strong>+26 N</strong>(통과). 10 km(q 22.4 kPa)면 D 446 N, 여유 +172 N이다.</p>
+
+        <div class="callout">
+          <strong>예제 2. 립 정점 R 2 mm · M 6 · 30 km — Ti-6Al-4V로 버티나?</strong>
+          ρ 0.01841 kg/m³ · V 1,810.2 m/s · K 1.83×10⁻⁴ · ε 0.85 · σ 5.670×10⁻⁸ W/(m²·K⁴). (1) 정체점 열유속 q<sub>s</sub>와 복사 평형 온도 T<sub>rad</sub>, (2) Ti-6Al-4V(400 °C)의 복사 허용 열유속과 비교, (3) 반경을 R 10 mm로 키우면 q<sub>s</sub>와 T<sub>rad</sub>는?
+        </div>
+        <p><strong>풀이.</strong> (1) q<sub>s</sub> = 1.83×10⁻⁴ × √(0.01841 ÷ 0.002) × 1,810.2³ = 1.83×10⁻⁴ × 3.034 × 5.932×10⁹ → <strong>3.29 MW/m²</strong>. T<sub>rad</sub> = (3.29×10⁶ ÷ (0.85 × 5.670×10⁻⁸))<sup>1/4</sup> = (6.83×10¹³)<sup>1/4</sup> → <strong>2,875 K</strong>(2,601 °C). (2) Ti의 400 °C(673 K) 허용 열유속은 0.85 × 5.670×10⁻⁸ × 673⁴ → <strong>9.9 kW/m²</strong> — 3.29 MW/m²의 <strong>1/332</strong>이다. Ti는 <strong>단독으로 불가</strong>: Ti가 1,500 K에서 버티려 해도 허용은 0.244 MW/m²이고, 그 조건의 반경은 2 mm × (3.29 ÷ 0.244)² → <strong>364 mm</strong>로 기체가 안 된다. (3) R 10 mm면 q<sub>s</sub> = 3.29 × √(2 ÷ 10) → <strong>1.47 MW/m²</strong>, T<sub>rad</sub> → <strong>2,351 K</strong>. C-SiC는 2,000 K 부근에서 1.29 MW/m²를 복사로 낼 수 있어 <strong>단기 통과</strong>가 가능하고, 지속 운용은 재생 냉각(연료)으로 벽 온도를 900 K 아래로 묶는다. 그래서 립은 <strong>C-SiC 선단 + Ti 카울</strong>이다.</p>
+
+        <h2 id="sec11">11. 다운로드 — 공력 DB v0.1 과 재현 스크립트</h2>
+        <p>9장이 그대로 읽을 <strong>마스터 공력 테이블</strong>과, 그것을 다시 만드는 스크립트다. CSV는 숫자만 담은 순수 표(머리글 1줄 + 112행)이고, 참조값·가정은 이 글 5절과 스크립트 docstring에 적혀 있다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">공력 DB · CSV · 112행 × 8열</span>
+            <span class="dl-card__t">aero_db_v0.1.csv — M 14점 × α 8점 공력 테이블 (v0.1 1차 해석)</span>
+            <span class="dl-card__d">열: M · alpha_deg · C_L · C_D_on · C_D_off · C_m · L_over_D_on · L_over_D_off. M 0.3~5.0 14점, α −2°~+12° 8점. 참조값(스크립트 상수): S_ref 0.30 m² · L_ref 2.40 m · W 343.2 N · MRC x 1.236 m. 9장 3-DOF 궤적이 이 파일을 그대로 읽는다.</span>
+            <span class="dl-card__meta">aero_db_v0.1.csv · 5,828 B · 113줄 × 8열<br>sha256 1c6474f1…685045f6</span>
+            <a class="dl-btn" href="assets/downloads/aero_db_v0.1.csv" download>공력 DB 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">재현 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">generate_aero_db_v01.py — 공력 DB v0.1 생성기 · 항력 4성분 1차 계산기</span>
+            <span class="dl-card__d">ISA 대기(0~32 km) · 난류 평판 마찰 · 조파(천음속 피크 0.042) · 기저 · 유도 항력, 양력 기울기(천음속 딥) · 정적 안정 여유 SM, 14×8 격자 CSV 작성, 통로 10점 매칭표와 고도 민감도 출력, 대화 계산과의 재현 검산 포함.</span>
+            <span class="dl-card__meta">generate_aero_db_v01.py · 10,985 B · 276줄<br>sha256 0ac9d620…d7d7b753</span>
+            <a class="dl-btn" href="assets/downloads/generate_aero_db_v01.py" download>스크립트 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 generate_aero_db_v01.py</code>. 상단 <code>CORRIDOR</code>(마하·고도·추력 12줄) · <code>M_GRID</code> · <code>ALPHA</code> · <code>PLUME_OFF_FACTOR</code>(동력 OFF 기저 배율 1.35)만 바꾸면 다른 기체·통로가 바로 계산된다. 9장에서는 <code>csv.DictReader</code>로 읽어 M·α 격자 이중선형 보간으로 쓴다 — 격자 밖 외삽은 하지 않는다.</p>
+
+        <p>이 장의 답을 한 줄로 줄이면 이렇다. <strong>“천음속 골짜기는 M 1.1(6.5 km) 726 N이고 공기흡입 218 N만으로는 −508 N, 400 N 로켓으로도 −108 N이다. 고도를 8~10 km로 올리면 592 → 446 N으로 내려가 +400 N과 함께 +26~+172 N이 되고, M 3.0(21 km)부터는 DMRJ 단독으로 +26 N이 된다. 모든 숫자는 aero_db_v0.1.csv 한 장에서 나오고, 25.0 kg 건조 질량은 구조·TPS 13.2 · 추진 5.6 · 전장·회수 3.7 · 여유 2.5로 나눠 C-SiC·W·Inconel·Ti·CFRP·TPS로 열을 계단식으로 받는다.”</strong></p>
+        <p>숫자로 다시 묶으면 — 35.0 kg · L 2.40 m · S_ref 0.30 m² · S_wet 1.95 m² · A_base 0.018 m² · AR 1.65 · 통로 10점 q 12.3~41.6 kPa · M 1.1 항력 726 N(마찰 0.0168 · 조파 0.0328 · 기저 0.0150 · 유도 0.0003 · C_D 0.0649) · 여유 −508 N · +400 N −108 N · 8 km 592 N(+26 N) · 10 km 446 N(+172 N) · M 3.0 +26 N · M 4.0/4.5 −17/−45 N → +2 km면 +57/+24 N · aero_db_v0.1.csv 112행(최대 L/D 6.31 @ M 0.8·α 8°) · 건조 25.0 kg(구조·TPS 13.2 · 추진 5.6 · 전장·회수 3.7 · 여유 2.5) · 면적 밀도 6.8 kg/m² · 립 3.29 MW/m²(R 2 mm) → 2,875 K, R 10 mm 1.47 MW/m² → 2,351 K · Ti 허용 9.9 kW/m² · 열확산 실리카 20 mm 960 s vs Ti 5 mm 8.7 s다.</p>
+
+        <div class="callout">
+          <strong>미결 · 추후 확정 항목 (열린 결정)</strong>
+          ① <strong>v0.1 → v0.5 교체</strong> — M·α 전점 RANS/Euler 계산(천음속 12점 우선)과 격자 수렴 GCI 3단.<br>
+          ② <strong>천음속 골짜기 처방 선택</strong> — ① 고도 8~10 km 상향(흡입구 재설계) ↔ ② 펄스 550~600 N(추진제 3.4 kg 증량) 중 어느 쪽을 9장 궤적의 기본으로 둘지.<br>
+          ③ <strong>흡입구 포착·압력 회복 재계산</strong> — 고도를 올리면 포착 면적 34.8 cm²가 커진다(3장·5장 연동).<br>
+          ④ <strong>기저 항력 실측</strong> — 동력 ON/OFF 배율 1.35는 가정. 풍동 뒤끝(base) 계측으로 확정.<br>
+          ⑤ <strong>양력 비선형·조종면</strong> — α 12° 이후 실속, 승강타/플랩 편향의 C_L·C_m 증분.<br>
+          ⑥ <strong>TPS 소재 확정</strong> — 립·코끝 C-SiC vs C/C vs W 코팅, SERN 열면 CMC vs Inconel 재생냉각.<br>
+          ⑦ <strong>구조 상세 설계</strong> — CFRP 샌드위치 두께·스파 배치·Ti 카울 체결, 3g 기동 하중(≈120 N·m) 정밀 계산.<br>
+          ⑧ <strong>질량 실측</strong> — G2 중량 실측으로 표 6-1의 12행을 확정하고 성장 여유 2.5 kg을 닫는다.
+        </div>
+
+        <p>5장이 “RC 터보 하나로 마하 0 → 4.5까지”의 추진 설계도였다면, 8장은 <strong>그 추진이 실제로 이기는 상대(항력)</strong>와 <strong>그것을 싣는 몸(25 kg)</strong>을 정한 장이다. 다음 <strong>9장</strong>은 이 장의 <code>aero_db_v0.1.csv</code>를 읽어 3-DOF 궤적을 직접 적분한다 — 표 4-1의 정적 매칭이 시간축 위에서 어떤 궤적으로 굴러가는지.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>generate_aero_db_v01.py</code>에서 <code>M_GRID</code>에 0.9와 1.15를 더해 천음속 피크가 격자에서 어떻게 잡히는지 보기. ② <code>CORRIDOR</code>의 M 1.1 고도를 6500 → 8000 m로 바꿔 항력이 726 → 592 N으로 내려가는지 확인하기. ③ <code>PLUME_OFF_FACTOR</code>를 1.35 → 1.0으로 바꿔 C_D_off가 C_D_on과 같아지는지 보기. ④ <code>aero_db_v0.1.csv</code>에서 M 1.1 행 8개만 뽑아 α에 대한 C_L을 그리고 기울기가 2.06 rad⁻¹(0.036/°)인지 확인하기. ⑤ 예제 2를 손으로 다시 풀어 3.29 MW/m² → 2,875 K, Ti 허용 9.9 kW/m²를 얻기. ⑥ 그림 8-1(b)에서 최대 L/D 6.31의 자리(M 0.8 · α 8°)와 M 1.1 · α 8°의 3.30을 견주기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch03.html">★ 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a> · <a href="p21-ch04.html">★ 챌린지 4장(초안). 스컹크 웍스식 단기 비행 바탕 자료 팩 — 5장 문서로 143일처럼 띄우는 법</a> · <a href="p21-ch05.html">★ 챌린지 5장(초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — RC 터보 하나로 마하 0 → 4.5까지</a> · <a href="p21-ch06.html">★ 챌린지 6장(초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드</a> · <a href="p21-ch07.html">★ 챌린지 7장(초안). RC 터빈 고온화 — 인코넬 vs 티타늄 vs 알루미늄 임펠러와 압축열 함정</a> · <a href="p20-ch02.html">20편 2장. 노즐 윤곽 설계 — 원추 · Rao 포물선 · 특성선법(MOC)</a> · <a href="p20-ch03.html">20편 3장. CFD 해석 실전 — y⁺ · k-ω SST · GCI · 충격파 다이아몬드</a> · <a href="appendix2.html">부록 2. 항공기·추진기관 개발 응용 수식 편</a></p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p21-ch07.html">
+          <span class="k">이전 글</span>
+          <span class="t">★ 챌린지 7장(초안). RC 터빈 고온화 — 인코넬 vs 티타늄 vs 알루미늄 임펠러와 압축열 함정</span>
+        </a>
+        <a class="next" href="index.html#outline">
+          <span class="k">마지막 글 · 전체 목차로</span>
+          <span class="t">★ 챌린지 8장(초안) 완결 — 전체 목차로</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-star">★ 특별 심화</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">★ 챌린지 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261225i"></script>
+</body>
+</html>
