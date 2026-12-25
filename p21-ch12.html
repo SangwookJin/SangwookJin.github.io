@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>★ 챌린지 12장(초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도 — 바람과 불의 공학</title>
+<meta name="description" content="★ 챌린지 12장(초안 · 챌린지 2-3 완결) — 8~11장 C-SiC 2,000 K 표기를 0.7712 MW/m²(ε 0.85)로 통일. 6축 매트릭스 A 25 / B 18 → 닫힌 해 A(503.8 kg · Isp 330 s · TVC ±8° → M 10.008 · 64.13 km)를 우선 기준선으로 권고. 재진입 15.04~16.44 MW/m² → 둔두 25 mm + 열유속 상한 1.5 추종으로 1.434 MW/m² · 2,335 K · Q 534 MJ/m² · q_max 85.3 kPa · 드로그 500.4 s · 착지 1,877.2 km. 부위별 TPS 25.82 kg(+0.87 vs 10장 몫 24.95) · TVC ±8° 200 N·m · 3.65 kg(δ 평균 6.3° · 포화 73 s · slew 16°/s) · 성장 여유 21.18 → 잔여 16.66 kg · 72 h 턴어라운드 5단계 · 최종 오버-언더 배치도(그림 12-1) · 손계산 2문항 · ch2_tps_tvc_sizing.py·csv.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-ch12.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="★ 챌린지 12장(초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수">
+<meta property="og:description" content="11장이 남긴 열·자세·질량을 닫는다: C-SiC 2,000 K = 0.7712 MW/m² 통일 · A 25 / B 18 → A 기준선 권고 · 둔두 25 mm + 열유속 상한 1.5 → 1.434 MW/m² · 2,335 K · TPS 25.82 kg · TVC ±8° 200 N·m · 3.65 kg · 잔여 여유 16.66 kg · 72 h 턴어라운드 · 최종 배치도 · 초안.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-ch12.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch12-fig1-final-blueprint.png">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261225n">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "★ 챌린지 12장(초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수",
+  "description": "11장이 남긴 열·자세·질량을 닫는다: C-SiC 2,000 K = 0.7712 MW/m² 통일 · A 25 / B 18 → A 기준선 권고 · 둔두 25 mm + 열유속 상한 1.5 → 1.434 MW/m² · 2,335 K · TPS 25.82 kg · TVC ±8° 200 N·m · 3.65 kg · 잔여 여유 16.66 kg · 72 h 턴어라운드 · 최종 배치도 · 초안.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "url": "https://sangwookjin.github.io/p21-ch12.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch12.html",
+  "image": "https://sangwookjin.github.io/assets/img/p21-ch12-fig1-final-blueprint.png",
+  "articleSection": "★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">★ 챌린지 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-star">★ 특별 심화 · 다중복합 사이클 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">★ 챌린지 · 다중복합 사이클 챌린지 (초안)</a>
+        </nav>
+        <p class="eyebrow">★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험 · 12장 (초안 · 완결)</p>
+        <span class="chip">★ 챌린지 · 12장 · 초안</span>
+        <h1>[챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 <span style="white-space:nowrap">15~16 MW/m²</span> TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도</h1>
+        <div class="article-meta">
+          <span>2026. 12. 25.</span>
+          <span>약 32분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead"><strong>초안(Draft)이자 챌린지 2 3부작의 마지막 장이다.</strong> 11장은 3-DOF로 <strong>닫힌 해 A</strong>(503.8 kg · Isp 330 s · TVC ±8°) → <strong>M 10.008 · 64.13 km</strong>, <strong>닫힌 해 B</strong>(480.0 kg · RDE Isp 363 s · TVC ±8°) → <strong>M 10.112 · 64.93 km</strong>를 닫고, 재진입 <strong>q_w 15.04~16.44 MW/m²</strong>(M 8.5 · 23 km · 복사 평형 4,203~4,298 K) · <strong>q_max 284.9~295.7 kPa</strong>를 남겼다. 12장은 그 세 가지 — <strong>열 · 자세(TVC) · 질량</strong> — 를 닫는다(<code>ch2_tps_tvc_sizing.py</code>). 먼저 <strong>8~11장의 C-SiC 2,000 K 표기를 0.77 MW/m²로 통일</strong>한다(q = εσT⁴, ε 0.85 — “1.29 MW/m²”는 2,275 K 값이었다). 6축 매트릭스는 <strong>닫힌 해 A를 우선 기준선</strong>으로 권고한다(A 25점 · B 18점). 재진입은 <strong>둔두 R 25 mm</strong>(q_w ∝ 1/√R_n → ×0.283)에 <strong>고받음각(α ≤ 30°) 열유속 상한 추종</strong>을 얹어 <strong>정체점 1.43 MW/m² · 2,335 K · 열량 534 MJ/m²</strong>로 낮추고(피크 −91 % ↔ 열량 −56 % · 착지 1,877 km), 부위별 TPS <strong>25.82 kg</strong>(10장 몫 24.95 대비 +0.87 kg)을 쌓는다. <strong>TVC ±8°</strong>는 토크 200 N·m · <strong>3.65 kg</strong>(2.85~4.38) — 10장 성장 여유 <strong>21.18 kg</strong> 안에서 <strong>잔여 16.66 kg</strong>이고, 회수는 드로그 → 메인 낙하산 <strong>8.4 m/s</strong> → <strong>72 h 턴어라운드</strong> 5단계다.</p>
+      </header>
+
+      <div class="prose">
+
+        <h2 id="sec1">1. 질문 — “11장이 남긴 열 · 자세 · 질량을 닫는다”</h2>
+        <p>11장의 마지막은 세 개의 열린 결정을 남겼다. ① <strong>닫힌 해 A와 B 중 어느 쪽을 기준선으로 올릴 것인가</strong>, ② <strong>재진입 15.04~16.44 MW/m²를 무엇으로 버틸 것인가</strong>(8~10장의 “C-SiC 2,000 K = 1.29 MW/m²” 표기는 ε 0.85 식의 0.77 MW/m²와 달랐다), ③ <strong>TVC ±8° 액추에이터의 실제 질량</strong>은 성장 여유 21.2 kg 안에 드는가 — 그리고 회수 절차다.</p>
+        <p>이 장은 그 셋을 한 장부에 닫는다. 새 궤적 모델을 만들지 않는다 — <strong>11장 3-DOF의 재진입·낙하산 구간(stage 4~6)을 그대로</strong> 다시 돌려(같은 대기 USSA1976 · 같은 <code>aero_db_v0.2</code> · 같은 유도 상수, 스텝만 0.15 s) 감속 전략만 바꿔 본다. 검산부터 하면, <strong>닫힌 해 A의 재진입 시작점</strong>에서 다시 적분한 결과가 11장과 <strong>소수 셋째 자리까지 같다</strong> — q_w 16.206 MW/m² · q_max 293.9 kPa · 착지 1,248.5 km.</p>
+        <p>답을 먼저 적으면 이렇다.</p>
+        <ul>
+          <li><strong>표기 통일</strong>: C-SiC 2,000 K → <strong>q = εσT⁴ = 0.7712 MW/m²</strong>(ε 0.85). “1.29 MW/m²”는 같은 식으로 <strong>2,274.5 K</strong>에 해당하는 값이었다 — 8~11장 본문과 차트를 0.77 하나로 맞췄다.</li>
+          <li><strong>A vs B</strong>: 6축(성능 · 질량 · TRL · 비용 · 열 · 계측) 점수 <strong>A 25/30 · B 18/30</strong>. <strong>권고 = 닫힌 해 A를 기준선</strong>(M 10.008 · 64.13 km · 1,021.7 s · 1,248.4 km). B는 RDE가 성숙하면 갈아 끼우는 업그레이드 트랙(480.0 kg · M 10.112 · 64.93 km · 23.8 kg 가벼움)이다. 최종 선택은 사용자 몫이다.</li>
+          <li><strong>재진입</strong>: γ −8° 기준 <strong>16.21 MW/m²</strong>(4,282 K) → 둔두 25 mm만으로 <strong>4.58</strong> → 둔두 25 mm + <strong>열유속 상한 추종(1.5 MW/m² · R_n 2 mm 눈금)</strong>으로 <strong>1.434 MW/m² · 2,335 K</strong>. 열량 Q 534 MJ/m² · q_max <strong>85.3 kPa</strong>(294 → 85) · 하중 n_L 2.90 g · n_D 4.02 g · 드로그 <strong>500.4 s</strong> · 착지 <strong>1,877.2 km</strong>.</li>
+          <li><strong>TPS</strong>: 부위별 8줄 — <strong>C/C+UHTC 둔두 2.63 kg · C-SiC 선단 6.30 · C-SiC 바람면 앞 3.58 · 실리카 타일 6.79 · 절연 2.60 · 바닥 1.13 · 내부 0.90 · 실 1.91 = 25.82 kg</strong>. 10장 TPS 몫 24.95 kg(3.7 kg/m² × 6.744 m²) 대비 <strong>+0.87 kg</strong>.</li>
+          <li><strong>TVC ±8°</strong>: 토크 T·sin8°·L = <strong>200.4 N·m</strong> · 전기식 액추에이터 2기 + 짐벌 + 드라이버 + 배터리 20 Wh = <strong>3.65 kg</strong>(2.85~4.38 kg). 11장 δ 이력은 <strong>평균 |δ| 6.3° · ±8° 포화 73 s / 116.8 s(62 %) · 최대 slew 16°/s</strong> — TVC가 이 설계의 관문 폭이다.</li>
+          <li><strong>질량 마감</strong>: 성장 여유 21.18 − TVC 3.65 − TPS +0.87 = <strong>잔여 16.66 kg</strong>(21 % 사용). 여유 밖으로 +3.6 kg을 더하면 11장 3-DOF에서 A는 <strong>M 9.882 · 63.38 km</strong>, B는 9.994 · 64.18 km로 다시 미달한다 — <strong>여유 안에서 써야 한다</strong>.</li>
+        </ul>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 여섯 질문 → 12장의 답 (한 줄 요약과 핵심 숫자)</caption>
+            <thead><tr><th>질문</th><th>12장의 답</th><th>핵심 숫자</th><th>절 · 그림</th></tr></thead>
+            <tbody>
+              <tr><th>표기 불일치는?</th><td>C-SiC 2,000 K = εσT⁴ = 0.7712 MW/m²로 통일 (1.29은 2,275 K 값)</td><td><strong>0.7712 MW/m² · 2,274.5 K</strong></td><td>2 · 식 12-1</td></tr>
+              <tr><th>A냐 B냐?</th><td>6축 매트릭스 A 25 · B 18 → <strong>A를 우선 기준선</strong>으로 권고</td><td>M 10.008 · 64.13 km (A)</td><td>3 · 그림 12-3</td></tr>
+              <tr><th>15~16 MW/m²를 어떻게?</th><td>둔두 25 mm(×0.283) + 고받음각 열유속 상한 1.5 추종</td><td><strong>1.434 MW/m² · 2,335 K</strong></td><td>4~6 · 그림 12-2</td></tr>
+              <tr><th>TPS 질량은?</th><td>부위별 8줄 — C/C 2.63 · C-SiC 9.88 · 타일 6.79 · 절연 4.62 · 실 1.91</td><td><strong>25.82 kg (+0.87)</strong></td><td>7 · 그림 12-1</td></tr>
+              <tr><th>TVC ±8° 질량은?</th><td>200 N·m · 액추에이터 2기 + 짐벌 + 배터리 20 Wh</td><td><strong>3.65 kg</strong> (2.85~4.38)</td><td>8 · 표 8-1</td></tr>
+              <tr><th>여유에 드나?</th><td>21.18 − 3.65 − 0.87 → 잔여 16.66 kg. 여유 밖이면 A M 9.882로 미달</td><td><strong>잔여 16.66 kg</strong></td><td>9 · 표 9-1</td></tr>
+              <tr><th>회수는?</th><td>드로그 4 m² → 메인 55 m² → 8.4 m/s 착지 → 5단계 72 h 턴어라운드</td><td>1,021.7 s · 1,248.4 km</td><td>10 · 그림 12-3</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 1-1. 숫자는 모두 <code>ch2_tps_tvc_sizing.py</code>의 1차 계산(초안)이다. “설계점”은 닫힌 해 A · 둔두 25 mm · 열유속 상한 1.5 MW/m²(R_n 2 mm 기준) 조합이다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>이 장의 규칙 다섯 — “11장 그대로 + 정직한 여유”</strong>
+          ① <strong>궤적 모델은 11장 그대로</strong> — 재진입 시작 상태(<code>internal_traj_closed_tvc_rp116.csv</code> 첫 ‘재진입 활공’ 행: t 588.1 s · h 56.711 km · V 3,083.4 m/s · γ −7.03° · m 243.38 kg)에서 RK4 3-DOF(0.15 s)로 다시 적분한다. 같은 상태에서 기준 전략이 11장 값(16.206 MW/m² · 293.9 kPa · 1,248.5 km)을 그대로 재현했다.<br>
+          ② <strong>둔두 반경은 궤적을 바꾸지 않는다</strong> — Sutton–Graves q_w ∝ 1/√R_n. R_n 2 mm 기준 눈금으로 말하고(8~11장과 같은 자), 둔두 25 mm에서는 ×√(2/25) = 0.2828을 곱한다.<br>
+          ③ <strong>고받음각은 α &gt; 12°만 수정 뉴턴으로 확장</strong> — C_L = C_L(12°)·sin2α/sin24°, C_D = C_D(12°) + 1.8(sin³α − sin³12°), 항력 하중 D ≤ 3 mg. α ≤ 12°는 <code>aero_db_v0.2</code> 그대로다.<br>
+          ④ <strong>열유속 상한 추종</strong> — γ_cmd = −8° + 3°·(q_w/q_cap − 1), |γ̇| ≤ 4°/s, α ≤ 30°, n ≤ 3 g. 상한을 넘으려 하면 끌어올려 고도에서 감속한다(고고도 감속).<br>
+          ⑤ <strong>질량은 성장 여유 안에서만</strong> — 10장 건조 233.01 kg은 이미 성장 여유 21.18 kg(10 %)을 품고 있다. TVC 3.65 kg과 TPS 증감 +0.87 kg은 그 안에서 쓴다. 여유 밖으로 더하면 3-DOF가 다시 미달한다(9절).
+        </div>
+
+        <div class="callout">
+          <strong>이 장의 약어 — 처음 나올 때 한 번에 풀어 둔다</strong>
+          ① <strong>기체·임무</strong> — <strong>TRBCC</strong>(터보젯–램프제트 기반 복합 사이클, Turbojet–Ramjet Based Combined Cycle) · <strong>AB</strong>(애프터버너, afterburner) · <strong>DMRJ</strong>(이중모드 램제트, Dual-Mode Ramjet) · <strong>RDE</strong>(회전 폭연 엔진, Rotating Detonation Engine) · <strong>SERN</strong>(단일팽창 램프 노즐, Single Expansion Ramp Nozzle) · <strong>RCS</strong>(반응 제어 시스템, Reaction Control System) · <strong>TVC</strong>(추력 편향 제어, Thrust Vector Control) · <strong>FTS</strong>(비행 중단 장치, Flight Termination System) · <strong>CG</strong>(무게중심, center of gravity) · <strong>COPV</strong>(복합재 감김 압력 용기)<br>
+          ② <strong>열·TPS</strong> — <strong>TPS</strong>(열보호 시스템, Thermal Protection System) · <strong>C/C</strong>(탄소-탄소 복합재, Carbon–Carbon) · <strong>C-SiC</strong>(탄화규소 세라믹 기지 복합재, Carbon-fiber-reinforced Silicon Carbide) · <strong>CMC</strong>(세라믹 기지 복합재, Ceramic Matrix Composite) · <strong>UHTC</strong>(초고온 세라믹, Ultra-High-Temperature Ceramic) · <strong>PICA</strong>(페놀릭 함침 탄소 어블레이터, Phenolic Impregnated Carbon Ablator) · <strong>LI-900</strong>(실리카 타일 — 144 kg/m³) · <strong>HRSI · RCG</strong>(고온 재사용 표면 단열 · 반응 경화 유리 코팅) · <strong>q_w</strong>(둔두 정체점 대류 열유속) · <strong>T_rad</strong>(복사 평형 온도) · <strong>R_n</strong>(둔두 반경) · <strong>ε · σ</strong>(방사율 0.85 · 슈테판–볼츠만 상수 5.670×10⁻⁸) · <strong>Q</strong>(열량 ∫q_w dt) · <strong>H_eff</strong>(유효 삭마 열 25 MJ/kg)<br>
+          ③ <strong>수치·유도</strong> — <strong>3-DOF</strong>(3자유도) · <strong>RK4</strong>(4차 룽게–쿠타) · <strong>α</strong>(받음각) · <strong>δ</strong>(TVC 편향각) · <strong>n</strong>(하중배수) · <strong>q</strong>(동압) · <strong>Q* · δ·slew</strong>(액추에이터 각속도) · <strong>EMA</strong>(전기식 액추에이터, Electromechanical Actuator) · <strong>TRL</strong>(기술성숙도, Technology Readiness Level) · <strong>Isp</strong>(비추력) · <strong>M0</strong>(이륙중량) · <strong>ΔV</strong>(속도 증분) · <strong>ρ_w · V · M</strong>(밀도 · 속도 · 마하수)
+        </div>
+
+        <h2 id="sec2">2. 8~11장 표기 불일치 정리 — C-SiC 2,000 K = 0.77 MW/m²</h2>
+        <p>8장은 C-SiC의 복사 한계를 “2,000 K 부근에서 <strong>1.29 MW/m²</strong>”로 적었다. 같은 식에 ε 0.85를 넣으면 2,000 K는 <strong>0.77 MW/m²</strong>이고, 1.29 MW/m²는 <strong>2,275 K</strong>에 해당한다. 11장이 그 불일치를 발견해 “어느 쪽으로도 크게 넘는다”고 적었다 — 12장은 <strong>0.77 MW/m² 하나로</strong> 통일하고 8~11장 본문 · 차트 표기를 함께 고친다.</p>
+
+        <section class="formula-card" id="eq-12-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 12-1</span><h3 class="formula-card__title">복사 평형 열유속과 온도 — C-SiC 2,000 K = 0.7712 MW/m²</h3></div>
+          <p class="formula-card__where">q = ε·σ·T⁴ · T = (q/(εσ))^¼ · ε 0.85 · σ 5.670374419×10⁻⁸ W/(m²·K⁴)</p>
+          <p class="formula-card__why">표면이 복사로 내보내는 열이 들어오는 열유속과 같아지는 온도가 <strong>복사 평형 온도 T_rad</strong>다. 8~11장의 모든 “복사 평형 K”가 이 식 하나에서 나온다. 2,000 K를 넣으면 0.7712 MW/m², 1.29 MW/m²를 넣으면 2,274.5 K다. 0.77 MW/m²의 T_rad는 1,999.2 K로 2,000 K와 같다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">복사 열유속</span><span class="eq-body">q = ε·σ·T⁴ = 0.85 × 5.670374419×10⁻⁸ × T⁴</span></div>
+            <div class="eq-line"><span class="eq-label">2,000 K</span><span class="eq-body">q = 0.85 × 5.670×10⁻⁸ × (2,000)⁴ = 0.85 × 5.670×10⁻⁸ × 1.600×10¹³ = 7.712×10⁵ W/m² = <strong>0.7712 MW/m²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">1.29 MW/m²</span><span class="eq-body">T = (1.29×10⁶ / (0.85×5.670×10⁻⁸))^¼ = (2.676×10¹³)^¼ = <strong>2,274.5 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">0.77 MW/m²</span><span class="eq-body">T = (0.77×10⁶ / 4.820×10⁻⁸)^¼ = (1.597×10¹³)^¼ = <strong>1,999.2 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">재진입 대비</span><span class="eq-body">16.206 MW/m² (A · R_n 2 mm) ÷ 0.7712 = <strong>21.0배</strong> · T_rad 4,282 K = 2,000 K + 2,282 K</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">q</td><td><span class="sym-term">복사 열유속</span> <span class="sym-origin">(radiative heat flux)</span><br><span class="sym-desc">표면이 복사로 내보내는 열유속</span></td><td class="sym-unit-cell">W/m²</td></tr>
+            <tr><td class="sym-cell">ε · σ</td><td><span class="sym-term">방사율 · 슈테판–볼츠만 상수</span> <span class="sym-origin">(emissivity, Stefan–Boltzmann constant)</span><br><span class="sym-desc">ε 0.85 (C/C · C-SiC 코팅) · σ 5.670374419×10⁻⁸</span></td><td class="sym-unit-cell">– · W/(m²·K⁴)</td></tr>
+            <tr><td class="sym-cell">T · T_rad</td><td><span class="sym-term">표면 온도 · 복사 평형 온도</span> <span class="sym-origin">(surface temperature, radiation equilibrium temperature)</span><br><span class="sym-desc">T_rad = (q/(εσ))^¼</span></td><td class="sym-unit-cell">K</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. 8~12장 C-SiC 2,000 K 표기 대조 — 12장에서 0.77 MW/m²로 통일</caption>
+            <thead><tr><th>장</th><th>종전 표기</th><th>통일 표기 (ε 0.85 · q = εσT⁴)</th><th>정정 내용</th></tr></thead>
+            <tbody>
+              <tr><th>8장</th><td>2,000 K 부근에서 1.29 MW/m²</td><td><strong>2,000 K = 0.7712 MW/m²</strong></td><td>1.29는 2,275 K 값 — 본문 정정</td></tr>
+              <tr><th>9장</th><td>“C-SiC 복사 한계 1.29 MW/m² (2,000 K)” · 차트 파선 1.29</td><td>0.77 MW/m² 선 · 차트 다시 그림</td><td>본문 · 그림 9-3(a) 정정</td></tr>
+              <tr><th>10장</th><td>“C-SiC의 복사 한계 2,000 K·1.29 MW/m²”</td><td>2,000 K · 0.77 MW/m²</td><td>본문 정정 · 재생냉각 결론은 그대로</td></tr>
+              <tr><th>11장</th><td>“1.29 MW/m²는 2,275 K에 해당” 병기 · 차트에 1.29 점선</td><td>0.77 하나로 정리 (1.29 점선 삭제)</td><td>본문 · 그림 11-2 정정</td></tr>
+              <tr><th>12장</th><td>—</td><td>모든 계산의 기준선 <strong>0.7712 MW/m²</strong></td><td>이 장이 기준</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-1. 정정은 “값의 오기”가 아니라 “온도와 열유속의 짝이 틀렸던 것”이다 — 8~11장의 결론(재진입·상승 모두 C-SiC 한계를 크게 넘는다)은 어느 표기로도 같다.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 닫힌 해 A vs B — 6축 의사결정</h2>
+        <p>11장은 두 닫힌 해를 나란히 놓았다. <strong>A</strong>는 10장 기준선(480 kg)에 <strong>TVC ±8° + RP 23.8 kg</strong>을 더한 것(M0 503.8 kg), <strong>B</strong>는 질량을 그대로 두고 상단 로켓을 <strong>RDE Isp 363 s</strong>로 바꾼 것(M0 480.0 kg)이다. 성능만 보면 B가 낫다 — M 10.112 · 64.93 km · 23.8 kg 가벼움. 그러나 TRL · 비용 · 열 · 계측 네 축이 B를 뒤로 당긴다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 닫힌 해 A vs B — 6축 의사결정 (점수 1~5, 높을수록 좋음)</caption>
+            <thead><tr><th>축</th><th>A안 — 503.8 kg · CH₄/LOX Isp 330 s · TVC ±8°</th><th>B안 — 480.0 kg · RDE Isp 363 s · TVC ±8°</th><th>점수 A | B</th></tr></thead>
+            <tbody>
+              <tr><th>1. 성능</th><td>M <strong>10.008</strong> (t 547.8 s) · h <strong>64.13 km</strong> (548.8 s) · 차단 514.0 s · M 10 @ 63.96 km · 착지 1,021.7 s · 1,248.4 km</td><td>M <strong>10.112</strong> (580.8 s) · h <strong>64.93 km</strong> (581.5 s) · 차단 546.0 s · M 10 @ 62.49 km · 착지 1,054.8 s · 1,316.0 km</td><td>4 | 5</td></tr>
+              <tr><th>2. 질량</th><td>M0 503.8 kg (RP 172.8 kg · +23.8 kg) · 이륙 T/W 0.60 · RP 탱크 +16 %</td><td>M0 <strong>480.0 kg</strong> (RP 149.0 kg 그대로) — <strong>23.8 kg 가볍다</strong></td><td>3 | 5</td></tr>
+              <tr><th>3. TRL</th><td>압력식 CH₄/LOX 로켓 330 s + 전기식 짐벌 — 성숙(TRL 7~9)</td><td>RDE 상단 363 s — 6장은 440 N · 0.5~3 s · 열싱크 시험(TRL 3~4) · 110.8 s 연소는 3 s의 <strong>37배</strong></td><td>5 | 2</td></tr>
+              <tr><th>4. 비용</th><td>기준선 + RP 탱크 16 % ↑ + TVC 짐벌·액추 3.65 kg</td><td>RDE 개발 + 100 kHz+ 계측 + 열관리 + TVC — 상단 전체가 신규 개발</td><td>4 | 2</td></tr>
+              <tr><th>5. 열</th><td>재진입 피크 16.21 MW/m² · RDE 열부하 없음 · TPS 25.8 kg</td><td>재진입 16.44 MW/m²(+1.5 %) + RDE 연소열 110.8 s (6장 OFHC 700 K 한계 · 3 s 시험)</td><td>4 | 2</td></tr>
+              <tr><th>6. 계측</th><td>1~10 kHz 압력 · 온도 · 추력 — 통상 계측으로 충분</td><td>폭연파 추적 <strong>100 kHz+</strong> (6장 1파 12.7 kHz) — 고속 압력 · 광학 계측 필수</td><td>5 | 2</td></tr>
+              <tr><th>합계</th><td><strong>25 / 30</strong></td><td><strong>18 / 30</strong></td><td><strong>25 | 18</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-1. 점수는 이 장의 판단(초안)이다 — 숫자(성능·질량·열)는 11·12장 계산, TRL·비용·계측은 5·6·10·11장의 기록에 근거한다. 최종 선택은 사용자 몫이다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>권고 — 닫힌 해 A를 12장 기준선으로 올린다</strong>
+          A는 10장 기준선(480 kg)에 <strong>TVC ±8° + RP 23.8 kg</strong>을 더한 것이라 <strong>새 엔진 개발이 없다</strong>. B는 RDE 상단(Isp 363 s)이 성숙하면 <strong>즉시 갈아 끼우는 업그레이드 트랙</strong>이다 — 480 kg 그대로 M 10.112 · 64.93 km, 23.8 kg 가볍고 여유가 더 두껍다. 단, RDE 110.8 s 연소 · 100 kHz+ 계측 · 열관리가 관문이다. 12장의 TPS · TVC · 질량 계산은 <strong>A를 기준</strong>으로 하고, B의 값은 필요한 곳(B · 둔두 25 mm · 상한 1.5 → 1.478 MW/m² · 2,353 K · 1,953.5 km)에만 병기한다.
+        </div>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch12-fig3-ab-decision-matrix.png" width="1800" height="1560" loading="lazy" decoding="async" alt="위 패널은 닫힌 해 A와 B의 6축 의사결정 매트릭스 — 성능·질량·TRL·비용·열·계측마다 A와 B의 5칸 점수 막대와 근거 문장, 합계 A 25점 B 18점, A를 기준선으로 권고. 아래 패널은 재활용 턴어라운드 5단계 — 착지·회수(0~2 h) → 세척·검사(2~8 h) → 정비·교체(8~24 h) → 시험(24~48 h) → 재발사 준비(48~72 h) 타임라인과 단계별 점검 항목.">
+          <figcaption>그림 12-3. <strong>닫힌 해 A vs B 6축 의사결정과 재활용 턴어라운드 5단계</strong>. 위: 성능(A 4·B 5) · 질량(3·5) · TRL(5·2) · 비용(4·2) · 열(4·2) · 계측(5·2) → <strong>A 25 / B 18</strong>, 권고는 A 기준선 · B 업그레이드 트랙. 아래: 착지 8.4 m/s → 72 h 5단계 — S1 착지·회수 → S2 세척·검사 → S3 정비·교체(교체형 둔두 캡 · 낙하산 재포장 · TVC 점검) → S4 시험(TVC 스윕 · RCS 충전) → S5 재발사 준비. 도해: <code>diagrams_p21_ch12.py</code>.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 11장이 남긴 재진입 열 — 15.0~16.4 MW/m² · q_max 285~296 kPa</h2>
+        <p>11장의 재진입은 <strong>γ −8° 활공</strong>(q ≥ 2 kPa에서 공력 유도, n ≤ 3 g, α ≤ 12°)였다. 상승 최대(3.45 MW/m² · M 6.21 · 30.6 km)의 <strong>4.4배</strong>가 하강 23 km에서 나온다 — “빠를수록 뜨겁다”가 아니라 <strong>“두꺼운 공기에서 빠르면 뜨겁다”</strong>.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 11장 3-DOF가 남긴 재진입 열 · 하중 (R_n 2 mm 기준)</caption>
+            <thead><tr><th>궤적</th><th>q_w 피크</th><th>복사 평형 T_rad</th><th>q_max</th><th>열량 Q = ∫q_w dt</th><th>드로그</th><th>착지</th></tr></thead>
+            <tbody>
+              <tr><th>11장 기준선 (480 kg · Isp 330 s)</th><td>15.04 MW/m² · M 8.52 · 23.37 km</td><td>4,203 K</td><td>284.9 kPa · M 5.44 · 14.17 km</td><td>588 MJ/m²</td><td>768.1 s</td><td>1,031.8 s · 1,224.9 km</td></tr>
+              <tr><th>닫힌 해 A (503.8 kg · TVC)</th><td><strong>16.206 MW/m²</strong> · M 8.78 · 23.57 km (t 664.1)</td><td><strong>4,282 K</strong></td><td>293.9 kPa · M 5.60 · 14.32 km</td><td>1,213 MJ/m²</td><td>759.2 s</td><td>1,021.7 s · 1,248.4 km</td></tr>
+              <tr><th>닫힌 해 B (480 kg · RDE)</th><td>16.444 MW/m² · M 8.83 · 23.80 km</td><td>4,298 K</td><td>295.7 kPa · M 5.57 · 14.23 km</td><td>1,222 MJ/m²</td><td>792.8 s</td><td>1,054.8 s · 1,316.0 km</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. 재진입 열량 Q는 둔두 정체점(R_n 2 mm) 기준으로 170~180 s를 적분한 값이다. 12장은 닫힌 해 A의 재진입 시작점에서 다시 적분해 같은 피크(16.206 MW/m²) · 같은 착지(1,248.5 km)를 얻었다.</figcaption>
+        </figure>
+
+        <p>이 숫자가 곧 문제다. <strong>C-SiC 2,000 K = 0.77 MW/m²</strong>의 <strong>21배</strong>, C/C의 승화 부근(3,800 K · 2.3 MW/m²)조차 넘는다. 게다가 <strong>재진입 시점에는 추진제가 없다</strong> — JP-7도 CH₄/LOX도 모두 상승에서 썼다(질량 243.4 kg = 건조 233.0 + 예비 9.6 + 여유 0.9). 10장이 상승 구간에서 기댔던 <strong>재생냉각(연료)</strong>은 재진입에서 쓸 수 없다. 그래서 답은 셋뿐이다 — <strong>둔두를 키우고(R_n), 고도에서 미리 감속하고, 부위별로 다른 TPS를 쓴다.</strong></p>
+
+        <h2 id="sec5">5. 감속 설계 — 네 가지 손잡이를 3-DOF로 다시 돌린다</h2>
+        <p>11장 재진입 시작 상태에서 손잡이를 하나씩 얹어 다시 적분했다. <strong>② 둔두 반경</strong>은 궤적을 바꾸지 않고 열유속만 √(1/R_n)로 낮춘다. <strong>③ 고받음각</strong>은 α &gt; 12°의 양력·항력을 수정 뉴턴으로 확장해(D ≤ 3 mg) 45 km 위에서 미리 속도를 깎는다. <strong>④ 에어브레이크</strong>는 h &gt; 42 km에서 q·CdA 항력을 더한다(CdA 0.50 m²). <strong>⑤ 열유속 상한 추종</strong>은 q_w가 상한을 넘으려 하면 γ_cmd를 올려(끌어올려) 고도에서 감속하는 폐루프다 — α ≤ 30° · n ≤ 3 g.</p>
+
+        <section class="formula-card" id="eq-12-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 12-2</span><h3 class="formula-card__title">재진입 감속 — 둔두 스케일 · 고받음각 확장 · 열유속 상한 추종</h3></div>
+          <p class="formula-card__where">q_w = K·√(ρ/R_n)·V³ · K 1.83×10⁻⁴ (Sutton–Graves) · α ∈ [−2°, 30°] · n ≤ 3 g · |γ̇| ≤ 4°/s · q_cap 1.5 또는 2.0 MW/m² (R_n 2 mm 눈금)</p>
+          <p class="formula-card__why">① 둔두 반경을 R₁ → R₂로 키우면 정체점 열유속은 <strong>√(R₁/R₂)</strong>배 — 2 mm → 25 mm면 0.2828배(16.21 → 4.58 MW/m²). ② α &gt; 12°는 <strong>수정 뉴턴</strong>: 양력은 sin2α로 포화(45°에서 최대), 항력은 sin³α로 커진다 — 40°에서 C_D 0.51 · L/D 1.2로 “브레이크” 역할을 한다. ③ 열유속 상한 추종은 <strong>q_w/q_cap − 1</strong>을 γ_cmd에 되먹임한다 — 상한을 넘으면 γ_cmd가 −8°에서 +쪽으로 올라가 고도를 지키며 감속한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">Sutton–Graves</span><span class="eq-body">q_w = K·√(ρ/R_n)·V³ · K 1.83×10⁻⁴ · R_n 2 mm(기준) → 25 mm(설계)</span></div>
+            <div class="eq-line"><span class="eq-label">둔두 스케일</span><span class="eq-body">q_w(R₂) = q_w(R₁)·√(R₁/R₂) · 16.21 × √(2/25) = 16.21 × 0.2828 = <strong>4.58 MW/m²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">고받음각 (α &gt; 12°)</span><span class="eq-body">C_L = C_L(12°)·sin2α/sin24° · C_D = C_D(12°) + 1.8·(sin³α − sin³12°) · D = q·S_ref·C_D ≤ 3·m·g</span></div>
+            <div class="eq-line"><span class="eq-label">열유속 상한</span><span class="eq-body">γ_cmd = −8° + 3°·(q_w/q_cap − 1) · γ_cmd ∈ [−8°, +6°] · γ̇_cmd = clamp[0.20(γ_cmd − γ)] ≤ 4°/s</span></div>
+            <div class="eq-line"><span class="eq-label">수직력 → α</span><span class="eq-body">L_req = m·V·(γ̇_cmd + g·cosγ/V) − T·sinα · C_L,req = L_req/(q·S_ref) → α (α ≤ 30°, n ≤ 3 g)</span></div>
+            <div class="eq-line"><span class="eq-label">에어브레이크</span><span class="eq-body">D += q·CdA (h &gt; 42 km · M &gt; 2.5) · CdA 0.50 m² → 42 km에서 q 12 kPa면 6 N 수준에서 시작해 50 kPa면 25 kN</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">q_w · q_cap</td><td><span class="sym-term">둔두 정체점 열유속 · 열유속 상한</span> <span class="sym-origin">(stagnation-point heat flux, heat-flux cap)</span><br><span class="sym-desc">q_cap은 R_n 2 mm 기준 눈금(1.5 · 2.0 MW/m²)</span></td><td class="sym-unit-cell">W/m²</td></tr>
+            <tr><td class="sym-cell">R_n · ρ · V</td><td><span class="sym-term">둔두 반경 · 밀도 · 속도</span> <span class="sym-origin">(nose radius, density, velocity)</span><br><span class="sym-desc">R_n 2 → 25 mm · USSA1976 ρ(h)</span></td><td class="sym-unit-cell">m · kg/m³ · m/s</td></tr>
+            <tr><td class="sym-cell">α · γ · γ̇</td><td><span class="sym-term">받음각 · 비행경로각 · 그 변화율</span> <span class="sym-origin">(angle of attack, flight path angle, its rate)</span><br><span class="sym-desc">γ −8° 활공 · γ̇ ≤ 4°/s</span></td><td class="sym-unit-cell">rad · rad · rad/s</td></tr>
+            <tr><td class="sym-cell">C_L · C_D · CdA</td><td><span class="sym-term">양력 · 항력 계수 · 에어브레이크 항력 면적</span> <span class="sym-origin">(lift / drag coefficient, drag area)</span><br><span class="sym-desc">α ≤ 12°는 aero_db_v0.2 · α &gt; 12°는 수정 뉴턴</span></td><td class="sym-unit-cell">– · – · m²</td></tr>
+            <tr><td class="sym-cell">n · m · S_ref</td><td><span class="sym-term">하중배수 · 질량 · 기준 면적</span> <span class="sym-origin">(load factor, mass, reference area)</span><br><span class="sym-desc">n = L/(m g) ≤ 3 · m 243.38 kg · S_ref 1.0375 m²</span></td><td class="sym-unit-cell">– · kg · m²</td></tr>
+            <tr><td class="sym-cell">Q</td><td><span class="sym-term">재진입 열량</span> <span class="sym-origin">(integrated heat load)</span><br><span class="sym-desc">Q = ∫q_w dt — 피크와 다른 축</span></td><td class="sym-unit-cell">J/m²</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 재진입 감속 전략 7종 — 11장 stage 4~6 3-DOF 재적분 (닫힌 해 A 재진입 시작점)</caption>
+            <thead><tr><th>전략</th><th>R_n</th><th>q_w 피크</th><th>T_rad</th><th>q_max</th><th>n_L · n_D (최대)</th><th>열량 Q</th><th>드로그</th><th>착지</th><th>α 최대</th></tr></thead>
+            <tbody>
+              <tr><th>① γ −8° 기준</th><td>2 mm</td><td><strong>16.206</strong></td><td>4,282 K</td><td>293.9 kPa</td><td>1.81 · 4.52 g</td><td>1,213 MJ/m²</td><td>171.3 s</td><td>1,248.5 km</td><td>12°</td></tr>
+              <tr><th>② 둔두 25 mm + γ −8°</th><td>25 mm</td><td>4.584</td><td>3,123 K</td><td>293.9 kPa</td><td>1.81 · 4.52 g</td><td>343</td><td>171.3 s</td><td>1,248.5 km</td><td>12°</td></tr>
+              <tr><th>③ 둔두 50 mm + γ −8°</th><td>50 mm</td><td>3.241</td><td>2,864 K</td><td>293.9 kPa</td><td>1.81 · 4.52 g</td><td>243</td><td>171.3 s</td><td>1,248.5 km</td><td>12°</td></tr>
+              <tr><th>④ 둔두 25 + 고받음각 40°</th><td>25 mm</td><td>3.707</td><td>2,961 K</td><td>268.4 kPa</td><td>1.98 · 4.49 g</td><td>309</td><td>186.8 s</td><td>1,270.5 km</td><td>40°</td></tr>
+              <tr><th>⑤ 둔두 25 + 에어브레이크 0.50 m²</th><td>25 mm</td><td>3.457</td><td>2,910 K</td><td>260.3 kPa</td><td>1.83 · 4.47 g</td><td>286</td><td>179.6 s</td><td>1,243.2 km</td><td>12°</td></tr>
+              <tr><th>⑥ 둔두 25 + 열유속 상한 2.0</th><td>25 mm</td><td>1.824</td><td>2,480 K</td><td>106.0 kPa</td><td>2.75 · 4.11 g</td><td>498</td><td>398.1 s</td><td>1,685.7 km</td><td>30°</td></tr>
+              <tr><th>⑦ 둔두 25 + 열유속 상한 1.5 ★설계점</th><td>25 mm</td><td><strong>1.434</strong></td><td><strong>2,335 K</strong></td><td><strong>85.3 kPa</strong></td><td>2.90 · 4.02 g</td><td><strong>534</strong></td><td><strong>500.4 s</strong></td><td><strong>1,877.2 km</strong></td><td>30°</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1. 열유속 상한은 R_n 2 mm 기준 눈금으로 적는다 — ⑦은 상한 1.5를 두어도 양력 천장(n ≤ 3 g · α ≤ 30°)에 걸려 R_n 2 mm 기준 5.07 MW/m² · 둔두 25 mm에서 1.434 MW/m²가 실측 상한이다. ④~⑦은 모두 둔두 25 mm 기준. B안은 ⑦과 같은 설정에서 1.478 MW/m² · 2,353 K · 539 MJ/m² · 502.3 s · 1,953.5 km다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch12-fig2-reentry-tps-trade.png" width="2000" height="2400" loading="lazy" decoding="async" alt="두 패널 차트. (a) 재진입 감속 전략 7종의 피크 둔두 열유속 q_w 막대(로그 눈금)와 위 눈금의 피크 동압 q_max 마름모, C-SiC 2,000 K 0.77 MW/m²와 γ −8° 기준 16.21 선, (a′) 재진입 열량 Q와 피크 q_w 산점도 — 열유속 상한 추종이 피크를 낮추고 열량을 늘리는 trade-off. (b) 설계점 TPS 질량 스택 — C/C+UHTC 2.6 kg, C-SiC 9.9, 실리카 타일 6.8, 절연 4.6, 실·체결재 1.9 = 25.8 kg 대 10장 몫 24.95 kg, (b′) 질량 예산 waterfall — 성장 여유 21.18에서 TVC 3.65, TPS +0.87을 빼고 잔여 16.66 kg.">
+          <figcaption>그림 12-2. <strong>재진입 감속 전략 · TPS 질량 스택 · 질량 예산</strong>(닫힌 해 A · 503.8 kg · TVC ±8°). (a) 7전략의 피크 q_w(막대 · log 눈금, 옆 숫자 = 복사 평형 T_rad)와 q_max(위 눈금 ◆): γ −8° 16.21 → 둔두 25 mm 4.58 → 고받음각 3.71 · 에어브레이크 3.46 · 상한 2.0 1.82 · <strong>상한 1.5 1.43 MW/m²</strong>, q_max 294 → 85 kPa. (a′) 열 적분 vs 피크: ⑦(상한 1.5)은 ②(둔두 25 mm만)보다 피크 −69 % · 열량 +56 %, ①(γ −8°)보다 피크 −91 % · 열량 −56 %. (b) 설계점 TPS 25.82 kg — C/C+UHTC 둔두 2.6 · C-SiC 9.9 · 실리카 타일 6.8 · 절연 4.6 · 실 1.9 kg (10장 TPS 몫 24.95 kg 대비 +0.87). (b′) 성장 여유 21.18 − TVC 3.65 − TPS +0.87 = <strong>잔여 16.66 kg</strong>(21 % 사용). 데이터: <code>ch2_tps_tvc_sizing.py</code> · 차트: <code>charts_p21_ch12.py</code>.</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 열 적분 vs 피크 — 무엇을 얻고 무엇을 잃나</h2>
+        <p>표 5-1의 일곱 줄을 “TS 표”만 남기고 다시 보면 선택이 분명해진다. <strong>둔두 25 mm만 키우면</strong>(②) 정체점은 4.58 MW/m²(3,123 K)로 내려가지만 날개 앞전(0.4배 → 1.83) · 바람면 앞(0.35배 → 1.60) · 바람면 뒤(0.18배 → 0.82)가 모두 C-SiC 한계 0.77을 넘어 <strong>C/C로 바꿔야 한다</strong> — TPS가 37.5 kg(+12.5 kg). <strong>고받음각</strong>(④) · <strong>에어브레이크</strong>(⑤)도 피크를 3.5~3.7로만 낮춰 같은 처지다(36.7~36.9 kg). <strong>열유속 상한 추종</strong>만이 피크를 1.4~1.8로 낮춰 TPS를 10장 몫(24.95 kg) 근처로 되돌린다(⑥ 30.2 · ⑦ <strong>25.82 kg</strong>).</p>
+        <p>대가는 두 가지다. ⑦의 <strong>열량 Q가 343 → 534 MJ/m²(+56 %)</strong>로 늘고, <strong>재진입 시간이 171 → 500 s</strong>, <strong>착지가 1,248 → 1,877 km</strong>로 밀린다. 피크를 낮추면 같은 열을 더 오래 나눠 받는다 — <strong>열 적분 vs 피크</strong>의 전형적인 맞바꿈이다. 대신 <strong>q_max가 294 → 85 kPa</strong>로 떨어져 구조 하중(항력 4.5 g → 4.0 g)과 열유속의 “봉우리”가 함께 낮아진다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 감속 전략별 TPS 질량과 손익 — 같은 부위 · 같은 규칙으로 정체점 q · Q만 바꿔 쌓은 값</caption>
+            <thead><tr><th>전략</th><th>q_w 피크</th><th>T_rad</th><th>열량 Q</th><th>드로그 · 착지</th><th>TPS 질량</th><th>10장 몫 대비</th><th>판정</th></tr></thead>
+            <tbody>
+              <tr><th>① γ −8° 기준 (R_n 2 mm)</th><td>16.21 MW/m²</td><td>4,282 K</td><td>1,213 MJ/m²</td><td>171.3 s · 1,248.5 km</td><td>45.17 kg</td><td>+20.22 kg</td><td><strong>불가</strong> (C/C 승화 부근)</td></tr>
+              <tr><th>② 둔두 25 mm</th><td>4.58</td><td>3,123 K</td><td>343</td><td>171.3 s · 1,248.5 km</td><td>37.48 kg</td><td>+12.53 kg</td><td>가능(한계 근접)</td></tr>
+              <tr><th>③ 둔두 50 mm</th><td>3.24</td><td>2,864 K</td><td>243</td><td>171.3 s · 1,248.5 km</td><td>36.60 kg</td><td>+11.65 kg</td><td>가능</td></tr>
+              <tr><th>④ 둔두 25 + 고받음각 40°</th><td>3.71</td><td>2,961 K</td><td>309</td><td>186.8 s · 1,270.5 km</td><td>36.91 kg</td><td>+11.95 kg</td><td>가능(한계 근접)</td></tr>
+              <tr><th>⑤ 둔두 25 + 에어브레이크 0.50 m²</th><td>3.46</td><td>2,910 K</td><td>286</td><td>179.6 s · 1,243.2 km</td><td>36.74 kg</td><td>+11.79 kg</td><td>가능(한계 근접)</td></tr>
+              <tr><th>⑥ 둔두 25 + 열유속 상한 2.0</th><td>1.82</td><td>2,480 K</td><td>498</td><td>398.1 s · 1,685.7 km</td><td>30.21 kg</td><td>+5.26 kg</td><td>가능</td></tr>
+              <tr><th>⑦ 둔두 25 + 열유속 상한 1.5 ★</th><td><strong>1.43</strong></td><td><strong>2,335 K</strong></td><td>534</td><td>500.4 s · 1,877.2 km</td><td><strong>25.82 kg</strong></td><td><strong>+0.87 kg</strong></td><td><strong>가능 — 설계점</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-1. TPS 질량은 부위 면적 배분(기수 0.12 · 선단 0.60 · 바람면 앞 0.55 · 바람면 뒤 1.30 · 윗면 2.60 · 바닥 0.45 · 내부 1.12 m²)과 1차 두께 규칙(식 12-3)으로 계산한 값이다. “10장 몫” 24.95 kg = 3.7 kg/m² × 6.744 m².</figcaption>
+        </figure>
+
+        <p><strong>설계점은 ⑦</strong>이다. 정체점 <strong>1.434 MW/m² · 2,335 K</strong> — 둔두 캡은 교체형 C/C+UHTC(또는 PICA 91 mm), 선단 0.57 · 바람면 앞 0.50은 C-SiC CMC(2,000 K = 0.77 이내), 바람면 뒤 0.26은 실리카 타일(1,521 K — HRSI 한계 1,533 K 이내)로 <strong>네 소재가 모두 제자리를 찾는다</strong>. 상한을 2.0으로 완화한 ⑥(1.82 MW/m² · 2,480 K)은 438 km 짧지만 TPS가 +5.26 kg이고 바람면 뒤까지 C-SiC로 바꿔야 한다. “72 h 재활용” 목표라면 ⑦이 맞다.</p>
+
+        <h2 id="sec7">7. 부위별 TPS 재설계 — C/C · C-SiC · 실리카 타일 · 절연</h2>
+        <p>10장은 기체·TPS 60.69 kg을 한 덩어리로 셌다(9.0 kg/m² = 8장 6.8 + 재사용 보강 2.2). 이 장은 그중 <strong>TPS 몫을 3.7 kg/m² × 6.744 = 24.95 kg</strong>으로 보고, 부위별로 다시 쌓는다. 정체점 열유속(<strong>1.434 MW/m²</strong>)을 기준으로 국부 열유속 = 정체점 × k(부위 계수)로 나누고, 한계 소재를 부위마다 고른다.</p>
+
+        <section class="formula-card" id="eq-12-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 12-3</span><h3 class="formula-card__title">TPS 두께 · 면적 밀도 1차 규칙 — 부위별 소재 선택과 PICA 삭마</h3></div>
+          <p class="formula-card__where">C/C+UHTC t = 8 + 3·q[MW/m²] mm · areal = 1.7·t + 1.0 kg/m² · C-SiC 5 mm(선단) · 3 mm(바람면 앞) · 실리카 타일 30 mm · PICA m/A = 1.5·Q/H_eff · H_eff 25 MJ/kg</p>
+          <p class="formula-card__why">정확한 열해석은 아니지만 <strong>1차 두께 규칙</strong>이다. ① C/C는 열유속이 클수록 두껍게(8 mm + 3 mm/(MW/m²)) — 1.43 MW/m²면 12.3 mm, 4.58이면 21.7 mm. ② C-SiC CMC는 2,000 K(0.77 MW/m²) 이내에서만 — 넘으면 C/C로 바꾼다. ③ 실리카 타일은 표면 1,533 K(HRSI 한계 0.27 MW/m²) 이내 — 30 mm면 5.2 kg/m². ④ 교체형 PICA는 열량으로 삭마 — m/A = 1.5·Q/H_eff. ⑦의 Q 534 MJ/m²면 32.0 kg/m² = 91 mm, 0.12 m²에서 3.84 kg(대안).</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">국부 열유속</span><span class="eq-body">q_local = k·q_stag · k = 1.00(둔두) · 0.40(선단) · 0.35(바람면 앞) · 0.18(바람면 뒤) · 0.08(윗면) · 0.15(바닥)</span></div>
+            <div class="eq-line"><span class="eq-label">C/C + UHTC</span><span class="eq-body">t = 8 + 3·1.434 = 12.3 mm · areal = 1.7×12.3 + 1.0 = 21.9 kg/m² · 질량 0.12×21.9 = 2.63 kg</span></div>
+            <div class="eq-line"><span class="eq-label">C-SiC CMC</span><span class="eq-body">선단 5 mm · areal 10.5 kg/m² · 0.60 m² = 6.30 kg (q 0.57 · 1,857 K)</span></div>
+            <div class="eq-line"><span class="eq-label">실리카 타일</span><span class="eq-body">30 mm · areal = 0.144×30 + 0.6 + 0.3 = 5.2 kg/m² · 1.30 m² = 6.79 kg (q 0.26 · 1,521 K)</span></div>
+            <div class="eq-line"><span class="eq-label">PICA 대안</span><span class="eq-body">m/A = 1.5×534/25 = 32.0 kg/m² → t = 32.0/350 = 91 mm → 0.12 m²에서 3.84 kg</span></div>
+            <div class="eq-line"><span class="eq-label">합계</span><span class="eq-body">부위 7줄 23.89 + 실·체결재 8 % 1.91 = <strong>25.82 kg</strong> (10장 몫 24.95 → <strong>+0.87 kg</strong>)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">q_local · k</td><td><span class="sym-term">국부 열유속 · 부위 계수</span> <span class="sym-origin">(local heat flux, zone factor)</span><br><span class="sym-desc">정체점에 대한 비율 — 평판 · 후퇴 앞전 경험치</span></td><td class="sym-unit-cell">W/m² · –</td></tr>
+            <tr><td class="sym-cell">t · areal</td><td><span class="sym-term">두께 · 면적 밀도</span> <span class="sym-origin">(thickness, areal mass)</span><br><span class="sym-desc">C/C 1.7 g/cm³ · C-SiC 2.0 g/cm³ · 타일 144 kg/m³</span></td><td class="sym-unit-cell">mm · kg/m²</td></tr>
+            <tr><td class="sym-cell">Q · H_eff</td><td><span class="sym-term">열량 · 유효 삭마 열</span> <span class="sym-origin">(heat load, effective heat of ablation)</span><br><span class="sym-desc">Q 534 MJ/m² (둔두 25 mm 기준) · H_eff 25 MJ/kg (PICA)</span></td><td class="sym-unit-cell">J/m² · J/kg</td></tr>
+            <tr><td class="sym-cell">ρ_PICA</td><td><span class="sym-term">PICA 밀도</span> <span class="sym-origin">(PICA density)</span><br><span class="sym-desc">350 kg/m³ — 350으로 나누면 두께</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-1. 부위별 TPS 재설계 — 소재 · 두께 · 질량 (설계점 ⑦: 정체점 1.434 MW/m² · 2,335 K · Q 534 MJ/m²)</caption>
+            <thead><tr><th>부위 (면적)</th><th>소재</th><th>q_local</th><th>T_rad</th><th>두께</th><th>면적 밀도</th><th>질량</th></tr></thead>
+            <tbody>
+              <tr><th>기수 둔두 캡 (0.12 m² · R 25 mm)</th><td>C/C + UHTC 코팅 · 교체형 <span style="color:#6B7280">(대안 PICA 91 mm · 3.84 kg)</span></td><td>1.43 MW/m²</td><td>2,335 K</td><td>12.3 mm</td><td>21.9 kg/m²</td><td><strong>2.63 kg</strong></td></tr>
+              <tr><th>선단 — 날개 앞전 · 흡입구 립 · 카울 (0.60)</th><td>C-SiC CMC (R 12 mm · 후퇴 45°)</td><td>0.57</td><td>1,857 K</td><td>5 mm</td><td>10.5</td><td><strong>6.30 kg</strong></td></tr>
+              <tr><th>바람면 앞 — 램프 · 흡입구 배쪽 · 동체 앞 (0.55)</th><td>C-SiC CMC 패널</td><td>0.50</td><td>1,796 K</td><td>3 mm</td><td>6.5</td><td><strong>3.58 kg</strong></td></tr>
+              <tr><th>바람면 뒤 — 날개 배쪽 · 동체 뒤 (1.30)</th><td>실리카 타일 LI-900 + RTV · 스트레인 패드 · RCG</td><td>0.26</td><td>1,521 K</td><td>30 mm</td><td>5.2</td><td><strong>6.79 kg</strong></td></tr>
+              <tr><th>윗면 (leeside) · 날개 윗면 (2.60)</th><td>세라믹 섬유 절연 블랭킷</td><td>0.11</td><td>1,242 K</td><td>10 mm</td><td>1.0</td><td>2.60 kg</td></tr>
+              <tr><th>바닥 · 노즐 스커트 (0.45)</th><td>Inconel 스커트 + 블랭킷</td><td>0.22</td><td>1,453 K</td><td>2 mm</td><td>2.5</td><td>1.13 kg</td></tr>
+              <tr><th>내부 덕트 · 탱크 절연 (1.12)</th><td>세라믹 · 알루미나 절연</td><td>—</td><td>—</td><td>5 mm</td><td>0.8</td><td>0.90 kg</td></tr>
+              <tr><th>실 · 체결재 · RTV (소계 8 %)</th><td>실리콘 · 세라믹 접착 · Ti 체결구</td><td>—</td><td>—</td><td>—</td><td>—</td><td>1.91 kg</td></tr>
+              <tr><th>합계</th><td colspan="4">10장 TPS 몫 24.95 kg (3.7 kg/m² × 6.744 m²) 대비 <strong>+0.87 kg</strong></td><td>—</td><td><strong>25.82 kg</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 7-1. 부위 면적은 S_wet 6.744 m² 배분이다(내부 1.12는 덕트 · 탱크 표면). C/C 둔두는 <strong>매 비행 교체</strong>, C-SiC 선단 · 타일은 점검 후 재사용, 실 · 체결재는 소모품이다(10절 턴어라운드).</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch12-fig1-final-blueprint.png" width="1900" height="1560" loading="lazy" decoding="async" alt="단일기체 TRBCC 오버-언더 최종 통합 배치 청사진. 기수 좌향의 측단면으로 ① 기수 둔두 캡 C/C+UHTC(R 25 mm · 2.63 kg) ② 2D 가변 압축 램프 흡입구 ③ 가변 스플리터 댐퍼 ④ 상단 AB 터보젯 코어 ⑤ 상단 로켓 CH4/LOX + TVC ±8°(짐벌·액추에이터) ⑥ 꼬리 날개·RCS ⑦ LOX·CH4 탱크 ⑧ JP-7 탱크 ⑨ 하단 DMRJ 덕트 ⑩ 공용 애프터버너·DMRJ 연소실 ⑪ 공용 SERN ⑫ TPS·낙하산·스키드. 바람면 앞은 C-SiC 3 mm, 바람면 뒤는 실리카 타일 30 mm, 윗면은 절연 10 mm. 아래에 부위별 TPS 표, 질량 장부 503.8 kg과 성장 여유 21.18 kg 안의 TVC 3.65·TPS +0.87·잔여 16.66 kg 막대, 12장이 닫은 숫자 요약.">
+          <figcaption>그림 12-1. <strong>최종 단일기체 TRBCC 오버-언더 통합 배치 청사진 — 12장(챌린지 2 완결)</strong>. 10장 기본 배치에 11장의 TVC ±8°(짐벌 + 액추에이터 2기)와 12장의 TPS(둔두 25 mm C/C+UHTC 2.63 kg · 선단 C-SiC 6.30 kg · 바람면 앞 C-SiC 3.58 kg · 바람면 뒤 실리카 타일 6.79 kg · 절연 2.60 kg · 바닥 1.13 kg · 내부 0.90 kg · 실 1.91 kg = 25.82 kg) · 낙하산 회수(드로그 4 m² → 메인 55 m²) · 스키드를 얹었다. 질량 503.8 kg(A) / 480.0 kg(B) · L 4.463 m · S_ref 1.0375 m² · S_wet 6.744 m² · A_cap 0.1437 m². 도해: <code>diagrams_p21_ch12.py</code>.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch12-photo1-arcjet-tile.jpg" width="1400" height="1405" loading="lazy" decoding="async" alt="NASA 에임스 아크젯 시설에서 우주왕복선 열보호 타일 패널 시험체를 시험하는 모습. 흰 타일 판 여러 장이 금속 틀에 붙어 있고 주위에 시험 장치가 있다.">
+          <figcaption>그림 12-4. <strong>NASA 에임스 아크젯 시설의 우주왕복선 열보호 타일 패널 시험(1974년 5월 15일)</strong>. 실리카 타일(LI-900)은 이렇게 아크젯의 고열 유동으로 한 장 한 장 시험했다 — 12장의 표 7-1 “바람면 뒤 실리카 타일 30 mm”가 같은 계열이고, 그 앞의 뜨거운 구간(정체점 1.43 MW/m² · 선단 0.57)은 C/C · C-SiC로 나눈 이유다. 사진: NASA Ames Research Center / George Olczak, <a href="https://commons.wikimedia.org/wiki/File:Space_Shuttle_Tile_Thermal_Protection_System_testing_in_Ames_Arc_Jet_facilities_(ARC-1974-AC74-2000).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</figcaption>
+        </figure>
+
+        <h2 id="sec8">8. TVC ±8° 구동계 — 토크 200 N·m · 질량 3.65 kg</h2>
+        <p>11장은 TVC를 <strong>“질량은 나중에 산정한다”</strong>고 두고 ±8°를 썼다. 11장의 δ 이력을 보면 이 가정이 얼마나 중요한지 드러난다 — 절대 공격적이다. 로켓 116.8 s 중 <strong>평균 |δ| 6.3°</strong>, <strong>±8° 포화가 73 s(62 %)</strong>, 1 s 이력에서 <strong>최대 변화율 16°/s</strong>였다. TVC는 “비상용”이 아니라 <strong>이 설계의 관문 폭</strong>이다 — δ가 8°에서 잘리면 γ를 못 지켜 42 km 위 양력 포화로 돌아간다(11장).</p>
+
+        <section class="formula-card" id="eq-12-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 12-4</span><h3 class="formula-card__title">TVC 토크 · 전력 · 배터리 — 4,800 N · 짐벌 팔 0.30 m · ±8°</h3></div>
+          <p class="formula-card__where">τ = T·sinδ·L_arm · τ_design = τ/√2 × 1.5 (2기 · 45° · 1.5배) · P = τ·ω/η · E = τ·Σ|Δδ| + P_hold·t_burn · 배터리 = max(20 Wh, 4E)</p>
+          <p class="formula-card__why">① 최대 토크는 추력 4,800 N × sin8° × 짐벌 팔 0.30 m = <strong>200.4 N·m</strong>. 2기 액추에이터가 45°로 나눠 받으므로 1기 설계 토크 = 200.4/√2 × 1.5 = <strong>212.6 N·m</strong>. ② 설계 각속도 20°/s(0.349 rad/s)에서 1축 피크 전력 = 200.4×0.349/0.7 = <strong>100 W</strong>. ③ 에너지는 δ를 실제로 움직인 양(평균 6.3° × 116.8 s = 736° = 12.85 rad → 200.4×12.85 = 2.58 kJ) + 제어기·홀딩 30 W × 116.8 s(3.5 kJ) = <strong>6.08 kJ = 1.69 Wh</strong>. ④ 4배 여유의 20 Wh 배터리(28 V)면 충분하다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">토크</span><span class="eq-body">τ = 4,800 × sin 8° × 0.30 = 4,800 × 0.13917 × 0.30 = <strong>200.4 N·m</strong></span></div>
+            <div class="eq-line"><span class="eq-label">설계 토크</span><span class="eq-body">τ_design = 200.4 / √2 × 1.5 = <strong>212.6 N·m</strong> / 기 (2기 · 45° 배치)</span></div>
+            <div class="eq-line"><span class="eq-label">피크 전력</span><span class="eq-body">P = 200.4 × 0.349 / 0.7 = <strong>100 W</strong> (1축 · 20°/s) — 2축 동시면 200 W</span></div>
+            <div class="eq-line"><span class="eq-label">구동 에너지</span><span class="eq-body">E = 200.4 × 12.85 + 30 × 116.8 = 2,575 + 3,504 = <strong>6,078 J = 1.69 Wh</strong></span></div>
+            <div class="eq-line"><span class="eq-label">배터리</span><span class="eq-body">4 × 1.69 = 6.8 Wh → 최소 20 Wh · 28 V 0.7 Ah · 0.45 kg + 배선 0.25 kg</span></div>
+            <div class="eq-line"><span class="eq-label">δ 이력 (11장)</span><span class="eq-body">평균 |δ| 6.30° · ±8° 포화 73 s / 116.8 s (62 %) · 최대 slew 16°/s → 설계 20°/s (여유 25 %)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">T · δ · L_arm</td><td><span class="sym-term">로켓 추력 · TVC 편향각 · 짐벌 팔</span> <span class="sym-origin">(thrust, gimbal deflection, gimbal arm)</span><br><span class="sym-desc">T 4,800 N · δ ≤ ±8° · L_arm 0.30 m</span></td><td class="sym-unit-cell">N · deg · m</td></tr>
+            <tr><td class="sym-cell">τ · ω · η</td><td><span class="sym-term">토크 · 각속도 · 효율</span> <span class="sym-origin">(torque, angular rate, efficiency)</span><br><span class="sym-desc">ω 20°/s = 0.349 rad/s · η 0.7 (EMA + 감속기)</span></td><td class="sym-unit-cell">N·m · rad/s · –</td></tr>
+            <tr><td class="sym-cell">E · P_hold</td><td><span class="sym-term">구동 에너지 · 홀딩 전력</span> <span class="sym-origin">(actuation energy, holding power)</span><br><span class="sym-desc">제어기·홀딩 30 W (보수적)</span></td><td class="sym-unit-cell">J · W</td></tr>
+            <tr><td class="sym-cell">slew</td><td><span class="sym-term">δ 변화율</span> <span class="sym-origin">(slew rate)</span><br><span class="sym-desc">11장 1 s 이력 최대 16°/s — 설계 20°/s</span></td><td class="sym-unit-cell">deg/s</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-1. TVC ±8° 구동계 질량 산정 — 짐벌 · 액추에이터 2기 · 드라이버 · 배터리</caption>
+            <thead><tr><th>번호</th><th>부품</th><th>사양</th><th>질량</th></tr></thead>
+            <tbody>
+              <tr><th>①</th><td>짐벌 조립체</td><td>플렉스 베어링 · 짐벌 링 · 추력 프레임 러그 · 열 차폐</td><td><strong>0.90 kg</strong></td></tr>
+              <tr><th>②</th><td>전기식 액추에이터 2기 (EMA)</td><td>213 N·m · 20°/s · 0.8 kg/기 · 2축 45° 배치</td><td><strong>1.60 kg</strong></td></tr>
+              <tr><th>③</th><td>2채널 드라이버 · 컨트롤러</td><td>PWM · 엔코더 · 전류 제한 · FTS 인터록</td><td>0.45 kg</td></tr>
+              <tr><th>④</th><td>배터리 28 V 20 Wh + 배선 · 커넥터</td><td>구동 에너지 6,078 J = 1.69 Wh · 4배 여유 20 Wh</td><td>0.70 kg</td></tr>
+              <tr><th>합계</th><td colspan="2">범위 <strong>2.85~4.38 kg</strong> (액추에이터 0.65~1.05 kg/기 · 배터리 15~35 Wh)</td><td><strong>3.65 kg</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 8-1. 11장은 “성장 여유 21.2 kg 안에 든다고 가정”으로 두었다 — 실제 산정은 3.65 kg(범위 2.85~4.38 kg)로 가정 안에 든다. 토크 여유(1.5배)와 slew 여유(25 %)를 포함한 값이다.</figcaption>
+        </figure>
+
+        <h2 id="sec9">9. 질량 마감 — 성장 여유 21.18 kg 안에 TVC 3.65 + TPS +0.87 → 잔여 16.66 kg</h2>
+        <p>10장의 건조 233.01 kg은 이미 <strong>성장 여유 21.18 kg</strong>(소계 211.83의 10 %)을 품고 있다. 그래서 TVC 3.65 kg과 TPS 재설계 +0.87 kg은 <strong>이 여유 안에서</strong> 쓴다 — M0 503.8 kg(A) 그대로, 궤적 재계산이 필요 없다. 남는 여유는 <strong>16.66 kg</strong>(21.4 % 사용), TVC가 최대(4.38 kg)여도 15.93 kg이 남는다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-1. 질량 마감 — 성장 여유 21.18 kg의 사용처와 잔여</caption>
+            <thead><tr><th>항목</th><th>10장 (11장 입력)</th><th>12장 반영</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>건조</th><td>233.01 kg = 소계 211.83 + 여유 21.18</td><td>233.01 kg (변동 없음)</td><td>여유 안에서 배분</td></tr>
+              <tr><th>TPS</th><td>24.95 kg (몫 3.7 kg/m² × 6.744)</td><td><strong>25.82 kg (+0.87)</strong></td><td>표 7-1</td></tr>
+              <tr><th>TVC ±8°</th><td>— (가정만)</td><td><strong>3.65 kg</strong> (2.85~4.38)</td><td>표 8-1</td></tr>
+              <tr><th>성장 여유 사용</th><td>21.18 kg</td><td>3.65 + 0.87 = 4.52 kg</td><td><strong>잔여 16.66 kg</strong> (TVC 최대 15.93)</td></tr>
+              <tr><th>M0 (A · B)</th><td>503.8 · 480.0 kg</td><td>503.8 · 480.0 kg (그대로)</td><td>RP 172.77 · 148.97 · JP-7 87.47 · 예비 9.6</td></tr>
+              <tr><th>여유 밖 +3.6 kg이면?</th><td>—</td><td>A M <strong>9.882</strong> · 63.38 km / B M 9.994 · 64.18 km — 미달</td><td>11장 3-DOF 재적분</td></tr>
+              <tr><th>재닫힘 RP</th><td>—</td><td>A 180.3 kg (M0 515.0) / B 149.4 kg (M0 484.1)</td><td>여유 밖으로 더했을 때</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 9-1. “여유 밖 +3.6 kg”은 dry 233.01 → 236.61 kg으로 두고 11장 <code>traj_3dof_ch2.py</code> 시나리오를 다시 돌린 결과다 — 닫힌 해 A(10.008)는 0.126 내려가 9.882로 미달한다. 3.6 kg을 여유 안에서 쓰는 것이 곧 “닫힘을 지키는 조건”이다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>정직한 경고 — “여유 안에서 쓴다”가 왜 중요한가</strong>
+          성장 여유 21.18 kg은 <strong>이미 10·11장의 M0 480 kg / 503.8 kg 안에 들어 있는 질량</strong>이다. 그래서 TVC 3.65 kg을 여유에서 가져가는 한 궤적(M 10.008 · 64.13 km)은 그대로다. 반대로 “TVC 3.65 kg을 새로 더한다”고 착각해 dry를 236.61 kg으로 올리면 <strong>A는 M 9.882 · h 63.38 km</strong>로 다시 미달한다 — 11장의 닫힘 여유(M 10.008의 +0.008)가 그만큼 얇다. 여유 밖으로 넘어가면 RP를 A 180.3 kg(M0 515.0) · B 149.4 kg(M0 484.1)까지 늘려야 다시 닫힌다.
+        </div>
+
+        <h2 id="sec10">10. 회수와 재활용 턴어라운드 — 착지 8.4 m/s → 72 h</h2>
+        <p>11장의 연장 적분은 정점 뒤 <strong>RCS 73.2 s</strong>(57.0~64.1 km, q &lt; 2 kPa) → 재진입 활공 → <strong>드로그 4 m²</strong>(M ≤ 1.0 · h ≤ 12 km, t 759.2 s → 913.6 s) → <strong>메인 55 m²</strong>(h 1 km, t 913.6 s) → <strong>착지 8.4 m/s</strong>(t 1,021.7 s · 1,248.4 km)였다. 낙하산 최대 항력은 <strong>드로그 10.66 kN</strong>(243 kg에서 4.56 g · t 764 s · h 6.64 km · V 190.8 m/s) · <strong>메인 5.19 kN</strong>(2.2 g · t 916 s · h 918 m · V 21.4 m/s)다. 제곱 램프(10 s · 4 s)로 열어 충격을 나눈다.</p>
+
+        <div class="callout">
+          <strong>재활용 턴어라운드 체크리스트 — 5단계 · 목표 72 h (그림 12-3 아래 패널)</strong>
+          <strong>S1 착지 · 회수 (0–2 h)</strong> — □ 낙하산 분리·회수(드로그 4 m² · 메인 55 m²) □ 스키드·동체 저면 확인 □ FTS 해제 □ 잔여 추진제 0 확인<br>
+          <strong>S2 세척 · 검사 (2–8 h)</strong> — □ TPS 외관: 타일 균열·박리·RCG 코팅 □ 둔두 캡 두께·코팅 손상 측정(교체 판정) □ C-SiC 선단·실·간극 점검<br>
+          <strong>S3 정비 · 교체 (8–24 h)</strong> — □ 교체형 둔두 캡 교체(C/C 12.3 mm / PICA 91 mm) □ 낙하산 재포장(드로그·메인) □ TVC 점검: 백래시·베어링·배터리 20 Wh<br>
+          <strong>S4 시험 (24–48 h)</strong> — □ TVC ±8° 스윕 시험(20°/s · 200 N·m) □ RCS 추진제 충전·추력기 시험 □ 하네스·FTS·누설 시험<br>
+          <strong>S5 재발사 준비 (48–72 h)</strong> — □ 질량·CG 확인(M0 503.8 kg) □ 적재: JP-7 87.5 + RP 172.8 kg □ 비행 SW·최종 점검·발사대<br>
+          <strong>교체 주기</strong> — 둔두 캡 <strong>매 비행</strong> · C-SiC 선단 5~10 비행 · 실리카 타일 10~25 비행 · 낙하산 매 비행 재포장 · TVC 10 비행 점검(이 장의 제안 · 초안).
+        </div>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch12-photo2-x37b-landing.jpg" width="1400" height="980" loading="lazy" decoding="async" alt="밤에 활주로에 내려앉은 X-37B 무인 우주왕복선 옆을 흰 방열복을 입은 기술자 두 명이 지나가는 모습.">
+          <figcaption>그림 12-5. <strong>착륙 직후의 X-37B(2010년 12월 3일 · 캘리포니아 밴덴버그 공군기지)</strong> — 재사용 우주비행체의 턴어라운드가 “착지 → 방열복 입은 기술자의 점검”에서 시작된다는 것을 보여 준다. 12장의 TRBCC는 활주로 대신 낙하산 8.4 m/s 착지지만, <strong>비행 뒤 점검·교체·재발사</strong>라는 순서는 같다(그림 12-3 아래). 사진: U.S. Air Force / Michael Stonecypher, <a href="https://commons.wikimedia.org/wiki/File:X-37B_orbital_test_vehicle_landing.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</figcaption>
+        </figure>
+
+        <h2 id="sec11">11. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. C-SiC 2,000 K의 복사 평형 열유속을 구하고, “1.29 MW/m²”가 몇 K인지 밝혀라</strong><br>
+          ε 0.85 · σ 5.670374419×10⁻⁸ W/(m²·K⁴).
+        </div>
+        <p><strong>풀이.</strong> (1) q = εσT⁴ = 0.85 × 5.670×10⁻⁸ × (2,000)⁴. (2,000)⁴ = 1.600×10¹³ → 5.670×10⁻⁸ × 1.600×10¹³ = 9.072×10⁵ W/m² → × 0.85 = <strong>7.712×10⁵ W/m² = 0.7712 MW/m²</strong>. (2) T = (q/(εσ))^¼ = (1.29×10⁶ / 4.820×10⁻⁸)^¼ = (2.676×10¹³)^¼. 제곱근 5.173×10⁶ → 제곱근 <strong>2,274.5 K</strong>. (3) 재진입 16.206 ÷ 0.7712 = <strong>21.0배</strong> — 8~11장의 재진입 결론은 어느 표기로도 그대로다. 정정은 “2,000 K와 1.29 MW/m²를 짝지어 놓은 것”이었다.</p>
+        <div class="callout">
+          <strong>예제 2. 둔두 25 mm에서 정체점 q_w · T_rad를 구하고, TVC 토크와 질량 예산 잔여를 확인하라</strong><br>
+          11장 닫힌 해 A: q_w 16.206 MW/m² (R_n 2 mm) · 열유속 상한 추종 후 5.07 MW/m² (R_n 2 mm 눈금) · 로켓 4,800 N · 짐벌 팔 0.30 m · ±8° · 성장 여유 21.18 kg · TPS +0.87 kg.
+        </div>
+        <p><strong>풀이.</strong> (1) 둔두 스케일 √(2/25) = 0.2828 → 16.206 × 0.2828 = <strong>4.58 MW/m²</strong> · T = (4.58×10⁶/4.820×10⁻⁸)^¼ = (9.50×10¹³)^¼ → 5.556×10⁶ → <strong>3,123 K</strong>. (2) 상한 추종 후: 5.07 × 0.2828 = <strong>1.434 MW/m²</strong> · T = (1.434×10⁶/4.820×10⁻⁸)^¼ = (2.975×10¹³)^¼ → 5.454×10⁶ → <strong>2,335 K</strong>. (3) TVC 토크 τ = 4,800 × sin8° × 0.30 = 4,800 × 0.13917 × 0.30 = <strong>200.4 N·m</strong> · 2기 설계 200.4/√2×1.5 = <strong>212.6 N·m</strong>. (4) 잔여 = 21.18 − 3.65 − 0.87 = <strong>16.66 kg</strong> (21 % 사용).</p>
+
+        <h2 id="sec12">12. 다운로드 — TPS · TVC · 감속 전략 재현 스크립트와 결과 CSV</h2>
+        <p>이 장의 모든 숫자를 그대로 다시 만드는 스크립트와 결과다. 스크립트는 같은 폴더의 8장 <code>aero_db_v0.1.csv</code>와 10장 <code>challenge2_baseline.json</code>을 읽는다(이미 내려받은 파일이다). 11장 재진입 시작 상태와 TVC 편향 통계는 스크립트 첫머리에 상수로 적어 두었다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">재현 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">ch2_tps_tvc_sizing.py — 재진입 감속 7전략 · TPS 부위별 · TVC ±8° · 질량 마감</span>
+            <span class="dl-card__d">C-SiC 2,000 K = 0.7712 MW/m²(ε 0.85) · 11장 stage 4~6 RK4 3-DOF(0.15 s) 재적분 · 둔두 R_n 스케일 · 고받음각(수정 뉴턴 α ≤ 40°) · 에어브레이크 · 열유속 상한 추종(α ≤ 30° · n ≤ 3 g) · 부위별 TPS 8줄 · TVC 토크·에너지·질량 · 성장 여유 마감 · CSV 52행.</span>
+            <span class="dl-card__meta">ch2_tps_tvc_sizing.py · 34,806 B · 637줄<br>sha256 e41447dc…af69af63</span>
+            <a class="dl-btn" href="assets/downloads/ch2_tps_tvc_sizing.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 요약 · CSV · 52행</span>
+            <span class="dl-card__t">ch2_tps_tvc_sizing.csv — section · key · item · value · unit · note</span>
+            <span class="dl-card__d">csic(3) · reentry_strategy(7) · reentry_strategy_B(2) · tps_zone(9) · tps_budget(3) · tps_by_strategy(7) · tvc_item(4) · tvc_budget(2) · tvc_stats(4) · mass_ledger(11). 그림 12-1 · 12-2 · 12-3과 표 2~9의 원본.</span>
+            <span class="dl-card__meta">ch2_tps_tvc_sizing.csv · 7,538 B · 53줄<br>sha256 3f162adc…3f459e72</span>
+            <a class="dl-btn" href="assets/downloads/ch2_tps_tvc_sizing.csv" download>요약 CSV 내려받기</a>
+          </div>
+        </div>
+
+        <p><strong>이 장의 답을 한 줄로 줄이면 이렇다.</strong> <strong>“11장이 남긴 세 가지를 12장이 닫는다 — ① 8~11장 표기는 C-SiC 2,000 K = 0.7712 MW/m²(ε 0.85)로 통일하고, ② 닫힌 해 A(503.8 kg · Isp 330 s · TVC ±8° → M 10.008 · 64.13 km)를 6축 매트릭스 A 25 / B 18로 우선 기준선에 올리며, ③ 재진입 16.21 MW/m²는 둔두 25 mm + 열유속 상한 1.5 추종으로 1.434 MW/m² · 2,335 K · Q 534 MJ/m² · q_max 85.3 kPa로 낮춰 부위별 TPS 25.82 kg(+0.87)으로 받는다. TVC ±8°는 200 N·m · 3.65 kg — 성장 여유 21.18 kg 안에서 잔여 16.66 kg이고, 회수는 드로그 → 메인 8.4 m/s → 72 h 턴어라운드다.”</strong></p>
+        <p>숫자로 다시 묶으면 — <strong>C-SiC 0.7712 MW/m² · 1.29 → 2,274.5 K</strong> · <strong>A vs B</strong>: A M 10.008(547.8 s) · h 64.13(548.8 s) · 차단 514.0 s · RCS 73.2 s · 드로그 759.2 s · 메인 913.6 s · 착지 1,021.7 s · 1,248.4 km / B M 10.112 · 64.93 · 차단 546.0 s · 드로그 792.8 s · 착지 1,054.8 s · 1,316.0 km · 480.0 kg · 23.8 kg 가벼움 · 6축 A 25 · B 18 · <strong>감속 7전략</strong>: 16.21 / 4.58 / 3.24 / 3.71 / 3.46 / 1.82 / <strong>1.43</strong> MW/m² · T_rad 4,282 → 2,335 K · Q 1,213 → 534 MJ/m² · q_max 294 → 85 kPa · n_L 2.90 · n_D 4.02 · 드로그 500.4 s · 착지 1,877.2 km · <strong>TPS</strong> 2.63 + 6.30 + 3.58 + 6.79 + 2.60 + 1.13 + 0.90 + 1.91 = <strong>25.82 kg</strong> (+0.87) · PICA 대안 91 mm · 3.84 kg · <strong>TVC</strong> 200.4 N·m(설계 212.6) · 0.90 + 1.60 + 0.45 + 0.70 = <strong>3.65 kg</strong> (2.85~4.38) · P 100 W · E 6,078 J = 1.69 Wh · 배터리 20 Wh · δ 평균 6.3° · 포화 73 s / 116.8 s · slew 16°/s → 20°/s · <strong>질량</strong> 21.18 − 3.65 − 0.87 = <strong>16.66 kg</strong> (최대 15.93) · 여유 밖 +3.6 kg → A 9.882 · 63.38 km / B 9.994 · 64.18 km · 재닫힘 RP A 180.3(M0 515.0) · B 149.4(M0 484.1) · 드로그 10.66 kN(4.56 g) · 메인 5.19 kN(2.2 g) · 착지 8.4 m/s · 72 h.<br>— <strong>B안도 같은 설정으로 확인</strong>: 1.478 MW/m² · 2,353 K · Q 539 · 502.3 s · 1,953.5 km.</p>
+
+        <div class="callout">
+          <strong>챌린지 2 — 3부작 완결 (10 · 11 · 12장)</strong>
+          <strong>10장(2-1)</strong> 1-D 닫힌 사이징 — 480 kg · A_cap 0.1437 m² · JP-7 87.5 + CH₄/LOX 149.0 kg · 로켓 4,800 N · M 10 · 60 km · 515.5 s.<br>
+          <strong>11장(2-2)</strong> 3-DOF 검증 — 기준선은 58.80 km · M 9.52로 미달 → TVC ±8° + RP 23.8 kg(A) → M 10.008 · 64.13 km, RDE Isp 363 s(B) → M 10.112 · 64.93 km. 재진입 q_w 16.21 · q_max 293.9 kPa.<br>
+          <strong>12장(2-3)</strong> 열 · 자세 · 질량 마감 — C-SiC 0.77 통일 · A 기준선 권고 · 둔두 25 mm + 열유속 상한 1.5 → 1.434 MW/m² · 2,335 K · TPS 25.82 kg · TVC 3.65 kg · 잔여 16.66 kg · 72 h 턴어라운드 · 최종 배치도.<br>
+          남은 결정은 사용자 몫이다 — ① A · B 중 최종 기준선(이 장의 권고는 A), ② 교체형 둔두 캡 소재(C/C+UHTC 2.63 kg 대 PICA 3.84 kg), ③ 열유속 상한 1.5(1,877 km · 25.8 kg)와 2.0(1,686 km · 30.2 kg) 중 회수 거리와 TPS 질량의 선택, ④ 이륙 활주(M &lt; 0.3) · 모선 투하 방식.
+        </div>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>ch2_tps_tvc_sizing.py</code>에서 <code>run.log</code>의 ⑦ 전략 <code>qcap15</code>의 <code>qcap</code>을 1.5 → 1.0으로 낮춰도 q_w가 1.43에서 더 내려가지 않는 것을 확인하라 — n ≤ 3 g · α ≤ 30° 양력 천장이다. ② <code>tvc_sizing</code>의 <code>L_arm</code>을 0.30 → 0.50 m로 바꿔 토크 334 N·m · 질량 증가를 보라. ③ <code>tps_zone_table</code>의 <code>ZONES</code>에서 바람면 뒤 k를 0.18 → 0.30으로 올리면 실리카 타일이 C-SiC로 바뀌는지 확인하라(0.27 MW/m² 문턱). ④ 11장 <code>traj_3dof_ch2.py</code>에서 dry를 +3.6 kg 해 9.882로 미달하는 것과 12장 표 9-1을 견줘 보라. ⑤ 예제 1 · 2를 손으로 다시 풀어 0.7712 MW/m² · 2,274.5 K, 4.58 MW/m² · 3,123 K, 1.434 MW/m² · 2,335 K, 200.4 N·m · 16.66 kg을 얻기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch11.html">★ 챌린지 11장(초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가?</a> · <a href="p21-ch10.html">★ 챌린지 10장(초안). [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 60 km · M 10을 닫는 설계점 사이징</a> · <a href="p21-ch09.html">★ 챌린지 9장(초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1</a> · <a href="p21-ch08.html">★ 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재</a> · <a href="p21-ch06.html">★ 챌린지 6장(초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드</a> · <a href="p21-ch05.html">★ 챌린지 5장(초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐</a> · <a href="p21-ch03.html">★ 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a> · <a href="appendix2.html">부록 2. 항공기·추진기관 개발 응용 수식 편</a></p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p21-ch11.html">
+          <span class="k">이전 글</span>
+          <span class="t">★ 챌린지 11장(초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가?</span>
+        </a>
+        <a class="next" href="index.html#outline">
+          <span class="k">마지막 글 · 전체 목차로</span>
+          <span class="t">★ 챌린지 12장(초안) 완결 — 전체 목차로</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-star">★ 특별 심화</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">★ 챌린지 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261225n"></script>
+</body>
+</html>
