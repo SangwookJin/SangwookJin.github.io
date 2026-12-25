@@ -120,6 +120,13 @@
           ③ <strong>같은 통로</strong> — 5장의 상승 통로 고도(M 0.5 3 km → M 4.5 25.5 km)를 따라 표준대기를 읽는다. 8장은 이 통로 위에서 항력과 추력을 <strong>같은 마하·같은 고도</strong>에서 맞댄다.
         </div>
 
+        <div class="callout">
+          <strong>이 장의 약어 — 처음 나올 때 한 번에 풀어 둔다</strong>
+          ① <strong>소재</strong> — <strong>CFRP</strong>(탄소섬유 강화 플라스틱, Carbon Fiber Reinforced Polymer) · <strong>Al 허니콤</strong>(알루미늄 벌집 샌드위치) · <strong>Ti-6Al-4V</strong>(티타늄 합금) · <strong>Inconel 625</strong>(니켈 초합금) · <strong>C-SiC</strong>(탄화규소 세라믹 기지 복합재, Carbon-fiber-reinforced Silicon Carbide) · <strong>CMC</strong>(세라믹 기지 복합재, Ceramic Matrix Composite) · <strong>W</strong>(텅스텐) · <strong>TPS</strong>(열보호 시스템, Thermal Protection System)<br>
+          ② <strong>엔진</strong> — <strong>DMRJ</strong>(이중모드 램제트, Dual-Mode Ramjet) · <strong>SERN</strong>(단일팽창 램프 노즐, Single Expansion Ramp Nozzle) · <strong>RDE</strong>(회전 폭연 엔진, Rotating Detonation Engine) · <strong>RC</strong>(원격 조종, Radio Control)<br>
+          ③ <strong>해석 · 설계</strong> — <strong>3-DOF</strong>(3자유도, Three Degrees of Freedom) · <strong>6-DOF</strong>(6자유도, Six Degrees of Freedom) · <strong>HILS</strong>(하드웨어 폐루프 시뮬레이션, Hardware-In-the-Loop Simulation) · <strong>CFD</strong>(전산 유체 역학, Computational Fluid Dynamics) · <strong>RANS</strong>(레놀즈 평균 나비어–스톡스, Reynolds-Averaged Navier–Stokes) · <strong>GCI</strong>(격자 수렴 지수, Grid Convergence Index) · <strong>AR</strong>(가로세로비, Aspect Ratio) · <strong>L/D</strong>(양항비, lift-to-drag ratio) · <strong>SM</strong>(정적 안정 여유, Static Margin) · <strong>MRC</strong>(피칭 모멘트 기준점, Moment Reference Center) · <strong>FTS</strong>(비행 중단 장치, Flight Termination System) · <strong>OFHC</strong>(무산소 고전도 구리, Oxygen-Free High-Conductivity copper) · <strong>ECU</strong>(엔진 제어 장치, Engine Control Unit) · <strong>IMU</strong>(관성 측정 장치, Inertial Measurement Unit)
+        </div>
+
         <h2 id="sec2">2. 상승 통로 — M 0.5~4.5, 고도 3.0 → 25.5 km</h2>
         <p>항력은 속도의 제곱과 공기 밀도에 함께 걸려 있다 — <strong>동압</strong> q(動壓, dynamic pressure, 움직임 압력)가 그 몫이다. 같은 마하라도 고도를 바꾸면 밀도가 달라지므로 동압이 달라진다. 그래서 “마하 몇에서 항력 몇 뉴턴”이라는 말은 <strong>고도를 함께 말할 때만</strong> 뜻이 있다.</p>
         <p>5장이 잡은 통로는 마하가 오를수록 고도를 올리는 완만한 곡선이다 — M 0.5(3 km) → M 1.1(6.5 km) → M 2.0(14 km) → M 3.0(21 km) → M 4.5(25.5 km). 이 통로 위에서 동압은 <strong>12.3 → 37.3 → 41.6 → 29.5 → 33.0 kPa</strong>로 움직인다. 가장 무거운 동압은 <strong>M 1.5 · 10 km의 41.6 kPa</strong>이고, 천음속 골짜기 M 1.1은 그 바로 앞 37.3 kPa다.</p>
@@ -368,7 +375,7 @@
             <thead><tr><th>버전</th><th>무엇으로 만드나</th><th>바뀌는 것</th><th>근거 · 검증</th></tr></thead>
             <tbody>
               <tr><th>v0.1 (오늘)</th><td>1차 해석 — 4성분 항력 · 선형 양력 · SM 상수</td><td>격자 112행 · <strong>±10~15 % 오차 가정</strong> · 실속·조종면 없음</td><td>이 장 <code>generate_aero_db_v01.py</code> · 대화 계산과 100 % 일치</td></tr>
-              <tr><th>v0.5 (CFD)</th><td>M·α 전점 RANS/Euler (천음속은 RANS, 초음속은 Euler)</td><td>충격파 위치·기저 압력·SERN 추력·분리까지</td><td>격자 수렴 지수 GCI 3단 · 17편·20편 절차</td></tr>
+              <tr><th>v0.5 (CFD)</th><td>M·α 전점 RANS(레놀즈 평균 나비어–스톡스)/Euler (천음속은 점성 RANS, 초음속은 비점성 Euler)</td><td>충격파 위치·기저 압력·SERN 추력·분리까지</td><td>격자 수렴 지수 GCI 3단 · 17편·20편 절차</td></tr>
               <tr><th>v1.0 (비행 확정)</th><td>풍동 계측 + 비행 역산(G3·G4)</td><td>천음속 골짜기·기저 항력·포착 유량 실측 보정</td><td>4장 게이트 G3(풍동)·G4(첫 비행) 통과 값</td></tr>
             </tbody>
           </table>
