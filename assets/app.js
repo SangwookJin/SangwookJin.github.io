@@ -55,50 +55,431 @@
   window.addEventListener("hashchange", routeHash);
 })();
 
-  /* Figure zoom: tap/click a diagram sheet (or photo) to see it full size */
+  /* Figure lightbox v2 (2026-12-25) — fit ↔ 100% toggle, wheel/pinch zoom, drag pan, toolbar */
   (function () {
-    var overlay = null;
-    function closeZoom() {
-      if (overlay) { overlay.remove(); overlay = null; document.body.style.overflow = ""; }
+    var overlay = null, stage = null, imgEl = null, pctEl = null;
+    var btnFit = null, btn100 = null;
+    var state = null;
+    var prevBodyOverflow = "";
+    var savedFocus = null;
+    var lastToggleAt = 0;
+
+    var STEPS = [0.5, 0.75, 1, 1.5, 2, 3, 4];
+    var MAX_SCALE = 4;
+    var TAP_SLOP = 6;
+
+    function mkBtn(cls, text, label) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "fig-zoom__btn " + cls;
+      b.textContent = text;
+      if (label) b.setAttribute("aria-label", label);
+      return b;
     }
-    function openZoom(src, alt) {
+
+    function captionLabel(img) {
+      var fig = img.closest ? img.closest("figure") : null;
+      var cap = fig ? fig.querySelector("figcaption") : null;
+      if (!cap) return "";
+      var c = cap.cloneNode(true);
+      var drop = c.querySelectorAll(".zoom-hint, .credit");
+      for (var i = 0; i < drop.length; i++) drop[i].remove();
+      var t = (c.textContent || "").replace(/\s+/g, " ").trim();
+      t = t.split(" — ")[0];
+      if (t.length > 68) t = t.slice(0, 67) + "…";
+      return t;
+    }
+
+    function computeFit() {
+      if (!stage) return 1;
+      var k = Math.min((stage.clientWidth - 16) / state.nw, (stage.clientHeight - 16) / state.nh);
+      if (!isFinite(k) || k <= 0) k = 1;
+      return Math.min(1, k);
+    }
+
+    function render() {
+      if (!stage || !state) return;
+      var sw = stage.clientWidth, sh = stage.clientHeight;
+      var w = state.nw * state.scale, h = state.nh * state.scale;
+      if (w <= sw) state.tx = (sw - w) / 2;
+      else state.tx = Math.min(0, Math.max(sw - w, state.tx));
+      if (h <= sh) state.ty = (sh - h) / 2;
+      else state.ty = Math.min(0, Math.max(sh - h, state.ty));
+      imgEl.style.width = w + "px";
+      imgEl.style.height = h + "px";
+      state.sw = sw; state.sh = sh;
+      imgEl.style.transform = "translate3d(" + Math.round(state.tx) + "px," + Math.round(state.ty) + "px,0)";
+      if (pctEl) pctEl.textContent = Math.round(state.scale * 100) + "%";
+      var isFit = state.mode === "fit";
+      if (btnFit) btnFit.setAttribute("aria-pressed", isFit ? "true" : "false");
+      if (btn100) btn100.setAttribute("aria-pressed", !isFit && Math.abs(state.scale - 1) < 0.005 ? "true" : "false");
+      stage.classList.toggle("is-zoomed", !isFit);
+    }
+
+    function setFit() {
+      state.fit = computeFit();
+      state.scale = state.fit;
+      state.mode = "fit";
+      render();
+    }
+
+    function zoomTo(ns, cx, cy) {
+      if (!state) return;
+      ns = Math.max(state.fit, Math.min(MAX_SCALE, ns));
+      if (cx == null || cy == null) { cx = stage.clientWidth / 2; cy = stage.clientHeight / 2; }
+      var u = (cx - state.tx) / state.scale;
+      var v = (cy - state.ty) / state.scale;
+      state.scale = ns;
+      state.tx = cx - u * ns;
+      state.ty = cy - v * ns;
+      state.mode = ns <= state.fit + 1e-6 ? "fit" : "free";
+      render();
+    }
+
+    function stepZoom(dir) {
+      if (!state) return;
+      var cur = state.scale, target = null, i;
+      if (dir > 0) {
+        for (i = 0; i < STEPS.length; i++) { if (STEPS[i] > cur * 1.02) { target = STEPS[i]; break; } }
+        if (target == null) target = MAX_SCALE;
+      } else {
+        for (i = STEPS.length - 1; i >= 0; i--) { if (STEPS[i] < cur * 0.98) { target = STEPS[i]; break; } }
+        if (target == null) target = state.fit;
+      }
+      if (target < state.fit) target = state.fit;
+      zoomTo(target);
+    }
+
+    function toggleZoomAt(cx, cy) {
+      if (!state) return;
+      var now = Date.now();
+      if (now - lastToggleAt < 320) return;
+      lastToggleAt = now;
+      if (state.mode === "fit" || state.scale <= state.fit + 1e-4) {
+        var target = state.fit < 0.97 ? 1 : 2;
+        zoomTo(target, cx, cy);
+      } else {
+        setFit();
+      }
+    }
+
+    function panBy(dx, dy) {
+      if (!state) return;
+      state.tx += dx; state.ty += dy;
+      render();
+    }
+
+    function closeZoom() {
+      if (!overlay) return;
+      document.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("resize", onResize);
+      overlay.remove();
+      overlay = null; stage = null; imgEl = null; pctEl = null; btnFit = null; btn100 = null; state = null;
+      pointers = {}; panStart = null; pinch = null;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.classList.remove("is-figzoom");
+      if (savedFocus && savedFocus.focus) { try { savedFocus.focus({ preventScroll: true }); } catch (e) {} }
+      savedFocus = null;
+    }
+
+    /* ---- pointer / touch state ---- */
+    var pointers = {}, panStart = null, pinch = null;
+    var moved = false, downOnImage = false, downT = 0;
+
+    function stagePoint(ev) {
+      var r = stage.getBoundingClientRect();
+      return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+    }
+
+    function startPinch() {
+      var ids = Object.keys(pointers);
+      if (ids.length < 2 || !state) { pinch = null; return; }
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var p = stagePoint({ clientX: (a.x + b.x) / 2, clientY: (a.y + b.y) / 2 });
+      pinch = {
+        d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+        scale: state.scale,
+        u: (p.x - state.tx) / state.scale,
+        v: (p.y - state.ty) / state.scale
+      };
+      moved = true;
+    }
+
+    function updatePinch() {
+      if (!pinch) { startPinch(); return; }
+      var ids = Object.keys(pointers);
+      if (ids.length < 2 || !state) return;
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var d = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+      var p = stagePoint({ clientX: (a.x + b.x) / 2, clientY: (a.y + b.y) / 2 });
+      var ns = Math.max(state.fit, Math.min(MAX_SCALE, pinch.scale * d / pinch.d));
+      state.scale = ns;
+      state.mode = ns <= state.fit + 1e-6 ? "fit" : "free";
+      state.tx = p.x - pinch.u * ns;
+      state.ty = p.y - pinch.v * ns;
+      render();
+    }
+
+    function onPointerDown(ev) {
+      if (ev.pointerType === "mouse" && ev.button !== 0) return;
+      if (ev.target !== imgEl && ev.target !== stage) return;
+      try { stage.setPointerCapture(ev.pointerId); } catch (e) {}
+      pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+      var ids = Object.keys(pointers);
+      if (ids.length === 1) {
+        moved = false;
+        downOnImage = ev.target === imgEl;
+        downT = Date.now();
+        panStart = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, tx: state.tx, ty: state.ty };
+        stage.classList.add("is-grabbing");
+      } else if (ids.length === 2) {
+        panStart = null;
+        startPinch();
+      }
+      ev.preventDefault();
+    }
+
+    function onPointerMove(ev) {
+      var p = pointers[ev.pointerId];
+      if (!p) return;
+      p.x = ev.clientX; p.y = ev.clientY;
+      var n = Object.keys(pointers).length;
+      if (n >= 2) { updatePinch(); ev.preventDefault(); return; }
+      if (panStart && panStart.id === ev.pointerId) {
+        var dx = ev.clientX - panStart.x, dy = ev.clientY - panStart.y;
+        if (!moved && (Math.abs(dx) > TAP_SLOP || Math.abs(dy) > TAP_SLOP)) moved = true;
+        if (moved) {
+          state.tx = panStart.tx + dx;
+          state.ty = panStart.ty + dy;
+          render();
+        }
+        ev.preventDefault();
+      }
+    }
+
+    function onPointerUp(ev) {
+      if (!pointers[ev.pointerId]) return;
+      var wasPan = panStart && panStart.id === ev.pointerId;
+      delete pointers[ev.pointerId];
+      var ids = Object.keys(pointers);
+      if (ids.length === 0) {
+        stage.classList.remove("is-grabbing");
+        if (wasPan && !moved && !pinch && ev.type === "pointerup" && Date.now() - downT < 600) {
+          if (downOnImage) {
+            var pt = stagePoint(ev);
+            toggleZoomAt(pt.x, pt.y);
+          } else {
+            closeZoom();
+          }
+        }
+        panStart = null;
+        pinch = null;
+        moved = false;
+      } else if (ids.length === 1) {
+        var id = ids[0];
+        panStart = { id: id, x: pointers[id].x, y: pointers[id].y, tx: state.tx, ty: state.ty };
+        pinch = null;
+        moved = true;
+      }
+    }
+
+    function onWheel(ev) {
+      if (!state) return;
+      ev.preventDefault();
+      var pt = stagePoint(ev);
+      var dy = ev.deltaY;
+      if (ev.deltaMode === 1) dy *= 16;
+      else if (ev.deltaMode === 2) dy *= stage.clientHeight;
+      var factor = Math.exp(-dy * (ev.ctrlKey ? 0.01 : 0.0016));
+      var ns = Math.max(state.fit, Math.min(MAX_SCALE, state.scale * factor));
+      if (Math.abs(ns - state.scale) < 1e-5) return;
+      zoomTo(ns, pt.x, pt.y);
+    }
+
+    function onKey(ev) {
+      if (!overlay) return;
+      var k = ev.key;
+      if (k === "Escape") { ev.preventDefault(); ev.stopPropagation(); closeZoom(); return; }
+      if (k === "+" || k === "=" || k === "Add") { ev.preventDefault(); stepZoom(1); return; }
+      if (k === "-" || k === "_" || k === "Subtract") { ev.preventDefault(); stepZoom(-1); return; }
+      if (k === "0") { ev.preventDefault(); setFit(); return; }
+      if (k === "1") { ev.preventDefault(); zoomTo(1); return; }
+      if (k === "ArrowLeft") { ev.preventDefault(); panBy(80, 0); return; }
+      if (k === "ArrowRight") { ev.preventDefault(); panBy(-80, 0); return; }
+      if (k === "ArrowUp") { ev.preventDefault(); panBy(0, 80); return; }
+      if (k === "ArrowDown") { ev.preventDefault(); panBy(0, -80); return; }
+    }
+
+    function onResize() {
+      if (!overlay || !state) return;
+      var sw = stage.clientWidth, sh = stage.clientHeight;
+      var u = (state.sw / 2 - state.tx) / state.scale;
+      var v = (state.sh / 2 - state.ty) / state.scale;
+      state.fit = computeFit();
+      if (state.mode === "fit") {
+        state.scale = state.fit;
+      } else {
+        state.scale = Math.max(state.fit, Math.min(MAX_SCALE, state.scale));
+        state.mode = state.scale <= state.fit + 1e-6 ? "fit" : "free";
+        state.tx = sw / 2 - u * state.scale;
+        state.ty = sh / 2 - v * state.scale;
+      }
+      render();
+    }
+
+    function openZoom(src, alt, natW, natH, label, trigger) {
       closeZoom();
+      savedFocus = trigger || document.activeElement;
+      prevBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      document.documentElement.classList.add("is-figzoom");
+
       overlay = document.createElement("div");
       overlay.className = "fig-zoom";
       overlay.setAttribute("role", "dialog");
-      overlay.setAttribute("aria-label", "그림 크게 보기 — 탭하거나 Esc로 닫기");
-      var img = document.createElement("img");
-      img.src = src; img.alt = alt || "";
-      overlay.appendChild(img);
-      var hint = document.createElement("span");
-      hint.className = "fig-zoom__hint";
-      hint.textContent = "탭하거나 Esc를 눌러 닫기";
-      overlay.appendChild(hint);
-      overlay.addEventListener("click", closeZoom);
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-label", "그림 크게 보기 — 확대·이동·원본 보기");
+      overlay.setAttribute("tabindex", "-1");
+
+      stage = document.createElement("div");
+      stage.className = "fig-zoom__stage";
+      imgEl = document.createElement("img");
+      imgEl.className = "fig-zoom__img";
+      imgEl.src = src;
+      imgEl.alt = alt || "";
+      imgEl.draggable = false;
+      imgEl.setAttribute("draggable", "false");
+      stage.appendChild(imgEl);
+      overlay.appendChild(stage);
+
+      var top = document.createElement("div");
+      top.className = "fig-zoom__top";
+      var titles = document.createElement("div");
+      titles.className = "fig-zoom__titles";
+      var ttl = document.createElement("span");
+      ttl.className = "fig-zoom__title";
+      ttl.textContent = label || "그림 크게 보기";
+      var help = document.createElement("span");
+      help.className = "fig-zoom__help";
+      help.textContent = "휠·핀치로 확대 · 드래그로 이동 · 더블클릭 100% · Esc 닫기";
+      titles.appendChild(ttl);
+      titles.appendChild(help);
+      top.appendChild(titles);
+
+      var topbtns = document.createElement("div");
+      topbtns.className = "fig-zoom__topbtns";
+      var orig = document.createElement("a");
+      orig.className = "fig-zoom__btn fig-zoom__btn--link";
+      orig.href = src;
+      orig.target = "_blank";
+      orig.rel = "noopener";
+      orig.textContent = "원본 새 탭";
+      orig.setAttribute("aria-label", "원본 이미지를 새 탭에서 열기");
+      var closeBtn = mkBtn("fig-zoom__close", "×", "닫기 (Esc)");
+      topbtns.appendChild(orig);
+      topbtns.appendChild(closeBtn);
+      top.appendChild(topbtns);
+      overlay.appendChild(top);
+
+      var bar = document.createElement("div");
+      bar.className = "fig-zoom__bar";
+      bar.setAttribute("role", "toolbar");
+      bar.setAttribute("aria-label", "확대·축소");
+      var bOut = mkBtn("fig-zoom__btn--icon", "−", "축소 (−)");
+      pctEl = document.createElement("span");
+      pctEl.className = "fig-zoom__pct";
+      pctEl.setAttribute("aria-live", "polite");
+      pctEl.textContent = "맞춤";
+      var bIn = mkBtn("fig-zoom__btn--icon", "+", "확대 (+)");
+      var sep = document.createElement("span");
+      sep.className = "fig-zoom__sep";
+      btnFit = mkBtn("fig-zoom__btn--mode", "맞춤", "화면에 맞춤 (0)");
+      btnFit.setAttribute("aria-pressed", "true");
+      btn100 = mkBtn("fig-zoom__btn--mode", "100%", "원본 크기 1:1 (1)");
+      btn100.setAttribute("aria-pressed", "false");
+      bar.appendChild(bOut);
+      bar.appendChild(pctEl);
+      bar.appendChild(bIn);
+      bar.appendChild(sep);
+      bar.appendChild(btnFit);
+      bar.appendChild(btn100);
+      overlay.appendChild(bar);
+
       document.body.appendChild(overlay);
-      document.body.style.overflow = "hidden";
+
+      state = { nw: natW, nh: natH, scale: 1, fit: 1, tx: 0, ty: 0, sw: stage.clientWidth, sh: stage.clientHeight, mode: "fit" };
+
+      closeBtn.addEventListener("click", function (ev) { ev.preventDefault(); closeZoom(); });
+      bOut.addEventListener("click", function (ev) { ev.preventDefault(); stepZoom(-1); });
+      bIn.addEventListener("click", function (ev) { ev.preventDefault(); stepZoom(1); });
+      btnFit.addEventListener("click", function (ev) { ev.preventDefault(); setFit(); });
+      btn100.addEventListener("click", function (ev) { ev.preventDefault(); zoomTo(1); });
+      pctEl.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        toggleZoomAt(stage.clientWidth / 2, stage.clientHeight / 2);
+      });
+
+      stage.addEventListener("pointerdown", onPointerDown, { passive: false });
+      stage.addEventListener("pointermove", onPointerMove, { passive: false });
+      stage.addEventListener("pointerup", onPointerUp);
+      stage.addEventListener("pointercancel", onPointerUp);
+      stage.addEventListener("wheel", onWheel, { passive: false });
+      stage.addEventListener("dragstart", function (ev) { ev.preventDefault(); });
+      stage.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+      document.addEventListener("keydown", onKey, true);
+      window.addEventListener("resize", onResize);
+      window.addEventListener("orientationchange", onResize);
+
+      imgEl.addEventListener("load", function () {
+        if (!state || !imgEl) return;
+        if (imgEl.naturalWidth && (imgEl.naturalWidth !== state.nw || imgEl.naturalHeight !== state.nh)) {
+          state.nw = imgEl.naturalWidth; state.nh = imgEl.naturalHeight;
+          setFit();
+        }
+      });
+
+      setFit();
+      try { overlay.focus({ preventScroll: true }); } catch (e) { overlay.focus(); }
     }
+
+    /* open on click/tap of any sheet diagram or photo */
     document.addEventListener("click", function (ev) {
       var img = ev.target.closest ? ev.target.closest("figure.diagram.sheet img, figure.photo img") : null;
       if (!img) return;
+      if (overlay) return;
       ev.preventDefault();
-      openZoom(img.currentSrc || img.src, img.alt);
+      var nw = img.naturalWidth, nh = img.naturalHeight;
+      if (!nw || !nh) return;
+      openZoom(img.currentSrc || img.src, img.alt, nw, nh, captionLabel(img), img);
     });
+
+    /* keyboard open (Enter / Space on a focused zoomable figure) */
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") closeZoom();
+      if (overlay) return;
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      var t = ev.target;
+      if (!t || !t.matches || !t.matches("figure.diagram.sheet img.zoomable, figure.photo img.zoomable")) return;
+      ev.preventDefault();
+      var nw = t.naturalWidth, nh = t.naturalHeight;
+      if (!nw || !nh) return;
+      openZoom(t.currentSrc || t.src, t.alt, nw, nh, captionLabel(t), t);
     });
+
     function initHints() {
       var figs = document.querySelectorAll("figure.diagram.sheet, figure.photo");
       for (var i = 0; i < figs.length; i++) {
-        var img = figs[i].querySelector("img");
+        var im = figs[i].querySelector("img");
         var cap = figs[i].querySelector("figcaption");
-        if (!img) continue;
-        img.classList.add("zoomable");
-        img.title = "클릭(탭)하면 크게 볼 수 있습니다";
+        if (!im) continue;
+        im.classList.add("zoomable");
+        im.title = "클릭(탭)하면 크게 볼 수 있습니다";
+        im.setAttribute("tabindex", "0");
+        im.setAttribute("role", "button");
+        im.setAttribute("aria-label", (im.alt ? im.alt.slice(0, 120) + " — " : "") + "클릭하면 크게 보기");
         if (cap && !cap.querySelector(".zoom-hint")) {
           var sp = document.createElement("span");
           sp.className = "zoom-hint";
-          sp.textContent = "그림을 클릭(탭)하면 크게 볼 수 있습니다";
+          sp.textContent = "그림을 클릭(탭)하면 크게 볼 수 있습니다 — 확대·이동·원본 보기";
           cap.appendChild(sp);
         }
       }
