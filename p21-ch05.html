@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>★ 챌린지 5장(초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — RC 터보 하나로 마하 0 → 4.5까지 — 바람과 불의 공학</title>
+<meta name="description" content="★ 챌린지 5장(초안) — RC 터보 기반 미니 J58(전방 외부 바이패스·서보 밸브·후단 AB/램프 덕트), 단품 DMRJ 블록 A~E(목 Ø 28.7 mm·탭 P1~P6·열전대 T1~T4), 보조 로켓 3안과 소형 RDE(+10 %·440 N), 공용 노즐 3안(분리→가변 스플리터 C-D→SERN). 3모드(0.8/2.0/2.5), T_t2 435 K 교차 M 2.24, β 0.85·코어 15 %, 추력 254→336→290 N, 목 23.4→6.5 cm², 도해 5·차트 1·실사 3·표 14·수식 카드 5·손계산 2.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-ch05.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="★ 챌린지 5장(초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — RC 터보 하나로 마하 0 → 4.5까지">
+<meta property="og:description" content="미니 J58 3모드(밸브 0°→48°→90°·β 0.85·코어 15 %), T_t2 435 K 교차 M 2.24, 단품 DMRJ 블록 A~E(목 Ø 28.7 mm), 보조 로켓 3안·RDE(+10 %·440 N), 공용 노즐 3안, 1D 추력 분담 254→336→290 N. 초안.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-ch05.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch05-fig1-j58-vs-mini.png">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "★ 챌린지 5장(초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — RC 터보 하나로 마하 0 → 4.5까지",
+  "description": "미니 J58 3모드(밸브 0°→48°→90°·β 0.85·코어 15 %), T_t2 435 K 교차 M 2.24, 단품 DMRJ 블록 A~E(목 Ø 28.7 mm), 보조 로켓 3안·RDE(+10 %·440 N), 공용 노즐 3안, 1D 추력 분담 254→336→290 N. 초안.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "url": "https://sangwookjin.github.io/p21-ch05.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch05.html",
+  "image": "https://sangwookjin.github.io/assets/img/p21-ch05-fig1-j58-vs-mini.png",
+  "articleSection": "★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">★ 챌린지 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-star">★ 특별 심화 · 다중복합 사이클 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">★ 챌린지 · 다중복합 사이클 챌린지 (초안)</a>
+        </nav>
+        <p class="eyebrow">★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험 · 5장 (초안)</p>
+        <span class="chip">★ 챌린지 · 5장 · 초안</span>
+        <h1>미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — <span style="white-space:nowrap">RC 터보 하나로</span> <span style="white-space:nowrap">마하 0 → 4.5까지</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 25.</span>
+          <span>약 32분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead"><strong>초안(Draft)이다.</strong> ★ 챌린지 <strong>5장</strong>은 1~4장에서 따로따로 다룬 TC 터보·바이패스·DMRJ·보조 로켓·노즐을 <strong>한 덩어리 통합 설계도</strong>로 묶는다. RC 터보(1단 원심)는 J58(9단 축류·4단 블리드 6관)처럼 <strong>속을 깎아 개조할 수 없다</strong> — 대신 순정 그대로 두고 <strong>흡입구 앞에서 공기를 먼저 가르는 외부 바이패스</strong>로 ‘미니 J58’을 만든다. 여기에 <strong>플랜지 블록 A~E로 조립하는 단품 DMRJ</strong>, <strong>외장·내장·덕트 이젝터 3안의 보조 로켓</strong>(정통 CH₄/GOX 400 N vs <strong>RDE 440 N · +10 %</strong>), <strong>공용 노즐 3안</strong>(분리 → 가변 스플리터 C-D → 공용 SERN)을 얹는다. 1D 계산으로 마하 0 → 4.5를 훑으면 — 정지 <strong>254 N</strong> → M 2.5 <strong>336 N</strong> → M 4.0 <strong>290 N</strong>, 압축기 입구 정체온도 T<sub>t2</sub>가 <strong>435 K를 M 2.24</strong>에서, <strong>540 K를 M 2.73</strong>에서 넘고, 바이패스 유량비 상한은 <strong>β 0.85</strong>(코어 보호 유량 15 % · 0.075 kg/s), 목 면적은 <strong>23.4 → 6.5 cm²</strong>로 바뀐다.</p>
+      </header>
+
+      <div class="prose">
+        <h2 id="sec1">1. 질문 하나 — RC 터보로 ‘미니 J58’, 그리고 나머지 셋을 어떻게 붙이나</h2>
+        <p>질문은 네 갈래였다. “<strong>RC 터보(1단 원심)를 J58(9단 축류·4단 내부 블리드 6관)처럼 개조할 수 있나?</strong>” “<strong>단품 이중모드 램(DMRJ)은 어떻게 연결하고, 모듈식으로 어떻게 만드나?</strong>” “<strong>보조 로켓은 어디에 두고, RDE(회전폭굉엔진)로 바꾸면 어떤가?</strong>” “<strong>터보와 DMRJ가 노즐 하나를 같이 쓰면 안 되나?</strong>”</p>
+        <p>답을 먼저 적으면 이렇다. ① RC 터보는 <strong>내부를 건드리지 않는다</strong> — 흡입구 앞에서 공기를 먼저 갈라 외부 바이패스로 보내는 ‘미니 J58’로 간다. ② DMRJ는 <strong>플랜지로 볼트 체결하는 단품 블록 A~E</strong>로 만들고, 미니 J58과는 <strong>병렬 Over-Under + 격리 댐퍼</strong>로 잇는다. ③ 보조 로켓은 1단계 <strong>외장 탈착 포드</strong>, 비행형은 내장 병렬, 덕트 내장 이젝터(RBCC)는 연구 과제다. ④ 노즐은 <strong>1단계 분리 → 2단계 가변 스플리터 플랩 C-D(추천) → 3단계 공용 SERN</strong> 순서로 키운다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 네 질문 → 5장의 답 (한 줄 요약과 핵심 숫자)</caption>
+            <thead><tr><th>질문</th><th>5장의 답</th><th>핵심 숫자</th><th>그림</th></tr></thead>
+            <tbody>
+              <tr><th>RC 터보를 J58처럼?</th><td>내부 개조 불가(1단 원심·일체 회전체·435 K 한계). 순정 무개조 + 전방 외부 바이패스 + 서보 밸브 + 후단 AB/램프 덕트</td><td>바이패스 2관 40×31 mm(24.8 cm²) · 밸브 0/48/90° · β 최대 0.85</td><td>5-1 · 5-3</td></tr>
+              <tr><th>단품 DMRJ 연결·제작?</th><td>병렬 Over-Under + 격리 댐퍼(직렬은 기각). 블록 A~E를 볼트·가스켓으로 조립</td><td>A 격리부 L/H 10 · D 발산 2° · 목 Ø 28.7 mm(6.5 cm²) · P1~P6 · T1~T4</td><td>5-4</td></tr>
+              <tr><th>보조 로켓 위치·RDE?</th><td>3안: 외장 탈착(1단계) · 내장 병렬(2단계) · 덕트 이젝터 RBCC(연구). RDE는 같은 유량에서 +10 % 추력</td><td>400 → 440 N · Isp 300 → 330 s · 0.5~3 s 히트싱크 · 100 kHz+ 계측</td><td>5-5 · 5-6</td></tr>
+              <tr><th>노즐 공용?</th><td>① 분리(1단계) → ② 가변 스플리터 C-D(2단계 추천) → ③ 공용 SERN(3단계 최종형)</td><td>유효 목 23.4 ↔ 6.5 cm² · SERN A<sub>e</sub>/A* 7.2 · 과팽창·피칭 모멘트</td><td>5-7 · 5-8</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 1-1. 네 질문은 모두 “내부를 안 건드리고 바깥에서 얼마나 잘 이어 붙이느냐”로 모인다. 숫자는 5장 1D 계산(<code>mini_j58_dmrj_integration.py</code>)의 1차 값.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch05-fig1-j58-vs-mini.png" width="1600" height="1900" loading="lazy" decoding="async" alt="3단 비교 단면도. (A) 진짜 J58: 9단 축류 압축기, 4단에서 나와 위쪽을 지나 애프터버너로 들어가는 블리드 튜브, annular 연소실, 2단 터빈, 애프터버너 V-거터, 가변 C-D 노즐. (B) RC 터보 1단 원심: 임펠러, 기화관이 있는 annular 연소실, 1단 터빈, 고정 노즐과 빨간 X 세 곳(중간 단 없음, 내부 가공 불가, 재질·윤활 한계). (C) 제안형 미니 J58: 흡입구 앞 스플리터에서 상·하 외부 바이패스 덕트로 공기를 가르고, 서보 밸브를 지나 후단 AB/램프 덕트에서 합류하며, 순정 RC 터보는 가운데 코어에 그대로 들어가고, 끝에는 가변 스플리터 C-D 노즐이 있다.">
+          <figcaption>그림 5-1. <strong>진짜 J58 vs RC 터보 1단 원심 vs 제안형 ‘미니 J58’</strong> — (A) J58은 <strong>압축기 4단에서</strong> 공기를 빼 애프터버너로 보내고, (B) RC 터보는 1단 원심이라 그 ‘중간 단’이 없으며 내부 가공·재질·윤활에서 막힌다(빨간 X ①~③). (C) 미니 J58은 <strong>압축기 ‘앞’에서</strong> 공기를 먼저 갈라 상·하 2관(각 40×31 mm)으로 우회시킨 뒤 후단에서 합류시킨다 — 코어(순정 RC 터보)는 손대지 않는다. 모든 패널 유동은 왼쪽 → 오른쪽.</figcaption>
+        </figure>
+
+        <p>그림 5-1의 (A)와 (C)를 나란히 보면 발상이 한 줄로 읽힌다. J58은 <strong>안쪽 4단에서</strong> 공기를 빼고, 미니 J58은 <strong>바깥 입구 앞에서</strong> 공기를 가른다. 얻는 것은 같다 — 압축기 부담을 덜고 후단(애프터버너·램)에 더 많은 유량을 보내는 것이다.</p>
+
+        <div class="callout">
+          <strong>5장의 약속 세 가지 — 무개조 · 단품 · 공용</strong>
+          ① <strong>무개조</strong> — 순정 RC 터보의 연료·ECU·기화관·베어링을 한 곳도 건드리지 않는다. 바꾸는 것은 바깥 덕트와 밸브뿐이다.<br>
+          ② <strong>단품</strong> — DMRJ는 따로 만들어 볼트로 이어 붙이고 따로 떼어 시험한다(플랜지 블록 A~E).<br>
+          ③ <strong>공용</strong> — 노즐은 1단계에서 따로, 2단계에서 가변 플랩으로 공용, 3단계에서 동체 뒷면 램프(SERN)와 하나가 된다.
+        </div>
+
+        <h2 id="sec2">2. 진짜 J58의 세 가지 비밀 — 9단 축류 · 4단 블리드 6관 · 가변 노즐</h2>
+        <p>Pratt &amp; Whitney J58(JT11D-20)은 SR-71·A-12에 들어간 <strong>단축(single-shaft) 터보제트</strong>다. 9단 축류 압축기, annular 연소실(8 버너), 2단 축류 터빈, 애프터버너, 그리고 축대칭 <strong>가변 C-D 노즐</strong>을 가진다. 애프터버너를 켜면 최대 34,000 lbf(151 kN), 마하 3.2까지 일한다.</p>
+        <p>첫째 비밀은 <strong>9단 축류 압축기</strong>다. 단이 많아 압축비를 유지하면서도 각 단의 온도 상승을 잘게 나눌 수 있다. 둘째는 <strong>4단 블리드 튜브 6관</strong>이다 — 마하 2를 넘으면 압축기 <strong>4단</strong>에서 뽑은 공기를 위·아래 3관씩 6개의 굵은 튜브로 애프터버너로 보낸다. 최대 <strong>압축기 유량의 약 20 %</strong>가 이 길로 간다.</p>
+        <p>이 20 %가 하는 일은 두 가지다. ① 압축기 뒤쪽(5~9단)의 <strong>열부하와 서지 여유</strong>를 덜어 낸다 — 입구 공기가 400 K에 가까워지는 고속에서 뒤 단을 지켜 준다. ② 애프터버너에 <strong>더 많은 유량</strong>이 들어가 추력이 커진다. 셋째 비밀은 <strong>가변 C-D 노즐</strong>이다 — 고속에서 목을 조여 배기 속도와 램 효과를 맞춘다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. J58의 세 비밀 vs RC 터보 1단 원심 — 가져올 것과 못 가져올 것</caption>
+            <thead><tr><th>항목</th><th>J58 (JT11D-20)</th><th>RC 터보 (200~300 N급)</th><th>미니 J58에서</th></tr></thead>
+            <tbody>
+              <tr><th>압축기</th><td>9단 축류</td><td>1단 원심(임펠러 1개)</td><td>순정 그대로(무개조)</td></tr>
+              <tr><th>중간 블리드</th><td>4단에서 6관 · 최대 20 %</td><td>없음(중간 단이 없음)</td><td>흡입구 앞에서 외부 바이패스</td></tr>
+              <tr><th>터빈</th><td>2단 축류</td><td>1단 축류</td><td>순정 그대로</td></tr>
+              <tr><th>후단 연소</th><td>애프터버너(램처럼 동작)</td><td>없음</td><td>후단 AB/램 덕트를 새로 붙임</td></tr>
+              <tr><th>노즐</th><td>가변 C-D(축대칭)</td><td>고정 수렴 노즐</td><td>가변 스플리터 C-D(2단계)</td></tr>
+              <tr><th>압축기 입구 온도</th><td>M 3.2에서 약 400 K 견딤</td><td>435 K에서 멈춤(연속 한계)</td><td>T<sub>t2</sub> 435 K 교차 M 2.24</td></tr>
+              <tr><th>윤활</th><td>독립 오일 계통</td><td>연료 속 오일 3~5 %(총손실)</td><td>순정 그대로(오일 포함 연료)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-1. J58에서 <strong>가져올 것은 ‘바이패스’라는 발상과 후단 연소·가변 노즐</strong>이고, <strong>못 가져오는 것은 9단 축류·4단 블리드·재질</strong>이다. J58의 속살은 <a href="p22-ch02.html">13편 2장. J58 엔진 속살 완전 해부 — 6개 바이패스 튜브가 만든 터보램제트</a>에서 더 자세히 다룬다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch05-photo1-j58-afterburner.jpg" width="1300" height="1177" loading="lazy" decoding="async" alt="밤하늘 아래 지상에 고정된 J58 터보제트가 전가 연소하며 길고 밝은 청백색 배기 불꽃을 뿜는다. 불꽃 안에 마하 다이아몬드(충격 다이아몬드)가 여러 개 늘어서 있고, 엔진 뒤쪽이 주황빛으로 빛난다.">
+          <figcaption>그림 5-2. <strong>J58의 지상 전가(全加) 연소 시험</strong>(1997년 4월 4일, NASA 암스트롱 비행연구센터) — 배기 불꽃 안의 밝은 마디가 <strong>충격 다이아몬드(shock diamonds)</strong>다. J58은 애프터버너를 켠 상태에서 4단 블리드로 애프터버너 유량을 키운다. 사진: NASA / Tony Landis, <a href="https://commons.wikimedia.org/wiki/File:J58_Turbojet_in_Full_Afterburner_(EC97-44007-01).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. RC 터보는 왜 개조할 수 없나 — 빨간 X 세 곳</h2>
+        <p>“RC 터보 안을 J58처럼 만들어 주면 안 되나?”라는 질문의 답은 <strong>아니오</strong>다. 그림 5-1의 (B)에 빨간 X 세 곳을 찍어 두었다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. RC 터보 내부 개조가 안 되는 세 곳 — 왜, 숫자로</caption>
+            <thead><tr><th>#</th><th>막히는 곳</th><th>왜 안 되나</th><th>대신 하는 일</th></tr></thead>
+            <tbody>
+              <tr><th>①</th><td>중간 단이 없다</td><td>1단 원심 — 뒤 회전체가 곧 연소실이다. J58의 4단처럼 공기를 빼낼 ‘단’이 아예 없다</td><td>흡입구 앞에서 공기를 가르는 외부 바이패스</td></tr>
+              <tr><th>②</th><td>내부 가공 불가</td><td>임펠러·축·터빈이 한 몸으로 밸런싱된 회전체. 케이스와의 간극은 <strong>0.1~0.3 mm</strong> — 깎으면 밸런스가 깨지고 열팽창으로 스친다</td><td>코어는 순정 그대로, 덕트·밸브를 바깥에 붙임</td></tr>
+              <tr><th>③</th><td>재질·윤활 한계</td><td>알루미늄 임펠러, 베어링은 <strong>연료 속 오일 3~5 %</strong>로 닦는 총손실 윤활. 입구 435 K를 넘으면 오일·씰·베어링이 먼저 버티지 못한다</td><td>바이패스로 코어 유량을 줄여 열부하를 덜고, 한계선(M 2.24)을 넘으면 격리</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-1. 세 곳 모두 “안쪽을 손대지 않고 바깥에서 일을 나눠 주면” 피해 갈 수 있다. 2장에서 다룬 <strong>‘메탄 개조 3곳’</strong>(독립 오일 윤활·가스 공급계·ECU 재튜닝)은 연료·윤활 계통을 바깥에서 바꾸는 일이었고, 여기의 ‘내부 개조’는 압축기 안을 깎는 일 — 후자는 안 된다.</figcaption>
+        </figure>
+
+        <p>핵심은 간단하다. <strong>RC 터보의 안쪽은 손대지 않는다.</strong> 2장의 ‘메탄 개조 3곳’처럼 연료 계통을 바꾸는 것조차 선택이고, 압축기·터빈·베어링은 순정 그대로 둔다. 바꾸는 것은 <strong>바깥 덕트와 밸브, 그리고 후단 연소·노즐</strong>뿐이다.</p>
+
+        <h2 id="sec4">4. 해법 — ‘미니 J58’ 3모드와 DMRJ 인계</h2>
+        <p>미니 J58은 네 부품으로 이루어진다. ① <strong>전방 외부 바이패스 덕트</strong>(환형 또는 상·하 2관 — 초안은 2관, 각 40 × 31 mm, 합 24.8 cm²), ② <strong>서보 밸브</strong>(3모드 개도 0° / 48° / 90°, 응답 ≤ 50 ms), ③ <strong>순정 RC 터보</strong>(무개조 · 250 N급), ④ <strong>후단 AB/램프 덕트</strong>(화염안정기·등유 인젝터·C₂H₄/GOX 점화 토치)와 <strong>가변 스플리터 C-D 노즐</strong>(그림 5-7 ②).</p>
+        <p>작동 온도를 먼저 식으로 못 박자. 흡입구가 단열이면 압축기 입구 정체온도 T<sub>t2</sub>는 자유류 정체온도와 같다. 고도 11~20 km는 대기 온도가 216.65 K로 일정해, 이 구간에서는 T<sub>t2</sub>가 <strong>마하만으로</strong> 정해진다.</p>
+
+        <section class="formula-card" id="eq-5-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-1</span><h3 class="formula-card__title">압축기 입구 정체온도 T<sub>t2</sub> — RC 터보 한계선과의 교차</h3></div>
+          <p class="formula-card__where">단열 흡입구 · γ = 1.4 · 상승 통로 고도 h(M) · 대기 T<sub>∞</sub>는 USSA1976</p>
+          <p class="formula-card__why">마하가 오르면 공기는 마하의 제곱으로 뜨거워진다. RC 터보가 견디는 입구 온도(연속 435 K · 일시 540 K)를 어느 마하에서 넘는지가 3모드의 경계를 정한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정체온도</span><span class="eq-body"><i>T</i><sub>t2</sub> = <i>T</i><sub>∞</sub> [ 1 + ((γ−1)/2) <i>M</i>² ] = <i>T</i><sub>∞</sub> (1 + 0.2 <i>M</i>²)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 0.8 · 6 km)</span><span class="eq-body">249.2 × 1.128 = <strong>281.0 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 2.0 · 12 km)</span><span class="eq-body">216.65 × 1.80 = <strong>390.0 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 2.5 · 14 km)</span><span class="eq-body">216.65 × 2.25 = <strong>487.5 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 4.0 · 18 km)</span><span class="eq-body">216.65 × 4.20 = <strong>909.9 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">한계 교차</span><span class="eq-body">435 K → <strong>M 2.24</strong> · 540 K → <strong>M 2.73</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>t2</sub></td><td><span class="sym-term">압축기 입구 정체온도</span> <span class="sym-origin">(compressor-face total temperature)</span><br><span class="sym-desc">흐름을 멈추게 했을 때의 온도. 단열 흡입구에서는 자유류 정체온도 T<sub>t0</sub>와 같다</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>∞</sub></td><td><span class="sym-term">자유류 정온도</span> <span class="sym-origin">(freestream static temperature)</span><br><span class="sym-desc">상승 통로 고도에서의 대기 온도. 11~20 km는 216.65 K로 일정</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>M</i></td><td><span class="sym-term">마하 수</span> <span class="sym-origin">(Mach number)</span><br><span class="sym-desc">비행 속도 ÷ 그 고도 음속</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell">γ</td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">공기 1.4. (γ−1)/2 = 0.2</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 1장의 경계선 “마하 1.5·435 K”는 해면 기준 300 K로 계산한 값이다. 고도를 올리며 오르는 상승 통로에서는 T<sub>∞</sub>가 낮아 같은 온도에 더 높은 마하에서 닿는다 — 그래서 435 K 교차가 <strong>M 2.24</strong>다.</p>
+        </section>
+
+        <p>다음은 유량이다. 전체 기준 유량 0.5 kg/s 가운데 바이패스로 보내는 몫의 비율을 β로 둔다. 코어에 남는 양은 (1 − β)이고, 코어가 지켜야 할 <strong>보호 유량 하한은 15 %</strong>(0.075 kg/s)다. 그래서 β의 상한은 <strong>0.85</strong>다.</p>
+
+        <section class="formula-card" id="eq-5-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-2</span><h3 class="formula-card__title">바이패스 유량비 β — 코어에 남는 몫과 밸브 개도</h3></div>
+          <p class="formula-card__where">기준 공기 유량 ṁ<sub>air</sub> = 0.50 kg/s · 서보 밸브 개도 θ는 β에 비례(0.85 ↔ 90°)</p>
+          <p class="formula-card__why">바이패스 덕트로 보내는 유량의 비율 β가 이 장의 중심 변수다. β가 커지면 바이패스 램 추력이 커지고, 대신 코어에 남는 유량과 압축기 여유가 줄어든다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">β = ṁ<sub>byp</sub> / (ṁ<sub>core</sub> + ṁ<sub>byp</sub>) · ṁ<sub>core</sub> = (1 − β) ṁ<sub>air</sub></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 1.5)</span><span class="eq-body">β 0.26 → 코어 0.37 · 바이패스 0.13 kg/s</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 2.0)</span><span class="eq-body">β 0.45 → 코어 0.275 · 바이패스 0.225 kg/s</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 2.5)</span><span class="eq-body">β 0.85 → 코어 0.075(15 %) · 바이패스 0.425 kg/s</span></div>
+            <div class="eq-line"><span class="eq-label">상한 · 개도</span><span class="eq-body">β<sub>max</sub> 0.85 (코어 15 %) · θ = 90° × β / 0.85</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">β</td><td><span class="sym-term">바이패스 유량비</span> <span class="sym-origin">(bypass flow ratio)</span><br><span class="sym-desc">전체 유량 중 바이패스 덕트로 가는 몫. 0이면 순정 터보 단독, 0.85가 상한</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell">ṁ<sub>core</sub> · ṁ<sub>byp</sub></td><td><span class="sym-term">코어 · 바이패스 질량유량</span> <span class="sym-origin">(core / bypass mass flow rate)</span><br><span class="sym-desc">코어 하한 0.075 kg/s = 전체 0.5 kg/s의 15 %</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">ṁ<sub>air</sub></td><td><span class="sym-term">기준 공기 유량</span> <span class="sym-origin">(reference air mass flow)</span><br><span class="sym-desc">1~4장과 같은 약속 0.50 kg/s</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">θ</td><td><span class="sym-term">서보 밸브 개도각</span> <span class="sym-origin">(servo valve angle)</span><br><span class="sym-desc">닫힘 0°, 모드 ② 끝 48°, 모드 ③ 끝 90°</span></td><td class="sym-unit-cell">° (deg)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 바이패스 2관 각 40 × 31 mm(합 24.8 cm²)에서 M 2.5·β 0.85의 0.425 kg/s는 밀도 1.73 kg/m³ 기준 <strong>약 100 m/s</strong>로 통과한다 — 압력손실 6 % 안에 들어간다.</p>
+        </section>
+
+        <p>이제 세 모드를 잇는다. ① <strong>저속(M 0~0.8)</strong> 밸브 닫힘 — 순정 RC 터보 단독. ② <strong>천이(M 0.8~2.0)</strong> 밸브 0→48° — 바이패스 개방 + AB 점화, 여기에 보조 로켓 400 N(M 0.8~1.6, 25 s)을 더한다. ③ <strong>고속(M 2.0~2.5+)</strong> 밸브 48→90° — 코어를 15 % 보호 유량으로 줄이고 주 추력을 바이패스 램이 맡는다. M 2.5에서 밸브를 닫고 <strong>DMRJ로 인계</strong>(2.5→3.0 교차)한다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 미니 J58 3모드 + DMRJ 인계 — 밸브·유량·온도·추력</caption>
+            <thead><tr><th>모드 · 마하</th><th>밸브 · β</th><th>코어 유량</th><th>T<sub>t2</sub> [K]</th><th>연소 온도 · 추력</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>① M 0~0.8</th><td>0° · β 0</td><td>0.50 kg/s (100 %)</td><td>288 → 281</td><td>코어 T<sub>t4</sub> 1,140 K · 254 → 210 N</td><td>순정 RC 터보 단독</td></tr>
+              <tr><th>② M 0.8~2.0</th><td>0 → 48° · β 0 → 0.45</td><td>0.50 → 0.275 kg/s</td><td>281 → 390</td><td>AB 1,900 K · 610 → 636 N (보조 로켓 포함)</td><td>보조 400 N · 25 s (M 0.8~1.6)</td></tr>
+              <tr><th>③ M 2.0~2.5</th><td>48 → 90° · β 0.45 → 0.85</td><td>0.275 → 0.075 kg/s (15 %)</td><td>390 → 488</td><td>램 2,100 K · 248 → 336 N</td><td>435 K 교차 M 2.24</td></tr>
+              <tr><th>3D M 2.5~4.5</th><td>밸브 닫힘 · β 0</td><td>코어 격리(N₂ 퍼지)</td><td>488 → 1,094</td><td>DMRJ 2,150 K · 336 → 290 N</td><td>2.5→3.0 교차 인계 · 540 K 교차 M 2.73</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. T<sub>t2</sub>가 435 K를 넘는 순간이 모드 ③ 안(M 2.24)이고, 540 K를 넘는 순간(M 2.73)은 이미 코어를 격리한 뒤다. 그래서 <strong>M 2.5에서 DMRJ로 넘기는 것</strong>이 안전 여유를 남긴다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch05-fig2-3modes-flow.png" width="1600" height="1860" loading="lazy" decoding="async" alt="미니 J58 세 모드의 유동도. 세 줄 모두 왼쪽 흡입구, 가운데 순정 RC 터보 코어, 위아래 외부 바이패스 덕트, 서보 밸브, 오른쪽 후단 AB/램프 덕트와 가변 스플리터 C-D 노즐. 모드 1은 밸브 닫힘(0도)으로 코어만 100 퍼센트, 모드 2는 밸브가 48도까지 열려 바이패스에 파란 화살표가 흐르고 AB에 불이 붙으며, 모드 3은 밸브 90도로 코어가 15 퍼센트 보호 유량만 받고 바이패스 램이 주 추력이 된다. 오른쪽에 밸브 다이얼과 T_t2 온도 띠 그래프가 있고, 아래에 마하 0에서 4.5까지의 모드 경계 타임라인이 있다.">
+          <figcaption>그림 5-3. <strong>미니 J58 3모드 운용 유동도</strong> — 파랑 = 차가운 흡입 공기, 주황 = 연소 후 배기. ① 밸브 0°(닫힘) → ② 48°(AB 점화) → ③ 90°(코어 15 % 보호 유량, 바이패스 램 316 N). 오른쪽 <strong>T<sub>t2</sub> 띠</strong>는 435 K(빨간 선)·540 K(주황 선) 한계와 그 모드의 온도 구간을 보여 준다. 수치는 그림 5-9의 1D 계산과 같은 값.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>4장의 +12 N과 이 모델의 −20 N — 정직하게 짚어 둔다</strong>
+          3·4장은 ‘RC 터보 250 N(정지 정격) + 펄스 400 N = 650 N’으로 천음속 항력 638 N에 <strong>+12 N</strong>을 얻었다. 그런데 이 장의 1D 모델은 마하에 따른 터보 추력 감소를 계산한다 — M 1.1에서 터보 <strong>191 N</strong> + 바이패스 AB <strong>27 N</strong> = 218 N, 여기에 정통 펄스 400 N을 더하면 <strong>618 N</strong>(−20 N)이다. 같은 유량의 <strong>RDE(440 N)</strong>로 바꾸면 <strong>658 N</strong>(+20 N)이 된다. 차이 40 N이 정확히 그 −20과 +20을 뒤집는다 — 6절에서 이어지는 이유다.
+        </div>
+
+        <p>바이패스 램과 DMRJ의 추력은 노즐에서 나온다. 연소 가스의 정체온도 T<sub>t7</sub>과 압력 p<sub>t7</sub>이 정해지면, 외기 압력까지 팽창했을 때의 배기 속도 V<sub>e</sub>가 정해지고, 추력은 유량 × (V<sub>e</sub> − V<sub>∞</sub>)이 된다.</p>
+
+        <section class="formula-card" id="eq-5-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-3</span><h3 class="formula-card__title">바이패스 램 · AB · DMRJ 추력 — 노즐에서 얻는 몫</h3></div>
+          <p class="formula-card__where">1차원 이상 팽창 · c<sub>p</sub> 1,005 J/(kg·K) · γ 1.4 · η<sub>n</sub> 0.95(바이패스) / 0.96(DMRJ) · LHV 43 MJ/kg · η<sub>b</sub> 0.95</p>
+          <p class="formula-card__why">연소로 T<sub>t7</sub>을 올린 만큼 배기 속도가 커진다. 압력손실 π<sub>loss</sub>는 바이패스 0.94, DMRJ 0.80(격리부·충격파 열 손실 포함).</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">추력</span><span class="eq-body"><i>F</i> = ṁ (<i>V</i><sub>e</sub> − <i>V</i><sub>∞</sub>) · <i>V</i><sub>e</sub> = √[ 2 <i>c</i><sub>p</sub> (<i>T</i><sub>t7</sub> − <i>T</i><sub>e</sub>) η<sub>n</sub> ]</span></div>
+            <div class="eq-line"><span class="eq-label">노즐 팽창</span><span class="eq-body"><i>T</i><sub>e</sub> = <i>T</i><sub>t7</sub> (<i>p</i><sub>∞</sub> / <i>p</i><sub>t7</sub>)<sup>(γ−1)/γ</sup> · <i>p</i><sub>t7</sub> = π<sub>loss</sub> <i>p</i><sub>t2</sub></span></div>
+            <div class="eq-line"><span class="eq-label">연료 유량</span><span class="eq-body">ṁ<sub>f</sub> = ṁ <i>c</i><sub>p</sub> (<i>T</i><sub>t7</sub> − <i>T</i><sub>t2</sub>) / (LHV · η<sub>b</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 2.5 · β 0.85)</span><span class="eq-body">p<sub>t7</sub> 227 kPa → T<sub>e</sub> 951 K → V<sub>e</sub> 1,482 m/s → <strong>F 316 N</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 4.0 · DMRJ)</span><span class="eq-body">p<sub>t7</sub> 919 kPa → T<sub>e</sub> 545 K → V<sub>e</sub> 1,760 m/s → <strong>F 290 N</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>F</i></td><td><span class="sym-term">추력</span> <span class="sym-origin">(thrust)</span><br><span class="sym-desc">그 유로가 내는 알짜 추력. 압력 항은 외기까지 완전 팽창했다고 보고 생략</span></td><td class="sym-unit-cell">N</td></tr>
+            <tr><td class="sym-cell"><i>V</i><sub>e</sub> · <i>V</i><sub>∞</sub></td><td><span class="sym-term">배기 속도 · 자유류 속도</span> <span class="sym-origin">(exhaust / freestream velocity)</span><br><span class="sym-desc">V<sub>∞</sub> = M·a<sub>∞</sub>. M 2.5·14 km에서 738 m/s, M 4.0·18 km에서 1,180 m/s</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>t7</sub> · <i>T</i><sub>e</sub></td><td><span class="sym-term">연소 후 정체온도 · 노즐 출구 온도</span> <span class="sym-origin">(burnt-gas total / exit temperature)</span><br><span class="sym-desc">AB 1,900 K · 램 2,100 K · DMRJ 2,150 K(1차 가정)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>t7</sub> · <i>p</i><sub>∞</sub></td><td><span class="sym-term">연소 후 전압 · 외기 정압</span> <span class="sym-origin">(burnt-gas total / ambient pressure)</span><br><span class="sym-desc">p<sub>t7</sub>/p<sub>∞</sub>가 노즐 압력비(NPR)</span></td><td class="sym-unit-cell">Pa (kPa)</td></tr>
+            <tr><td class="sym-cell">π<sub>loss</sub></td><td><span class="sym-term">압력손실 계수</span> <span class="sym-origin">(total-pressure loss factor)</span><br><span class="sym-desc">바이패스 덕트·AB 0.94 · DMRJ(격리부 포함) 0.80</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell">η<sub>n</sub> · η<sub>b</sub></td><td><span class="sym-term">노즐 효율 · 연소효율</span> <span class="sym-origin">(nozzle / combustion efficiency)</span><br><span class="sym-desc">η<sub>n</sub> 0.95~0.96 · η<sub>b</sub> 0.95</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 같은 식으로 DMRJ M 4.0의 비추력은 약 <strong>1,936 s</strong>, M 2.5 바이패스 램은 1,939 s다. 정지 터보의 ‘설치 비추력’ 2,923 s와는 뜻이 다르다 — 정지에서는 V<sub>∞</sub>가 0이라 분모(연료)가 작다.</p>
+        </section>
+
+        <h2 id="sec5">5. 단품 DMRJ — 붙이는 법(병렬 Over-Under + 격리 댐퍼)과 만드는 법(블록 A~E)</h2>
+        <p>DMRJ(dual-mode ramjet, 이중모드 램제트)는 미니 J58과 <strong>따로 만든 단품</strong>이다. 붙이는 방법은 두 가지 — 같은 덕트에 앞뒤로 세우는 <strong>직렬</strong>과, 위아래로 나란히 두는 <strong>병렬 Over-Under</strong>다. 5장은 병렬을 고른다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. DMRJ 연결법 — 직렬 vs 병렬 Over-Under (+ 격리 댐퍼)</caption>
+            <thead><tr><th>항목</th><th>직렬 (한 덕트 앞뒤)</th><th>병렬 Over-Under (위·아래 두 덕트)</th></tr></thead>
+            <tbody>
+              <tr><th>유로</th><td>터보 → DMRJ가 한 줄</td><td>위(미니 J58) · 아래(DMRJ) 두 줄</td></tr>
+              <tr><th>격리</th><td>터보를 통과한 공기가 DMRJ로 — 터보 정지 시 큰 손실</td><td><strong>격리 댐퍼</strong>로 꺼진 유로를 막는다(응답 ≤ 0.5 s)</td></tr>
+              <tr><th>흡입구</th><td>하나 — DMRJ 운용 시 터보가 걸림</td><td>공유 또는 2개 — 각 유로에 맞게 조절</td></tr>
+              <tr><th>길이 · 무게</th><td>길다(터보 + DMRJ 직렬)</td><td>짧다(겹쳐 쌓음) · 무게 +0.2 kg(댐퍼·격벽)</td></tr>
+              <tr><th>위험</th><td>터보 과열·역류가 바로 DMRJ로 전달</td><td>댐퍼 씰 열·간격 간섭 · 유로 간 누설</td></tr>
+              <tr><th>판정</th><td>기각</td><td><strong>채택</strong> — M 2.5에서 댐퍼 전환</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1. <strong>격리 댐퍼</strong>는 꺼진 유로를 공기로 막아 뜨거운 가스가 거꾸로 들어오지 않게 한다. 전환은 M 2.5 한 점에서 — 위 댐퍼 닫힘(밸브 90°→0°)과 아래 댐퍼 열림을 <strong>0.5 s 안에</strong> 겹쳐 움직인다.</figcaption>
+        </figure>
+
+        <p>만드는 법은 ‘블록 5개’다. 각 블록은 끝단에 <strong>볼트 플랜지</strong>가 있고, 블록 사이에 <strong>가스켓</strong>을 끼워 M6 볼트 6개로 조인다. 어느 하나만 떼어 교체할 수 있어 시험이 빠르다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-2. 단품 DMRJ 블록 A~E — 역할·치수 초안·포트</caption>
+            <thead><tr><th>블록</th><th>역할</th><th>치수 초안</th><th>포트</th></tr></thead>
+            <tbody>
+              <tr><th>A 격리부<br>(Isolator)</th><td>충격파 열을 가둬 초음속 유동을 연소실 앞까지 유지. 일정 단면적</td><td>L 240 mm · H 24 mm · <strong>L/H 10</strong>(8~12 권장)</td><td>P1(입구) · P2(출구)</td></tr>
+              <tr><th>B 캐비티/스텝<br>화염안정기</th><td>수직 앞벽 + 경사 뒷벽 캐비티의 재순환으로 화염을 붙잡는다</td><td>캐비티 L/D 3~5 · 경사 뒷벽 15° · 스텝 6 mm</td><td>P3 · T1</td></tr>
+              <tr><th>C 등유 인젝터 ·<br>C₂H₄/GOX 토치</th><td>등유 8분사(상 4·하 4) + 점화 토치(진입각 30°, 0.5 s)</td><td>매니폴드 Ø 8 mm · 토치 Ø 3 mm</td><td>P4(밑벽) · T2</td></tr>
+              <tr><th>D 발산 연소실</th><td>단면이 서서히 넓어지며 연소 가스를 가속(흐름을 덜 조인다)</td><td>L 300 mm · 반각 <strong>2°</strong>(1~3°) · 체류 0.5~1 ms</td><td>P5 · P6 · T3 · T4</td></tr>
+              <tr><th>E 교체형 노즐<br>Insert</th><td>목(목 면적)만 바꿔 끼우는 카트리지 — 볼트 6개만 풀면 교체</td><td>목 <strong>Ø 28.7 mm</strong>(6.5 cm²) · Ø 26 / 28.7 / 32 mm 3종</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-2. 블록 사이 플랜지는 <strong>4쌍 · M6 볼트 6개씩(합 24개)</strong>, 가스켓은 <strong>0.5 mm 흑연 코팅 무산소동 4장</strong>(①~④). 조임은 대각선 순서로 2 → 4 N·m.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch05-fig3-dmrj-build.png" width="1600" height="1580" loading="lazy" decoding="async" alt="단품 DMRJ 모듈식 조립도. 위쪽에 A 격리부(일정 단면적, 사선 무늬), B 캐비티 화염안정기(위 벽의 오목한 캐비티와 재순환 화살표), C 등유 인젝터와 C2H4/GOX 토치(위 매니폴드에서 아래로 분사 삼각형), D 2도 발산 연소실(화염이 벽까지), E 교체형 노즐 인서트(목이 좁아졌다가 넓어짐)가 왼쪽부터 분해되어 놓여 있고, 사이에 주황색 가스켓 ①~④와 볼트 플랜지가 있다. 위쪽에 P1~P6 압력 탭, 아래쪽에 T1~T4 열전대 포트가 번호로 표시되어 있다. 아래에는 조립 순서 6단계 카드와 현장 조립 체크 박스, 포트 목록표가 있다.">
+          <figcaption>그림 5-4. <strong>단품 DMRJ 모듈식 제작·조립도</strong>(프라모델 설명서 스타일) — 위 파란 원이 <strong>압력 탭 P1~P6</strong>, 아래 빨간 원이 <strong>열전대 T1~T4</strong>. 가스켓 ①~④ → 블록 맞대기 → 볼트 대각선 4 N·m → 포트 배선 → 1.5 MPa·30 s 기밀 → 토치 점화 순서. 치수는 1차 설계 초안.</figcaption>
+        </figure>
+
+        <p>목 면적은 어디서 오나. 초킹(목에서 유속이 음속이 되는) 질량유량식을 뒤집으면, 유량과 연소 압력·온도에서 <strong>필요한 목 면적</strong>이 나온다.</p>
+
+        <section class="formula-card" id="eq-5-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-4</span><h3 class="formula-card__title">초킹 질량유량식의 역산 — 목 면적 A*와 목 지름</h3></div>
+          <p class="formula-card__where">R 287.05 J/(kg·K) · 공기 γ 1.4 · 연소 가스 γ 1.3 · 노즐 목에서 마하 1</p>
+          <p class="formula-card__why">목 면적은 유량에 비례하고, 연소 압력에 반비례한다. 같은 유량이라도 정지 터보와 DMRJ의 목이 몇 배나 다른지가 공용 노즐 설계의 출발점이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">초킹 유량</span><span class="eq-body">ṁ = <i>A</i>* · (<i>p</i><sub>t</sub>/√<i>T</i><sub>t</sub>) · √(γ/<i>R</i>) · (2/(γ+1))<sup>(γ+1)/(2(γ−1))</sup></span></div>
+            <div class="eq-line"><span class="eq-label">목 면적</span><span class="eq-body"><i>A</i>* = ṁ [<i>p</i><sub>t</sub>/√<i>T</i><sub>t</sub> · √(γ/<i>R</i>) · (2/(γ+1))<sup>(γ+1)/(2(γ−1))</sup>]<sup>−1</sup></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (정지 · 코어)</span><span class="eq-body">p<sub>t5</sub> 168 kPa · T<sub>t5</sub> 1,007 K → <strong>23.4 cm²</strong> (Ø 54.6 mm)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 2.5 · 코어 15 %)</span><span class="eq-body">0.075 kg/s → <strong>2.1 cm²</strong> (Ø 16.3 mm) · 바이패스 21.3 cm²</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 4.0 · DMRJ)</span><span class="eq-body">p<sub>t7</sub> 919 kPa · T<sub>t7</sub> 2,150 K → <strong>6.5 cm²</strong> (Ø 28.7 mm)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (M 3.0 · DMRJ)</span><span class="eq-body">19.5 cm² (Ø 49.8 mm) → 목이 3배 변한다 (교체형 Insert)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>A</i>*</td><td><span class="sym-term">노즐 목 면적</span> <span class="sym-origin">(nozzle throat area)</span><br><span class="sym-desc">유속이 음속(마하 1)이 되는 가장 좁은 단면. 지름 Ø = √(4A*/π)</span></td><td class="sym-unit-cell">cm² (m²)</td></tr>
+            <tr><td class="sym-cell">ṁ</td><td><span class="sym-term">질량유량</span> <span class="sym-origin">(mass flow rate)</span><br><span class="sym-desc">그 유로를 지나는 공기 + 연료</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>t</sub> · <i>T</i><sub>t</sub></td><td><span class="sym-term">목 앞 전압 · 전온도</span> <span class="sym-origin">(throat total pressure / temperature)</span><br><span class="sym-desc">코어는 터빈 출구 p<sub>t5</sub>·T<sub>t5</sub>, DMRJ는 p<sub>t7</sub>·T<sub>t7</sub></span></td><td class="sym-unit-cell">Pa · K</td></tr>
+            <tr><td class="sym-cell">γ · <i>R</i></td><td><span class="sym-term">비열비 · 기체상수</span> <span class="sym-origin">(specific heat ratio / gas constant)</span><br><span class="sym-desc">공기 1.4 · 연소 가스 1.3 · R 287.05</span></td><td class="sym-unit-cell">무차원 · J/(kg·K)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> DMRJ 목은 M 3.0에서 19.5 cm², M 4.0에서 6.5 cm²다 — <strong>교체형 Insert</strong>(Ø 26 / 28.7 / 32 mm)로 맞추거나 가변 목이 필요하다. 같은 이유로 공용 노즐은 ‘가변’이어야 한다(7절).</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-3. 압력 탭 P1~P6 · 열전대 T1~T4 — 어디에 붙이고 무엇을 보나</caption>
+            <thead><tr><th>포트</th><th>위치</th><th>무엇을 보나</th><th>포트</th><th>위치</th><th>무엇을 보나</th></tr></thead>
+            <tbody>
+              <tr><th>P1</th><td>A 입구</td><td>덕트 전압 · 입구 조건</td><th>T1</th><td>B 캐비티</td><td>벽온 · 역화·재점화 감시</td></tr>
+              <tr><th>P2</th><td>A 출구</td><td>격리부 압력 상승(충격파 열)</td><th>T2</th><td>C 인젝터</td><td>매니폴드 온도 · 코킹 감시</td></tr>
+              <tr><th>P3</th><td>B 캐비티</td><td>캐비티 기준압 · 화염 안정</td><th>T3</th><td>D 입구</td><td>연소실 입구 온도 · 점화</td></tr>
+              <tr><th>P4</th><td>C 인젝터(밑벽)</td><td>분사 차압 ΔP</td><th>T4</th><td>D 출구</td><td>출구 온도 · 재료 한계</td></tr>
+              <tr><th>P5</th><td>D 중간</td><td>연소실 중앙 압력</td><td colspan="3" style="color:var(--ink-muted)">계측: Kistler 601C 10 kHz · PCB 113B 100 kHz(RDE)</td></tr>
+              <tr><th>P6</th><td>D 출구</td><td>연소실 출구 압력 · 연소 효율</td><td colspan="3" style="color:var(--ink-muted)">탭 앞 세라믹 워시 필터 · T3 R형 · T4 K형 초안</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-3. 포트 번호는 조립도(그림 5-4)의 파란 원(P)과 빨간 원(T)에 그대로 붙어 있다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>현장 조립 체크 — 하나라도 비면 점화하지 않는다</strong>
+          □ 가스켓 ①~④ 4장 모두 끼움 · 방향(홈) 맞음 □ 볼트 24개 대각선 4 N·m 기록 □ 블록 A~E 글자·화살표(흐름 왼→오) 확인 □ P1~P6 영점 · T1~T4 교차 확인 □ 토치·등유 밸브 닫힘에서 1.5 MPa · 30 s 기밀 OK □ 노즐 Insert 목 Ø 28.7 mm · 볼트 6개 4 N·m □ 등유 라인 N₂ 퍼지 □ 보조 로켓(RDE) 분리 · 격리 댐퍼 닫힘 확인.<br>
+          기밀 시험은 <strong>건조 질소</strong>로 한다 — 산소·등유와 동시에 하지 않는다.
+        </div>
+
+        <h2 id="sec6">6. 보조 로켓 — 배치 3안과 소형 RDE(회전폭굉엔진)</h2>
+        <p>보조 로켓(400 N CH₄/GOX)은 천음속 돌파와 램 점화를 돕는 ‘펄스’다. 4장 결정 로그의 <strong>400 N × 25 s(추진제 3.40 kg)</strong>을 그대로 쓰고, 어디에 두느냐를 세 가지로 따져 본다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 보조 로켓 배치 3안 — 질량·항력·정비·위험</caption>
+            <thead><tr><th>배치</th><th>질량</th><th>항력</th><th>정비 · 교체</th><th>이점</th><th>위험 · 단계</th></tr></thead>
+            <tbody>
+              <tr><th>A 외장 탈착</th><td>0.6 kg</td><td>+8 %</td><td>3분(Q-D 클램프)</td><td>교체·분리 쉬움</td><td>열·항력 — <strong>1단계 추천</strong></td></tr>
+              <tr><th>B 내장 병렬</th><td>0.5 kg</td><td>0</td><td>정비 창 필요</td><td>항력 0 · 비행형</td><td>열·체적 — <strong>2단계(확정본)</strong></td></tr>
+              <tr><th>C 덕트 이젝터<br>(RBCC)</th><td>0.7 kg</td><td>0(덕트 내)</td><td>엔진 분해</td><td>증폭 1.2~1.4×</td><td>역류·내열 — 3단계 연구</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-1. <strong>RBCC</strong>(Rocket-Based Combined Cycle, 로켓 기반 복합사이클)는 덕트 안의 로켓 배기로 주위 공기를 빨아들여(이젝션) 질량 유량을 늘리는 방식이다. 1단계는 <strong>외장 탈착</strong>으로 시작해, 비행형에서 내장 병렬로 옮긴다.</figcaption>
+        </figure>
+
+        <p>여기에 새 선택지가 <strong>RDE</strong>(Rotating Detonation Engine, 회전폭굉엔진)다. 환형 채널 안에서 폭굉파(충격파 + 연소)가 원주를 따라 계속 돌며 연소한다. 연소가 일정 부피에 가깝게 일어나 <strong>압력 상승 연소(PGC, Pressure-Gain Combustion)</strong>가 되고, 비추력이 <strong>+5~15 %</strong>, 연소실 길이는 약 <strong>1/2</strong>이다.</p>
+        <p>다만 연료에 제약이 있다. 액체 등유는 분무·혼합·점화 지연 때문에 소형 RDE에 쓰기 어렵다. 그래서 <strong>기체 CH₄/GOX 또는 C₂H₄/GOX</strong>를 따로 보관·감압해 슬롯 인젝터로 넣는다. 시험은 <strong>0.5~3 s</strong> 펄스로 하고, 벽은 냉각 없는 <strong>OFHC 무산소동 히트싱크</strong>, 역화는 <strong>다공 판 역화 방지기</strong>로 막는다. 폭굉파는 1.5~2 km/s로 돌아 <strong>수 kHz</strong> 주기다 — 그래서 계측은 <strong>100 kHz 이상</strong>(PCB 113B · Kistler 601C)이 필요하다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch05-fig4-rocket-rde.png" width="1600" height="1740" loading="lazy" decoding="async" alt="보조 로켓 배치 3안과 소형 RDE 단면도. 왼쪽 위부터 (A) 기체 아래 외장 포드, (B) 기체 안 엔진 덕트 옆 내장 병렬 로켓, (C) 덕트 안에 로켓을 넣고 로켓 배기로 공기를 빨아들이는 이젝터(RBCC)가 있다. 오른쪽에는 소형 RDE의 축 방향 단면이 있고, 왼쪽 슬롯 인젝터, 다공 역화 방지기, 지그재그 회전폭굉파, 위아래 주황색 OFHC 히트싱크 벽, 위쪽 센서 S1~S4가 표시되어 있다. 그 아래에는 축에서 본 환형 단면(원환)과 폭굉파, 회전 방향, 그리고 정통 CH4/GOX 로켓과 RDE의 비교표가 있다.">
+          <figcaption>그림 5-5. <strong>보조 로켓 배치 3안 + 소형 RDE 환형 단면</strong> — 왼쪽 A(외장 탈착)·B(내장 병렬)·C(덕트 이젝터 RBCC). 오른쪽은 RDE 환형 채널의 축 방향 단면(슬롯 인젝터 → 역화 방지기 → 회전폭굉파 → OFHC 히트싱크 벽 → 배기)과 센서 위치 S1~S4, 그리고 축에서 본 환형 단면.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch05-photo2-nasa-rde.jpg" width="1300" height="762" loading="lazy" decoding="async" alt="시험대에 매달린 원통형 로켓 연소기(회전폭굉엔진)에서 파란 불꽃과 밝은 배기가 뿜어져 나온다. 연소기 위쪽에는 여러 개의 압력 센서와 노란색 케이블, 스테인리스 배관이 촘촘히 연결되어 있다.">
+          <figcaption>그림 5-6. <strong>NASA 마셜 우주비행센터의 회전폭굉엔진(RDE) 시험</strong>(2022) — 연소기 위쪽의 센서·배관이 그림 5-5의 S1~S4(100 kHz+ 계측)에 해당한다. 사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:NASA_RDE.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</figcaption>
+        </figure>
+
+        <p>같은 추진제 유량(0.136 kg/s)에서 비추력만 10 % 올라가면 추력도 10 % 오른다. 이 차이가 천음속 여유를 −20 N에서 +20 N으로 뒤집는다.</p>
+
+        <section class="formula-card" id="eq-5-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-5</span><h3 class="formula-card__title">보조 로켓 추력 — 비추력과 추진제 소요</h3></div>
+          <p class="formula-card__where">g<sub>0</sub> 9.80665 m/s² · 정통 CH₄/GOX I<sub>sp</sub> 300 s · RDE 330 s(+10 %) · 같은 추진제 유량 0.136 kg/s</p>
+          <p class="formula-card__why">로켓 추력은 ‘얼마나 많은 추진제를, 얼마나 효율 좋게(비추력) 쓰는가’로 정해진다. 비추력이 10 % 오르면 같은 유량에서 추력도 10 % 오른다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">추력 · 소요량</span><span class="eq-body"><i>F</i> = ṁ<sub>p</sub> <i>g</i><sub>0</sub> <i>I</i><sub>sp</sub> · <i>m</i><sub>p</sub> = <i>F</i> <i>t</i> / (<i>g</i><sub>0</sub> <i>I</i><sub>sp</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (정통)</span><span class="eq-body">0.136 × 9.81 × 300 = <strong>400 N</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (RDE +10 %)</span><span class="eq-body">0.136 × 9.81 × 330 = <strong>440 N</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (25 s)</span><span class="eq-body">400 × 25 / (9.81 × 300) = <strong>3.40 kg</strong> (같은 무게)</span></div>
+            <div class="eq-line"><span class="eq-label">천음속 여유</span><span class="eq-body">618 N(정통) → <strong>−20 N</strong> · 658 N(RDE) → <strong>+20 N</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>F</i></td><td><span class="sym-term">보조 로켓 추력</span> <span class="sym-origin">(auxiliary rocket thrust)</span><br><span class="sym-desc">4장의 400 N(정통) · RDE 440 N</span></td><td class="sym-unit-cell">N</td></tr>
+            <tr><td class="sym-cell">ṁ<sub>p</sub></td><td><span class="sym-term">추진제 질량유량</span> <span class="sym-origin">(propellant mass flow rate)</span><br><span class="sym-desc">CH₄ 0.031 + O₂ 0.105 = 0.136 kg/s (O/F 3.2 기준)</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>I</i><sub>sp</sub></td><td><span class="sym-term">비추력</span> <span class="sym-origin">(specific impulse)</span><br><span class="sym-desc">1 kg 추진제로 1 kgf를 몇 초 미는가. 정통 300 s → RDE 330 s</span></td><td class="sym-unit-cell">s</td></tr>
+            <tr><td class="sym-cell"><i>m</i><sub>p</sub> · <i>t</i></td><td><span class="sym-term">추진제 질량 · 연소 시간</span> <span class="sym-origin">(propellant mass / burn time)</span><br><span class="sym-desc">t 25 s = 천음속 + 램 점화 창(ΔV 286 m/s)</span></td><td class="sym-unit-cell">kg · s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 같은 3.40 kg을 쓰면서 +40 N을 더 얻는다 — RDE를 검토하는 이유는 이 한 줄이다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-2. 정통 CH₄/GOX 로켓 vs RDE(+10 %) — 같은 추진제 유량에서</caption>
+            <thead><tr><th>항목</th><th>정통 CH₄/GOX</th><th>RDE (+10 %)</th></tr></thead>
+            <tbody>
+              <tr><th>비추력 I<sub>sp</sub></th><td>300 s</td><td><strong>330 s</strong></td></tr>
+              <tr><th>추력(같은 유량)</th><td>400 N</td><td><strong>440 N</strong></td></tr>
+              <tr><th>연료 유량 · 25 s 추진제</th><td>0.136 kg/s · 3.40 kg</td><td>0.136 kg/s · 3.40 kg</td></tr>
+              <tr><th>연소실 길이</th><td>120 mm</td><td><strong>60 mm (약 1/2)</strong></td></tr>
+              <tr><th>연소 방식</th><td>등압 연소</td><td>회전폭굉 · 압력 상승(PGC)</td></tr>
+              <tr><th>M 1.1 총추력</th><td>618 N</td><td>658 N</td></tr>
+              <tr><th>천음속 여유(638 N)</th><td>−20 N</td><td><strong>+20 N</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-2. 시험 캠페인은 <strong>0.5 s(점화·폭굉 성립) → 1 s(벽온·주파수) → 3 s(440 N 유지)</strong> 순서로 올린다. 히트싱크 벽온 한계는 700 K로 잡았다(초안).</figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 공용 노즐 3안 — 분리(1단계) → 가변 스플리터 C-D(2단계 추천) → 공용 SERN(3단계)</h2>
+        <p>노즐은 목 면적이 문제다. 식 5-4가 보여 주듯 같은 0.5 kg/s라도 <strong>정지 코어 23.4 cm²</strong>, <strong>M 2.5 코어 15 %면 2.1 cm²</strong>, <strong>M 4.0 DMRJ는 6.5 cm²</strong>다. 하나의 고정 노즐로는 안 된다 — 그래서 3안을 단계로 놓는다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-1. 공용 노즐 3안 — 질량·유효 목·장단점·단계</caption>
+            <thead><tr><th>항목</th><th>① 완전 분리</th><th>② 가변 스플리터 C-D</th><th>③ 공용 SERN</th></tr></thead>
+            <tbody>
+              <tr><th>노즐 · 질량</th><td>2개 · +0.4 kg</td><td>1개 + 플랩·서보 · +0.15 kg</td><td>동체 램프 재사용 · +0.1 kg</td></tr>
+              <tr><th>유효 목 면적</th><td>터보 23.4 / DMRJ 6.5 cm²</td><td>23.4 ↔ 6.5 cm² (플랩 회전)</td><td>공용 목 · 가변 램프 8°→12°</td></tr>
+              <tr><th>장점</th><td>간섭 0 · 따로 시험</td><td>질량↓ · 인계 연속적</td><td>질량 0 · 최대 팽창(A<sub>e</sub>/A* 7.2)</td></tr>
+              <tr><th>위험</th><td>질량↑ · 베이스 항력</td><td>플랩 씰·냉각(1,900~2,100 K)</td><td>과팽창 박리 · 피칭 모멘트</td></tr>
+              <tr><th>단계</th><td>1단계(G1 단품 시험)</td><td><strong>2단계 추천(G2 HILS)</strong></td><td>3단계 최종형(비행형)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 7-1. ②의 플랩은 힌지 한 점에서 0°(수평) ↔ 35°로 돌며 <strong>꺼진 쪽 유로를 막고 유효 목을 바꾼다</strong>. G2(HILS)에서 0°/35° 왕복 100회로 씰·서보를 먼저 시험한다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch05-fig5-shared-nozzle.png" width="1600" height="1620" loading="lazy" decoding="async" alt="공용 노즐 3안 비교 단면도. (1) 완전 분리: 위의 미니 J58 C-D 노즐과 아래의 DMRJ C-D 노즐이 각자 목과 발산부를 가진다. (2) 가변 스플리터 플랩 C-D: 왼쪽은 플랩 0도로 터보 유로가 열리고 DMRJ 유로 입구의 격리 댐퍼가 닫혀 있으며, 오른쪽은 플랩이 35도로 위로 회전해 DMRJ 유로가 열리고 터보 유로 입구가 막힌 모습이다. (3) 공용 SERN: 동체 뒷면 램프를 따라 배기가 팽창하고, 저속 과팽창 때 램프 위에 파란 해치의 박리 영역이 생기며, 빨간 호로 피칭 모멘트를 표시했다.">
+          <figcaption>그림 5-7. <strong>터보 · DMRJ 공용 노즐 3안 비교 단면도</strong> — ① 완전 분리(1단계) · ② 가변 스플리터 플랩 C-D(2단계 추천, 0°/35° 두 상태) · ③ 공용 SERN(3단계 최종형 — 과팽창·박리와 피칭 모멘트). 목 면적은 정지 23.4 → M 2.5 2.1(코어)+21.3(바이패스) → M 4.0 DMRJ 6.5 cm².</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch05-photo3-j58-nozzle.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="박물관에 매달린 SR-71의 J58 엔진을 뒤에서 들여다본 모습. 거대한 원형 노즐 안쪽에 여러 겹의 동심원 화염안정기 고리와 바깥쪽 가변 노즐 플랩들이 보인다.">
+          <figcaption>그림 5-8. <strong>J58의 애프터버너 · 가변 배기 노즐 내부</strong> — 가운데 동심원 고리가 애프터버너 화염안정기, 바깥 둘레가 가변 노즐 플랩이다. “목 면적을 바꾸는 노즐”이 실제로 어떻게 생겼는지 보여 준다. 사진: greyloch, <a href="https://commons.wikimedia.org/wiki/File:Blackbird_SR-71_engine_nozzle.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0 (축소)</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>왜 2단계(가변 스플리터 C-D)가 추천인가</strong>
+          ① 1단계(분리)는 시험이 쉽지만 노즐이 둘이라 질량 +0.4 kg · 베이스 항력이 붙는다. ② 3단계(SERN)는 가장 가볍고 팽창이 크지만, 한 유로만 켜면 압력 비대칭으로 <strong>피칭 모멘트</strong>가 생기고 저속에서 <strong>과팽창 박리</strong>가 난다. ③ 2단계는 노즐 하나에 플랩 하나 — 질량을 아끼면서 터보↔DMRJ 인계를 연속으로 만들고, 위험(플랩 씰·냉각)을 G2에서 먼저 시험할 수 있다. 3장의 SERN(그림 3-1)은 3단계로 이어진다.
+        </div>
+
+        <h2 id="sec8">8. 1D 통합 계산 — T<sub>t2</sub> 한계선 · β 스윕 · 마하 0 → 4.5 추력 분담</h2>
+        <p>이 장의 숫자는 <code>mini_j58_dmrj_integration.py</code> 하나에서 나온다. 상승 통로 고도 h(M)을 따라 표준대기(USSA1976)를 읽고, 코어(순정 RC 터보)·바이패스(AB·램)·DMRJ·보조 로켓을 각각 계산해 더한다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-1. 모델 가정 — 한눈에 (초안)</caption>
+            <thead><tr><th>항목</th><th>값</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>기준 기체 · 유량</th><td>35 kg · 0.5 kg/s · 포착 34.8 cm²</td><td>1~4장과 같은 약속</td></tr>
+              <tr><th>상승 통로 h(M)</th><td>M0 0 · M0.8 6 · M1.1 9 · M2 12 · M2.5 14 · M3 16 · M4 18 · M4.5 19 km</td><td>M1.1 q 26 kPa · M4.0 18 km(3장)</td></tr>
+              <tr><th>RC 터보</th><td>π<sub>c</sub> 2.9 · η<sub>c</sub> 0.78 · T<sub>t4</sub> 1,140 K · η<sub>t</sub> 0.86</td><td>정지 254 N(250 N급)</td></tr>
+              <tr><th>RC 터보 한계</th><td>T<sub>t2</sub> 435 K(연속) · 540 K(일시)</td><td>1장 경계선 기준</td></tr>
+              <tr><th>바이패스 · DMRJ</th><td>π<sub>loss</sub> 0.94 / 0.80 · T<sub>t7</sub> 1,900 / 2,100 / 2,150 K</td><td>AB / 램 / DMRJ</td></tr>
+              <tr><th>보조 로켓</th><td>400 N(정통 300 s) · 440 N(RDE 330 s) · M 0.8~1.6 · 25 s</td><td>4장 결정 로그</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 8-1. 모든 수치는 <strong>1차 계산</strong>이다. 마하·고도에 따른 실제 포착 유량 변화는 무시하고 각 유로의 기준 유량을 0.5 kg/s로 두었다(초과분은 유출 spillage).</figcaption>
+        </figure>
+
+        <p><strong>8-1. T<sub>t2</sub>와 한계선.</strong> 상승 통로를 따라 T<sub>t2</sub>는 M 0.8에서 281 K까지 내려갔다가(고도가 오르며 대기가 차가워짐), 다시 오르기 시작해 M 2.0에서 390 K, <strong>M 2.24에서 435 K</strong>, M 2.5에서 488 K, <strong>M 2.73에서 540 K</strong>, M 4.0에서 910 K, M 4.5에서 1,094 K가 된다. 435 K를 넘는 M 2.24는 모드 ③ 안이고, 540 K를 넘는 M 2.73은 이미 코어를 닫은(M 2.5) 뒤다.</p>
+        <p><strong>8-2. β 스윕.</strong> M 1.5에서 β를 0 → 0.85로 올리면 추력은 209 → 284 N으로 늘지만 비추력은 2,559 → 1,627 s로 떨어진다. M 2.5에서는 130 → 336 N(비추력 2,497 → 1,939 s)이다. 추력은 β가 클수록 좋지만 <strong>β 0.85(코어 15 %)</strong>가 상한이다 — 그 아래로 코어를 줄이면 압축기 여유와 베어링 열부하 때문에 순정 터보를 지킬 수 없다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-2. 구간별 정체온도 · 모드 — 그림 5-9(a)의 숫자</caption>
+            <thead><tr><th>M</th><th>고도 [km]</th><th>T<sub>t2</sub> [K]</th><th>한계</th><th>모드</th><th>밸브 · β</th></tr></thead>
+            <tbody>
+              <tr><td>0.0</td><td>0.0</td><td>288</td><td>이내</td><td>① RC 단독</td><td>0° · β 0</td></tr>
+              <tr><td>0.8</td><td>6.0</td><td>281</td><td>이내</td><td>①→②</td><td>0° · β 0</td></tr>
+              <tr><td>1.1</td><td>9.0</td><td>285</td><td>이내</td><td>② 천이</td><td>12° · β 0.11</td></tr>
+              <tr><td>1.5</td><td>10.5</td><td>319</td><td>이내</td><td>② 천이</td><td>28° · β 0.26</td></tr>
+              <tr><td>2.0</td><td>12.0</td><td>390</td><td>이내</td><td>② 천이</td><td>48° · β 0.45</td></tr>
+              <tr><td>2.5</td><td>14.0</td><td>488</td><td>연속 초과 · 보호</td><td>③ 고속</td><td>90° · β 0.85</td></tr>
+              <tr><td>3.0</td><td>16.0</td><td>607</td><td>일시 초과 · 격리</td><td>3D DMRJ</td><td>닫힘 · β 0</td></tr>
+              <tr><td>4.0</td><td>18.0</td><td>910</td><td>일시 초과 · 격리</td><td>3D DMRJ</td><td>닫힘 · β 0</td></tr>
+              <tr><td>4.5</td><td>19.0</td><td>1,094</td><td>일시 초과 · 격리</td><td>3D DMRJ</td><td>닫힘 · β 0</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 8-2. 435 K 교차 M 2.24 · 540 K 교차 M 2.73. ‘이내’는 연속 한계 435 K 이하.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-3. 추력 분담 — RC 터보 / 바이패스 램 / DMRJ / 보조 로켓 [N]</caption>
+            <thead><tr><th>M</th><th>RC 터보</th><th>바이패스 램</th><th>DMRJ</th><th>보조 로켓</th><th>합계(정통)</th><th>합계(RDE)</th></tr></thead>
+            <tbody>
+              <tr><td>0.0</td><td>254</td><td>—</td><td>—</td><td>—</td><td><strong>254</strong></td><td>254</td></tr>
+              <tr><td>0.8</td><td>210</td><td>—</td><td>—</td><td>400</td><td><strong>610</strong></td><td>650</td></tr>
+              <tr><td>1.1</td><td>191</td><td>27</td><td>—</td><td>400</td><td><strong>618</strong></td><td>658</td></tr>
+              <tr><td>1.5</td><td>154</td><td>78</td><td>—</td><td>400</td><td><strong>632</strong></td><td>672</td></tr>
+              <tr><td>2.0</td><td>99</td><td>150</td><td>—</td><td>—</td><td><strong>248</strong></td><td>248</td></tr>
+              <tr><td>2.5</td><td>19</td><td>316</td><td>—</td><td>—</td><td><strong>336</strong></td><td>336</td></tr>
+              <tr><td>3.0</td><td>—</td><td>—</td><td>359</td><td>—</td><td><strong>359</strong></td><td>359</td></tr>
+              <tr><td>4.0</td><td>—</td><td>—</td><td>290</td><td>—</td><td><strong>290</strong></td><td>290</td></tr>
+              <tr><td>4.5</td><td>—</td><td>—</td><td>241</td><td>—</td><td><strong>241</strong></td><td>241</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 8-3. I<sub>sp</sub>는 정지 2,923 s → M 1.1 431 / 459 s(보조 포함) → M 2.0 2,071 s → M 2.5 1,939 s → M 4.0 1,936 s. 연료는 M 2.5 0.0177 kg/s · M 4.0 0.0153 kg/s.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch05-fig6-thrust-map.png" width="1600" height="1190" loading="lazy" decoding="async" alt="2패널 차트. 왼쪽 위 (a)는 마하 0에서 4.5까지 압축기 입구 정체온도 T_t2 곡선이 288 K에서 1,094 K까지 오르는 모습과 435 K 빨간 점선, 540 K 주황 점선, 모드 1·2·3·3D 배경 띠, 교차점 M 2.24와 M 2.73 표시. 왼쪽 아래 (a')는 바이패스 유량비 베타 0에서 0.85 스윕에서 M 1.5와 M 2.5의 추력 실선과 비추력 점선. 오른쪽 (b)는 마하에 따른 쌓은 면적 추력 분담으로 RC 터보(파랑), 바이패스 램(주황), DMRJ(초록), 보조 로켓(보라)이 보이고, 검정 실선 합계와 보라 점선 RDE 합계가 표시되어 있다.">
+          <figcaption>그림 5-9. <strong>T<sub>t2</sub> 한계선과 마하 0 → 4.5 추력 분담</strong> — (a) 상승 통로 위 T<sub>t2</sub>와 435 K·540 K 한계선(교차 M 2.24 · 2.73), (a′) β 스윕(M 1.5·M 2.5, β 상한 0.85), (b) RC 터보·바이패스 램·DMRJ·보조 로켓의 추력 분담(실선 정통 400 N · 보라 점선 RDE +10 % 440 N). 수치는 <code>mini_j58_dmrj_integration.py</code>.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>이 계산이 하지 않는 것 — 한계를 분명히</strong>
+          ① <strong>기체 항력과의 차감은 없다.</strong> 3장은 천음속 항력(638 N) 한 점만 계산했고, M 1.6~4.5의 초음속 항력은 아직 TBD다. 표 8-3은 <strong>기관 추력</strong>이다.<br>
+          ② 유량은 <strong>기준 0.5 kg/s 고정</strong>이다 — 고도·마하에 따른 포착 유량 변화와 유출은 넣지 않았다.<br>
+          ③ T<sub>t7</sub>·π<sub>loss</sub>·효율은 문헌 차수의 <strong>1차 가정</strong>이다. 5장 확정본 전에 CFD·문헌으로 맞춘다.
+        </div>
+
+        <h2 id="sec9">9. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. 435 K와 540 K는 어느 마하에서 넘나?</strong>
+          고도 11~20 km는 대기 온도 T<sub>∞</sub>가 216.65 K로 일정하다. 식 5-1로 T<sub>t2</sub>가 435 K, 540 K가 되는 마하를 각각 구하라.
+        </div>
+        <p><strong>풀이.</strong> 435 ÷ 216.65 = 2.008 → 1 + 0.2 M² = 2.008 → M² = 0.2로 나눈 5.04 → M = <strong>2.24</strong>. 540 ÷ 216.65 = 2.493 → M² = (2.493 − 1) ÷ 0.2 = 7.46 → M = <strong>2.73</strong>이다. M 2.5에서는 216.65 × 2.25 = <strong>487.5 K</strong> — 435 K는 넘고 540 K는 아직 아니다. 그래서 M 2.5에서 DMRJ로 넘기면 코어가 일시 한계(540 K)를 넘기 전에 닫을 수 있다.</p>
+
+        <div class="callout">
+          <strong>예제 2. 보조 로켓을 RDE로 바꾸면 천음속 여유는?</strong>
+          M 1.1에서 공기흡입 추력(터보 191 N + 바이패스 AB 27 N)은 218 N이다. 여기에 정통 CH₄/GOX 400 N 또는 RDE 440 N(같은 추진제 유량 0.136 kg/s)을 더한다. 천음속 항력 638 N 대비 여유는 각각 몇 N인가?
+        </div>
+        <p><strong>풀이.</strong> 정통: 218 + 400 = <strong>618 N</strong> → 618 − 638 = <strong>−20 N</strong>. RDE: 218 + 440 = <strong>658 N</strong> → 658 − 638 = <strong>+20 N</strong>. 차이는 440 − 400 = <strong>40 N</strong>(비추력 300 → 330 s의 10 %). 25 s 동안 추진제는 둘 다 0.136 × 25 = <strong>3.40 kg</strong>이다 — 같은 무게로 여유를 +20 N 얻는다.</p>
+
+        <h2 id="sec10">10. 다운로드 — 스크립트와 CSV 2종</h2>
+        <p>이 장의 표·차트는 아래 세 파일에서 나왔다. 스크립트는 표준 라이브러리만 쓰고, 머리말 docstring에 가정·식·단위를 모두 적었다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">mini_j58_dmrj_integration.py — 미니 J58 · DMRJ · RDE 1D 통합 계산기</span>
+            <span class="dl-card__d">USSA1976 표준대기와 상승 통로 h(M)을 따라: 압축기 입구 정체온도 T<sub>t2</sub>와 RC 터보 한계선(435/540 K), 순정 RC 터보 코어(압축비 2.9·T<sub>t4</sub> 1,140 K), 바이패스 AB·램, DMRJ 램, 보조 로켓(정통 400 N vs RDE 440 N), 바이패스 유량비 β 스윕, 목 면적 A*를 계산한다.</span>
+            <span class="dl-card__meta">mini_j58_dmrj_integration.py · 16,990 B<br>sha256 885472a2…d10d067</span>
+            <a class="dl-btn" href="assets/downloads/mini_j58_dmrj_integration.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 46행 × 47열</span>
+            <span class="dl-card__t">mini_j58_dmrj_integration.csv — 마하 0.1 → 4.5, 0.1 간격</span>
+            <span class="dl-card__d">열: mach · alt_km · T_inf_K · p_inf_kPa · V_inf_ms · q_kPa · T_t2_K · temp_flag · mode · valve_deg · beta · core_frac · byp_frac · dmrj_frac · mdot_* · T_t3~T_t5 · T_t7_* · V_e_* · Astar_core/byp/dmrj_cm2 · F_core/bypass/dmrj/aux_conv/aux_rde/total_conv/total_rde_N · fuel_* · Isp_conv/rde_s.</span>
+            <span class="dl-card__meta">mini_j58_dmrj_integration.csv · 13,873 B · 46행 × 47열<br>sha256 ddd86b4f…ba6192c7</span>
+            <a class="dl-btn" href="assets/downloads/mini_j58_dmrj_integration.csv" download>결과 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">β 스윕 CSV · 36행 × 15열</span>
+            <span class="dl-card__t">mini_j58_dmrj_beta_sweep.csv — M 1.5 · M 2.5, β 0 → 0.85</span>
+            <span class="dl-card__d">β 0.05 간격(18점) × 2 마하. 열: mach · alt_km · T_t2_K · valve_deg · beta · core_frac · mdot_core_kgs · mdot_byp_kgs · F_core_N · F_bypass_N · F_total_N · fuel_kgs · Isp_s · T_t7_K · mode.</span>
+            <span class="dl-card__meta">mini_j58_dmrj_beta_sweep.csv · 3,830 B · 36행 × 15열<br>sha256 f81284e9…4ad4bf</span>
+            <a class="dl-btn" href="assets/downloads/mini_j58_dmrj_beta_sweep.csv" download>β 스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 mini_j58_dmrj_integration.py</code>. 상수 <code>PI_C</code>(2.9), <code>TT4_MAX</code>(1,140 K), <code>TT7_AB</code>·<code>TT7_RAM</code>·<code>TT7_DMRJ</code>, <code>ISP_AUX_RDE</code>(330 s), <code>CORRIDOR</code>(고도 스케줄), <code>T_LIM_CONT</code>·<code>T_LIM_INT</code>(435/540 K)만 바꾸면 다른 기종·조건이 바로 계산된다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-1. 다운로드 파일 구성</caption>
+            <thead><tr><th>파일</th><th>내용</th><th>크기 · 행</th></tr></thead>
+            <tbody>
+              <tr><th>mini_j58_dmrj_integration.py</th><td>1D 통합 계산기(표준 라이브러리) — USSA1976·코어·바이패스·DMRJ·보조 로켓·β 스윕·목 면적</td><td>16,990 B</td></tr>
+              <tr><th>mini_j58_dmrj_integration.csv</th><td>마하 0.0 → 4.5(0.1 간격) 추력 분담·온도·연료·목 면적</td><td>13,873 B · 46행 × 47열</td></tr>
+              <tr><th>mini_j58_dmrj_beta_sweep.csv</th><td>M 1.5 · M 2.5에서 β 0 → 0.85 스윕</td><td>3,830 B · 36행 × 15열</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 10-1. 세 파일은 같은 스크립트에서 나온다 — 실행하면 <code>downloads_c5/</code>에 CSV 두 개가 다시 쓰인다.</figcaption>
+        </figure>
+
+        <h2 id="sec11">11. 정리 — 숫자 요약, 열린 결정, 그리고 5장의 끝</h2>
+        <p>이 장의 답을 한 줄로 줄이면 이렇다. <strong>“RC 터보는 안을 깎지 말고 앞에서 공기를 가르라. 단품 DMRJ는 볼트 블록으로 만들고, 보조 로켓은 외장으로 시작해 RDE로 +40 N을 얻고, 노즐은 분리→가변 스플리터→SERN으로 키운다.”</strong></p>
+        <p>숫자로 다시 묶으면 — RC 터보 정지 <strong>254 N</strong> · M 0.8 <strong>210 N</strong> · M 1.1 <strong>191 N</strong> · M 2.0 <strong>99 N</strong> · M 2.5 <strong>19 N</strong>(보호 유량 0.075 kg/s), 바이패스 램 M 2.5 <strong>316 N</strong>, DMRJ M 3.0 <strong>359 N</strong> · M 4.0 <strong>290 N</strong> · M 4.5 <strong>241 N</strong>, 보조 로켓 <strong>400 → 440 N(RDE)</strong>, 합계 정지 <strong>254 N</strong> → M 1.1 <strong>618/658 N</strong> → M 2.5 <strong>336 N</strong> → M 4.0 <strong>290 N</strong>, T<sub>t2</sub> 교차 <strong>M 2.24(435 K)</strong>·<strong>M 2.73(540 K)</strong>, β 상한 <strong>0.85</strong>, 목 면적 <strong>23.4 → 6.5 cm²</strong>(Ø 54.6 → 28.7 mm), I<sub>sp</sub> M 4.0 <strong>1,936 s</strong>이다.</p>
+
+        <div class="callout">
+          <strong>미결·추후 확정 항목 (열린 결정)</strong>
+          ① <strong>RC 터보 기종·정격</strong> — 250 N급 실기종의 압축비·T<sub>t4</sub> 한계 실측(모델은 π<sub>c</sub> 2.9 · T<sub>t4</sub> 1,140 K 가정).<br>
+          ② <strong>바이패스 덕트 형상</strong> — 환형 vs 상·하 2관(초안 2관 40×31 mm) · 실제 압력손실 측정.<br>
+          ③ <strong>서보 밸브 기종</strong> — 0/48/90° 응답 ≤ 50 ms를 만족하는 초소형 서보·링크.<br>
+          ④ <strong>DMRJ 블록 치수·재질</strong> — A~E 치수 초안, 스테인리스 304 vs Inconel, 볼트·가스켓 규격 확정.<br>
+          ⑤ <strong>격리 댐퍼 기종</strong> — Over-Under 간격·씰·전환 0.5 s 보장, 열팽창 여유.<br>
+          ⑥ <strong>보조 로켓 배치 전환 시점</strong> — 1단계 외장 → 2단계 내장 병렬로 언제 옮길지.<br>
+          ⑦ <strong>RDE 연료·시험</strong> — CH₄/GOX vs C₂H₄/GOX, 0.5→1→3 s 캠페인, 히트싱크 벽온 한계 700 K 확인.<br>
+          ⑧ <strong>공용 노즐 플랩 씰·재료</strong> — 1,900~2,100 K 배기에서의 씰·힌지·서보 열시험(G2 왕복 100회).<br>
+          ⑨ <strong>M 1.6~4.5 초음속 항력</strong> — 3장은 천음속 638 N만 계산했다. 표 8-3의 기관 추력과 차감해 여유를 다시 계산.<br>
+          ⑩ <strong>전체 질량 예산</strong> — 35 kg 안에 미니 J58 바이패스(0.15 kg)·DMRJ(?)·보조 로켓(0.6 kg)·노즐(0.15 kg)을 다 넣을 수 있는지.
+        </div>
+
+        <p>이 장으로 ★ 챌린지 <strong>5장(초안)이 끝난다</strong> — 프롤로그 + 5장 구성이 모두 찼다. 1장(지상연소 시험 셀) → 2장(연료) → 3장(기체 형상) → 4장(바탕 자료 팩) → 5장(통합 설계도)으로 <strong>“시험 → 연료 → 기체 → 문서 → 통합”</strong> 다섯 기둥이 섰다. 남은 것은 이 초안의 열린 결정을 하나씩 닫아 <strong>확정본</strong>으로 올리는 일이다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>mini_j58_dmrj_integration.py</code>에서 <code>T_LIM_CONT</code>를 400 K로 낮춰 교차 마하가 2.24 → 2.15로 당겨지는지 확인하기. ② <code>ISP_AUX_RDE</code>를 300으로 바꿔 표 8-3의 합계(RDE)가 정통과 같아지는지 보기. ③ <code>CORRIDOR</code>의 M 4.0 고도를 18 → 20 km로 올려 T<sub>t2</sub>·DMRJ 추력이 어떻게 변하는지 계산하기. ④ 예제 1을 손으로 다시 풀어 435 K → M 2.24, 540 K → M 2.73을 얻기. ⑤ 그림 5-4의 포트 목록을 보며 P1~P6 · T1~T4를 종이에 다시 그려 보기 — 어느 포트가 어느 블록에 붙는지 10개를 다 맞히면 5절을 읽은 것이다.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch01.html">★ 챌린지 1장. 지상연소 시험 — 직접연결식으로 터보·램·로켓·DMRJ 천이를 검증한다</a> · <a href="p21-ch02.html">★ 챌린지 2장. 등유 vs LCH₄ — 재생냉각·코킹·RC 터보 호환 연료 전략</a> · <a href="p21-ch03.html">★ 챌린지 3장. 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a> · <a href="p21-ch04.html">★ 챌린지 4장(초안). 스컹크 웍스식 단기 비행 바탕 자료 팩</a> · <a href="p22-ch02.html">13편 2장. J58 엔진 속살 완전 해부 — 6개 바이패스 튜브가 만든 터보램제트</a> · <a href="p22-ch04.html">13편 4장. 애프터버너 · 이젝터 노즐 · 추력 분배의 비밀</a> · <a href="p22-prologue.html">13편 프롤로그. 왜 마하 3.2 추력의 절반 이상을 ‘원뿔’이 냈는가</a> · <a href="sup2-ch10.html">9편 10장. 연료를 더 넣으면 목이 조여 온다 — 이중모드 램제트(DMRJ) 연소기 1D 해석 실전 예제</a> · <a href="sup2-ch11.html">9편 11장. X-51A(SJX61-2) 추정 1D 연소기 해석</a> · <a href="p23-ch04.html">14편 4장. 블리드 · 바이패스 · 언스타트와 시동 제어</a> · <a href="p23-ch05.html">14편 5장. NASA 복합엔진 모드 천이 흡입구 — TBCC · RBCC · 가변 스플리터</a> · <a href="p4-ch10.html">8편 10장. 공기에서 우주로 엔진을 갈아탄다 — TBCC·RBCC 복합엔진</a> · Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:J58_Turbojet_in_Full_Afterburner_(EC97-44007-01).jpg" rel="noopener">J58 Turbojet in Full Afterburner (NASA)</a> · <a href="https://commons.wikimedia.org/wiki/File:NASA_RDE.jpg" rel="noopener">NASA RDE</a> · <a href="https://commons.wikimedia.org/wiki/File:Blackbird_SR-71_engine_nozzle.jpg" rel="noopener">Blackbird SR-71 engine nozzle (greyloch, CC BY-SA 2.0)</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p21-ch04.html">
+          <span class="k">이전 글</span>
+          <span class="t">★ 챌린지 4장(초안). 스컹크 웍스식 단기 비행 바탕 자료 팩 — 5장 문서로 143일처럼 띄우는 법</span>
+        </a>
+        <a class="next" href="index.html#outline">
+          <span class="k">마지막 글 · 전체 목차로</span>
+          <span class="t">★ 챌린지 5장(초안) 완결 — 전체 목차로</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-star">★ 특별 심화</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">★ 챌린지 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261225f"></script>
+</body>
+</html>
