@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>★ 챌린지 13장(초안). 기체 형상 정의서 v0.2 — 3면도 · 치수선 · AR 1.65 정합 & 3D 외형(STL/OBJ) — 바람과 불의 공학</title>
+<meta name="description" content="★ 챌린지 13장(초안) — 기체 형상 정의서 v0.2. 3장 b 1.20 m(AR 4.8) vs 8장 aero_db AR 1.65 불일치를 정합: b = √(AR·S_ref) → 챌린지 1 0.7036 m · 챌린지 2 1.3084 m(같은 형상 ×1.8597). 이중 델타 72°/60°로 면적 0.30 / 1.0375 m² 역산(y_j 0.2523 / 0.4692 · MAC 0.6196 / 1.1523 · x_¼MAC 64.0 % L). 동체 초타원 n 2.6 · 360 × 538 · 둔두 R 25 · 램프 θ 8° · L_r 0.90 · 립 330 × 210(A_lip 0.0693 m²) · M 6 σ 1.997 → 0.1384 ↔ η·A_cap 0.1365(+1.4 %) · SERN 6° · 캔트핀 30°. 3면도 + 단면 A-A/B-B/C-C(그림 13-1) · 3D OML 4뷰(그림 13-2) · 동일 축척 비교(그림 13-3) · OML OBJ 84 KB(1,520 정점 · 3,020 면 · 닫힌 5부품) · 스테이션 CSV · S_ref 0.00 % · S_wet 6.7408(−0.04 %) · 체적 0.4649 m³ · x_MRC 2.299 m(0.515 L) · x_CP 2.541 → 2.876(SM 5.42 → 12.92 % L) · OpenVSP/CFD 로드맵 · 손계산 2문항 · trbcc_ch2_oml_v02.py·csv·obj.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-ch13.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="★ 챌린지 13장(초안). 기체 형상 정의서 v0.2 — 3면도 · 치수선 · AR 1.65 정합 & 3D 외형(STL/OBJ)">
+<meta property="og:description" content="3장 b 1.20 m(AR 4.8) → AR 1.65 정합(b 0.7036 / 1.3084 m) · 이중 델타 72°/60° 면적 역산 · MAC 0.6196 / 1.1523 · x_¼MAC 64.0 % L · 동체 360 × 538 · R 25 · 램프 θ 8° 립 330 × 210 · σ 1.997 → 0.1384 ↔ η·A_cap 0.1365(+1.4 %) · SERN 6° · 캔트핀 30° · 3면도 · OML OBJ 84 KB(1,520 정점 · 3,020 면 · 비다양체 0) · S_wet 6.7408(−0.04 %) · x_MRC 2.299 m · x_CP 2.541 → 2.876 · 초안.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-ch13.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch13-fig1-3view-drawing.png">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261225o">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "★ 챌린지 13장(초안). 기체 형상 정의서 v0.2 — 3면도 · 치수선 · AR 1.65 정합 & 3D 외형(STL/OBJ)",
+  "description": "3장 b 1.20 m(AR 4.8) → AR 1.65 정합(b 0.7036 / 1.3084 m) · 이중 델타 72°/60° 면적 역산 · MAC 0.6196 / 1.1523 · x_¼MAC 64.0 % L · 동체 360 × 538 · R 25 · 램프 θ 8° 립 330 × 210 · σ 1.997 → 0.1384 ↔ η·A_cap 0.1365(+1.4 %) · SERN 6° · 캔트핀 30° · 3면도 · OML OBJ 84 KB(1,520 정점 · 3,020 면 · 비다양체 0) · S_wet 6.7408(−0.04 %) · x_MRC 2.299 m · x_CP 2.541 → 2.876 · 초안.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "url": "https://sangwookjin.github.io/p21-ch13.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch13.html",
+  "image": "https://sangwookjin.github.io/assets/img/p21-ch13-fig1-3view-drawing.png",
+  "articleSection": "★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">★ 챌린지 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-star">★ 특별 심화 · 다중복합 사이클 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">★ 챌린지 · 다중복합 사이클 챌린지 (초안)</a>
+        </nav>
+        <p class="eyebrow">★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험 · 13장 (초안)</p>
+        <span class="chip">★ 챌린지 · 13장 · 초안</span>
+        <h1>기체 형상 정의서 v0.2 — 3면도 · 치수선 · AR 1.65 정합 &amp; 3D 외형(STL/OBJ)</h1>
+        <div class="article-meta">
+          <span>2026. 12. 25.</span>
+          <span>약 30분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead"><strong>초안(Draft).</strong> 8장의 공력 DB(aero_db_v0.1)는 <strong>가로세로비 AR 1.65</strong>로 만들어졌는데, 3장의 기준 기체 표에는 <strong>날개폭 1.20 m (AR 4.8)</strong>이라고 적혀 있었다 — 같은 면적 0.30 m²에서 나온 두 수가 어긋난다. 13장은 그 불일치를 <strong>AR 1.65 → 날개폭 0.7036 m (챌린지 1) · 1.3084 m (챌린지 2)</strong>로 정합하고, 10~12장의 480 / 503.8 kg 기준선을 그릴 수 있는 <strong>기체 형상 정의서 v0.2</strong>를 만든다: 평면 · 측면 · 정면의 <strong>3면도와 단면 A-A / B-B / C-C</strong>(그림 13-1), 축척 비교(그림 13-3), 그리고 <strong>실제로 열어 볼 수 있는 3D 외형(OML, Outer Mold Line)</strong> 파일이다. <code>trbcc_ch2_oml_v02.py</code>가 파라메트릭으로 <strong>OBJ 84 KB · 정점 1,520 · 삼각면 3,020</strong>(부품 5개 모두 닫힌 다면체)과 스테이션 CSV를 쓰고, 적분 검산은 <strong>S_ref 1.03749 m² (0.00 %) · S_wet 6.7408 m² (−0.04 %) · 체적 0.4649 m³</strong>이다. 배면 2D 흡입구는 <strong>θ 8° 램프 · L_r 0.90 m · 립 330 × 210 (A_lip 0.0693 m²)</strong>, M 6에서 압축비 σ 1.997 → <strong>σ·A_lip 0.1384 m² ↔ η_cap·A_cap 0.1365 (+1.4 %)</strong>로 닫힌다. 좌표는 x = 0 기수 끝, <strong>x_MRC 2.299 m (0.515 L)</strong>, x_CP 2.541 → 2.876 m(SM 5.42 → 12.92 % L), 다음 단계는 OpenVSP · CFD 격자 체크리스트다.</p>
+      </header>
+
+      <div class="prose">
+
+        <h2 id="sec1">1. 질문 — “aero_db는 AR 1.65인데, 3장은 날개폭 1.20 m였다”</h2>
+        <p>8장이 만든 기체 공력 DB(<code>aero_db_v0.1.csv</code>)의 머리글에는 이렇게 적혀 있다 — <strong>L_ref 2.40 m · S_ref 0.30 m² · S_wet 1.95 m² · A_base 0.018 m² · AR 1.65 · x_MRC 1.236 m</strong>. 10장은 이 DB를 전장 L로 스케일해 챌린지 2를 세웠다: <strong>L 4.463 m · S_ref 1.0375 m²(= 0.30 × (L/2.4)²) · S_wet 6.744 m² · A_cap 0.1437 m²</strong>, 12장이 둔두 <strong>R_n 25 mm</strong>를 확정했다.</p>
+        <p>그런데 3장 표 2-1에는 “날개 면적 0.30 m² … <strong>날개폭 1.20 m (가로세로비 4.8)</strong>”이라고 적혀 있다. 1.20² ÷ 0.30 = 4.8 — 8장의 AR 1.65와 맞지 않는다. 같은 면적에서 AR 4.8은 <strong>b 1.200 m</strong>, AR 1.65는 <strong>b 0.704 m</strong>다. 9~12장의 항력 · 피칭 모멘트 · 궤적은 모두 AR 1.65 위에서 계산됐으니, 틀린 쪽은 3장의 초안 표기다.</p>
+        <p>13장은 그 한 줄을 바로잡는 데서 출발해, <strong>기체를 실제로 그릴 수 있는 정의서</strong>를 만든다. 3면도(평면 · 측면 · 정면)와 단면 3개, 치수선, 그리고 <strong>실제로 열어 볼 수 있는 3D 외형(OML)</strong> 파일과 스테이션 표다. 답을 먼저 적으면 이렇다.</p>
+        <ul>
+          <li><strong>정합</strong>: <strong>b = √(AR·S_ref)</strong> → 챌린지 1 <strong>0.7036 m</strong> (3장 1.200 m → AR 4.8 대신), 챌린지 2 <strong>1.3084 m</strong>. 면적 · 항력 · 안정 여유는 그대로다.</li>
+          <li><strong>평면형</strong>: 이중 델타(스트레이크 앞전 <strong>72°</strong> + 주익 <strong>60°</strong>, 직선 후연)로 면적 0.30 / 1.0375 m²를 <strong>정확히 역산</strong> — 스트레이크 이음 y_j <strong>0.2523 / 0.4692 m</strong>, 앞전 꼭짓점 x <strong>1.051 / 1.955 m</strong>, 후연 x <strong>2.000 / 3.719 m</strong>. 평균공력시위 <strong>MAC 0.6196 / 1.1523 m</strong>, ¼MAC x <strong>1.535 / 2.855 m</strong> (둘 다 64.0 % L).</li>
+          <li><strong>한 형상</strong>: 두 기체는 <strong>같은 파라메트릭 형상의 스케일 사본</strong>이다 — <strong>×1.8597</strong>(4.463 ÷ 2.400), 면적 <strong>×3.458</strong>.</li>
+          <li><strong>동체·흡입구</strong>(챌린지 2): 초타원 단면(지수 2.6) · 최대 폭 360 × 높이 538 mm · 배면 2D 램프 <strong>θ 8° · L_r 0.90 m · 립 x 1.790 · h_lip 0.210 m · 폭 330</strong> · SERN 하부 램프 6.0° · 출구 290 × 272 mm · 캔트핀 30°(근현 700 · 말현 280 · 스팬 380).</li>
+          <li><strong>A_cap ≠ A_lip</strong>: A_cap 0.1437 m²는 <strong>자유류 기준 포착 단면</strong>이고, 립 정면은 0.330 × 0.210 = <strong>0.0693 m²</strong>다. M 6 · θ 8°에서 <strong>σ 1.997</strong> → σ·A_lip <strong>0.1384 m²</strong> ↔ η_cap·A_cap 0.1365 m² (<strong>+1.4 %</strong>).</li>
+          <li><strong>3D OML</strong>: <code>trbcc_ch2_oml_v02.obj</code> 84 KB · 정점 1,520 · 삼각면 3,020 · 부품 5개(동체 · 주익 좌/우 · 캔트핀 좌/우) 모두 <strong>닫힌 다면체</strong>(비다양체 모서리 0) · 스테이션 CSV 29행 + 요약 21줄.</li>
+          <li><strong>적분 검산</strong>: S_ref <strong>1.03749</strong> (0.00 %) · S_wet <strong>6.7408</strong> vs 6.7437 (<strong>−0.04 %</strong>) · 체적 <strong>0.4649 m³</strong> · 출구 0.0674 m².</li>
+          <li><strong>좌표계</strong>: x = 0 기수 끝 · <strong>x_MRC 2.299 m (0.515 L)</strong> · x_CG 2.307 m(배치 초안) · x_CP <strong>2.541 → 2.876 m</strong>(SM 5.42 → 12.92 % L).</li>
+        </ul>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 여섯 질문 → 13장의 답 (한 줄 요약과 핵심 숫자)</caption>
+            <thead><tr><th>질문</th><th>13장의 답</th><th>핵심 숫자</th><th>절 · 그림</th></tr></thead>
+            <tbody>
+              <tr><th>AR 1.65면 날개폭은?</th><td>b = √(AR·S_ref) — 3장 1.20 m는 초안 표기</td><td><strong>0.7036 / 1.3084 m</strong></td><td>2절 · 식 13-1</td></tr>
+              <tr><th>면적·날개폭·후퇴각이 맞물리나?</th><td>72°/60° 이중 델타로 면적 0.30 / 1.0375 m²를 역산</td><td>y_j 0.2523 / 0.4692</td><td>3~4절 · 식 13-2</td></tr>
+              <tr><th>A_cap 0.1437이 립 면적과 같나?</th><td>아니다 — 자유류 포착 0.1437 ↔ 립 면 330 × 210</td><td>0.0693 m² · σ 1.997 → 0.1384</td><td>5절 · 식 13-3</td></tr>
+              <tr><th>기체를 열어 볼 수 있나?</th><td>3면도 · 단면 3개 · OML OBJ + 스테이션 CSV</td><td>84 KB · 1,520 / 3,020</td><td>6~7절 · 그림 13-1 · 13-2</td></tr>
+              <tr><th>두 기체의 관계는?</th><td>한 파라메트릭 형상의 스케일 사본</td><td>×1.8597 · 면적 ×3.458</td><td>8절 · 그림 13-3</td></tr>
+              <tr><th>공력 기준점은 어디인가?</th><td>x=0 기수 끝 · x_MRC 0.515 L · x_CP = MRC + SM·L</td><td>2.541 → 2.876 m</td><td>9절 · 식 13-5</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 1-1. “정합”은 숫자를 새로 만드는 것이 아니라 <strong>어긋난 표기 하나(3장의 b 1.20 m)</strong>를 8장 이후의 계산에 맞추는 일이다 — 8~12장의 항력 · 질량 · 궤적은 고치지 않는다.</figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 불일치 정리 — 3장 b 1.20 m (AR 4.8) → AR 1.65</h2>
+        <p>3장 표 2-1의 “날개폭 1.20 m”는 그때의 초안이었다. 날개 면적 0.30 m²를 먼저 정하고, 날개폭은 “RC 제트 정도의 날렵한 날개”로 따로 골라 넣은 수다(AR = 1.20²/0.30 = 4.8). 반면 8장은 공력 DB를 만들며 같은 면적에 <strong>“이중 델타 유효 가로세로비 1.65”</strong>를 적었다 — 유도항력 계수 K와 피칭 모멘트 C_m이 모두 그 1.65에서 나온다.</p>
+        <p>어느 쪽을 기준으로 삼을지는 분명하다. <strong>8장 이후의 모든 계산(9~12장)</strong>이 AR 1.65 위에 서 있다. 13장은 AR 1.65를 정본으로 하고, 3장 표에는 “13장에서 AR 1.65(0.704 m)로 정합” 한 줄을 붙인다.</p>
+
+        <section class="formula-card" id="eq-13-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 13-1</span><h3 class="formula-card__title">가로세로비 · 날개폭 · 평균공력시위(MAC) — AR 1.65로 날개폭을 정한다</h3></div>
+          <p class="formula-card__where">AR = b²/S_ref · b = √(AR·S_ref) · MAC = (2/S_ref)∫₀^h c(y)² dy · h = b/2</p>
+          <p class="formula-card__why">가로세로비(AR, Aspect Ratio)는 “날개폭의 제곱 ÷ 날개 면적”이다. 면적 0.30 m²를 그대로 두고 AR만 4.8 → 1.65로 바꾸면 날개폭이 <strong>1.200 → 0.704 m</strong>로 줄고, 대신 평균공력시위(<strong>MAC</strong>, Mean Aerodynamic Chord)가 길어진다. MAC은 날개의 피칭 모멘트를 대표하는 평균 현 — 현이 일정하지 않은 이중 델타는 (2/S)∫c²dy로 적분한다. 참고로 3장 초안(AR 4.8 · 단순 델타, 뿌리현 0.50 m)의 MAC은 (2/3)×0.50 = <strong>0.333 m</strong>였다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">챌린지 1 · b</span><span class="eq-body">b = √(1.65 × 0.30) = √0.495 = <strong>0.7036 m</strong> (3장 초안 1.200 m → AR 4.8)</span></div>
+            <div class="eq-line"><span class="eq-label">챌린지 2 · b</span><span class="eq-body">b = √(1.65 × 1.0375) = √1.7119 = <strong>1.3084 m</strong> (= 0.7036 × 1.8597)</span></div>
+            <div class="eq-line"><span class="eq-label">확인 · AR</span><span class="eq-body">0.7036² / 0.30 = 0.495 / 0.30 = <strong>1.65</strong> · 1.3084² / 1.0375 = 1.7119 / 1.0375 = <strong>1.65</strong></span></div>
+            <div class="eq-line"><span class="eq-label">MAC · 챌린지 1</span><span class="eq-body">(2/0.30)∫c(y)² dy = <strong>0.6196 m</strong> · x_LE_MAC 1.3804 m (57.5 % L) · x_¼MAC 1.5353 m (64.0 % L)</span></div>
+            <div class="eq-line"><span class="eq-label">MAC · 챌린지 2</span><span class="eq-body">(2/1.0375)∫c(y)² dy = <strong>1.1523 m</strong> · x_LE_MAC 2.5670 m (57.5 % L) · x_¼MAC 2.8551 m (64.0 % L)</span></div>
+            <div class="eq-line"><span class="eq-label">유도항력 K</span><span class="eq-body">K = 1/(π·AR·0.78): AR 4.8 → 0.0850 / AR 1.65 → <strong>0.2473</strong> (×2.91)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">AR</td><td><span class="sym-term">가로세로비</span> <span class="sym-origin">(aspect ratio)</span><br><span class="sym-desc">b²/S_ref. 8장 aero_db_v0.1의 확정값 1.65</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">b · h</td><td><span class="sym-term">날개폭 · 반날개폭</span> <span class="sym-origin">(wing span, semi-span)</span><br><span class="sym-desc">h = b/2. 0.7036 m → 0.3518 m</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">S_ref</td><td><span class="sym-term">기준 날개 면적</span> <span class="sym-origin">(reference wing area)</span><br><span class="sym-desc">중심선까지 연장한 이중 델타의 총면적(동체 묻힘 포함)</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell">c(y)</td><td><span class="sym-term">시위 (그 위치의 현 길이)</span> <span class="sym-origin">(local chord)</span><br><span class="sym-desc">앞전 x_LE(y)에서 후연 x_TE까지의 길이</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">MAC</td><td><span class="sym-term">평균공력시위</span> <span class="sym-origin">(mean aerodynamic chord)</span><br><span class="sym-desc">(2/S)∫c²dy. 날개의 대표 현 — x_¼MAC = x_LE_MAC + MAC/4</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">K</td><td><span class="sym-term">유도항력 계수</span> <span class="sym-origin">(induced drag factor)</span><br><span class="sym-desc">8장 C_Di = K·C_L², K = 1/(π·AR·0.78) (M ≤ 1)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. 챌린지 1 기준 기체 — 3장 초안 · 8장 aero_db_v0.1 · 13장 v0.2 대조</caption>
+            <thead><tr><th>항목</th><th>3장 초안 (표 2-1)</th><th>8장 aero_db_v0.1</th><th>13장 v0.2 (정합)</th></tr></thead>
+            <tbody>
+              <tr><th>S_ref</th><td>0.30 m²</td><td>0.30 m²</td><td>0.30 m² 그대로</td></tr>
+              <tr><th>AR</th><td>4.8</td><td><strong>1.65</strong></td><td><strong>1.65</strong></td></tr>
+              <tr><th>날개폭 b</th><td>1.200 m</td><td>(AR만 적음)</td><td><strong>0.7036 m</strong></td></tr>
+              <tr><th>MAC · x_¼MAC</th><td>(없음)</td><td>—</td><td>0.6196 m · 1.535 m (64.0 % L)</td></tr>
+              <tr><th>평면형</th><td>(없음)</td><td>“이중 델타 유효 AR 1.65”</td><td>이중 델타 72°/60° (면적 역산)</td></tr>
+              <tr><th>S_wet</th><td>—</td><td>1.95 m²</td><td>1.9491 m² (적분 · −0.04 %)</td></tr>
+              <tr><th>A_base (꼬리 단면)</th><td>—</td><td>0.018 m²</td><td>0.0195 m² (출구 단면 · +8 %)</td></tr>
+              <tr><th>x_MRC</th><td>—</td><td>1.236 m (이륙 CG)</td><td>1.236 m (51.5 % L) 그대로</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-1. 바뀌는 것은 <strong>날개폭과 평면형</strong> 둘뿐이다 — 면적 · 질량 · 하중(116.7 kg/m²) · 실속 속도(39.5 m/s) · x_MRC는 그대로다. A_base만 8장 추정 0.018 → 꼬리 단면 0.0195 m²(+8 %)로 드러났다(8장 값은 1차 추정).</figcaption>
+        </figure>
+
+        <p>AR을 바꾸면 유도항력이 따라온다. 8장의 식 C_Di = K·C_L²에서 <strong>K 0.0850 → 0.2473 (×2.91)</strong> — C_L 0.2에서 C_Di는 0.0034 → 0.0099(+0.0065)이고, 8장 M 0.5의 C_D0 0.0267에 대한 몫으로는 <strong>12.7 % → 37.1 %</strong>다. 다만 8장 DB는 처음부터 AR 1.65로 계산했으므로 <strong>고칠 숫자는 없다</strong> — 3장 표의 “b 1.20 m” 한 곳만 정합하면 된다.</p>
+
+        <h2 id="sec3">3. 챌린지 1 이중 델타 — 면적 0.30 m²를 72°/60° 두 각으로 역산</h2>
+        <p>날개폭이 0.7036 m로 정해지고 면적이 0.30 m²이면 평면형은 하나로 정해지지 않는다 — 같은 면적의 날렵한 삼각형도, 뭉툭한 사다리꼴도 된다. 13장은 3장이 예고한 <strong>이중 델타(스트레이크 72° + 주익 60°, 직선 후연)</strong>를 그대로 쓰되, 두 각을 주고 <strong>면적이 정확히 0.30 m²가 되는 스트레이크 이음 y_j를 이분법으로 역산</strong>한다.</p>
+
+        <section class="formula-card" id="eq-13-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 13-2</span><h3 class="formula-card__title">이중 델타 면적 역산 — 스트레이크 끝 y_j를 찾는 닫힌 식</h3></div>
+          <p class="formula-card__where">A = 2∫₀^h [x_TE − x_LE(y)] dy · x_LE(y) = x_apex + t72·y (y ≤ y_j) · x_apex + t72·y_j + t60·(y − y_j) (y &gt; y_j)</p>
+          <p class="formula-card__why">윗면만 보면 앞전은 기울기 tan72°로 올라가다가 y_j에서 tan60°로 꺾인다. 후연은 x_TE의 직선이다. 면적은 “후연 사각형 − 앞전 밑면”이므로 닫힌 식이 나오고, 이 식을 면적 = S_ref로 놓고 y_j를 이분법으로 푼다. 두 각(72° · 60°)과 날개폭 b를 넣으면 <strong>y_j · 앞전 꼭짓점 · 후연 위치</strong>가 모두 따라 나온다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">닫힌 식</span><span class="eq-body">A = 2·[ (t72·y_j + t60·(h−y_j))·h − (½·t72·y_j² + t72·y_j·(h−y_j) + ½·t60·(h−y_j)²) ]</span></div>
+            <div class="eq-line"><span class="eq-label">챌린지 1</span><span class="eq-body">h 0.3518 · t72 3.0777 · t60 1.7321 → <strong>y_j = 0.2523 m</strong> → A = 0.30000 m²</span></div>
+            <div class="eq-line"><span class="eq-label">깊이 (앞전 꼭짓점에서)</span><span class="eq-body">이음 0.7765 m · 끝 0.9488 m → 후연 x_TE 2.000 m (0.8333 L) → <strong>앞전 꼭짓점 x_apex 1.051 m</strong></span></div>
+            <div class="eq-line"><span class="eq-label">챌린지 1 꼭짓점</span><span class="eq-body">앞전 (1.051, 0) → 이음 (1.828, ±0.252) → 끝 (2.000, ±0.352) · 후연 x 2.000</span></div>
+            <div class="eq-line"><span class="eq-label">챌린지 2</span><span class="eq-body">h 0.6542 → <strong>y_j = 0.4692 m</strong> → 앞전 (1.955, 0) · 이음 (3.399, ±0.469) · 끝 (3.719, ±0.654)</span></div>
+            <div class="eq-line"><span class="eq-label">MAC 확인</span><span class="eq-body">(2/S)∫c²dy = 0.6196 m (챌린지 1) · 1.1523 m (챌린지 2) — 뿌리현의 2/3(0.632)와 3 % 이내</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">y · h · y_j</td><td><span class="sym-term">옆 방향 거리 · 반날개폭 · 스트레이크 이음</span> <span class="sym-origin">(spanwise station, semi-span, strake junction)</span><br><span class="sym-desc">y = 0 중심선, y = h 날개 끝. 이음은 스트레이크(72°)가 주익(60°)으로 꺾이는 곳</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">t72 · t60</td><td><span class="sym-term">앞전 후퇴각의 탄젠트</span> <span class="sym-origin">(tan of leading-edge sweep)</span><br><span class="sym-desc">후퇴각은 옆축에서 잰 각 — tan72° = 3.0777, tan60° = 1.7321</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">x_LE · x_TE</td><td><span class="sym-term">앞전 · 후연 위치</span> <span class="sym-origin">(leading-/trailing-edge station)</span><br><span class="sym-desc">x_LE(y)는 앞전 곡선, x_TE는 후연 직선(3.719 m)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">x_apex</td><td><span class="sym-term">앞전 꼭짓점</span> <span class="sym-origin">(leading-edge apex)</span><br><span class="sym-desc">이중 델타의 중심선 위 꼭짓점 — 1.955 m(챌린지 2)</span></td><td class="sym-unit-cell">m</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <p>여기서 한 가지를 짚어 둔다. <strong>총면적 0.30 m²의 절반(49 %)은 동체 안에 묻혀 있다</strong> — 챌린지 1에서 동체 스킨 바깥으로 드러난 날개는 0.148 m²뿐이다. 이중 델타의 안쪽은 동체 옆면과 한 몸으로 이어지는 “블렌디드” 형상이고, 가로세로비는 항공기 관행대로 <strong>중심선까지 연장한 총면적</strong>으로 잰다. 그래서 평면도(그림 13-1 ①)에는 동체 안쪽의 이론 앞전을 파선으로 함께 그렸다.</p>
+        <p>이 배치는 3장의 무게중심 · 압력중심과도 잘 맞는다. 3장은 CP(압력중심)를 아음속 1.38 m에서 초음속 1.56 m로 보았다. 13장 날개의 ¼MAC는 <strong>1.535 m</strong> — 아음속 CP(1.38)와 초음속 CP(1.56) <strong>사이</strong>에 정확히 들어온다(초음속에서는 날개 앞전이 만드는 압력중심이 ¼MAC 부근에 온다).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 챌린지 1 (35 kg) 외형 치수 — v0.2 (단위 mm, 괄호는 % L)</caption>
+            <thead><tr><th>항목</th><th>값</th><th>항목</th><th>값</th></tr></thead>
+            <tbody>
+              <tr><th>전장 L</th><td>2,400</td><th>날개폭 b</th><td><strong>704</strong> (AR 1.65)</td></tr>
+              <tr><th>스트레이크 / 주익 후퇴각</th><td>72° / 60°</td><th>스트레이크 이음 y_j</th><td>252</td></tr>
+              <tr><th>앞전 꼭짓점 x</th><td>1,051 (43.8 % L)</td><th>이음 x</th><td>1,828</td></tr>
+              <tr><th>후연 x_TE</th><td>2,000 (83.3 % L)</td><th>날개 끝 y</th><td>±352</td></tr>
+              <tr><th>MAC</th><td>620</td><th>x_LE_MAC · x_¼MAC</th><td>1,380 (57.5 %) · <strong>1,535 (64.0 %)</strong></td></tr>
+              <tr><th>둔두 반경 R_n</th><td>13.4</td><th>동체 최대 폭 × 높이</th><td>194 × 289 (x 1,291)</td></tr>
+              <tr><th>동체 젖은 면적</th><td>1.438 m²</td><th>출구 단면 (A_exit)</th><td>0.0195 m² (157 × 147)</td></tr>
+              <tr><th>노출 날개 (양면)</th><td>0.296 m²</td><th>핀 (2장 · 30° 캔트)</th><td>근현 376 · 말현 151 · 스팬 204</td></tr>
+              <tr><th>체적 (동체)</th><td>0.1344 m³</td><th>S_wet 합계</th><td>1.9491 m² (−0.04 %)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-1. 모든 값은 챌린지 2 치수의 1/1.8597 이다 — 챌린지 1은 <strong>같은 형상의 작은 사본</strong>이다. 질량 35 kg(3장)은 이 형상의 질량이 아니라 3장의 기준 기체 질량이다.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 챌린지 2 TRBCC v0.2 — 스케일 ×1.8597 · 동체 · 날개 · 핀</h2>
+        <p>챌린지 2는 전장이 4.463 m다. 3장의 35 kg 기체(2.400 m)와 <strong>스케일 인자 s = 4.463166 ÷ 2.400 = 1.8597</strong>(s² = 3.4583)로만 이어진다 — 10장의 사이징이 L · S_ref · S_wet을 모두 같은 비율로 키웠기 때문이다(S_ref = 0.30(L/2.4)², S_wet = 1.95(L/2.4)², AR 1.65 유지). 그래서 13장도 형상을 하나만 정의하고, 챌린지 1은 그 형상의 1/s 사본으로 둔다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. TRBCC v0.2 (챌린지 2 · 503.8 kg 닫힌 해 A) 주요 치수 — 단위 mm</caption>
+            <thead><tr><th>부위</th><th>항목</th><th>값</th><th>메모</th></tr></thead>
+            <tbody>
+              <tr><th rowspan="3">전체</th><td>전장 L_ref</td><td><strong>4,463</strong></td><td>4.20(M0/400)^⅓ · 10장</td></tr>
+              <tr><td>날개폭 b · AR</td><td><strong>1,308</strong> · 1.65</td><td>√(1.65 × 1.0375)</td></tr>
+              <tr><td>S_ref · S_wet</td><td>1.0375 · 6.741 m²</td><td>적분 1.03749 · 6.7408</td></tr>
+              <tr><th rowspan="4">동체</th><td>최대 폭 × 높이 (x 2,400)</td><td><strong>360 × 538</strong></td><td>z_top +410 · z_bot −128</td></tr>
+              <tr><td>단면</td><td>초타원 n = 2.6</td><td>|y/w|^n + |(z−zc)/h|^n = 1</td></tr>
+              <tr><td>기수 둔두 R_n</td><td><strong>25</strong></td><td>12장 C/C+UHTC 캡</td></tr>
+              <tr><td>SERN 출구 (x 4,463)</td><td>290 × 272 · 0.0674 m²</td><td>하부 램프 6.0° (x 3,550 → 4,463)</td></tr>
+              <tr><th rowspan="4">전압축 램프 · 흡입구</th><td>램프 θ · L_r</td><td><strong>8° · 900</strong></td><td>x 850 → 1,750</td></tr>
+              <tr><td>립 평면</td><td>x 1,790 · h_lip <strong>210</strong></td><td>z 0.200 → 0.410</td></tr>
+              <tr><td>흡입구 폭</td><td><strong>330</strong></td><td>배면 2D · 오버-언더(상단 터보 / 하단 DMRJ)</td></tr>
+              <tr><td>립 면 A_lip</td><td>0.0693 m²</td><td>330 × 210 · 자유류 포착 A_cap 0.1437와 구분</td></tr>
+              <tr><th rowspan="5">주익</th><td>평면형</td><td>이중 델타 72° / 60°</td><td>직선 후연 x 3,719 (83.3 % L)</td></tr>
+              <tr><td>앞전 꼭짓점 · 이음</td><td>1,955 · (3,399, ±469)</td><td>끝 (3,719, ±654)</td></tr>
+              <tr><td>MAC · x_¼MAC</td><td>1,152 · 2,855 (64.0 %)</td><td>x_LE_MAC 2,567 (57.5 %)</td></tr>
+              <tr><td>날개면 z · 두께</td><td>0.10 · 4 % 현</td><td>다이아몬드 단면</td></tr>
+              <tr><td>노출 면적</td><td>0.5123 m² (양면 1.0247)</td><td>총면적의 49 % — 나머지는 동체 묻힘</td></tr>
+              <tr><th rowspan="3">캔트핀 (2장)</th><td>근현 · 말현 · 스팬</td><td>700 · 280 · 380</td><td>근현 x 3,300 → 4,000 · 말현 3,660 → 3,940</td></tr>
+              <tr><td>캔트 · 위치</td><td>30° · 근호 y 90 · z 255</td><td>연직 329 · 옆 190 · 끝 z <strong>584</strong></td></tr>
+              <tr><td>면적</td><td>0.1862 m²/장 (4면 0.7448)</td><td>두께 4 % 현</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. 값은 모두 <code>trbcc_ch2_oml_v02.py</code>가 내는 스테이션 표 · 적분값과 같다(그림 13-1 · 13-2). 좌표는 x = 0 기수 끝, z = 0 기수축, +z 위.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-2. 스테이션 표 발췌 — <code>trbcc_ch2_oml_stations.csv</code> (29행 중 12행)</caption>
+            <thead><tr><th>x [m]</th><th>x/L</th><th>반폭 w [m]</th><th>상단 z_top</th><th>하단 z_bot</th><th>높이 [m]</th><th>단면적 [m²]</th><th>둘레 [m]</th><th>누적 젖은 면적 [m²]</th></tr></thead>
+            <tbody>
+              <tr><th>0.025</th><td>0.006</td><td>0.0250</td><td>+0.0250</td><td>−0.0250</td><td>0.050</td><td>0.0021</td><td>0.165</td><td>0.002</td></tr>
+              <tr><th>0.250</th><td>0.056</td><td>0.0700</td><td>+0.0410</td><td>−0.0470</td><td>0.088</td><td>0.0105</td><td>0.379</td><td>0.063</td></tr>
+              <tr><th>0.600</th><td>0.134</td><td>0.1180</td><td>+0.0560</td><td>−0.0760</td><td>0.132</td><td>0.0266</td><td>0.615</td><td>0.237</td></tr>
+              <tr><th>0.850</th><td>0.190</td><td>0.1500</td><td>+0.0710</td><td>−0.0900</td><td>0.161</td><td>0.0413</td><td>0.772</td><td>0.411</td></tr>
+              <tr><th>1.750</th><td>0.392</td><td>0.1760</td><td>+0.1995</td><td>−0.1140</td><td>0.314</td><td>0.0943</td><td>1.097</td><td>1.251</td></tr>
+              <tr><th>1.790</th><td>0.401</td><td>0.1760</td><td><strong>+0.4095</strong></td><td>−0.1150</td><td><strong>0.525</strong></td><td><strong>0.1577</strong></td><td>1.454</td><td>1.302</td></tr>
+              <tr><th>2.400</th><td>0.538</td><td><strong>0.1800</strong></td><td>+0.4100</td><td>−0.1280</td><td><strong>0.538</strong></td><td><strong>0.1654</strong></td><td>1.490</td><td>2.200</td></tr>
+              <tr><th>3.200</th><td>0.717</td><td>0.1760</td><td>+0.3900</td><td>−0.1420</td><td>0.532</td><td>0.1600</td><td>1.468</td><td>3.383</td></tr>
+              <tr><th>3.550</th><td>0.795</td><td>0.1720</td><td>+0.3600</td><td>−0.1480</td><td>0.508</td><td>0.1493</td><td>1.413</td><td>3.887</td></tr>
+              <tr><th>3.950</th><td>0.885</td><td>0.1680</td><td>+0.3100</td><td>−0.1060</td><td>0.416</td><td>0.1194</td><td>1.242</td><td>4.418</td></tr>
+              <tr><th>4.250</th><td>0.952</td><td>0.1546</td><td>+0.2574</td><td>−0.0744</td><td>0.332</td><td>0.0876</td><td>1.056</td><td>4.762</td></tr>
+              <tr><th>4.463</th><td>1.000</td><td>0.1450</td><td>+0.2200</td><td>−0.0520</td><td>0.272</td><td><strong>0.0674</strong></td><td>0.926</td><td><strong>4.974</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-2. 동체는 스테이션 사이를 직선으로 보간한 <strong>초타원 로프트</strong>다(기수 0.025 → 꼬리 4.463). 누적 젖은 면적의 끝값 4.974 m²가 동체 젖은 면적(4.9713 m², 0.025~4.463 적분)이다 — 표는 0.025 간격의 격자 값이라 0.05 % 차가 난다.</figcaption>
+        </figure>
+
+        <p>표 4-1에서 눈에 띄는 두 가지를 짚어 둔다. 첫째, <strong>립 평면(x 1.790)에서 동체 높이가 0.31 → 0.525 m로 한 번에 뛴다</strong> — 그 수직면이 카울(흡입구 윗벽)의 앞면이고, 높이 0.210 m가 흡입구의 포착 높이다. 둘째, <strong>SERN 하부 램프는 x 3,550에서 6.0°로 올라간다</strong>(z −0.148 → −0.052) — 동체 바닥이 노즐의 팽창면이다. 윗면은 카울이 3,950에서 끝나고 그 뒤는 배기 흐름이 스스로 경계를 만든다.</p>
+        <p>핀은 바깥으로 <strong>30° 기울인 캔트핀</strong> 두 장이다. 근호(뿌리)를 동체 윗면 옆(y 90, z 255)에 15 mm 묻히고, 핀 스팬 380 mm를 30°로 세우면 끝이 <strong>z 584 mm</strong>(동체 최고점 410보다 174 mm 위)에 선다. 옆으로는 190 mm 나와 핀 끝의 옆 위치는 y ±280 mm다.</p>
+
+        <h2 id="sec5">5. 배면 2D 흡입구와 전압축 램프 — A_cap 0.1437 ≠ A_lip 0.0693</h2>
+        <p>10장의 사이징은 공기 유량을 <strong>ṁ = η_cap · ρ∞ · V∞ · A_cap</strong>으로 잡았다(η_cap 0.95 · A_cap 0.1437 m²). 여기서 A_cap은 <strong>자유류(아직 압축되지 않은 흐름) 기준 포착 단면</strong>이다. 흡입구 정면의 <strong>립 면적 A_lip</strong>과는 다른 값이다 — 공기는 8° 램프의 경사 충격파를 지나며 압축되고, 그만큼 단면이 좁아져 립으로 들어온다.</p>
+        <p>그래서 “A_cap 0.1437 m²”를 정면 0.33 × 0.21 같은 크기로 그리면 틀린다. 13장은 둘을 나눠 적는다: <strong>A_lip = 0.330 × 0.210 = 0.0693 m²</strong>(립 평면의 정면), <strong>A_cap = 0.1437 m²</strong>(그 단면을 지나는 자유류 기둥). 두 값이 같은 유량을 말하는지가 아래 식이다.</p>
+
+        <section class="formula-card" id="eq-13-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 13-3</span><h3 class="formula-card__title">경사 충격파 · 충격선–립 체결 · 포착 압축비 σ</h3></div>
+          <p class="formula-card__where">tanθ = 2 cotβ (M₁²sin²β − 1)/(M₁²(γ + cos2β) + 2) · tanβ = tanθ + h_lip/L_r · σ = ρ₂·V₂·cosθ/(ρ∞·V∞) · ρ₂V₂ = σ·ρ∞V∞</p>
+          <p class="formula-card__why">전압축 램프는 <strong>동체 윗면 그 자체</strong>다: x 0.850에서 꺾여 8°로 올라가고, x 1.750에서 끝나 0.210 m 위의 립(x 1.790)과 만난다. 램프가 만드는 경사 충격파가 립에 정확히 닿는 각도가 tanβ = tanθ + h_lip/L_r 이고, 그 β를 θ–β–M 식에 넣으면 <strong>설계 마하 수</strong>가 나온다. 압축비 σ는 “자유류 단면 1 m²가 립 면적 몇 m²에 해당하나”다 — σ·A_lip = η_cap·A_cap이면 두 표기가 같은 유량이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">체결 조건</span><span class="eq-body">tanβ = tan8° + 0.210/0.90 = 0.1405 + 0.2333 = 0.3739 → <strong>β 20.50° → M 3.99</strong> (≈ 4.0 — 3장 설계점)</span></div>
+            <div class="eq-line"><span class="eq-label">M 4.0 · θ 8°</span><span class="eq-body">β 20.47° · p₂/p₁ 2.12 · ρ₂/ρ₁ 1.69 · T₂/T₁ 1.25 · M₂ 3.43 · p_t2/p_t1 0.958 · <strong>σ 1.604</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 6.0 · θ 8°</span><span class="eq-body">β 15.73° · p₂/p₁ 2.92 · ρ₂/ρ₁ 2.08 · T₂/T₁ 1.41 · M₂ 4.92 · p_t2/p_t1 0.885 · <strong>σ 1.997</strong></span></div>
+            <div class="eq-line"><span class="eq-label">유량 정합 (M 6)</span><span class="eq-body">σ·A_lip = 1.997 × 0.0693 = <strong>0.1384 m²</strong> ↔ η_cap·A_cap = 0.95 × 0.1437 = <strong>0.1365 m²</strong> → <strong>+1.4 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 6 충격선 높이</span><span class="eq-body">L_r·(tanβ − tanθ) = 0.90 × (0.2814 − 0.1405) = <strong>0.127 m</strong> &lt; h_lip 0.210 → 0.083 m 아래(삼킴)</span></div>
+            <div class="eq-line"><span class="eq-label">M 10 · θ 8°</span><span class="eq-body">β 12.37° · p₂/p₁ 5.19 · ρ₂/ρ₁ 2.87 · T₂/T₁ 1.81 · M₂ 7.29 · p_t2/p_t1 0.655 · σ 2.785</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">θ · β</td><td><span class="sym-term">램프 꺾임각 · 경사 충격파 각</span> <span class="sym-origin">(ramp deflection angle, shock wave angle)</span><br><span class="sym-desc">θ 8° · β는 자유류 방향에서 잰 충격선 기울기</span></td><td class="sym-unit-cell">°</td></tr>
+            <tr><td class="sym-cell">M₁ · M₂</td><td><span class="sym-term">충격파 앞 · 뒤 마하 수</span> <span class="sym-origin">(upstream / downstream Mach number)</span><br><span class="sym-desc">M₁ 6 → M₂ 4.92 (θ 8°)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">h_lip · L_r</td><td><span class="sym-term">립 높이 · 램프 길이</span> <span class="sym-origin">(cowl lip height, ramp length)</span><br><span class="sym-desc">0.210 m · 0.90 m (x 0.85 → 1.75)</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">p_t2/p_t1</td><td><span class="sym-term">전압 회복률</span> <span class="sym-origin">(total pressure recovery)</span><br><span class="sym-desc">충격파로 잃는 ‘쓸 수 있는 압력’의 비 — M 4 0.958, M 6 0.885</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">σ</td><td><span class="sym-term">포착 압축비</span> <span class="sym-origin">(streamtube compression ratio)</span><br><span class="sym-desc">ρ₂V₂cosθ/(ρ∞V∞). 자유류 1 m²가 립 면 몇 m²로 들어오는가</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">A_cap · A_lip</td><td><span class="sym-term">포착 단면 · 립 면적</span> <span class="sym-origin">(capture area, lip face area)</span><br><span class="sym-desc">0.1437 m²(사이징) · 0.330 × 0.210 = 0.0693 m²(정면)</span></td><td class="sym-unit-cell">m²</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. θ 8° 램프의 경사 충격파와 포착 압축비 σ — M 4 ~ 10</caption>
+            <thead><tr><th>M₁</th><th>β [°]</th><th>p₂/p₁</th><th>ρ₂/ρ₁</th><th>T₂/T₁</th><th>M₂</th><th>p_t2/p_t1</th><th>σ</th><th>σ·A_lip [m²]</th></tr></thead>
+            <tbody>
+              <tr><th>4.0 (설계점)</th><td><strong>20.47</strong></td><td>2.12</td><td>1.69</td><td>1.25</td><td>3.43</td><td>0.958</td><td>1.604</td><td>0.1111</td></tr>
+              <tr><th>5.0</th><td>17.57</td><td>2.49</td><td>1.88</td><td>1.33</td><td>4.20</td><td>0.927</td><td>1.798</td><td>0.1246</td></tr>
+              <tr><th>6.0 (핸드오프)</th><td><strong>15.73</strong></td><td>2.92</td><td>2.08</td><td>1.41</td><td>4.92</td><td>0.885</td><td><strong>1.997</strong></td><td><strong>0.1384</strong></td></tr>
+              <tr><th>10.0 (목표)</th><td>12.37</td><td>5.19</td><td>2.87</td><td>1.81</td><td>7.29</td><td>0.655</td><td>2.785</td><td>0.1930</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1. A_lip 0.0693 m²(330 × 210) 기준. M 6에서 σ·A_lip 0.1384 m²는 10장 사이징의 η_cap·A_cap 0.1365 m²와 1.4 % 차다 — “자유류 포착 0.1437 m²”와 “립 면 0.0693 m²”가 <strong>같은 유량</strong>을 말한다는 뜻이다.</figcaption>
+        </figure>
+
+        <p>설계점은 3장과 같은 <strong>M 4.0</strong>이다 — 3장 35 kg 기체의 램프 체결식(tanβ = tanθ + h_lip/L_r)에 램프 길이 0.90 m · 립 0.210 m를 넣으면 tanβ = 0.3739 → β 20.50° → <strong>M 3.99</strong>. 챌린지 2의 핸드오프는 M 6.0인데, 그때는 같은 램프의 β가 15.73°로 낮아져 충격선이 립보다 <strong>0.083 m 아래</strong>로 들어간다(삼킴 상태). M 6에서 다시 체결하려면 L_r 1.21 m 이상(θ 20°까지 올려도)이 필요해 램프가 기수까지 뻗어야 하므로, 설계점은 M 4.0에 두고 <strong>가변 램프</strong>(θ 6~10° 스케줄)로 고마하의 스필리지를 관리한다. 이 장의 치수·3면도는 <strong>θ 8° 기준 위치</strong>를 그린다.</p>
+        <p>흡입구 단면의 분할(오버-언더)도 정의서에 들어간다: 립 평면의 330 × 210 직사각형을 <strong>가변 스플리터</strong>가 위(상단 AB 터보젯 덕트)·아래(하단 DMRJ 덕트)로 나눈다 — 단면 A-A(그림 13-1 ④)에 그 선이 있다. 코어로 갈 몫은 10장의 <strong>A_core 0.0218 m²</strong>(≈ 330 × 66)로, 나머지가 하단 덕트로 간다.</p>
+
+        <h2 id="sec6">6. 3면도 읽기 — 평면 · 측면 · 정면과 단면 A-A / B-B / C-C</h2>
+        <p>그림 13-1이 형상 정의서의 본문이다. 흰 배경 · 치수선(mm) · 절단선 · 표제란을 갖춘 도면풍으로 그렸고, 모든 선은 <code>trbcc_ch2_oml_v02.py</code>의 스테이션 · 날개 · 핀 좌표에서 직접 그렸다 — 그림과 파일이 서로 다른 출처를 쓰지 않는다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch13-fig1-3view-drawing.png" width="2000" height="1540" loading="lazy" decoding="async" alt="TRBCC v0.2 3면도. ① 평면도 — 기수 좌향, 이중 델타(스트레이크 72도·주익 60도)와 캔트핀, 전장 4,463·날개폭 1,308·스테이션 체인 850·940·1,929·744, 절단선 A-A·B-B·C-C. ② 측면도 — 배면 전압축 램프 8도와 설계 충격선 20.5도, 립 높이 210, 최대 높이 538, SERN 하부 램프 6도, 출구 272, 핀 끝 z 584. ③ 정면도 — 동체 폭 360, 높이 538, 날개폭 1,308, 흡입구 330×210(오버-언더). ④ 단면 A-A(립, 0.1577 m²)·B-B(2,950, 0.1617 m²)·C-C(3,550, 0.1493 m²). 아래 표제란에 주요 치수·검산·챌린지 1 대 2 비교.">
+          <figcaption>그림 13-1. <strong>TRBCC v0.2 정밀 3면도와 단면 A-A / B-B / C-C</strong>(단위 mm · 기수 ← · 유동 →). ① 평면도: 이중 델타 72°/60°, 스트레이크 이음 y 469, 앞전 꼭짓점 x 1,955, 후연 x 3,719, 날개폭 1,308. ② 측면도: 전압축 램프 θ 8°(x 850 → 1,750), 설계 충격선 β 20.5°(M 4.0), 립 x 1,790 · h 210, 최대 높이 538(z +410 / −128), SERN 하부 램프 6.0°, 출구 290 × 272, 핀 끝 z 584, 둔두 R 25. ③ 정면도: 동체 폭 360, 흡입구 330 × 210(오버-언더 — 상단 터보 / 하단 DMRJ), 날개폭 1,308, 캔트핀 30°. ④ 단면: A-A(립, 0.1577 m²) · B-B(x 2,950, 0.1617 m²) · C-C(x 3,550, 0.1493 m²). 도해: <code>fig1_3view.py</code>.</figcaption>
+        </figure>
+
+        <p>읽는 순서를 짚어 두면 이렇다.</p>
+        <ul>
+          <li><strong>평면도 ①</strong>: 아래 체인이 <strong>850 · 940 · 1,929 · 744</strong>다(램프 시작 → 립 → 후연 → 꼬리) — 합 4,463. 오른쪽 세로 치수가 <strong>b 1,308</strong>. 파란 가는 파선은 동체 안의 이론 앞전(이중 델타의 안쪽 절반)이고, 진한 파란 면이 동체 밖으로 드러난 날개다. 절단선 <strong>A-A(x 1,790) · B-B(x 2,950) · C-C(x 3,550)</strong>의 화살표는 왼쪽(기수 쪽)을 본다.</li>
+          <li><strong>측면도 ②</strong>: 빨간 램프선(θ 8°)과 그 위의 붉은 파선이 <strong>설계 충격선</strong>이다 — 램프 시작(x 850)에서 립(x 1,790)으로 정확히 닿는다. 초록 파선은 동체 안의 주익 단면(z 0.10), 주황 사각형이 핀 옆 실루엣(근호 z 255 → 끝 584).</li>
+          <li><strong>정면도 ③</strong>: 동체 최대 단면(폭 360 × 높이 538) 안쪽 위쪽에 <strong>흡입구 330 × 210</strong>이 파선으로 보이고, 가운데 파란 선이 스플리터다. 얇은 파란 렌즈가 주익(두께 4 % 현), 위로 벌어진 주황 막대가 캔트핀 30°다.</li>
+          <li><strong>단면 ④</strong>: A-A는 립 평면(스플리터 · 상단 터보 / 하단 DMRJ), B-B는 동체 + 스트레이크(y 323), C-C는 SERN 목 부근 — 날개 y 556과 <strong>캔트핀 단면</strong>이 함께 걸린다.</li>
+        </ul>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 단면 3개와 최대 단면 — 면적 · 치수</caption>
+            <thead><tr><th>단면</th><th>x [mm]</th><th>동체 단면적</th><th>폭 × 높이</th><th>같이 걸리는 것</th></tr></thead>
+            <tbody>
+              <tr><th>A-A (립 평면)</th><td>1,790</td><td><strong>0.1577 m²</strong></td><td>352 × 525</td><td>배면 흡입구 330 × 210 (오버-언더) · 스플리터</td></tr>
+              <tr><th>최대 단면</th><td>2,400</td><td><strong>0.1654 m²</strong></td><td><strong>360 × 538</strong></td><td>없음 (동체만) — A-A보다 5 % 큼</td></tr>
+              <tr><th>B-B</th><td>2,950</td><td>0.1617 m²</td><td>354 × 534</td><td>날개 스트레이크 y 323</td></tr>
+              <tr><th>C-C</th><td>3,550</td><td>0.1493 m²</td><td>344 × 508</td><td>날개 y 556 · 캔트핀 30° 단면</td></tr>
+              <tr><th>SERN 출구</th><td>4,463</td><td>0.0674 m²</td><td>290 × 272</td><td>하부 램프 6.0°의 끝</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-1. 단면적은 초타원(n 2.6) 단면의 수치 적분값이다. “높이”는 z_top − z_bot.</figcaption>
+        </figure>
+
+        <h2 id="sec7">7. 3D 외형(OML) — 5부품 닫힌 메시와 적분 검산</h2>
+        <p>도면만으로는 기체를 “만져 볼” 수 없다. 13장은 같은 좌표로 <strong>3D 외형(OML, Outer Mold Line)</strong> 메시를 만들고, 겉넓이와 체적을 <strong>메시와 같은 함수</strong>로 적분해 목표값과 맞춰 본다. 파일은 <code>trbcc_ch2_oml_v02.obj</code>(Wavefront OBJ) · <code>trbcc_ch2_oml_stations.csv</code> · 생성 스크립트 <code>trbcc_ch2_oml_v02.py</code> 셋이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch13-fig2-3d-oml-views.png" width="2000" height="1500" loading="lazy" decoding="async" alt="TRBCC v0.2 3D 외형 등각투상 4뷰. (a) 전방 사선 — 기수·램프·립·이중 델타 앞전, (b) 후방 사선 — SERN 램프와 캔트핀, (c) 상면 — 이중 델타 72도/60도와 날개폭 1,308, (d) 측면 — 램프·동체·SERN. 아래 적분 검산표: S_ref 1.0375(0.00%), b 1.3084, S_wet 6.7408(−0.04%), A_lip 0.0693과 σ·A_lip 0.1384, MAC 1.1523과 x_¼MAC 2.855. 메시 1,520 정점 3,020 삼각면, 비다양체 0, 파일 84 KB, 동체 체적 0.4649 m³.">
+          <figcaption>그림 13-2. <strong>TRBCC v0.2 3D 외형(OML) 등각투상 4뷰와 적분 검산표</strong>(2000 × 1500 · dpi 250 · matplotlib 3D). (a) 전방 사선 — 둔두 R 25 → 램프 θ 8° → 립 → 이중 델타, (b) 후방 사선 — SERN 하부 램프 6.0° → 출구 0.290 × 0.272 · 캔트핀 30°, (c) 상면 — S_ref 1.0375 m² · b 1.3084 m, (d) 측면 — 최대 높이 0.538 m · 핀 끝 z 0.584. 아래 표: S_ref 1.0375 (0.00 %) · S_wet 6.7408 (−0.04 %) · A_lip 0.0693 → σ 1.997 → 0.1384 m² · MAC 1.1523 · x_¼MAC 2.855 (64.0 % L) · 1,520 정점 · 3,020 면 · 비다양체 0 · 84 KB. 도해: <code>fig2_3d_oml.py</code>.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-13-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 13-4</span><h3 class="formula-card__title">젖은 면적의 적분 — 동체 둘레 + 드러난 날개 + 핀</h3></div>
+          <p class="formula-card__where">S_wet = ∫₀^L P(x) dx + 2·S_wing,exp + 4·S_fin · V = ∫₀^L A(x) dx · P(x) = 초타원 |y/w|^n + |(z−zc)/h|^n = 1 의 둘레</p>
+          <p class="formula-card__why">젖은 면적(wetted area)은 마찰항력의 기준이다. 동체는 스테이션마다 <strong>단면 둘레 P(x)</strong>를 재어 x로 적분하고, 날개는 <strong>동체 스킨 바깥으로 드러난 면적</strong>의 양면(2×), 핀은 양면 × 두 장(4×)을 더한다. 초타원 단면의 둘레는 타원 적분이라 수치로 잰다(단면당 360점). 체적은 <strong>단면적 A(x)</strong>의 적분이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">동체</span><span class="eq-body">∫P(x)dx (x 0.025 → 4.463) = <strong>4.9713 m²</strong> · V = <strong>0.4649 m³</strong></span></div>
+            <div class="eq-line"><span class="eq-label">날개</span><span class="eq-body">S_wing,exp = 0.5123 m² → 양면 2× = <strong>1.0247 m²</strong> (총면적 1.0375의 49 %)</span></div>
+            <div class="eq-line"><span class="eq-label">핀</span><span class="eq-body">1장 0.1862 m² (근현 0.70 · 말현 0.28 · 스팬 0.38) → 4× = <strong>0.7448 m²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">합계</span><span class="eq-body">4.9713 + 1.0247 + 0.7448 = <strong>6.7408 m²</strong> vs 목표 6.7437 → <strong>−0.04 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">민감도</span><span class="eq-body">핀 스팬 0.36 m면 6.7016 (−0.62 %) · 0.38 m면 6.7408 (−0.04 %) — 핀 1 cm가 0.58 %p</span></div>
+            <div class="eq-line"><span class="eq-label">꼬리 단면</span><span class="eq-body">A_exit (x 4.463) = <strong>0.0674 m²</strong> (290 × 272) · 8장 A_base 0.018 × s² = 0.0622 → +8.3 %</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">S_wet</td><td><span class="sym-term">젖은 면적</span> <span class="sym-origin">(wetted area)</span><br><span class="sym-desc">유체에 닿는 바깥 표면의 넓이 — 마찰항력의 기준(8장 1.95 m²)</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell">P(x) · A(x)</td><td><span class="sym-term">스테이션 둘레 · 단면적</span> <span class="sym-origin">(section perimeter, cross-section area)</span><br><span class="sym-desc">x 위치의 동체 단면 둘레와 넓이</span></td><td class="sym-unit-cell">m · m²</td></tr>
+            <tr><td class="sym-cell">n = 2.6</td><td><span class="sym-term">초타원 지수</span> <span class="sym-origin">(superellipse exponent)</span><br><span class="sym-desc">n 2 = 타원, n → ∞ = 직사각형. 2.6은 모서리가 둥근 상자</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">S_wing,exp</td><td><span class="sym-term">드러난 날개 면적</span> <span class="sym-origin">(exposed wing area)</span><br><span class="sym-desc">동체 스킨 바깥(w(x) &lt; y) 부분만 — 0.5123 m²</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell">V</td><td><span class="sym-term">동체 체적</span> <span class="sym-origin">(enclosed volume)</span><br><span class="sym-desc">∫A(x)dx — 0.4649 m³ (탱크 · 덕트 · 장비 공간)</span></td><td class="sym-unit-cell">m³</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-1. 적분 검산 — 목표(8장 · 10장 사이징) vs v0.2 OML 기하 적분</caption>
+            <thead><tr><th>항목</th><th>목표</th><th>v0.2 OML 적분 · 식</th><th>오차</th><th>판정</th></tr></thead>
+            <tbody>
+              <tr><th>S_ref (날개 총면적)</th><td>1.0375 m²</td><td>1.03749 m² (2∫c dy)</td><td><strong>0.00 %</strong></td><td>면적 역산으로 맞춘 값</td></tr>
+              <tr><th>b = √(AR·S_ref)</th><td>1.3084 m</td><td>1.308381 m</td><td>0.00 %</td><td>정의</td></tr>
+              <tr><th>AR</th><td>1.65</td><td>1.65</td><td>0.00 %</td><td>정의</td></tr>
+              <tr><th>S_wet</th><td>6.7437 m²</td><td>4.9713 + 1.0247 + 0.7448 = <strong>6.7408 m²</strong></td><td><strong>−0.04 %</strong></td><td>독립 적분</td></tr>
+              <tr><th>MAC · x_¼MAC</th><td>—</td><td>1.1523 m · 2.8551 m (64.0 % L)</td><td>—</td><td>총면적 가중</td></tr>
+              <tr><th>A_lip (립 면)</th><td>—</td><td>0.330 × 0.210 = 0.0693 m²</td><td>—</td><td>정의</td></tr>
+              <tr><th>σ·A_lip (M 6) ↔ η·A_cap</th><td>0.1365 m²</td><td>1.997 × 0.0693 = 0.1384 m²</td><td><strong>+1.4 %</strong></td><td>유량 정합</td></tr>
+              <tr><th>A_exit ↔ 8장 A_base×s²</th><td>0.0622 m²</td><td>0.0674 m² (290 × 272)</td><td>+8.3 %</td><td>8장 값은 1차 추정</td></tr>
+              <tr><th>동체 체적</th><td>—</td><td>0.4649 m³ (∫A dx)</td><td>—</td><td>탱크 0.29 m³ 수용 ✓</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 7-1. S_wet 오차 −0.04 %는 핀 면적을 목표에 맞춰 고른 결과를 포함한다(민감도: 핀 스팬 1 cm → 0.58 %p). 동체 4.9713 m²와 날개 1.0247 m²는 핀과 무관한 독립 적분이다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-2. OML 메시 구성 — 부품 5개, 모두 닫힌 다면체(watertight)</caption>
+            <thead><tr><th>부품 (OBJ 그룹)</th><th>정점</th><th>삼각면</th><th>비다양체 모서리</th><th>닫힌 부피 [m³]</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th><code>body</code> 동체</th><td>1,334</td><td>2,664</td><td>0</td><td>0.4627</td><td>37 스테이션 링 × 36점 + 기수 팬 + 꼬리 캡</td></tr>
+              <tr><th><code>wing_r</code> 주익(오른)</th><td>57</td><td>110</td><td>0</td><td>0.0086</td><td>14 스트립 · 다이아몬드 4 % · 루트 캡 · 끝 팬</td></tr>
+              <tr><th><code>wing_l</code> 주익(왼)</th><td>57</td><td>110</td><td>0</td><td>0.0086</td><td>거울 복사(권선 반전)</td></tr>
+              <tr><th><code>fin_r</code> 캔트핀(오른)</th><td>36</td><td>68</td><td>0</td><td>0.0007</td><td>8 스트립 · 루트/말단 캡 · 30° 기울임</td></tr>
+              <tr><th><code>fin_l</code> 캔트핀(왼)</th><td>36</td><td>68</td><td>0</td><td>0.0007</td><td>거울 복사</td></tr>
+              <tr><th>합계</th><td><strong>1,520</strong></td><td><strong>3,020</strong></td><td><strong>0</strong></td><td>0.4813</td><td>파일 <strong>84 KB</strong> · 5자리(m)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 7-2. “비다양체 모서리 0”은 (1) 모든 모서리가 정확히 두 면에 공유되고 (2) 권선 방향이 일관되어 부호 있는 부피가 양(+)이 되는지 둘 다 검사한 값이다. 부피 합 0.4813 m³은 날개·핀 뿌리가 동체와 겹치는 몫(+0.016 m³)을 포함한다.</figcaption>
+        </figure>
+
+        <p><strong>파일 읽는 법.</strong> OBJ는 텍스트다 — 꼭짓점 <code>v x y z</code>(단위 m, 5자리)와 삼각면 <code>f i j k</code>(1부터 시작하는 번호), 부품별로 <code>o body</code> · <code>o wing_r</code> … 그룹이 나뉜다. 좌표는 <strong>x = 0 기수 끝 · +x 뒤쪽 · +y 오른쪽 · +z 위</strong>다. 메모장에서 열어도 되고, Blender · MeshLab · OpenVSP에 그대로 가져올 수 있다. STL이 필요하면 같은 스크립트의 메시에서 <code>facet normal</code>만 만들어 쓰면 된다(삼각면이 이미 전부 있으므로 변환은 기계적이다).</p>
+
+        <h2 id="sec8">8. 챌린지 1 vs 챌린지 2 — 같은 축척으로 보면</h2>
+        <p>두 기체를 같은 축척(118 px/m)으로 나란히 놓으면 <strong>챌린지 1이 챌린지 2의 54 % 크기</strong>(1/1.8597)라는 것이 한눈에 보인다. 같은 그림의 오른쪽(그림 13-3 ②③)에는 “같은 면적 0.30 m²에서 AR 4.8의 초안(슬림한 델타)과 AR 1.65 정합(뭉툭한 이중 델타)”을 나란히 두었다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch13-fig3-ch1-vs-ch2-scale.png" width="1800" height="1000" loading="lazy" decoding="async" alt="챌린지 1과 챌린지 2의 동일 축척 실루엣 비교. 위 패널에 챌린지 2(전장 4,463 mm·날개폭 1,308 mm)와 챌린지 1(2,400 mm·704 mm)이 같은 축척으로 있고, 왼쪽 아래에 3장 초안 b 1,200(AR 4.8)과 13장 정합 b 704(AR 1.65)의 날개 평면형 비교, 오른쪽에 AR만 바꿨을 때의 K·유도항력·몫 표, 아래에 두 기체 수치 비교표.">
+          <figcaption>그림 13-3. <strong>챌린지 1 vs 챌린지 2 — 같은 축척 실루엣과 AR 1.65 정합</strong>. ① 같은 축척(118 px/m)에서 챌린지 2(L 4,463 · b 1,308)와 챌린지 1(L 2,400 · b 704). ② 3장 초안 b 1,200 (AR 4.8, 슬림 델타) vs 13장 정합 b 704 (AR 1.65, 이중 델타 72°/60°) — 면적 0.30 m² 고정. ③ AR만 바꾸면: K 0.0850 → 0.2473 (×2.91), MAC 0.333 → 0.620 m, C_L 0.2의 C_Di 0.0034 → 0.0099(C_D0 0.0267 대비 12.7 → 37.1 %). ④ 아래: 두 기체 수치 비교표. 도해: <code>fig3_scale.py</code>.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-1. 챌린지 1 (35 kg) vs 챌린지 2 (503.8 kg) — 같은 형상의 스케일 사본</caption>
+            <thead><tr><th>항목</th><th>챌린지 1</th><th>챌린지 2</th><th>비</th></tr></thead>
+            <tbody>
+              <tr><th>전장 L_ref</th><td>2.400 m</td><td>4.463 m</td><td>×1.8597</td></tr>
+              <tr><th>날개폭 b</th><td>0.7036 m</td><td>1.3084 m</td><td>×1.8597</td></tr>
+              <tr><th>S_ref</th><td>0.30 m²</td><td>1.0375 m²</td><td>×3.458</td></tr>
+              <tr><th>S_wet (적분)</th><td>1.9491 m²</td><td>6.7408 m²</td><td>×3.458</td></tr>
+              <tr><th>AR</th><td>1.65</td><td>1.65</td><td>—</td></tr>
+              <tr><th>MAC · x_¼MAC</th><td>0.6196 m · 1.5353 m (64.0 % L)</td><td>1.1523 m · 2.8551 m (64.0 % L)</td><td>×1.8597</td></tr>
+              <tr><th>둔두 반경 R_n</th><td>13.4 mm</td><td>25 mm</td><td>≈ ×1.86</td></tr>
+              <tr><th>동체 최대 폭 × 높이</th><td>194 × 289 mm</td><td>360 × 538 mm</td><td>×1.8597</td></tr>
+              <tr><th>립 면 A_lip</th><td>0.0200 m²</td><td>0.0693 m²</td><td>×3.458</td></tr>
+              <tr><th>출구 단면 A_exit</th><td>0.0195 m²</td><td>0.0674 m²</td><td>×3.458</td></tr>
+              <tr><th>동체 체적</th><td>0.1344 m³</td><td>0.4649 m³</td><td>×3.458</td></tr>
+              <tr><th>질량 · 날개 하중</th><td>35 kg · 116.7 kg/m²</td><td>503.8 kg · 485.6 kg/m²</td><td>×14.4 · ×4.16</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 8-1. 질량만 2승 스케일을 벗어난다(×14.4 vs 면적 ×3.46) — 챌린지 2는 실은 양력면보다 구조 · 연료 · 엔진의 몫이 큰 “연료 탱크가 날아가는” 기체다. A_cap 0.1437 m²(챌린지 2)만 챌린지 1에 대응 값이 없다(3장 0.5 kg/s → 34.8 cm²는 별개).</figcaption>
+        </figure>
+
+        <h2 id="sec9">9. 기체 좌표계 · 공력 기준점 — x_MRC · x_CG · x_CP</h2>
+        <p>형상 정의서에는 좌표 약속이 들어간다. 13장 v0.2는 이렇게 정한다 — <strong>x = 0 기수 끝</strong>, +x 뒤쪽, +y 오른쪽, +z 위, <strong>z = 0은 기수축</strong>(그림 13-1의 측면도 기준선). 길이는 m(도면은 mm), 각도는 자유류(+x)에서 잰다.</p>
+        <p>공력 기준점은 <strong>MRC</strong>(Moment Reference Center, 피칭 모멘트 기준점)다. 8장 aero_db_v0.1은 x_MRC 1.236 m(3장 이륙 무게중심 1.2357 m, 51.5 % L)를 기준으로 C_m = −SM·C_L을 만들었다. 13장은 같은 비율을 그대로 스케일한다: <strong>x_MRC = 0.5150 × 4.463 = 2.299 m</strong>.</p>
+
+        <section class="formula-card" id="eq-13-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 13-5</span><h3 class="formula-card__title">피칭 모멘트 기준점과 정적 안정 여유 — C_m = −SM·C_L</h3></div>
+          <p class="formula-card__where">C_m(M, α) = −SM(M) · C_L · SM = (x_CP − x_MRC)/L · x_CP = x_MRC + SM·L</p>
+          <p class="formula-card__why">양력이 압력중심(CP) 한 점에 작용한다고 보면, 기준점 MRC 둘레의 피칭 모멘트는 <strong>양력 × (CP − MRC)</strong>이다. MRC가 CP보다 앞(x_CP &gt; x_MRC)이면 양력이 기수를 내리는 모멘트를 내고, 그 비율이 <strong>정적 안정 여유 SM</strong>(Static Margin)이다. 8장은 SM을 아음속 5.42 % L → 초음속 12.92 % L로 두었고, 13장은 같은 SM으로 x_CP를 바로 읽는다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">x_MRC</span><span class="eq-body">0.5150 × 4.463 = <strong>2.299 m</strong> (51.5 % L) — 3장 1.236 m의 비율 그대로</span></div>
+            <div class="eq-line"><span class="eq-label">아음속 (M ≤ 0.8)</span><span class="eq-body">SM 0.0542 → x_CP = 2.299 + 0.0542×4.463 = <strong>2.541 m</strong> (56.9 % L)</span></div>
+            <div class="eq-line"><span class="eq-label">천음속 (M 1.5)</span><span class="eq-body">SM 0.092 → x_CP = 2.299 + 0.4106 = <strong>2.710 m</strong> (60.7 % L)</span></div>
+            <div class="eq-line"><span class="eq-label">초음속 (M ≥ 2.0)</span><span class="eq-body">SM 0.1292 → x_CP = 2.299 + 0.5766 = <strong>2.876 m</strong> (64.4 % L)</span></div>
+            <div class="eq-line"><span class="eq-label">확인 (DB 값)</span><span class="eq-body">|C_m|/C_L · α 2°: M 0.3 → 0.00489/0.0902 = <strong>0.0542</strong> · M 1.2 → 0.0758 · M 2.0 → 0.1292</span></div>
+            <div class="eq-line"><span class="eq-label">날개와 견주면</span><span class="eq-body">x_¼MAC 2.855 m (64.0 %) — 초음속 CP 2.876와 2 cm 차. 아음속 CP 2.541은 0.31 m 앞(동체 양력 몫)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">x_MRC</td><td><span class="sym-term">피칭 모멘트 기준점</span> <span class="sym-origin">(moment reference center)</span><br><span class="sym-desc">C_m을 재는 기준 x. 이륙 무게중심 자리 — 2.299 m</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">x_CG · x_CP</td><td><span class="sym-term">무게중심 · 압력중심</span> <span class="sym-origin">(center of gravity, center of pressure)</span><br><span class="sym-desc">질량의 중심 2.307 m(배치 초안) · 양력의 중심 2.541 → 2.876 m</span></td><td class="sym-unit-cell">m</td></tr>
+            <tr><td class="sym-cell">SM</td><td><span class="sym-term">정적 안정 여유</span> <span class="sym-origin">(static margin)</span><br><span class="sym-desc">(x_CP − x_MRC)/L — L의 비. 0.0542 → 0.1292</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">C_m · C_L</td><td><span class="sym-term">피칭 모멘트 계수 · 양력 계수</span> <span class="sym-origin">(pitching moment coefficient, lift coefficient)</span><br><span class="sym-desc">8장 aero_db의 C_m은 x_MRC 기준 · C_L은 α의 선형(α −2~12°)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-1. 기체 좌표계의 기준점 — 챌린지 2 (m · % L)와 챌린지 1</caption>
+            <thead><tr><th>기준점</th><th>챌린지 2 x [m]</th><th>% L</th><th>챌린지 1 x [m]</th><th>챌린지 1 % L</th></tr></thead>
+            <tbody>
+              <tr><th>기수 끝 (x = 0)</th><td>0.000</td><td>0.0</td><td>0.000</td><td>0.0</td></tr>
+              <tr><th>전압축 램프 시작</th><td>0.850</td><td>19.0</td><td>0.457</td><td>19.0</td></tr>
+              <tr><th>립 평면 (흡입구)</th><td>1.790</td><td>40.1</td><td>0.963</td><td>40.1</td></tr>
+              <tr><th>주익 앞전 꼭짓점</th><td>1.955</td><td>43.8</td><td>1.051</td><td>43.8</td></tr>
+              <tr><th><strong>x_MRC · x_CG (이륙)</strong></th><td><strong>2.299</strong></td><td><strong>51.5</strong></td><td>1.236</td><td>51.5</td></tr>
+              <tr><th>x_CG (질량 배치 초안)</th><td>2.307</td><td>51.7</td><td>—</td><td>—</td></tr>
+              <tr><th>x_CP — 아음속 (M ≤ 0.8)</th><td>2.541</td><td>56.9</td><td>1.382</td><td>57.6</td></tr>
+              <tr><th>x_LE_MAC</th><td>2.567</td><td>57.5</td><td>1.380</td><td>57.5</td></tr>
+              <tr><th>x_CP — 천음속 (M 1.5)</th><td>2.710</td><td>60.7</td><td>1.441</td><td>60.7</td></tr>
+              <tr><th><strong>x_¼MAC (날개)</strong></th><td><strong>2.855</strong></td><td><strong>64.0</strong></td><td><strong>1.535</strong></td><td><strong>64.0</strong></td></tr>
+              <tr><th>x_CP — 초음속 (M ≥ 2.0)</th><td>2.876</td><td>64.4</td><td>1.546</td><td>64.4</td></tr>
+              <tr><th>SERN 램프 시작 (목)</th><td>3.550</td><td>79.5</td><td>1.909</td><td>79.5</td></tr>
+              <tr><th>날개 후연 x_TE</th><td>3.719</td><td>83.3</td><td>2.000</td><td>83.3</td></tr>
+              <tr><th>꼬리 끝 (SERN 출구)</th><td>4.463</td><td>100.0</td><td>2.400</td><td>100.0</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 9-1. 챌린지 1의 x_CP(1.382 → 1.546)는 3장이 적은 1.38 → 1.56과 같다 — 두 기체의 추진·공력 기준점이 <strong>모든 비율에서 같게</strong> 스케일된다. 13장은 <strong>x_MRC(이륙 CG)</strong>를 기준점으로 쓴다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-2. 질량 스테이션 초안 — 닫힌 해 A 503.8 kg (12장 장부)의 x_CG</caption>
+            <thead><tr><th>항목</th><th>질량 [kg]</th><th>중심 x [m]</th><th>모멘트 [kg·m]</th></tr></thead>
+            <tbody>
+              <tr><th>구조·TPS — 동체 스킨 (4.971 m² × 9.0)</th><td>44.74</td><td>2.541</td><td>113.7</td></tr>
+              <tr><th>구조·TPS — 날개·핀 스킨 (1.770 m² × 9.0)</th><td>15.93</td><td>3.350</td><td>53.4</td></tr>
+              <tr><th>AB 터보젯 엔진 (F_class 2.5 kN)</th><td>38.46</td><td>1.570</td><td>60.4</td></tr>
+              <tr><th>DMRJ 덕트 (아아솔레이터 · 연소실 · 가변 램프)</th><td>35.93</td><td>2.600</td><td>93.4</td></tr>
+              <tr><th>상단 로켓 CH₄/LOX 4,800 N (짐벌 팔 0.30 m)</th><td>15.60</td><td>2.300</td><td>35.9</td></tr>
+              <tr><th>공용 SERN · 스플리터</th><td>17.00</td><td>3.850</td><td>65.5</td></tr>
+              <tr><th>계통 (RCS · 배터리 · FTS · 스키드)</th><td>24.00</td><td>2.300</td><td>55.2</td></tr>
+              <tr><th>JP-7</th><td>87.47</td><td>2.550</td><td>223.0</td></tr>
+              <tr><th>LOX</th><td>135.10</td><td>2.060</td><td>278.3</td></tr>
+              <tr><th>CH₄</th><td>37.70</td><td>1.800</td><td>67.9</td></tr>
+              <tr><th>예비 (2 % M0)</th><td>9.60</td><td>2.300</td><td>22.1</td></tr>
+              <tr><th>탱크 구조 (JP-7 5.25 + RP 14.9)</th><td>20.15</td><td>2.120</td><td>42.7</td></tr>
+              <tr><th>성장 여유 (CG 자리)</th><td>21.18</td><td>2.300</td><td>48.7</td></tr>
+              <tr><th>합계 · x_CG</th><td><strong>502.9</strong> (+0.9 여유 = 503.8)</td><td><strong>2.307</strong></td><td>1,160.2</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 9-2. 배치 초안의 x_CG 2.307 m는 x_MRC 2.299 m보다 <strong>8.5 mm 뒤</strong>(0.19 % L)다 — LOX 탱크를 5 cm 앞으로 옮기면 −13 mm(2.294 m)로 MRC 앞 5 mm에 온다. 질량은 12장 장부(503.8 kg) 기준, 스테이션은 이 장의 배치 초안이다.</figcaption>
+        </figure>
+
+        <p>이제 좌표계 안에서 앞선 장들의 숫자가 어디에 앉는지 보인다. <strong>12장의 TVC 짐벌 팔 0.30 m</strong>는 로켓(x 2.30)이 CG(x 2.30) 바로 위에 있다는 뜻이고, <strong>10장의 흡입구 A_cap</strong>은 x 1.79~1.90(덕트 입구)에, <strong>연소실 · SERN</strong>은 x 2.6~3.55에 앉는다. 그리고 <strong>초음속 CP 2.876 m가 날개 ¼MAC 2.855 m와 2 cm 차</strong>라는 것은 “초음속에서는 날개의 앞전이 만드는 압력중심이 지배한다”는 3장의 그림과 맞아떨어진다.</p>
+
+        <h2 id="sec10">10. 다음 단계 — OpenVSP · CFD 격자 · aero_db v0.3</h2>
+        <p>13장의 OML은 <strong>1차 공력 DB(aero_db_v0.1·v0.2)를 검증할 격자의 씨앗</strong>이다. 다음 다섯 단계의 순서와 관문(통과 기준)을 미리 적어 둔다 — 각 단계는 앞 단계의 산출물을 그대로 입력으로 받는다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-1. 형상 → 공력 검증 로드맵 — 도구 · 할 일 · 관문</caption>
+            <thead><tr><th>단계</th><th>도구</th><th>할 일</th><th>검산 기준 (aero_db · 13장)</th><th>관문</th></tr></thead>
+            <tbody>
+              <tr><th>1. 형상 재적재</th><td>OpenVSP</td><td><code>trbcc_ch2_oml_v02.obj</code> 가져오기(단위 m) · 대칭면 y = 0 · 5부품 병합 · CompGeom</td><td>S_ref 1.0375 · S_wet 6.741 · V 0.4649</td><td>3개 다 ±1 %</td></tr>
+              <tr><th>2. 패널 공력</th><td>VSPAERO (VLM · 패널)</td><td>M 0.3 ~ 5.0 · α −2 ~ 12° · C_Lα · C_m(x_MRC) · C_Di</td><td>C_Lα 2.6/√(1+0.15M²) · SM 5.42 → 12.92 % L · K 0.247</td><td>C_m 기울기 ±15 %</td></tr>
+              <tr><th>3. 오일러 고마하</th><td>SU2 · OpenFOAM (rhoCentralFoam)</td><td>M 4 · 6 · 10, α 2° · 반쪽 모델 · 1,000만~3,000만 셀</td><td>θ–β–M: M 4 β 20.47° / M 6 β 15.73° · C_D0 0.027 ~ 0.043</td><td>C_D ±10 % · 램프 p₂/p₁ ±5 %</td></tr>
+              <tr><th>4. RANS 저마하</th><td>OpenFOAM (simpleFoam · k-ω SST)</td><td>M 0.3 ~ 2.5 · α 2 ~ 8° · y+ ≈ 1 · 프리즘 30층</td><td>C_D0 0.0267 (M 0.5) · K 0.247 · C_Lα 2.6</td><td>C_D ±10 % · 양력기울기 ±10 %</td></tr>
+              <tr><th>5. 열 · 흡입구</th><td>SU2 (열화학 비평형) · 상관식</td><td>M 6 · 30 kPa 정체점 q_w(R_n 25 mm) · 포착 유량 ṁ</td><td>Sutton–Graves(10장) · σ 1.997 · A_cap 0.1437</td><td>q_w ±15 % · ṁ ±3 %</td></tr>
+              <tr><th>6. aero_db v0.3</th><td>—</td><td>1차 경험식을 CFD · VSPAERO 값으로 교체 · 트림 항력 추가</td><td>C_m = −SM·C_L → CP 표로</td><td>9~12장 재실행</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 10-1. 1단계(CompGeom)는 “파일이 제대로 열리는가”만 보는 관문이지만 가장 자주 실패한다 — 단위(m/mm) · 겹친 면 · 열린 모서리. 5부품 닫힌 메시(표 7-2)라 병합 전에 각 부품의 부피가 양수인지부터 확인한다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>체크리스트 — 격자를 만들기 전에 (13장 v0.2)</strong><br>
+          □ 좌표 · 단위: OBJ는 단위가 없다 — x 0 ~ 4.463 m, z −0.148 ~ +0.584 m로 확인. y 대칭면 → x가 첫 번째 숫자.<br>
+          □ 정체점 R 25 mm 곡률 보존(곡률 기반 세분) · 램프 모서리(x 0.85 · 1.75)와 립(x 1.79)은 날카로운 모서리로.<br>
+          □ 프리즘 층: 첫 층 y+ ≈ 1 (M 0.3~2.5) · 성장률 1.2 · 30층 — M 6 오일러는 층 불필요.<br>
+          □ 격자 수렴: 3단 계열로 GCI 2 % 이내 (힘 계수) · 잔차 1e-5 아래 · 마지막 200회 변동 &lt; 0.5 %.<br>
+          □ 받음각 약속: +z 위 · α 양(+) = 기수 들림 — aero_db의 α 2°와 같은 부호인지 먼저 확인.<br>
+          □ 검증: 같은 방법을 공개 형상(HL-20 등)에 한 번 돌려 경향을 확인한 뒤 TRBCC에 적용.
+        </div>
+
+        <h2 id="sec11">11. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. AR 1.65로 두 기체의 날개폭과 MAC을 구하고, 스케일을 확인하라</strong><br>
+          8장 aero_db: AR 1.65 · 챌린지 1 S_ref 0.30 m² · 챌린지 2 L 4.463 m(= 2.4 × 1.8597) · 챌린지 1 MAC 0.6196 m.
+        </div>
+        <p><strong>풀이.</strong> (1) 챌린지 1: b = √(1.65 × 0.30) = √0.495 = <strong>0.7036 m</strong> (3장 초안 1.200 m → AR 4.8 대신). (2) 챌린지 2: S_ref = 0.30 × (4.463/2.40)² = 0.30 × 3.4583 = <strong>1.0375 m²</strong> → b = √(1.65 × 1.0375) = √1.7119 = <strong>1.3084 m</strong>. (3) MAC: 0.6196 × 1.8597 = <strong>1.1523 m</strong> (MAC은 면적이 아니라 길이이므로 1승 스케일).</p>
+        <div class="callout">
+          <strong>예제 2. 램프 θ 8° · L_r 0.90 m · h_lip 0.210 m · 폭 0.330 m — 체결 마하 수와 M 6 유량 정합</strong><br>
+          γ 1.4 · η_cap 0.95 · A_cap 0.1437 m² · A_lip = 0.330 × 0.210.
+        </div>
+        <p><strong>풀이.</strong> (1) A_lip = 0.330 × 0.210 = <strong>0.0693 m²</strong>. (2) 체결: tanβ = tan8° + 0.210/0.90 = 0.1405 + 0.2333 = 0.3739 → β = <strong>20.50°</strong> → θ–β–M 식에서 <strong>M 3.99</strong>(≈ 4.0). (3) M 6 · θ 8°: β 15.73° · p₂/p₁ 2.92 · ρ₂/ρ₁ 2.08 · T₂/T₁ 1.41 · M₂ 4.92 → V₂/V₁ = (4.92/6)·√1.41 = 0.97 → σ = ρ₂/ρ₁ · V₂/V₁ · cos8° = 2.08 × 0.97 × 0.990 = <strong>1.997</strong>. (4) σ·A_lip = 1.997 × 0.0693 = <strong>0.1384 m²</strong> vs η_cap·A_cap = 0.95 × 0.1437 = <strong>0.1365 m²</strong> → 차 <strong>+1.4 %</strong> — 두 표기가 같은 유량을 말한다.</p>
+
+        <h2 id="sec12">12. 다운로드 — OML 생성 스크립트 · 스테이션 CSV · OBJ 메시</h2>
+        <p>이 장의 그림과 숫자를 그대로 다시 만드는 세 파일이다. 스크립트는 표준 라이브러리만 쓴다(numpy 없음).</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">OML 생성 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">trbcc_ch2_oml_v02.py — 이중 델타 역산 · 동체 로프트 · S_wet 적분 · OBJ/CSV 쓰기</span>
+            <span class="dl-card__d">AR 1.65 → b 1.3084 · y_j 이분법 0.4692 · 초타원 n 2.6 스테이션 29개 · √P(x) 적분 S_wet 6.7408 (−0.04 %) · θ–β–M 경사 충격파 · 5부품 닫힌 메시(watertight 검사 포함) · OBJ 5자리(m).</span>
+            <span class="dl-card__meta">trbcc_ch2_oml_v02.py · 28,414 B · 651줄<br>sha256 5f3ce67a…5d69661d</span>
+            <a class="dl-btn" href="assets/downloads/trbcc_ch2_oml_v02.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스테이션 표 · CSV · 55줄</span>
+            <span class="dl-card__t">trbcc_ch2_oml_stations.csv — x · 반폭 · 상/하 높이 · 단면적 · 둘레 · 누적 젖은 면적</span>
+            <span class="dl-card__d">29 스테이션 행 + SUMMARY 21줄(S_ref · MAC · x_¼MAC · S_wet 항목별 · 체적 · A_exit · A_lip · A_cap · y_j · x_apex). 표 4-2의 원본.</span>
+            <span class="dl-card__meta">trbcc_ch2_oml_stations.csv · 3,612 B · 55줄<br>sha256 55ab72cf…1ec081c5</span>
+            <a class="dl-btn" href="assets/downloads/trbcc_ch2_oml_stations.csv" download>스테이션 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">3D 외형(OML) 메시 · OBJ · 84 KB</span>
+            <span class="dl-card__t">trbcc_ch2_oml_v02.obj — 5부품(동체 · 주익 좌/우 · 캔트핀 좌/우)</span>
+            <span class="dl-card__d">정점 1,520 · 삼각면 3,020 · 비다양체 모서리 0 · 단위 m · x=0 기수 끝 · +y 오른쪽 · +z 위. Blender · MeshLab · OpenVSP 가져오기용.</span>
+            <span class="dl-card__meta">trbcc_ch2_oml_v02.obj · 85,909 B · 4,549줄<br>sha256 0841d56d…181b2207</span>
+            <a class="dl-btn" href="assets/downloads/trbcc_ch2_oml_v02.obj" download>OBJ 메시 내려받기</a>
+          </div>
+        </div>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch13-photo1-dreamchaser-sunrise.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="일출 무렵 활주로에 선 드림 체이서(Dream Chaser) 리프팅 바디의 실루엣. 뭉툭한 기수와 융합 동체, 위로 기운 꼬리 날개가 역광으로 보인다.">
+          <figcaption>그림 13-4. <strong>드림 체이서(Dream Chaser) 리프팅 바디 — 일출 무렵 NASA 암스트롱 비행연구센터(2017)</strong>. 뭉툭한 둔두 기수 · 동체와 날개가 한 몸으로 이어진 융합 동체 · 위로 꺾인 꼬리 날개는 13장 TRBCC v0.2(둔두 R 25 mm · 초타원 동체 + 이중 델타 · 캔트핀 30°)와 같은 “리프팅 바디” 계열의 외형이다. 사진: NASA Armstrong Flight Research Center / NASA/Ken Ulbrich, <a href="https://commons.wikimedia.org/wiki/File:Dream_Chaser_at_Sunrise_-_RELEASED_(AFRC2017-0271-13).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</figcaption>
+        </figure>
+
+        <p><strong>이 장의 답을 한 줄로 줄이면 이렇다.</strong> <strong>“8장 공력 DB의 AR 1.65를 정본으로 삼으면 3장의 날개폭 1.200 m는 0.7036 m(챌린지 1) · 1.3084 m(챌린지 2)가 되고, 이중 델타 72°/60°의 스트레이크 이음 y_j 0.4692 m로 면적 1.0375 m²가 정확히 닫힌다. 같은 형상의 3면도(그림 13-1)와 3D OML(OBJ 84 KB · 1,520 정점 · 3,020 면 · 닫힌 다섯 부품)을 만들면 S_ref 0.00 % · S_wet 6.7408 m²(−0.04 %) · 체적 0.4649 m³로 검산되고, 흡입구는 A_lip 0.0693 m²(M 6 σ 1.997 → 0.1384) ↔ η·A_cap 0.1365(+1.4 %)로 닫힌다. 좌표는 x = 0 기수 끝 · x_MRC 2.299 m(0.515 L) · x_CP 2.541 → 2.876 m(SM 5.42 → 12.92 % L)이고, 다음은 OpenVSP · CFD 격자다.”</strong></p>
+        <p>숫자로 다시 묶으면 — <strong>정합</strong>: b 0.7036 / 1.3084 m · AR 1.65 · MAC 0.6196 / 1.1523 m · x_LE_MAC 1.380 / 2.567 (57.5 %) · x_¼MAC 1.535 / 2.855 (64.0 %) · 스케일 ×1.8597 (면적 ×3.458) · <strong>이중 델타</strong>: 72°/60° · y_j 0.2523 / 0.4692 · 앞전 꼭짓점 1.051 / 1.955 · 후연 2.000 / 3.719 · <strong>동체</strong>: 초타원 n 2.6 · 최대 360 × 538 (x 2.400) · 출구 290 × 272 (0.0674 m²) · SERN 램프 6.0° (x 3.550) · <strong>흡입구</strong>: θ 8° · L_r 0.900 · 립 x 1.790 · h 0.210 · 폭 330 · A_lip 0.0693 m² · β(체결) 20.50° → M 3.99 · M 6: β 15.73° · p₂/p₁ 2.92 · σ 1.997 → 0.1384 m² · <strong>핀</strong>: 근현 0.70 · 말현 0.28 · 스팬 0.38 · 캔트 30° · 끝 z 0.584 · <strong>적분</strong>: 동체 4.9713 + 날개 1.0247 + 핀 0.7448 = 6.7408 m² (−0.04 %) · 체적 0.4649 m³ · <strong>메시</strong>: 1,520 정점 · 3,020 면 · 비다양체 0 · 84 KB · <strong>좌표</strong>: x_MRC 2.299 (51.5 %) · x_CG 2.307 · x_CP 2.541 / 2.710 / 2.876.<br>— <strong>챌린지 1</strong>: 2.400 m · b 0.704 · S_ref 0.30 · S_wet 1.9491 · R_n 13.4 · 체적 0.1344 m³ · 35 kg.<br>— <strong>정합 표기</strong>: 3장 표 2-1의 “날개폭 1.20 m (AR 4.8)” → “AR 1.65 · 0.704 m” (본문 메모 · 3장 표기 수정).</p>
+
+        <div class="callout">
+          <strong>챌린지 2 — 남은 결정과 다음 장</strong>
+          ① <strong>형상 동결</strong>: 이 v0.2는 초안이다 — 상단 로켓 자리(그림 12-1) · RCS 위치 · 스키드 · 낙하산 수납구는 아직 OML에 들어 있지 않다(다음 개정 v0.3).<br>
+          ② <strong>공력 검증</strong>: OpenVSP CompGeom → VSPAERO → SU2/OpenFOAM 순서(표 10-1).<br>
+          ③ <strong>질량 배치</strong>: 표 9-2의 x_CG 2.307 m를 x_MRC 2.299 m에 맞추려면 LOX 탱크를 5 cm 앞으로 — 배치 확정은 다음 장.<br>
+          ④ <strong>기하 정합</strong>: A_exit 0.0674 m² vs 8장 A_base 0.018 × s² = 0.0622 (+8.3 %) — 8장의 A_base를 꼬리 단면으로 갱신할지(A_base 0.0195 m², 챌린지 1 기준).
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch12.html">★ 챌린지 12장(초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도</a> · <a href="p21-ch11.html">★ 챌린지 11장(초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가?</a> · <a href="p21-ch10.html">★ 챌린지 10장(초안). [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 60 km · M 10을 닫는 설계점 사이징</a> · <a href="p21-ch08.html">★ 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재</a> · <a href="p21-ch03.html">★ 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a> · <a href="appendix2.html">부록 2. 항공기·추진기관 개발 응용 수식 편</a></p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p21-ch12.html">
+          <span class="k">이전 글</span>
+          <span class="t">★ 챌린지 12장(초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도</span>
+        </a>
+        <a class="next" href="index.html#outline">
+          <span class="k">마지막 글 · 전체 목차로</span>
+          <span class="t">★ 챌린지 13장(초안) — 전체 목차로</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-star">★ 특별 심화</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">★ 챌린지 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261225o"></script>
+</body>
+</html>
