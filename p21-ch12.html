@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>★ 실현형 챌린지 3장(구 12장, 초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도 — 바람과 불의 공학</title>
-<meta name="description" content="★ 실현형 챌린지 3장(구 12장, 초안 · 챌린지 2-3 완결) — 8~11장 C-SiC 2,000 K 표기를 0.7712 MW/m²(ε 0.85)로 통일. 6축 매트릭스 A 25 / B 18 → 닫힌 해 A(503.8 kg · Isp 330 s · TVC ±8° → M 10.008 · 64.13 km)를 우선 기준선으로 권고. 재진입 15.04~16.44 MW/m² → 둔두 25 mm + 열유속 상한 1.5 추종으로 1.434 MW/m² · 2,335 K · Q 534 MJ/m² · q_max 85.3 kPa · 드로그 500.4 s · 착지 1,877.2 km. 부위별 TPS 25.82 kg(+0.87 vs 10장 몫 24.95) · TVC ±8° 200 N·m · 3.65 kg(δ 평균 6.3° · 포화 73 s · slew 16°/s) · 성장 여유 21.18 → 잔여 16.66 kg · 72 h 턴어라운드 5단계 · 최종 오버-언더 배치도(그림 12-1) · 손계산 2문항 · ch2_tps_tvc_sizing.py·csv.">
+<meta name="description" content="★ 실현형 챌린지 3장(구 12장, 초안 · 챌린지 2-3 완결) — 8~11장 C-SiC 2,000 K 표기를 0.7712 MW/m²(ε 0.85)로 통일. 6축 매트릭스 A 25 / B 18 → 닫힌 해 A(503.8 kg · Isp 330 s · TVC ±8° → M 10.008 · 64.13 km)를 우선 기준선으로 권고. 재진입 15.04~16.21 MW/m² → 둔두 25 mm + 열유속 상한 1.5 추종으로 1.434 MW/m² · 2,335 K · Q 534 MJ/m² · q_max 85.3 kPa · 드로그 500.4 s · 착지 1,877.2 km. 부위별 TPS 25.82 kg(+0.87 vs 10장 몫 24.95) · TVC ±8° 200 N·m · 3.65 kg(δ 평균 6.3° · 포화 73 s · slew 16°/s) · 성장 여유 21.18 → 잔여 16.66 kg · 72 h 턴어라운드 5단계 · 최종 오버-언더 배치도(그림 12-1) · 손계산 2문항 · ch2_tps_tvc_sizing.py·csv.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
@@ -33,7 +33,7 @@
   "description": "11장이 남긴 열·자세·질량을 닫는다: C-SiC 2,000 K = 0.7712 MW/m² 통일 · A 25 / B 18 → A 기준선 권고 · 둔두 25 mm + 열유속 상한 1.5 → 1.434 MW/m² · 2,335 K · TPS 25.82 kg · TVC ±8° 200 N·m · 3.65 kg · 잔여 여유 16.66 kg · 72 h 턴어라운드 · 최종 배치도 · 초안.",
   "inLanguage": "ko",
   "datePublished": "2026-12-25",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-26",
   "url": "https://sangwookjin.github.io/p21-ch12.html",
   "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch12.html",
   "image": "https://sangwookjin.github.io/assets/img/p21-ch12-fig1-final-blueprint.png",
@@ -88,18 +88,24 @@
           <span>약 32분</span>
           <span>진상욱</span>
         </div>
-        <p class="article-lead"><strong>초안(Draft)이자 챌린지 2 3부작의 마지막 장이다.</strong> 11장은 3-DOF로 <strong>닫힌 해 A</strong>(503.8 kg · Isp 330 s · TVC ±8°) → <strong>M 10.008 · 64.13 km</strong>, <strong>닫힌 해 B</strong>(480.0 kg · RDE Isp 363 s · TVC ±8°) → <strong>M 10.112 · 64.93 km</strong>를 닫고, 재진입 <strong>q_w 15.04~16.44 MW/m²</strong>(M 8.5 · 23 km · 복사 평형 4,203~4,298 K) · <strong>q_max 284.9~295.7 kPa</strong>를 남겼다. 12장은 그 세 가지 — <strong>열 · 자세(TVC) · 질량</strong> — 를 닫는다(<code>ch2_tps_tvc_sizing.py</code>). 먼저 <strong>8~11장의 C-SiC 2,000 K 표기를 0.77 MW/m²로 통일</strong>한다(q = εσT⁴, ε 0.85 — “1.29 MW/m²”는 2,275 K 값이었다). 6축 매트릭스는 <strong>닫힌 해 A를 우선 기준선</strong>으로 권고한다(A 25점 · B 18점). 재진입은 <strong>둔두 R 25 mm</strong>(q_w ∝ 1/√R_n → ×0.283)에 <strong>고받음각(α ≤ 30°) 열유속 상한 추종</strong>을 얹어 <strong>정체점 1.43 MW/m² · 2,335 K · 열량 534 MJ/m²</strong>로 낮추고(피크 −91 % ↔ 열량 −56 % · 착지 1,877 km), 부위별 TPS <strong>25.82 kg</strong>(10장 몫 24.95 대비 +0.87 kg)을 쌓는다. <strong>TVC ±8°</strong>는 토크 200 N·m · <strong>3.65 kg</strong>(2.85~4.38) — 10장 성장 여유 <strong>21.18 kg</strong> 안에서 <strong>잔여 16.66 kg</strong>이고, 회수는 드로그 → 메인 낙하산 <strong>8.4 m/s</strong> → <strong>72 h 턴어라운드</strong> 5단계다.</p>
+        <p class="article-lead"><strong>초안(Draft)이자 챌린지 2 3부작의 마지막 장이다.</strong> 11장은 3-DOF로 <strong>닫힌 해 A</strong>(503.8 kg · JP-7/LOX Isp 330 s · TVC ±8°) → <strong>M 10.008 · 64.13 km</strong>, <strong>닫힌 해 B′(JP-7)</strong>(496.4 kg · JP-7/GOX RDE Isp 338 s + RP +11 % · TVC ±8°) → <strong>M 10.014 · 64.27 km</strong>로 닫고(480 kg 그대로의 B는 M 9.674 · 63.31 km 미달), 재진입 <strong>q_w 15.04~16.21 MW/m²</strong>(M 8.5 · 23 km · 복사 평형 4,203~4,282 K) · <strong>q_max 284.9~294.1 kPa</strong>를 남겼다. 12장은 그 세 가지 — <strong>열 · 자세(TVC) · 질량</strong> — 를 닫는다(<code>ch2_tps_tvc_sizing.py</code>). 먼저 <strong>8~11장의 C-SiC 2,000 K 표기를 0.77 MW/m²로 통일</strong>한다(q = εσT⁴, ε 0.85 — “1.29 MW/m²”는 2,275 K 값이었다). 6축 매트릭스는 <strong>닫힌 해 A를 우선 기준선</strong>으로 권고한다(A 25점 · B 18점). 재진입은 <strong>둔두 R 25 mm</strong>(q_w ∝ 1/√R_n → ×0.283)에 <strong>고받음각(α ≤ 30°) 열유속 상한 추종</strong>을 얹어 <strong>정체점 1.43 MW/m² · 2,335 K · 열량 534 MJ/m²</strong>로 낮추고(피크 −91 % ↔ 열량 −56 % · 착지 1,877 km), 부위별 TPS <strong>25.82 kg</strong>(10장 몫 24.95 대비 +0.87 kg)을 쌓는다. <strong>TVC ±8°</strong>는 토크 200 N·m · <strong>3.65 kg</strong>(2.85~4.38) — 10장 성장 여유 <strong>21.18 kg</strong> 안에서 <strong>잔여 16.66 kg</strong>이고, 회수는 드로그 → 메인 낙하산 <strong>8.4 m/s</strong> → <strong>72 h 턴어라운드</strong> 5단계다.</p>
       </header>
 
       <div class="prose">
+        <div class="callout" id="sec0-change">
+          <strong>변경 기록 · 2026-12-26 — 연료 기준 전환: CH₄/LOX 330 s · RDE Isp 363 s → JP-7/LOX 330 s · JP-7/GOX RDE 338 s</strong><br>
+          <strong>이유</strong> — 상단 로켓과 RDE 상단을 <strong>JP-7 케로신 계열</strong>로 다시 계산(2026-12-26 사용자 지시 · <a href="p21-backup-ch12-ch4-closed.html"><strong>[이전 검토 · CH₄/LOX 버전 보기]</strong></a> · <a href="p21-backup-ch12-ch4-closed.html"><strong>[이전 검토 · 메탄 버전 보기]</strong></a> · URL 유지).<br>
+          <strong>이전 값 → 새 값</strong> — <strong>닫힌 해 A</strong>(JP-7/LOX 330 s · RP 172.8 kg · M0 503.8 kg · M 10.008 · 64.13 km · 재진입 16.21 MW/m² · 1,248.4 km)는 <strong>수치 그대로</strong>. <strong>닫힌 해 B</strong>는 JP-7/GOX RDE Isp 338 s로 내려가 480 kg 그대로는 <strong>M 9.674 · 63.31 km로 미달</strong>하고, <strong>RP +11 %(165.4 kg · M0 496.4 kg · 닫힌 해 B′)</strong>에서 <strong>M 10.014 · 64.27 km</strong>로 닫힌다. B′의 재진입 피크는 <strong>16.21 MW/m² · 294.1 kPa</strong>(이전 16.44 · 295.7), 착지 <strong>1,030.8 s · 1,265.7 km</strong>(이전 1,054.8 s · 1,316.0 km), TVC 연소 114.2 s(평균 |δ| 6.30° · 포화 68 s), TPS 설계점(상한 1.5) <strong>1.44 MW/m² · 2,340 K · Q 533 MJ/m² · 착지 1,892.5 km</strong>. 질량 이점은 23.8 → <strong>7.4 kg</strong>으로 줄어 6축 점수는 A 25 / B′ 18 그대로 — <strong>A를 12장 유일한 설계 기준선</strong>으로 둔다.
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-26</strong> — (이력) 이전 12장 → 새 3장(구 12장) · URL(p21-ch12.html) 유지. 아래 표의 B 관련 값은 JP-7 기준(B′)으로 고쳤고, 재진입 전략표(표 5-1·6-1)는 A 기준 설계점이다. 이전 CH₄ 가정 값은 <a href="p21-backup-ch12-ch4-closed.html">이전 검토 · 백업</a>.</p>
 
         <h2 id="sec1">1. 질문 — “11장이 남긴 열 · 자세 · 질량을 닫는다”</h2>
-        <p>11장의 마지막은 세 개의 열린 결정을 남겼다. ① <strong>닫힌 해 A와 B 중 어느 쪽을 기준선으로 올릴 것인가</strong>, ② <strong>재진입 15.04~16.44 MW/m²를 무엇으로 버틸 것인가</strong>(8~10장의 “C-SiC 2,000 K = 1.29 MW/m²” 표기는 ε 0.85 식의 0.77 MW/m²와 달랐다), ③ <strong>TVC ±8° 액추에이터의 실제 질량</strong>은 성장 여유 21.2 kg 안에 드는가 — 그리고 회수 절차다.</p>
+        <p>11장의 마지막은 세 개의 열린 결정을 남겼다. ① <strong>닫힌 해 A와 B 중 어느 쪽을 기준선으로 올릴 것인가</strong>, ② <strong>재진입 15.04~16.21 MW/m²를 무엇으로 버틸 것인가</strong>(8~10장의 “C-SiC 2,000 K = 1.29 MW/m²” 표기는 ε 0.85 식의 0.77 MW/m²와 달랐다), ③ <strong>TVC ±8° 액추에이터의 실제 질량</strong>은 성장 여유 21.2 kg 안에 드는가 — 그리고 회수 절차다.</p>
         <p>이 장은 그 셋을 한 장부에 닫는다. 새 궤적 모델을 만들지 않는다 — <strong>11장 3-DOF의 재진입·낙하산 구간(stage 4~6)을 그대로</strong> 다시 돌려(같은 대기 USSA1976 · 같은 <code>aero_db_v0.2</code> · 같은 유도 상수, 스텝만 0.15 s) 감속 전략만 바꿔 본다. 검산부터 하면, <strong>닫힌 해 A의 재진입 시작점</strong>에서 다시 적분한 결과가 11장과 <strong>소수 셋째 자리까지 같다</strong> — q_w 16.206 MW/m² · q_max 293.9 kPa · 착지 1,248.5 km.</p>
         <p>답을 먼저 적으면 이렇다.</p>
         <ul>
           <li><strong>표기 통일</strong>: C-SiC 2,000 K → <strong>q = εσT⁴ = 0.7712 MW/m²</strong>(ε 0.85). “1.29 MW/m²”는 같은 식으로 <strong>2,274.5 K</strong>에 해당하는 값이었다 — 8~11장 본문과 차트를 0.77 하나로 맞췄다.</li>
-          <li><strong>A vs B</strong>: 6축(성능 · 질량 · TRL · 비용 · 열 · 계측) 점수 <strong>A 25/30 · B 18/30</strong>. <strong>권고 = 닫힌 해 A를 기준선</strong>(M 10.008 · 64.13 km · 1,021.7 s · 1,248.4 km). B는 RDE가 성숙하면 갈아 끼우는 업그레이드 트랙(480.0 kg · M 10.112 · 64.93 km · 23.8 kg 가벼움)이다. 최종 선택은 사용자 몫이다.</li>
+          <li><strong>A vs B′ (JP-7)</strong>: 6축(성능 · 질량 · TRL · 비용 · 열 · 계측) 점수 <strong>A 25/30 · B′ 19/30</strong>. <strong>권고 = 닫힌 해 A를 유일한 기준선</strong>(M 10.008 · 64.13 km · 1,021.7 s · 1,248.4 km · JP-7/LOX 330 s). B′(JP-7/GOX RDE 338 s + RP +11 % · 496.4 kg · M 10.014 · 64.27 km · 7.4 kg 가벼움)는 RDE가 성숙하면 갈아 끼우는 업그레이드 트랙이다. 480 kg 그대로의 B는 M 9.674 · 63.31 km로 미달한다.</li>
           <li><strong>재진입</strong>: γ −8° 기준 <strong>16.21 MW/m²</strong>(4,282 K) → 둔두 25 mm만으로 <strong>4.58</strong> → 둔두 25 mm + <strong>열유속 상한 추종(1.5 MW/m² · R_n 2 mm 눈금)</strong>으로 <strong>1.434 MW/m² · 2,335 K</strong>. 열량 Q 534 MJ/m² · q_max <strong>85.3 kPa</strong>(294 → 85) · 하중 n_L 2.90 g · n_D 4.02 g · 드로그 <strong>500.4 s</strong> · 착지 <strong>1,877.2 km</strong>.</li>
           <li><strong>TPS</strong>: 부위별 8줄 — <strong>C/C+UHTC 둔두 2.63 kg · C-SiC 선단 6.30 · C-SiC 바람면 앞 3.58 · 실리카 타일 6.79 · 절연 2.60 · 바닥 1.13 · 내부 0.90 · 실 1.91 = 25.82 kg</strong>. 10장 TPS 몫 24.95 kg(3.7 kg/m² × 6.744 m²) 대비 <strong>+0.87 kg</strong>.</li>
           <li><strong>TVC ±8°</strong>: 토크 T·sin8°·L = <strong>200.4 N·m</strong> · 전기식 액추에이터 2기 + 짐벌 + 드라이버 + 배터리 20 Wh = <strong>3.65 kg</strong>(2.85~4.38 kg). 11장 δ 이력은 <strong>평균 |δ| 6.3° · ±8° 포화 73 s / 116.8 s(62 %) · 최대 slew 16°/s</strong> — TVC가 이 설계의 관문 폭이다.</li>
@@ -176,28 +182,28 @@
         </figure>
 
         <h2 id="sec3">3. 닫힌 해 A vs B — 6축 의사결정</h2>
-        <p>11장은 두 닫힌 해를 나란히 놓았다. <strong>A</strong>는 10장 기준선(480 kg)에 <strong>TVC ±8° + RP 23.8 kg</strong>을 더한 것(M0 503.8 kg), <strong>B</strong>는 질량을 그대로 두고 상단 로켓을 <strong>RDE Isp 363 s</strong>로 바꾼 것(M0 480.0 kg)이다. 성능만 보면 B가 낫다 — M 10.112 · 64.93 km · 23.8 kg 가벼움. 그러나 TRL · 비용 · 열 · 계측 네 축이 B를 뒤로 당긴다.</p>
+        <p>11장은 두 닫힌 해를 나란히 놓았다. <strong>A</strong>는 10장 기준선(480 kg)에 <strong>TVC ±8° + RP 23.8 kg</strong>을 더한 것(M0 503.8 kg · JP-7/LOX 330 s), <strong>B′</strong>는 상단 로켓을 <strong>JP-7/GOX RDE Isp 338 s</strong>로 바꾸고 <strong>RP +11 %(165.4 kg)</strong>를 더한 것(M0 496.4 kg)이다. JP-7 전환 후 성능은 B′가 조금 낫다 — M 10.014 · 64.27 km · 7.4 kg 가벼움. 그러나 TRL · 비용 · 열 · 계측 네 축이 B′를 뒤로 당긴다.</p>
 
         <figure class="table-figure">
           <table class="data-table">
             <caption>표 3-1. 닫힌 해 A vs B — 6축 의사결정 (점수 1~5, 높을수록 좋음)</caption>
-            <thead><tr><th>축</th><th>A안 — 503.8 kg · CH₄/LOX Isp 330 s · TVC ±8°</th><th>B안 — 480.0 kg · RDE Isp 363 s · TVC ±8°</th><th>점수 A | B</th></tr></thead>
+            <thead><tr><th>축</th><th>A안 — 503.8 kg · JP-7/LOX Isp 330 s · TVC ±8°</th><th>B′안 — 496.4 kg · JP-7/GOX RDE Isp 338 s · RP +11 % · TVC ±8°</th><th>점수 A | B′</th></tr></thead>
             <tbody>
-              <tr><th>1. 성능</th><td>M <strong>10.008</strong> (t 547.8 s) · h <strong>64.13 km</strong> (548.8 s) · 차단 514.0 s · M 10 @ 63.96 km · 착지 1,021.7 s · 1,248.4 km</td><td>M <strong>10.112</strong> (580.8 s) · h <strong>64.93 km</strong> (581.5 s) · 차단 546.0 s · M 10 @ 62.49 km · 착지 1,054.8 s · 1,316.0 km</td><td>4 | 5</td></tr>
-              <tr><th>2. 질량</th><td>M0 503.8 kg (RP 172.8 kg · +23.8 kg) · 이륙 T/W 0.60 · RP 탱크 +16 %</td><td>M0 <strong>480.0 kg</strong> (RP 149.0 kg 그대로) — <strong>23.8 kg 가볍다</strong></td><td>3 | 5</td></tr>
-              <tr><th>3. TRL</th><td>압력식 CH₄/LOX 로켓 330 s + 전기식 짐벌 — 성숙(TRL 7~9)</td><td>RDE 상단 363 s — 6장은 440 N · 0.5~3 s · 열싱크 시험(TRL 3~4) · 110.8 s 연소는 3 s의 <strong>37배</strong></td><td>5 | 2</td></tr>
+              <tr><th>1. 성능</th><td>M <strong>10.008</strong> (t 547.8 s) · h <strong>64.13 km</strong> (548.8 s) · 차단 514.0 s · M 10 @ 63.96 km · 착지 1,021.7 s · 1,248.4 km</td><td>M <strong>10.014</strong> (557.0 s) · h <strong>64.27 km</strong> (558.0 s) · 차단 522.8 s · M 10 @ 63.97 km · 착지 1,030.8 s · 1,265.7 km</td><td>4 | 5</td></tr>
+              <tr><th>2. 질량</th><td>M0 503.8 kg (RP 172.8 kg · +23.8 kg) · 이륙 T/W 0.60 · RP 탱크 +16 %</td><td>M0 <strong>496.4 kg</strong> (RP 165.4 kg · +16.4 kg) — <strong>7.4 kg 가볍다</strong>(이전 23.8 kg)</td><td>3 | 4</td></tr>
+              <tr><th>3. TRL</th><td>압력식 JP-7/LOX 로켓 330 s + 전기식 짐벌 — 성숙(TRL 7~9)</td><td>JP-7/GOX RDE 상단 338 s — 6장은 440 N · 0.5~3 s · 히트싱크 시험(TRL 3~4) · 114.2 s 연소는 3 s의 <strong>38배</strong> · 코킹·예열 인젝터 신규</td><td>5 | 2</td></tr>
               <tr><th>4. 비용</th><td>기준선 + RP 탱크 16 % ↑ + TVC 짐벌·액추 3.65 kg</td><td>RDE 개발 + 100 kHz+ 계측 + 열관리 + TVC — 상단 전체가 신규 개발</td><td>4 | 2</td></tr>
-              <tr><th>5. 열</th><td>재진입 피크 16.21 MW/m² · RDE 열부하 없음 · TPS 25.8 kg</td><td>재진입 16.44 MW/m²(+1.5 %) + RDE 연소열 110.8 s (6장 OFHC 700 K 한계 · 3 s 시험)</td><td>4 | 2</td></tr>
-              <tr><th>6. 계측</th><td>1~10 kHz 압력 · 온도 · 추력 — 통상 계측으로 충분</td><td>폭연파 추적 <strong>100 kHz+</strong> (6장 1파 12.7 kHz) — 고속 압력 · 광학 계측 필수</td><td>5 | 2</td></tr>
-              <tr><th>합계</th><td><strong>25 / 30</strong></td><td><strong>18 / 30</strong></td><td><strong>25 | 18</strong></td></tr>
+              <tr><th>5. 열</th><td>재진입 피크 16.21 MW/m² · RDE 열부하 없음 · TPS 25.8 kg</td><td>재진입 16.21 MW/m²(같음) + RDE 연소열 114.2 s (JP-7/GOX는 6장에서 3 s 25 mm 688 K)</td><td>4 | 3</td></tr>
+              <tr><th>6. 계측</th><td>1~10 kHz 압력 · 온도 · 추력 — 통상 계측으로 충분</td><td>폭연파 추적 <strong>100 kHz+</strong> (6장 JP-7/GOX 1파 9.96 kHz) — 고속 압력 · 광학 계측 필수</td><td>5 | 2</td></tr>
+              <tr><th>합계</th><td><strong>25 / 30</strong></td><td><strong>19 / 30</strong></td><td><strong>25 | 19</strong></td></tr>
             </tbody>
           </table>
-          <figcaption>표 3-1. 점수는 이 장의 판단(초안)이다 — 숫자(성능·질량·열)는 11·12장 계산, TRL·비용·계측은 5·6·10·11장의 기록에 근거한다. 최종 선택은 사용자 몫이다.</figcaption>
+          <figcaption>표 3-1. JP-7 전환으로 B′는 질량 이점이 7.4 kg로 줄어(질량 5 → 4) 합계 19/30이다 — A 25/30 우위는 그대로다. 점수는 이 장의 판단(초안)이다 — 숫자(성능·질량·열)는 11·12장 계산, TRL·비용·계측은 5·6·10·11장의 기록에 근거한다. 최종 선택은 사용자 몫이다.</figcaption>
         </figure>
 
         <div class="callout">
           <strong>권고 — 닫힌 해 A를 12장 기준선으로 올린다</strong>
-          A는 10장 기준선(480 kg)에 <strong>TVC ±8° + RP 23.8 kg</strong>을 더한 것이라 <strong>새 엔진 개발이 없다</strong>. B는 RDE 상단(Isp 363 s)이 성숙하면 <strong>즉시 갈아 끼우는 업그레이드 트랙</strong>이다 — 480 kg 그대로 M 10.112 · 64.93 km, 23.8 kg 가볍고 여유가 더 두껍다. 단, RDE 110.8 s 연소 · 100 kHz+ 계측 · 열관리가 관문이다. 12장의 TPS · TVC · 질량 계산은 <strong>A를 기준</strong>으로 하고, B의 값은 필요한 곳(B · 둔두 25 mm · 상한 1.5 → 1.478 MW/m² · 2,353 K · 1,953.5 km)에만 병기한다.
+          A는 10장 기준선(480 kg)에 <strong>TVC ±8° + RP 23.8 kg</strong>을 더한 것이라 <strong>새 엔진 개발이 없다</strong>. B′(JP-7/GOX RDE Isp 338 s + RP +11 % · M0 496.4 kg)는 RDE가 성숙하면 <strong>즉시 갈아 끼우는 업그레이드 트랙</strong>이다 — M 10.014 · 64.27 km · 7.4 kg 가벼움. 단, RDE 114.2 s 연소 · 100 kHz+ 계측 · JP-7 예열·코킹 관리가 관문이다. 12장의 TPS · TVC · 질량 계산은 <strong>A를 기준</strong>으로 하고, B′의 값은 필요한 곳(B′ · 둔두 25 mm · γ −8° 4.59 MW/m² · 상한 1.5 → 1.44 MW/m² · 2,340 K · Q 533 MJ/m² · 1,892.5 km)에만 병기한다.
         </div>
 
         <figure class="diagram sheet">
@@ -215,13 +221,13 @@
             <tbody>
               <tr><th>11장 기준선 (480 kg · Isp 330 s)</th><td>15.04 MW/m² · M 8.52 · 23.37 km</td><td>4,203 K</td><td>284.9 kPa · M 5.44 · 14.17 km</td><td>588 MJ/m²</td><td>768.1 s</td><td>1,031.8 s · 1,224.9 km</td></tr>
               <tr><th>닫힌 해 A (503.8 kg · TVC)</th><td><strong>16.206 MW/m²</strong> · M 8.78 · 23.57 km (t 664.1)</td><td><strong>4,282 K</strong></td><td>293.9 kPa · M 5.60 · 14.32 km</td><td>1,213 MJ/m²</td><td>759.2 s</td><td>1,021.7 s · 1,248.4 km</td></tr>
-              <tr><th>닫힌 해 B (480 kg · RDE)</th><td>16.444 MW/m² · M 8.83 · 23.80 km</td><td>4,298 K</td><td>295.7 kPa · M 5.57 · 14.23 km</td><td>1,222 MJ/m²</td><td>792.8 s</td><td>1,054.8 s · 1,316.0 km</td></tr>
+              <tr><th>닫힌 해 B′ (496.4 kg · JP-7/GOX RDE 338 s + RP +11 %)</th><td><strong>16.211 MW/m²</strong> · M 8.78 · 23.57 km</td><td>4,282 K</td><td>294.1 kPa · M 5.60 · 14.32 km</td><td>1,213 MJ/m²</td><td>768.6 s</td><td>1,030.8 s · 1,265.7 km</td></tr>
             </tbody>
           </table>
           <figcaption>표 4-1. 재진입 열량 Q는 둔두 정체점(R_n 2 mm) 기준으로 170~180 s를 적분한 값이다. 12장은 닫힌 해 A의 재진입 시작점에서 다시 적분해 같은 피크(16.206 MW/m²) · 같은 착지(1,248.5 km)를 얻었다.</figcaption>
         </figure>
 
-        <p>이 숫자가 곧 문제다. <strong>C-SiC 2,000 K = 0.77 MW/m²</strong>의 <strong>21배</strong>, C/C의 승화 부근(3,800 K · 2.3 MW/m²)조차 넘는다. 게다가 <strong>재진입 시점에는 추진제가 없다</strong> — JP-7도 CH₄/LOX도 모두 상승에서 썼다(질량 243.4 kg = 건조 233.0 + 예비 9.6 + 여유 0.9). 10장이 상승 구간에서 기댔던 <strong>재생냉각(연료)</strong>은 재진입에서 쓸 수 없다. 그래서 답은 셋뿐이다 — <strong>둔두를 키우고(R_n), 고도에서 미리 감속하고, 부위별로 다른 TPS를 쓴다.</strong></p>
+        <p>이 숫자가 곧 문제다. <strong>C-SiC 2,000 K = 0.77 MW/m²</strong>의 <strong>21배</strong>, C/C의 승화 부근(3,800 K · 2.3 MW/m²)조차 넘는다. 게다가 <strong>재진입 시점에는 추진제가 없다</strong> — JP-7 상단 연료도, 산화제도 모두 상승에서 썼다(질량 243.4 kg = 건조 233.0 + 예비 9.6 + 여유 0.9). 10장이 상승 구간에서 기댔던 <strong>재생냉각(연료)</strong>은 재진입에서 쓸 수 없다. 그래서 답은 셋뿐이다 — <strong>둔두를 키우고(R_n), 고도에서 미리 감속하고, 부위별로 다른 TPS를 쓴다.</strong></p>
 
         <h2 id="sec5">5. 감속 설계 — 네 가지 손잡이를 3-DOF로 다시 돌린다</h2>
         <p>11장 재진입 시작 상태에서 손잡이를 하나씩 얹어 다시 적분했다. <strong>② 둔두 반경</strong>은 궤적을 바꾸지 않고 열유속만 √(1/R_n)로 낮춘다. <strong>③ 고받음각</strong>은 α &gt; 12°의 양력·항력을 수정 뉴턴으로 확장해(D ≤ 3 mg) 45 km 위에서 미리 속도를 깎는다. <strong>④ 에어브레이크</strong>는 h &gt; 42 km에서 q·CdA 항력을 더한다(CdA 0.50 m²). <strong>⑤ 열유속 상한 추종</strong>은 q_w가 상한을 넘으려 하면 γ_cmd를 올려(끌어올려) 고도에서 감속하는 폐루프다 — α ≤ 30° · n ≤ 3 g.</p>
@@ -395,9 +401,9 @@
               <tr><th>TPS</th><td>24.95 kg (몫 3.7 kg/m² × 6.744)</td><td><strong>25.82 kg (+0.87)</strong></td><td>표 7-1</td></tr>
               <tr><th>TVC ±8°</th><td>— (가정만)</td><td><strong>3.65 kg</strong> (2.85~4.38)</td><td>표 8-1</td></tr>
               <tr><th>성장 여유 사용</th><td>21.18 kg</td><td>3.65 + 0.87 = 4.52 kg</td><td><strong>잔여 16.66 kg</strong> (TVC 최대 15.93)</td></tr>
-              <tr><th>M0 (A · B)</th><td>503.8 · 480.0 kg</td><td>503.8 · 480.0 kg (그대로)</td><td>RP 172.77 · 148.97 · JP-7 87.47 · 예비 9.6</td></tr>
-              <tr><th>여유 밖 +3.6 kg이면?</th><td>—</td><td>A M <strong>9.882</strong> · 63.38 km / B M 9.994 · 64.18 km — 미달</td><td>11장 3-DOF 재적분</td></tr>
-              <tr><th>재닫힘 RP</th><td>—</td><td>A 180.3 kg (M0 515.0) / B 149.4 kg (M0 484.1)</td><td>여유 밖으로 더했을 때</td></tr>
+              <tr><th>M0 (A · B′)</th><td>503.8 · 496.4 kg</td><td>503.8 · 496.4 kg (B′ RP +11 %)</td><td>RP 172.77 · 165.39 · JP-7 87.47 · 예비 9.6</td></tr>
+              <tr><th>여유 밖 +3.6 kg이면?</th><td>—</td><td>A M <strong>9.882</strong> · 63.38 km (B 9.994 · 64.18 km — 이전 CH₄ 가정) — 미달</td><td>11장 3-DOF 재적분</td></tr>
+              <tr><th>재닫힘 RP</th><td>—</td><td>A 180.3 kg (M0 515.0) / B′(JP-7 338 s) 는 RP +11 %에서 이미 닫힘(496.4 kg)</td><td>여유 밖으로 더했을 때</td></tr>
             </tbody>
           </table>
           <figcaption>표 9-1. “여유 밖 +3.6 kg”은 dry 233.01 → 236.61 kg으로 두고 11장 <code>traj_3dof_ch2.py</code> 시나리오를 다시 돌린 결과다 — 닫힌 해 A(10.008)는 0.126 내려가 9.882로 미달한다. 3.6 kg을 여유 안에서 쓰는 것이 곧 “닫힘을 지키는 조건”이다.</figcaption>
@@ -459,12 +465,12 @@
         </div>
 
         <p><strong>이 장의 답을 한 줄로 줄이면 이렇다.</strong> <strong>“11장이 남긴 세 가지를 12장이 닫는다 — ① 8~11장 표기는 C-SiC 2,000 K = 0.7712 MW/m²(ε 0.85)로 통일하고, ② 닫힌 해 A(503.8 kg · Isp 330 s · TVC ±8° → M 10.008 · 64.13 km)를 6축 매트릭스 A 25 / B 18로 우선 기준선에 올리며, ③ 재진입 16.21 MW/m²는 둔두 25 mm + 열유속 상한 1.5 추종으로 1.434 MW/m² · 2,335 K · Q 534 MJ/m² · q_max 85.3 kPa로 낮춰 부위별 TPS 25.82 kg(+0.87)으로 받는다. TVC ±8°는 200 N·m · 3.65 kg — 성장 여유 21.18 kg 안에서 잔여 16.66 kg이고, 회수는 드로그 → 메인 8.4 m/s → 72 h 턴어라운드다.”</strong></p>
-        <p>숫자로 다시 묶으면 — <strong>C-SiC 0.7712 MW/m² · 1.29 → 2,274.5 K</strong> · <strong>A vs B</strong>: A M 10.008(547.8 s) · h 64.13(548.8 s) · 차단 514.0 s · RCS 73.2 s · 드로그 759.2 s · 메인 913.6 s · 착지 1,021.7 s · 1,248.4 km / B M 10.112 · 64.93 · 차단 546.0 s · 드로그 792.8 s · 착지 1,054.8 s · 1,316.0 km · 480.0 kg · 23.8 kg 가벼움 · 6축 A 25 · B 18 · <strong>감속 7전략</strong>: 16.21 / 4.58 / 3.24 / 3.71 / 3.46 / 1.82 / <strong>1.43</strong> MW/m² · T_rad 4,282 → 2,335 K · Q 1,213 → 534 MJ/m² · q_max 294 → 85 kPa · n_L 2.90 · n_D 4.02 · 드로그 500.4 s · 착지 1,877.2 km · <strong>TPS</strong> 2.63 + 6.30 + 3.58 + 6.79 + 2.60 + 1.13 + 0.90 + 1.91 = <strong>25.82 kg</strong> (+0.87) · PICA 대안 91 mm · 3.84 kg · <strong>TVC</strong> 200.4 N·m(설계 212.6) · 0.90 + 1.60 + 0.45 + 0.70 = <strong>3.65 kg</strong> (2.85~4.38) · P 100 W · E 6,078 J = 1.69 Wh · 배터리 20 Wh · δ 평균 6.3° · 포화 73 s / 116.8 s · slew 16°/s → 20°/s · <strong>질량</strong> 21.18 − 3.65 − 0.87 = <strong>16.66 kg</strong> (최대 15.93) · 여유 밖 +3.6 kg → A 9.882 · 63.38 km / B 9.994 · 64.18 km · 재닫힘 RP A 180.3(M0 515.0) · B 149.4(M0 484.1) · 드로그 10.66 kN(4.56 g) · 메인 5.19 kN(2.2 g) · 착지 8.4 m/s · 72 h.<br>— <strong>B안도 같은 설정으로 확인</strong>: 1.478 MW/m² · 2,353 K · Q 539 · 502.3 s · 1,953.5 km.</p>
+        <p>숫자로 다시 묶으면 — <strong>C-SiC 0.7712 MW/m² · 1.29 → 2,274.5 K</strong> · <strong>A vs B</strong>: A M 10.008(547.8 s) · h 64.13(548.8 s) · 차단 514.0 s · RCS 73.2 s · 드로그 759.2 s · 메인 913.6 s · 착지 1,021.7 s · 1,248.4 km / B′(JP-7) M 10.014 · 64.27 · 차단 522.8 s · 드로그 768.6 s · 착지 1,030.8 s · 1,265.7 km · 496.4 kg · 7.4 kg 가벼움 · 6축 A 25 · B′ 19 (480 kg 그대로의 B는 M 9.674 · 63.31 km 미달) · <strong>감속 7전략</strong>: 16.21 / 4.58 / 3.24 / 3.71 / 3.46 / 1.82 / <strong>1.43</strong> MW/m² · T_rad 4,282 → 2,335 K · Q 1,213 → 534 MJ/m² · q_max 294 → 85 kPa · n_L 2.90 · n_D 4.02 · 드로그 500.4 s · 착지 1,877.2 km · <strong>TPS</strong> 2.63 + 6.30 + 3.58 + 6.79 + 2.60 + 1.13 + 0.90 + 1.91 = <strong>25.82 kg</strong> (+0.87) · PICA 대안 91 mm · 3.84 kg · <strong>TVC</strong> 200.4 N·m(설계 212.6) · 0.90 + 1.60 + 0.45 + 0.70 = <strong>3.65 kg</strong> (2.85~4.38) · P 100 W · E 6,078 J = 1.69 Wh · 배터리 20 Wh · δ 평균 6.3° · 포화 73 s / 116.8 s · slew 16°/s → 20°/s · <strong>질량</strong> 21.18 − 3.65 − 0.87 = <strong>16.66 kg</strong> (최대 15.93) · 여유 밖 +3.6 kg → A 9.882 · 63.38 km / B 9.994 · 64.18 km · 재닫힘 RP A 180.3(M0 515.0) · B 149.4(M0 484.1) · 드로그 10.66 kN(4.56 g) · 메인 5.19 kN(2.2 g) · 착지 8.4 m/s · 72 h.<br>— <strong>B안도 같은 설정으로 확인</strong>: 1.478 MW/m² · 2,353 K · Q 539 · 502.3 s · 1,953.5 km.</p>
 
         <div class="callout">
           <strong>챌린지 2 — 3부작 완결 (10 · 11 · 12장)</strong>
-          <strong>10장(2-1)</strong> 1-D 닫힌 사이징 — 480 kg · A_cap 0.1437 m² · JP-7 87.5 + CH₄/LOX 149.0 kg · 로켓 4,800 N · M 10 · 60 km · 515.5 s.<br>
-          <strong>11장(2-2)</strong> 3-DOF 검증 — 기준선은 58.80 km · M 9.52로 미달 → TVC ±8° + RP 23.8 kg(A) → M 10.008 · 64.13 km, RDE Isp 363 s(B) → M 10.112 · 64.93 km. 재진입 q_w 16.21 · q_max 293.9 kPa.<br>
+          <strong>10장(2-1)</strong> 1-D 닫힌 사이징 — 480 kg · A_cap 0.1437 m² · JP-7 87.5 + JP-7/LOX 149.0 kg · 로켓 4,800 N · M 10 · 60 km · 515.5 s.<br>
+          <strong>11장(2-2)</strong> 3-DOF 검증 — 기준선은 58.80 km · M 9.52로 미달 → TVC ±8° + RP 23.8 kg(A) → M 10.008 · 64.13 km, RDE Isp 338 s(JP-7/GOX)(B) → M 10.014 · 64.27 km. 재진입 q_w 16.21 · q_max 293.9 kPa.<br>
           <strong>12장(2-3)</strong> 열 · 자세 · 질량 마감 — C-SiC 0.77 통일 · A 기준선 권고 · 둔두 25 mm + 열유속 상한 1.5 → 1.434 MW/m² · 2,335 K · TPS 25.82 kg · TVC 3.65 kg · 잔여 16.66 kg · 72 h 턴어라운드 · 최종 배치도.<br>
           남은 결정은 사용자 몫이다 — ① A · B 중 최종 기준선(이 장의 권고는 A), ② 교체형 둔두 캡 소재(C/C+UHTC 2.63 kg 대 PICA 3.84 kg), ③ 열유속 상한 1.5(1,877 km · 25.8 kg)와 2.0(1,686 km · 30.2 kg) 중 회수 거리와 TPS 질량의 선택, ④ 이륙 활주(M &lt; 0.3) · 모선 투하 방식.
         </div>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[이전 검토 · 백업] ★ 축소형 챌린지 4장(구 2장, 초안). 등유 vs LCH₄ — 재생냉각·코킹·RC 터보 호환 연료 전략 — 바람과 불의 공학</title>
+<meta name="description" content="[이전 검토 · 백업 · JP-7 전환 전 2026-12-26] ★ 축소형 챌린지 4장(구 2장, 초안) — 등유(JP-7/Jet-A1) vs 액체 메탄(LCH₄) 연료 전략: 5대 연료 비교표, 1 MW 냉각 유량(JP-7 0.333·LCH₄ 0.556·LH₂ 0.083 kg/s), 100 kg 탱크 123.5/236.4/1,408.5 L, 코킹 여유 12~18 %, 임계압 4.6 MPa 초임계 냉각, 400 N CH₄/GOX 로켓 냉각 55.6 kW(14.7배 부족), RC 터보 메탄 개조 3곳, 등유 DMRJ 마하 10 벽 3가지(X-51A M 5.1 vs X-43A M 9.6), 상승 통로 궤적(25 km 178 kPa vs 60 km 1.54 kPa), 손계산 2문항, 스크립트·CSV. 도해 3·사진 5·표 11·수식 카드 10.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-backup-ch02-lch4.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="[이전 검토 · 백업] ★ 축소형 챌린지 4장(구 2장, 초안). 등유 vs LCH₄ — 재생냉각·코킹·RC 터보 호환 연료 전략">
+<meta property="og:description" content="[이전 검토 · 백업 · JP-7 전환 전] 등유 vs LCH₄ — 1 MW에 JP-7 0.333·LCH₄ 0.556·LH₂ 0.083 kg/s, 100 kg 탱크 123.5/236.4/1,408.5 L, 코킹 여유 12~18 %, RC 터보 메탄 개조 3곳, 등유 DMRJ 상한 M 6.5~7.5, 상승 통로 궤적. 초안.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-backup-ch02-lch4.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch02-fig1-fuel-matrix.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "★ 축소형 챌린지 4장(구 2장, 초안). 등유 vs LCH₄ — 재생냉각·코킹·RC 터보 호환 연료 전략",
+  "description": "등유 vs LCH₄ — 1 MW에 JP-7 0.333·LCH₄ 0.556·LH₂ 0.083 kg/s, 100 kg 탱크 123.5/236.4/1,408.5 L, 코킹 여유 12~18 %, RC 터보 메탄 개조 3곳, 등유 DMRJ 상한 M 6.5~7.5, 상승 통로 궤적. 초안.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-26",
+  "url": "https://sangwookjin.github.io/p21-backup-ch02-lch4.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-backup-ch02-lch4.html",
+  "image": "https://sangwookjin.github.io/assets/img/p21-ch02-fig1-fuel-matrix.png",
+  "articleSection": "★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-subscale">★ 축소형 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">★ 축소형 챌린지 · RC 터보 250 N급 · 지상/저속 시현기 35 kg급</a>
+        </nav>
+        <p class="eyebrow">[이전 검토 · 백업] ★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급 · 4장(구 2장) (초안)</p>
+        <span class="chip">[이전 검토 · 백업] ★ 축소형 챌린지 · 4장(구 2장) · 초안</span>
+        <h1>등유 vs LCH₄ — <span style="white-space:nowrap">재생냉각·코킹·</span> <span style="white-space:nowrap">RC 터보 호환</span> 연료 전략</h1>
+        <div class="article-meta">
+          <span>2026. 12. 24.</span>
+          <span>약 30분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead"><strong>초안(Draft)이다.</strong> ★ 챌린지 <strong>2장</strong>은 챌린지의 연료를 정한다 — <strong>등유(Jet-A1/JP-8·JP-7) vs 액체 메탄(LCH₄)</strong>. 같은 <strong>1 MW</strong> 열부하를 JP-7(Δh 3.0 MJ/kg)은 <strong>0.333 kg/s</strong>, LCH₄(1.8)는 <strong>0.556 kg/s</strong>, LH₂(12)는 <strong>0.083 kg/s</strong>로 식힌다. 100 kg 탱크 부피는 <strong>123.5 / 236.4 / 1,408.5 L</strong>(1 : 1.9 : 11.4)다. 400 N CH₄/GOX 펄스 로켓의 메탄 유량(0.0309 kg/s)으로는 <strong>55.6 kW</strong>밖에 못 식혀, 1 MW에는 한계의 <strong>14.7배</strong>가 필요하다. 마하 10 동압은 25 km <strong>178 kPa</strong> vs 60 km <strong>1.54 kPa</strong>(116배) — 밀도는 129배 차이다. 5대 연료 비교표, RC 터보 메탄 개조 3곳, 등유 DMRJ의 마하 10 벽 3가지, 상승 통로 궤적, 손계산 2문항, 스크립트·CSV까지 담았다.</p>
+      </header>
+
+      <div class="prose">
+        <div class="callout">
+          <strong>⚠️ 이전 검토 · 백업 (JP-7 전환 전 · 2026-12-26)</strong>
+          이 페이지는 2026-12-26 <strong>연료 기준을 JP-7 액체 케로신으로 전환하기 전</strong>의 원문(메탄 CH₄ 계열 기준)을 그대로 보존한 <strong>이전 검토 · 백업</strong>이다. 수치·그림·표는 모두 그때의 계산이며, 새 기준의 최신 본문은 <a href="p21-ch02.html"><strong>[최신 JP-7 검토본으로 가기]</strong></a>에서 본다. 변경 내용은 <a href="p21-ch02.html#sec0-change">최신 본문 상단 변경 기록</a>에 있다.
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-26</strong> — 이전 3장 → 새 4장(구 2장). 3-DOF 궤적 계산을 1장으로 올리면서 번호 이동 · URL(p21-ch02.html) 유지. 본문의 ‘N장’은 구 번호 기준(괄호 속 구 N장)이고 그림·표·식 번호도 그대로다.</p>
+        <h2 id="sec1">1. 왜 연료 선택이 챌린지의 운명을 가르는가</h2>
+        <p>★ 챌린지의 목표는 <strong>재활용 추진기관</strong>이다. RC 터보(마하 0~2) → 램제트(2~4) → 이중모드 램제트 DMRJ(4~7) → 로켓(7~10, 고도 60 km)을 한 기체에서 차례로 넘기는 릴레이인데, 이 네 모드에 <strong>연료 하나</strong>가 다 들어간다. 그래서 연료를 무엇으로 고르느냐가 곧 챌린지의 운명을 가른다. 이 네 모드를 한 기체에 올리는 형상·공력 통합 문제는 <a href="p21-ch03.html">5장(구 3장, 초안). 챌린지 비행체 형상 · 공력 통합 설계</a>에서 따로 다룬다.</p>
+        <p>앞선 대화에서 나온 질문이 이 장의 출발점이다. “<strong>액체 메탄을 쓰면 코크가 안 생기니 좋을 것 같지만, 재생냉각을 할 수 있나?</strong>” “<strong>RC 터빈의 경우 메탄을 써서 돌릴 수 있나?</strong>” “<strong>액체 메탄은 다루기가 어렵지 않나?</strong>” “<strong>등유로 갈까?</strong>” “<strong>이중램, 등유로 마하 10에 도달 가능한가?</strong>” 이 다섯 질문에 차례로 답하는 것이 이 장이다.</p>
+
+        <p>연료를 고를 때 보는 기준은 네 가지다.</p>
+        <div class="callout">
+          <strong>재활용 추진기관의 연료 4대 기준</strong>
+          ① <strong>코킹(Coking)</strong> — 뜨거운 벽에서 연료가 그을음으로 굳어 채널을 막는가. 재활용(반복 점화·무정비)에는 치명적이다.<br>
+          ② <strong>취급 난이도</strong> — 저장 온도·압력, 보일오프, 밸브·씰, 누설 위험, 지상 설비비.<br>
+          ③ <strong>RC 터보 호환</strong> — 시판 RC 터보제트를 개조 없이(또는 최소 개조로) 돌릴 수 있는가. 베어링 윤활이 핵심이다.<br>
+          ④ <strong>DMRJ 점화성</strong> — 초음속 연소기 체류시간(0.5~1 ms) 안에 불이 붙는가. 마하 4~5 천이 구간에서 가장 까다롭다.
+        </div>
+
+        <p>이 네 기준으로 다섯 연료를 나란히 놓으면 표 1-1이다. 발열량(LHV: lower heating value, 낮은 발열량 — 물이 수증기로 남을 때 1 kg을 태워 얻는 열)과 저장 밀도, 열침전(재생냉각으로 1 kg이 빼앗는 열), 코킹 임계 벽온, DMRJ 점화성, RC 터보 호환을 한 표에 모았다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 재활용·다중복합 사이클 5대 연료 총괄 비교 — 챌린지 역할까지</caption>
+            <thead><tr><th>연료</th><th>발열량 LHV [MJ/kg]</th><th>저장 밀도 [kg/m³] · 온도</th><th>취급 난이도</th><th>열침전 Δh [MJ/kg]</th><th>코킹 임계 벽온</th><th>DMRJ 점화성</th><th>RC 터보 호환</th><th>챌린지 권장 역할</th></tr></thead>
+            <tbody>
+              <tr><th>RP-1 / JP-7<br>(등유계)</th><td>43</td><td>810 (RP-1) · 779 (JP-7)<br>상온 액체</td><td>★☆☆ 쉬움</td><td>3.0~3.5<br>(촉매 흡열)</td><td>600~700 K+<br>(JP-7 고정제 ~1,000 K)</td><td>보통<br>(분해·예열 시 개선)</td><td>★★★ 순정<br>(오일 3~5 %)</td><td><strong>빠른 시현 1순위</strong> · RC 터보·(선택) 전 계통 통일</td></tr>
+              <tr><th>GCH₄<br>(고압 기체 메탄)</th><td>50</td><td>160 (200 bar)<br>상온 고압</td><td>★★☆ 보통</td><td>1.5~1.8<br>(현열)</td><td>~900 K</td><td>까다로움<br>(긴 점화 지연)</td><td>★★☆ 개조 필요<br>(① 윤활 ② 가스 밸브·ECU)</td><td><strong>1단계 지상시험 주력</strong><br>(외부 수냉 병행)</td></tr>
+              <tr><th>LCH₄<br>(액체 메탄)</th><td>50</td><td>423<br>−161 °C</td><td>★★★ 어려움</td><td>1.8~2.2<br>(초임계)</td><td>900~1,000 K</td><td>까다로움<br>(M 4~5 보조 필수)</td><td>★☆☆ 비추<br>(기화 후 공급)</td><td><strong>최종 비행형 · 재생냉각 표준</strong></td></tr>
+              <tr><th>C₂H₄<br>(에틸렌)</th><td>47</td><td>225 (200 bar 환산)<br>액화 −104 °C</td><td>★★☆ 보통</td><td>1.6~1.8</td><td>700~750 K<br>(중합)</td><td>★★★ 매우 우수</td><td>★☆☆ 비적합</td><td><strong>DMRJ 점화 파일럿 전용</strong><br>(C₂H₄/GOX 토치)</td></tr>
+              <tr><th>LH₂<br>(액체 수소)</th><td>120</td><td>71<br>−253 °C</td><td>★★★★★ 매우 어려움</td><td>12~15</td><td>해당 없음<br>(탄소 0)</td><td>★★★ 최강</td><td>★☆☆ 비추<br>(탱크·누설)</td><td>점화 파일럿 또는 대형급만</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 1-1. 수치는 문헌 대표값과 이 장의 1차 계산(스크립트 <code>fuel_regen_cooling_compare.py</code>)을 합친 것이다. 열침전 Δh는 설계값(등유 일반 0.7, JP-7 3.0, GCH₄ 1.5, LCH₄ 1.8, C₂H₄ 1.6, LH₂ 12 MJ/kg)의 범위로 적었다. ★는 많을수록 유리하다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>이 장의 결론 — 세 갈래 길(중립 비교 + 실전 추천)</strong>
+          ① <strong>빠른 시현 · RC 터보 통합(1~2년 내)</strong> → <strong>등유(Jet-A1/JP-8) 통일 + 소형 C₂H₄/GOX 점화 토치</strong>가 가장 현실적이다. RC 터보를 개조 없이 그대로 돌리고, 윤활·ECU 개발 기간을 통째로 아낀다.<br>
+          ② <strong>다년도 · 100회+ 무정비 재활용 · 비행형 최종 단계</strong> → <strong>고순도(99.9 %+) LCH₄ 재생냉각</strong>(임계압 4.6 MPa+). 코킹이 거의 없고 로켓(CH₄/GOX)과 연료가 하나로 통일된다.<br>
+          ③ <strong>1단계 지상연소 시험(단시간 10~30 s)</strong> → 극저온 부담을 피하는 <strong>GCH₄ + 외부 수냉</strong> 또는 <strong>등유 + 수냉/벽온 제어</strong>. 천이·연소만 먼저 잡고 LCH₄는 나중에 올린다.
+        </div>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch02-fig1-fuel-matrix.png" width="1600" height="1089" loading="lazy" decoding="async" alt="5대 연료 포지셔닝 차트. 가로축 취급 난이도 1~5, 세로축 재생냉각 열침전 Δh(로그 눈금, 0.5~20 MJ/kg). 버블 면적은 코킹 안전도. RP-1/JP-7은 취급 쉬움(1)에 Δh 3.0, GCH4는 보통(2)에 1.5, LCH4는 어려움(3.1)에 1.8, C2H4는 2.35에 1.6, LH2는 극한(4.7)에 12. 왼쪽 위에 빠른 시현·RC 터보 통합→등유 통일 주석, 오른쪽 위에 재활용 최적 구역과 고순도 LCH4, M 10은 H2/로켓 영역 주석.">
+          <figcaption>그림 2-1. 5대 연료 포지셔닝 — 가로축은 취급 난이도(저장 온도·설비 부담), 세로축은 재생냉각 열침전 Δh(로그 눈금), 버블 면적은 코킹 안전도다. <strong>왼쪽 아래(쉽고 냉각은 보통)</strong>가 빠른 시현 구역(등유·GCH₄), <strong>오른쪽 위(어렵지만 강함)</strong>가 재활용 최적 구역(LCH₄·LH₂)이다. 수치는 표 1-1과 <code>fuel_regen_cooling_compare.py</code>.</figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 액체 메탄(LCH₄) 재생냉각과 코킹의 실제</h2>
+        <p>질문은 이랬다. “액체 메탄을 쓰면 코크가 안 생기니 좋을 것 같지만, 재생냉각을 할 수 있나?” 답은 <strong>“아주 좋은 연료이고, 실제로도 널리 쓴다”</strong>이다. SpaceX 래프터(Raptor)와 블루 오리진 BE-4가 바로 액체 메탄(CH₄)과 액체산소(LOX)를 쓰는 현대 재활용 메탄 엔진이다.</p>
+
+        <p><strong>18편에서 더 보기 —</strong> 이 장의 등유·메탄·LHV·코킹 이야기는 <a href="p27-ch01.html">18편 1장. 기체 연료</a>(수소·메탄)와 <a href="p27-ch02.html">18편 2장. 액체 탄화수소와 항공유</a>(Jet A-1·JP-7·RP-1·흡열 연료)에서 한자리에서 비교한다.</p>
+
+        <h3 id="sec2-1">2-1. 왜 래프터·BE-4는 LCH₄를 쓰나</h3>
+        <p>세 가지가 맞물린다.</p>
+        <p><strong>① 고순도 메탄은 코킹이 훨씬 적다.</strong> RP-1·JP-7은 벽온 600~700 K만 넘어도 그을음이 쌓여 채널이 막히지만, 고순도(99.9 %+) 메탄은 <strong>900~1,000 K 근처까지 비교적 깨끗</strong>하다. 반복 점화·무정비 재활용에 이만한 장점이 없다.</p>
+        <p><strong>② 임계압 4.6 MPa(46 bar) 위에서는 끓는 점이 사라진다.</strong> 메탄의 임계점은 <strong>임계압 4.60 MPa, 임계온도 190.6 K</strong>다. 채널 압력을 그 위(예: 5 MPa+)로 올리면 액체·기체가 공존하는 비등 현상이 없어지고(초임계), <strong>유사임계점(pseudo-critical point) 부근에서 비열 c<sub>p</sub>가 확 솟아</strong> 열을 아주 잘 흡수한다. 끓는 현상이 없으니 <strong>비등 위기(CHF, critical heat flux — 거품막이 벽을 덮어 열전달이 갑자기 무너지는 것)</strong>도 사라진다.</p>
+        <p><strong>③ 채널을 지나 따뜻해진 기체 메탄을 그대로 인젝터로 보내면</strong> 가스-가스 연소가 아주 깔끔하고 재점화가 쉽다. 재활용 추진기관에 딱 맞는 조합이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch02-photo1-raptor.jpg" width="800" height="1422" loading="lazy" decoding="async" alt="SpaceX 해수면용 래프터(Raptor) 엔진이 야외 포장 위에 세워져 있는 모습. 위쪽에 터보펌프와 밸브·배관이 빽빽하고 아래쪽에 큰 배기 노즐이 있다.">
+          <figcaption>그림 2-2. SpaceX <strong>래프터(Raptor)</strong> 해수면용 엔진(캘리포니아 호손). 메탄(CH₄)과 액체산소(LOX)를 쓰는 전유량 다단 연소 사이클 엔진이다. 노즐 위쪽의 굵은 배관과 밸브 상자들이 메탄 재생냉각·터보펌프 계통이다.<span class="credit">사진: Brandon De Young, <a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_2.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span></figcaption>
+        </figure>
+
+        <h3 id="sec2-2">2-2. 계산으로 본 열침전과 필요 냉각 유량</h3>
+        <p>재생냉각은 간단한 에너지 수지다. 연료 1 kg이 채널 벽에서 빼앗는 열이 <strong>열침전 Δh</strong>이고, 1 MW를 빼려면 초당 Δh만큼의 질량이 필요하다.</p>
+
+        <section class="formula-card" id="eq-2-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-1</span><h3 class="formula-card__title">열침전과 필요 냉각 유량 — 1 MW를 몇 kg/s로 식히는가</h3></div>
+          <p class="formula-card__where">재생냉각 에너지 수지 · 채널 입·출구 엔탈피 차</p>
+          <p class="formula-card__why">채널을 지나는 연료가 온도 <i>T</i><sub>in</sub>에서 <i>T</i><sub>out</sub>으로 데워지며 비열 <i>c</i><sub>p</sub>만큼 열을 먹는다. 그 총량이 Δh다. 열부하 <i>Q̇</i>를 Δh로 나누면 초당 필요한 연료 질량이 나온다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">열침전</span><span class="eq-body">Δ<i>h</i> = ∫ <i>c</i><sub>p</sub>(<i>T</i>, <i>p</i>) d<i>T</i> ≈ <i>c̄</i><sub>p</sub> (<i>T</i><sub>out</sub> − <i>T</i><sub>in</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">필요 유량</span><span class="eq-body"><i>ṁ</i><sub>cool</sub> = <i>Q̇</i> / Δ<i>h</i></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (JP-7)</span><span class="eq-body"><i>ṁ</i> = 1.0 MW / 3.0 MJ·kg<sup>−1</sup> = <strong>0.333 kg/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (LCH₄)</span><span class="eq-body"><i>ṁ</i> = 1.0 / 1.8 = <strong>0.556 kg/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (LH₂)</span><span class="eq-body"><i>ṁ</i> = 1.0 / 12 = <strong>0.0833 kg/s</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>Q̇</i></td><td><span class="sym-term">냉각 열부하(열유량)</span> <span class="sym-origin">(cooling heat load)</span><br><span class="sym-desc">벽에서 연료로 옮겨야 하는 열. 이 장은 1.0 MW를 기준으로 잡는다</span></td><td class="sym-unit-cell">MW</td></tr>
+            <tr><td class="sym-cell">Δ<i>h</i></td><td><span class="sym-term">열침전(비엔탈피 상승)</span> <span class="sym-origin">(heat sink / enthalpy rise)</span><br><span class="sym-desc">연료 1 kg이 채널에서 빼앗는 열. JP-7 3.0 · LCH₄ 1.8 · LH₂ 12</span></td><td class="sym-unit-cell">MJ/kg</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>cool</sub></td><td><span class="sym-term">필요 냉각 연료 유량</span> <span class="sym-origin">(coolant mass flow rate)</span><br><span class="sym-desc">Q̇를 Δh로 나눈 값 — 채널 입구에서 흘려야 하는 질량</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>c</i><sub>p</sub>, <i>c̄</i><sub>p</sub></td><td><span class="sym-term">정압 비열, 구간 평균</span> <span class="sym-origin">(specific heat at constant pressure)</span><br><span class="sym-desc">압력을 일정하게 두고 1 kg을 1 K 올리는 열. 초임계 메탄은 유사임계점에서 크게 솟는다</span></td><td class="sym-unit-cell">kJ/(kg·K)</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>in</sub>, <i>T</i><sub>out</sub></td><td><span class="sym-term">채널 입·출구 연료 온도</span> <span class="sym-origin">(inlet / outlet temperature)</span><br><span class="sym-desc">LCH₄는 111.7 K(포화액)에서 시작해 출구까지 데워진다</span></td><td class="sym-unit-cell">K</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 1 MW는 1장의 연소식 히터(비티에이티드 히터, vitiated heater — 연료를 직접 태워 공기를 데우고, 줄어든 산소 21 %를 보충하는 히터)가 마하 5에서 내는 열부하(0.87 MW)와 같은 규모다 — 지상연소 시험에서 노즐 목·연소실 벽이 받는 열을 흉내 내는 값이다. 같은 1 MW에 <b>LCH₄는 JP-7의 1.67배, LH₂의 6.7배</b> 유량이 든다(열침전이 작을수록 많이 흘려야 한다).</p>
+        </section>
+
+        <p>열침전이 작으면 더 많은 연료를 흘려야 한다. 그런데 유량을 늘리고 싶어도 한계가 있다. <strong>코킹 한계</strong>다 — 벽온이 임계값을 넘으면 연료가 분해·중합해 그을음이 되고, 채널이 점점 좁아진다. 그래서 설계값이 한계에 얼마나 가까운지를 백분율로 본다.</p>
+
+        <section class="formula-card" id="eq-2-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-2</span><h3 class="formula-card__title">코킹 한계 대비 여유 — 설계 열침전이 한계에 얼마나 가까운가</h3></div>
+          <p class="formula-card__where">설계 여유(margin) 정의 · 과제 8절 예제 1과 같은 값</p>
+          <p class="formula-card__why">문헌으로 보는 ‘깨끗하게 흡수할 수 있는 최대 열침전’ Δ<i>h</i><sub>lim</sub>과 실제로 쓰려는 설계값 Δ<i>h</i><sub>design</sub>을 비교한다. 여유가 10 % 아래로 떨어지면 벽온·유량 제어를 더 보수적으로 잡아야 한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">여유 [%] = (Δ<i>h</i><sub>lim</sub> − Δ<i>h</i><sub>design</sub>) / Δ<i>h</i><sub>lim</sub> × 100</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (LCH₄)</span><span class="eq-body">(2.2 − 1.8) / 2.2 × 100 = <strong>18.2 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (JP-7)</span><span class="eq-body">(3.5 − 3.0) / 3.5 × 100 = <strong>14.3 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (Jet-A1)</span><span class="eq-body">(0.8 − 0.7) / 0.8 × 100 = <strong>12.5 %</strong>  (벽온 600 K 기준)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">Δ<i>h</i><sub>lim</sub></td><td><span class="sym-term">코킹 한계 열침전</span> <span class="sym-origin">(coking-limited heat sink)</span><br><span class="sym-desc">벽온이 코킹 임계에 닿기 전까지 흡수할 수 있는 양. JP-7 3.5 · LCH₄ 2.2 · Jet-A1 0.8</span></td><td class="sym-unit-cell">MJ/kg</td></tr>
+            <tr><td class="sym-cell">Δ<i>h</i><sub>design</sub></td><td><span class="sym-term">설계 열침전</span> <span class="sym-origin">(design heat sink)</span><br><span class="sym-desc">실제 채널 설계에서 쓰기로 한 값. 표 1-1의 Δh</span></td><td class="sym-unit-cell">MJ/kg</td></tr>
+            <tr><td class="sym-cell">여유</td><td><span class="sym-term">코킹 여유</span> <span class="sym-origin">(coking margin)</span><br><span class="sym-desc">100 %에 가까울수록 한계와 멀다. 세 연료 모두 12~18 %로 비슷하다</span></td><td class="sym-unit-cell">%</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 여유가 비슷해 보여도 <b>온도 절대값이 다르다</b> — Jet-A1은 600 K에서, JP-7은 ~1,000 K(촉매 흡열), LCH₄는 900~1,000 K에서 한계다. 등유로 600 K를 지키면 Δh가 0.7 MJ/kg밖에 안 되어 같은 1 MW에 <b>1.43 kg/s</b>(식 5-1)가 든다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-2-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-3</span><h3 class="formula-card__title">초임계 압력비 — 임계압 4.6 MPa 위에서만 ‘끓지 않는’ 냉각이 된다</h3></div>
+          <p class="formula-card__where">대응상태 원리 · CH₄ 임계점 p<sub>c</sub> = 4.60 MPa, T<sub>c</sub> = 190.6 K</p>
+          <p class="formula-card__why">임계압보다 높으면 액체와 기체의 구분이 사라진다(초임계). 압력비 <i>p</i><sub>r</sub> = <i>p</i>/<i>p</i><sub>c</sub>가 1을 넘는지만 보면 된다. 1을 넘지 못하면 채널 안에서 액체가 끓어 기포가 생기고(이상유동), 기포막이 벽을 덮는 막비등이 일어난다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body"><i>p</i><sub>r</sub> = <i>p</i> / <i>p</i><sub>c</sub>,  <i>T</i><sub>r</sub> = <i>T</i> / <i>T</i><sub>c</sub></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (5.0 MPa)</span><span class="eq-body"><i>p</i><sub>r</sub> = 5.0 / 4.60 = <strong>1.09</strong> → 초임계(끓지 않음) ✔</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (4.0 MPa)</span><span class="eq-body"><i>p</i><sub>r</sub> = 4.0 / 4.60 = <strong>0.87</strong> → 아임계(두 상 공존, 막비등 위험) ✘</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (111.7 K)</span><span class="eq-body"><i>T</i><sub>r</sub> = 111.7 / 190.6 = <strong>0.59</strong> → 포화액(저장 상태)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>p</i>, <i>p</i><sub>c</sub></td><td><span class="sym-term">채널 압력, 임계압</span> <span class="sym-origin">(pressure, critical pressure)</span><br><span class="sym-desc">메탄 임계압 4.60 MPa(46 bar). 재생냉각 채널은 5 MPa 이상으로 잡는다</span></td><td class="sym-unit-cell">MPa</td></tr>
+            <tr><td class="sym-cell"><i>T</i>, <i>T</i><sub>c</sub></td><td><span class="sym-term">온도, 임계온도</span> <span class="sym-origin">(temperature, critical temperature)</span><br><span class="sym-desc">메탄 임계온도 190.6 K, 1기압 끓는점 111.7 K(−161.5 °C)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>r</sub>, <i>T</i><sub>r</sub></td><td><span class="sym-term">대응 압력비·온도비</span> <span class="sym-origin">(reduced pressure / temperature)</span><br><span class="sym-desc">1을 넘으면 초임계 — 유사임계점 부근에서 c<sub>p</sub>가 커진다</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 소형 엔진은 채널 압력을 4.6 MPa 위에 올리기가 의외로 어렵다(펌프·탱크·배관). 그래서 <b>‘저압(&lt;4.6 MPa)에서는 비등 불안정’</b>이 실전 함정 ②로 남는다.</p>
+        </section>
+
+        <h3 id="sec2-3">2-3. 놓치기 쉬운 함정 3가지</h3>
+        <p><strong>‘완전 무코킹’은 아니다.</strong> 일반 LNG에 섞인 <strong>에탄·프로판·황(S)</strong> 성분이 있으면 800 K대부터 코킹이 생기고, 황은 구리 합금(CuCrZr) 채널을 부식시킨다. 재활용 수명을 잡으려면 <strong>고순도(99.9 %+) 메탄</strong>이 필요하다.</p>
+        <p>둘째, 소형 엔진이라 채널 압력이 <strong>4.6 MPa 아래로 떨어지면</strong> 안에서 끓으며(막비등) 국부 과열과 압력·온도 진동이 생기기 쉽다.</p>
+        <p>셋째가 가장 계산적인 함정이다. <strong>CH₄/GOX 로켓은 O/F(산화제/연료 질량비)가 3.2~3.5라서 메탄이 전체 추진제의 22~24 %뿐</strong>이다. 작은 로켓의 연료 유량으로 아주 고열유속인 노즐 목을 식히면 냉각 여유가 빠듯하다 — 계산해 보자.</p>
+
+        <section class="formula-card" id="eq-2-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-4</span><h3 class="formula-card__title">CH₄/GOX 펄스 로켓의 연료 몫과 냉각 여유 — 400 N은 1 MW를 못 식힌다</h3></div>
+          <p class="formula-card__where">로켓 추력 방정식 · ★ 축소형 챌린지 2장(구 1장)의 400 N급 CH₄/GOX 펄스 로켓(가정 I<sub>sp</sub> 300 s, O/F 3.4)</p>
+          <p class="formula-card__why">추력 <i>F</i>는 총 추진제 유량 <i>ṁ</i><sub>tot</sub>에 비추력 <i>I</i><sub>sp</sub>와 중력가속도 <i>g</i><sub>0</sub>를 곱한 값이다. 그 가운데 연료 몫은 1/(1+O/F)다. 이 연료가 채널에서 흡수할 수 있는 열이 냉각 능력이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">총 유량</span><span class="eq-body"><i>ṁ</i><sub>tot</sub> = <i>F</i> / (<i>I</i><sub>sp</sub> <i>g</i><sub>0</sub>) = 400 / (300 × 9.80665) = <strong>0.136 kg/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">연료 몫</span><span class="eq-body"><i>ṁ</i><sub>f</sub> = <i>ṁ</i><sub>tot</sub> / (1 + O/F) = 0.136 / 4.4 = <strong>0.0309 kg/s</strong> (22.7 %)</span></div>
+            <div class="eq-line"><span class="eq-label">냉각 능력</span><span class="eq-body"><i>Q̇</i><sub>cool,max</sub> = <i>ṁ</i><sub>f</sub> Δ<i>h</i> = 0.0309 × 1.8 MJ/kg = <strong>55.6 kW</strong></span></div>
+            <div class="eq-line"><span class="eq-label">1 MW에 필요한 Δh</span><span class="eq-body">Δ<i>h</i><sub>need</sub> = 1.0 MW / 0.0309 kg/s = <strong>32.4 MJ/kg</strong></span></div>
+            <div class="eq-line"><span class="eq-label">한계 대비</span><span class="eq-body">32.4 / 2.2 = <strong>14.7배</strong>  (한계 2.2 MJ/kg)</span></div>
+            <div class="eq-line"><span class="eq-label">역산 (1 MW)</span><span class="eq-body">필요 추력 = 400 N × (1.0 MW / 55.6 kW) ≈ <strong>7.2 kN급</strong>(18배)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>F</i></td><td><span class="sym-term">추력</span> <span class="sym-origin">(thrust)</span><br><span class="sym-desc">★ 축소형 챌린지 2장(구 1장)의 천이 보강용 400 N급 CH₄/GOX 펄스 로켓</span></td><td class="sym-unit-cell">N</td></tr>
+            <tr><td class="sym-cell"><i>I</i><sub>sp</sub></td><td><span class="sym-term">비추력</span> <span class="sym-origin">(specific impulse)</span><br><span class="sym-desc">추진제 1 kg을 1 kgf로 미는 시간. 소형 CH₄/GOX 가정 300 s</span></td><td class="sym-unit-cell">s</td></tr>
+            <tr><td class="sym-cell"><i>g</i><sub>0</sub></td><td><span class="sym-term">표준 중력가속도</span> <span class="sym-origin">(standard gravity)</span><br><span class="sym-desc">9.80665 m/s²</span></td><td class="sym-unit-cell">m/s²</td></tr>
+            <tr><td class="sym-cell">O/F</td><td><span class="sym-term">산화제/연료 질량비</span> <span class="sym-origin">(oxidizer-to-fuel ratio)</span><br><span class="sym-desc">CH₄/GOX는 3.2~3.5. 중앙값 3.4를 쓴다</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>tot</sub>, <i>ṁ</i><sub>f</sub></td><td><span class="sym-term">총 추진제 유량, 연료 유량</span> <span class="sym-origin">(total / fuel mass flow)</span><br><span class="sym-desc">연료는 전체의 1/(1+O/F) = 22.7 %</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>Q̇</i><sub>cool,max</sub></td><td><span class="sym-term">연료만으로 가능한 냉각 능력</span> <span class="sym-origin">(maximum regenerative cooling)</span><br><span class="sym-desc">GCH₄(Δh 1.5)면 46.4 kW, LCH₄(1.8)면 55.6 kW</span></td><td class="sym-unit-cell">kW</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 그래서 400 N급 펄스 로켓의 노즐 목이 1 MW를 받으면 <b>연료만으로는 절대 못 식힌다</b>. 대응은 셋 — ① 외부 수냉(물 재킷) 병행, ② 연료를 과잉으로 흘리기(O/F를 낮춤), ③ 10~30 s 단시간 런으로 열을 쌓지 않기다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. LCH₄ 재생냉각의 함정 3가지 — 원인·증상·대응</caption>
+            <thead><tr><th>함정</th><th>왜 생기나</th><th>나타나는 증상</th><th>대응</th></tr></thead>
+            <tbody>
+              <tr><th>① 저순도 LNG</th><td>에탄·프로판·황(S) 등 불순물이 섞임</td><td>800 K대부터 코킹, 황이 CuCrZr 채널을 부식</td><td>고순도 99.9 %+ 메탄, 황·중질 성분 관리</td></tr>
+              <tr><th>② 4.6 MPa 미만 저압</th><td>임계압 아래 → 액체·기체 공존(이상유동)</td><td>막비등, 국부 과열, 압력·온도 진동</td><td>채널 압력 5 MPa+(초임계), 오리피스로 유량 안정</td></tr>
+              <tr><th>③ O/F 3.2~3.5</th><td>연료 질량비가 22~24 %뿐</td><td>고열유속 노즐 목 냉각 여유 부족(1 MW에 14.7배 부족)</td><td>외부 수냉 병행 · 연료 과잉 · 10~30 s 단시간 런</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-1. 셋 다 ‘연료가 나쁘다’가 아니라 <strong>운용 조건</strong>의 문제다. 고순도·초임계·수냉 병행 세 가지를 지키면 LCH₄는 재활용 추진기관의 표준이 된다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch02-photo2-be4-lch4.jpg" width="1300" height="975" loading="lazy" decoding="async" alt="블루 오리진 BE-4 로켓 엔진(SN 103)이 파란 운반대 위에 놓여 있다. 왼쪽 노즐은 파란 덮개로 가려져 있고, 오른쪽에서 굵은 은색 덕트가 크게 굽어 엔진으로 들어간다.">
+          <figcaption>그림 2-3. 블루 오리진 <strong>BE-4</strong> 엔진(SN 103, 2018년 4월). 오른쪽에서 크게 굽어 들어오는 굵은 은색 덕트가 <strong>액체 메탄(LCH₄) 입구</strong>다. 이 엔진은 메탄과 액체산소로 해수면 추력 약 2.4 MN급을 내는 현대 메탄 엔진의 대표다.<span class="credit">사진: N2e, <a href="https://commons.wikimedia.org/wiki/File:Blue_Origin_BE-4_rocket_engine,_sn_103,_April_2018_--_LCH4_inlet_side_view.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span></figcaption>
+        </figure>
+
+        <h3 id="sec2-4">2-4. 액체 메탄은 다루기가 어렵지 않나 — 취급 난이도 서열</h3>
+        <p>“액체 메탄은 다루기가 어렵지 않나?” 맞다. <strong>등유(RP-1/JP-7)나 기체 메탄(GCH₄)보다 훨씬 까다롭다.</strong> 다만 <strong>액체 수소(LH₂, −253 °C)보다는 압도적으로 쉽고</strong>, 체감상 <strong>액체 산소(LOX, −183 °C)와 비슷한 급</strong>이다. 서열로 쓰면 <strong>RP-1/JP-7 &lt; GCH₄ &lt; LCH₄ ≈ LOX ≪ LH₂</strong>다.</p>
+        <p>실제로 골치 아픈 것은 네 가지다(−161 °C, 111.7 K).</p>
+        <ul>
+          <li><strong>계속 끓어 넘침(보일오프, boil-off)</strong> — 진공·단열 배관이 필수이고, 대기 중 열을 먹어 계속 기화하니 릴리프·벤트 라인을 항상 열어 둬야 한다.</li>
+          <li><strong>밸브·씰 동결과 예냉(chill-down)</strong> — 일반 고무 오링은 깨지므로 <strong>PTFE·금속 시트 극저온 밸브</strong>를 써야 하고, 시험 전 배관을 충분히 식히지 않으면 기포가 섞여 압력이 출렁인다.</li>
+          <li><strong>안전(바닥 → 천장)</strong> — 막 새어 나온 차가운 메탄은 무거워 <strong>바닥에 깔렸다가</strong>, 데워지면 위로 떠서 <strong>5~15 % 폭발 범위</strong>를 만든다. 가스 감지기를 상·하부에 나눠 달고 질소 퍼지를 갖춘다.</li>
+          <li><strong>고압 공급 설비비</strong> — 재생냉각용 5 MPa+를 뽑으려면 극저온 펌프나 고압 가압 탱크가 필요해 소형 챌린지에서는 예산이 확 뜬다.</li>
+        </ul>
+        <section class="formula-card" id="eq-2-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 2-5</span><h3 class="formula-card__title">저장 탱크 부피 — 100 kg을 담는 탱크는 연료마다 몇 L인가</h3></div>
+          <p class="formula-card__where">질량·밀도·부피 관계 · 표 6-1의 ‘100 kg 탱크’ 열</p>
+          <p class="formula-card__why">같은 100 kg이라도 저장 밀도가 작으면 탱크가 커진다. 액체 수소처럼 가벼운 연료는 탱크가 기체 전체를 좌우한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body"><i>V</i> = <i>m</i> / <i>ρ</i></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (JP-7)</span><span class="eq-body">100 kg / 810 kg·m<sup>−3</sup> = 0.1235 m³ = <strong>123.5 L</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (LCH₄)</span><span class="eq-body">100 / 423 = 0.2364 m³ = <strong>236.4 L</strong>  (JP-7의 1.91배)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (LH₂)</span><span class="eq-body">100 / 71 = 1.4085 m³ = <strong>1,408.5 L</strong>  (JP-7의 11.4배)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>V</i></td><td><span class="sym-term">탱크 부피</span> <span class="sym-origin">(tank volume)</span><br><span class="sym-desc">100 kg 저장에 드는 체적. 배관·단열재는 별도</span></td><td class="sym-unit-cell">L</td></tr>
+            <tr><td class="sym-cell"><i>m</i></td><td><span class="sym-term">연료 질량</span> <span class="sym-origin">(fuel mass)</span><br><span class="sym-desc">비교 기준 100 kg</span></td><td class="sym-unit-cell">kg</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i></td><td><span class="sym-term">저장 밀도</span> <span class="sym-origin">(storage density)</span><br><span class="sym-desc">RP-1 810 · LCH₄ 423 · GCH₄ 160(200 bar) · LH₂ 71 kg/m³</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 비행체라면 탱크 부피가 곧 동체 크기다. 100 kg 기준 <b>등유 124 L vs LCH₄ 236 L vs GCH₄ 625 L vs LH₂ 1,409 L</b> — 등유 통일이 ‘탱크를 반으로 줄이는’ 선택인 이유가 여기 있다.</p>
+        </section>
+
+        <p>그래서 <strong>1단계 지상연소 시험은 GCH₄(기체) + 외부 수냉</strong>으로 천이·연소만 빠르게 잡고, <strong>실제 비행형·재생냉각 검증 단계에서 LCH₄로 넘어가는 2트랙</strong>이 비용·안전·일정 면에서 제일 깔끔하다.</p>
+
+        <h2 id="sec3">3. RC 터보는 메탄을 써서 돌릴 수 있는가?</h2>
+        <p>“RC 터빈의 경우 메탄을 써서 돌릴 수 있나?” 답은 <strong>“연소 자체는 충분히 돌릴 수 있지만, 시판 순정품 그대로는 안 된다”</strong>이다. 실제로 RC 터보 시동에는 프로판/부탄 가스를 쓰고, 대학·연구용으로 LPG·천연가스 개조 사례도 꽤 있다. 그러나 JetCat·KingTech 같은 <strong>시판 RC 터보제트를 그대로 꽂아서는 못 돌린다.</strong> 세 군데를 손봐야 한다(그림 2-5).</p>
+
+        <h3 id="sec3-1">3-1. 메탄 개조 3곳</h3>
+        <p><strong>① 베어링 윤활 — 가장 큰 벽.</strong> RC 터보는 보통 <strong>등유에 오일을 3~5 % 섞어</strong> 베어링을 식히고 윤활한다(총손실 윤활 — 한 번 흐르고 배기로 빠진다). 메탄(GCH₄/LCH₄)은 오일을 실어 나르지 못하므로 <strong>별도 독립 오일 펌프·미스트 라인</strong>이 없으면 베어링이 금방 타 버린다.</p>
+        <p><strong>② 연료 공급계·ECU.</strong> 기존 액체 기어펌프·기화관 대신 <strong>가스 비례 밸브/MFC(질량유량계) + 가스 매니폴드 + 가스 인젝터</strong>로 바꾸고, 연료 맵(ECU)도 새로 짜야 한다. 탱크의 200 bar 기체는 감압기를 거쳐 채널에 맞는 압력으로 내린다.</p>
+        <p><strong>③ 화염 속도·실화(blowout).</strong> 메탄 발열량은 약 50 MJ/kg으로 등유보다 약 16 % 높지만, <strong>화염 속도가 느리고</strong>(대기압·화학양론 부근에서 층류 화염 속도가 메탄 ~0.38 m/s, 에틸렌 ~0.68 m/s, 수소 ~2.8 m/s인 대표값) 체류시간이 짧은 소형 연소기에서는 <strong>실화(blowout)</strong>가 날 수 있다. 인젝터·안정화 구간을 조정하고, <strong>EGT(배기온도)를 감시하며 10~20 % 디레이팅</strong>하는 게 안전하다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch02-photo3-microjet.jpg" width="580" height="443" loading="lazy" decoding="async" alt="소형 마이크로 터보제트의 단면 상상도. 앞쪽 압축기, 가운데 연소실과 구불구불한 기화관 코일, 뒤쪽 터빈과 노즐이 보인다.">
+          <figcaption>그림 2-4. 소형 RC 터보제트의 안쪽을 그린 단면 상상도 — 앞쪽 압축기, 가운데 연소실과 구불구불한 <strong>기화관(vaporizer coil)</strong>, 뒤쪽 터빈·노즐. 시판 RC 터보는 이 기화관과 기어펌프에 등유+오일을 흘려 베어링까지 윤활한다. 메탄 개조는 바로 이 부분을 가스 비례 밸브로 바꾸고 오일을 따로 보낸다.<span class="credit">그림: M6ghorbani, <a href="https://commons.wikimedia.org/wiki/File:Micro-jet_FD3.64_Turbo-jet_Engine.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span></figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch02-fig2-rcturbo-mod.png" width="1600" height="1030" loading="lazy" decoding="async" alt="RC 터보 연료 계통 비교 도해. 위 패널 A는 시판 순정으로 연료 탱크(등유 95~97 % + 오일 3~5 %)에서 기어펌프, 기화관을 지나 연소실의 등유+오일 인젝터로 가고 터빈의 베어링까지 오일이 윤활한다. 아래 패널 B는 메탄 개조로 GCH4 200 bar 탱크에서 가스 비례 밸브와 MFC, 가스 매니폴드, 가스 인젝터로 가고, 별도의 오일 탱크와 오일 펌프, 오일 미스트 라인이 베어링으로 이어지며 ECU가 재튜닝된다. 세 개조 지점에 1,2,3 번호가 붙어 있다.">
+          <figcaption>그림 2-5. 시판 RC 터보(패널 A, 등유+오일 한 줄 공급) vs 메탄 개조(패널 B). ① 독립 오일 윤활(오일 탱크 → 오일 펌프 → 미스트 라인 → 베어링), ② 가스 공급계(감압기 → 가스 비례 밸브/MFC → 매니폴드 → 가스 인젝터), ③ ECU 연료 맵 재튜닝과 EGT 감시·디레이팅. 두 패널 모두 유동은 왼쪽 → 오른쪽이다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-3-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 3-1</span><h3 class="formula-card__title">연료 질량유량과 발열량 — 메탄은 16 % 강하지만 질량은 14 % 덜 든다</h3></div>
+          <p class="formula-card__where">연소 열량식 · 화학양론 공기연료비</p>
+          <p class="formula-card__why">같은 열량(추력)을 내려면 질량유량은 발열량에 반비례한다. 또 1 kg 연료를 태우는 데 드는 공기량이 연료마다 달라, 연소기 유로·인젝터 설계가 바뀐다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">열량</span><span class="eq-body"><i>Q̇</i> = <i>ṁ</i><sub>f</sub> · LHV · <i>η</i><sub>b</sub></span></div>
+            <div class="eq-line"><span class="eq-label">질량비</span><span class="eq-body"><i>ṁ</i><sub>CH4</sub> / <i>ṁ</i><sub>kero</sub> = 43 / 50 = <strong>0.86</strong> (−14 %)</span></div>
+            <div class="eq-line"><span class="eq-label">공기연료비</span><span class="eq-body">(A/F)<sub>st</sub> : CH₄ <strong>17.1</strong> · 등유 <strong>14.7</strong> · C₂H₄ 14.7 · H₂ 34.3</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (CH₄)</span><span class="eq-body">2 O₂ + 7.52 N₂ → (64 + 210.6) / 16.04 = <strong>17.1 kg 공기/kg CH₄</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>f</sub></td><td><span class="sym-term">연료 질량유량</span> <span class="sym-origin">(fuel mass flow rate)</span><br><span class="sym-desc">RC 터보·로켓·DMRJ 모두 같은 기준으로 본다</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">LHV</td><td><span class="sym-term">낮은 발열량</span> <span class="sym-origin">(lower heating value)</span><br><span class="sym-desc">물이 수증기로 남을 때 1 kg을 태워 얻는 열. 등유 43 · CH₄ 50 · H₂ 120</span></td><td class="sym-unit-cell">MJ/kg</td></tr>
+            <tr><td class="sym-cell"><i>η</i><sub>b</sub></td><td><span class="sym-term">연소효율</span> <span class="sym-origin">(combustion efficiency)</span><br><span class="sym-desc">1장의 가정 0.95</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell">(A/F)<sub>st</sub></td><td><span class="sym-term">화학양론 공기연료비</span> <span class="sym-origin">(stoichiometric air-to-fuel ratio)</span><br><span class="sym-desc">1 kg 연료를 완전연소하는 데 필요한 공기 질량</span></td><td class="sym-unit-cell">kg/kg</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 메탄은 공기를 16 % 더 먹는다(17.1 vs 14.7). 같은 공기 유량 0.5 kg/s이면 화학양론 연료 유량은 오히려 14 % 적어진다(0.5/17.1 = 0.0292 kg/s vs 0.5/14.7 = 0.0340 kg/s). 발열량이 16 % 높아 EGT가 오르므로, 그 몫은 디레이팅 10~20 %로 덜어 낸다.</p>
+        </section>
+
+        <h3 id="sec3-2">3-2. 이원 연료 vs 전 계통 등유 통일 vs 단일 메탄화</h3>
+        <p>“등유로 갈까?”라는 질문에 대한 답이 이 표다. 세 안을 같은 기준으로 비교한다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. RC 터보 연료 전략 3안 비교 — 이원 연료 · 전 계통 등유 통일 · 단일 메탄화</caption>
+            <thead><tr><th>항목</th><th>① 이원 연료<br>(RC 터보 순정 등유 + 로켓·램 메탄)</th><th>② 전 계통 등유 통일<br>(Jet-A1/JP-8 + C₂H₄/GOX 토치)</th><th>③ 단일 메탄화<br>(GCH₄ 개조 RC 터보)</th></tr></thead>
+            <tbody>
+              <tr><th>RC 터보 개조</th><td>없음(순정 그대로)</td><td>없음(순정 그대로)</td><td><strong>3곳 개조</strong>(독립 윤활·가스 밸브·ECU·인젝터)</td></tr>
+              <tr><th>개발 기간</th><td>가장 짧음 (1~2년 내 시현)</td><td>짧음</td><td>2~3년+ (개조·시험 반복)</td></tr>
+              <tr><th>탱크·공급</th><td>2종(등유 + CH₄)</td><td><strong>1종(등유)</strong> · 상온</td><td>1종(메탄) — 탱크 625 L/100 kg(200 bar)</td></tr>
+              <tr><th>코킹·재활용</th><td>등유 구간 관리, 메탄 구간 깨끗</td><td>등유 코킹 관리 필요(벽온 600 K·퍼지)</td><td>코킹 최소, M 4~5 점화 보조 필요</td></tr>
+              <tr><th>DMRJ 상한</th><td>M 6.5~7.5 (등유 구간)</td><td>M 6.5~7.5 — M 10은 로켓 분담</td><td>같음(연료보다 벽온·해리가 먼저 한계)</td></tr>
+              <tr><th>주요 위험</th><td>연료계 2개 → 배관·밸브 이중화</td><td>등유 DMRJ M 10 불가 → 로켓 분담 필수</td><td>윤활·ECU·실화 3중 리스크</td></tr>
+              <tr><th>챌린지 적합</th><td>★★★ 1단계 추천</td><td>★★☆ 대안(단순함)</td><td>★☆☆ 2단계 고도화(최종 비행형)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-1. “빠른 시현·RC 터보 통합 = 등유”, “다년도 수백 회 무정비 재활용 = 나중에 LCH₄”. ①과 ②는 RC 터보를 건드리지 않는다는 점이 같고, ①은 로켓·램·DMRJ를 메탄으로 통일해 최종 LCH₄ 단계와 연료 계통을 이어 준다.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. DMRJ에서 메탄 vs 등유, 그리고 왜 마하 10은 안 되는가</h2>
+        <p>“이중램의 경우에도 메탄을 쓰면 좋나?” “이중램, 등유로 마하 10에 도달 가능한가?” 두 질문에 따로 답한다.</p>
+
+        <h3 id="sec4-1">4-1. DMRJ에서 메탄 — 좋은 점과 발목 잡는 점</h3>
+        <p><strong>좋은 점</strong>은 분명하다. 코킹이 최소라 반복 시험해도 채널·연소기가 깨끗하고, 발열량이 약 50 MJ/kg으로 JP-7(~43)보다 ~16 % 높으며, <strong>CH₄/GOX 로켓 펄스와 연료를 하나로 통일</strong>할 수 있다. 챌린지 관점에서 이 통일성은 큰 값어치다.</p>
+        <p><strong>DMRJ에서 제일 발목 잡는 점은 점화 지연이 길다는 것</strong>이다. 메탄은 C–H 결합이 튼튼해 <strong>수소(H₂)·에틸렌(C₂H₄)보다 불이 훨씬 늦게 붙는다</strong>. 초음속 연소기 체류시간(0.5~1 ms) 안에서 특히 <strong>천이 구간(마하 4~5)</strong>은 실화·점화 실패 위험이 크다. 충격파관 문헌의 대표 차수로 보면 1,200~1,500 K 부근에서 점화 지연이 <strong>CH₄ ~0.5~10 ms, C₂H₄ ~0.05~0.5 ms, H₂ ~0.02~0.2 ms</strong> 수준이다(온도·압력·희석에 따라 크게 변하며, 2,000 K 이상에서는 메탄도 훨씬 빨라진다 — 그래서 문제는 <strong>점화가 아니라 ‘붙기까지의 지연’</strong>이다). 그래서 실제 시험에서는 <strong>H₂/C₂H₄ 파일럿 분사, 캐비티(cavity) 화염보유기, 또는 CH₄/GOX 점화 토치</strong>를 반드시 곁들인다.</p>
+        <p>또 하나, 메탄의 흡열 냉각 한계는 <strong>~1.8~2.2 MJ/kg</strong> 수준으로, 마하 5~6 근처는 괜찮지만 그 위로 가면 <strong>촉매 분해 JP-7(~3.5 MJ/kg)</strong>이나 <strong>수소(~12~15 MJ/kg)</strong>보다 먼저 냉각 한계에 걸린다.</p>
+        <p>한 줄로 정리하면 <strong>「H₂ = 연소·냉각 최강 / C₂H₄ = 지상시험 점화 최강 / JP-7 = 비행 밀도·흡열 / CH₄ = 코킹 적고 로켓과 통일(단, 점화 보조 필수)」</strong>이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. DMRJ 점화 성향 비교 — 대표 차수(1,200~1,500 K 부근, 충격파관 문헌 대표값)</caption>
+            <thead><tr><th>연료</th><th>점화 지연(대표 차수)</th><th>층류 화염 속도(대표값)</th><th>DMRJ 체류 0.5~1 ms에서</th><th>챌린지에서의 역할</th></tr></thead>
+            <tbody>
+              <tr><th>CH₄ (메탄)</th><td>~0.5~10 ms</td><td>~0.38 m/s</td><td>단독은 위험 — 보조 필수</td><td>주연료 + C₂H₄/GOX 토치</td></tr>
+              <tr><th>C₂H₄ (에틸렌)</th><td>~0.05~0.5 ms</td><td>~0.68 m/s</td><td>여유 있음</td><td>점화 파일럿(토치)</td></tr>
+              <tr><th>H₂ (수소)</th><td>~0.02~0.2 ms</td><td>~2.8 m/s</td><td>매우 여유</td><td>점화 파일럿 또는 대형급</td></tr>
+              <tr><th>JP-7/등유</th><td>분해·예열 시 개선(보통)</td><td>~0.4 m/s급(증기)</td><td>예열 상태에 좌우</td><td>등유 통일 시 주연료</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. 점화 지연·화염 속도는 <strong>차수(order of magnitude)</strong>만 본다 — 값은 온도·압력·산소 농도에 따라 수십 배 변한다. 중요한 것은 <strong>CH₄가 C₂H₄·H₂보다 한 자릿수 느리다</strong>는 점이다.</figcaption>
+        </figure>
+
+        <h3 id="sec4-2">4-2. 등유 DMRJ가 마하 10에 못 가는 물리적 벽 3가지</h3>
+        <p>결론부터: <strong>등유 DMRJ 단독으로 마하 10은 사실상 불가능하다.</strong> 현실적 상한은 <strong>마하 6.5~7.5</strong> 근처이고, 마하 10은 H₂ 스크램제트나 로켓의 영역이다. 벽은 세 개다.</p>
+        <p><strong>① 열침전 한계 — 제일 먼저 걸린다.</strong> 촉매 흡열 분해를 쓴 JP-7 열침전이 <strong>~3~3.5 MJ/kg</strong>뿐이라, 마하 6~7 부근에서 연료만으로 벽을 식히는 게 바닥난다(수소는 ~12~15 MJ/kg). 마하 10 정체온도는 이상기체로 4,650~4,990 K, 실제로도 해리를 고려해 <strong>~4,000 K급</strong>이다(식 4-1).</p>
+        <p><strong>② 해리 손실과 정미 추력 붕괴.</strong> 연소기 안이 너무 뜨거워지면 연소열 상당수가 <strong>CO₂·H₂O 해리</strong>(분해)로 빨려 들어가고, 내부 마찰·충격파 손실과 기체 항력이 급증해 <strong>정미 추력이 0 근처로 주저앉는다</strong>.</p>
+        <p><strong>③ 2차 코킹 폭주.</strong> 열부하를 버티려고 연료 온도를 더 올리면 분해 가스가 다시 뭉쳐 카본(코킹)으로 채널을 막아 버린다. 재활용 추진기관에는 더 치명적이다.</p>
+        <p>실제 비행 기록이 경계선을 보여 준다 — <strong>X-51A(JP-7 등유)는 마하 5.1을 210초</strong> 순항했고, <strong>X-43A(H₂ 수소)는 마하 9.6을 약 10초</strong> 냈다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch02-photo4-x51a-51.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="B-52 폭격기 오른쪽 날개 아래에 X-51A 웨이브라이더가 매달려 비행하는 모습. 기수는 왼쪽을 향한다.">
+          <figcaption>그림 2-6. B-52 폭격기 날개 아래에 매달린 <strong>X-51A 웨이브라이더</strong>(2013년 5월, 마지막 4차 비행 직전). 이 비행에서 JP-7 등유 스크램제트로 <strong>마하 5.1에서 210초</strong>를 순항했고, 230해리를 6분 남짓에 날았다.<span class="credit">사진: U.S. Air Force / Bobbi Zapka, <a href="https://commons.wikimedia.org/wiki/File:X-51A_before_its_5.1_Mach_flight.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h3 id="sec4-3">4-3. 그럼 마하 10은 어떻게 가나 — 상승 통로 궤적</h3>
+        <p>“그럼 공기흡입 작동 한계까지 비행하고 이후는 밀도가 낮아지는 고도 상승을 하면서 가속하는 형태로 비행해야 하나?” 정확하다. 그게 모든 극초음속 복합사이클(TBCC·RBCC)의 <strong>정석 궤적</strong>이다.</p>
+        <div class="callout">
+          <strong>“가능한 비행 궤적인가?” — 예. 물리적으로 완전히 가능하고 검증된 정석 궤적이다.</strong>
+          X-15, 스페이스십(Spaceship), 각종 TBCC/TSTO 우주비행기 개념이 모두 이 방식이다. ① <strong>공기흡입 통로(고도 15~30 km, M 0 → 6~6.5)</strong>: 적당한 동압 띠(q ≈ 25~75 kPa)를 따라 날면서 높은 비추력(I<sub>sp</sub> 1,000 s+)으로 연료를 아끼며 속도를 쌓는다. ② <strong>풀업 전환</strong>: 등유 DMRJ 한계에 닿기 전에 기수를 들어 공기가 희박한 고도로 빠져나온 뒤, <strong>로켓 모드로 바꿔 M 6.5 → 10(고도 30 → 60 km)</strong>까지 밀어 올린다. ③ <strong>고고도 활공 재진입</strong>으로 운동에너지를 천천히 뺀다.
+        </div>
+        <p>왜 꼭 올라가면서 가속해야 하나. <strong>25 km에서 그대로 M 6 → 10으로 가속하면</strong> 동압(항력)은 64.2 → 178.4 kPa로 <strong>2.8배</strong>, 공력가열(∝ ρV³)은 (10/6)³ = <strong>4.6배</strong>로 폭발해 기체·노즐이 녹아 버린다. <strong>60 km로 올라가면</strong> 공기 밀도가 25 km의 <strong>약 1/130</strong>이라 마하 10(~3.15 km/s)에서도 <strong>동압이 약 1.5 kPa</strong>까지 확 줄어든다(식 4-2).</p>
+        <p>다만 실제로 날릴 때 꼭 챙겨야 할 <strong>현실 조건 4가지</strong>가 있다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-2. 상승 통로 궤적의 현실 조건 4가지 — 체크리스트</caption>
+            <thead><tr><th>#</th><th>조건</th><th>왜 중요한가</th><th>기준·수단</th></tr></thead>
+            <tbody>
+              <tr><th>1</th><td><strong>완만한 풀업 각도 10~25°</strong></td><td>급상승하면 항력·하중(g)·중력 손실이 급증하고, 너무 늦게 꺾으면 열부하가 폭발한다</td><td>풀업각 10~25°, M 6~6.5에서 시작</td></tr>
+              <tr><th>2</th><td><strong>공력 → RCS 블렌딩 전환</strong></td><td>동압 q가 ~5 kPa 아래로 떨어지면(고도 40~45 km 부근) 공력 조종면이 무력화된다</td><td>40~45 km에서 날개 → RCS(자세제어 추력기)로 매끄럽게 이양</td></tr>
+              <tr><th>3</th><td><strong>하강·재진입 열 관리(TPS)</strong></td><td>마하 10의 운동에너지를 한꺼번에 빼면 앞전·동체 밑면이 타 버린다</td><td>높은 받음각·고고도 활공으로 천천히 감속, 열보호재(TPS)</td></tr>
+              <tr><th>4</th><td><strong>수평 비행거리와 공역</strong></td><td>가속+감속을 다 합치면 수평 수백~1,000 km+가 필요하다</td><td>국내 육상 시험장 불가 → 대형 해상 공역 전제</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-2. 궤적 자체는 정답이지만, 실제 시현의 관건은 ① RC 터보~DMRJ 전환부 추진기 구현과 ② 재진입 열보호·해상 공역 확보다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch02-fig3-ascent-corridor.png" width="1600" height="1083" loading="lazy" decoding="async" alt="다중복합 사이클 상승 통로 개념도. 가로축 마하 0~11, 세로축 고도 8~70 km. 마하 10 기준 동압 등고선 1, 5, 25, 75, 150 kPa가 그려져 있고 25~75 kPa 영역이 공기흡입 통로로 파랗게 칠해져 있다. 검은 굵은 궤적이 M 0.6, 10.5 km에서 시작해 공기흡입 통로를 따라 M 6.6, 28 km에서 풀업하여 M 10, 60 km까지 올라가고, 청록 점선이 고고도 활공 재진입을 나타낸다. X-51A(M 5.1)와 X-43A(M 9.6) 기록점, 25 km와 60 km의 마하 10 동압 178 kPa와 1.54 kPa가 표시되어 있다.">
+          <figcaption>그림 2-7. 다중복합 사이클의 정석 상승 통로 — ① 공기흡입 통로(M 0~6.5, 15~30 km, q 25~75 kPa) → ② 완만한 풀업 전환(10~25°) → ③ 로켓 저밀도 가속(M 6.5~10, 30~60 km) → ④ 고고도 활공 재진입(TPS, 점선). 등고선은 마하 10 기준 동압 q = ½ρV² = 0.7 p M²[kPa]이고, X-51A·X-43A는 실제 비행 기록이다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-4-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-1</span><h3 class="formula-card__title">정체온도 — 마하가 오르면 공기는 마하의 제곱으로 뜨거워진다</h3></div>
+          <p class="formula-card__where">등엔트로피 정체 관계 · ★ 축소형 챌린지 2장(구 1장) 식 1-1과 같은 식 · γ = 1.4</p>
+          <p class="formula-card__why">마하 M으로 달리는 공기는 멈추는 순간 그만큼 뜨거워진다. 공기흡입 연소기와 노즐 벽이 견뎌야 할 온도가 이 값이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body"><i>T</i><sub>0</sub> = <i>T</i><sub>∞</sub> [ 1 + ((<i>γ</i> − 1)/2) <i>M</i><sup>2</sup> ] = <i>T</i><sub>∞</sub> [ 1 + 0.2 <i>M</i><sup>2</sup> ]</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (18 km, M 6)</span><span class="eq-body"><i>T</i><sub>0</sub> = 216.65 × (1 + 0.2 × 36) = 216.65 × 8.2 = <strong>1,777 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (25 km, M 6.5)</span><span class="eq-body">221.55 × 9.45 = <strong>2,094 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (25 km, M 7.5)</span><span class="eq-body">221.55 × 12.25 = <strong>2,714 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (25 km, M 10)</span><span class="eq-body">221.55 × 21 = <strong>4,653 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (60 km, M 10)</span><span class="eq-body">247.02 × 21 = <strong>4,990 K</strong>  (해리 흡수로 실제 ~4,000 K급)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>0</sub></td><td><span class="sym-term">전온도(정체 온도)</span> <span class="sym-origin">(total / stagnation temperature)</span><br><span class="sym-desc">흐름을 완전히 멈췄을 때의 온도 — 연소기·노즐 벽이 견뎌야 할 온도</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>∞</sub></td><td><span class="sym-term">자유류 정온도</span> <span class="sym-origin">(freestream static temperature)</span><br><span class="sym-desc">표준대기 값: 18 km 216.65 K, 25 km 221.55 K, 60 km 247.02 K</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>M</i></td><td><span class="sym-term">마하 수</span> <span class="sym-origin">(Mach number)</span><br><span class="sym-desc">흐름 속도 ÷ 그 지점 음속</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell"><i>γ</i></td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">공기 1.4 → (γ−1)/2 = 0.2</span></td><td class="sym-unit-cell">무차원</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 마하 10 정체온도는 이상기체로 4,650~4,990 K다. 실제로는 CO₂·H₂O가 해리하며 열을 먹어 <b>~4,000 K급으로 묶이는데, 그 해리 손실이 곧 추력 손실</b>이다(4-2절 ②).</p>
+        </section>
+
+        <section class="formula-card" id="eq-4-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-2</span><h3 class="formula-card__title">동압 — 같은 마하 10이라도 고도가 다르면 116배 차이</h3></div>
+          <p class="formula-card__where">동압 정의 · 이상기체 음속 a = √(γRT) · USSA1976 표준대기(기하 고도)</p>
+          <p class="formula-card__why">동압 q는 ½ρV²로 정의된다. V = M·a이고 a² = γRT이므로, q = ½ρM²γRT = (γ/2) p M²가 된다 — 이상기체에서는 <strong>같은 마하에서 동압이 정압 p에만 비례</strong>한다. 고도를 올리면 정압이 줄어 동압이 급감한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body"><i>q</i> = ½ <i>ρ</i> <i>V</i><sup>2</sup> = (γ/2) <i>p</i> <i>M</i><sup>2</sup> = 0.7 <i>p</i> <i>M</i><sup>2</sup></span></div>
+            <div class="eq-line"><span class="eq-label">속도 (25 km)</span><span class="eq-body"><i>V</i> = 10 × 298.4 = 2,984 m/s  (<i>ρ</i> 0.04008 kg/m³)</span></div>
+            <div class="eq-line"><span class="eq-label">동압 (25 km)</span><span class="eq-body"><i>q</i> = ½ × 0.04008 × 2984² = <strong>178.4 kPa</strong></span></div>
+            <div class="eq-line"><span class="eq-label">검산 (0.7 p M²)</span><span class="eq-body">0.7 × 2.549 kPa × 100 = <strong>178.4 kPa</strong> ✔</span></div>
+            <div class="eq-line"><span class="eq-label">속도 (60 km)</span><span class="eq-body"><i>V</i> = 10 × 315.1 = 3,151 m/s  (<i>ρ</i> 3.10×10<sup>−4</sup> kg/m³)</span></div>
+            <div class="eq-line"><span class="eq-label">동압 (60 km)</span><span class="eq-body"><i>q</i> = ½ × 3.10×10<sup>−4</sup> × 3151² = <strong>1.54 kPa</strong>  (0.7 × 0.0220 × 100 ✔)</span></div>
+            <div class="eq-line"><span class="eq-label">비</span><span class="eq-body"><i>q</i><sub>25</sub>/<i>q</i><sub>60</sub> = <i>p</i><sub>25</sub>/<i>p</i><sub>60</sub> = <strong>116배</strong>,  <i>ρ</i><sub>25</sub>/<i>ρ</i><sub>60</sub> = <strong>129배</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>q</i></td><td><span class="sym-term">동압(동적 압력)</span> <span class="sym-origin">(dynamic pressure)</span><br><span class="sym-desc">흐름의 운동에너지 밀도 ½ρV². 항력·흡입구 압축과 직결된다</span></td><td class="sym-unit-cell">kPa</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i></td><td><span class="sym-term">공기 밀도</span> <span class="sym-origin">(air density)</span><br><span class="sym-desc">25 km 0.04008, 60 km 3.10×10⁻⁴ kg/m³</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+            <tr><td class="sym-cell"><i>V</i></td><td><span class="sym-term">비행 속도</span> <span class="sym-origin">(flight speed)</span><br><span class="sym-desc">V = M·a. 25 km 2,984 m/s, 60 km 3,151 m/s</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>a</i></td><td><span class="sym-term">음속</span> <span class="sym-origin">(speed of sound)</span><br><span class="sym-desc">a = √(γRT). 25 km 298.4 m/s, 60 km 315.1 m/s</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>p</i></td><td><span class="sym-term">정압(정적 압력)</span> <span class="sym-origin">(static pressure)</span><br><span class="sym-desc">25 km 2.549 kPa, 60 km 0.0220 kPa(22.0 Pa)</span></td><td class="sym-unit-cell">kPa</td></tr>
+            <tr><td class="sym-cell"><i>γ</i>, <i>R</i></td><td><span class="sym-term">비열비, 공기 기체상수</span> <span class="sym-origin">(ratio of specific heats, gas constant)</span><br><span class="sym-desc">γ 1.4 · R 287.05 J/(kg·K)</span></td><td class="sym-unit-cell">무차원, J/(kg·K)</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 밀도비는 129배인데 동압비는 116배인 이유는 <b>60 km의 온도(247.0 K)가 25 km(221.6 K)보다 높아 음속이 5.6 % 커진 몫</b>이다(V가 5.6 % 커지면 V²는 11.5 % 커져 비가 129 → 116으로 줄어든다). 129와 116은 모순이 아니라 같은 식의 두 얼굴이다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-4-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 4-3</span><h3 class="formula-card__title">비행거리 — 가속·감속을 다 합치면 수백~1,000 km+</h3></div>
+          <p class="formula-card__where">등속 근사 s = V̄ · t · 표 4-2의 조건 4</p>
+          <p class="formula-card__why">궤적의 각 단계는 속도 × 시간만큼 수평으로 나아간다. 이것을 다 더하면 시험 공역이 얼마나 큰지 알 수 있다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body"><i>s</i> = <i>V̄</i> · <i>t</i></span></div>
+            <div class="eq-line"><span class="eq-label">공기흡입</span><span class="eq-body">200 s × 1.6 km/s (M 5~6.5, 25 km) = <strong>320 km</strong></span></div>
+            <div class="eq-line"><span class="eq-label">풀업·로켓</span><span class="eq-body">60 s × 2.8 km/s = <strong>168 km</strong></span></div>
+            <div class="eq-line"><span class="eq-label">재진입 활공</span><span class="eq-body">300 s × 2.0 km/s = <strong>600 km</strong></span></div>
+            <div class="eq-line"><span class="eq-label">합계</span><span class="eq-body">320 + 168 + 600 ≈ <strong>1,090 km</strong>  (수평 수백~1,000 km+)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>s</i></td><td><span class="sym-term">수평 비행거리</span> <span class="sym-origin">(horizontal range)</span><br><span class="sym-desc">가속·감속 단계를 포함한 지면 기준 거리</span></td><td class="sym-unit-cell">km</td></tr>
+            <tr><td class="sym-cell"><i>V̄</i></td><td><span class="sym-term">단계 평균 속도</span> <span class="sym-origin">(mean speed)</span><br><span class="sym-desc">공기흡입 1.6, 로켓 2.8, 활공 2.0 km/s 가정</span></td><td class="sym-unit-cell">km/s</td></tr>
+            <tr><td class="sym-cell"><i>t</i></td><td><span class="sym-term">단계 지속 시간</span> <span class="sym-origin">(duration)</span><br><span class="sym-desc">200 / 60 / 300 s 가정 — 시험 계획에 따라 달라지는 값</span></td><td class="sym-unit-cell">s</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 1,000 km급 수평 거리는 <b>한반도 남북 길이(약 1,100 km)에 맞먹는다</b>. 국내 육상 시험장은 불가능하고 대형 해상 공역이 전제가 된다.</p>
+        </section>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch02-photo5-x43a.jpg" width="1300" height="1040" loading="lazy" decoding="async" alt="NASA X-43A 하이퍼-X의 상상도. 검은 쐐기형 기체가 구름 위 고고도에서 왼쪽 기수를 향해 날고 있다.">
+          <figcaption>그림 2-8. NASA <strong>X-43A</strong>(하이퍼-X)의 상상도(1999). 수소(H₂) 스크램제트로 2004년 <strong>마하 9.6을 약 10초</strong>간 냈다 — 등유 DMRJ가 닿지 못하는 마하 10 영역이 수소·로켓의 몫임을 보여 주는 실제 기록이다.<span class="credit">그림: NASA, <a href="https://commons.wikimedia.org/wiki/File:X43a2_nasa_scramjet.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 등유(Jet-A1/JP-8) 선택 시 코킹 제어 실전 루틴</h2>
+        <p>“등유로 갈까?”로 결정했다면, 승부는 <strong>코킹을 어떻게 막느냐</strong>다. 원칙은 세 줄이다.</p>
+        <div class="callout">
+          <strong>등유 코킹 제어 3원칙</strong>
+          ① <strong>벽온 600 K 이하 관리</strong> — 고유속 채널(대류 열전달 ↑ → 같은 열에 벽온 ↓) + TBC(열차단 코팅) + 단시간 5~30 s 런.<br>
+          ② <strong>저황·고정제 등유 선정 + 런 직후 퍼지</strong> — Jet-A1/JP-8/Exxsol계 가운데 황이 적고 안정제가 든 것. 런 직후 <strong>N₂·용제 퍼지</strong>로 잔류 연료를 씻어낸다.<br>
+          ③ <strong>소형 C₂H₄/GOX 점화 토치</strong> — M 4~5 천이 구간의 점화 지연을 메워 점화 안정성을 확보한다.
+        </div>
+
+        <section class="formula-card" id="eq-5-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 5-1</span><h3 class="formula-card__title">벽온 600 K에서 버틸 수 있는 열침전 — 일반 등유는 0.7 MJ/kg뿐</h3></div>
+          <p class="formula-card__where">현열 냉각 한계 · 액체 등유 평균 비열 ~2.2 kJ/(kg·K)</p>
+          <p class="formula-card__why">분해·촉매 흡열을 쓰지 않고 벽온을 600 K 이하로만 지키면, 연료가 흡수할 수 있는 열은 비열 × 온도차가 전부다. 이 값이 작으면 같은 열부하에 유량이 훨씬 많이 든다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정의</span><span class="eq-body">Δ<i>h</i> = <i>c̄</i><sub>p</sub> (<i>T</i><sub>wall</sub> − <i>T</i><sub>in</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (600 K)</span><span class="eq-body">Δ<i>h</i> = 2.2 × (600 − 300) = 660 kJ/kg = <strong>0.66 MJ/kg</strong> (≈ 0.7)</span></div>
+            <div class="eq-line"><span class="eq-label">1 MW 유량</span><span class="eq-body"><i>ṁ</i> = 1.0 / 0.7 = <strong>1.43 kg/s</strong>  (JP-7 0.33 kg/s의 4.3배)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>wall</sub></td><td><span class="sym-term">채널 벽온</span> <span class="sym-origin">(wall temperature)</span><br><span class="sym-desc">등유 코킹 임계는 600~700 K+. 여기서는 보수적으로 600 K</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>c̄</i><sub>p</sub></td><td><span class="sym-term">등유 평균 정압 비열</span> <span class="sym-origin">(mean specific heat)</span><br><span class="sym-desc">액체 등유 300~600 K 구간 대표값 2.2 kJ/(kg·K)</span></td><td class="sym-unit-cell">kJ/(kg·K)</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>in</sub></td><td><span class="sym-term">채널 입구 연료 온도</span> <span class="sym-origin">(inlet fuel temperature)</span><br><span class="sym-desc">탱크 상온 300 K</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">Δ<i>h</i></td><td><span class="sym-term">벽온 한계 열침전</span> <span class="sym-origin">(wall-limited heat sink)</span><br><span class="sym-desc">0.66 MJ/kg. JP-7의 촉매 흡열 3.0 MJ/kg과 비교</span></td><td class="sym-unit-cell">MJ/kg</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 등유로 1 MW를 감당하는 길은 셋 — ① 유량을 늘린다(1.43 kg/s), ② 벽온을 올려 JP-7 촉매 흡열(3.0 MJ/kg, 0.33 kg/s)을 쓴다, ③ <b>런을 짧게(5~30 s)</b> 해 누적 열·코킹 성장을 줄인다. 챌린지 1단계는 ③ + ①의 조합이다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 등유(Jet-A1/JP-8) 코킹 제어 실전 루틴 — 언제 · 무엇을 · 기준 · 확인</caption>
+            <thead><tr><th>단계</th><th>무엇을</th><th>정량 기준(초안)</th><th>확인 방법</th></tr></thead>
+            <tbody>
+              <tr><th>① 설계·운전</th><td>벽온 600 K 이하 · 고유속 채널 · TBC 코팅 · 단시간 런</td><td>벽온 ≤ 600 K, 런 5~30 s, 30 s 냉각 연료 42.9 kg(표 6-1)</td><td>벽 열전대 3점+ · 채널 차압 상승 감시</td></tr>
+              <tr><th>② 연료 선정</th><td>저황·고정제 등유(Jet-A1/JP-8/Exxsol계)</td><td>황 최소(저황 등유), 산화 안정제 포함</td><td>성적서 확인 · 사전 가열 시험으로 잔탄 측정</td></tr>
+              <tr><th>③ 런 직후 퍼지</th><td>N₂ 퍼지 + 용제 세정</td><td>채널 체적의 10~20배 이상, 런 종료 후 즉시</td><td>출구 잔류 연료·차압 복귀 확인</td></tr>
+              <tr><th>④ 점화 보조</th><td>소형 C₂H₄/GOX 점화 토치</td><td>M 4~5 천이, 점화 지연 ≤ 체류시간(0.5~1 ms)</td><td>불꽃 감지(광·이온) · 점화 실패 인터록(I-07)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1. 첫 줄의 “30 s 냉각 연료 42.9 kg”은 일반 등유를 벽온 600 K로 운용할 때(Δh 0.7 MJ/kg)의 값이다. JP-7 촉매 흡열(3.0)이면 10.0 kg으로 줄어든다(표 6-1).</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. Python 계산 &amp; 손계산 예제 2문항</h2>
+        <p>이 장의 표·그래프는 모두 <code>fuel_regen_cooling_compare.py</code>에서 나왔다. 표준 라이브러리만 쓰므로 <code>python3 fuel_regen_cooling_compare.py</code> 한 줄이면 CSV를 다시 만들고 요약표를 출력한다. 기준은 <strong>열부하 1.0 MW · 100 kg 저장 탱크 · 30 s 런</strong>이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 1 MW 열부하를 식히는 연료 6종 — 설계 열침전·코킹 여유·필요 유량·30 s 질량·100 kg 탱크 부피</caption>
+            <thead><tr><th>연료</th><th>Δh 설계 [MJ/kg]</th><th>한계 [MJ/kg]</th><th>코킹 여유 [%]</th><th>1 MW 필요 유량 [kg/s]</th><th>30 s 질량 [kg]</th><th>100 kg 탱크 [L]</th><th>탱크 사용률 [%]</th></tr></thead>
+            <tbody>
+              <tr><th>RP-1 / JP-7 (촉매 흡열)</th><td>3.0</td><td>3.5</td><td>14.3</td><td>0.333</td><td>10.00</td><td>123.5</td><td>10.0</td></tr>
+              <tr><th>Jet-A1 / JP-8 (벽온 600 K)</th><td>0.7</td><td>0.8</td><td>12.5</td><td><strong>1.429</strong></td><td>42.86</td><td>125.0</td><td>42.9</td></tr>
+              <tr><th>GCH₄ (200 bar 기체)</th><td>1.5</td><td>1.8</td><td>16.7</td><td>0.667</td><td>20.00</td><td>625.0</td><td>20.0</td></tr>
+              <tr><th>LCH₄ (초임계 5 MPa+)</th><td>1.8</td><td>2.2</td><td>18.2</td><td>0.556</td><td>16.67</td><td>236.4</td><td>16.7</td></tr>
+              <tr><th>C₂H₄ (200 bar 기체)</th><td>1.6</td><td>1.8</td><td>11.1</td><td>0.625</td><td>18.75</td><td>444.4</td><td>18.8</td></tr>
+              <tr><th>LH₂ (액체)</th><td>12.0</td><td>15.0</td><td>20.0</td><td><strong>0.083</strong></td><td>2.50</td><td><strong>1,408.5</strong></td><td>2.5</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-1. 배포 CSV(<code>fuel_regen_cooling_compare.csv</code>)의 ‘fuel’ 6행. 400 N CH₄/GOX 펄스 로켓의 연료 유량 0.0309 kg/s로는 LCH₄ 냉각 능력이 55.6 kW(GCH₄ 46.4 kW)에 그쳐, 1 MW에는 한계의 14.7배(18.0배)가 필요하다 — 식 2-4.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-2. 마하 10 비행 동압 — USSA1976 기하 고도 (q = ½ρV² = 0.7 p M²)</caption>
+            <thead><tr><th>고도 [km]</th><th>T [K]</th><th>p [kPa]</th><th>ρ [kg/m³]</th><th>a [m/s]</th><th>V(M 10) [m/s]</th><th>q(M 10) [kPa]</th><th>q / q(60 km)</th></tr></thead>
+            <tbody>
+              <tr><td>15</td><td>216.65</td><td>12.112</td><td>0.1948</td><td>295.1</td><td>2,951</td><td>847.8</td><td>551.6</td></tr>
+              <tr><td>18</td><td>216.65</td><td>7.565</td><td>0.1216</td><td>295.1</td><td>2,951</td><td>529.6</td><td>344.5</td></tr>
+              <tr><td>20</td><td>216.65</td><td>5.529</td><td>0.0889</td><td>295.1</td><td>2,951</td><td>387.1</td><td>251.8</td></tr>
+              <tr><td><strong>25</strong></td><td>221.55</td><td>2.549</td><td>0.04008</td><td>298.4</td><td>2,984</td><td><strong>178.4</strong></td><td><strong>116.1</strong></td></tr>
+              <tr><td>30</td><td>226.51</td><td>1.197</td><td>0.01841</td><td>301.7</td><td>3,017</td><td>83.8</td><td>54.5</td></tr>
+              <tr><td>40</td><td>250.35</td><td>0.2871</td><td>0.00400</td><td>317.2</td><td>3,172</td><td>20.1</td><td>13.1</td></tr>
+              <tr><td>45</td><td>264.16</td><td>0.1491</td><td>0.00197</td><td>325.8</td><td>3,258</td><td>10.4</td><td>6.8</td></tr>
+              <tr><td><strong>60</strong></td><td>247.02</td><td>0.0220</td><td>3.10×10<sup>−4</sup></td><td>315.1</td><td>3,151</td><td><strong>1.54</strong></td><td><strong>1.0</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-2. 배포 CSV의 ‘altitude_M10’ 8행. 25 km → 60 km에서 <strong>밀도는 129배, 동압은 116배</strong> 차이다. 마하 10에서 25 km의 동압 178 kPa는 공기흡입 통로의 상한(75 kPa)의 2.4배 — 그래서 60 km로 올라가야 한다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>예제 1. 1 MW 열부하 — JP-7 vs LCH₄ vs LH₂의 냉각 유량과 100 kg 탱크</strong>
+          <i>Q̇</i> = 1.0 MW를 JP-7(Δh 3.0 MJ/kg), LCH₄(1.8 MJ/kg), LH₂(12 MJ/kg)로 흡수한다. (1) 최소 냉각 유량을 구하라. (2) 100 kg 저장 탱크의 부피(밀도 810 / 423 / 71 kg/m³)와 그 비를 구하라. (3) 30초 런에 드는 질량과 탱크 사용률을 구하라. (4) 같은 1 MW를 일반 Jet-A1로 벽온 600 K 이하에서 감당하면 유량은 얼마인가?
+        </div>
+        <p><strong>풀이.</strong> (1) <i>ṁ</i> = <i>Q̇</i>/Δ<i>h</i> → JP-7 1.0/3.0 = <strong>0.333 kg/s</strong>, LCH₄ 1.0/1.8 = <strong>0.556 kg/s</strong>, LH₂ 1.0/12 = <strong>0.0833 kg/s</strong>. (2) <i>V</i> = <i>m</i>/<i>ρ</i> → JP-7 100/810 = 0.1235 m³ = <strong>123.5 L</strong>, LCH₄ 100/423 = <strong>236.4 L</strong>, LH₂ 100/71 = <strong>1,408.5 L</strong>; 비 <strong>1 : 1.91 : 11.41</strong>. (3) <i>m</i> = <i>ṁ</i> × 30 s → JP-7 <strong>10.0 kg</strong>(10.0 %), LCH₄ <strong>16.7 kg</strong>(16.7 %), LH₂ <strong>2.5 kg</strong>(2.5 %). (4) Δ<i>h</i> = 2.2 × (600 − 300) = 0.66 → 설계 0.7 MJ/kg → <i>ṁ</i> = 1.0/0.7 = <strong>1.43 kg/s</strong> — JP-7의 4.3배다(식 5-1).</p>
+        <div class="callout">
+          <strong>예제 2. 25 km vs 60 km, 마하 10 동압 — 129배인가 116배인가</strong>
+          표준대기(USSA1976 기하 고도)에서 25 km는 T 221.55 K · p 2.549 kPa · ρ 0.04008 kg/m³, 60 km는 T 247.02 K · p 0.0220 kPa · ρ 3.10×10⁻⁴ kg/m³다. (1) 각 고도의 음속 a와 마하 10 속도 V를 구하라. (2) q = ½ρV²로 동압을 구하라. (3) q = 0.7 p M²로 검산하라. (4) 밀도비와 동압비를 각각 구하고, 왜 다른지 설명하라.
+        </div>
+        <p><strong>풀이.</strong> (1) <i>a</i> = √(1.4 × 287.05 × <i>T</i>) → 25 km <strong>298.4 m/s</strong>, 60 km <strong>315.1 m/s</strong>; <i>V</i> = 10<i>a</i> → <strong>2,984 m/s</strong>, <strong>3,151 m/s</strong>. (2) <i>q</i><sub>25</sub> = ½ × 0.04008 × 2984² = <strong>178.4 kPa</strong>; <i>q</i><sub>60</sub> = ½ × 3.10×10⁻⁴ × 3151² = <strong>1.54 kPa</strong>. (3) 0.7 × 2.549 × 100 = <strong>178.4 kPa</strong> ✔; 0.7 × 0.0220 × 100 = <strong>1.54 kPa</strong> ✔. (4) 밀도비 ρ<sub>25</sub>/ρ<sub>60</sub> = 0.04008 / 3.10×10⁻⁴ = <strong>129배</strong>(≈130배). 동압비 <i>q</i><sub>25</sub>/<i>q</i><sub>60</sub> = 178.4 / 1.54 = <strong>116배</strong>. 다른 이유는 <strong>60 km의 온도가 25 K 높아 음속이 5.6 % 크고</strong> V²가 11.5 % 커진 몫이다 — 같은 마하에서 q는 정압에만 비례하므로(0.7 p M²) 비는 129/1.115 ≈ 116이 된다.</p>
+        <p><strong>덧붙임.</strong> 25 km에서 그대로 M 6 → 10으로 가속하면 q는 0.7 × 2.549 × 36 = 64.2 kPa에서 178.4 kPa로 <strong>2.78배</strong>(항력), 공력가열(∝ ρV³)은 (10/6)³ = <strong>4.63배</strong>가 된다 — 표 4-2의 “미리 올라가야 한다”가 이 숫자다.</p>
+
+        <h2 id="sec7">7. 초안이 남긴 열린 결정 — 3~5장·확정본에서 정할 것</h2>
+        <p>이 장은 초안이므로, 정하지 못한 것과 다음에 정할 기준을 분명히 남긴다.</p>
+        <div class="callout">
+          <strong>미결·추후 확정 항목 (열린 결정)</strong>
+          ① <strong>최종 연료 확정</strong> — 등유 통일(②) vs 이원 연료(①) vs LCH₄ 단일(③). 이 장의 추천은 “1단계 이원 또는 등유 통일 → 최종 비행형 LCH₄”다.<br>
+          ② <strong>순정 RC 터보 기종 및 오일 혼합비</strong> — ★ 축소형 챌린지 2장(구 1장)의 250 N급 후보(공기 0.45~0.55 kg/s)의 실측 유량·최대 EGT·허용 입구 온도와, 오일 3~5 %의 정확한 비율·오일 종류.<br>
+          ③ <strong>점화 보조 가스</strong> — C₂H₄ vs H₂ (토치 방식: C₂H₄/GOX 소형 토치 vs H₂ 파일럿 분사). 안전·공급·비용 비교 필요.<br>
+          ④ <strong>1단계 수냉 시험 설비 방식</strong> — GCH₄ + 외부 수냉(물 재킷) vs 등유 + 수냉/벽온 제어. 물 유량·열교환기·배수 처리까지 포함.<br>
+          ⑤ <strong>고순도 메탄 공급처</strong> — 99.9 %+ 실린더/탱크 공급, 황·중질 성분 성적서.<br>
+          ⑥ <strong>극저온 설비 소유·임대</strong> — LCH₄ 단계의 진공 단열 배관·극저온 밸브·보일오프 처리.<br>
+          ⑦ <strong>TBC 코팅 소재·두께</strong> — 등유 벽온 600 K 유지용 열차단 코팅(YSZ계 등) 사양.<br>
+          ⑧ <strong>해상 공역·시험장</strong> — 마하 10 상승 통로(수평 수백~1,000 km)를 위한 대형 해상 공역 확보 시점.
+        </div>
+
+        <h2 id="sec8">8. 다운로드 — 스크립트와 결과 CSV</h2>
+        <p>이 장의 표·그래프는 아래 두 파일에서 나왔다. 스크립트는 표준 라이브러리만 쓰고, 머리말 docstring에 가정·식·단위를 모두 적었다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">fuel_regen_cooling_compare.py — 재생냉각·코킹·탱크·동압 1차 비교 계산기</span>
+            <span class="dl-card__d">연료 6종(JP-7, Jet-A1 600 K, GCH₄, LCH₄, C₂H₄, LH₂)의 열침전·코킹 여유·1 MW 필요 유량·30 s 질량·100 kg 탱크 부피·400 N CH₄/GOX 로켓의 냉각 여유(식 2-1~2-5, 5-1)와, USSA1976 표준대기로 고도 15~60 km의 마하 10 동압(식 4-2)을 계산한다.</span>
+            <span class="dl-card__meta">fuel_regen_cooling_compare.py · 11,714 B<br>sha256 fe54668c…caeabd32</span>
+            <a class="dl-btn" href="assets/downloads/fuel_regen_cooling_compare.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 14행 × 27열</span>
+            <span class="dl-card__t">fuel_regen_cooling_compare.csv — 연료 6행 + 고도 8행</span>
+            <span class="dl-card__d">record_type으로 구분한다. 연료 행: LHV_MJkg · rho_storage_kgm3 · T_storage_C · dH_design_MJkg · dH_limit_MJkg · T_wall_limit_K · Qdot_MW · mdot_cool_kgs · coke_margin_pct · mass_30s_kg · tank_L_per_100kg · tank_used_pct_30s · rocket_mdot_fuel_400N_kgs · rocket_cool_kW_400N · dH_needed_1MW_400N_MJkg · deficit_vs_limit_x. 고도 행(altitude_M10): altitude_km · T_K · p_kPa · rho_kgm3 · a_ms · V_M10_ms · q_M10_kPa · q_ratio_vs_60km.</span>
+            <span class="dl-card__meta">fuel_regen_cooling_compare.csv · 2,514 B · 14행<br>sha256 30abaa47…f60171d</span>
+            <a class="dl-btn" href="assets/downloads/fuel_regen_cooling_compare.csv" download>결과 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 fuel_regen_cooling_compare.py</code>. 변수 <code>Q_DOT</code>(1.0 MW), <code>TANK_KG</code>(100 kg), <code>RUN_S</code>(30 s), <code>ROCKET_F</code>(400 N), <code>ROCKET_ISP</code>(300 s), <code>ROCKET_OF</code>(3.4), <code>FUELS</code>·<code>ALTS_KM</code>만 바꾸면 다른 조건이 바로 계산된다.</p>
+
+        <h2 id="sec9">9. 정리 — 그리고 다음</h2>
+        <p>이 장의 답을 한 줄로 줄이면 이렇다. <strong>“빠른 시현·RC 터보 통합은 등유(Jet-A1/JP-8) 통일 + 소형 C₂H₄/GOX 점화 토치, 다년도 무정비 재활용·비행형은 고순도 LCH₄ 재생냉각(임계압 4.6 MPa+), 1단계 지상시험은 GCH₄ + 외부 수냉 또는 등유 + 수냉·벽온 제어.”</strong></p>
+        <p>숫자로 다시 묶으면 — 1 MW 열부하에 JP-7 <strong>0.333 kg/s</strong> · LCH₄ <strong>0.556 kg/s</strong> · LH₂ <strong>0.083 kg/s</strong>, 100 kg 탱크 <strong>123.5 / 236.4 / 1,408.5 L</strong>(1 : 1.9 : 11.4), 코킹 여유 <strong>12~18 %</strong>, 400 N CH₄/GOX 로켓의 냉각 능력 <strong>55.6 kW</strong>(1 MW에 14.7배 부족), 마하 10 동압 <strong>25 km 178.4 kPa vs 60 km 1.54 kPa</strong>(밀도 129배·동압 116배)다. 등유 DMRJ 상한은 <strong>M 6.5~7.5</strong>, 마하 10은 H₂/로켓의 몫이며, 궤적은 <strong>공기흡입(15~30 km) → 풀업(10~25°) → 로켓(30~60 km) → 활공 재진입</strong>이 정석이다.</p>
+        <p>이 장으로 ★ 축소형 챌린지 4장(구 2장, 초안)이 끝난다. 다음은 <a href="p21-ch03.html">5장(구 3장, 초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a>이다 — 이 연료를 싣는 기체 형상·CG·흡입구 립·회수까지 잇는다. ★ 챌린지의 나머지 장(4~5장)은 이어서 집필되고, 다음 순번은 <strong>13편 「SR-71과 J58 완전 해부」</strong>다. 7절의 열린 결정(특히 ① 최종 연료와 ④ 1단계 수냉 방식)부터 정하면 3장 설계가 바로 내려간다. ★ 챌린지 <a href="p21-ch09.html">★ 축소형 챌린지 1장(구 9장, 초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1</a>도 8장의 공력 DB를 읽어 3-DOF 궤적을 적분한다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>fuel_regen_cooling_compare.py</code>에서 <code>Q_DOT</code>를 0.87 MW(1장의 마하 5 히터)로 바꿔 표 6-1의 유량이 비례해 줄어드는지 확인하기. ② <code>FUELS</code>에서 LCH₄의 <code>dh</code>를 1.8 → 2.2로 올려 코킹 여유가 0 %가 되는지 보기. ③ <code>ALTS_KM</code>에 10 km를 넣어 마하 10 동압(약 1.85 MPa — 25 km의 10배)을 계산해, 왜 25 km에서도 안 되는지 몸으로 느끼기. ④ 예제 2를 손계산으로 다시 풀어 178.4 kPa와 1.54 kPa를 얻고, 0.7 p M²와 ½ρV²가 같은지 확인하기. ⑤ 400 N 로켓(O/F 3.4)의 메탄 유량 0.0309 kg/s를 식 2-4로 다시 계산해 보기.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="https://ntrs.nasa.gov/search?q=methane%20regenerative%20cooling%20rocket%20coking" rel="noopener">NASA NTRS — methane regenerative cooling / coking 문헌</a> · <a href="https://commons.wikimedia.org/wiki/File:SpaceX_sea-level_Raptor_at_Hawthorne_-_2.jpg" rel="noopener">Wikimedia Commons — SpaceX Raptor</a> · <a href="https://commons.wikimedia.org/wiki/File:Blue_Origin_BE-4_rocket_engine,_sn_103,_April_2018_--_LCH4_inlet_side_view.jpg" rel="noopener">Wikimedia Commons — Blue Origin BE-4 (LCH₄ inlet)</a> · <a href="https://www.nasa.gov/history/x-43a/" rel="noopener">NASA — X-43A (Hyper-X)</a> · <a href="https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104467/x-51a-waverider/" rel="noopener">U.S. Air Force — X-51A Waverider</a> · <a href="https://www.grc.nasa.gov/www/atmos/" rel="noopener">NASA — Earth Atmosphere Model (USSA)</a> · <a href="p21-ch01.html">★ 축소형 챌린지 2장(구 1장). 지상연소 시험 — 직접연결식으로 터보·램·로켓·DMRJ 천이를 검증한다</a> · <a href="p21-ch03.html">★ 축소형 챌린지 5장(구 3장, 초안). 챌린지 비행체 형상 · 공력 통합 설계</a> · <a href="p21-ch04.html">★ 축소형 챌린지 6장(구 4장, 초안). 스컹크 웍스식 단기 비행 바탕 자료 팩</a> · <a href="sup2-ch10.html">9편 10장. 연료를 더 넣으면 목이 조여 온다 — DMRJ 연소기 1D 해석</a> · <a href="sup2-ch11.html">9편 11장. X-51A 추정 1D 연소기 해석</a> · <a href="p17-ch07.html">11편 7장. 초음속·극초음속 흡입구</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p21-ch15.html">
+          <span class="k">이전 글</span>
+          <span class="t">★ 축소형 vs 실현형 비교 2장(구 15장, 초안). 전 단계 궤적 한눈 비교 — 축소형 A·B·C·C′ vs 실현형 기준선·닫힌 해 A·B′</span>
+        </a>
+        <a class="next" href="p21-backup-ch06-gch4-rde.html">
+          <span class="k">다음 글</span>
+          <span class="t">[이전 검토 · 백업] 축소형 8장(구 6장) — 소형 RDE 단독 펄스 로켓 (GCH₄/GOX 기준)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>

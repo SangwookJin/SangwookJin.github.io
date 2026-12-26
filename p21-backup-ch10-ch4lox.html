@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[이전 검토 · 백업] ★ 실현형 챌린지 1장(구 10장, 초안). [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 60 km · M 10을 닫는 설계점 사이징 — 바람과 불의 공학</title>
+<meta name="description" content="[이전 검토 · 백업 · JP-7 전환 전 2026-12-26] ★ 실현형 챌린지 1장(구 10장, 초안) [챌린지 2-1] — 규제·공역은 열린 가정, 물리·질량·열·포착 유량(ρ·V·A_cap)은 100 % 정직하게. AB 터보젯 필수 + 단일기체 TRBCC + 재활용 + h ≥ 60 km · M ≥ 10.0. 실제 닫힌 사이징 루프(trbcc_closed_sizing.py): 최소 닫힘 M0 476.3 kg · F_class 2.5 kN · 기준선 480 kg · A_cap 0.1437 m²(챌린지 1의 41배) · A_core 0.0218 m² · JP-7 87.5 + CH₄/LOX 149.0 kg · 로켓 4,800 N(Isp 330 s) · M 10.0 · 60 km · 692.5 km · 515.5 s(터보 137 + DMRJ 278 + 로켓 100 s) · h_max ≈ 68.7 km. ΔV 1,543 m/s · 질량비 1.612. 최대 q_w 3.28 MW/m²(M 6 · 29.9 km → 2,873 K). aero_db_v0.2 스케일링 · 최소선 1.5~6.0 kN · 연료 조합 5종 · 11장 3-DOF용 challenge2_baseline.json. 손계산 2문항, 스크립트·CSV·JSON 4종.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-backup-ch10-ch4lox.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="[이전 검토 · 백업] ★ 실현형 챌린지 1장(구 10장, 초안). [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 60 km · M 10을 닫는 설계점 사이징">
+<meta property="og:description" content="[이전 검토 · 백업 · JP-7 전환 전] 챌린지 2 — AB 터보젯 필수 · 단일기체 TRBCC · 재활용 · 목표 h ≥ 60 km · M ≥ 10.0. 실제 ρ·V·A_cap로 닫힌 사이징: 최소 476.3 kg(F_class 2.5 kN) · 기준선 480 kg · A_cap 0.1437 m²(41배) · JP-7 87.5 + CH₄/LOX 149.0 kg · 로켓 4,800 N · M 10.0 · 60 km · 692.5 km · 515.5 s · h_max ≈ 68.7 km · 최대 q_w 3.28 MW/m²(2,873 K, M 6 · 29.9 km). aero_db_v0.2 · 최소선 · 연료 조합 5종 · challenge2_baseline.json. 초안.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-backup-ch10-ch4lox.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch10-fig2-trbcc-layout.png">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "★ 실현형 챌린지 1장(구 10장, 초안). [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 60 km · M 10을 닫는 설계점 사이징",
+  "description": "챌린지 2 — AB 터보젯 필수 · 단일기체 TRBCC · 재활용 · 목표 h ≥ 60 km · M ≥ 10.0. 실제 ρ·V·A_cap로 닫힌 사이징: 최소 476.3 kg(F_class 2.5 kN) · 기준선 480 kg · A_cap 0.1437 m²(41배) · JP-7 87.5 + CH₄/LOX 149.0 kg · 로켓 4,800 N · M 10.0 · 60 km · 692.5 km · 515.5 s · h_max ≈ 68.7 km · 최대 q_w 3.28 MW/m²(2,873 K, M 6 · 29.9 km). aero_db_v0.2 · 최소선 · 연료 조합 5종 · challenge2_baseline.json. 초안.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-26",
+  "url": "https://sangwookjin.github.io/p21-backup-ch10-ch4lox.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-backup-ch10-ch4lox.html",
+  "image": "https://sangwookjin.github.io/assets/img/p21-ch10-fig2-trbcc-layout.png",
+  "articleSection": "★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-fullscale">★ 실현형 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21f-outline">★ 실현형 챌린지 · 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급</a>
+        </nav>
+        <p class="eyebrow">[이전 검토 · 백업] ★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급 · 1장(구 10장) (초안)</p>
+        <span class="chip">[이전 검토 · 백업] ★ 실현형 챌린지 · 1장(구 10장) · 초안</span>
+        <h1>[챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 <span style="white-space:nowrap">60 km · M 10</span>을 닫는 설계점 사이징</h1>
+        <div class="article-meta">
+          <span>2026. 12. 25.</span>
+          <span>약 36분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead"><strong>초안(Draft)이다.</strong> 9장은 챌린지 1(35 kg · RC 터보 250 N)이 왜 <strong>M 1.03~1.10에서 멈췄는지</strong>를 3-DOF로 보여 줬다. 10장은 새 판을 깐다 — <strong>챌린지 2</strong>다. 규제·공역은 열려 있다고 가정하되 <strong>물리·질량·열·포착 유량(ṁ = ρ·V·A_cap)은 100 % 정직하게</strong> 계산한다. 필수 조건은 셋 — <strong>AB(애프터버너) 터보젯 탑재 · 단일 기체 TRBCC(터보젯–램제트 기반 복합 사이클) · 재활용</strong>, 목표는 <strong>h_max ≥ 60 km · M_max ≥ 10.0</strong>이다. 실제 Python 닫힌 사이징 루프(<code>trbcc_closed_sizing.py</code>)가 찾은 최소 설계점은 <strong>이륙 476.3 kg · AB 터보젯 코어 2.5 kN (M 1.1 기준)</strong>이다. 기준선은 <strong>480 kg · A_cap 0.1437 m²(챌린지 1의 41배) · JP-7 87.5 kg + CH₄/LOX 149.0 kg · 로켓 4,800 N(Isp 330 s)</strong>. 결과는 <strong>M 10.0 · 60 km · 692 km · 515 s</strong>(터보 137 + DMRJ 278 + 로켓 100 s), 소진 뒤 관성 상승 <strong>h_max ≈ 69 km</strong>다. 가장 뜨거운 곳은 M 10이 아니라 <strong>M 6.0 · 29.9 km 핸드오프</strong> — q_w <strong>3.28 MW/m²</strong>(복사 평형 2,873 K)다. 다음 <strong>11장(2-2)</strong>이 이 기준선(<code>challenge2_baseline.json</code>)을 그대로 받아 3-DOF 궤적으로 <strong>h ≥ 60 km · M ≥ 10.0</strong>을 검증한다.</p>
+      </header>
+
+      <div class="prose">
+        <div class="callout">
+          <strong>⚠️ 이전 검토 · 백업 (JP-7 전환 전 · 2026-12-26)</strong>
+          이 페이지는 2026-12-26 <strong>연료 기준을 JP-7 액체 케로신으로 전환하기 전</strong>의 원문(메탄 CH₄ 계열 기준)을 그대로 보존한 <strong>이전 검토 · 백업</strong>이다. 수치·그림·표는 모두 그때의 계산이며, 새 기준의 최신 본문은 <a href="p21-ch10.html"><strong>[최신 JP-7 검토본으로 가기]</strong></a>에서 본다. 변경 내용은 <a href="p21-ch10.html#sec0-change">최신 본문 상단 변경 기록</a>에 있다.
+        </div>
+
+        <h2 id="sec1">1. 질문 두 개 — “챌린지 1은 왜 안 닫혔나?” · “최소 얼마짜리면 60 km · M 10이 닫히나?”</h2>
+        <p>9장의 마지막 줄은 냉정했다. 35 kg · 250 N RC 터보로는 <strong>A M 1.026 · B M 1.103</strong>에서 멈췄고, 19 km 풀업과 580 N 펄스로 <strong>M 5.12</strong>까지 간 C도 60 km · M 10에는 ΔV 1.83 km/s · 로켓 추진제 20 kg · <strong>2단 분리</strong>가 더 필요했다. 35 kg에 20 kg을 얹으면 이륙 55 kg, T/W 0.40 — 1단이 풀업과 천음속 통과를 못 한다.</p>
+        <p>그래서 사용자는 새 판을 깔았다. <strong>“챌린지 2”</strong>다(#7485). “가상이라 생각하고 정말 가능한 조건을 만들어 보자” — <strong>규제·공역은 열려 있다</strong>고 가정한다. 시험 구역, FTS, 공중 발사, 어떤 것도 제약으로 세지 않는다. 대신 <strong>물리·질량·열·포착 유량은 100 % 정직하게</strong> 간다. 그리고 세 가지가 필수다(#7490 · #7495): ① <strong>AB(애프터버너, afterburner — 재연소 장치)를 포함한 터보젯을 반드시 탑재</strong>, ② <strong>단일 기체 TRBCC</strong>(터보젯–램제트 기반 복합 사이클, Turbojet–Ramjet Based Combined Cycle), ③ <strong>재활용</strong> + 목표 <strong>h_max ≥ 60 km · M_max ≥ 10.0</strong>. 분리형 B안(터보 모선 + 로켓 부스터로 띄우는 자선)은 나중에 여유가 되면 검토하기로 했다.</p>
+        <p>이 장(10장, 챌린지 2-1)의 질문은 두 개다. ① <strong>챌린지 1이 막힌 세 벽은 무엇이었나?</strong> ② 그 벽을 <strong>한 기체 안에서</strong> 어떤 추력·흡입구·질량·연료로 넘으면 60 km · M 10이 <strong>진짜로</strong> 닫히나? 답을 먼저 적으면 이렇다.</p>
+        <ul>
+          <li><strong>최소 닫힌 설계점</strong>: 이륙 <strong>M0 = 476.3 kg</strong>, AB 터보젯 코어 <strong>F_class 2.5 kN</strong> (M 1.1 · 9.5 km 코어 단독 AB 기준).</li>
+          <li><strong>기준선(Baseline)</strong>: <strong>480 kg</strong>(여유 +0.9 kg) · 포착 면적 <strong>A_cap 0.1437 m²</strong>(1,437 cm² — 챌린지 1의 <strong>41배</strong>) · 코어 포착 <strong>A_core 0.0218 m²</strong>.</li>
+          <li><strong>연료</strong>: JP-7 <strong>87.5 kg</strong>(AB 48.6 + DMRJ 38.9) + CH₄/LOX 로켓 추진제 <strong>149.0 kg</strong> · 로켓 <strong>4,800 N · Isp 330 s</strong> · 예비 9.6 kg.</li>
+          <li><strong>결과</strong>: <strong>M 10.0 · 60 km · 692 km · 515 s</strong>(터보 137 + DMRJ 278 + 로켓 100 s). 소진 뒤 관성 상승 <strong>h_max ≈ 69 km</strong>.</li>
+          <li><strong>가장 뜨거운 곳</strong>: M 10 · 60 km가 아니라 <strong>M 6.0 · 29.9 km 핸드오프</strong> — q_w <strong>3.28 MW/m²</strong>(복사 평형 <strong>2,873 K</strong>).</li>
+        </ul>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 여섯 질문 → 10장의 답 (한 줄 요약과 핵심 숫자)</caption>
+            <thead><tr><th>질문</th><th>10장의 답</th><th>핵심 숫자</th><th>절 · 그림</th></tr></thead>
+            <tbody>
+              <tr><th>챌린지 1은 왜 안 닫혔나?</th><td>세 벽: 0.5 kg/s 고정 · 250 N RC 터보의 천음속 벽 · 확장 질량/T/W</td><td>T − D <strong>−508 N</strong> · 이륙 55 kg · T/W 0.40</td><td>2 · 그림 10-1</td></tr>
+              <tr><th>무엇을 바꾸나?</th><td>AB 터보젯 코어 2.5 kN + 실제 ρ·V·A_cap + 공용 애프터버너/연소실 + 상단 CH₄/LOX 로켓</td><td>A_cap 34.8 → <strong>1,437 cm²</strong>(×41.3) · T/W 2.43</td><td>2~4 · 그림 10-2</td></tr>
+              <tr><th>공력표는?</th><td>aero_db_v0.1을 기하 스케일 + M&gt;5 확장한 <strong>aero_db_v0.2</strong></td><td>C_D(α2°): M 6 <strong>0.0266</strong> → M 10 <strong>0.0432</strong></td><td>3 · 표 2-2</td></tr>
+              <tr><th>최소는 얼마?</th><td>F_class 2.5 kN · M0 476.3 kg (2.0 kN이면 456.8 kg · T/W 0.45)</td><td>기준선 <strong>480 kg</strong> · 여유 +0.9 kg</td><td>6~7 · 그림 10-3</td></tr>
+              <tr><th>세 구간은?</th><td>AB 터보 137 s → DMRJ 278 s → 로켓 100 s</td><td><strong>M 10.0 · 60 km · 692 km · 515 s</strong></td><td>8 · 표 8-1</td></tr>
+              <tr><th>연료는?</th><td>복합(JP-7 + CH₄/LOX)이 최소 · RDE면 435 kg · LCH₄ 전환은 645 kg</td><td>JP-7 87.5 + RP 149.0 kg · ΔV 1,543 m/s</td><td>9 · 그림 10-3(b)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 1-1. 숫자는 모두 <code>trbcc_closed_sizing.py</code>의 1차 계산(초안)이다. “T/W 0.40”은 9장의 확장 경우(이륙 55 kg에 1,000 N), “T/W 2.43”은 10장 기준선의 천음속(M 1.1 · 9.5 km, 최대 스로틀) 값이다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>이 장의 규칙 다섯 — “가상 조건”과 “정직한 물리”의 경계</strong>
+          ① <strong>규제·공역은 열려 있다</strong> — 시험 구역·FTS·공중 투하·모선은 제약으로 세지 않는다. 그 대신 물리·질량·열·포착 유량은 한 톨도 속이지 않는다.<br>
+          ② <strong>필수 탑재</strong> — AB 터보젯 + 단일 기체 TRBCC + 재활용. 분리형(B안)은 이 장에 없다.<br>
+          ③ <strong>0.5 kg/s 고정 삭제</strong> — 모든 공기흡입 추력은 매 순간 <strong>ṁ = η_cap · ρ(h) · V · A_cap</strong>으로 실제 대기에서 다시 계산한다(5장 A1의 고정 유량 가정을 쓰지 않는다).<br>
+          ④ <strong>같은 공력 계보</strong> — 8장 <code>aero_db_v0.1.csv</code>(112행)를 기하 스케일 + M&gt;5 확장한 <strong>aero_db_v0.2</strong>. α 격자(−2°~+12°, 8점)와 M ≤ 5의 계수는 v0.1 그대로다.<br>
+          ⑤ <strong>같은 시작점</strong> — 적분은 <strong>M 0.30 · 2.0 km</strong>에서 시작한다(9장과 같은 약속). 이륙 활주(M &lt; 0.3)는 이 1-D 모델 밖이고, 미결 항목에 남긴다.
+        </div>
+
+        <div class="callout">
+          <strong>이 장의 약어 — 처음 나올 때 한 번에 풀어 둔다</strong>
+          ① <strong>기체·임무</strong> — <strong>TRBCC</strong>(터보젯–램제트 기반 복합 사이클, Turbojet–Ramjet Based Combined Cycle) · <strong>AB</strong>(애프터버너, afterburner — 재연소 장치) · <strong>DMRJ</strong>(이중모드 램제트, Dual-Mode Ramjet) · <strong>RDE</strong>(회전 폭연 엔진, Rotating Detonation Engine) · <strong>SERN</strong>(단일팽창 램프 노즐, Single Expansion Ramp Nozzle) · <strong>TPS</strong>(열보호 시스템, Thermal Protection System) · <strong>RCS</strong>(반응 제어 시스템, Reaction Control System) · <strong>COPV</strong>(복합재 감김 압력 용기, Composite Overwrapped Pressure Vessel) · <strong>HILS</strong>(하드웨어 폐루프 시뮬레이션) · <strong>FTS</strong>(비행 중단 장치, Flight Termination System)<br>
+          ② <strong>성능·설계</strong> — <strong>T/W</strong>(추력 대 무게비, thrust-to-weight ratio) · <strong>SFC</strong>(비연료소비율, specific fuel consumption) · <strong>Isp</strong>(비추력, specific impulse) · <strong>ΔV</strong>(속도 증분, delta-V) · <strong>O/F</strong>(산화제 대 연료비, oxidizer-to-fuel ratio) · <strong>M0</strong>(이륙중량) · <strong>F_class</strong>(코어 단독 AB 추력급 — M 1.1 · 9.5 km 기준) · <strong>A_cap</strong>(흡입구 포착 면적) · <strong>A_core</strong>(터보젯 코어 포착 면적) · <strong>q</strong>(동압) · <strong>π_d</strong>(전압력 회복률) · <strong>π_c</strong>(압축기 압력비) · <strong>T_t2 ~ T_t7</strong>(정온도 · 총온도 — 정지 상태 기준 온도)<br>
+          ③ <strong>수치·연료</strong> — <strong>3-DOF</strong>(3자유도) · <strong>RK4</strong>(4차 룽게–쿠타) · <strong>USSA1976</strong>(미국 표준 대기 1976) · <strong>JP-7</strong>(등유 계열 항공유) · <strong>LOX</strong>(액체 산소, Liquid Oxygen) · <strong>CH₄/LOX</strong>(메탄·액체산소) · <strong>LCH₄</strong>(액체 메탄)
+        </div>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch10-fig1-why-scale-up.png" width="1700" height="1436" loading="lazy" decoding="async" alt="위쪽 왼쪽은 챌린지 1의 35 kg 기체(기수 좌향)로, 이륙 35 kg, 포착 면적 34.8 제곱센티미터, 추력 218~359 N에 580 N 펄스 19초, 결과는 M 1.026~1.103 정체와 M 5.12·32.5 km, 60 km 확장은 이륙 55 kg·T/W 0.40이라 불가라고 적혀 있다. 오른쪽은 챌린지 2의 480 kg 기체로, 포착 면적 1,437 제곱센티미터(41배), AB 코어 2.5 kN, 로켓 4,800 N이고 결과는 M 10.0·60 km·692 km·515초, 관성 상승 69 km다. 가운데에는 M 0에서 10까지의 막대 두 줄로 챌린지 1의 RC 터보·펄스·DMRJ·불가 구간과 챌린지 2의 AB 터보젯 137초·DMRJ 278초·로켓 100초 구간이 좌우로 놓여 있고, 아래에는 추력·포착 면적·이륙 질량·최대 열유속·도달점 다섯 숫자 카드가 있다.">
+          <figcaption>그림 10-1. <strong>왜 체급을 올려야 했나 — 챌린지 1(35 kg · RC 터보 250 N) vs 챌린지 2(480 kg · AB 터보젯 TRBCC 2.5 kN)</strong>. 위 두 패널은 각 기체의 이륙 질량·포착 면적·추력·결과. 가운데는 <strong>M 0 → 10 세 구간을 누가 맡는지</strong>(챌린지 2: AB 터보젯 137 s → DMRJ 278 s → CH₄/LOX 로켓 100 s). 아래 다섯 카드는 같은 조건에서 다시 계산한 숫자다. 도해: <code>diagrams_p21_ch10.py</code>.</figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 챌린지 1의 세 벽과 챌린지 2의 세 처방 — 0.5 kg/s를 지우고, 34.8 cm²를 41배로 키운다</h2>
+        <p>챌린지 1의 벽은 셋이었고, 셋은 서로 물려 있었다.</p>
+        <p><strong>벽 ① — 포착 유량 0.5 kg/s 고정.</strong> 5장의 미니 J58은 공기 유량을 0.5 kg/s로 놓았다(A1 가정). 9장의 C′가 그 값을 포착 면적 34.8 cm²의 ρ·V·A_cap으로 바꾸자 <strong>M 0.870</strong>에서 멈췄다. 34.8 cm²(0.00348 m²)로는 M 1.1 · 9.5 km에서 0.48 kg/s, M 2.5 · 19 km에서 0.25 kg/s, M 5 · 27.5 km에서는 0.13 kg/s밖에 잡히지 않는다. 0.5 kg/s는 천음속 한 점의 면적이 만든 유량이었다.</p>
+        <p><strong>벽 ② — 250 N RC 터보의 천음속 벽.</strong> 8장의 726 N 항력 앞에서 공기흡입 218 N은 <strong>T − D = −508 N</strong>이다. 580 N 펄스도 19 s면 끝난다. 9장이 보인 것은 “천음속을 넘으려면 ΔV를 한 번에 얹어야 하고, 그 ΔV는 고도 19 km에 있다”였다.</p>
+        <p><strong>벽 ③ — 확장의 질량·추력 비.</strong> 60 km · M 10에 ΔV 1.83 km/s · 추진제 20 kg을 더하면 이륙 55 kg, T/W 0.40이다. 엔진을 그대로 두고 질량만 키우면 더 안 된다 — <strong>질량과 추력을 함께 키워야</strong> 한다.</p>
+        <p>챌린지 2의 처방도 셋이다. 10장이 이 셋을 숫자로 정한다.</p>
+        <p><strong>처방 ① — 실제 포착 유량.</strong> ṁ = η_cap · ρ(h) · V · A_cap (η_cap 0.95). A_cap은 핸드오프점(<strong>M 6.0 · q 30 kPa</strong>)에서 DMRJ 순추력이 <strong>250 N</strong>이 되는 <strong>최소 면적</strong>으로 사이징한다 — 기준선 <strong>0.1437 m²(1,437 cm²)</strong>, 챌린지 1의 <strong>41.3배</strong>다. <em>A_cap은 “고른 값”이 아니라 “닫히는 값”이다.</em></p>
+        <p><strong>처방 ② — 추력급 상향 + 공용 애프터버너.</strong> AB 터보젯 코어를 <strong>F_class 2.5 kN</strong>(M 1.1 · 9.5 km 코어 단독 AB)으로 키운다(코어 포착면적 A_core 0.0218 m²). 핵심은 코어만 키운 것이 아니다 — <strong>하단 DMRJ 덕트를 터보 모드에서는 바이패스 덕트 겸 공용 애프터버너로 같이 쓴다</strong>. 포착 유량 전량(천음속에서 20~25 kg/s)을 코어 배기와 섞어 T_t7 1,950 K까지 가열하면 천음속 최대 추력 <strong>11.45 kN</strong>, T/W <strong>2.43</strong>이다. 8장의 “+26 N”과는 다른 세계다.</p>
+        <p><strong>처방 ③ — 상단 재활용 로켓.</strong> M 6.0 · 29.9 km에서 점화해 M 10.0 · 60 km까지 민다. <strong>CH₄/LOX 압력식 4,800 N · Isp 330 s</strong> · ΔV <strong>1,543 m/s</strong> · 질량비 <strong>1.612</strong>. 분리 없이 기체 안에 내장한다(단일 기체).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-1. 챌린지 1 → 챌린지 2 — 바꾼 것과 그대로 둔 것</caption>
+            <thead><tr><th>항목</th><th>챌린지 1 (9장)</th><th>챌린지 2 (10장 기준선)</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>이륙 질량 M0</th><td>35.0 kg</td><td><strong>480.0 kg</strong> (최소 476.3)</td><td>×13.7 · 건조 비율 71 % → 48.5 %</td></tr>
+              <tr><th>기체 길이 L · S_ref</th><td>2.40 m · 0.30 m²</td><td>4.46 m · 1.037 m²</td><td>형상비 유지 (L = 4.2·(M0/400)<sup>1/3</sup>)</td></tr>
+              <tr><th>공기 유량</th><td>0.5 kg/s 고정</td><td>ṁ = η_cap·ρ·V·A_cap (실제)</td><td><strong>0.5 kg/s 고정 삭제</strong></td></tr>
+              <tr><th>포착 면적 A_cap</th><td>34.8 cm² (0.00348 m²)</td><td><strong>1,437 cm²</strong> (0.1437 m²)</td><td>×41.3 · 사이징 규칙: 핸드오프 순추력 250 N</td></tr>
+              <tr><th>터보젯</th><td>RC 터보 250 N</td><td><strong>AB 코어 F_class 2.5 kN</strong> · A_core 0.0218 m²</td><td>M 0.30 → 2.50</td></tr>
+              <tr><th>중간 추진</th><td>DMRJ (0.5 kg/s 고정)</td><td>DMRJ (q 30 kPa 통로 · T_t7 2,500 K)</td><td>M 2.50 → 6.00</td></tr>
+              <tr><th>상단</th><td>580 N 펄스 × 19 s</td><td><strong>CH₄/LOX 로켓 4,800 N</strong> · Isp 330 s</td><td>M 6.00 → 10.0 · 분리 없음</td></tr>
+              <tr><th>공력</th><td>aero_db_v0.1 (112행)</td><td>aero_db_v0.2 (기하 스케일 + M 5→12 확장)</td><td>같은 α 격자 8점</td></tr>
+              <tr><th>결과</th><td>M 5.12 · 32.5 km (60 km 불가)</td><td><strong>M 10.0 · 60 km · 692 km · 515 s</strong></td><td>h_max ≈ 69 km</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-1. <strong>같은 계보에서 바꾼 것</strong>은 유량 가정(0.5 kg/s → 실제 ρ·V·A_cap), 면적(×41.3), 엔진(250 N RC 터보 → 2.5 kN AB 코어 + 공용 애프터버너), 상단(580 N 펄스 → 4.8 kN 로켓)이다.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-10-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 10-1</span><h3 class="formula-card__title">aero_db_v0.2 — v0.1을 키우고, M 5 위를 이어 붙인다</h3></div>
+          <p class="formula-card__where">v0.1 기준: L0 2.40 m · S_ref0 0.30 m² · S_wet0 1.95 m² · M0_anchor 400 kg → L_anchor 4.20 m · C_D,skin(5) 0.016 · C_D,base 0.0065</p>
+          <p class="formula-card__why">같은 형상비로 키우면 C_L · C_D는 면적과 무관하게 그대로다. 문제는 M 5 위다 — v0.1은 M 5.0에서 끝난다. M 6~12는 ① 조파 몫은 α에만, ② 바닥 몫은 상수, ③ 마찰 몫은 Re에 따라 변한다고 보고 이어 붙인다. Re는 M 6 · 30 km → M 10 · 60 km의 직선 기준 고도에서 읽고, <strong>완전 난류(0.074 Re<sup>−0.2</sup>)를 보수 가정</strong>으로 쓴다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">기하 스케일</span><span class="eq-body">L = 4.20·(M0/400)<sup>1/3</sup> m · S_ref = 0.30·(L/2.4)² · S_wet = 1.95·(L/2.4)²</span></div>
+            <div class="eq-line"><span class="eq-label">M ≤ 5.0</span><span class="eq-body">C_L(M, α) · C_D(M, α) = aero_db_v0.1 그대로</span></div>
+            <div class="eq-line"><span class="eq-label">M &gt; 5.0</span><span class="eq-body">C_L(M, α) = C_L(5, α) · C_D(M, α) = C_D,wave(α) + C_D,base + C_D,skin(M)</span></div>
+            <div class="eq-line"><span class="eq-label">조파 몫</span><span class="eq-body">C_D,wave(α) = C_D,v0.1(5, α) − 0.0225  (마찰 0.016 + 바닥 0.0065를 뺀 나머지)</span></div>
+            <div class="eq-line"><span class="eq-label">마찰 몫</span><span class="eq-body">C_D,skin(M) = 0.016 · C_f(Re(M)) / C_f(Re_5) · C_f = 0.074·Re<sup>−0.2</sup> · h_ref = 30 + 7.5(M − 6) km</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">L · S_ref · S_wet</td><td><span class="sym-term">전장 · 기준 면적 · 젖은 면적</span> <span class="sym-origin">(length / reference area / wetted area)</span><br><span class="sym-desc">기준선 4.46 m · 1.037 m² · 6.74 m² (M0 480 kg)</span></td><td class="sym-unit-cell">m · m²</td></tr>
+            <tr><td class="sym-cell">C_L · C_D</td><td><span class="sym-term">양력계수 · 항력계수</span> <span class="sym-origin">(lift / drag coefficient)</span><br><span class="sym-desc">v0.1은 동력 ON/OFF 두 항력계수를 따로 가진다 — 여기선 C_D,on</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">C_D,wave · C_D,base · C_D,skin</td><td><span class="sym-term">조파 · 바닥 · 마찰 항력계수</span> <span class="sym-origin">(wave / base / skin-friction drag)</span><br><span class="sym-desc">M 5에서 0.0047 + 0.0065 + 0.016 = 0.0272 (α 2°)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">Re · C_f</td><td><span class="sym-term">레일놀즈 수 · 평판 마찰계수</span> <span class="sym-origin">(Reynolds number / skin-friction coefficient)</span><br><span class="sym-desc">Re = ρVL/μ · μ = 1.458×10<sup>−6</sup> T<sup>1.5</sup>/(T+110.4) · C_f = 0.074 Re<sup>−0.2</sup></span></td><td class="sym-unit-cell">– · –</td></tr>
+            <tr><td class="sym-cell">h_ref</td><td><span class="sym-term">확장부 기준 고도</span> <span class="sym-origin">(reference altitude)</span><br><span class="sym-desc">M 6 → 30 km, M 8 → 45 km, M 10 → 60 km 의 직선</span></td><td class="sym-unit-cell">km</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 2-2. aero_db_v0.2 확장부 — α 2°에서 C_D · C_L (L 4.20 m 기준)</caption>
+            <thead><tr><th>M</th><th>5.0</th><th>6.0</th><th>7.0</th><th>8.0</th><th>10.0</th><th>12.0</th></tr></thead>
+            <tbody>
+              <tr><th>C_D (α 2°)</th><td>0.0272</td><td>0.0266</td><td>0.0302</td><td>0.0343</td><td>0.0432</td><td>0.0578</td></tr>
+              <tr><th>C_L (α 2°)</th><td>0.0416</td><td>0.0416</td><td>0.0416</td><td>0.0416</td><td>0.0416</td><td>0.0416</td></tr>
+              <tr><th>마찰 비 C_f/C_f(Re₅)</th><td>1.000</td><td>0.964</td><td>1.187</td><td>1.444</td><td>2.000</td><td>2.910</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 2-2. M 6에서 C_D가 잠깐 내려가는 것은 Re가 M 5보다 커서 마찰 몫이 4 % 작아지기 때문이다. M 10에서 C_D가 0.0432로 올라도 <strong>항력은 64 N</strong>뿐이다 — q가 1.42 kPa로 떨어져 있기 때문이다. <code>trbcc_closed_sizing.py</code>의 첫 출력 블록과 같은 값.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 단일기체 TRBCC 오버-언더 — 상단 AB 터보젯, 하단 DMRJ, 공용 애프터버너·SERN, 상단 로켓</h2>
+        <p>기체는 <strong>하나</strong>다. 그림 10-2가 그 한 장의 청사진이다. 기수는 왼쪽(←), 유동은 왼쪽에서 오른쪽(→)으로 간다. 위쪽 절반에는 <strong>AB 터보젯 코어</strong>(압축기 π_c 5.0 → 연소실 T_t4 1,250 K → 터빈), 아래쪽 절반에는 <strong>DMRJ 덕트</strong>가 나란히 들어간다 — 그래서 <strong>오버-언더(Over-Under)</strong>다.</p>
+        <p>이 배치의 핵심은 <strong>하단 덕트가 두 가지 일을 겸한다</strong>는 점이다. 터보 모드(M 0.30 → 2.50)에서는 코어 배기와 섞이는 <strong>바이패스 덕트 겸 공용 애프터버너</strong>, 램 모드(M 2.50 → 6.00)에서는 <strong>아아솔레이터·분사기·재생냉각 연소실</strong>이 된다. 그 사이를 가르는 것이 <strong>가변 스플리터 댐퍼</strong>다 — 포착 유량 중 코어로 갈 몫(<strong>ṁ_core = min(ṁ_total, η_cap·ρ·V·A_core)</strong>, ≈ 3.0~3.8 kg/s)을 정하고 나머지 17~21 kg/s는 하단 덕트로 보낸다. 두 유로는 공용 연소실에서 합쳐지고 <strong>공용 SERN</strong>(단일팽창 램프 노즐, η_n 0.95) 하나로 나온다.</p>
+        <p>M 6.0 · 29.9 km에서 DMRJ가 손을 뗀다. 그 순간 <strong>내장된 상단 로켓</strong>(압력식 CH₄/LOX 4,800 N · Isp 330 s)이 점화해 기체를 M 10.0 · 60 km로 민다. 로켓은 공용 노즐 안/뒤에서 분사하고, 분리되는 부품은 없다 — <strong>단일 기체 · 재활용</strong>의 조건 그대로다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch10-fig2-trbcc-layout.png" width="1800" height="1250" loading="lazy" decoding="async" alt="기수 좌향의 단일기체 TRBCC 단면 청사진. 위쪽 절반에 AB 터보젯 코어(압축기·연소실·터빈)가 있고 아래쪽에 DMRJ 덕트(아아솔레이터·재생냉각 연소실)가 있으며, 앞쪽 흡입구 램프와 스플리터 댐퍼가 유량을 나눈다. 뒤쪽에는 공용 애프터버너 겸 DMRJ 연소실, 위쪽에는 상단 재활용 로켓과 꼬리 날개, 맨 뒤에는 공용 SERN 노즐과 배기 화살표가 있다. 앞쪽 동체에는 LOX·CH4 탱크와 JP-7 탱크, 아래에는 스키드와 CG 표시가 있고, 주위에 번호 ①~⑫ 콜아웃과 아래쪽에 세 가지 트릭, 질량 배분 스택 막대, 설계점 요약이 있다.">
+          <figcaption>그림 10-2. <strong>단일기체 TRBCC 오버-언더(Over-Under) 기본 배치 청사진</strong>. ① 기수 캡 C-SiC + TPS ② 2D 가변 압축 램프 흡입구 ③ 가변 스플리터 댐퍼 ④ AB 터보젯 코어 ⑤ 상단 재활용 로켓 ⑥ 꼬리 날개·RCS ⑦ LOX·CH₄ 탱크 ⑧ JP-7 탱크 ⑨ DMRJ 덕트 ⑩ 공용 애프터버너/DMRJ 연소실 ⑪ 공용 SERN ⑫ TPS·스키드·CG. 기수← · 유동→. 도해: <code>diagrams_p21_ch10.py</code>.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 오버-언더 TRBCC 부품 · 역할 · 설계값 (기준선 480 kg)</caption>
+            <thead><tr><th>번호 · 부품</th><th>역할</th><th>설계값</th></tr></thead>
+            <tbody>
+              <tr><th>① 기수 캡 C-SiC (R 10 mm) + TPS</th><td>정체점 열을 받는다</td><td>q_w 최대 <strong>3.28 MW/m²</strong> (M 6 · 29.9 km) → T_rad 2,873 K</td></tr>
+              <tr><th>② 2D 가변 압축 램프 흡입구</th><td>포착 · 전압 회복</td><td><strong>A_cap 0.1437 m²</strong> · π_d: 터보 0.98→0.87 (M 2.5) · 램 0.92→0.62 (M 6.0)</td></tr>
+              <tr><th>③ 가변 스플리터 댐퍼</th><td>코어 ↔ 램 덕트 유량 배분</td><td>코어 몫 ≈ 3.0~3.8 kg/s · 바이패스 17~21 kg/s (ṁ_core = min(ṁ, η_cap ρ V A_core))</td></tr>
+              <tr><th>④ AB 터보젯 코어</th><td>압축 · 터빈 일 · 터보 모드</td><td>π_c 5.0 · T_t4 1,250 K · A_core <strong>0.0218 m²</strong> · F_class <strong>2.5 kN</strong></td></tr>
+              <tr><th>⑤ 상단 재활용 로켓</th><td>M 6.0 → 10.0</td><td>압력식 CH₄/LOX <strong>4,800 N</strong> · Isp 330 s · 149 kg · T/W_rock 1.24</td></tr>
+              <tr><th>⑥ 꼬리 날개 · RCS</th><td>자세 안정 · 40~45 km+ 자세 제어</td><td>RCS 전환 시점은 12장</td></tr>
+              <tr><th>⑦ LOX · CH₄ 탱크</th><td>산화제 · 로켓 연료</td><td>149.0 kg · COPV · 탱크 비 0.10 · 냉각·단열</td></tr>
+              <tr><th>⑧ JP-7 탱크</th><td>AB + DMRJ 연료</td><td>87.5 kg (AB 48.6 + DMRJ 38.9) · 탱크 비 0.06</td></tr>
+              <tr><th>⑨ DMRJ 덕트</th><td>아아솔레이터 · 램 연소</td><td>T_t7 2,500 K · π_DMRJ 0.82 · q 30 kPa 통로 · 재생냉각</td></tr>
+              <tr><th>⑩ 공용 애프터버너 / DMRJ 연소실</th><td>재열(터보) ↔ 램 연소</td><td>T_t7 1,950 K ↔ 2,500 K · π_AB 0.93 · π_BYP 0.92</td></tr>
+              <tr><th>⑪ 공용 SERN</th><td>팽창</td><td>η_n 0.95 · 단일팽창 램프 노즐 1개</td></tr>
+              <tr><th>⑫ TPS · 스키드 · CG</th><td>재사용 착륙 · 무게 중심</td><td>면적 밀도 9.0 kg/m² (8장 6.8 + M 10 보강 2.2) · 예비 2 % (9.6 kg)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-1. 부품 번호는 그림 10-2의 콜아웃과 1:1이다. 질량은 모두 <code>trbcc_closed_sizing.py</code>의 모델에서 나온 값(초안).</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch10-photo1-j58-afterburner.jpg" width="1400" height="1267" loading="lazy" decoding="async" alt="밤하늘 아래 지상 시험대에 고정된 제트 엔진이 풀 애프터버너로 긴 푸른 불꽃을 오른쪽으로 뿜고 있다. 엔진 뒤쪽 금속이 주황빛으로 달아오르고, 오른쪽에 사람 두 명이 서 있다.">
+          <figcaption>그림 10-4. <strong>J58 터보젯의 풀 애프터버너 지상 시험 (1997년 4월 4일 · NASA 암스트롱)</strong>. SR-71이 쓰던 J58을 NASA가 지상에 고정해 돌린 순간이다. 10장의 “AB 터보젯 코어 + 공용 애프터버너”는 이 원리를 <strong>480 kg 기체</strong>에 축소해 얹은 것이다 — 터보 모드에서 T_t7 1,950 K까지 가열한다. 사진: NASA Armstrong Flight Research Center / NASA Tony Landis (EC97-44007-01), <a href="https://commons.wikimedia.org/wiki/File:J58_Turbojet_in_Full_Afterburner_(EC97-44007-01).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch10-photo2-j58-nozzle.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="박물관 천장 아래 매달린 SR-71의 뒤쪽에서 본 엔진 배기 노즐. 바깥쪽은 둥근 가변 램프 조각들이 원을 이루고, 안쪽에는 여러 겹의 금속 링과 애프터버너 내부가 보인다.">
+          <figcaption>그림 10-5. <strong>SR-71 J58의 애프터버너 · 가변 배기 노즐 내부 (뒤에서 본 모습)</strong>. 바깥의 램프 조각들이 벌어지고 닫히며 출구 면적을 바꾼다. 10장의 <strong>공용 SERN</strong>도 같은 발상이다 — 노즐 하나를 터보 모드와 램 모드가 함께 쓰되, 모드마다 압력비가 달라(터보 npr 1.3~5, 램 npr 13~100) 팽창 몫을 램프가 맞춘다. 사진: greyloch, <a href="https://commons.wikimedia.org/wiki/File:Blackbird_SR-71_engine_nozzle.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0 (축소)</figcaption>
+        </figure>
+        <h2 id="sec4">4. 실제 포착 유량 — ṁ = η_cap·ρ·V·A_cap, 터보 모드와 램 모드의 추력</h2>
+        <p>챌린지 2의 첫 번째 약속은 “가정이 만든 유량”을 쓰지 않는 것이다. 5장의 0.5 kg/s 고정을 지우고, 매 순간 <strong>ṁ_total = η_cap · ρ(h) · V · A_cap</strong>으로 공기 유량을 다시 읽는다. 기준선에서 천음속 M 1.1 · 9.5 km의 포착 유량은 <strong>19.9 kg/s</strong>다 — 챌린지 1의 0.5 kg/s와 비교하면 <strong>40배</strong>다. 이 유량이 그대로 추력이 된다.</p>
+        <p><strong>터보 모드(M 0.30 → 2.50)</strong>는 세 갈래가 섞인다. ① 유량의 일부 <strong>ṁ_core = min(ṁ_total, η_cap·ρ·V·A_core)</strong>가 AB 터보젯 코어(π_c 5.0 · T_t4 1,250 K · η_c 0.80 · η_t 0.86)를 지나 T_t5 · p_t5로 나온다. ② 나머지는 하단 덕트를 <strong>바이패스</strong>(π_BYP 0.92)로 지난다. ③ 두 갈래는 <strong>공용 애프터버너</strong>에서 섞여 T_t6 · p_t6이 되고, JP-7로 <strong>T_t7 ≤ 1,950 K</strong>까지 가열된다. 스로틀 θ는 0~1(θ=0이면 T_t6 그대로)이다.</p>
+        <p><strong>램 모드(M 2.50 → 6.00)</strong>에서는 코어가 문을 닫고 공기 전량이 하단 덕트로 간다. 들어온 공기는 T_t2 · p_t2 (흡입구 회복 π_d,ram), 램 연소실에서 JP-7로 <strong>T_t7 ≤ 2,500 K</strong>까지 가열되고(p_t7 = 0.82 p_t2), <strong>공용 SERN</strong>으로 나온다. 연료공기비 f는 화학양론(0.067) 아래로 자른다.</p>
+        <p>두 모드의 추력은 같은 꼴이다 — <strong>F = ṁ_mix (1 + f) V_e − ṁ_total V</strong>. 다른 것은 “어느 압력 · 온도에서 어느 노즐로 나가느냐”뿐이다. 그림 10-1의 C2 트랙이 이 두 모드가 어디서 손을 바꾸는지(<strong>M 2.50 · 19.0 km</strong>) 보여 준다.</p>
+
+        <section class="formula-card" id="eq-10-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 10-2</span><h3 class="formula-card__title">터보 모드 — 코어 1D + 바이패스 혼합 + 공용 애프터버너</h3></div>
+          <p class="formula-card__where">η_cap 0.95 · π_c 5.0 · η_c 0.80 · T_t4 1,250 K · η_t 0.86 · η_m 0.99 · π_BCC 0.95 · π_BYP 0.92 · π_AB 0.93 · T_t7,AB 1,950 K · η_b 0.95 · LHV 43.0 MJ/kg</p>
+          <p class="formula-card__why">코어만 봐서는 250 N RC 터보와 크게 다르지 않다 — 기준선의 코어 단독 AB 추력은 F_class 2.5 kN이다. 갈림길은 <strong>혼합</strong>이다. 코어 배기(1+f_core)와 17~21 kg/s의 바이패스를 섞어 <strong>T_t6</strong>을 만들고, 공용 애프터버너가 이 혼합 기체 <strong>전량</strong>을 1,950 K로 올린다. 그래서 천음속 추력이 11.45 kN이 된다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">포착 유량</span><span class="eq-body">ṁ_total = η_cap · ρ(h) · V · A_cap · ṁ_core = min(ṁ_total, η_cap · ρ · V · A_core)</span></div>
+            <div class="eq-line"><span class="eq-label">코어 압축</span><span class="eq-body">T_t2 = T(1 + 0.2M²) · T_t3 = T_t2[1 + (π_c<sup>0.2857</sup> − 1)/η_c] · T_t5 = T_t4 − (T_t3 − T_t2)/η_m</span></div>
+            <div class="eq-line"><span class="eq-label">코어 터빈</span><span class="eq-body">π_t = [1 − (T_t4 − T_t5)/(η_t T_t4)]<sup>−3.5</sup> · p_t5 = π_BCC · π_c · p_t2 / π_t · f_core = c_p(T_t4 − T_t3)/(LHV·η_b)</span></div>
+            <div class="eq-line"><span class="eq-label">혼합</span><span class="eq-body">ṁ_mix = ṁ_core(1 + f_core) + ṁ_byp · T_t6 = [ṁ_core(1+f_core) T_t5 + ṁ_byp T_t2]/ṁ_mix · p_t6 = [ṁ_core(1+f_core) p_t5 + ṁ_byp π_BYP p_t2]/ṁ_mix</span></div>
+            <div class="eq-line"><span class="eq-label">애프터버너</span><span class="eq-body">T_t7 = T_t6 + θ(T_t7,AB − T_t6) · f = c_p(T_t7 − T_t6)/(LHV·η_b) · p_t7 = π_AB · p_t6</span></div>
+            <div class="eq-line"><span class="eq-label">SERN</span><span class="eq-body">npr = p_t7/p · T_e = T_t7/npr<sup>0.2857</sup> · V_e = √[2c_p(T_t7 − T_e)η_n] · F = ṁ_mix(1 + f)V_e − ṁ_total·V</span></div>
+            <div class="eq-line"><span class="eq-label">흡입구 회복</span><span class="eq-body">π_d = 0.98 (M ≤ 1) · 1 − 0.075(M − 1)<sup>1.35</sup> (M &gt; 1, 터보 · MIL-E-5008B, 하한 0.25)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">ṁ_total · ṁ_core</td><td><span class="sym-term">포착 유량 · 코어 유량</span> <span class="sym-origin">(captured / core mass flow)</span><br><span class="sym-desc">기준선 M 1.1 · 9.5 km에서 19.9 · 3.0 kg/s</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">π_c · π_t</td><td><span class="sym-term">압축기 · 터빈 압력비</span> <span class="sym-origin">(compressor / turbine pressure ratio)</span><br><span class="sym-desc">π_c 5.0 (소형 · Inconel 코어) · π_t는 터빈 일에서 거꾸로</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">T_t2 · T_t3 · T_t4 · T_t5 · T_t6 · T_t7</td><td><span class="sym-term">각 단면 정온도(총온도)</span> <span class="sym-origin">(stagnation temperatures)</span><br><span class="sym-desc">입구 → 압축기 출구 → 터빈 입구(1,250 K) → 터빈 출구 → 혼합 → 애프터버너(≤1,950 K)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">p_t2 · p_t5 · p_t6 · p_t7</td><td><span class="sym-term">각 단면 전압력</span> <span class="sym-origin">(stagnation pressures)</span><br><span class="sym-desc">p_t2 = p(1+0.2M²)<sup>3.5</sup>·π_d · p_t5 = π_BCC π_c p_t2/π_t</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell">f · f_core</td><td><span class="sym-term">연료공기비 (애프터버너 · 코어)</span> <span class="sym-origin">(fuel-air ratio)</span><br><span class="sym-desc">f = c_p ΔT/(LHV·η_b) · 1,950 K에서 f ≈ 0.038</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">θ</td><td><span class="sym-term">애프터버너 스로틀</span> <span class="sym-origin">(throttle 0~1)</span><br><span class="sym-desc">0이면 T_t6 그대로 · 1이면 T_t7,AB 1,950 K</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">V_e · npr</td><td><span class="sym-term">노즐 출구 속도 · 노즐 압력비</span> <span class="sym-origin">(exit velocity / nozzle pressure ratio)</span><br><span class="sym-desc">npr = p_t7/p · M 1.1에서 2.22 · V_e 871 m/s</span></td><td class="sym-unit-cell">m/s · –</td></tr>
+            <tr><td class="sym-cell">π_d · η_cap · η_n</td><td><span class="sym-term">흡입구 전압력 회복률 · 포착 효율 · 노즐 효율</span> <span class="sym-origin">(inlet pressure recovery / capture / nozzle efficiency)</span><br><span class="sym-desc">η_cap 0.95 · η_n 0.95 · π_d는 MIL-E-5008B</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-10-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 10-3</span><h3 class="formula-card__title">램 모드(DMRJ) — 공기 전량이 하단 덕트로, T_t7 2,500 K</h3></div>
+          <p class="formula-card__where">π_DMRJ 0.82 · T_t7,DMRJ 2,500 K · π_d,ram = 0.92 − 0.085(M − 2.5) (하한 0.42) · F_STOICH 0.067 · q 통로 30 kPa</p>
+          <p class="formula-card__why">M 2.50에서 코어가 닫히면 같은 포착 유량이 전부 하단 덕트로 간다. 압축은 없다 — 대신 2.50에서 이미 <strong>T_t2 487 K · p_t2 108 kPa</strong>이고, M 6.0에서는 <strong>T_t2 1,858 K</strong>다. T_t7 2,500 K까지의 온도 차가 줄어드는 만큼 추력이 줄고, <strong>M 6.0에서 순추력 250 N</strong>이 남는 것이 A_cap의 사이징 조건이다. 이상 팽창·연소 효율 0.95 가정이라 Isp는 1,800~2,000 s로 <strong>낙관적 상단</strong>이다 — 미결 항목에 적는다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">유량</span><span class="eq-body">ṁ = η_cap · ρ(h) · V · A_cap · T_t2 = T(1 + 0.2M²) · p_t2 = p(1 + 0.2M²)<sup>3.5</sup>·π_d,ram(M)</span></div>
+            <div class="eq-line"><span class="eq-label">연소</span><span class="eq-body">T_t7 = T_t2 + θ(T_t7,DMRJ − T_t2) · f = c_p(T_t7 − T_t2)/(LHV·η_b) ≤ 0.067 · p_t7 = π_DMRJ · p_t2</span></div>
+            <div class="eq-line"><span class="eq-label">추력</span><span class="eq-body">npr = p_t7/p · T_e = T_t7/npr<sup>0.2857</sup> · V_e = √[2c_p(T_t7 − T_e)η_n] · F = ṁ(1 + f)V_e − ṁV</span></div>
+            <div class="eq-line"><span class="eq-label">사이징 규칙</span><span class="eq-body">A_cap = 최소 A_cap s.t.  F(M_hand) − D(M_hand) = 250 N  (M_hand 6.0 · q 30 kPa · α 2°)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">T_t2 · p_t2</td><td><span class="sym-term">흡입구 뒤 정온도 · 전압력(램)</span> <span class="sym-origin">(ram stagnation temperature / pressure)</span><br><span class="sym-desc">M 2.5: 487 K · 108 kPa → M 6.0: 1,858 K · 1.51 MPa</span></td><td class="sym-unit-cell">K · Pa</td></tr>
+            <tr><td class="sym-cell">T_t7,DMRJ</td><td><span class="sym-term">램 연소 최대 온도</span> <span class="sym-origin">(DMRJ combustor temperature)</span><br><span class="sym-desc">2,500 K — C/SiC 재생냉각 라이너 (5장 2,150 K의 v0.2 상향)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">π_DMRJ · π_d,ram</td><td><span class="sym-term">램 연소실 압력 손실 · 램 흡입구 회복률</span> <span class="sym-origin">(ram combustor loss / ram inlet recovery)</span><br><span class="sym-desc">π_DMRJ 0.82 · π_d,ram 0.92 (M 2.5) → 0.62 (M 6.0)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">f · F_STOICH</td><td><span class="sym-term">연료공기비 · 화학양론비</span> <span class="sym-origin">(fuel-air ratio / stoichiometric)</span><br><span class="sym-desc">JP-7 0.067 · M 2.5에서 f 0.0495 (φ 0.74) · M 6.0에서 0.0158</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">A_cap · M_hand · q</td><td><span class="sym-term">포착 면적 · 핸드오프 마하 · 동압</span> <span class="sym-origin">(capture area / handoff Mach / dynamic pressure)</span><br><span class="sym-desc">A_cap 0.1437 m² · M_hand 6.0 · q 30 kPa (등동압 통로)</span></td><td class="sym-unit-cell">m² · – · Pa</td></tr>
+            <tr><td class="sym-cell">D</td><td><span class="sym-term">항력</span> <span class="sym-origin">(drag)</span><br><span class="sym-desc">D = q·S_ref·C_D(M, 2°) · M 6.0에서 829 N</span></td><td class="sym-unit-cell">N</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <h2 id="sec5">5. 통로 셋과 1-D 에너지 마치 — “상승 몫”을 에너지 높이로 나눈다</h2>
+        <p>궤적은 통로(corridor) 셋으로 나눈다. <strong>① 터보 통로</strong>는 M 0.30 · 2.0 km에서 M 2.50 · 19.0 km까지 15개 점을 선형 보간한 것이다(천음속 M 1.1에서 9.5 km · q 24 kPa). <strong>② DMRJ 통로</strong>는 <strong>등동압 q = 30 kPa</strong> — q = 0.5γpM²에서 p = 2q/(γM²)로 고도를 거꾸로 풀면 M 2.50에서 18.6 km, M 6.00에서 29.9 km가 나온다. <strong>③ 로켓 통로</strong>는 로켓 점화점(29.9 km)에서 M 10.0 · 60 km까지 속도에 대해 선형이다.</p>
+        <p>각 구간은 <strong>V(M 또는 V) 축으로 적분</strong>한다. 한 점에서 실제 대기 ρ · p · a를 읽고, 추력은 그 점의 (M, h)에서 다시 계산하고, 항력은 aero_db_v0.2에서 꺼낸다. 통로를 오르는 동안의 상승 몫은 <strong>에너지 높이 인자</strong> 1 + (g/V)(dh/dV)로 나눈다 — “이 상승각을 감당하려면 가속도를 그만큼 깎아야 한다”는 뜻이다. 스로틀 정책은 단순하다: 터보·DMRJ는 <strong>목표 가속도(5.0 · 6.0 m/s²)</strong>를 내도록 스로틀하고, 추력이 모자라면 <strong>최대 스로틀</strong>로 붙든다. 로켓은 <strong>최대 추력</strong>이다.</p>
+
+        <section class="formula-card" id="eq-10-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 10-4</span><h3 class="formula-card__title">1-D 에너지 마치 — 통로 기울기를 에너지 높이로 나눈 가속도</h3></div>
+          <p class="formula-card__where">통로 h(M) 또는 h(V) · dV 스텝 2~4 m/s · 목표 가속도 a_t 5.0 · a_d 6.0 m/s² · 로켓 F 4,800 N 일정</p>
+          <p class="formula-card__why">V²/2 + gh = 에너지 높이를 V로 미분하면 V dV + g dh = 0 꼴이 나온다. 통로의 기울기 dh/dV가 크면 같은 가속도에도 추력이 더 든다 — 열기계 에너지를 상승에 먼저 쓰는 것이다. 11장의 3-DOF(점질량 · γ̇ 유도)와 달리, 10장의 마치는 <strong>γ를 직접 풀지 않고 통로가 γ를 정한다</strong>. 그래서 빠르고, 수렴이 확실하다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">가속</span><span class="eq-body">dV/dt = [(T − D)/m] / [1 + (g/V)·(dh/dV)] · D = q S_ref C_D(M, 2°)</span></div>
+            <div class="eq-line"><span class="eq-label">스로틀</span><span class="eq-body">T_req = D + m·a_target·[1 + (g/V)(dh/dV)] · T = min(T_max, T_req) · 스로틀 θ는 T(θ) = T_req로 풀린다</span></div>
+            <div class="eq-line"><span class="eq-label">시간 · 거리</span><span class="eq-body">dt = dV / (dV/dt) · dx = V cosγ · dt · tanγ = (dh/dV)(dV/dt)/V</span></div>
+            <div class="eq-line"><span class="eq-label">손실 장부</span><span class="eq-body">ΔV = ∫(T/m)dt − ∫(D/m)dt − ∫g sinγ dt  →  ΔV + 중력 + 항력 = 추력 ΔV</span></div>
+            <div class="eq-line"><span class="eq-label">질량</span><span class="eq-body">dm/dt = −ṁ_fuel(T) · 로켓: ṁ = F/(g₀·Isp) · 등동압(DMRJ): h = p→h[ p = 2q/(γM²) ]</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">h(V) · dh/dV</td><td><span class="sym-term">통로 고도 · 통로 기울기</span> <span class="sym-origin">(corridor altitude / slope)</span><br><span class="sym-desc">터보 M 1.1에서 dh/dV 36.6 s → 인자 2.07</span></td><td class="sym-unit-cell">m · s</td></tr>
+            <tr><td class="sym-cell">a_target · a_d</td><td><span class="sym-term">목표 가속도(터보 · DMRJ)</span> <span class="sym-origin">(target acceleration)</span><br><span class="sym-desc">5.0 · 6.0 m/s² — 추력이 모자라면 최대 스로틀</span></td><td class="sym-unit-cell">m/s²</td></tr>
+            <tr><td class="sym-cell">T · D · m</td><td><span class="sym-term">추력 · 항력 · 질량</span> <span class="sym-origin">(thrust / drag / mass)</span><br><span class="sym-desc">T는 그 점의 (M, h)에서 엔진 모델로 다시 계산</span></td><td class="sym-unit-cell">N · N · kg</td></tr>
+            <tr><td class="sym-cell">γ · sinγ</td><td><span class="sym-term">비행경로각</span> <span class="sym-origin">(flight-path angle)</span><br><span class="sym-desc">tanγ = (dh/dV)(dV/dt)/V — 통로가 정한다</span></td><td class="sym-unit-cell">rad</td></tr>
+            <tr><td class="sym-cell">ΔV · 손실</td><td><span class="sym-term">속도 증분 · 중력·항력 손실</span> <span class="sym-origin">(velocity increment / losses)</span><br><span class="sym-desc">기준선: 터보 638+447+359, DMRJ 1,073+98+619, 로켓 1,330+120+93 m/s</span></td><td class="sym-unit-cell">m/s</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 세 통로 — 터보(표 5-1a) · DMRJ 등동압 q 30 kPa(표 5-1b) · 로켓(표 5-1c)</caption>
+            <thead><tr><th>M</th><th>0.30</th><th>0.60</th><th>0.85</th><th>1.10</th><th>1.50</th><th>2.00</th><th>2.50</th></tr></thead>
+            <tbody>
+              <tr><th>터보 통로 h [km]</th><td>2.0</td><td>3.4</td><td>5.8</td><td>9.5</td><td>12.9</td><td>16.3</td><td>19.0</td></tr>
+              <tr><th>q [kPa]</th><td>5.0</td><td>10.8</td><td>19.5</td><td>24.2</td><td>26.8</td><td>27.9</td><td>28.0</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1a. 터보 통로 — 15점을 선형 보간. 천음속 M 1.1에서 q 24.2 kPa.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <thead><tr><th>M (q 30 kPa)</th><th>2.50</th><th>3.00</th><th>3.50</th><th>4.00</th><th>4.50</th><th>5.00</th><th>5.50</th><th>6.00</th></tr></thead>
+            <tbody>
+              <tr><th>h [km]</th><td>18.6</td><td>20.9</td><td>22.9</td><td>24.6</td><td>26.1</td><td>27.5</td><td>28.7</td><td>29.9</td></tr>
+              <tr><th>T_t2 [K]</th><td>487</td><td>609</td><td>757</td><td>929</td><td>1,125</td><td>1,345</td><td>1,589</td><td>1,858</td></tr>
+              <tr><th>ṁ (A_cap 0.1437 m²) [kg/s]</th><td>11.1</td><td>9.3</td><td>7.9</td><td>6.9</td><td>6.1</td><td>5.5</td><td>5.0</td><td>4.5</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1b. DMRJ 등동압 통로 — p = 2q/(γM²)로 고도를 풀었다. T_t2가 1,858 K까지 오르는 것이 JP-7 DMRJ의 상한(M 6.0)을 만든다. 유량은 표 2-2의 기준선 A_cap으로 계산한 값.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <thead><tr><th>로켓 통로 (V 선형 h)</th><th>점화</th><th>25 %</th><th>50 %</th><th>75 %</th><th>소진</th></tr></thead>
+            <tbody>
+              <tr><th>V [m/s]</th><td>1,810</td><td>2,143</td><td>2,476</td><td>2,808</td><td>3,141</td></tr>
+              <tr><th>h [km]</th><td>29.9</td><td>37.4</td><td>44.9</td><td>52.5</td><td>60.0</td></tr>
+              <tr><th>M</th><td>6.00</td><td>6.85</td><td>7.59</td><td>8.58</td><td>10.00</td></tr>
+              <tr><th>q [kPa]</th><td>30.0</td><td>13.0</td><td>5.8</td><td>2.9</td><td>1.4</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1c. 로켓 통로 — 점화점 29.9 km에서 60 km까지 V에 대해 선형. 속도가 오를수록 q가 1.4 kPa로 떨어져 항력은 829 N → 64 N이 된다. (M은 속도가 아니라 a(h)에서 거꾸로 나온 값이다.)</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 질량 모델과 닫힌 사이징 루프 — “닫혔다”는 건 여유가 0을 넘었다는 뜻이다</h2>
+        <p>질량은 M0의 함수로 <strong>위에서부터 쌓는다</strong>(식 10-5). 기체·TPS는 <strong>9.0 kg/m² × S_wet</strong> — 8장의 6.8 kg/m²에 M 10 재사용 TPS 2.2 kg/m²를 더한 값이다. AB 터보젯은 <strong>F_class/65 kg</strong>(T/W 6.6 엔진), DMRJ 덕트는 <strong>250 kg/m² × A_cap</strong>, 로켓은 <strong>6 + F_rock/500 kg</strong>, 공용 SERN·스플리터는 <strong>16√(S_ref/0.919) kg</strong>, 전장·RCS·스키드·회수·FTS는 <strong>24 kg</strong>. 탱크는 (연료 조합별) 연료 질량의 6~25 %, 그리고 <strong>성장 여유 10 %</strong>다.</p>
+        <p>닫힌 루프는 이렇게 돈다. ① M0를 정하고 → ② 기하(L · S_ref · S_wet)와 A_core(F_class), A_cap(식 10-3의 사이징 규칙)을 정하고 → ③ 추진제 장입량을 가정해 비행을 적분하고 → ④ 실제 소모량으로 장입량을 고쳐 다시 돌리고(고정점) → ⑤ <strong>margin = M0 − (건조 + JP-7 + 로켓 추진제 + 예비 2 % M0)</strong>을 계산한다. <strong>margin ≥ 0이면 닫힘</strong>, 최소 닫힌 M0는 margin이 0을 넘는 가장 작은 M0(이분법)다. “닫힌 설계점”은 이렇게 <strong>수렴된 숫자</strong>지, 고른 숫자가 아니다.</p>
+
+        <section class="formula-card" id="eq-10-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 10-5</span><h3 class="formula-card__title">질량 모델과 닫힘 여유 — 부품 질량을 M0와 A_cap의 함수로 쌓는다</h3></div>
+          <p class="formula-card__where">면적 밀도 9.0 kg/m² (8장 6.8 + 2.2) · 엔진 T/W 65 N/kg · DMRJ 250 kg/m² · SERN 16 kg · 계통 24 kg · 성장 여유 10 % · 예비 2 % M0</p>
+          <p class="formula-card__why">같은 질량 모델이 “F_class를 키우면 왜 더 무거워지는가”도 설명한다 — 엔진 질량이 F_class에 15.4 kg/kN으로 붙고, A_cap이 커지면 DMRJ·탱크가 따라 오른다. <strong>질량은 하드웨어의 함수</strong>이고, 추진제 질량은 <strong>비행의 결과</strong>다. 둘을 같은 루프 안에서 수렴시키는 것이 닫힌 사이징이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">기체·TPS</span><span class="eq-body">m_air = 9.0 · S_wet · m_engine = F_class / 65 · m_DMRJ = 250 · A_cap</span></div>
+            <div class="eq-line"><span class="eq-label">로켓 · 노즐 · 계통</span><span class="eq-body">m_rocket = 6 + F_rock/500 · m_nozzle = 16·√(S_ref/0.919) · m_sys = 24</span></div>
+            <div class="eq-line"><span class="eq-label">탱크 · 여유</span><span class="eq-body">m_tank = 0.06·m_JP7 + 0.10·m_RP (복합) · m_margin = 0.10 · Σm</span></div>
+            <div class="eq-line"><span class="eq-label">건조</span><span class="eq-body">m_dry = 1.10 · (m_air + m_engine + m_DMRJ + m_rocket + m_nozzle + m_sys + m_tank)</span></div>
+            <div class="eq-line"><span class="eq-label">닫힘 여유</span><span class="eq-body">margin = M0 − [m_dry + m_JP7 + m_RP + 0.02·M0]  ≥ 0  → 닫힘</span></div>
+            <div class="eq-line"><span class="eq-label">추력급 환산</span><span class="eq-body">A_core = F_class / K_CORE · K_CORE = 114,838 N/m² (코어 단독 AB, M 1.1 · 9.5 km)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">M0 · m_dry</td><td><span class="sym-term">이륙 질량 · 건조 질량</span> <span class="sym-origin">(takeoff / dry mass)</span><br><span class="sym-desc">기준선 480.0 · 233.0 kg (건조 비율 48.5 %)</span></td><td class="sym-unit-cell">kg</td></tr>
+            <tr><td class="sym-cell">m_JP7 · m_RP</td><td><span class="sym-term">JP-7 장입 · 로켓 추진제 장입</span> <span class="sym-origin">(JP-7 / rocket propellant load)</span><br><span class="sym-desc">기준선 87.5 · 149.0 kg (AB 48.6 + DMRJ 38.9)</span></td><td class="sym-unit-cell">kg</td></tr>
+            <tr><td class="sym-cell">F_class · K_CORE</td><td><span class="sym-term">코어 단독 AB 추력급 · 면적당 추력</span> <span class="sym-origin">(core AB thrust class / thrust per area)</span><br><span class="sym-desc">F_class 2.5 kN · K_CORE 114,838 N/m² → A_core 0.0218 m²</span></td><td class="sym-unit-cell">kN · N/m²</td></tr>
+            <tr><td class="sym-cell">A_cap · A_core</td><td><span class="sym-term">포착 면적 · 코어 포착 면적</span> <span class="sym-origin">(capture / core capture area)</span><br><span class="sym-desc">0.1437 · 0.0218 m² (A_cap은 핸드오프 순추력 250 N으로 사이징)</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell">margin · 예비</td><td><span class="sym-term">질량 여유 · 예비</span> <span class="sym-origin">(closure margin / reserve)</span><br><span class="sym-desc">margin ≥ 0 = 닫힘 · 예비 2 % M0 = 9.6 kg</span></td><td class="sym-unit-cell">kg</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 기준선 480 kg의 질량 예산 — 건조 233.0 · JP-7 87.5 · 로켓 149.0 · 예비 9.6 = 479.1 (여유 +0.9)</caption>
+            <thead><tr><th>부위</th><th>식</th><th>질량 [kg]</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>기체 · TPS</th><td>9.0 × S_wet 6.74 m²</td><td>60.7</td><td>8장 6.8 + M 10 보강 2.2 kg/m²</td></tr>
+              <tr><th>AB 터보젯 코어</th><td>F_class/65 = 2,500/65</td><td>38.5</td><td>T/W 6.6 엔진 (AB 포함)</td></tr>
+              <tr><th>DMRJ 덕트</th><td>250 × A_cap 0.1437</td><td>35.9</td><td>아아솔레이터 · 분사기 · 재생냉각 · 램프</td></tr>
+              <tr><th>로켓 엔진</th><td>6 + 4,800/500</td><td>15.6</td><td>압력식 CH₄/LOX</td></tr>
+              <tr><th>공용 SERN · 스플리터</th><td>16 × √(1.037/0.919)</td><td>17.0</td><td>단일팽창 램프 노즐 1개</td></tr>
+              <tr><th>전장 · RCS · 스키드 · 회수 · FTS</th><td>고정</td><td>24.0</td><td>HILS·6-DOF는 12장</td></tr>
+              <tr><th>탱크</th><td>0.06 × 87.5 + 0.10 × 149.0</td><td>20.1</td><td>JP-7 5.2 + 로켓 14.9</td></tr>
+              <tr><th>성장 여유</th><td>10 % × 소계 211.8</td><td>21.2</td><td>—</td></tr>
+              <tr><th>건조 질량</th><td>—</td><td><strong>233.0</strong></td><td>48.5 % of M0</td></tr>
+              <tr><th>JP-7</th><td>AB 48.6 + DMRJ 38.9</td><td>87.5</td><td>18.2 % of M0</td></tr>
+              <tr><th>로켓 추진제 (CH₄/LOX)</th><td>−</td><td>149.0</td><td>31.0 % of M0 · 점화 392.5 → 소진 243.6 kg</td></tr>
+              <tr><th>예비</th><td>2 % M0</td><td>9.6</td><td>재진입·착륙 잔여</td></tr>
+              <tr><th>합계</th><td>—</td><td><strong>479.1</strong></td><td>margin <strong>+0.9 kg</strong> (닫힘)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-1. <code>trbcc_closed_sizing.py</code>가 기준선에서 출력하는 예산표. A_cap 0.1437 m² · A_core 0.0218 m² · F_rock 4,800 N. 닫힌 최소 이륙중량은 <strong>476.3 kg</strong>이고 기준선은 5 kg 단위로 올린 480 kg이다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>닫힌 사이징 루프 — 여섯 단계 (trbcc_closed_sizing.py의 evaluate())</strong>
+          ① M0 · F_class · 연료 조합을 정한다 → ② 기하 L = 4.2(M0/400)<sup>1/3</sup> · S_ref · S_wet, A_core = F_class/K_CORE, A_cap = (D + 250 N)/F_DMRJ(1 m²) → ③ JP-7 · 로켓 장입량 초기값(0.15 · 0.30 M0)으로 터보 → DMRJ → 로켓 마치를 차례로 적분 → ④ 소모량 f_ab · f_rp로 장입량을 바꿔 고정점(2~3회) → ⑤ 건조 질량을 다시 계산 → ⑥ margin = M0 − (건조 + f_ab + f_rp + 0.02 M0). margin ≥ 0이면 닫힘. 최소 M0는 이분법(18회)으로 찾는다.<br>
+          <strong>실패 사유도 남긴다</strong> — <code>turbo:thrust&lt;=drag@M0.31</code>(상승 불가) · <code>dmrj:...</code> · <code>rocket:...</code> · <code>mass</code>(질량 부족). 카펫 격자 152점 중 실패는 <strong>132점 전부 mass</strong> — 추력·유량·로켓 구간 실패는 <strong>0건</strong>이다.
+        </div>
+
+        <h2 id="sec7">7. 결과 ① — 최소선(包絡): “추력이 클수록 더 무거워진다”</h2>
+        <p>F_class 1.5 ~ 6.0 kN을 0.5 kN씩 옮기며 각각의 <strong>최소 닫힌 M0</strong>를 이분법으로 찾았다. 결과가 재미있다.</p>
+        <ul>
+          <li><strong>F_class 1.5 kN — 닫히지 않는다.</strong> M 0.31에서 추력이 항력을 못 이긴다. 2.0 kN은 닫히지만 이륙 T/W 0.45로 상승 여유가 얇다(최소 M0 456.8 kg).</li>
+          <li><strong>F_class 2.5 kN — M0 476.4 kg.</strong> 이륙 T/W 0.63 · 천음속 T/W 2.44 · 건조 232 kg. <strong>기준선</strong>(480 kg)이 여기다.</li>
+          <li><strong>F_class 3.0 kN — 499.2 kg · 3.5 kN — 523.3 kg · 4.0 kN — 547.9 kg · 4.5 kN — 572.9 kg · 5.0 kN — 598.0 kg · 5.5 kN — 623.3 kg · 6.0 kN — 648.6 kg.</strong> 0.5 kN마다 최소 이륙중량이 <strong>+23~25 kg</strong>씩 오른다.</li>
+        </ul>
+        <p>왜 클수록 무거워지나? <strong>천음속 T/W는 어디서나 2.1 이상</strong>이다(격자 152점 최소 2.15 · 최대 6.06). 추력이 모자라서가 아니라, 엔진 질량이 F_class에 15.4 kg/kN으로 붙고 A_cap·탱크가 따라 오르기 때문이다. <strong>이 설계의 벽은 추력이 아니라 질량</strong>이다 — 그래서 “최소”는 가장 작은 추력급(2.5 kN)에 있다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch10-fig3-sizing-carpet.png" width="2000" height="2650" loading="lazy" decoding="async" alt="위(a)는 이륙중량 150에서 600 kg을 세로축, AB 터보젯 코어 추력급 2.5에서 6.0 kN을 가로축으로 한 사이징 카펫이다. 질량 여유가 0 이상인 파란 영역은 왼쪽 위(낮은 추력·큰 질량)에 있고, 굵은 검정 선이 닫힘 경계이며, 기준선 480 kg·2.5 kN이 노란 별로 표시되어 있다. 흰 점선은 이륙 T/W 등고선이다. 아래(b)는 연료 조합 다섯(JP-7 단일 530 kg, 복합 기준 480 kg, 복합+RDE 435 kg, LCH4+LOX 645 kg, JP-7+H2/LOX 상단 495 kg)의 질량 예산 스택 막대다.">
+          <figcaption>그림 10-3. <strong>사이징 카펫 (2000 px · dpi 250 · 2패널)</strong>. (a) 이륙중량 M0(150~600 kg) × AB 터보젯 코어 추력급 F_class(2.5~6.0 kN) — 색은 <strong>질량 여유 margin</strong>, 굵은 선은 <strong>닫힘 경계(margin 0)</strong>, 점선 원은 <strong>최소선(包絡)</strong>, 노란 별이 기준선 <strong>480 kg · 2.5 kN</strong>이다. 흰 점선은 이륙(M 0.30 · 2 km) T/W 0.6 · 0.8 · 1.0 등고선. (b) 연료 조합 5종의 최소 질량 예산 스택 — 각 조합의 최적 F_class에서. 도해: <code>charts_p21_ch10.py</code>.</figcaption>
+        </figure>
+
+        <p>그림 10-3(a)를 읽는 법은 세 줄이다. ① <strong>색</strong> — 붉을수록 질량 부족(빠듯), 파랄수록 여유. ② <strong>굵은 선</strong> — margin 0. 이 선 위가 닫힘 영역이다. ③ <strong>점선 원 + 별</strong> — 각 추력급의 최소 닫힘점을 이은 최소선과, 그 위 기준선(480 kg · 2.5 kN, 여유 +0.9 kg). 격자 152점 가운데 닫힘은 20점, 나머지 132점은 모두 <code>mass</code>(질량 부족)다.</p>
+        <h2 id="sec8">8. 결과 ② — 세 구간의 ΔV 장부: 터보 638 + DMRJ 1,073 + 로켓 1,330 m/s</h2>
+        <p>기준선(480 kg)을 세 구간으로 굴린 결과가 표 8-1이다. 9장이 A · B · C 세 시나리오를 놓고 “ΔV를 누가 먹는가”를 따졌듯이, 여기서도 구간마다 <strong>운동 ΔV + 중력 손실 + 항력 손실 = 추력 ΔV</strong>의 장부를 맞춘다.</p>
+        <ul>
+          <li><strong>① AB 터보젯 (M 0.30 → 2.50, 2.0 → 19.0 km)</strong> — 136.9 s · JP-7 48.6 kg · V 99.8 → 737.7 m/s. 운동 ΔV 638에 <strong>중력 447 · 항력 359</strong>가 얹혀 추력 ΔV 1,444 m/s. 480 → 431.4 kg. 이륙 T/W 0.63 (M 0.30 · 2 km)이라 M 0.30~0.41까지만 최대 스로틀이고, 그 뒤로는 a_t 5 m/s²에 맞춰 스로틀을 0.34~0.66으로 낮춘다. 천음속 M 1.1 · 9.5 km의 최대 추력은 11.45 kN (T/W 2.43), 항력 1,656 N → 순 9,795 N.</li>
+          <li><strong>② DMRJ (M 2.50 → 6.00, 18.6 → 29.9 km)</strong> — 278.1 s · JP-7 38.9 kg · V 737.7 → 1,810.4 m/s. 등동압 <strong>q 30 kPa</strong>, T_t7 2,500 K. 운동 ΔV 1,073에 중력 98 · <strong>항력 619</strong>(긴 등동압 통로에서 제일 큰 손실)이 얹혀 추력 ΔV 1,790 m/s. 431.4 → 392.5 kg. <strong>M 4.67부터는 최대 스로틀</strong>이다 — 추력이 모자라 스로틀을 더 올릴 수 없다. 핸드오프 M 6.00에서 추력 1,081 N − 항력 829 N = <strong>순추력 +252 N</strong>(사이징 규칙 250 N).</li>
+          <li><strong>③ CH₄/LOX 로켓 (M 6.00 → 10.0, 29.9 → 60.0 km)</strong> — 100.4 s · 4,800 N · 149.0 kg · Isp 330 s. V 1,810.4 → 3,140.7 m/s. 운동 ΔV 1,330에 중력 120 · 항력 93이 얹혀 <strong>ΔV 1,543 m/s</strong>. 질량비 <strong>1.612</strong> (392.5 → 243.6 kg). 소진 시 γ 7.46° — 수직 속도 408 m/s가 남아 <strong>관성 상승 8.7 km → h_max ≈ 68.7 km</strong>.</li>
+          <li><strong>합계</strong> — 515.5 s · x <strong>692.5 km</strong> · JP-7 87.5 + 로켓 149.0 = 236.5 kg 소모 · M 10.0 · 60 km.</li>
+        </ul>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-1. 기준선 480 kg의 구간별 ΔV 장부 (m/s · s · kg · km)</caption>
+            <thead><tr><th>구간</th><th>M · h</th><th>시간 [s]</th><th>연료 [kg]</th><th>운동 ΔV</th><th>중력</th><th>항력</th><th>추력 ΔV</th><th>x [km]</th><th>질량 [kg]</th></tr></thead>
+            <tbody>
+              <tr><th>① AB 터보젯</th><td>0.30 → 2.50 · 2.0 → 19.0 km</td><td>136.9</td><td>48.6</td><td>637.9</td><td>446.6</td><td>359.4</td><td><strong>1,443.9</strong></td><td>52.6</td><td>480.0 → 431.4</td></tr>
+              <tr><th>② DMRJ (q 30 kPa)</th><td>2.50 → 6.00 · 18.6 → 29.9 km</td><td>278.1</td><td>38.9</td><td>1,072.7</td><td>98.1</td><td>618.8</td><td><strong>1,789.6</strong></td><td>400.6</td><td>431.4 → 392.5</td></tr>
+              <tr><th>③ CH₄/LOX 로켓</th><td>6.00 → 10.0 · 29.9 → 60.0 km</td><td>100.4</td><td>149.0</td><td>1,330.3</td><td>119.6</td><td>93.2</td><td><strong>1,543.1</strong></td><td>239.2</td><td>392.5 → 243.6</td></tr>
+              <tr><th>합계</th><td>M 0.30 → 10.0</td><td><strong>515.5</strong></td><td><strong>236.5</strong></td><td>3,040.9</td><td>664.3</td><td>1,071.4</td><td>4,776.6</td><td><strong>692.5</strong></td><td>480.0 → 243.6</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 8-1. “추력 ΔV = 운동 ΔV + 중력 + 항력”. 로켓 구간의 1,543.1 m/s는 로켓 방정식 Isp·g₀·ln(MR) = 330×9.80665×ln(1.6116) = <strong>1,542.8 m/s</strong>와 0.3 m/s 안에서 맞는다 — 1-D 마치의 장부가 닫혔다는 검산이다. (숫자는 <code>challenge2_baseline.json</code>의 <code>ledger_mps</code>.)</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-2. 다섯 순간 — 기준선의 추력 · 항력 · 한계</caption>
+            <thead><tr><th>순간</th><th>M · h</th><th>추력</th><th>항력</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>이륙 출발</th><td>0.30 · 2.0 km</td><td>2,956 N (최대)</td><td>157 N</td><td>T/W 0.63 · q 5.0 kPa</td></tr>
+              <tr><th>천음속</th><td>1.10 · 9.5 km</td><td><strong>11,451 N</strong> (최대)</td><td>1,656 N</td><td>T/W 2.43 · 순 +9,795 N · q 24.2 kPa</td></tr>
+              <tr><th>DMRJ 인계</th><td>2.50 · 19.0 km</td><td>10,139 N (최대)</td><td>1,327 N</td><td>T_t3 최대 843 K · q 28.0 kPa</td></tr>
+              <tr><th>DMRJ 최대 스로틀 시작</th><td>4.67 · ~26.5 km</td><td>—</td><td>—</td><td>이후 추력 한계로 감속 · T_t2 1,200 K</td></tr>
+              <tr><th>핸드오프 → 로켓 점화</th><td>6.00 · 29.9 km</td><td>1,081 N</td><td>829 N</td><td><strong>순 +252 N</strong> · q 30.0 kPa · T_t2 1,858 K</td></tr>
+              <tr><th>목표점 (소진)</th><td>10.0 · 60.0 km</td><td>—</td><td>64 N</td><td>V 3,141 m/s · q 1.4 kPa · γ 7.46° → h_max ≈ 68.7 km</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 8-2. “천음속 T/W 2.43”은 M 1.1 · 9.5 km에서의 최대 스로틀 값이고, 실제 마치에서는 a_t 5 m/s²에 맞춰 스로틀을 0.66으로 낮춘다. 반대로 DMRJ는 M 4.67부터 최대 스로틀에 붙는다 — <strong>추력 최대가 아니라 질량이 한계</strong>라는 말이 여기서도 나온다.</figcaption>
+        </figure>
+
+        <h2 id="sec9">9. 결과 ③ — 연료 조합 다섯: 복합(JP-7 + CH₄/LOX)이 최소, RDE면 −45 kg</h2>
+        <p>연료 조합 다섯을 같은 루프로 돌렸다. 각 조합에서 F_class 2.5 ~ 4.5 kN 중 <strong>최소 M0를 주는 추력급</strong>을 골랐다(그림 10-3(b)의 스택 막대).</p>
+        <ul>
+          <li><strong>복합 · JP-7 + CH₄/LOX 로켓 (기준, 480 kg · F_class 2.5 kN)</strong> — AB·DMRJ는 JP-7(열량 43 MJ/kg, 탱크 6 %), 상단만 비추력이 좋은 CH₄/LOX(Isp 330 s, 탱크 10 %). 480 kg으로 <strong>최소</strong>다.</li>
+          <li><strong>복합 + RDE (+10 % Isp, 435 kg · 2.5 kN)</strong> — 상단을 회전 폭연 엔진(Isp 363 s)으로 바꾸면 로켓 추진제 149.0 → 125.9 kg, <strong>−45 kg</strong>. 6장의 소형 RDE(440 N · 0.5~3 s)를 키우는 문제는 12장.</li>
+          <li><strong>JP-7 단일 · JP-7/H₂O₂ 로켓 (530 kg · 2.5 kN)</strong> — JP-7 한 통으로 AB·DMRJ·로켓을 다 쓰면 단순하지만 Isp 300 s · 탱크 10 % → 로켓 추진제 176.1 kg, <strong>+50 kg</strong>.</li>
+          <li><strong>JP-7 + H₂/LOX 상단 (495 kg · 2.5 kN)</strong> — Isp 380 s로 로켓 추진제는 137.1 kg로 줄지만, 수소 탱크(25 %)가 149 → 34 kg으로 불어 <strong>+15 kg</strong>. 공기흡입까지 H₂로 바꾸는 것은 탱크가 세 배로 커져 이 표에 넣지도 못한다.</li>
+          <li><strong>LCH₄ + LOX 전 연료 메탄 (645 kg · F_class 3.5 kN)</strong> — AB·DMRJ까지 메탄(열량 50 MJ/kg)으로 바꾸면 열량은 좋아 DMRJ 상한이 <strong>M 6.3</strong>까지 오르고 ΔV도 1,431 m/s로 줄지만, <strong>M 6.3 핸드오프를 받으려면 A_cap이 0.290 m²(2배)</strong>로 커지고(→ DMRJ 72.5 kg), 극저온 탱크 14 % · 코어도 3.5 kN이 필요하다. 이륙 T/W 0.367 — <strong>+165 kg</strong>으로 가장 무겁다.</li>
+        </ul>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-1. 연료 조합 5종 — 최소 닫힌 질량 예산 (각 조합의 최적 F_class)</caption>
+            <thead><tr><th>조합</th><th>Isp [s]</th><th>M_hand</th><th>F_class [kN]</th><th>최소 M0 [kg]</th><th>건조</th><th>JP-7 · LCH₄</th><th>로켓</th><th>A_cap [m²]</th><th>ΔV_rock [m/s]</th></tr></thead>
+            <tbody>
+              <tr><th>JP-7 단일 (JP-7/H₂O₂)</th><td>300</td><td>6.0</td><td>2.5</td><td>530</td><td>245.1</td><td>98.2</td><td>176.1</td><td>0.1513</td><td>1,540</td></tr>
+              <tr><th>복합 · JP-7 + CH₄/LOX (기준)</th><td>330</td><td>6.0</td><td>2.5</td><td><strong>480</strong></td><td>233.0</td><td>87.5</td><td>149.0</td><td>0.1437</td><td>1,543</td></tr>
+              <tr><th>복합 + RDE (+10 % Isp)</th><td>363</td><td>6.0</td><td>2.5</td><td><strong>435</strong></td><td>222.1</td><td>78.0</td><td>125.9</td><td>0.1367</td><td>1,547</td></tr>
+              <tr><th>LCH₄ + LOX (전 연료 메탄)</th><td>330</td><td>6.3</td><td>3.5</td><td>645</td><td>326.7</td><td>115.4</td><td>189.4</td><td>0.290</td><td>1,431</td></tr>
+              <tr><th>JP-7 + H₂/LOX 상단</th><td>380</td><td>6.0</td><td>2.5</td><td>495</td><td>257.1</td><td>90.7</td><td>137.1</td><td>0.146</td><td>1,542</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 9-1. 모든 행이 “최소 닫힘 M0 + 5 kg 단위 올림”(여유 +0.1~+0.9 kg). 탱크 비: JP-7 6 % · LCH₄ 14 % · 로켓 10 % (H₂ 상단 25 %). <strong>복합 · RDE가 가장 가볍다</strong>(435 kg) — 기준선은 기술 위험이 낮은 CH₄/LOX 화학 로켓을 택한다.</figcaption>
+        </figure>
+
+        <h2 id="sec10">10. 열과 한계 — 가장 뜨거운 곳은 M 10 · 60 km가 아니라 M 6.0 · 29.9 km다</h2>
+        <p>“가상이라도 열은 정직하게”다. 8장과 같은 둔두 정체점 상관식(Sutton–Graves, R_n 2 mm, K 1.83×10<sup>−4</sup>, ε 0.85)으로 기준선 궤적 전 구간의 열유속을 계산했다. 결과는 직관과 반대다.</p>
+        <p><strong>정체점 열유속 최대 3.28 MW/m² — M 6.0 · 29.9 km (로켓 점화 순간)</strong>. 복사 평형 온도 <strong>2,873 K</strong>다. M 10.0 · 60 km의 2.15 MW/m²(2,585 K)보다 크다. q_w ∝ √ρ·V³이기 때문이다 — M 6.0의 29.9 km는 ρ 0.018 kg/m³로 아직 공기가 두껍고, M 10의 60 km는 ρ 2.9×10⁻⁴ kg/m³로 63배 얇다. V³은 5.2배(V 1,810 → 3,141은 1.74배)지만 √ρ가 8배 작아지는 쪽이 이긴다.</p>
+        <p>둔두 반경을 10 mm로 키우면 q_w는 √(2/10) = 0.447배 — <strong>1.47 MW/m² · 2,350 K</strong>로 내려온다. 8장에서 C-SiC의 복사 한계 2,000 K·0.77 MW/m²를 “단기 통과”로 썼지만(12장 표기 통일 — 종전 1.29 MW/m²는 2,275 K 값), 여기서는 M 2.5~6.0 구간이 <strong>278 s나 머문다</strong>. <strong>재생냉각(JP-7)과 C/C · 어블레이터</strong>가 전제다 — 재생냉각 유량(1 MW당 0.333 kg/s, 4장)으로 3.28 MW/m²를 받으면 ~1.1 kg/s, DMRJ 연료 유량과 같은 차수다. 상세 TPS 설계는 <strong>12장(2-3)</strong>으로 넘긴다.</p>
+        <p>온도의 상한도 확인한다. 압축기 출구 정온도 <strong>T_t3 최대 843 K(570 °C)</strong> — 7장의 인코넬 718 한계 650 °C(973 K) 아래다. 공용 애프터버너 T_t7 1,950 K, DMRJ 2,500 K, 정체온도 T0 최대 <strong>5,154 K</strong>(M 10 · 60 km — T 245.5 K × (1+0.2×100)). 동압은 DMRJ 통로 30 kPa가 최대다.</p>
+
+        <section class="formula-card" id="eq-10-6">
+          <div class="formula-card__head"><span class="formula-card__no">식 10-6</span><h3 class="formula-card__title">둔두 열유속과 복사 평형 — Sutton–Graves, 그리고 관성 상승 h_max</h3></div>
+          <p class="formula-card__where">K 1.83×10<sup>−4</sup> (8장과 같은 값) · R_n 2 mm (10 mm 민감도) · ε 0.85 · σ 5.670×10<sup>−8</sup> W/(m²·K⁴) · V_ign 1,810.4 m/s · γ_end 7.46° · V_end 3,140.7 m/s</p>
+          <p class="formula-card__why">정체점 열유속은 <strong>√ρ · V³</strong>이다 — “빠르기”보다 “얼마나 두꺼운 공기에서 빠른가”가 지배한다. ρ가 63배 얇아지면 √ρ는 8배 작아져서, M 10 · 60 km(2.15 MW/m²)보다 M 6.0 · 29.9 km(3.28 MW/m²)가 더 뜨겁다. 복사 평형 온도는 q_w<sup>1/4</sup>로 오르므로 열유속이 1.5배 늘어도 온도는 약 11 %(2,873/2,585)만 오른다. 소진 뒤의 관성 상승은 남은 수직 속도가 만든다 — 408 m/s가 8.7 km를 더 올린다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">열유속</span><span class="eq-body">q_w = K · √(ρ/R_n) · V³ · K 1.83×10<sup>−4</sup> · R_n 2 mm</span></div>
+            <div class="eq-line"><span class="eq-label">복사 평형</span><span class="eq-body">T_rad = (q_w/(ε·σ))<sup>1/4</sup> · ε 0.85 · T0 = T(1 + 0.2M²)</span></div>
+            <div class="eq-line"><span class="eq-label">관성 상승</span><span class="eq-body">h_max = h_end + (V_end · sinγ_end)²/(2·g) = 60.0 + (408)²/(2×9.61) = 68.7 km</span></div>
+            <div class="eq-line"><span class="eq-label">검산 · M 6.0 · 29.9 km</span><span class="eq-body">q_w = 1.83×10<sup>−4</sup>×√(0.0183/0.002)×1,811³ = 3.28 MW/m² → T_rad 2,873 K (R_n 10 mm면 1.47 MW/m² · 2,350 K)</span></div>
+            <div class="eq-line"><span class="eq-label">검산 · M 10.0 · 60 km</span><span class="eq-body">q_w = 1.83×10<sup>−4</sup>×√(2.88×10<sup>−4</sup>/0.002)×3,141³ = 2.15 MW/m² → T_rad 2,585 K · T0 5,154 K</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">q_w · K</td><td><span class="sym-term">둔두 정체점 대류 열유속 · Sutton–Graves 상수</span> <span class="sym-origin">(stagnation-point heat flux / Sutton–Graves constant)</span><br><span class="sym-desc">K 1.83×10⁻⁴ — 8·9장과 같은 값 · 최대 3.28 MW/m²</span></td><td class="sym-unit-cell">W/m² · –</td></tr>
+            <tr><td class="sym-cell">R_n · ρ · V</td><td><span class="sym-term">둔두 반경 · 밀도 · 속도</span> <span class="sym-origin">(nose radius / density / velocity)</span><br><span class="sym-desc">R_n 2 mm (8장 립 정점) · 10 mm면 q_w 0.447배</span></td><td class="sym-unit-cell">m · kg/m³ · m/s</td></tr>
+            <tr><td class="sym-cell">T_rad · T0</td><td><span class="sym-term">복사 평형 온도 · 정체온도</span> <span class="sym-origin">(radiation equilibrium / stagnation temperature)</span><br><span class="sym-desc">T_rad 2,873 K (최대) · T0 최대 5,154 K (M 10)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">ε · σ</td><td><span class="sym-term">표면 방사율 · 스테판–볼츠만 상수</span> <span class="sym-origin">(emissivity / Stefan–Boltzmann constant)</span><br><span class="sym-desc">ε 0.85 · σ 5.670×10⁻⁸ W/(m²·K⁴)</span></td><td class="sym-unit-cell">– · W/(m²·K⁴)</td></tr>
+            <tr><td class="sym-cell">γ_end · h_max</td><td><span class="sym-term">소진 시 비행경로각 · 최고 고도</span> <span class="sym-origin">(burnout flight-path angle / apex altitude)</span><br><span class="sym-desc">γ_end 7.46° · h_max 68.7 km (60 km + 관성 8.7 km)</span></td><td class="sym-unit-cell">° · km</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-1. 열 · 압력 한계 요약 (기준선 480 kg)</caption>
+            <thead><tr><th>항목</th><th>값</th><th>위치</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>정체점 열유속 q_w 최대</th><td><strong>3.28 MW/m²</strong></td><td>M 6.0 · 29.9 km</td><td>R_n 2 mm · 로켓 점화 순간</td></tr>
+              <tr><th>복사 평형 온도 T_rad</th><td><strong>2,873 K</strong></td><td>같은 점</td><td>C-SiC 2,000 K(0.77 MW/m²) 초과</td></tr>
+              <tr><th>M 10 · 60 km</th><td>2.15 MW/m² · 2,585 K</td><td>목표점</td><td>ρ 2.9×10⁻⁴ · q 1.4 kPa</td></tr>
+              <tr><th>R_n 10 mm로 키우면</th><td>1.47 MW/m² · 2,350 K</td><td>M 6.0 · 29.9 km</td><td>√(2/10) = 0.447배</td></tr>
+              <tr><th>정체온도 T0 최대</th><td>5,154 K</td><td>M 10 · 60 km</td><td>M 6.0에서는 1,858 K</td></tr>
+              <tr><th>동압 q 최대</th><td>30.0 kPa</td><td>DMRJ 통로</td><td>25~40 kPa 창 안</td></tr>
+              <tr><th>압축기 출구 T_t3 최대</th><td>843 K (570 °C)</td><td>M 2.50 · 19.0 km</td><td>7장 인코넬 650 °C(973 K) 아래</td></tr>
+              <tr><th>연소 온도 T_t7</th><td>1,950 K (AB) / 2,500 K (DMRJ)</td><td>터보 / 램</td><td>JP-7 재생냉각 · C/SiC 라이너</td></tr>
+              <tr><th>재생냉각 유량 (참고)</th><td>≈ 1.1 kg/s (3.28 MW/m²)</td><td>M 6.0</td><td>4장 1 MW당 0.333 kg/s · DMRJ 연료와 같은 차수</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 10-1. 가장 뜨거운 점이 <strong>M 6.0 · 29.9 km</strong>라는 것이 이 설계의 특징이다 — “빠를수록 뜨겁다”가 아니라 “<strong>두꺼운 공기에서 빠르면 뜨겁다</strong>”. TPS·재생냉각·RCS 예산은 12장에서 다룬다.</figcaption>
+        </figure>
+
+        <h2 id="sec11">11. 1D 계산 — trbcc_closed_sizing.py 하나로 전부 나온다</h2>
+        <p>이 장의 모든 숫자 — 표 2-2의 aero_db_v0.2, 최소선 476.3 kg의 이분법, 기준선의 질량·ΔV 장부, 연료 조합 5종, 카펫 격자 152점, 그림 10-3 — 은 스크립트 하나에서 나온다. 표준 라이브러리(math · csv · os · json)만 쓰고, 첫머리 docstring에 가정·식·단위를 모두 적었다. 실행하면 같은 폴더 <code>dl/</code>에 CSV 두 개와 JSON 하나를 다시 쓰고 콘솔에 요약을 찍는다(약 90초).</p>
+        <p>검산은 세 줄로 한다. ① <strong>T_t2</strong> — 표 5-1b의 M 6.0 · 29.9 km 값 1,858 K가 USSA1976(216.65 K → 226.65 K)에서 226.65 × (1 + 0.2×36) = 1,858.5 K로 손으로 맞는다. ② <strong>로켓 장부</strong> — ΔV 1,543.1 m/s가 로켓 방정식 330×9.80665×ln(1.6116) = 1,542.8 m/s와 0.3 m/s 안. ③ <strong>스텝 두 배</strong> — dV를 4 → 2 m/s로 반으로 줄여도 최소 닫힘 M0가 476.4 → 476.3 kg(0.1 kg)으로 같다. 시나리오를 바꾸려면 <code>FUELS</code> · <code>F_CLASS</code> · <code>TT7_DMRJ</code> · <code>Q_CORR</code> · <code>a_t</code> · <code>a_d</code>만 고치면 된다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-1. 다운로드 파일 구성 — 4개 (같은 폴더에 8장의 aero_db_v0.1.csv를 둔다)</caption>
+            <thead><tr><th>파일</th><th>내용</th><th>크기 · 행</th></tr></thead>
+            <tbody>
+              <tr><th>trbcc_closed_sizing.py</th><td>재현 스크립트 — USSA1976 · aero_db_v0.2 · 실제 포착 유량 · AB 터보젯 1D + 공용 애프터버너 · DMRJ 램 연소 · 1-D 에너지 마치 · 질량 모델 · 닫힌 사이징 루프 · 연료 조합 5종 · 카펫 152점</td><td>44,984 B · 922줄</td></tr>
+              <tr><th>trbcc_closed_sizing.csv</th><td>사이징 결과 격자 — grid 152행 + fuel 5행 + baseline 1행 = 158행 · 41열(질량 부위별 · margin · closed · reason · T/W · 구간 시간 · ΔV · 질량비)</td><td>41,560 B · 159줄</td></tr>
+              <tr><th>challenge2_baseline.json</th><td>11장 3-DOF 입력 기준선 — vehicle(480 kg · L 4.463 m · S_ref 1.0375 m² · A_cap 0.14372 m² · A_core 0.021770 m² · F_class 2.5 kN · F_rock 4,800 N · 질량 예산) · aero_db_v02 · engine · corridors · mass_model · sizing_result(장부 · 연료 비교 · 최소선)</td><td>8,815 B · 389줄</td></tr>
+              <tr><th>challenge2_envelope.csv</th><td>추력급 최소선 — F_class 1.5~6.0 kN별 M0_min · A_cap · 이륙/천음속 T/W · 건조 (그림 10-3(a) 점선 원의 원본)</td><td>464 B · 11줄</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 11-1. 실행: <code>python3 trbcc_closed_sizing.py</code> — 같은 폴더에 8장의 <code>aero_db_v0.1.csv</code>가 있어야 한다. v0.2는 스크립트가 v0.1에서 <strong>메모리 안에서</strong> 만든다(별도 파일 없음).</figcaption>
+        </figure>
+
+        <h2 id="sec12">12. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. M 2.5 · 18.6 km (q 30 kPa 통로) — 포착 유량 ṁ, DMRJ 최대 추력 F, 항력 D, 순추력을 구하라</strong><br>
+          A_cap 0.1437 m² · T_t7,DMRJ 2,500 K · π_DMRJ 0.82 · π_d,ram 0.92 · η_cap 0.95 · η_n 0.95 · LHV 43.0 MJ/kg · η_b 0.95 · S_ref 1.037 m² · C_D(2.5, 2°) 0.0427 · m 431 kg.
+        </div>
+        <p><strong>풀이.</strong> (1) a = √(1.4×287.05×216.65) = 295.1 m/s → V = 2.5×295.1 = <strong>737.8 m/s</strong>. q 30 kPa에서 ρ = 2q/V² = 60,000/544,300 = <strong>0.1102 kg/m³</strong>. ṁ = 0.95×0.1102×737.8×0.1437 = <strong>11.10 kg/s</strong>. (2) T_t2 = 216.65×2.25 = 487.5 K. p = 2q/(γM²) = 60,000/(1.4×6.25) = 6,857 Pa → p_t2 = 6,857×2.25<sup>3.5</sup>×0.92 = 6,857×17.09×0.92 = <strong>107,800 Pa</strong>. p_t7 = 0.82×107,800 = 88,400 Pa → npr = 12.89 → T_e = 2,500/12.89<sup>0.2857</sup> = 1,204 K → V_e = √(2×1005×(2,500−1,204)×0.95) = <strong>1,573 m/s</strong>. f = 1005×(2,500−487.5)/(43×10⁶×0.95) = 0.0495(= φ 0.74). <strong>F = 11.10×1.0495×1,573 − 11.10×737.8 = 18,330 − 8,190 = 10,140 N</strong>. (3) D = 30,000×1.037×0.0427 = <strong>1,327 N</strong>. 순추력 <strong>8,810 N</strong>. (4) 통로 인자 1 + (g/V)(dh/dV) = 1.227 → 최대 추력이면 dV/dt = 8,810/(431×1.227) = 16.7 m/s². 그래서 루프는 a_d 6 m/s²에 맞춰 T_req = 1,327 + 431×6×1.227 = 4,500 N으로 스로틀을 <strong>0.39</strong>로 낮춘다(표 8-2의 M 2.50 행과 같은 값).</p>
+        <div class="callout">
+          <strong>예제 2. 기준선 로켓 구간 — ΔV 1,543 m/s · Isp 330 s · 점화 질량 392.5 kg. 질량비 · 추진제 · 관성 상승 h_max를 구하라</strong><br>
+          V_ign 1,810.4 m/s (M 6.0 · 29.9 km) · V_end 3,140.7 m/s (M 10.0 · 60 km) · γ_end 7.46° · g(65 km) 9.61 m/s².
+        </div>
+        <p><strong>풀이.</strong> (1) 질량비 MR = exp(ΔV/(Isp·g₀)) = exp(1,543/(330×9.80665)) = exp(0.4768) = <strong>1.611</strong>. 추진제 몫 = 1 − 1/1.611 = 37.9 % → 392.5 × 0.379 = <strong>149.0 kg</strong>, 소진 질량 392.5/1.611 = <strong>243.6 kg</strong>. (검산: 243.6 kg = 건조 233.0 + 예비 9.6 + 1.0 kg 여유 ✓) (2) ΔV의 분해: 운동 3,140.7 − 1,810.4 = 1,330.3 + 중력 119.6 + 항력 93.2 = <strong>1,543.1 m/s</strong>. (3) 소진 뒤: 수직 속도 = 3,141×sin 7.46° = <strong>408 m/s</strong> → 관성 상승 Δh = 408²/(2×9.61) = 8.66 km → <strong>h_max ≈ 60.0 + 8.7 = 68.7 km</strong> ≥ 60 km. “h_max ≥ 60 km · M_max ≥ 10.0” 둘 다 이 점에서 닫힌다.</p>
+
+        <h2 id="sec13">13. 다운로드 — 닫힌 사이징 스크립트와 기준선 JSON</h2>
+        <p>이 장의 모든 숫자를 그대로 다시 만드는 스크립트와 결과다. <code>aero_db_v0.1.csv</code>는 8장에서 이미 내려받았으니 여기서는 4개만 담는다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">재현 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">trbcc_closed_sizing.py — 단일기체 TRBCC 닫힌 설계점 사이징 (aero_db_v0.1 → v0.2)</span>
+            <span class="dl-card__d">USSA1976 8층 · aero_db_v0.2 기하 스케일 + M&gt;5 확장 · 실제 포착 유량 ρ·V·A_cap · AB 터보젯 코어 1D + 공용 애프터버너 · DMRJ 램 연소 · 1-D 에너지 마치 · 질량 모델 · 닫힌 사이징 루프(이분법) · 연료 조합 5종 · 카펫 152점 · CSV·JSON 작성.</span>
+            <span class="dl-card__meta">trbcc_closed_sizing.py · 44,984 B · 922줄<br>sha256 3b7f8e42…95294615</span>
+            <a class="dl-btn" href="assets/downloads/trbcc_closed_sizing.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">사이징 결과 · CSV · 41열</span>
+            <span class="dl-card__t">trbcc_closed_sizing.csv — 카펫 152 + 연료 5 + 기준선 1 = 158행</span>
+            <span class="dl-card__d">block · id · M0 · F_class · fuel · A_cap · A_core · F_rock · 건조(부위별 8열) · JP-7 · 로켓 · 예비 · 합계 · margin · closed · reason · T/W 이륙·천음속 · F · 구간 시간 · x · ΔV · 질량비 · Tt3 · γ_end · q_max.</span>
+            <span class="dl-card__meta">trbcc_closed_sizing.csv · 41,560 B · 159줄<br>sha256 3a3f7695…5b521e76</span>
+            <a class="dl-btn" href="assets/downloads/trbcc_closed_sizing.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">11장 3-DOF 입력 기준선 · JSON</span>
+            <span class="dl-card__t">challenge2_baseline.json — 480 kg · A_cap 0.14372 m² · A_core 0.021770 m² · F_class 2.5 kN</span>
+            <span class="dl-card__d">vehicle(기하·질량·F_rock 4,800 N·Isp 330 s·질량 예산) · aero_db_v02(스케일·확장 상수·표) · engine 상수 · corridors(터보 15점·DMRJ q 30 kPa·로켓) · mass_model · sizing_result(장부·연료 비교·최소선·hmax_coast_est 68.7 km).</span>
+            <span class="dl-card__meta">challenge2_baseline.json · 8,815 B · 389줄<br>sha256 21e8b964…ebd2e090</span>
+            <a class="dl-btn" href="assets/downloads/challenge2_baseline.json" download>기준선 JSON 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">추력급 최소선 · CSV · 10행</span>
+            <span class="dl-card__t">challenge2_envelope.csv — F_class 1.5~6.0 kN별 최소 닫힘 M0</span>
+            <span class="dl-card__d">F_class · M0_min · A_cap · 이륙 T/W · 천음속 T/W · 건조 · closed · reason. 1.5 kN은 상승 불가, 2.0 kN 456.8 kg → 6.0 kN 648.6 kg. 그림 10-3(a) 점선 원의 원본.</span>
+            <span class="dl-card__meta">challenge2_envelope.csv · 464 B · 11줄<br>sha256 9c4149aa…00c1a79b</span>
+            <a class="dl-btn" href="assets/downloads/challenge2_envelope.csv" download>최소선 CSV 내려받기</a>
+          </div>
+        </div>
+
+        <p><strong>이 장의 답을 한 줄로 줄이면 이렇다.</strong> <strong>“챌린지 2는 단일 기체 하나로 닫힌다 — 이륙 476.3 kg(기준선 480 kg) · AB 터보젯 코어 2.5 kN(공용 애프터버너로 천음속 11.45 kN, T/W 2.43) · 포착 면적 0.1437 m²(챌린지 1의 41배) · JP-7 87.5 kg + CH₄/LOX 149.0 kg · DMRJ M 2.50→6.00(q 30 kPa) · 로켓 M 6.00→10.0(ΔV 1,543 m/s · 질량비 1.612) → M 10.0 · 60 km · 692.5 km · 515.5 s, 관성 상승 h_max ≈ 68.7 km. 가장 뜨거운 곳은 M 6.0 · 29.9 km의 3.28 MW/m²(2,873 K)이고, 이 설계의 벽은 추력이 아니라 질량이다.”</strong></p>
+        <p>숫자로 다시 묶으면 — 최소 닫힘 476.3 kg(F_class 2.5 kN · A_cap 0.1432 m² · 이륙 T/W 0.63) · 기준선 480.0 kg · 건조 233.0(기체·TPS 60.7 · 엔진 38.5 · DMRJ 35.9 · 로켓 15.6 · SERN 17.0 · 계통 24.0 · 탱크 20.1 · 여유 21.2) · JP-7 87.5(AB 48.6 + DMRJ 38.9) · 로켓 149.0 · 예비 9.6 · 합계 479.1 · 여유 +0.9 kg · A_core 0.0218 m² · F_rock 4,800 N · Isp 330 s · T/W 이륙 0.63(M 0.30 · 2 km) · 천음속 2.43(M 1.1 · 9.5 km · 11,451 N) · 구간 136.9 + 278.1 + 100.4 = 515.5 s · x 52.6 + 400.6 + 239.2 = 692.5 km · ΔV 터보 1,443.9 · DMRJ 1,789.6 · 로켓 1,543.1 m/s · 질량비 1.612 · γ_end 7.46° · h_max 68.7 km · q_w 최대 3.28 MW/m²(M 6.0 · 29.9 km · 2,873 K) · M 10 · 60 km 2.15 MW/m²(2,585 K) · T0 최대 5,154 K · T_t3 최대 843 K · 동압 최대 30.0 kPa · 최소선 1.5 kN 불가 / 2.0 kN 456.8 / 2.5 kN 476.4 / 3.0 kN 499.2 / 3.5 kN 523.3 / 4.0 kN 547.9 / 4.5 kN 572.9 / 5.0 kN 598.0 / 5.5 kN 623.3 / 6.0 kN 648.6 kg · 연료 조합 JP-7 단일 530 / 복합 480 / 복합+RDE 435 / LCH₄ 645 / JP-7+H₂ 상단 495 kg · 카펫 152점 중 닫힘 20 · mass 132 · 도달 실패 0 · 천음속 T/W 2.15~6.06다.</p>
+
+        <div class="callout">
+          <strong>다음 장 예고 — 11장(2-2): 이 기준선을 3-DOF로 검증한다</strong>
+          11장은 <code>challenge2_baseline.json</code>을 그대로 읽어 <strong>RK4 3-DOF(점질량 · γ̇ 명령 유도 → α)</strong>로 기준선을 적분한다. 10장의 1-D 마치는 통로가 γ를 정했지만, 11장은 <strong>양력·받음각·하중배수를 직접 풀고</strong> 터보젯·DMRJ·로켓 사이의 모드 전환을 시간축에서 다시 계산한다. 목표는 <strong>h ≥ 60 km · M ≥ 10.0</strong> 달성의 증명 — 그리고 1-D 장부와 3-DOF 결과가 어디서 어긋나는지(스로틀 정책 · 상승 손실 · 활공 재진입)를 견주는 것이다.
+        </div>
+
+        <div class="callout">
+          <strong>미결 · 추후 확정 항목 (열린 결정)</strong>
+          ① <strong>정지 · 이륙 활주(M &lt; 0.3)</strong> — 1-D 모델은 ṁ ∝ V라 정지 추력을 답하지 않는다. 기준선의 이륙 T/W 0.63은 M 0.30 · 2 km의 값이다. 활주 이륙(정지 추력)·캐터펄트·모선 투하 중 무엇을 기본으로 할지가 첫 열린 결정이다.<br>
+          ② <strong>스로틀 정책</strong> — a_t 5.0 · a_d 6.0 m/s²는 1차 정책이다. 최적(에너지 높이) 상승으로 바꾸면 JP-7 87.5 kg이 얼마나 주는지, 11장 3-DOF에서 견준다.<br>
+          ③ <strong>DMRJ Isp 낙관</strong> — 이상 팽창 · η_n 0.95 · T_t7 2,500 K. 램 연소 효율을 실제(1,000~1,500 s)로 낮추면 A_cap과 로켓 질량이 어느 만큼 오르는지 민감도가 필요하다.<br>
+          ④ <strong>열 보호(TPS)</strong> — q_w 최대 3.28 MW/m²(2,873 K)가 M 6.0 · 29.9 km에 온다. 8장 C-SiC 2,000 K 한계를 278 s 동안 넘는다 — 재생냉각 유량 · C/C · 어블레이터 두께를 12장에서 계산.<br>
+          ⑤ <strong>RCS · 자세</strong> — 40~45 km+에서 q 1.4 kPa. RCS 전환 시점 · 추력기 예산 · 트림은 6-DOF · HILS(12장).<br>
+          ⑥ <strong>재활용 회수 시나리오</strong> — 관성 상승 68.7 km 뒤 활공 재진입 · 착륙(스키드 · 낙하산 · 에어백)과 재진입 열하중·낙하점은 12장.<br>
+          ⑦ <strong>가변 흡입구 실현성</strong> — A_cap 0.1437 m²를 한 면적으로 고정했다. 카울/램프 이동으로 포착면적을 바꾸는 기구, 경계층 흡입(bleed) 손실, 스필 항력(8 % 가정)을 실제 형상으로 검증해야 한다.<br>
+          ⑧ <strong>무게중심 이동</strong> — 로켓 추진제 149 kg(31 %)이 빠지면 CG가 크게 옮긴다. 11장 3-DOF는 점질량이고, 6-DOF에서 다시 계산한다.<br>
+          ⑨ <strong>연료 선택</strong> — 복합(480 kg) ↔ 복합+RDE(435 kg)의 −45 kg과 RDE 기술 성숙도(6장은 440 N · 0.5~3 s)의 저울은 사용자 결정이다.
+        </div>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>trbcc_closed_sizing.py</code>의 <code>F_BASE</code>를 2.5 → 2.0, 3.0으로 바꿔 최소 닫힘 M0가 476.3 → 456.8 → 499.2 kg으로 움직이는지 보기(1.5 kN은 <code>turbo:thrust&lt;=drag@M0.31</code>로 실패한다). ② <code>evaluate(..., a_t=8.0, a_d=10.0)</code>로 목표 가속도를 올려 margin +0.9 kg이 얼마나 줄어드는지 보기. ③ <code>TT7_DMRJ</code>를 2,500 → 2,200 K로 낮춰 A_cap(0.1437 → ?)과 M0_min이 얼마나 오르는지 보기 — ③ 같은 “낙관 상수”의 민감도가 이 설계의 취약점이다. ④ <code>FUELS["hybrid"]["tank_rp"]</code>를 0.10 → 0.15로 바꿔 M0가 얼마나 오르는지 보기. ⑤ 480 kg · A_cap 0.1437 m²에서 <code>a_cap_for</code>를 250 N 대신 500 N으로 바꾸면 A_cap이 2배가 되는지 손으로 확인하기. ⑥ 예제 1 · 2를 손으로 다시 풀어 11.10 kg/s · 10,140 N · 1,327 N, 질량비 1.611 · 추진제 149.0 kg · h_max 68.7 km를 얻기.
+        </div>
+
+        <div class="callout">
+          <strong>다음 장 — 챌린지 2(11장)로 이어진다: ★ 실현형 챌린지 2장(구 11장, 초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가?</strong>
+          10장이 닫은 기준선(<code>challenge2_baseline.json</code>)을 한 글자도 바꾸지 않고 <strong>RK4 3-DOF</strong>로 적분한다. 기준선 480 kg · Isp 330 s은 <strong>정점 58.80 km(1.2 km 미달) · 최대 M 9.52(차단 M 9.30)</strong> — 원인은 42 km 위 양력 포화(α 12°에서도 n 0.70~1.0). <strong>상단 로켓 TVC ±8° + RP 23.8 kg(→ M 10.008 · 64.13 km)</strong> 또는 <strong>+ RDE Isp 363 s(→ 10.112 · 64.93 km)</strong>로 닫고, 정점 뒤 재진입 활공(재진입 <strong>q_w 15.04 MW/m² · 4,203 K</strong>)과 낙하산 회수(<strong>착지 1,031.8 s · 1,224.9 km · 8.4 m/s</strong>)까지 연장한다 — <a href="p21-ch11.html">★ 실현형 챌린지 2장(구 11장, 초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가?</a>.
+         그 결과를 열 · 자세 · 질량까지 닫은 완결편은 <a href="p21-ch12.html">★ 실현형 챌린지 3장(구 12장, 초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도</a>이다 — C-SiC 0.77 MW/m² 통일 · TPS 25.82 kg · TVC ±8° 3.65 kg · 잔여 여유 16.66 kg.</div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch09.html">★ 축소형 챌린지 1장(구 9장, 초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1</a> · <a href="p21-ch08.html">★ 축소형 챌린지 10장(구 8장, 초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재</a> · <a href="p21-ch05.html">★ 축소형 챌린지 7장(구 5장, 초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — RC 터보 하나로 마하 0 → 4.5까지</a> · <a href="p21-ch06.html">★ 축소형 챌린지 8장(구 6장, 초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드</a> · <a href="p21-ch07.html">★ 축소형 챌린지 9장(구 7장, 초안). RC 터빈 고온화 — 인코넬 vs 티타늄 vs 알루미늄 임펠러와 압축열 함정</a> · <a href="p21-ch03.html">★ 축소형 챌린지 5장(구 3장, 초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a> · <a href="p21-ch02.html">★ 축소형 챌린지 4장(구 2장, 초안). 연료 전략 — 등유 · 메탄 · 수소와 냉각</a> · <a href="appendix2.html">부록 2. 항공기·추진기관 개발 응용 수식 편</a></p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p21-backup-ch06-gch4-rde.html">
+          <span class="k">이전 글</span>
+          <span class="t">[이전 검토 · 백업] 축소형 8장(구 6장) — 소형 RDE 단독 펄스 로켓 (GCH₄/GOX 기준)</span>
+        </a>
+        <a class="next" href="p21-backup-ch11-ch4-3dof.html">
+          <span class="k">다음 글</span>
+          <span class="t">[이전 검토 · 백업] 실현형 2장(구 11장) — 3-DOF 궤적 검증 (CH₄/LOX · RDE 363 s 기준)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>

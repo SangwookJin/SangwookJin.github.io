@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[이전 검토 · 백업] ★ 축소형 챌린지 8장(구 6장, 초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드 (440 N · 0.5~3 s · GCH₄/GOX) — 바람과 불의 공학</title>
+<meta name="description" content="[이전 검토 · 백업 · JP-7 전환 전 2026-12-26] ★ 축소형 챌린지 8장(구 6장, 초안) — 소형 RDE(회전폭굉엔진) 단독 펄스 로켓: GCH₄/GOX 440 N·Isp 330 s, 평균 D 60 mm·폭 5 mm·길이 70 mm 환형 채널·1파 12.7 kHz(실측 10.8), h_fill 1.24 mm, D_CJ 2,397 m/s, 모듈 블록 A~D(슬롯 96·OFHC 8/12/25 mm·M8 볼트 36), P&ID·역화 방지기·고속 솔레노이드 ≤ 50 ms·인터록 6조건, D1~D4 100 kHz+(1 MS/s), OFHC 700 K 한계(0.5 s 521 K·1 s 633 K·3 s는 3 bar·25 mm 657 K). 0.5→3→25 s 로드맵, 손계산 2문항, 스크립트·CSV 3종. 도해 5·차트 1·실사 3·표 14·수식 카드 5.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-backup-ch06-gch4-rde.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="[이전 검토 · 백업] ★ 축소형 챌린지 8장(구 6장, 초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드">
+<meta property="og:description" content="[이전 검토 · 백업 · JP-7 전환 전] 440 N·0.5~3 s GCH₄/GOX 소형 RDE 단독 펄스 로켓 — D 60·w 5·L 70 mm 환형 채널 1파 12.7 kHz, h_fill 1.24 mm, D_CJ 2,397 m/s, 블록 A~D 조립, 역화 방지기·고속 솔레노이드·인터록 6조건, D1~D4 100 kHz+, OFHC 700 K 한계(0.5/1/3 s), 0.5→3→25 s 로드맵. 초안.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-backup-ch06-gch4-rde.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch06-fig1-rde-principle.png">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "★ 축소형 챌린지 8장(구 6장, 초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드",
+  "description": "440 N·0.5~3 s GCH₄/GOX 소형 RDE 단독 펄스 로켓 — D 60·w 5·L 70 mm 환형 채널 1파 12.7 kHz, h_fill 1.24 mm, D_CJ 2,397 m/s, 블록 A~D 조립, 역화 방지기·고속 솔레노이드·인터록 6조건, D1~D4 100 kHz+, OFHC 700 K 한계(0.5/1/3 s), 0.5→3→25 s 로드맵. 초안.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-26",
+  "url": "https://sangwookjin.github.io/p21-backup-ch06-gch4-rde.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-backup-ch06-gch4-rde.html",
+  "image": "https://sangwookjin.github.io/assets/img/p21-ch06-fig1-rde-principle.png",
+  "articleSection": "★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-subscale">★ 축소형 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">★ 축소형 챌린지 · RC 터보 250 N급 · 지상/저속 시현기 35 kg급</a>
+        </nav>
+        <p class="eyebrow">[이전 검토 · 백업] ★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급 · 8장(구 6장) (초안)</p>
+        <span class="chip">[이전 검토 · 백업] ★ 축소형 챌린지 · 8장(구 6장) · 초안</span>
+        <h1>소형 RDE(회전폭굉엔진) 단독 펄스 로켓 — <span style="white-space:nowrap">설계 · 제작 · 시험</span> <span style="white-space:nowrap">가이드</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 25.</span>
+          <span>약 34분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead"><strong>초안(Draft)이다.</strong> ★ 챌린지 <strong>6장</strong>은 5장 6절에서 “보조 로켓을 <strong>RDE(회전폭굉엔진, Rotating Detonation Engine)</strong> 단독으로 만들면 어떨까”라고 남긴 숙제를, <strong>440 N · 0.5~3 s 지상 펄스 로켓 한 대</strong>로 구체화한다. 환형 채널은 <strong>평균 지름 60 mm · 폭 5 mm · 길이 70 mm</strong>, 연료는 <strong>GCH₄(기체 메탄)/GOX(기체 산소)</strong>, 비교 대상은 <strong>C₂H₄(에틸렌)/GOX</strong>다. 열확산까지 계산하면 — <strong>OFHC(무산소동) 히트싱크</strong>는 0.5 s에 521 K, 1 s에 633 K, 3 s에서 700 K를 넘어 <strong>압력을 5 → 3 bar로 낮춰야</strong> 견딘다. 그래서 3단계 <strong>0.5 s → 3 s → 25 s</strong> 로드맵이 히트싱크 → 막냉각·재생냉각 → 기체 통합으로 이어진다.</p>
+      </header>
+
+      <div class="prose">
+        <div class="callout">
+          <strong>⚠️ 이전 검토 · 백업 (JP-7 전환 전 · 2026-12-26)</strong>
+          이 페이지는 2026-12-26 <strong>연료 기준을 JP-7 액체 케로신으로 전환하기 전</strong>의 원문(메탄 CH₄ 계열 기준)을 그대로 보존한 <strong>이전 검토 · 백업</strong>이다. 수치·그림·표는 모두 그때의 계산이며, 새 기준의 최신 본문은 <a href="p21-ch06.html"><strong>[최신 JP-7 검토본으로 가기]</strong></a>에서 본다. 변경 내용은 <a href="p21-ch06.html#sec0-change">최신 본문 상단 변경 기록</a>에 있다.
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-26</strong> — 이전 7장 → 새 8장(구 6장). 3-DOF 궤적 계산을 1장으로 올리면서 번호 이동 · URL(p21-ch06.html) 유지. 본문의 ‘N장’은 구 번호 기준(괄호 속 구 N장)이고 그림·표·식 번호도 그대로다.</p>
+        <h2 id="sec1">1. 질문 하나 — “보조 로켓을 RDE 단독으로 만들면?”</h2>
+        <p>5장은 보조 로켓을 3안(외장 탈착·내장 병렬·덕트 이젝터)으로 놓고, 추진 방식만 <strong>정통 CH₄/GOX 400 N → RDE 440 N(+10 %)</strong>으로 바꿔 봤다. 6장은 그 옆줄을 떼어 내 <strong>RDE 한 대만</strong> 따로 세운다.</p>
+        <p>질문은 여섯 갈래였다. “<strong>왜 RDE가 혼자서도 로켓이 되나?</strong>” “<strong>환형 관은 몇 mm로 잡나?</strong>” “<strong>무슨 연료를 쓰나 — 왜 등유는 안 되나?</strong>” “<strong>어떻게 만들고 조립하나?</strong>” “<strong>어떻게 안전하게 태우고 무슨 센서로 보나?</strong>” “<strong>0.5 s에서 25 s 비행까지 어떻게 키우나?</strong>”</p>
+        <p>답을 먼저 적으면 이렇다. ① <strong>폭굉파가 도는 환형관</strong>이라 연소실 길이가 정통의 절반이면서 압력 상승 연소(<strong>PGC, Pressure-Gain Combustion</strong>)로 비추력 <strong>330 s</strong>를 노린다. ② 환형 평균 지름 <strong>60 mm · 폭 5 mm · 길이 70 mm</strong>, 파 1개가 <strong>12.7 kHz</strong>(실제 파속 0.85배면 10.8 kHz)로 돈다. ③ <strong>GCH₄/GOX</strong>가 기준, <strong>C₂H₄/GOX</strong>가 비교안이고 <strong>액체 등유는 불가</strong>다. ④ <strong>블록 A~D</strong> 모듈로 볼트 조립하고 <strong>OFHC 히트싱크</strong>로 0.5~1 s를 버틴다. ⑤ <strong>역화 방지기 → 고속 솔레노이드(≤ 50 ms) → N₂ 퍼지</strong>, <strong>인터록 6조건</strong>으로 막는다. ⑥ <strong>100 kHz+ 동압 센서(D1~D4)</strong>로 파속·파수·변동을 읽고, 3 s는 압력을 낮춰, 25 s는 <strong>재생냉각 + 막냉각</strong>으로 간다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 여섯 질문 → 6장의 답 (한 줄 요약과 핵심 숫자)</caption>
+            <thead><tr><th>질문</th><th>6장의 답</th><th>핵심 숫자</th><th>절 · 그림</th></tr></thead>
+            <tbody>
+              <tr><th>왜 RDE 단독?</th><td>환형 채널의 회전폭굉 — 압력 상승 연소(PGC) · 길이 1/2 → 같은 유량에서 +10 %</td><td>440 N · I<sub>sp</sub> 330 s · 유량 0.136 kg/s</td><td>2 · 6-1</td></tr>
+              <tr><th>환형 관 몇 mm?</th><td>평균 지름 60 mm · 폭 5 mm · 길이 70 mm · 1파 회전 · 슬롯 96개</td><td>f 12.7 kHz(이상) · 10.8 kHz(실측 85 %) · h<sub>fill</sub> 1.24 mm</td><td>4 · 6-1</td></tr>
+              <tr><th>어떤 연료?</th><td>GCH₄/GOX 기준 · C₂H₄/GOX 비교 — 액체 등유는 분무·점화 지연으로 불가</td><td>D<sub>CJ</sub> 2,397 / 2,366 m/s · λ 0.08 / 0.04 mm</td><td>3</td></tr>
+              <tr><th>어떻게 만들고 조립?</th><td>블록 A(매니폴드·인젝터) → B(점화·프리 디토네이터) → C(OFHC 라이너·SUS 외피) → D(노즐 링)</td><td>OFHC 8 / 12 / 25 mm · M8 볼트 36개 · 가스켓 3장</td><td>5 · 6-2</td></tr>
+              <tr><th>안전하게 태우려면?</th><td>역화 방지기 → 고속 솔레노이드 → N₂ 퍼지 · 인터록 6조건</td><td>≤ 50 ms 밸브 · N₂ 1 s → GOX 0.3 s → 연료+점화 0.5 s → N₂ 2 s</td><td>6 · 6-3</td></tr>
+              <tr><th>무엇으로 확인?</th><td>100 kHz+ 동압 D1~D4 · K형 열전대 T1~T3 · 로드셀 · 고속 카메라</td><td>1 MS/s → 한 주기 92점 · 파속 ≥ 0.80 D<sub>CJ</sub> · CV ≤ 10 %</td><td>7~8 · 6-4</td></tr>
+              <tr><th>얼마나 오래?</th><td>OFHC 히트싱크 한계 700 K → 0.5 s · 1 s · 3 s(3 bar) · 25 s는 재생냉각</td><td>521 K(0.5 s) · 633 K(1 s) · 657 K(3 s) · 열부하 128 kW</td><td>9~11 · 6-5 · 6-6</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 1-1. 여섯 질문은 모두 “<strong>좁은 환형 틈에 신선 혼합기를 정확히 채우고, 폭굉으로 태우고, 열을 버텨 내는</strong>” 한 문제로 모인다. 숫자는 6장 1D 계산(<code>small_rde_pulse_sizing.py</code>)의 1차 값(초안).</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>5장과 이어지는 약속 세 가지 — 같은 유량 · 같은 추력 · 같은 계측</strong>
+          ① <strong>같은 추진제 유량 0.136 kg/s</strong> — 5장 6절의 “정통 400 N → RDE 440 N(+10 %)”을 그대로 받는다.<br>
+          ② <strong>같은 추력 440 N·I<sub>sp</sub> 330 s</strong> — 25 s면 추진제 3.40 kg, 35 kg 기체의 ΔV 314 m/s(정통 400 N은 286 m/s). 천음속 여유도 −20 N → +20 N.<br>
+          ③ <strong>같은 계측 100 kHz+ (PCB 113B · Kistler 601C)</strong> — 5장 그림 5-6의 센서·배관 배치를 6장 D1~D4 · T1~T3로 이어받는다.
+        </div>
+
+        <h2 id="sec2">2. RDE는 어떻게 도나 — 펼침도로 읽는 회전폭굉</h2>
+        <p>RDE는 <strong>얇은 고리(환형) 틈</strong>에 신선 혼합기를 축 방향(왼→오)으로 계속 넣고, 폭굉파(충격파 + 연소)를 <strong>원주 방향으로 돌리는</strong> 엔진이다. 밸브도, 매 주기의 채움·비움도 없다 — 한 번 점화하면 스스로 돈다.</p>
+        <p>그림 6-1의 <strong>펼침도(Unwrapped 2D)</strong>가 원리를 한 장에 담는다. 원통을 가로로 잘라 펴면 <strong>가로는 원주 방향, 세로는 축 방향</strong>이 된다. 폭굉면이 오른쪽으로 지나가면 그 자리는 곧바로 고온·고압 생성물이 되고, 뒤에서 다시 신선 혼합기가 차오른다.</p>
+        <p>파 한 주기 동안 들어오는 신선 혼합기가 쌓이는 두께가 <strong>h<sub>fill</sub>(채움 높이)</strong>다. 0.136 kg/s를 ‘밀도 × 폭 × 파속’으로 나누면 <strong>1.24 mm</strong> — 채널 길이 70 mm의 1/56에 불과하다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch06-fig1-rde-principle.png" width="1600" height="1620" loading="lazy" decoding="async" alt="3패널 도해. A는 축 방향 단면으로 왼쪽 분사기 판에서 신선 혼합기 파란 띠가 들어와 빨간 톱니 모양 CJ 폭굉면을 지나 오른쪽 출구로 생성물 배기가 나가는 모습이고, 오른쪽 위에 폭굉파 1D 구조 ZND 압력 그래프가 있다. B는 펼침도로 가로는 원주 방향, 세로는 축 방향이며, 경사진 폭굉면, 경사 충격파, 팽창 팬, 접촉면, 신선 혼합기와 생성물 구역이 표시되어 있다. C는 축에서 본 환형 단면으로 하나의 폭굉파와 시계 방향 회전, 평균 직경 60 mm, D1~D4 센서 포트가 보인다. 맨 아래에는 채움 높이, 회전 주파수, 셀 크기, 폭굉 압력 네 개의 카드가 있다.">
+          <figcaption>그림 6-1. <strong>RDE 원리 — 축 단면(A) · 펼침도(B) · 축에서 본 환형 단면(C)</strong> — (A) 분사기(왼) → CJ 폭굉면 → 팽창 → 배기(오른), 위 오른쪽에 ZND 구조(폰 노이만 봉우리 ≈ 200 bar → CJ 평면 145 bar → 테일러 팽창). (B) 펼침도: 가로는 원주 방향(파 진행 →), 세로는 분사기(아래) → 출구(위). (C) 평균 지름 60 mm · 폭 5 mm · 1파 시계 방향, D1~D4는 45° 간격. 수치는 1차 설계(초안).</figcaption>
+        </figure>
+
+        <p>펼침도에서 눈에 익힐 것은 네 가지다. ① <strong>CJ 폭굉면</strong> — 충격파와 반응대가 붙어 다니며 출구 쪽이 살짝 앞선(경사진) 모양이다. ② <strong>경사 충격파</strong> — 폭굉면 끝에서 출구로 뻗는다. ③ <strong>팽창 팬</strong> — 폭굉면 뒤에서 생성물이 팽창하며 식는다. ④ <strong>접촉면</strong> — 신선 혼합기 띠와 생성물의 경계다.</p>
+        <p>폭굉파의 1D 구조(그림 6-1 A 오른쪽 위)를 보면 압력이 <strong>충격파 뒤에서 200 bar 가까이 솟았다가(폰 노이만 봉우리)</strong>, 반응이 끝나는 <strong>CJ 평면(145 bar)</strong>에서 145 bar로 내려가고, 뒤에서 테일러 팽창으로 떨어진다. 그래서 동압 센서는 <strong>0~35 MPa</strong> 범위가 필요하다.</p>
+        <p>폭굉이 버티는 조건은 <strong>셀 크기 λ</strong>다. λ는 폭굉 1격자의 크기로, 5 bar에서 CH₄/GOX <strong>0.08 mm</strong>(1 bar 0.40 mm를 압력에 반비례로 봄), C₂H₄/GOX는 <strong>0.04 mm</strong>다. 채널 폭 5 mm는 w/λ <strong>62</strong>(권장 ≥ 10)로 여유가 크다.</p>
+
+        <section class="formula-card" id="eq-6-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-1</span><h3 class="formula-card__title">CJ 폭굉 속도와 CJ 압력비 — 이상기체 1단 열량 모델</h3></div>
+          <p class="formula-card__where">혼합기 298 K · 1 atm 기준 · γ = 1.13(CH₄/GOX) · R = 311.8 J/kgK · q = 10.0 MJ/kg · O/F = 4.0</p>
+          <p class="formula-card__why">폭굉 속도는 ‘음속 × 열량의 제곱근’ 감각으로 커진다. 연료의 열량(q)과 생성물의 기체 상수(R)가 정해지면, 폭굉 속도와 압력비는 거의 정해진다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">CJ 폭굉 속도</span><span class="eq-body"><i>D</i><sub>CJ</sub> = <i>a</i><sub>1</sub> [ √(1 + <i>A Q</i>) + √(<i>A Q</i>) ] · <i>A</i> = (γ² − 1) / (2γ)</span></div>
+            <div class="eq-line"><span class="eq-label">Q — 열량비</span><span class="eq-body"><i>Q</i> = <i>q</i> / (<i>R T</i><sub>1</sub>) = 10.0×10⁶ / (311.8 × 298) = 107.6</span></div>
+            <div class="eq-line"><span class="eq-label">A</span><span class="eq-body"><i>A</i> = (1.13² − 1) / 2.26 = 0.1225</span></div>
+            <div class="eq-line"><span class="eq-label">a₁</span><span class="eq-body"><i>a</i><sub>1</sub> = √(1.13 × 311.8 × 298) = 324.1 m/s</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (CH₄/GOX)</span><span class="eq-body">324.1 × [√(1 + 13.18) + √13.18] = <strong>2,397 m/s</strong> · 압력비 <strong>29.0</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (C₂H₄/GOX)</span><span class="eq-body">299.3 × [√(1 + 15.14) + √15.14] = <strong>2,366 m/s</strong> · 압력비 <strong>33.0</strong></span></div>
+            <div class="eq-line"><span class="eq-label">CJ 압력비</span><span class="eq-body"><i>p</i><sub>CJ</sub> / <i>p</i><sub>1</sub> = ρ<sub>1</sub> <i>D</i>² / [(γ + 1) <i>p</i><sub>1</sub>]</span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body">1.09 × 2,397² / (2.13 × 101,325) = <strong>29.0</strong></span></div>
+            <div class="eq-line"><span class="eq-label">5 bar 기준 첨두</span><span class="eq-body">29.0 × 5 = <strong>145 bar</strong> (C₂H₄ 33.0 × 5 = 165 bar)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>D</i><sub>CJ</sub></td><td><span class="sym-term">CJ 폭굉 속도</span> <span class="sym-origin">(Chapman–Jouguet detonation velocity)</span><br><span class="sym-desc">폭굉면이 신선 혼합기 속을 달려가는 속도. 실측은 보통 0.8~0.9배</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>a</i><sub>1</sub></td><td><span class="sym-term">기준상태 음속</span> <span class="sym-origin">(frozen sound speed)</span><br><span class="sym-desc">298 K · 1 atm 신선 혼합기의 음속 — CH₄/GOX 324 m/s</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell">γ · <i>R</i></td><td><span class="sym-term">비열비 · 생성물 기체 상수</span> <span class="sym-origin">(specific heat ratio / gas constant)</span><br><span class="sym-desc">γ 1.13 · R 311.8 J/kgK (평균 몰질량 26.67 g/mol)</span></td><td class="sym-unit-cell">– · J/kgK</td></tr>
+            <tr><td class="sym-cell"><i>q</i></td><td><span class="sym-term">혼합기 단위 질량당 열량</span> <span class="sym-origin">(heat release per unit mass)</span><br><span class="sym-desc">CH₄ 50.0 MJ/kg ÷ 5 = 10.0 MJ/kg (O/F 4.0)</span></td><td class="sym-unit-cell">J/kg</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>CJ</sub> · <i>p</i><sub>1</sub></td><td><span class="sym-term">CJ 평면 압력 · 신선 혼합기 압력</span> <span class="sym-origin">(CJ pressure / initial pressure)</span><br><span class="sym-desc">p₁ = 연소실 평균 5 bar 기준 — 첨두 145 bar</span></td><td class="sym-unit-cell">bar · Pa</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 이상기체 1단 모델이다. 해리를 넣은 화학평형 계산(CEA)과 비교하면 ±3 % 안팎이고, 해리 무시 CJ 온도(4,591 K)는 실제(3,500~3,800 K)보다 높게 나온다. 설계 파속은 보수적으로 <strong>0.85 D<sub>CJ</sub> = 2,037 m/s</strong>를 쓴다.</p>
+        </section>
+
+        <h2 id="sec3">3. 연료 — GCH₄/GOX 기준, C₂H₄/GOX 비교, 액체 등유는 왜 안 되나</h2>
+        <p>5장은 “액체 등유는 분무·혼합·점화 지연 때문에 소형 RDE에 쓰기 어렵다”고만 적었다. 6장은 그 이유를 숫자로 잡는다 — <strong>폭굉 한 주기가 92 µs</strong>인데, 액체 방울이 기화·혼합되는 시간은 ms 단위라 <strong>10~100배</strong> 길다.</p>
+        <p>그래서 추진제는 <strong>기체 메탄(GCH₄)/기체 산소(GOX)</strong>를 기준으로 둔다. CH₄는 −161.5 °C에서 끓어 실린더(기체)나 극저온 탱크(LCH₄) 어느 쪽으로도 쓸 수 있고, LHV(저위발열량)가 50.0 MJ/kg으로 연료 중 가장 높다.</p>
+        <p>비교안은 <strong>에틸렌(C₂H₄)/GOX</strong>다. 끓는점이 −103.7 °C로 메탄보다 다루기 쉽고, 셀 크기가 절반(0.04 mm)이라 폭굉이 더 잘 붙는다. 대신 생성물 몰질량이 31 g/mol로 무거워 비추력은 2~3 % 낮게 잡았다(330 → 322 s).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 연료 후보 5가지 — 소형 RDE 단독 펄스에 쓸 수 있나</caption>
+            <thead><tr><th>후보</th><th>상온 상태 · 끓는점</th><th>기화·혼합 시간 vs 92 µs</th><th>폭굉 성립(셀 크기)</th><th>판정</th></tr></thead>
+            <tbody>
+              <tr><th>GCH₄ / GOX</th><td>기체(실린더) · −161.5 °C</td><td>가스 혼합 ~µs — 92 µs 안</td><td>λ 0.08 mm(5 bar) · w/λ 62</td><td><strong>기준</strong> — I<sub>sp</sub> 330 s</td></tr>
+              <tr><th>C₂H₄ / GOX</th><td>기체 · −103.7 °C</td><td>가스 혼합 ~µs — 92 µs 안</td><td>λ 0.04 mm · w/λ 125</td><td><strong>비교</strong> — I<sub>sp</sub> 322 s</td></tr>
+              <tr><th>LCH₄ / LOX</th><td>극저온 액체</td><td>기화기·분무 필요(ms~10 ms)</td><td>기화 후 가능 — 장치 무거움</td><td>보류 — 25 s 비행형 이후</td></tr>
+              <tr><th>등유 / LOX</th><td>액체 · 150~300 °C 분해</td><td>분무·기화 1~10 ms — 10~100배</td><td>불량 — 코킹·잔류</td><td>기각 — 5장 DMRJ 전용</td></tr>
+              <tr><th>등유 / GOX</th><td>액체</td><td>분무·기화 1~10 ms</td><td>불량</td><td>기각</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-1. 소형 RDE는 연소실이 70 mm로 짧아 “액체를 기화시킬 거리”가 없다. 등유는 5장 단품 DMRJ(등유 8분사 + C₂H₄/GOX 토치)처럼 <strong>긴 캐비티</strong>가 있는 엔진에서만 쓴다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-2. GCH₄/GOX vs C₂H₄/GOX — 기준 설계점(440 N)에서</caption>
+            <thead><tr><th>항목</th><th>GCH₄/GOX</th><th>C₂H₄/GOX</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>정량 O/F (질량비)</th><td>4.00</td><td>3.43</td><td>CH₄ + 2O₂ / C₂H₄ + 3O₂</td></tr>
+              <tr><th>생성물 몰질량 · R</th><td>26.67 g/mol · 311.8 J/kgK</td><td>31.0 g/mol · 268.2 J/kgK</td><td>CH₄가 더 가벼워 I<sub>sp</sub> 유리</td></tr>
+              <tr><th>혼합기 열량 q</th><td>10.0 MJ/kg</td><td>10.65 MJ/kg</td><td>LHV 50.0 / 47.2 MJ/kg</td></tr>
+              <tr><th>D<sub>CJ</sub> · 압력비</th><td><strong>2,397 m/s · 29.0</strong></td><td>2,366 m/s · 33.0</td><td>5 bar 첨두 145 / 165 bar</td></tr>
+              <tr><th>비추력 I<sub>sp</sub> (설계)</th><td><strong>330 s</strong></td><td>322 s</td><td>5장 +10 % 기준 · C₂H₄ −2.4 %</td></tr>
+              <tr><th>유량 (440 N)</th><td>0.1360 kg/s (연료 0.0272 · 산소 0.1088)</td><td>0.1393 kg/s (연료 0.0315 · 산소 0.1079)</td><td>O/F 4.0 vs 3.43</td></tr>
+              <tr><th>h<sub>fill</sub> (N 1 · 85 %)</th><td><strong>1.24 mm</strong></td><td>1.11 mm</td><td>ρ<sub>j</sub> 10.76 / 12.51 kg/m³ (10 bar)</td></tr>
+              <tr><th>회전 주파수 (D 60 mm)</th><td><strong>12.72 kHz</strong> (10.81 실측)</td><td>12.55 kHz (10.67)</td><td>1주기 92.5 / 93.7 µs</td></tr>
+              <tr><th>셀 크기 λ(5 bar) · w/λ</th><td>0.080 mm · 62</td><td>0.040 mm · 125</td><td>C₂H₄가 폭굉에 더 유리</td></tr>
+              <tr><th>목 지름 · 출구(5 bar)</th><td><strong>Ø 23.1 mm</strong> · Ø 32.6 mm</td><td>Ø 22.5 mm · Ø 31.8 mm</td><td>c* 1,539 / 1,428 m/s</td></tr>
+              <tr><th>열유속 (5 bar 초기)</th><td>10.59 MW/m²</td><td>11.37 MW/m²</td><td>h<sub>g</sub> 3,783 / 4,061 W/m²K</td></tr>
+              <tr><th>끓는점 · 실린더</th><td>−161.5 °C · 50 L/200 bar 6.7 kg</td><td>−103.7 °C · 고압 분해 주의</td><td>CH₄ 3 s 발사 82회분</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 3-2. 두 연료의 차이는 사실상 <strong>“폭굉이 붙기 쉬움(C₂H₄)”과 “비추력·열관리(CH₄)”의 맞바꿈</strong>이다. 첫 불은 CH₄/GOX로 하고, 채터·실화가 잦으면 C₂H₄/GOX로 바꿔 본다 — 노즐 링(목 Ø 23.1 → 22.5 mm)만 교체하면 된다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>안전 메모 — 두 기체 모두 ‘점화 전에 섞지 않는다’</strong>
+          ① CH₄·C₂H₄·O₂는 모두 폭발 범위가 넓다(CH₄ 5~15 %, C₂H₄ 2.7~36 %, O₂는 조연제). ② 배관·매니폴드는 <strong>비예혼합</strong> — 연료 플리넘과 산화제 플리넘을 벽으로 가르고, 슬롯은 교대 배치다. ③ 에틸렌은 고온·고압에서 분해(탄소 침착)할 수 있어 배관 온도·압력을 관리한다. ④ 장비 앞에는 방호판, 시험 중에는 산소 농도계와 소화기를 둔다.
+        </div>
+
+        <h2 id="sec4">4. 기준 설계점 — 440 N 환형관: D 60 mm · w 5 mm · L 70 mm</h2>
+        <p>환형 채널의 치수는 “<strong>회전 주파수가 8~16 kHz 대역에 들 것</strong>”과 “<strong>w/λ 여유</strong>” 두 조건으로 고른다. 평균 지름 60 mm면 둘레가 188.5 mm, 1파 주파수는 이상 <strong>12.72 kHz</strong>(실측 85 %면 10.81 kHz)로 대역 한복판이다.</p>
+        <p>채널 폭 5 mm는 w/λ 62(권장 ≥ 10)로 충분하고, 채움 높이 1.24 mm를 담을 수 있다. 길이 70 mm는 5장 RDE(60 mm)와 정통 연소실(120 mm)의 중간이자, 블록 C(OFHC 라이너)의 열용량을 확보하는 길이다.</p>
+        <p>연소실 평균 압력은 <strong>5 bar</strong>, 분사 매니폴드는 <strong>10 bar</strong>(Δp 5 bar)로 둔다. 이때 열유속이 <strong>10.59 MW/m²</strong>, 목은 <strong>Ø 23.1 mm</strong>(A* 4.19 cm²), 출구는 <strong>Ø 32.6 mm</strong>(A<sub>e</sub>/A* 2.0)다.</p>
+
+        <section class="formula-card" id="eq-6-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-2</span><h3 class="formula-card__title">채움 높이와 회전 주파수 — 환형 채널의 두 기본 식</h3></div>
+          <p class="formula-card__where">D 60 mm · w 5 mm · N 1 · ρ<sub>j</sub> 10.76 kg/m³(10 bar) · U 2,037 m/s(0.85 D<sub>CJ</sub>) · 유량 0.136 kg/s</p>
+          <p class="formula-card__why">유량을 ‘밀도 × 폭 × 파속’으로 나누면 파 한 주기 동안 차오르는 신선 혼합기의 두께가 나온다. 주파수는 둘레를 파속으로 나눈 값이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">채움 높이</span><span class="eq-body"><i>h</i><sub>fill</sub> = ṁ / (<i>N</i> ρ<sub>j</sub> <i>w</i> <i>U</i>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (85 %)</span><span class="eq-body">0.136 / (1 × 10.76 × 0.005 × 2,037) = <strong>1.24 mm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (D<sub>CJ</sub>)</span><span class="eq-body">0.136 / (1 × 10.76 × 0.005 × 2,397) = <strong>1.05 mm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">회전 주파수</span><span class="eq-body"><i>f</i><sub>rot</sub> = <i>N D</i><sub>CJ</sub> / (π<i>D</i>)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (이상)</span><span class="eq-body">1 × 2,397 / (π × 0.060) = <strong>12.72 kHz</strong> (1주기 78.6 µs)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (실측 85 %)</span><span class="eq-body">1 × 2,037 / 0.1885 = <strong>10.81 kHz</strong> (1주기 92.5 µs)</span></div>
+            <div class="eq-line"><span class="eq-label">2파면</span><span class="eq-body">2 × 12.72 = <strong>25.44 kHz</strong> — 8~16 kHz 대역 밖</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">ṁ</td><td><span class="sym-term">추진제 질량유량</span> <span class="sym-origin">(propellant mass flow rate)</span><br><span class="sym-desc">440 N ÷ (9.81 × 330 s) = 0.136 kg/s</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell">ρ<sub>j</sub> · <i>w</i></td><td><span class="sym-term">분사 밀도 · 채널 폭</span> <span class="sym-origin">(injector density / channel width)</span><br><span class="sym-desc">10 bar 혼합기 밀도 10.76 kg/m³ · 폭 5 mm</span></td><td class="sym-unit-cell">kg/m³ · m</td></tr>
+            <tr><td class="sym-cell"><i>N</i> · <i>U</i></td><td><span class="sym-term">파 수 · 파속</span> <span class="sym-origin">(wave number / wave speed)</span><br><span class="sym-desc">기준 N 1 · U 2,037 m/s (0.85 D<sub>CJ</sub>)</span></td><td class="sym-unit-cell">– · m/s</td></tr>
+            <tr><td class="sym-cell"><i>D</i> · <i>f</i><sub>rot</sub></td><td><span class="sym-term">평균 지름 · 회전 주파수</span> <span class="sym-origin">(mean diameter / rotation frequency)</span><br><span class="sym-desc">D 60 mm → 둘레 πD 188.5 mm · 10.8 kHz</span></td><td class="sym-unit-cell">m · Hz</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> N 2파면 채움 높이가 절반(0.62 mm)으로 얇아진다. 2파는 추력 변동을 키우지만 폭굉이 더 안정될 수도 있어, 1파가 안 되면 2파·C₂H₄로 올려 본다.</p>
+        </section>
+
+        <section class="formula-card" id="eq-6-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-3</span><h3 class="formula-card__title">노즐 목 면적 — 초킹 질량 선속으로 목을 정한다</h3></div>
+          <p class="formula-card__where">p<sub>c</sub> 5 bar · T<sub>0</sub> 3,100 K · γ 1.15 · R 311.8 J/kgK · 유량 0.136 kg/s</p>
+          <p class="formula-card__why">목에서 기체가 음속으로 조여질 때 단위 면적이 통과시키는 질량(선속 G*)이 정해진다. 유량을 G*로 나누면 목 면적이 나온다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">초킹 질량 선속</span><span class="eq-body"><i>G</i>* = (<i>p</i><sub>c</sub> / √<i>T</i><sub>0</sub>) · √(γ/<i>R</i>) · (2/(γ+1))<sup>(γ+1)/[2(γ−1)]</sup></span></div>
+            <div class="eq-line"><span class="eq-label">대입</span><span class="eq-body">(5×10⁵/√3,100) × √(1.15/311.8) × 0.595 = <strong>325 kg/m²s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">목 면적 · 지름</span><span class="eq-body"><i>A</i>* = 0.136/325 = 4.19 cm² → <strong>Ø 23.1 mm</strong> · <i>c</i>* 1,539 m/s</span></div>
+            <div class="eq-line"><span class="eq-label">출구 (A<sub>e</sub>/A* 2.0)</span><span class="eq-body">8.38 cm² → <strong>Ø 32.6 mm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">3 bar로 낮추면</span><span class="eq-body">A* 6.98 cm² → <strong>Ø 29.8 mm</strong> · 출구 Ø 42.2 mm (교체 링)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>G</i>*</td><td><span class="sym-term">초킹 질량 선속</span> <span class="sym-origin">(choked mass flux)</span><br><span class="sym-desc">목 단위 면적을 지나는 유량 — 325 kg/m²s</span></td><td class="sym-unit-cell">kg/m²s</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>c</sub> · <i>T</i><sub>0</sub></td><td><span class="sym-term">연소실 정체 압력 · 온도</span> <span class="sym-origin">(chamber stagnation pressure / temperature)</span><br><span class="sym-desc">p<sub>c</sub> 5 bar · T<sub>0</sub> 3,100 K(해리 포함 실효)</span></td><td class="sym-unit-cell">Pa · K</td></tr>
+            <tr><td class="sym-cell"><i>A</i>* · <i>c</i>*</td><td><span class="sym-term">목 면적 · 특성 속도</span> <span class="sym-origin">(throat area / characteristic velocity)</span><br><span class="sym-desc">A* 4.19 cm² · c* = p<sub>c</sub>/G* 1,539 m/s</span></td><td class="sym-unit-cell">cm² · m/s</td></tr>
+            <tr><td class="sym-cell">A<sub>e</sub>/A*</td><td><span class="sym-term">노즐 팽창비</span> <span class="sym-origin">(nozzle expansion ratio)</span><br><span class="sym-desc">2.0 — 지상 시험은 과팽창을 피해 낮게 잡는다</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 지상 0~1 atm 시험이라 팽창비 2.0은 출구 압력을 1 bar 근처로 맞추는 값이다. 고공(진공) 비행형은 4~8로 키운다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 기준 설계점 — 소형 RDE 단독 펄스 로켓(초안)</caption>
+            <thead><tr><th>항목</th><th>값</th><th>근거 · 비고</th></tr></thead>
+            <tbody>
+              <tr><th>목표 추력 · I<sub>sp</sub></th><td><strong>440 N · 330 s</strong></td><td>5장 6절 RDE +10 % · 유량 0.136 kg/s</td></tr>
+              <tr><th>추진제 · O/F</th><td>GCH₄/GOX · 4.0 (연료 0.0272 · 산소 0.1088 kg/s)</td><td>비교 C₂H₄/GOX 3.43 · 322 s</td></tr>
+              <tr><th>환형 채널</th><td>평균 D 60 mm · 폭 w 5 mm · L 70 mm</td><td>안 Ø55 / 바깥 Ø65 · 단면 9.42 cm² · 5장 120 mm의 절반</td></tr>
+              <tr><th>파 수 · 주파수</th><td>N 1 · 12.72 kHz(이상) · 10.81 kHz(실측 85 %)</td><td>한 주기 92.5 µs · 2파 25.4 kHz(대역 밖)</td></tr>
+              <tr><th>채움 높이 h<sub>fill</sub></th><td><strong>1.24 mm</strong> (D<sub>CJ</sub> 기준 1.05 mm)</td><td>분사 10 bar 밀도 10.76 kg/m³</td></tr>
+              <tr><th>분사 슬롯</th><td>96개 (연료 48 + 산화제 48) · 0.6 × 2.0 mm · 총 1.15 cm²</td><td>피치 3.9 mm · 슬롯 유속 147 m/s (C<sub>d</sub> 0.75)</td></tr>
+              <tr><th>연소실 · 분사압</th><td>5 bar · 10 bar (Δp 5 bar)</td><td>3 s 캠페인 A안은 3 bar · 6 bar</td></tr>
+              <tr><th>목 · 출구</th><td>Ø 23.1 mm (4.19 cm²) · Ø 32.6 mm (A<sub>e</sub>/A* 2.0)</td><td>3 bar면 목 Ø 29.8 mm(교체 링)</td></tr>
+              <tr><th>열유속 · h<sub>g</sub></th><td>10.59 MW/m² · 3,783 W/m²K</td><td>Bartz 형 · D<sub>h</sub> 10 mm · T<sub>gas</sub> 3,100 K</td></tr>
+              <tr><th>OFHC 라이너</th><td>12 mm 기준 (8 / 12 / 25 mm 교체) · SUS 외피 5.5 mm</td><td>0.5 s 8 mm · 1 s 12 mm · 3 s 25 mm(3 bar)</td></tr>
+              <tr><th>지상 기사 질량</th><td>6.7 kg (12 mm) · 6.1 kg (8 mm) · 9.3 kg (25 mm)</td><td>고정부 4.91 kg + OFHC 1.82 kg(12 mm)</td></tr>
+              <tr><th>연소 시간</th><td>0.5 ~ 3.0 s 단일 펄스 (25 s는 비행형)</td><td>무산소동 히트싱크 · 수랭 없음</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 4-1. 모든 수치는 <strong>1차 계산(초안)</strong>이다. 수치는 <code>small_rde_pulse_sizing.csv</code>의 <code>design point</code> 그대로.</figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 제작 — 블록 A~D 모듈식 조립: 슬롯 96개 · OFHC 라이너 · 교체 노즐 링</h2>
+        <p>제작은 5장 단품 DMRJ와 같은 원칙이다 — <strong>따로 만들고, 볼트로 이어 붙이고, 따로 떼어 시험한다.</strong> 블록은 넷이다. A(매니폴드 + 분리형 인젝터 판), B(점화·프리 디토네이터), C(OFHC 라이너 + SUS 외피 + 중심체), D(교체형 출구/노즐 링).</p>
+        <p>가장 중요한 부품은 <strong>블록 A의 인젝터 판</strong>이다. 산화제 플리넘(파랑)과 연료 플리넘(주황)을 벽으로 가르고, 판에 <strong>0.6 × 2.0 mm 슬롯 96개</strong>(연료 48 + 산화제 48 교대, 피치 3.9 mm)를 낸다. 유량 계수 0.75에서 슬롯 유속은 <strong>147 m/s</strong>다.</p>
+        <p>블록 C는 <strong>OFHC 무산소동 라이너</strong>다. 두께 12 mm를 기준으로 8 mm(0.5 s)·25 mm(3 s·3 bar)를 교체한다. SUS 외피는 5.5 mm, 중심체는 Ø55다. 채널의 안지름 55 mm·바깥 65 mm가 그대로 <strong>평균 D 60 mm·폭 5 mm</strong>가 된다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch06-fig2-injector-build.png" width="1600" height="1860" loading="lazy" decoding="async" alt="프라모델 조립 설명서 스타일의 분해 조립도. 위쪽 흐름 띠에 블록 A(매니폴드·분리 인젝터 판), B(점화·프리 디토네이터), C(OFHC 라이너·SUS 외피), D(교체형 노출 링)가 왼쪽에서 오른쪽으로 놓여 있다. 가운데 축 방향 단면 분해도에는 왼쪽 매니폴드 안 산화제·연료 플리넘, 96슬롯 인젝터 판, 가스켓 1~3, 점화 토치가 달린 블록 B, 해칭된 구리 라이너와 SUS 외피·중심체가 있는 블록 C, 안쪽으로 수축했다가 발산하는 블록 D 노즐 링, 그리고 D1~D4 동압 포트와 T1~T3 열전대가 표시되어 있다. 아래에는 조립 순서 6단계 카드, 현장 조립 체크 박스, 포트·열전대 목록이 있다.">
+          <figcaption>그림 6-2. <strong>소형 RDE 모듈식 제작·조립도 — 블록 A~D</strong> — 가스켓 ①~③(Cu 0.5 mm)을 사이에 끼우고 M8×40 볼트를 플랜지 쌍마다 12개, 대각선 3단계로 12 N·m. D1~D4(원주 45° 간격) · T1~T3 · 점화 토치 · N₂ 퍼지 포트. 모든 유동은 왼쪽 → 오른쪽.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 부품 목록 — 블록 A~D (1차 설계)</caption>
+            <thead><tr><th>블록</th><th>부품 · 재질</th><th>치수 · 수량</th><th>역할</th></tr></thead>
+            <tbody>
+              <tr><th>A</th><td>매니폴드 몸체 SUS316L · 분리형 인젝터 판 SUS316L 10 mm · 볼트 6개</td><td>OD 110 mm · L 55 mm · 슬롯 96개(0.6×2.0 mm · 1.15 cm²)</td><td>산화제·연료 플리넘 분리 → 비예혼합 주입 · N₂ 퍼지 포트</td></tr>
+              <tr><th>B</th><td>점화 링 SUS316L · C₂H₄/GOX 토치 · 스파크 플러그</td><td>L 20 mm · 점화 임펄스 3~5 J · 오리피스 Ø1.0 mm</td><td>첫 불 점화 · 프리 디토네이터(작은 폭굉으로 본 폭굉을 깨움)</td></tr>
+              <tr><th>C</th><td>OFHC 무산소동 라이너 · SUS316L 외피 · SUS 중심체 Ø55</td><td>안 Ø55 / 바깥 Ø65 · L 70 mm · 라이너 8 / 12 / 25 mm · 외피 5.5 mm · 열박음 150 °C</td><td>연소 채널 · 열흡수(히트싱크) · D1~D4 · T1~T2 · 700 K 한계 감시</td></tr>
+              <tr><th>D</th><td>교체형 출구/노즐 링 SUS316L(또는 OFHC 인서트)</td><td>L 42 mm · 수축형(목 Ø23.1) / C-D(목 23.1 → 출구 32.6) / 플러그</td><td>배기 가속 · 3 bar용 목 Ø29.8 링 별도 · T3</td></tr>
+              <tr><th>조립</th><td>가스켓 ①~③ Cu 0.5 mm · M8×40 볼트 · 코일 와셔</td><td>가스켓 3장 · 볼트 12개/플랜지 쌍 × 3쌍, 총 36개 · 12 N·m</td><td>기밀 · 반복 분해 · 부품 교체</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 5-1. 질량은 고정부 4.91 kg(A 2.20 · B 0.55 · C 외피·중심체 1.31 · D 0.85) + OFHC(8 mm 1.15 / 12 mm 1.82 / 25 mm 4.43 kg)다.</figcaption>
+        </figure>
+
+        <p>조립은 여섯 단계다 — ① A+가스켓①+B → ② B+가스켓②+C → ③ C+가스켓③+D → ④ 기밀(N₂ 5 bar·30 s) → ⑤ 계측·배선(DAQ 1 MS/s) → ⑥ 최종 체크 → 첫 불 0.5 s. 각 단계의 자세한 방법과 체크 박스는 그림 6-2 아래에 붙였다.</p>
+        <p>현장 규칙은 하나다. <strong>“체크 박스가 하나라도 비면 점화하지 않는다.”</strong> 특히 슬롯 0.6 mm 막힘 0(현미경), 기밀 강하 ≤ 0.05 bar, 볼트 토크 12 N·m 기록, D1~D4·T1~T3 영점·교정이 첫 네 줄이다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch06-photo3-rs25-injector.jpg" width="1300" height="865" loading="lazy" decoding="async" alt="시험대 위 소형 RS-25 엔진 모형에서 초록빛 화염과 흰 배기가 뿜어져 나온다. 주변은 푸른 배관과 센서 배선이 얽힌 지상 시험 설비다.">
+          <figcaption>그림 6-7. <strong>NASA 마셜 우주비행센터의 소형 RS-25 모형 핫파이어</strong>(2013) — 3D 프린트 연료 인젝터를 끼운 시험이다. 우리 블록 A(분리형 인젝터 판)와 블록 B(점화기)가 하는 일이 이 한 장면에 다 들어 있다: 인젝터로 추진제를 고르게 넣고, 점화로 불을 붙이고, 배관·센서로 지켜본다. 사진: NASA/MSFC, <a href="https://commons.wikimedia.org/wiki/File:Marshall_engineers_installed_the_injector_in_a_subscale_RS-25_engine_model.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 지상 시험대 — P&amp;ID · 역화 차단 · 긴급 인터록</h2>
+        <p>지상 시험의 핵심은 “<strong>불을 붙이는 것</strong>”보다 “<strong>불이 되돌아오지 못하게 막는 것</strong>”이다. 그림 6-3의 P&amp;ID(<strong>Piping and Instrumentation Diagram, 배관·계측 도면</strong>)는 산화제(파랑), 연료(주황), N₂ 퍼지(초록) 세 줄을 한 장에 묶는다.</p>
+        <p>한 줄의 순서는 <strong>탱크 → 수동 밸브 → 압력계 → 2단 감압기 → 릴리프 밸브 → 체크 밸브 → 역화 방지기(Flame Arrestor) → 고속 솔레노이드(≤ 50 ms) → N₂ 퍼지 합류 → RDE 본체</strong>다. 5장의 순서를 그대로 이어받았다.</p>
+        <p>역화 방지기는 <strong>소결 SUS316L 20 µm · 25 mm 두께</strong>다. 폭굉이 인젝터로 되돌아올 때 밸브를 지키는 1차 장벽이 이 판이고, 고속 솔레노이드는 그 뒤의 차단기다.</p>
+        <p>배관 크기는 유속으로 정한다. 10 bar에서 GOX 0.1088 kg/s는 <strong>DN20(안지름 20.9 mm)로 24.6 m/s</strong>, GCH₄ 0.0272 kg/s는 <strong>DN15(15.8 mm)로 21.5 m/s</strong>다. 50 L·200 bar 한 병이면 GOX는 <strong>122 s</strong>(3 s 발사 40회), CH₄는 <strong>246 s</strong>(82회)다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch06-fig3-pid-safety.png" width="1600" height="1840" loading="lazy" decoding="async" alt="지상 연소 시험 P&ID 도해. 위쪽 파란 산화제 줄과 아래쪽 주황 연료 줄이 각각 탱크, 수동 밸브, 압력계, 감압기, 릴리프 밸브, 체크 밸브, 역화 방지기, 고속 솔레노이드를 지나 왼쪽에서 오른쪽으로 RDE 본체로 들어간다. 가운데 초록 N2 퍼지 줄은 솔레노이드 뒤에서 체크 밸브를 통해 두 줄로 갈라져 합류한다. 오른쪽에 DAQ와 비상 차단 인터록, E-stop이 있고, 아래 절반에는 인터록 6조건 표와 N2 사전 퍼지에서 사후 퍼지까지의 발사 시퀀스 타임라인이 있다.">
+          <figcaption>그림 6-3. <strong>지상 연소 시험 P&amp;ID · 역화 차단 안전도</strong> — (A) 탱크 → 감압기 → 체크 밸브 → 역화 방지기 → 고속 솔레노이드 → N₂ 퍼지 → RDE. (B) 비상 차단 인터록 6조건(20 ms 이내)과 발사 시퀀스(N₂ 1 s → GOX 0.3 s → 연료+점화 0.5 s → N₂ 2 s). 트리거는 보라 점선.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 공급 계통 — 유량·압력·관경 (10 bar 기준)</caption>
+            <thead><tr><th>계통</th><th>유량</th><th>관경 · 유속</th><th>설정 압력</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>GOX</th><td>0.1088 kg/s (ρ 12.9 kg/m³)</td><td>DN20 · ID 20.9 mm · 24.6 m/s</td><td>탱크 200 bar → 감압기 10 bar</td><td>릴리프 12 bar · 체크 0.05 bar</td></tr>
+              <tr><th>GCH₄</th><td>0.0272 kg/s (ρ 6.47 kg/m³)</td><td>DN15 · ID 15.8 mm · 21.5 m/s</td><td>탱크 200 bar → 감압기 10 bar</td><td>릴리프 12 bar · 체크 0.05 bar</td></tr>
+              <tr><th>N₂ 퍼지</th><td>퍼지 전용(≥ 3 bar 확인)</td><td>1/2" · 분기 체크 밸브 2개</td><td>탱크 200 bar → 감압기 5 bar</td><td>솔레노이드 S_N2 · 사전 1 s · 사후 2 s</td></tr>
+              <tr><th>역화 방지기</th><td>각 줄 1개</td><td>소결 SUS316L 20 µm · 25 mm 두께</td><td>—</td><td>솔레노이드 앞 · 분해 청소 가능</td></tr>
+              <tr><th>고속 솔레노이드</th><td>S_OX DN20 · S_F DN15</td><td>직동식 NC · 응답 ≤ 50 ms(사양 확인)</td><td>24 V</td><td>전원이 끊기면 닫힘 · 응답 실측</td></tr>
+              <tr><th>탱크 지속 시간</th><td>50 L · 200 bar</td><td>GOX 13.3 kg → 122 s · CH₄ 6.7 kg → 246 s</td><td>—</td><td>3 s 발사 40회 / 82회분</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-1. 관경은 “10 bar에서 25 m/s 이하”로 잡았다. 25 s 비행형은 3.40 kg(GOX 2.72 + GCH₄ 0.68 kg)으로 한 병에 충분하다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-2. 인터록 6조건 — 조건 → 동작 → 응답 (그림 6-3 B)</caption>
+            <thead><tr><th>조건(센서)</th><th>동작</th><th>응답</th></tr></thead>
+            <tbody>
+              <tr><th>P2 연소실 압력 &gt; 25 bar (Kistler 601C)</th><td>S_OX · S_F 즉시 닫힘</td><td>하드와이어 ≤ 5 ms</td></tr>
+              <tr><th>T1 라이너 벽온 &gt; 600 K (700 K − 100 K)</th><td>전체 차단 · 점화 정지</td><td>≤ 20 ms</td></tr>
+              <tr><th>O/F 비 이탈 — P<sub>ox</sub>/P<sub>f</sub> &lt; 3.2 또는 &gt; 4.8</th><td>S_OX · S_F 닫힘</td><td>≤ 20 ms</td></tr>
+              <tr><th>화염 감지(UV) 이상 · 외부 화재</th><td>전체 차단 + N₂ 퍼지</td><td>≤ 20 ms</td></tr>
+              <tr><th>N₂ 퍼지 압력 &lt; 3 bar (사전 인터록)</th><td>점화·시퀀스 시작 금지</td><td>사전 차단</td></tr>
+              <tr><th>E-stop 또는 가스 누설 경보</th><td>전체 차단</td><td>즉시(수동)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 6-2. ‘전체 차단’은 S_OX·S_F·점화 닫힘 → 0.2 s 뒤 N₂ 2 s 자동 퍼지다. 모든 밸브는 NC(정상 닫힘, Normally Closed) — 전원이 끊기면 닫힌다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>발사 시퀀스 — 첫 불 0.5 s의 순서</strong>
+          N₂ 사전 퍼지 1.0 s(퍼지 압력 ≥ 3 bar 확인) → GOX 밸브 0.3 s 선행 → 연료 밸브 + 점화기 0.5 s(여기서 연소) → 연료·점화 닫힘(0.8 s) → N₂ 사후 퍼지 2.0 s. 펄스 사이는 최소 5분 또는 T1 &lt; 350 K까지 식힌다.
+        </div>
+
+        <h2 id="sec7">7. 계측 — 100 kHz+ 동압 · 열전대 · 로드셀 · 고속 카메라</h2>
+        <p>RDE의 파는 <strong>92 µs에 한 번</strong> 지나간다. 100 kHz(10 µs 간격)로 겨우 한 주기에 <strong>9.2점</strong>, 1 MS/s(1 µs 간격)면 <strong>92점</strong>이 된다. 그래서 <strong>100 kHz는 최소선</strong>, 파형 모양을 보려면 <strong>500 kHz~1 MHz</strong>다.</p>
+        <p>센서는 역할을 나눈다. 파형은 <strong>D1~D4(동압 0~35 MPa · PCB 113B28 계열)</strong>, 평균 압력은 <strong>Kistler 601C(0~25 MPa)</strong>, 벽온은 <strong>T1~T3(K형 Ø1.5 mm)</strong>, 추력은 <strong>로드셀 1 kN</strong>, 화염 모양은 <strong>고속 카메라(≥ 50,000 fps)</strong>다.</p>
+        <p>D1~D4는 <strong>블록 C 중간 단면에 원주 45° 간격</strong>으로 둔다. 이웃 포트 호 길이가 <strong>23.6 mm</strong>라, 2,000 m/s 파가 지나가면 시간차가 <strong>11.8 µs</strong>다 — 1 MS/s로 12점이다.</p>
+
+        <section class="formula-card" id="eq-6-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-4</span><h3 class="formula-card__title">표본 수와 파속 측정 — 100 kHz가 왜 최소선인가</h3></div>
+          <p class="formula-card__where">D 60 mm · N 1 · 10.81 kHz(85 % D<sub>CJ</sub>) · 한 주기 92.5 µs · 이웃 포트 호 Δs 23.6 mm</p>
+          <p class="formula-card__why">한 주기 안에 몇 점을 찍느냐가 파형의 ‘해상도’다. 파속은 이웃 두 센서의 시간차로 ‘호 길이 ÷ 시간’이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">한 주기 표본 수</span><span class="eq-body"><i>n</i><sub>s</sub> = <i>f</i><sub>s</sub> / <i>f</i><sub>rot</sub></span></div>
+            <div class="eq-line"><span class="eq-label">대입 (100 kS/s)</span><span class="eq-body">100,000 / 10,810 = <strong>9.2점</strong> — 피크 시각을 ±5 µs로 읽음</span></div>
+            <div class="eq-line"><span class="eq-label">대입 (1 MS/s)</span><span class="eq-body">1,000,000 / 10,810 = <strong>92.5점</strong> — 파형 모양이 산다</span></div>
+            <div class="eq-line"><span class="eq-label">파속 (위상차)</span><span class="eq-body"><i>U</i> = Δ<i>s</i> / Δ<i>t</i> = 23.6 mm / 11.6 µs = <strong>2,034 m/s</strong> (0.85 D<sub>CJ</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">파수 (FFT)</span><span class="eq-body"><i>N</i> = <i>f</i>·π<i>D</i> / <i>U</i> = 10,810 × 0.1885 / 2,034 = <strong>1.00</strong> → N 1</span></div>
+            <div class="eq-line"><span class="eq-label">카메라 50 kfps</span><span class="eq-body">50,000 fps → 한 주기에 <strong>4.6프레임</strong></span></div>
+            <div class="eq-line"><span class="eq-label">카메라 100 kfps</span><span class="eq-body">100,000 fps → 한 주기에 9.3프레임</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>f</i><sub>s</sub> · <i>n</i><sub>s</sub></td><td><span class="sym-term">표본 주파수 · 한 주기 표본 수</span> <span class="sym-origin">(sampling rate / samples per cycle)</span><br><span class="sym-desc">DAQ 1 MS/s · 한 주기 92점</span></td><td class="sym-unit-cell">Hz · –</td></tr>
+            <tr><td class="sym-cell">Δ<i>s</i> · Δ<i>t</i></td><td><span class="sym-term">이웃 포트 호 길이 · 시간차</span> <span class="sym-origin">(arc length / time lag)</span><br><span class="sym-desc">45° 간격 → 23.6 mm · 11.6 µs</span></td><td class="sym-unit-cell">mm · µs</td></tr>
+            <tr><td class="sym-cell"><i>U</i></td><td><span class="sym-term">폭굉파 속도</span> <span class="sym-origin">(detonation wave speed)</span><br><span class="sym-desc">2,034 m/s — D<sub>CJ</sub>의 0.85배</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>N</i> · <i>D</i></td><td><span class="sym-term">파 수 · 평균 지름</span> <span class="sym-origin">(wave number / mean diameter)</span><br><span class="sym-desc">N 1 · D 60 mm · πD 188.5 mm</span></td><td class="sym-unit-cell">– · m</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 100 kHz로 잡으면 10.8 kHz 파가 9점/주기라 피크 높이를 ±5 % 넘게 놓칠 수 있다. <strong>1 MS/s·16 bit</strong>를 권장하고, 센서 케이블은 전원선과 20 cm 이상 떼어 둔다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-1. 계측 목록 — 무엇을 · 어디에 · 얼마나 자주</caption>
+            <thead><tr><th>계측</th><th>센서</th><th>범위 · 표본</th><th>위치</th><th>무엇을 보나</th></tr></thead>
+            <tbody>
+              <tr><th>D1~D4</th><td>PCB 113B28 계열(압전)</td><td>0~35 MPa · 100 kHz+ (1 MS/s)</td><td>블록 C 중간 · 원주 45° 간격 4개</td><td>파속 · 파수 · 모드(CV)</td></tr>
+              <tr><th>P2 연소실</th><td>Kistler 601C</td><td>0~25 MPa · 100 kHz</td><td>블록 C(또는 매니폴드)</td><td>평균 압력 · 인터록</td></tr>
+              <tr><th>P1 매니폴드</th><td>압력 송신기</td><td>0~25 bar · 1 kHz</td><td>블록 A</td><td>O/F 비 감시 · 인터록</td></tr>
+              <tr><th>T1~T3</th><td>K형 열전대 Ø1.5 mm</td><td>0~1,000 °C · 100 Hz</td><td>T1 라이너 내벽(중간) · T2 출구 쪽 · T3 노즐 목</td><td>벽온 · 700 K 한계</td></tr>
+              <tr><th>추력</th><td>로드셀 1 kN</td><td>0~1,000 N · 10 kHz</td><td>엔진 지지대</td><td>440 N ± 10 % · I<sub>sp</sub></td></tr>
+              <tr><th>고속 카메라</th><td>CMOS ≥ 50,000 fps</td><td>128×128~512×512 · 50~100 kfps</td><td>출구 정면·측면</td><td>화염 모양 · 실화·역회전</td></tr>
+              <tr><th>시퀀스</th><td>DAQ 트리거</td><td>1 MS/s · 16 bit · 8+ 채널</td><td>솔레노이드 ‘열림’ 신호</td><td>t 0 기준 · 밸브 개폐 시각</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 7-1. 5장의 Kistler 601C · PCB 113B를 그대로 이어받아, 평균 압력은 Kistler 601C, 파형은 PCB 113B 계열로 나눠 맡긴다. 로드셀은 440 N이 전부 안에 들어오는 1 kN으로 줄였다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch06-photo2-nasa-rde.jpg" width="1300" height="762" loading="lazy" decoding="async" alt="시험대에 매달린 원통형 로켓 연소기(회전폭굉엔진)에서 파란 불꽃과 밝은 배기가 뿜어져 나온다. 연소기 위쪽에는 여러 개의 압력 센서와 노란색 케이블, 스테인리스 배관이 촘촘히 연결되어 있다.">
+          <figcaption>그림 6-8. <strong>NASA 마셜 우주비행센터의 회전폭굉엔진(RDE) 시험</strong>(2022) — 연소기 위쪽의 센서·배관이 그림 6-1의 D1~D4 · T1~T3에 해당한다. 5장 그림 5-6 · 15편 6장 그림 6-3에서도 소개한 사진. 사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:NASA_RDE.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</figcaption>
+        </figure>
+
+        <h2 id="sec8">8. 시험 결과 읽기 — 100 kHz+ 파형으로 폭굉 모드를 진단한다</h2>
+        <p>첫 불에서 볼 것은 추력 숫자보다 <strong>파형</strong>이다. 92 µs마다 반복되는 피크가 보이면 폭굉이 돈다. 피크가 규칙적이고 높이(첨두/평균)가 일정하면 <strong>정상 1파</strong>, 두 배 주기로 피크가 두 개씩 나오면 <strong>정상 2파</strong>다.</p>
+        <p>반대로 주기가 들쭉날쭉하거나 위상차 부호가 뒤바뀌면 <strong>충돌·역회전</strong>, 짧은 피크가 15~25 µs 간격으로 끊기면 <strong>채터·실화</strong>, 피크가 수십 bar로 주저앉고 저주파 뭉치만 남으면 <strong>디플라그레이션(아음속 연소) 전환</strong>이다.</p>
+        <p>판정은 네 숫자로 한다 — ① <strong>파속</strong>(D1~D4 위상차) ② <strong>FFT 봉우리</strong>(파수 N) ③ <strong>주기 CV</strong>(표준편차/평균) ④ <strong>첨두/평균 압력비</strong>. 합격선은 파속 ≥ 0.80 D<sub>CJ</sub>(1,918 m/s), CV ≤ 10 %, 첨두/평균 2~4다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch06-fig4-wave-modes.png" width="1600" height="1720" loading="lazy" decoding="async" alt="다섯 개 패널의 폭굉 모드 진단도. A 정상 1파는 92마이크로초 간격의 규칙적인 압력 피크, B 정상 2파는 46마이크로초 간격의 피크 두 개가 번갈아 나온다. C 충돌·역회전은 불규칙한 간격과 두세 갈래 FFT, D 채터·실화는 15에서 25마이크로초 간격의 작은 피크가 끊기고, E 디플라그레이션 전환은 두 번의 피크 뒤에 25 bar 이하의 저주파 잡음만 남는다. 오른쪽 아래에 판정 4단계와 합격선, 맨 아래에 이상 모드 3종 요약표가 있다.">
+          <figcaption>그림 6-4. <strong>폭굉 모드 진단도 — 정상(1파·2파) vs 이상(충돌·역회전 / 채터·실화 / 디플라그레이션)</strong> — 각 패널의 파형은 모식도(합성)다. 실제 판정은 D1~D4 위상차(파속) · FFT(파수) · CV · 첨두/평균 압력비로 한다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-1. 파형 판독표 — 다섯 모드의 숫자 지문</caption>
+            <thead><tr><th>모드</th><th>주기 · FFT</th><th>파속 (U/D<sub>CJ</sub>)</th><th>CV · 첨두/평균</th><th>판정 → 대응</th></tr></thead>
+            <tbody>
+              <tr><th>정상 1파</th><td>92 µs · 10.8 kHz</td><td>0.80~0.90 · ≥ 1,918 m/s</td><td>3~5 % · 2~4</td><td>합격 — 다음 펄스(1 s)로</td></tr>
+              <tr><th>정상 2파</th><td>46 µs · 21.6 kHz</td><td>0.80~0.90</td><td>3~5 % · 2~4(변동 ↑)</td><td>합격 — 추력 변동 기록</td></tr>
+              <tr><th>충돌 · 역회전</th><td>CV 24 % · FFT 2~3갈래</td><td>위상차 부호 반전</td><td>&gt; 15 % · 96~160 bar</td><td>차단 — 슬롯·중심체 정렬 후 재점화</td></tr>
+              <tr><th>채터 · 실화</th><td>15~25 µs · ~40 kHz</td><td>0.50~0.60 (1,200~1,500 m/s)</td><td>실화 2~3주기 · 1.5~2.0</td><td>O/F 4.0 ± 0.4 · 배압 점검</td></tr>
+              <tr><th>디플라그레이션</th><td>FFT 1~3 kHz 넓은 띠</td><td>&lt; 0.50 · 0.85 → 0.42</td><td>1.2 미만 · 25 bar 이하</td><td>즉시 차단 → N₂ 2 s → 재점검</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 8-1. 정상 파가 2파로 넘어가도 합격이지만, CV가 커지면 연료·산화제 주입과 구조 진동을 함께 본다. D1~D4 위상차의 <strong>부호</strong>가 방향(시계/반시계)을 알려 준다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch06-photo1-rdre-251s.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="야외 시험대에 수평으로 매달린 회전폭굉 로켓 연소기에서 파란빛 배기와 마하 다이아몬드가 길게 뻗어 나간다. 주변은 배관과 케이블이 연결된 회색 시험 설비다.">
+          <figcaption>그림 6-9. <strong>NASA 마셜 우주비행센터의 3D 프린트 회전폭굉 로켓 연소기(RDRE) 251초 핫파이어</strong>(2023, 구리합금 GRCop-42) — 25,800 N(5,800 lbf 넘게) 추력. 15편 6장 그림 6-2에서도 소개한 사진. 우리 목표 25 s의 10배, 440 N의 약 59배다. “RDE가 오래 버틴다”는 것은 이처럼 <strong>냉각되는 큰 연소기</strong>에서 이미 증명됐지만, 0.5~3 s 무냉각 소형 동관은 아직 첫 불 단계다. 사진: NASA/MSFC, <a href="https://commons.wikimedia.org/wiki/File:3D-printed_Rotating_Detonation_Rocket_Engine_Test_(09-27-2023-HF-12_062).tiff" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</figcaption>
+        </figure>
+
+        <h2 id="sec9">9. 1D 사이징 계산 — 회전 주파수 지도와 OFHC 벽온 한계</h2>
+        <p>이 장의 모든 숫자는 <code>small_rde_pulse_sizing.py</code> 하나에서 나온다. 위에서 본 D<sub>CJ</sub>·채움 높이·주파수·목 면적에 더해, <strong>OFHC 히트싱크의 1D 비정상 열전도</strong>를 계산한다.</p>
+        <p>열전도는 평판 1D 유한차분이다. 앞면은 대류 h<sub>g</sub>(T<sub>gas</sub> − T<sub>s</sub>), 뒷면은 단열, 초기 300 K. 두께 8 / 12 / 18 / 25 / 32 mm를 0~10 s로 돌린다. 1 s 해석해(급수해) 검증도 붙였다(표 9-1).</p>
+        <p>결과는 그림 6-5(b)다. 5 bar(10.6 MW/m²)에서 <strong>8 mm는 1.00 s</strong>, <strong>12 mm는 1.35 s</strong>, <strong>25 mm는 1.90 s</strong>에 700 K를 넘는다. 0.5 s에서는 어떤 두께도 546 K 안팎(516~548 K)으로 여유다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch06-fig6-sizing-plots.png" width="1600" height="1100" loading="lazy" decoding="async" alt="2패널 차트. 왼쪽 (a)는 환형 채널 평균 직경 40~100 mm에 대비한 회전 주파수 곡선으로 1파, 2파, 3파 까지 있어 8~16 kHz 설계 대역 띠가 표시되고, 60 mm의 1파 기준점 12.7 kHz와 10.8 kHz가 표시되어 있다. 오른쪽 (b)는 연소 시간 0~10 s에 대비한 OFHC 벽면 온도 곡선 다섯 개(8·12·18·25·32 mm, 5 bar)와 3 bar의 25 mm 점선, 700 K 한계선이 가로로 그어져 있다.">
+          <figcaption>그림 6-5. <strong>소형 RDE 1D 사이징</strong> — (a) 직경 · 파수 → 회전 주파수(8~16 kHz 대역과 D 60 mm · 1파 12.7 kHz). (b) OFHC 히트싱크 벽온 상승 — 두께별 5 bar 곡선과 700 K 한계, 3 bar 25 mm 점선(700 K 도달 3.65 s). 수치는 <code>small_rde_pulse_sizing.py</code>.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-6-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 6-5</span><h3 class="formula-card__title">Bartz 형 열유속과 OFHC 벽온 — 히트싱크의 한계선</h3></div>
+          <p class="formula-card__where">h<sub>g</sub> 3,783 W/m²K · T<sub>gas</sub> 3,100 K · T<sub>w0</sub> 300 K · OFHC k 390 W/mK · ρ 8,960 kg/m³ · c<sub>p</sub> 385 J/kgK · α 0.113 mm²/s</p>
+          <p class="formula-card__why">가스에서 벽으로 들어오는 열은 ‘대류 계수 × 온도 차’다. 그 열이 동판을 얼마나 빨리 데우는지는 열확산 계수와 두께가 정한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">대류 계수 (Bartz 형)</span><span class="eq-body"><i>h</i><sub>g</sub> = (0.026/<i>D</i><sub>h</sub><sup>0.2</sup>) · (μ<sup>0.2</sup><i>c</i><sub>p</sub>/Pr<sup>0.6</sup>) · <i>G</i>*<sup>0.8</sup></span></div>
+            <div class="eq-line"><span class="eq-label">대입 ①</span><span class="eq-body">(0.026/0.01<sup>0.2</sup>) × (0.155×3,000/0.82)</span></div>
+            <div class="eq-line"><span class="eq-label">대입 ②</span><span class="eq-body">× 325<sup>0.8</sup> = <strong>3,783 W/m²K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">열유속</span><span class="eq-body"><i>q</i> = <i>h</i><sub>g</sub>(T<sub>gas</sub> − T<sub>w0</sub>) = 3,783 × 2,800 = <strong>10.59 MW/m²</strong></span></div>
+            <div class="eq-line"><span class="eq-label">반무한 고체 (짧은 시간)</span><span class="eq-body">ΔT<sub>s</sub> = (2<i>q</i>/<i>k</i>)√(α<i>t</i>/π)</span></div>
+            <div class="eq-line"><span class="eq-label">두께 L 판 (준정상)</span><span class="eq-body">ΔT<sub>s</sub> ≈ <i>q t</i>/(ρ<i>c</i><sub>p</sub><i>L</i>) + <i>qL</i>/(3<i>k</i>) — 최적 L = √(3<i>k t</i>/(ρ<i>c</i><sub>p</sub>))</span></div>
+            <div class="eq-line"><span class="eq-label">700 K 도달 ①</span><span class="eq-body">8 mm <strong>1.00 s</strong> · 12 mm <strong>1.35 s</strong> · 18 mm 1.70 s</span></div>
+            <div class="eq-line"><span class="eq-label">700 K 도달 ②</span><span class="eq-body">25 mm 1.90 s · 32 mm 1.95 s (5 bar · q 10.6 MW/m²)</span></div>
+            <div class="eq-line"><span class="eq-label">3 bar(7.0 MW/m²)</span><span class="eq-body">25 mm → T(3 s) <strong>657 K</strong> · 700 K 도달 <strong>3.65 s</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>h</i><sub>g</sub> · <i>q</i></td><td><span class="sym-term">가스 대류 계수 · 열유속</span> <span class="sym-origin">(gas-side heat transfer coefficient / heat flux)</span><br><span class="sym-desc">3,783 W/m²K · 10.59 MW/m² (초기 벽온)</span></td><td class="sym-unit-cell">W/m²K · MW/m²</td></tr>
+            <tr><td class="sym-cell"><i>D</i><sub>h</sub> · <i>G</i>*</td><td><span class="sym-term">등가 지름 · 초킹 질량 선속</span> <span class="sym-origin">(hydraulic diameter / choked mass flux)</span><br><span class="sym-desc">D<sub>h</sub> 2w 10 mm · G* 325 kg/m²s</span></td><td class="sym-unit-cell">m · kg/m²s</td></tr>
+            <tr><td class="sym-cell">α · <i>L</i></td><td><span class="sym-term">열확산 계수 · 라이너 두께</span> <span class="sym-origin">(thermal diffusivity / liner thickness)</span><br><span class="sym-desc">α = k/(ρc<sub>p</sub>) 0.113 mm²/s · L 8~32 mm</span></td><td class="sym-unit-cell">mm²/s · mm</td></tr>
+            <tr><td class="sym-cell">T<sub>gas</sub> · T<sub>s</sub></td><td><span class="sym-term">가스 회복 온도 · 표면 온도</span> <span class="sym-origin">(recovery gas temperature / surface temperature)</span><br><span class="sym-desc">T<sub>gas</sub> 3,100 K(해리 포함 실효) · 한계 700 K</span></td><td class="sym-unit-cell">K</td></tr>
+          </tbody></table></div>
+          <p class="formula-card__note"><i>메모.</i> 700 K는 OFHC가 700 K부터 연화·산화가 빨라지는 데서 잡은 <strong>시험 벽온 한계</strong>다(용융 1,357 K). 5 bar에서는 어떤 두께도 700 K를 못 버티고(최소 ΔT 572 K → 872 K), 3 bar로 낮추면 25 mm에서 657 K로 들어온다.</p>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-1. 모델 가정 — 한눈에 (초안)</caption>
+            <thead><tr><th>항목</th><th>값</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>기준 설계점</th><td>440 N · 0.136 kg/s · D 60 · w 5 · L 70 mm · N 1</td><td>5장 +10 % 그대로</td></tr>
+              <tr><th>CJ 모델</th><td>이상기체 1단 · γ 1.13 · q 10.0 MJ/kg · T 298 K</td><td>D<sub>CJ</sub> 2,397 m/s · 0.85배를 설계 파속으로</td></tr>
+              <tr><th>분사 · 밀도</th><td>매니폴드 10 bar · ρ 10.76 kg/m³ · C<sub>d</sub> 0.75</td><td>슬롯 1.15 cm² · 유속 147 m/s</td></tr>
+              <tr><th>노즐</th><td>p<sub>c</sub> 5 bar · T<sub>0</sub> 3,100 K · γ 1.15 · A<sub>e</sub>/A* 2.0</td><td>목 4.19 cm² · Ø 23.1 → 출구 32.6 mm</td></tr>
+              <tr><th>열유속</th><td>Bartz 형 · D<sub>h</sub> 10 mm · μ 9×10⁻⁵ Pa·s · Pr 0.72</td><td>q 10.59 MW/m² (5 bar)</td></tr>
+              <tr><th>OFHC 벽</th><td>k 390 · ρ 8,960 · c<sub>p</sub> 385 · 300 → 10 s · 뒷면 단열</td><td>700 K 한계 · 1 s 급수해 검증</td></tr>
+              <tr><th>셀 크기 λ</th><td>1 bar 0.40 / 0.20 mm → 압력 반비례</td><td>5 bar 0.08 / 0.04 mm · w/λ 62 / 125</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 9-1. CS1(셀 크기)과 점화 조건은 문헌 값 차수다. 실제 시험 전에 5 bar에서의 λ와 D<sub>CJ</sub>를 다시 확인한다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-2. OFHC 라이너 두께 × 연소 시간 — 벽온과 700 K 도달 시간</caption>
+            <thead><tr><th>두께</th><th>T (0.5 s)</th><th>T (1 s)</th><th>T (3 s)</th><th>700 K 도달 (5 bar)</th><th>쓸 수 있는 펄스</th></tr></thead>
+            <tbody>
+              <tr><th>8 mm</th><td><strong>548 K</strong></td><td>713 K ✗</td><td>1,272 K ✗</td><td>1.00 s</td><td>0.5 s 첫 불 전용</td></tr>
+              <tr><th>12 mm</th><td><strong>521 K</strong></td><td><strong>633 K</strong></td><td>1,031 K ✗</td><td>1.35 s</td><td>0.5~1 s</td></tr>
+              <tr><th>18 mm</th><td>516 K</td><td>602 K</td><td>876 K ✗</td><td>1.70 s</td><td>1 s(여유 큼)</td></tr>
+              <tr><th>25 mm</th><td>516 K</td><td>598 K</td><td>811 K ✗ (3 bar 657 K ✓)</td><td>1.90 s (3 bar 3.65 s)</td><td>3 s는 3 bar에서</td></tr>
+              <tr><th>32 mm</th><td>516 K</td><td>598 K</td><td>791 K ✗ (3 bar 643 K ✓)</td><td>1.95 s (3 bar 4.10 s)</td><td>3 s는 3 bar에서</td></tr>
+              <tr><th>3 bar · 25 mm</th><td>447 K</td><td>495 K</td><td><strong>657 K</strong></td><td>3.65 s</td><td>3 s 캠페인 A안</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 9-2. 5 bar(10.6 MW/m²)에서는 1 s까지가 히트싱크의 한계다. 3 s는 압력을 3 bar(7.0 MW/m²)로 낮춰 25 mm와 함께 657 K — 700 K까지 0.65 s 여유.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-3. CH₄/GOX vs C₂H₄/GOX — 계산 요약(같은 440 N)</caption>
+            <thead><tr><th>항목</th><th>GCH₄/GOX</th><th>C₂H₄/GOX</th><th>항목</th><th>GCH₄/GOX</th><th>C₂H₄/GOX</th></tr></thead>
+            <tbody>
+              <tr><th>유량 [kg/s]</th><td>0.1360</td><td>0.1393</td><th>D<sub>CJ</sub> [m/s]</th><td>2,397</td><td>2,366</td></tr>
+              <tr><th>h<sub>fill</sub> [mm]</th><td>1.24</td><td>1.11</td><th>f<sub>rot</sub> N1 [kHz]</th><td>12.72</td><td>12.55</td></tr>
+              <tr><th>f (85 %) [kHz]</th><td>10.81</td><td>10.67</td><th>1주기 [µs]</th><td>92.5</td><td>93.7</td></tr>
+              <tr><th>목 A* [cm²]</th><td>4.19</td><td>3.98</td><th>목 Ø [mm]</th><td>23.1</td><td>22.5</td></tr>
+              <tr><th>q 초기 [MW/m²]</th><td>10.59</td><td>11.37</td><th>λ(5 bar) [mm]</th><td>0.080</td><td>0.040</td></tr>
+              <tr><th>첨두 압력(5 bar) [bar]</th><td>145</td><td>165</td><th>I<sub>sp</sub> [s]</th><td>330</td><td>322</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 9-3. C₂H₄/GOX는 열유속이 7 % 높고 목이 0.6 mm 작아 “노즐 링 한 개”만 바꾸면 시험할 수 있다.</figcaption>
+        </figure>
+
+        <h2 id="sec10">10. 손계산 예제 2문항</h2>
+        <div class="callout">
+          <strong>예제 1. 회전 주파수와 한 주기 표본 수는?</strong>
+          환형 평균 지름 60 mm · 1파 · D<sub>CJ</sub> 2,397 m/s다. (1) 이상 폭굉 속도로 돌 때 주파수, (2) 실제 파속이 0.85 D<sub>CJ</sub>일 때 주파수와 한 주기, (3) 100 kHz와 1 MS/s로 한 주기에 각각 몇 점을 찍는가?
+        </div>
+        <p><strong>풀이.</strong> (1) 둘레 πD = π × 0.060 = 0.1885 m → 2,397 ÷ 0.1885 = <strong>12.72 kHz</strong>. (2) 0.85 × 2,397 = 2,037 m/s → 2,037 ÷ 0.1885 = <strong>10.81 kHz</strong>, 한 주기 1 ÷ 10,810 = <strong>92.5 µs</strong>. (3) 100 kS/s면 100,000 × 92.5 µs = <strong>9.2점</strong>, 1 MS/s면 <strong>92.5점</strong>이다. — 한 주기 9점으로는 피크 높이를 ±5 % 넘게 놓치므로 <strong>1 MS/s</strong>로 찍는다.</p>
+
+        <div class="callout">
+          <strong>예제 2. OFHC 12 mm 라이너는 1 s·3 s를 버티나? 3 s를 버티려면?</strong>
+          5 bar에서 열유속 q 10.59 MW/m², OFHC k 390 W/mK · ρ 8,960 kg/m³ · c<sub>p</sub> 385 J/kgK다. 12 mm 라이너의 1 s 벽온과 5 bar에서의 700 K 도달 시간, 3 s에서 700 K를 넘지 않으려면 압력을 얼마로 낮춰야 하는지 구하라.
+        </div>
+        <p><strong>풀이.</strong> 열확산 α = 390 ÷ (8,960 × 385) = <strong>0.113 mm²/s</strong>. 1 s의 Fourier 수 Fo = αt/L² = 1.13×10⁻⁴ ÷ 0.012² = 0.785. 준정상 식으로 ΔT ≈ qL/k × (Fo + 1/3) = (10.59×10⁶ × 0.012 ÷ 390) × 1.12 = 326 × 1.12 = 365 K → 벽온 <strong>665 K</strong>(유한차분 633 K). 700 K(ΔT 400 K)는 Fo ≈ 0.89 → <strong>t ≈ 1.14 s</strong>(정상 열유속)이고, 벽온이 오르며 q가 줄어드는 유한차분에서는 <strong>1.35 s</strong>다. 700 K 도달 시간은 q의 제곱에 반비례하므로, 12 mm에서 3 s를 버티려면 q를 √(1.35/3) ≈ 0.67배로 낮춘다 — 압력으로는 p ∝ q<sup>1/0.8</sup> → 5 × 0.67<sup>1.25</sup> ≈ <strong>3.0 bar</strong>. 이 압력(q 7.0 MW/m²)에서 두께를 25 mm로 키우면 T(3 s) <strong>657 K</strong>(700 K 도달 3.65 s)로 여유가 생긴다.</p>
+
+        <h2 id="sec11">11. 3단계 로드맵 — 0.5 s에서 25 s 비행형까지 · 정리 · 다운로드</h2>
+        <p>로드맵은 세 칸이다. <strong>① 0.5 s 지상 첫 불(G1)</strong> → <strong>② 3 s 지상 캠페인(G2)</strong> → <strong>③ 25 s 비행형(G3)</strong>. 냉각 방식도 <strong>OFHC 히트싱크 → 두께·압력 최적화 + 막냉각 → 재생냉각 + 막냉각 55 % + 기체 통합</strong>으로 바뀐다.</p>
+        <p>3 s가 히트싱크의 벽인 이유는 표 9-2다. 5 bar에서는 어떤 두께도 700 K를 못 버틴다. 25 s는 더 명확하다 — 열부하가 <strong>128 kW</strong>(벽면적 0.0121 m² × 10.59 MW/m²)라, 히트싱크로는 불가능하다.</p>
+        <p>그래서 25 s 비행형은 <strong>재생냉각 + 막냉각</strong>이다. CH₄ 0.0272 kg/s로 128 kW를 다 받으면 ΔT 1,346 K(불가)이지만, <strong>막냉각 55 % + O/F 3.2</strong>(연료 0.0324 kg/s)로 재생부하를 57.6 kW로 줄이면 ΔT <strong>509 K → 809 K</strong>로 CH₄ 코킹 경계(~850 K) 아래에 들어온다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch06-fig5-roadmap.png" width="1600" height="1600" loading="lazy" decoding="async" alt="3단계 진화 로드맵 도해. 세 개의 열이 각각 0.5초 지상 첫 불, 3초 지상 캠페인, 25초 비행형을 나타낸다. 각 열에는 히트싱크, 막냉각 슬롯, 재생냉각 채널이 표시된 기관 단면 아이콘과 연소 시간, 추력, 질량, 벽온, 700 K 도달 시간, 충격량, 통과 기준 체크리스트가 있다. 아래에는 3초가 히트싱크의 한계인 이유와 냉각 열수지가 적혀 있다.">
+          <figcaption>그림 6-6. <strong>3단계 진화 로드맵 — 0.5 s → 3 s → 25 s</strong> — (1단계) OFHC 8~12 mm 히트싱크 · 521 K(0.5 s) · 6.7 kg. (2단계) A안 OFHC 25 mm + 3 bar(657 K) · B안 12 mm + 막냉각 55 %(663 K) · 9.3 / 6.7 kg. (3단계) 재생냉각 + 막냉각 55 % + O/F 3.2 → ΔT 509 K(809 K) · 목표 4.5 kg. 재생냉각 채널의 냉각제(CH₄)는 배기와 반대 방향(←)으로 흐른다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-1. 3단계 로드맵 — 목표 · 바뀌는 것 · 통과 기준(Gate)</caption>
+            <thead><tr><th>단계</th><th>연소 · 추력</th><th>냉각 · 라이너</th><th>질량</th><th>충격량 · ΔV</th><th>통과 기준(Gate)</th></tr></thead>
+            <tbody>
+              <tr><th>1단계 0.5 s<br>지상 첫 불</th><td>0.5 s · 440 N(합격 ≥ 350 N)</td><td>OFHC 8 or 12 mm · 수랭 없음 · 521 K</td><td>6.1 / 6.7 kg</td><td>220 N·s · 6.3 m/s</td><td>U ≥ 0.80 D<sub>CJ</sub> · CV ≤ 10 % · F ≥ 350 N · T1 &lt; 550 K</td></tr>
+              <tr><th>2단계 3 s<br>지상 캠페인</th><td>3.0 s · 440 N(합격 ≥ 400 N)</td><td>A안 OFHC 25 mm + 3 bar(657 K) · B안 12 mm + 막냉각 55 %(663 K)</td><td>A안 9.3 kg · B안 6.7 kg</td><td>1,320 N·s · 37.7 m/s</td><td>3 s 연속 CV ≤ 10 % · T1 &lt; 700 K · 반복 3회 손상 0</td></tr>
+              <tr><th>3단계 25 s<br>비행형</th><td>25 s · 440 N ± 5 % · I<sub>sp</sub> 330 s</td><td>재생냉각 채널 + 막냉각 55 % + O/F 3.2 · 809 K</td><td>목표 4.5 kg</td><td>11,000 N·s · 314 m/s</td><td>25 s 벽온 ≤ 850 K · F 440 N ± 5 % · ΔV 314 m/s · FTS 내장</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 11-1. ΔV는 35 kg 기체 · 항력 무시다(정통 400 N은 286 m/s). 25 s 비행형은 5장의 3.40 kg을 그대로 쓴다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>왜 3 s가 히트싱크의 한계이고 25 s는 냉각이 필요한가 — 세 줄 요약</strong>
+          ① OFHC 열확산 계수 0.113 mm²/s — 3 s면 열이 두께 30~40 mm를 다 채운다.<br>
+          ② 5 bar(10.6 MW/m²)에서는 최적 두께에서도 ΔT 최소 572 K → 872 K(700 K 초과). 3 bar면 25 mm에서 657 K.<br>
+          ③ 25 s는 ΔT가 √(25/3) ≈ 2.9배 — 재생냉각 + 막냉각 55 %로 809 K. 열부하 128 kW → 재생 57.6 kW.
+        </div>
+
+        <h2 id="sec12">12. 다운로드 — 1D 사이징 스크립트와 CSV 3종</h2>
+        <p>이 장의 표·차트·로드맵 숫자는 아래 네 파일에서 나왔다. 스크립트는 표준 라이브러리만 쓰고, 머리말 docstring에 가정·식·단위를 모두 적었다.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">계산 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">small_rde_pulse_sizing.py — 소형 RDE 단독 펄스 로켓 1D 사이징</span>
+            <span class="dl-card__d">CJ 폭굉 속도·압력비, 환형 채널·주입·채움 높이·회전 주파수, 목 면적, Bartz 열유속, OFHC 1D 비정상 열전도(두께 8/12/18/25/32 mm), CH₄/GOX vs C₂H₄/GOX 비교, 단계별 질량·냉각 열수지를 계산한다.</span>
+            <span class="dl-card__meta">small_rde_pulse_sizing.py · 24,772 B<br>sha256 19dcbca9…a37693a</span>
+            <a class="dl-btn" href="assets/downloads/small_rde_pulse_sizing.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 CSV · 84행 × 5열</span>
+            <span class="dl-card__t">small_rde_pulse_sizing.csv — 설계점 요약(CH₄ vs C₂H₄)</span>
+            <span class="dl-card__d">열: item · ch4_gox · c2h4_gox · unit · note. 항목: O/F · D₍CJ₎ · 압력비 · h_fill · f_rot · 목·출구 · 셀 크기 · 열유속 · 두께별 벽온과 700 K 도달 · 단계 질량 · 냉각 열수지.</span>
+            <span class="dl-card__meta">small_rde_pulse_sizing.csv · 4,042 B · 84행 × 5열<br>sha256 37afe19a…b06d2f0b</span>
+            <a class="dl-btn" href="assets/downloads/small_rde_pulse_sizing.csv" download>결과 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">지도 CSV · 70행 × 10열</span>
+            <span class="dl-card__t">small_rde_wave_map.csv — 직경 40~100 mm × 폭 2~10 mm</span>
+            <span class="dl-card__d">열: D_mm · w_mm · f_N1_ideal_kHz · f_N1_design_kHz · f_N2_ideal_kHz · f_N1_c2h4_kHz · h_fill_N1_mm · w_over_lambda_ch4 · w_over_lambda_c2h4 · f_in_8_16k. 그림 6-5(a)의 바탕.</span>
+            <span class="dl-card__meta">small_rde_wave_map.csv · 3,411 B · 70행 × 10열<br>sha256 004ae3fb…2c7785f</span>
+            <a class="dl-btn" href="assets/downloads/small_rde_wave_map.csv" download>지도 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">벽온 곡선 CSV · 41행 × 9열</span>
+            <span class="dl-card__t">small_rde_wall_transient.csv — 0~10 s, 0.25 s 간격</span>
+            <span class="dl-card__d">열: t_s · Ts_8/12/18/25/32mm_5bar_K · Ts_18/25/32mm_3bar_K. 그림 6-5(b)의 원자료 — 5 bar라면 8 mm 1.00 s · 12 mm 1.35 s · 25 mm 1.90 s에 700 K.</span>
+            <span class="dl-card__meta">small_rde_wall_transient.csv · 2,488 B · 41행 × 9열<br>sha256 2969b220…1146d4d</span>
+            <a class="dl-btn" href="assets/downloads/small_rde_wall_transient.csv" download>벽온 곡선 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 small_rde_pulse_sizing.py</code>. 상단 <code>DESIGN</code>의 <code>F_N</code>(440), <code>D_mm</code>·<code>w_mm</code>·<code>L_mm</code>, <code>N_wave</code>, <code>p_c_bar</code>·<code>p_inj_bar</code>, <code>T_lim_K</code>(700)만 바꾸면 다른 설계점이 바로 계산된다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 12-1. 다운로드 파일 구성</caption>
+            <thead><tr><th>파일</th><th>내용</th><th>크기 · 행</th></tr></thead>
+            <tbody>
+              <tr><th>small_rde_pulse_sizing.py</th><td>1D 사이징 계산기(표준 라이브러리) — CJ·기하·분사·주파수·목·열유속·OFHC 열전도·질량·냉각</td><td>24,772 B · 415줄</td></tr>
+              <tr><th>small_rde_pulse_sizing.csv</th><td>설계점 요약(CH₄/GOX vs C₂H₄/GOX) + 벽온 + 단계 질량·열수지</td><td>4,042 B · 84행 × 5열</td></tr>
+              <tr><th>small_rde_wave_map.csv</th><td>직경 × 채널 폭 지도(주파수 · 채움 높이 · w/λ)</td><td>3,411 B · 70행 × 10열</td></tr>
+              <tr><th>small_rde_wall_transient.csv</th><td>OFHC 표면 온도 0~10 s(두께 5종 · 5 bar, 3종 · 3 bar)</td><td>2,488 B · 41행 × 9열</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 12-1. 네 파일은 같은 스크립트에서 나온다 — 실행하면 스크립트와 같은 폴더에 CSV 세 개가 다시 쓰인다.</figcaption>
+        </figure>
+
+        <p>이 장의 답을 한 줄로 줄이면 이렇다. <strong>“440 N은 평균 지름 60 mm·폭 5 mm·길이 70 mm 환형 동관에서 1파 10.8 kHz로 돌고, 0.5 s는 OFHC 12 mm가 521 K로 버틴다. 3 s는 압력을 3 bar로 낮춰 25 mm로 657 K, 25 s는 재생냉각 + 막냉각 55 %로 809 K — 100 kHz+ 동압 파형과 인터록 6조건이 이 전 과정을 지켜본다.”</strong></p>
+        <p>숫자로 다시 묶으면 — D<sub>CJ</sub> 2,397 m/s(0.85배 2,037) · p<sub>CJ</sub>/p₁ 29.0(5 bar에서 145 bar) · h<sub>fill</sub> 1.24 mm · f 12.72 / 10.81 kHz · 목 Ø 23.1 → 출구 32.6 mm · 슬롯 96개 · OFHC 8/12/25 mm = 1.15/1.82/4.43 kg · 700 K 도달 1.00/1.35/1.90 s(5 bar) · 3 bar·25 mm 657 K(3.65 s) · 열부하 128 kW → 막냉각 55 % 57.6 kW · ΔV 6.3 → 37.7 → 314 m/s다.</p>
+
+        <div class="callout">
+          <strong>미결·추후 확정 항목 (열린 결정)</strong>
+          ① <strong>연료 확정</strong> — GCH₄/GOX(330 s)을 기준으로 하되, 첫 불에서 채터·실화가 잦으면 C₂H₄/GOX(322 s, λ 절반)로 전환.<br>
+          ② <strong>채널 치수 확정</strong> — D 60 mm·w 5 mm·L 70 mm 초안을 D 55~65 mm·w 4~6 mm 안에서 12.7 kHz 대역과 함께 다듬기.<br>
+          ③ <strong>슬롯 96개 배치</strong> — 0.6×2.0 mm·피치 3.9 mm를 인젝터 판 가공성(방전가공·와이어컷)으로 재검토, 슬롯 막힘·압력 강하 실측.<br>
+          ④ <strong>OFHC 라이너 두께·교체 규격</strong> — 8 / 12 / 25 mm 3종 링의 열박음 간극·분해 횟수·재사용 한도.<br>
+          ⑤ <strong>역화 방지기 규격</strong> — 소결 SUS316L 20 µm·25 mm의 소화 성능과 압력 강하를 수류·화염 시험으로 확인.<br>
+          ⑥ <strong>고속 솔레노이드 기종</strong> — DN20·DN15에서 응답 ≤ 50 ms를 만족하는 NC 밸브 실측(유량 계수 포함).<br>
+          ⑦ <strong>점화기</strong> — C₂H₄/GOX 토치 + 스파크의 임펄스 3~5 J, 오리피스 Ø1.0 mm를 0.5 s 첫 불에서 확인.<br>
+          ⑧ <strong>3 s A안·B안 선택</strong> — 25 mm OFHC + 3 bar(657 K, 9.3 kg) vs 12 mm + 막냉각 55 %(663 K, 6.7 kg) 중 먼저 시험할 안.<br>
+          ⑨ <strong>재생냉각 채널 형상</strong> — 25 s 비행형의 채널 수·깊이·압력 손실, CH₄ 코킹 한도(≤ 850 K) 실측.<br>
+          ⑩ <strong>비행 통합</strong> — 5장 공용 노즐(SERN)과의 연결, FTS(비행 종료 장치)·추력 벡터·진동 환경.
+        </div>
+
+        <p>5장이 “다섯 기둥을 하나로 묶은 통합 설계도”였다면, 6장은 그 안의 보조 로켓 한 칸을 <strong>실제로 만들고 태우고 읽는 매뉴얼</strong>로 확장했다. 다음은 이 초안의 열린 결정 열 개를 닫아 <strong>6장 확정본</strong>으로 올리고, 0.5 s 첫 불의 그림 6-4·6-5(b)를 실제 파형·온도 곡선으로 바꿔 넣는 일이다.</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>small_rde_pulse_sizing.py</code>에서 <code>D_mm</code>를 60 → 50 mm로 바꿔 회전 주파수가 12.7 → 15.3 kHz, h<sub>fill</sub>이 어떻게 변하는지 보기. ② <code>N_wave</code>를 2로 바꿔 h<sub>fill</sub> 0.62 mm·주파수 25.4 kHz를 확인하기. ③ <code>p_c_bar</code>를 5 → 3 bar로 바꿔 T(3 s)가 657 K로 내려가는지 확인하기 — 3 s 캠페인 A안. ④ 예제 1을 손으로 다시 풀어 12.72 kHz·10.81 kHz·92.5 µs·9.2점·92.5점을 얻기. ⑤ 그림 6-2의 포트 목록을 보며 D1~D4·T1~T3·점화·퍼지 배치를 종이에 다시 그려 보기 — 블록 A~D에 다 붙이면 5절을 읽은 것이다.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch05.html">★ 축소형 챌린지 7장(구 5장, 초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — RC 터보 하나로 마하 0 → 4.5까지</a> · <a href="p21-ch01.html">★ 축소형 챌린지 2장(구 1장). 지상연소 시험 — 직접연결식으로 터보·램·로켓·DMRJ 천이를 검증한다</a> · <a href="p21-ch02.html">★ 축소형 챌린지 4장(구 2장). 등유 vs LCH₄ — 재생냉각·코킹·RC 터보 호환 연료 전략</a> · <a href="p21-ch03.html">★ 축소형 챌린지 5장(구 3장). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a> · <a href="p21-ch04.html">★ 축소형 챌린지 6장(구 4장, 초안). 스컹크 웍스식 단기 비행 바탕 자료 팩</a> · <a href="p24-ch06.html">15편 6장. 회전폭굉(RDE) · 펄스폭굉(PDE)과 Python 1D 전 연소기 비교 — 15편 완결</a> · <a href="p24-ch05.html">15편 5장. 액체·고체·하이브리드 로켓 연소기 — 인젝터 4가족과 연소 불안정</a> · <a href="p20-ch01.html">12편 1장. 1차원 설계 계산 — 면적비·질량유량·추력과 완전팽창</a> · <a href="p25-ch05.html">16편 5장. 로켓 노즐의 냉각 · 소재 · 유동 분리(Side Load)</a> · Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:3D-printed_Rotating_Detonation_Rocket_Engine_Test_(09-27-2023-HF-12_062).tiff" rel="noopener">3D-printed Rotating Detonation Rocket Engine Test (NASA/MSFC, PD)</a> · <a href="https://commons.wikimedia.org/wiki/File:NASA_RDE.jpg" rel="noopener">NASA RDE (NASA, PD)</a> · <a href="https://commons.wikimedia.org/wiki/File:Marshall_engineers_installed_the_injector_in_a_subscale_RS-25_engine_model.jpg" rel="noopener">Marshall engineers installed the injector in a subscale RS-25 engine model (NASA/MSFC, PD)</a>.</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p21-backup-ch02-lch4.html">
+          <span class="k">이전 글</span>
+          <span class="t">[이전 검토 · 백업] 축소형 4장(구 2장) — 등유 vs LCH₄ 재생냉각·코킹·RC 터보 호환 연료 전략</span>
+        </a>
+        <a class="next" href="p21-backup-ch10-ch4lox.html">
+          <span class="k">다음 글</span>
+          <span class="t">[이전 검토 · 백업] 실현형 1장(구 10장) — 단일기체 AB 터보젯 TRBCC 설계점 (CH₄/LOX 기준)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>

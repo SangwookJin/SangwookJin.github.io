@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>★ 실현형 챌린지 2장(구 11장, 초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가? — 바람과 불의 공학</title>
-<meta name="description" content="★ 실현형 챌린지 2장(구 11장, 초안) [챌린지 2-2] — 10장의 닫힌 설계점(challenge2_baseline.json)을 그대로 읽어 RK4 3-DOF로 적분(traj_3dof_ch2.py). 기준선 480 kg · Isp 330 s은 정점 58.80 km(60 km에 1.2 km 미달) · 최대 M 9.52(차단 M 9.30)로 미달 — 원인은 42 km 위 양력 포화(α 12° · n 0.70~1.0). 상단 로켓 TVC ±8° + RP 23.8 kg(M0 503.8 kg)이면 M 10.008 · 64.13 km, + RDE Isp 363 s(480 kg)면 M 10.112 · 64.93 km로 닫힌다. RDE 435 kg은 9.54 · 58.20. 재진입 활공: RCS 43.8 s(56.5~58.8 km) · q 284.9 kPa(14.2 km) · q_w 15.04 MW/m²(23.4 km · 4,203 K) · 드로그 768 s · 메인 924 s · 착지 1,031.8 s · 1,224.9 km · 8.4 m/s. ΔV 장부 637.9 + 1,047.4 + 1,218.6 m/s · 민감도 8종 · 손계산 2문항 · 스크립트·CSV 4종.">
+<meta name="description" content="★ 실현형 챌린지 2장(구 11장, 초안) [챌린지 2-2] — 10장의 닫힌 설계점(challenge2_baseline.json)을 그대로 읽어 RK4 3-DOF로 적분(traj_3dof_ch2.py). 기준선 480 kg · Isp 330 s은 정점 58.80 km(60 km에 1.2 km 미달) · 최대 M 9.52(차단 M 9.30)로 미달 — 원인은 42 km 위 양력 포화(α 12° · n 0.70~1.0). 상단 로켓 TVC ±8° + RP 23.8 kg(M0 503.8 kg)이면 M 10.008 · 64.13 km로 닫힌다(닫힌 해 A). JP-7/GOX RDE Isp 338 s(JP-7 전환 재계산 · 363 s의 −7 %)로는 480 kg 그대로 M 9.674 · 63.31 km 미달 — RP +11 %(M0 496.4 kg)에서 M 10.014 · 64.27 km(닫힌 해 B′). RDE 435 kg은 9.24 · 57.45. 재진입 활공: RCS 43.8 s(56.5~58.8 km) · q 284.9 kPa(14.2 km) · q_w 15.04 MW/m²(23.4 km · 4,203 K) · 드로그 768 s · 메인 924 s · 착지 1,031.8 s · 1,224.9 km · 8.4 m/s. ΔV 장부 637.9 + 1,047.4 + 1,218.6 m/s · 민감도 8종 · 손계산 2문항 · 스크립트·CSV 4종.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="바람과 불의 공학">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="★ 실현형 챌린지 2장(구 11장, 초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가?">
-<meta property="og:description" content="10장의 닫힌 설계점(480 kg · 2.5 kN AB 터보 · A_cap 0.1437 m² · JP-7 87.5 + CH₄/LOX 149.0 kg · 로켓 4,800 N)을 3-DOF로 검증. 기준선 그대로는 정점 58.80 km · 최대 M 9.52(차단 M 9.30)로 미달 — 42 km 위 양력 포화. TVC ±8° + RP 23.8 kg → M 10.01 · 64.13 km, TVC + RDE Isp 363 s → M 10.11 · 64.93 km. 재진입 q 284.9 kPa · q_w 15.04 MW/m²(4,203 K) → 낙하산 회수 1,031.8 s · 1,224.9 km · 8.4 m/s. ΔV 장부 · 민감도 · 손계산 2문항 · traj_3dof_ch2.py · 초안.">
+<meta property="og:description" content="10장의 닫힌 설계점(480 kg · 2.5 kN AB 터보 · A_cap 0.1437 m² · JP-7 87.5 + JP-7/LOX 149.0 kg · 로켓 4,800 N)을 3-DOF로 검증. 기준선 그대로는 정점 58.80 km · 최대 M 9.52(차단 M 9.30)로 미달 — 42 km 위 양력 포화. TVC ±8° + RP 23.8 kg → M 10.01 · 64.13 km(닫힌 해 A). JP-7 전환 — RDE JP-7/GOX Isp 338 s는 480 kg 그대로 M 9.674 · 63.31 km 미달, RP +11 %(165.4 kg · M0 496.4 kg)에서 M 10.014 · 64.27 km(닫힌 해 B′). 재진입 q 284.9 kPa · q_w 15.04 MW/m²(4,203 K) → 낙하산 회수 1,031.8 s · 1,224.9 km · 8.4 m/s. ΔV 장부 · 민감도 · 손계산 2문항 · traj_3dof_ch2.py · 초안.">
 <meta property="og:url" content="https://sangwookjin.github.io/p21-ch11.html">
 <meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch11-fig1-3dof-traj-4panel.png">
 <meta property="article:published_time" content="2026-12-25">
@@ -30,10 +30,10 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "★ 실현형 챌린지 2장(구 11장, 초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가?",
-  "description": "10장의 닫힌 설계점(480 kg · 2.5 kN AB 터보 · A_cap 0.1437 m² · JP-7 87.5 + CH₄/LOX 149.0 kg · 로켓 4,800 N)을 3-DOF로 검증. 기준선 그대로는 정점 58.80 km · 최대 M 9.52(차단 M 9.30)로 미달 — 42 km 위 양력 포화. TVC ±8° + RP 23.8 kg → M 10.01 · 64.13 km, TVC + RDE Isp 363 s → M 10.11 · 64.93 km. 재진입 q 284.9 kPa · q_w 15.04 MW/m²(4,203 K) → 낙하산 회수 1,031.8 s · 1,224.9 km · 8.4 m/s. ΔV 장부 · 민감도 · 손계산 2문항 · traj_3dof_ch2.py · 초안.",
+  "description": "10장의 닫힌 설계점(480 kg · 2.5 kN AB 터보 · A_cap 0.1437 m² · JP-7 87.5 + JP-7/LOX 149.0 kg · 로켓 4,800 N)을 3-DOF로 검증. 기준선 그대로는 정점 58.80 km · 최대 M 9.52(차단 M 9.30)로 미달 — 42 km 위 양력 포화. TVC ±8° + RP 23.8 kg → M 10.01 · 64.13 km, TVC + RDE Isp 363 s → M 10.11 · 64.93 km. 재진입 q 284.9 kPa · q_w 15.04 MW/m²(4,203 K) → 낙하산 회수 1,031.8 s · 1,224.9 km · 8.4 m/s. ΔV 장부 · 민감도 · 손계산 2문항 · traj_3dof_ch2.py · 초안.",
   "inLanguage": "ko",
   "datePublished": "2026-12-25",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-26",
   "url": "https://sangwookjin.github.io/p21-ch11.html",
   "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch11.html",
   "image": "https://sangwookjin.github.io/assets/img/p21-ch11-fig1-3dof-traj-4panel.png",
@@ -88,10 +88,32 @@
           <span>약 34분</span>
           <span>진상욱</span>
         </div>
-        <p class="article-lead"><strong>초안(Draft)이다.</strong> 10장은 <strong>1-D 에너지 마치</strong>로 <strong>480 kg · A_cap 0.1437 m² · JP-7 87.5 kg + CH₄/LOX 149.0 kg · 로켓 4,800 N(Isp 330 s)</strong>의 닫힌 설계점을 찾아 <strong>M 10.0 · 60 km · 692.5 km · 515.5 s</strong>를 예측했다. 11장은 <code>challenge2_baseline.json</code>을 <strong>한 글자도 바꾸지 않고</strong> 읽어 <strong>RK4 3-DOF(점질량 · 수직면)</strong>로 다시 적분한다(<code>traj_3dof_ch2.py</code>). 답부터 적으면 <strong>“기준선 그대로는 안 된다”</strong>이다 — 정점 <strong>58.80 km</strong>(60 km에 <strong>1.2 km</strong> 미달) · 비행 최대 <strong>M 9.52</strong>(차단 순간 M 9.30, M 10에 <strong>0.48</strong> 미달). 원인은 연료가 아니라 <strong>42 km 위 양력 포화</strong>다. 상단 로켓 <strong>TVC(추력 편향) ±8°</strong>를 더하면 — RP <strong>+23.8 kg</strong>이면 <strong>M 10.01 · 64.13 km</strong>, 같은 480 kg에 RDE <strong>Isp 363 s</strong>면 <strong>M 10.11 · 64.93 km</strong>로 닫힌다. 정점 뒤 <strong>재진입 활공 · 낙하산 회수</strong>까지 연장하면 <strong>1,032 s · 1,225 km · 착지 8.4 m/s</strong>, 재진입 열유속 피크는 <strong>15.04 MW/m²</strong>(M 8.5 · 23.4 km · 복사 평형 4,203 K)다.</p>
+        <p class="article-lead"><strong>초안(Draft)이다.</strong> 10장은 <strong>1-D 에너지 마치</strong>로 <strong>480 kg · A_cap 0.1437 m² · JP-7 87.5 kg + CH₄/LOX 149.0 kg · 로켓 4,800 N(Isp 330 s)</strong>의 닫힌 설계점을 찾아 <strong>M 10.0 · 60 km · 692.5 km · 515.5 s</strong>를 예측했다. 11장은 <code>challenge2_baseline.json</code>을 <strong>한 글자도 바꾸지 않고</strong> 읽어 <strong>RK4 3-DOF(점질량 · 수직면)</strong>로 다시 적분한다(<code>traj_3dof_ch2.py</code>). 답부터 적으면 <strong>“기준선 그대로는 안 된다”</strong>이다 — 정점 <strong>58.80 km</strong>(60 km에 <strong>1.2 km</strong> 미달) · 비행 최대 <strong>M 9.52</strong>(차단 순간 M 9.30, M 10에 <strong>0.48</strong> 미달). 원인은 연료가 아니라 <strong>42 km 위 양력 포화</strong>다. 상단 로켓 <strong>TVC(추력 편향) ±8°</strong>를 더하면 — RP <strong>+23.8 kg</strong>이면 <strong>M 10.01 · 64.13 km</strong>(닫힌 해 A)로 닫힌다. <strong>2026-12-26 JP-7 전환 재계산</strong> — 상단 로켓을 JP-7/LOX 330 s로 바꾸면 A는 그대로이고, RDE 상단은 JP-7/GOX 모델 Isp <strong>338 s</strong>(이전 CH₄ 가정 363 s의 −7 %)로 내려가 <strong>480 kg 그대로는 M 9.674 · 63.31 km로 미달</strong>한다. RP <strong>+11 %</strong>(165.4 kg · M0 496.4 kg)면 <strong>M 10.014 · 64.27 km</strong>(닫힌 해 B′)로 닫히지만 질량 이점은 7.4 kg뿐이다. 정점 뒤 <strong>재진입 활공 · 낙하산 회수</strong>까지 연장하면 <strong>1,032 s · 1,225 km · 착지 8.4 m/s</strong>, 재진입 열유속 피크는 <strong>15.04 MW/m²</strong>(M 8.5 · 23.4 km · 복사 평형 4,203 K)다.</p>
       </header>
 
       <div class="prose">
+        <div class="callout" id="sec0-change">
+          <strong>변경 기록 · 2026-12-26 — 연료 기준 전환: CH₄/LOX · RDE Isp 363 s → JP-7/LOX 330 s · JP-7/GOX RDE Isp 338 s</strong><br>
+          <strong>이유</strong> — 상단 로켓(CH₄/LOX 330 s)과 RDE 상단(CH₄ 가정 Isp 363 s)을 실제 적용 가능한 <strong>JP-7 케로신 계열</strong>로 다시 계산(2026-12-26 사용자 지시 · <a href="p21-backup-ch11-ch4-3dof.html"><strong>[이전 검토 · CH₄/LOX 버전 보기]</strong></a> · <a href="p21-backup-ch11-ch4-3dof.html"><strong>[이전 검토 · 메탄 버전 보기]</strong></a> · URL 유지).<br>
+          <strong>이전 값 → 새 값</strong> — 상단 로켓 추진제 CH₄/LOX 149.0 kg → <strong>JP-7/LOX 149.0 kg</strong>(Isp 330 s 그대로 · O/F 2.6 · 탱크 부피 179.9 → 146.5 L)이라 <strong>기준선·닫힌 해 A는 수치 그대로</strong>다. RDE 상단 Isp 363 s → <strong>338 s</strong>(JP-7/GOX 모델 · 8장 c* 비 0.923) — 480 kg + TVC ±8°는 <strong>M 9.674 · 63.31 km로 미달</strong>(이전 10.112 · 64.93 km). <strong>RP +11 %(165.4 kg · M0 496.4 kg)</strong>에서 <strong>M 10.014 · 64.27 km(닫힌 해 B′)</strong>. RDE 435 kg(Isp 338 s)은 M 9.24 · 57.45.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 0-1. JP-7 기준 재계산 — 닫힌 해 B(이전) vs B′(JP-7) · 기준선·닫힌 해 A는 그대로</caption>
+            <thead><tr><th>시나리오</th><th>이전 — CH₄ 가정 (백업)</th><th>지금 — JP-7 기준</th><th>판정</th></tr></thead>
+            <tbody>
+              <tr><th>기준선 480 kg · Isp 330 s</th><td>M 9.520 · 58.80 km</td><td>M 9.520 · 58.80 km (JP-7/LOX 330 s · 변동 없음)</td><td>미달</td></tr>
+              <tr><th>닫힌 해 A · TVC ±8° + RP 172.8 kg</th><td>M 10.008 · 64.13 km</td><td><strong>M 10.008 · 64.13 km</strong> (변동 없음 · 주 기준선)</td><td>통과</td></tr>
+              <tr><th>닫힌 해 B · 480 kg + TVC ±8° · RDE</th><td>Isp 363 s → M 10.112 · 64.93 km</td><td>Isp 338 s → <strong>M 9.674 · 63.31 km</strong> (차단 538.2 s · M 9.410 · 56.82 km)</td><td>미달</td></tr>
+              <tr><th>같은 480 kg · RDE 338 s · TVC 없음</th><td>Isp 363 s → M 9.953 · 59.62 km</td><td>M 9.623 · 59.03 km</td><td>미달</td></tr>
+              <tr><th>닫힌 해 B′(JP-7) · + RP +11 %</th><td>—</td><td><strong>RP 165.4 kg · M0 496.4 kg → M 10.014 · 64.27 km</strong> (차단 522.8 s · M 9.755 · 58.33 km · t 558 s · x 799.0 km)</td><td><strong>통과</strong></td></tr>
+              <tr><th>닫힌 해 B′ · RP +15 % (참고)</th><td>—</td><td>M0 502.3 kg → M 10.129 · 64.53 km</td><td>통과</td></tr>
+              <tr><th>RDE 상단 435 kg · Isp 338 s</th><td>Isp 363 s → M 9.543 · 58.20 km</td><td>M 9.243 · 57.45 km</td><td>미달</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 0-1. 계산: <code>traj_3dof_ch2.py</code>에 JP-7/GOX RDE Isp 338 s를 넣어 재적분(같은 <code>challenge2_baseline.json</code> · aero_db · 유도 상수) · 결과 CSV <code>traj_3dof_ch2_jp7_summary.csv</code>. 이전 값은 <a href="p21-backup-ch11-ch4-3dof.html">이전 검토 · 백업</a>.</figcaption>
+        </figure>
+        <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-26</strong> — (이력) 이전 11장 → 새 2장(구 11장) · URL(p21-ch11.html) 유지. 같은 날 <strong>연료 기준 전환(CH₄/LOX → JP-7/LOX · RDE 363 s → JP-7/GOX 338 s)</strong>. 본문 표의 ‘닫힌 해 B’ 열은 <strong>이전 CH₄ 가정(363 s)</strong> 값이고, JP-7 기준 차이는 위 표 0-1과 9절 B′가 최신이다.</p>
 
         <h2 id="sec1">1. 질문 — “10장의 닫힌 설계점은 3-DOF에서도 닫히는가?”</h2>
         <p>10장의 마지막 callout은 이렇게 끝났다 — “11장은 <code>challenge2_baseline.json</code>을 그대로 읽어 RK4 3-DOF로 기준선을 적분한다. 목표는 h ≥ 60 km · M ≥ 10.0 달성의 증명 — 그리고 1-D 장부와 3-DOF 결과가 어디서 어긋나는지를 견주는 것이다.”</p>
@@ -100,8 +122,8 @@
         <ul>
           <li><strong>기준선 판정 — 미달(FAIL)</strong>: 정점 <strong>h_max 58.80 km</strong>(t 564.5 s · x 791.7 km) · 비행 최대 <strong>M_max 9.52</strong>(하강 32.9 km · t 647.8 s). 로켓 차단 순간은 <strong>M 9.30 · 54.84 km</strong>(t 535.8 s)이고, RP 149.0 kg을 다 썼다.</li>
           <li><strong>어디서 어긋났나</strong>: ① DMRJ가 통로를 따라가려면 <strong>α 4~6°</strong>가 필요해 항력이 1-D보다 <strong>+139 m/s</strong>(758 vs 619 m/s) 커졌다(278 → 296 s, JP-7은 M 5.94에서 소진). ② 로켓 구간 <strong>42 km 위에서 α 12°로도 n 0.70~1.0</strong>밖에 안 나와 <strong>V–h 직선 통로보다 1.1 km 아래</strong>로 도착했다 — 항력 <strong>+98 m/s</strong>(191 vs 93 m/s). 합계 <strong>ΔV −137 m/s</strong>.</li>
-          <li><strong>닫는 열쇠</strong>: 상단 로켓 <strong>TVC ±8°</strong>로 양력이 모자란 구간에 <strong>T sin(α+δ)</strong>를 보탠다. <strong>닫힌 해 A</strong> = 기준선 + TVC ±8° + <strong>RP 172.8 kg</strong>(M0 503.8 kg) → <strong>M 10.008 · h 64.13 km</strong>(M 10 @ 64.0 km). <strong>닫힌 해 B</strong> = 480 kg + TVC ±8° + <strong>RDE Isp 363 s</strong> → <strong>M 10.112 · h 64.93 km</strong>(M 10 @ 62.5 km).</li>
-          <li><strong>RDE 상단 435 kg</strong>(10장의 연료 절약 점: JP-7 78.0 + RP 125.9)은 3-DOF에서 <strong>M 9.54 · 58.20 km</strong>로 더 미달한다 — 질량 절감의 대가는 ΔV다.</li>
+          <li><strong>닫는 열쇠</strong>: 상단 로켓 <strong>TVC ±8°</strong>로 양력이 모자란 구간에 <strong>T sin(α+δ)</strong>를 보탠다. <strong>닫힌 해 A</strong> = 기준선 + TVC ±8° + <strong>RP 172.8 kg</strong>(M0 503.8 kg) → <strong>M 10.008 · h 64.13 km</strong>(M 10 @ 64.0 km). <strong>닫힌 해 B(이전 검토)</strong> = 480 kg + TVC ±8° + RDE Isp 363 s → M 10.112 · h 64.93 km. <strong>JP-7 전환 재계산</strong> — RDE 상단을 <strong>JP-7/GOX Isp 338 s</strong>로 내리면 480 kg 그대로는 <strong>M 9.674 · h 63.31 km로 미달</strong>(차단 538.2 s · M 9.410 · 56.82 km)하고, <strong>RP +11 %(165.4 kg · M0 496.4 kg)</strong>에서 <strong>M 10.014 · h 64.27 km</strong>(닫힌 해 B′ · t 558 s · x 799.0 km)로 닫힌다. 상단 로켓은 <strong>JP-7/LOX 330 s</strong>라 기준선·닫힌 해 A는 그대로다.</li>
+          <li><strong>RDE 상단 435 kg</strong>(10장의 연료 절약 점: JP-7 78.0 + RP 125.9)은 3-DOF에서 <strong>M 9.54 · 58.20 km</strong>로 더 미달한다(JP-7/GOX 338 s면 M 9.243 · 57.45 km) — 질량 절감의 대가는 ΔV다.</li>
           <li><strong>연장 적분(기준선)</strong>: RCS 자세 <strong>43.8 s</strong>(q &lt; 2 kPa · 56.5~58.8 km) → γ −8° 활공 → <strong>q 최대 284.9 kPa</strong>(14.2 km · M 5.44) · <strong>q_w 최대 15.04 MW/m²</strong>(M 8.52 · 23.4 km · 4,203 K) → 드로그 768 s → 메인 924 s → <strong>착지 1,031.8 s · 1,224.9 km · 8.4 m/s</strong>.</li>
         </ul>
 
@@ -112,8 +134,8 @@
             <tbody>
               <tr><th>기준선은 닫히나?</th><td><strong>아니오</strong> — 정점 58.80 km(60 km에 1.2 km 미달) · 최대 M 9.52(차단 M 9.30)</td><td><strong>58.80 km · M 9.52 · ΔV −137 m/s</strong></td><td>4~7 · 그림 11-1</td></tr>
               <tr><th>어디서 어긋났나?</th><td>DMRJ 양력 항력(+139 m/s) · 42 km 위 로켓 양력 포화(α 12° · n 0.70~1.0 · +98 m/s)</td><td>α 4~6° · 통로 −1.1 km · JP-7 M 5.94 소진</td><td>5~6 · 표 6-1</td></tr>
-              <tr><th>무엇으로 닫히나?</th><td>상단 로켓 <strong>TVC ±8°</strong> + (RP +23.8 kg 또는 RDE Isp 363 s)</td><td><strong>M 10.01 · 64.13 km</strong> / <strong>M 10.11 · 64.93 km</strong></td><td>8 · 그림 11-3</td></tr>
-              <tr><th>RDE의 값은?</th><td>435 kg(연료 −45 kg)은 미달 · 같은 480 kg에 Isp 363 s면 59.62 km · TVC면 닫힘</td><td>9.54·58.20 / 9.95·59.62 / 10.11·64.93</td><td>9 · 표 7-1</td></tr>
+              <tr><th>무엇으로 닫히나?</th><td>상단 로켓 <strong>TVC ±8°</strong> + (RP +23.8 kg 또는 RDE Isp 338 s + RP +11 %)</td><td><strong>M 10.01 · 64.13 km</strong> / <strong>M 10.014 · 64.27 km</strong>(B′)</td><td>8 · 9 · 그림 11-3</td></tr>
+              <tr><th>RDE의 값은?</th><td>JP-7/GOX 338 s — 435 kg 미달 · 480 kg 미달(TVC 없음 59.03 km · TVC 63.31 km) · RP +11 %(496.4 kg)에서 닫힘</td><td>9.24·57.45 / 9.62·59.03 / 9.67·63.31 / <strong>10.014·64.27</strong></td><td>9 · 표 7-1 · 0-1</td></tr>
               <tr><th>재진입 · 회수는?</th><td>RCS 44 s → γ −8° 활공 → q 285 kPa · q_w 15.04 MW/m² → 드로그 → 메인 → 착지</td><td><strong>1,032 s · 1,225 km · 8.4 m/s</strong></td><td>10 · 그림 11-2</td></tr>
               <tr><th>얼마나 민감한가?</th><td>RP · Isp · C_D가 M을 ±0.17~0.32, h를 ±0.3~1.1 km 흔든다 — 단일 ±10 %로는 못 닫는다</td><td>표 7-2 · 그림 11-4</td><td>7</td></tr>
             </tbody>
@@ -330,10 +352,12 @@
             <thead><tr><th>시나리오</th><th>M0 [kg]</th><th>Isp [s]</th><th>M_max</th><th>h_max [km]</th><th>차단 M · h</th><th>M 10 도달 h</th><th>q_w max [MW/m²]</th><th>착지 x [km]</th><th>판정</th></tr></thead>
             <tbody>
               <tr><th>기준선 (TVC 없음)</th><td>480.0</td><td>330</td><td><strong>9.520</strong></td><td><strong>58.80</strong></td><td>9.30 · 54.8</td><td>—</td><td>15.04</td><td>1,224.9</td><td>미달</td></tr>
-              <tr><th>RDE 상단 435 kg</th><td>435.0</td><td>363</td><td>9.543</td><td>58.20</td><td>9.31 · 54.8</td><td>—</td><td>15.20</td><td>1,201.4</td><td>미달</td></tr>
-              <tr><th>RDE 상단 480 kg</th><td>480.0</td><td>363</td><td>9.953</td><td>59.62</td><td>9.83 · 56.7</td><td>—</td><td>16.81</td><td>1,261.3</td><td>미달 (근접)</td></tr>
+              <tr><th>RDE 상단 435 kg</th><td>435.0</td><td>363 → <strong>338</strong></td><td>9.543 → <strong>9.243</strong></td><td>58.20 → <strong>57.45</strong></td><td>9.31 → 8.945 · 53.4</td><td>—</td><td>15.20 → 14.03</td><td>1,201.4 → 1,174.5</td><td>미달</td></tr>
+              <tr><th>RDE 상단 480 kg</th><td>480.0</td><td>363 → <strong>338</strong></td><td>9.953 → <strong>9.623</strong></td><td>59.62 → <strong>59.03</strong></td><td>9.83 → 9.427 · 55.3</td><td>—</td><td>16.81 → 15.45</td><td>1,261.3 → 1,233.9</td><td>미달</td></tr>
               <tr><th>닫힌 해 A · TVC + RP 172.8 kg</th><td>503.8</td><td>330</td><td><strong>10.008</strong></td><td><strong>64.13</strong></td><td>9.75 · 58.3</td><td><strong>63.96 km</strong></td><td>16.21</td><td>1,248.4</td><td><strong>통과</strong></td></tr>
-              <tr><th>닫힌 해 B · TVC + RDE 363 s</th><td>480.0</td><td>363</td><td><strong>10.112</strong></td><td><strong>64.93</strong></td><td>9.84 · 58.9</td><td><strong>62.49 km</strong></td><td>16.44</td><td>1,316.0</td><td><strong>통과</strong></td></tr>
+              <tr><th>닫힌 해 B · TVC + RDE 363 s (이전)</th><td>480.0</td><td>363</td><td>10.112</td><td>64.93</td><td>9.84 · 58.9</td><td>62.49 km</td><td>16.44</td><td>1,316.0</td><td>통과 (이전 CH₄ 가정)</td></tr>
+              <tr><th>닫힌 해 B(JP-7) · 480 kg · TVC ±8° · RDE 338 s</th><td>480.0</td><td><strong>338</strong></td><td>9.674</td><td>63.31</td><td>9.410 · 56.82</td><td>—</td><td>15.15</td><td>1,276.9</td><td><strong>미달 (M −0.326)</strong></td></tr>
+              <tr><th>닫힌 해 B′(JP-7) · + RP +11 % · 496.4 kg</th><td><strong>496.4</strong></td><td><strong>338</strong></td><td><strong>10.014</strong></td><td><strong>64.27</strong></td><td>9.755 · 58.33</td><td>63.97 km</td><td>16.21</td><td>1,265.7</td><td><strong>통과</strong></td></tr>
             </tbody>
           </table>
           <figcaption>표 7-1. “차단 M · h”는 로켓이 꺼진 순간(또는 RP 소진)의 마하수와 고도, “M 10 도달 h”는 M이 10.0을 처음 넘는 순간의 고도다. 닫힌 해 둘은 M 10을 <strong>60 km 위에서</strong> 넘어 두 조건을 동시에 만족한다(64.0 km · 62.5 km). 착지 x는 연장 적분 끝(낙하산 착륙)이다.</figcaption>
@@ -364,27 +388,27 @@
           <figcaption>그림 11-4. <strong>민감도 토네이도 — JP-7 ±10 % · RP ±10 % · Isp ±5 % · C_D ±10 %가 M_max · h_max를 얼마나 흔드는가</strong>. 짙은 막대가 상승(+, +10 % · +5 %), 옅은 막대가 하강(−)이고, 검은 세로선이 기준선(M 9.520 · h 58.80 km), 초록 파선이 목표(M 10.0 · h 60 km)다. 기준선은 목표에 M −0.480 · h −1.20 km 모자라고, 어느 ±10 % 변동 하나도 둘 다를 넘기지 못한다. 데이터: 표 7-2 · 차트: <code>charts_p21_ch11.py</code>.</figcaption>
         </figure>
 
-        <h2 id="sec8">8. 닫는 열쇠 — 상단 로켓 TVC ±8° (+ RP 23.8 kg 또는 RDE Isp 363 s)</h2>
+        <h2 id="sec8">8. 닫는 열쇠 — 상단 로켓 TVC ±8° (+ RP 23.8 kg 또는 JP-7 RDE 338 s + RP +11 %)</h2>
         <p>모자란 것은 연료가 아니라 <strong>42 km 위의 수직력</strong>이다. 1-D는 “로켓 4,800 N이면 통로를 따라간다”고 봤지만, 그 통로를 따라가려면 γ̇ ≈ 0을 유지할 <strong>L ≈ m g cos γ</strong>가 필요하다. 47 km · q 4.7 kPa에서 α 12°의 양력은 1.2 kN, 무게는 2.7 kN — 1.5 kN이 모자란다. 그 자리에 <strong>답이 있는 수단이 이미 기체에 있다</strong> — 로켓 노즐이다. 노즐을 <strong>δ = 8°</strong> 기울이면 추력의 수직 성분이 <strong>T sin(α + δ) = 4,800 × sin 20° = 1.64 kN</strong>이 된다. 양력 1.2 kN을 더하면 2.86 kN &gt; 무게 2.7 kN → <strong>n 1.05</strong>, γ를 지킬 수 있다.</p>
         <p>TVC의 대가는 방향 손실이다 — 추력이 몸체축에서 δ만큼 꺾이므로 속도 방향 성분이 T cos(α + δ) = 4,800 × cos 20° = 4,511 N으로 6 % 줄어든다(평균 δ 2.9°, α 12° → 평균 손실 약 2 %). 그런데도 닫히는 이유는, γ를 지키면 1-D가 약속한 <strong>V–h 직선(60 km)을 따라갈 수</strong> 있기 때문이다 — 얻는 속도(ΔV)보다 잃는 속도(cos 손실)가 작다.</p>
 
         <figure class="table-figure">
           <table class="data-table">
-            <caption>표 8-1. 닫힌 해 둘 — TVC ±8°를 더한 3-DOF 결과 (전 연장 적분)</caption>
-            <thead><tr><th>항목</th><th>닫힌 해 A · TVC + RP 172.8 kg</th><th>닫힌 해 B · TVC + RDE Isp 363 s</th></tr></thead>
+            <caption>표 8-1. 닫힌 해 둘 — TVC ±8°를 더한 3-DOF 결과 (전 연장 적분 · JP-7 기준)</caption>
+            <thead><tr><th>항목</th><th>닫힌 해 A · TVC + RP 172.8 kg</th><th>닫힌 해 B′(JP-7) · TVC + RDE Isp 338 s + RP +11 %</th></tr></thead>
             <tbody>
-              <tr><th>이륙 질량 M0</th><td><strong>503.8 kg</strong> (480.0 + 23.8)</td><td><strong>480.0 kg</strong> (그대로)</td></tr>
-              <tr><th>장입</th><td>건조 233.0 + JP-7 87.5 + RP 172.8 + 예비·여유 10.5</td><td>건조 233.0 + JP-7 87.5 + RP 149.0 + 예비·여유 10.5</td></tr>
-              <tr><th>구간 시간</th><td>터보 139.8 + DMRJ 257.5 + 로켓 116.8 s</td><td>터보 139.0 + DMRJ 296.2 + 로켓 110.8 s</td></tr>
-              <tr><th>로켓 점화 · 차단</th><td>398 s · M 5.83 → 514 s · M 9.75 · 58.30 km</td><td>436 s · M 5.94 → 546 s · M 9.84 · 58.86 km</td></tr>
-              <tr><th>M 10 도달</th><td>t 543 s · <strong>63.96 km</strong></td><td>t 559 s · <strong>62.49 km</strong></td></tr>
-              <tr><th>M_max · h_max</th><td><strong>10.008 · 64.13 km</strong> (t 548.8 s · x 781.8 km)</td><td><strong>10.112 · 64.93 km</strong> (t 581.5 s · x 844.6 km)</td></tr>
-              <tr><th>로켓 ΔV 장부</th><td>1,670 − 208(항력) − 118(중력) = 1,344 m/s</td><td>1,636 − 192 − 118 = 1,326 m/s</td></tr>
-              <tr><th>재진입 q · q_w 피크</th><td>293.9 kPa · 16.21 MW/m² (4,282 K)</td><td>295.7 kPa · 16.44 MW/m² (4,298 K)</td></tr>
-              <tr><th>착지</th><td>1,021.7 s · x 1,248.4 km · 8.4 m/s</td><td>1,054.8 s · x 1,316.0 km · 8.4 m/s</td></tr>
+              <tr><th>이륙 질량 M0</th><td><strong>503.8 kg</strong> (480.0 + 23.8)</td><td><strong>496.4 kg</strong> (RP 165.4 kg · +16.4)</td></tr>
+              <tr><th>장입</th><td>건조 233.0 + JP-7 87.5 + RP 172.8 + 예비·여유 10.5</td><td>건조 233.0 + JP-7 87.5 + RP 165.4 + 예비·여유 10.5</td></tr>
+              <tr><th>구간 시간</th><td>터보 139.8 + DMRJ 257.5 + 로켓 116.8 s</td><td>터보 139.8 + DMRJ 268.8 + 로켓 114.2 s</td></tr>
+              <tr><th>로켓 점화 · 차단</th><td>398 s · M 5.83 → 514 s · M 9.75 · 58.30 km</td><td>409 s · M 6.01 → 522.8 s · M 9.755 · 58.33 km</td></tr>
+              <tr><th>M 10 도달</th><td>t 543 s · <strong>63.96 km</strong></td><td>t 550 s · <strong>63.97 km</strong></td></tr>
+              <tr><th>M_max · h_max</th><td><strong>10.008 · 64.13 km</strong> (t 548.8 s · x 781.8 km)</td><td><strong>10.014 · 64.27 km</strong> (t 558.0 s · x 799.0 km)</td></tr>
+              <tr><th>로켓 ΔV 장부</th><td>1,670 − 208(항력) − 118(중력) = 1,344 m/s</td><td>1,649.4 − 202.5 − 117.2 = 1,330 m/s</td></tr>
+              <tr><th>재진입 q · q_w 피크</th><td>293.9 kPa · 16.21 MW/m² (4,282 K)</td><td>294.1 kPa · 16.21 MW/m² (4,282 K)</td></tr>
+              <tr><th>착지</th><td>1,021.7 s · x 1,248.4 km · 8.4 m/s</td><td>1,030.8 s · x 1,265.7 km · 8.4 m/s</td></tr>
             </tbody>
           </table>
-          <figcaption>표 8-1. 닫힌 해 A는 RP +16.0 %(23.8 kg)로 무게를 늘린 경우 — DMRJ가 JP-7을 M 5.83에서 먼저 쓰고(257.5 s), 로켓이 116.8 s 불다. 닫힌 해 B는 질량을 그대로 두고 Isp만 363 s로 올린 경우다. 둘 다 M 10 · 60 km를 <strong>동시에</strong> 넘고, 두 번째 재진입에서 q_w가 16.2~16.4 MW/m²로 조금 더 뜨거워진다(더 높은 에너지로 같은 −8° 활공을 하기 때문).</figcaption>
+          <figcaption>표 8-1. 닫힌 해 A는 RP +16.0 %(23.8 kg)로 무게를 늘린 경우 — DMRJ가 JP-7을 M 5.83에서 먼저 쓰고(257.5 s), 로켓이 116.8 s 불다. <strong>닫힌 해 B′는 JP-7/GOX RDE Isp 338 s에 RP +11 %(165.4 kg)를 더한 경우</strong>(TVC 평균 |δ| 6.30° · 포화 68 s / 113.0 s)다. 이전 CH₄ 가정의 닫힌 해 B(480 kg · Isp 363 s → 10.112 · 64.93 km)는 <a href="p21-backup-ch11-ch4-3dof.html">백업</a>에 있다 — JP-7에서는 480 kg 그대로 미달 · 10.112 · 64.93 km가 10.014 · 64.27 km로 내려왔다. 둘 다 M 10 · 60 km를 <strong>동시에</strong> 넘는다.</figcaption>
         </figure>
 
         <p>닫힌 해 A는 “RP를 23.8 kg 더 넣는다”는 제안이지만, 정확히는 <strong>TVC 없이는 RP를 얼마를 넣어도 안 된다</strong>는 것을 함께 보여 준다 — 10장의 RDE 435 kg에서 RP를 늘려 봤자 M은 오르고 h_max는 58 km대로 내려간다(표 7-2의 RP +10 %: h_max 58.81 km). <strong>TVC가 vertical을 지키고, RP·Isp가 속도를 준다</strong>는 두 축이 필요하다. TVC 액추에이터 질량은 10장 질량 예산의 성장 여유 21.2 kg 안에 든다고 가정했다 — 12장에서 2~3 kg 수준으로 따로 산정한다.</p>
@@ -394,19 +418,20 @@
           <figcaption>그림 11-5. <strong>X-43A와 개조 페가수스 부스터 로켓 — B-52에서 떨어진 직후 점화(2001년 6월 2일 · NASA)</strong>. 11장의 “상단 로켓”과 같은 역할이다 — 공기흡입 엔진(터보 · DMRJ)이 한계에 닿은 뒤 로켓이 속도와 고도를 메운다. 10·11장의 닫힌 해는 이 로켓을 <strong>단일 기체 안에</strong> 넣고, 42 km 위 양력 포화 구간에서 노즐을 ±8° 기울여(TVC) 수직력까지 맡긴다. 사진: NASA Armstrong Flight Research Center / NASA Jim Ross (EC01-0182-35), <a href="https://commons.wikimedia.org/wiki/File:Ignition_of_the_Pegasus_rocket_moments_after_release_from_the_B-52_signaled_acceleration_of_the_X-43A-Pegasus_combination_over_the_Pacific_Ocean_(EC01-0182-35).jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</figcaption>
         </figure>
 
-        <h2 id="sec9">9. RDE 상단 시나리오 — 435 kg의 절약은 ΔV로 갚는다, 같은 480 kg의 Isp 363 s가 답이다</h2>
+        <h2 id="sec9">9. RDE 상단 시나리오 — JP-7/GOX RDE Isp 338 s에서는 435 kg도 480 kg도 미달, RP +11 %의 496.4 kg이 답이다</h2>
         <p>10장은 “복합 + RDE(+10 % Isp)”로 <strong>435 kg</strong>(건조 222.1 · JP-7 78.0 · RP 125.9 · 로켓 4,350 N · A_cap 0.1367 m²)까지 내려갔다. 3-DOF에서 이 점을 그대로 돌리면 <strong>정점 58.20 km · 최대 M 9.54</strong>로 기준선보다 더 나쁘다 — 질량이 45 kg 가벼워진 만큼 로켓 F(4,350 N)와 추진제(125.9 kg)가 줄어, 42 km 위에서 같은 상승 통로를 지킬 수 없기 때문이다(차단 525.2 s · M 9.31 · 54.83 km).</p>
-        <p>같은 <strong>480 kg</strong>을 두고 Isp만 363 s로 올리면(<code>rde480</code>) <strong>M 9.953 · 59.62 km</strong> — 60 km에 0.38 km, M 10에 0.05 모자란다. TVC ±8°를 더하면(<code>closed_rde480_tvc</code> = 닫힌 해 B) <strong>M 10.112 · 64.93 km</strong>로 닫힌다. 질량을 줄이지 않아도 RDE의 Isp 이득이 그대로 로켓 ΔV(+164 m/s)로 이어지기 때문이다.</p>
+        <p>JP-7 전환으로 RDE 상단 Isp는 <strong>338 s</strong>다(8장 c* 비 0.923 · 이전 CH₄ 가정 363 s의 −7 %). 같은 480 kg에 Isp 338 s(TVC 없음)면 M 9.623 · 59.03 km, TVC ±8°를 더해도 M 9.674 · 63.31 km로 <strong>미달</strong>이다. <strong>RP를 +11 %(165.4 kg · M0 496.4 kg)</strong> 늘리면 M 10.014 · 64.27 km로 닫힌다(닫힌 해 B′ · TVC 평균 |δ| 6.30° · 포화 68 s / 113.0 s). 이전 CH₄ 가정의 “23.8 kg 가벼운 B”는 JP-7 기준에서 <strong>7.4 kg 가벼운 B′</strong>로 줄었다.</p>
 
         <figure class="table-figure">
           <table class="data-table">
             <caption>표 9-1. RDE 상단 돌려 보기 — 435 kg(절약점) vs 480 kg(Isp만) vs + TVC</caption>
             <thead><tr><th>경우</th><th>M0 [kg]</th><th>JP-7 · RP [kg]</th><th>F_rock [N]</th><th>Isp [s]</th><th>M_max</th><th>h_max [km]</th><th>판정</th></tr></thead>
             <tbody>
-              <tr><th>RDE 435 kg · TVC 없음</th><td>435.0</td><td>78.0 · 125.9</td><td>4,350</td><td>363</td><td>9.543</td><td>58.20</td><td>미달</td></tr>
-              <tr><th>RDE 480 kg · TVC 없음</th><td>480.0</td><td>87.5 · 149.0</td><td>4,800</td><td>363</td><td>9.953</td><td>59.62</td><td>미달 (0.05 · 0.38)</td></tr>
-              <tr><th>RDE 480 kg + TVC ±8°</th><td>480.0</td><td>87.5 · 149.0</td><td>4,800</td><td>363</td><td><strong>10.112</strong></td><td><strong>64.93</strong></td><td><strong>통과</strong></td></tr>
-              <tr><th>RDE 435 kg + TVC ±8° (참고)</th><td>435.0</td><td>78.0 · 125.9</td><td>4,350</td><td>363</td><td>9.52</td><td>62.07</td><td>미달 (M)</td></tr>
+              <tr><th>RDE 435 kg · TVC 없음</th><td>435.0</td><td>78.0 · 125.9</td><td>4,350</td><td>338</td><td>9.243</td><td>57.45</td><td>미달</td></tr>
+              <tr><th>RDE 480 kg · TVC 없음</th><td>480.0</td><td>87.5 · 149.0</td><td>4,800</td><td>338</td><td>9.623</td><td>59.03</td><td>미달</td></tr>
+              <tr><th>RDE 480 kg + TVC ±8°</th><td>480.0</td><td>87.5 · 149.0</td><td>4,800</td><td>338</td><td>9.674</td><td>63.31</td><td><strong>미달</strong> (M −0.326)</td></tr>
+              <tr><th>RDE 496.4 kg (RP +11 %) + TVC ±8° ★</th><td>496.4</td><td>87.5 · 165.4</td><td>4,800</td><td>338</td><td>10.014</td><td>64.27</td><td><strong>통과 — 닫힌 해 B′</strong></td></tr>
+              <tr><th>RDE 435 kg + TVC ±8° (참고)</th><td>435.0</td><td>78.0 · 125.9</td><td>4,350</td><td>338</td><td>9.52</td><td>62.07</td><td>미달 (M) — 이전 가정 기준</td></tr>
             </tbody>
           </table>
           <figcaption>표 9-1. 마지막 줄은 “435 kg에 TVC만 더해도?”를 확인한 참고 계산이다 — h는 62.1 km로 오르지만 M 9.52에 그친다. 435 kg의 45 kg 절약(JP-7 −9.5 · RP −23.1 · 건조 −10.9)은 상승과 로켓 ΔV에서 더 크게 갚는다. RDE를 쓰려면 <strong>480 kg · Isp 363 s + TVC</strong>가 이 장의 닫힌 해다.</figcaption>
@@ -445,7 +470,7 @@
               <tr><td>1,031.8</td><td>0</td><td>0.03</td><td>8.4</td><td>0.0</td><td>0.00</td><td>0</td><td><strong>착지 · x 1,224.9 km · 총 1,031.8 s</strong></td></tr>
             </tbody>
           </table>
-          <figcaption>표 10-1. 재진입의 q · q_w 피크는 모두 <strong>기준선</strong>의 값이다. 닫힌 해 A·B는 조금 더 뜨겁다(A 16.21 MW/m² · 293.9 kPa, B 16.44 MW/m² · 295.7 kPa). n은 양력 + 추력 수직 성분을 m g로 나눈 값이고, 재진입 구간은 α 12°로 포화된 채 n이 1.0에 맞춰진다.</figcaption>
+          <figcaption>표 10-1. 재진입의 q · q_w 피크는 모두 <strong>기준선</strong>의 값이다. 닫힌 해 A·B는 조금 더 뜨겁다 — JP-7 기준 A 16.21 MW/m² · 293.9 kPa, B′(RP +11 %) 16.21 MW/m² · 294.1 kPa(이전 CH₄ 가정 B는 16.44 MW/m² · 295.7 kPa · 백업). n은 양력 + 추력 수직 성분을 m g로 나눈 값이고, 재진입 구간은 α 12°로 포화된 채 n이 1.0에 맞춰진다.</figcaption>
         </figure>
 
         <section class="formula-card" id="eq-11-4">
@@ -505,12 +530,12 @@
             <div class="eq-line"><span class="eq-label">검산 (기준선)</span><span class="eq-body">99.8 + 637.9 + 1,047.4 + 1,218.6 = 3,003.7 m/s ≈ V(차단) 3,005 m/s</span></div>
             <div class="eq-line"><span class="eq-label">로켓 이상</span><span class="eq-body">ΔV = Isp g₀ ln(m₀/m₁) = 330×9.80665×ln(391.4/243.5) = 1,566 m/s · 질량비 1.608</span></div>
             <div class="eq-line"><span class="eq-label">닫힌 해 A 검산</span><span class="eq-body">RP 172.8 kg: m₁ 243.4 kg · 점화 415.3 kg → 질량비 1.706 · 이상 ΔV 1,727 m/s · 적분 1,670 (TVC δ 평균 2.9°)</span></div>
-            <div class="eq-line"><span class="eq-label">닫힌 해 B 검산</span><span class="eq-body">Isp 363 s: 363×9.80665×ln(391.5/243.4) = 1,692 m/s · 적분 1,636 (TVC δ 평균 2.7°)</span></div>
+            <div class="eq-line"><span class="eq-label">닫힌 해 B 검산(이전 CH₄ 가정) Isp 363 s: 363×9.80665×ln(391.5/243.4) = 1,692 m/s · 적분 1,636. JP-7 B′(338 s) 검산: 338×9.80665×ln(413.4/243.5) = 1,752 m/s · 적분 로켓 추진 ΔV 1,649 (항력 202.5 · 중력 117.2).</span></div>
           </div>
           <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
             <tr><td class="sym-cell">ΔV_추진 · ΔV_항력 · ΔV_중력</td><td><span class="sym-term">추진 · 항력 · 중력이 속도에 남긴 몫</span> <span class="sym-origin">(propulsive, drag, gravity delta-V)</span><br><span class="sym-desc">10장 ledger_mps와 같은 정의</span></td><td class="sym-unit-cell">m/s</td></tr>
             <tr><td class="sym-cell">m₀ · m₁</td><td><span class="sym-term">로켓 점화 · 소진 질량</span> <span class="sym-origin">(ignition / burnout mass)</span><br><span class="sym-desc">기준선 391.4 → 243.5 kg</span></td><td class="sym-unit-cell">kg</td></tr>
-            <tr><td class="sym-cell">Isp · g₀</td><td><span class="sym-term">비추력 · 표준 중력</span> <span class="sym-origin">(specific impulse, standard gravity)</span><br><span class="sym-desc">330 s (기준선 A) · 363 s (RDE B) · 9.80665</span></td><td class="sym-unit-cell">s · m/s²</td></tr>
+            <tr><td class="sym-cell">Isp · g₀</td><td><span class="sym-term">비추력 · 표준 중력</span> <span class="sym-origin">(specific impulse, standard gravity)</span><br><span class="sym-desc">330 s (기준선 A · JP-7/LOX) · 338 s (JP-7/GOX RDE B′) · 363 s (이전 CH₄ 가정) · 9.80665</span></td><td class="sym-unit-cell">s · m/s²</td></tr>
           </tbody></table></div>
         </section>
 
@@ -521,13 +546,13 @@
         </div>
         <p><strong>풀이.</strong> (1) a = √(1.4×287.05×259.9) = <strong>323.2 m/s</strong> → V = 9.30×323.2 = <strong>3,006 m/s</strong>. (2) ρ = p/(R_air T) = 40.8/(287.05×259.9) <strong>5.47×10⁻⁴ kg/m³</strong>. (3) q = ½ρV² = 0.5×5.47×10⁻⁴×9.04×10⁶ = <strong>2.47 kPa</strong>. (4) q_w = 1.83×10⁻⁴×√(5.47×10⁻⁴/0.002)×(3,006)³ = 1.83×10⁻⁴×0.523×2.72×10¹⁰ = <strong>2.60 MW/m²</strong>. (5) T_rad = (q_w/(εσ))^{¼} = (2.60×10⁶/(0.85×5.67×10⁻⁸))^{¼} = (5.40×10¹³)^{¼} = <strong>2,710 K</strong>. — 이 값은 <code>traj_3dof_ch2_baseline.csv</code>의 t 535–536 s 행(q_w 2.60 MW/m²)과 같다. 재진입 피크 15.04 MW/m²의 T_rad가 4,203 K인 것과 견주면, “같은 M 9대라도 55 km와 23 km는 다른 세계”다.</p>
         <div class="callout">
-          <strong>예제 2. 닫힌 해 B — 480 kg 그대로, Isp 363 s. 점화 391.5 kg · 소진 243.4 kg. 질량비 · 이상 ΔV · TVC 손실 · 항력 · 중력을 거쳐 왜 60 km를 넘는지 보이라</strong><br>
-          F_rock 4,800 N · Isp 363 s · V 1,792 → 3,110 m/s · 항력 192 m/s · 중력 118 m/s · TVC δ 평균 2.7° · α 12° · 차단 γ 6.3°.
+          <strong>예제 2. 닫힌 해 B′(JP-7) — 496.4 kg(RP 165.4 kg), RDE Isp 338 s. 점화 413.4 kg · 소진 243.5 kg. 질량비 · 이상 ΔV · TVC 손실 · 항력 · 중력을 거쳐 왜 60 km를 넘는지 보이라</strong><br>
+          F_rock 4,800 N · Isp 338 s · 점화 질량 413.4 kg → 소진 243.5 kg · 로켓 ΔV 장부 1,649.4 − 202.5(항력) − 117.2(중력) m/s · TVC 평균 |δ| 6.30° · 포화 68 s / 113.0 s · 차단 522.8 s · M 9.755 · 58.33 km · 정점 64.27 km(t 558 s) · M 10 @ 550 s · 63.97 km.
         </div>
-        <p><strong>풀이.</strong> (1) 질량비 m₀/m₁ = 391.5/243.4 = <strong>1.608</strong> → 이상 ΔV = 363×9.80665×ln 1.608 = 3,559.8×0.4753 = <strong>1,692 m/s</strong>. (2) TVC + α로 추력이 cos(α+δ) ≈ cos 14.7° = 0.967로 꺾여 <strong>적분 추진 ΔV 1,636 m/s</strong>(−56). (3) 순 ΔV = 1,636 − 192 − 118 = <strong>1,326 m/s</strong> → V = 1,792 + 1,326 = <strong>3,118 m/s</strong>(적분 3,110), 차단 M 9.84 · 58.86 km. (4) 차단 뒤 γ 6.3°·V 3,110 m/s의 관성 상승 Δh = (3,110 sin 6.3°)²/(2×9.61) = 341²/19.2 = 6.1 km → 정점 58.9 + 6.1 = <strong>64.9 km</strong>(적분 64.93 km ✓). M 10은 t 559 s · <strong>62.49 km</strong>에서 넘는다. M 10 · 60 km가 <strong>동시에</strong> 열린다.</p>
+        <p><strong>풀이.</strong> (1) 질량비 m₀/m₁ = 413.4/243.5 = 1.698 → 이상 ΔV = 338×9.80665×ln 1.698 = 3,314.6×0.5294 = 1,755 m/s(적분 추진 ΔV 1,649 m/s · TVC·α 손실 · 항력 202.5 · 중력 117.2). (2) 순 ΔV = 1,649 − 202.5 − 117.2 = 1,330 m/s → 차단 V 1,792 + 1,330 = 3,122 m/s(적분 3,118 m/s · M 9.755 · 58.33 km). (3) 차단 뒤 γ ≈ 6.4°의 관성 상승 Δh = (3,118 sin 6.4°)²/(2×9.61) = 347²/19.2 = 6.3 km → 정점 58.3 + 6.3 = 64.6 km(적분 64.27 km). M 10은 t 550 s · 63.97 km에서 넘는다. (4) TVC 손실 — δ 평균 6.30° · α 12°에서 cos(α+δ) ≈ cos 18.3° = 0.949. (이전 CH₄ 가정 363 s · 480 kg의 예제는 <a href="p21-backup-ch11-ch4-3dof.html">백업</a>.)</p>
 
         <h2 id="sec13">13. 다운로드 — 3-DOF 스크립트와 기준선 · RDE · 요약 CSV</h2>
-        <p>이 장의 모든 숫자를 그대로 다시 만드는 스크립트와 결과다. 스크립트는 같은 폴더의 10장 <code>challenge2_baseline.json</code>과 8장 <code>aero_db_v0.1.csv</code>를 읽는다(둘 다 이미 내려받은 파일이다).</p>
+        <p>이 장의 모든 숫자를 그대로 다시 만드는 스크립트와 결과다. 스크립트는 같은 폴더의 10장 challenge2_baseline.json과 8장 aero_db_v0.1.csv를 읽는다(둘 다 이미 내려받은 파일이다). JP-7 기준 재계산(닫힌 해 B′ · RDE Isp 338 s)은 <code>traj_3dof_ch2_jp7_summary.csv</code>에 모았다 — <a href="assets/downloads/traj_3dof_ch2_jp7_summary.csv" download>traj_3dof_ch2_jp7_summary.csv</a>(6행: 480 kg·TVC 338 s 미달 / RDE 480 kg TVC 없음 / RP +10 % 미달 / <strong>RP +11 % 통과</strong> / +15 % / +20 %).</p>
 
         <div class="dl-grid">
           <div class="dl-card">
@@ -546,7 +571,7 @@
           </div>
           <div class="dl-card">
             <span class="dl-card__k">RDE 상단 435 kg 이력 · CSV · 27열</span>
-            <span class="dl-card__t">traj_3dof_ch2_rde.csv — 435 kg · Isp 363 s · F 4,350 N · 착지 1,022.9 s</span>
+            <span class="dl-card__t">traj_3dof_ch2_rde.csv — 435 kg · Isp 363 s(이전 CH₄ 가정) · F 4,350 N · 착지 1,022.9 s</span>
             <span class="dl-card__d">10장의 연료 절약 점(건조 222.1 · JP-7 78.0 · RP 125.9 · A_cap 0.1367 m²)을 3-DOF로 돌린 이력. 정점 58.20 km · 최대 M 9.543 — 같은 열로 기준선과 견줄 수 있다.</span>
             <span class="dl-card__meta">traj_3dof_ch2_rde.csv · 169,443 B · 1,025줄<br>sha256 1fc8ecd2…88ab8ee3</span>
             <a class="dl-btn" href="assets/downloads/traj_3dof_ch2_rde.csv" download>RDE CSV 내려받기</a>
@@ -560,8 +585,8 @@
           </div>
         </div>
 
-        <p><strong>이 장의 답을 한 줄로 줄이면 이렇다.</strong> <strong>“10장의 1-D 닫힌 설계점(480 kg · 2.5 kN AB 터보 · A_cap 0.1437 m² · JP-7 87.5 + CH₄/LOX 149.0 kg · 로켓 4,800 N)은 3-DOF에서 정점 58.80 km · 최대 M 9.52(차단 M 9.30) — 60 km에 1.2 km, M 10에 0.48 모자란다. 원인은 연료가 아니라 42 km 위 양력 포화(α 12°에서도 n 0.70~1.0)다. 상단 로켓 TVC ±8° + RP 23.8 kg(M0 503.8 kg)이면 M 10.008 · 64.13 km, 같은 480 kg에 RDE Isp 363 s면 M 10.112 · 64.93 km로 닫힌다. 재진입 피크는 q 284.9 kPa · q_w 15.04 MW/m²(4,203 K)이고, 낙하산 회수로 1,031.8 s · 1,224.9 km에서 착지한다.”</strong></p>
-        <p>숫자로 다시 묶으면 — 기준선: 터보 139.0 s(M 2.50 · 19.03 km · 52.6 km · 42.07 kg) → DMRJ 296.2 s(M 5.94 · 29.73 km · 476.6 km · JP-7 45.40 kg, α 4~6°) → 로켓 100.5 s(4,800 N · RP 149.0 kg · 차단 M 9.30 · 54.84 km · V 3,005 m/s) → 정점 58.80 km(564.5 s · 791.7 km) → RCS 43.8 s(56.5~58.8 km) → 재진입 활공 γ −8°(587.1 s~768 s) → q_w 최대 15.04 MW/m²(672.7 s · 23.37 km · M 8.52 · 4,203 K) → q 최대 284.9 kPa(704.5 s · 14.17 km · M 5.44) → D 최대 7.88 kN(712 s · 3.3 g) → 드로그 768.1 s(6.95 km · M 0.97 · 10.6 kN · 4.4 g) → 메인 923.8 s(0.99 km · 33 m/s) → 착지 1,031.8 s · 1,224.9 km · 8.4 m/s · T0 최대 4,755 K · T_t3 843 K · 탑재 열유속 최대 3.45 MW/m²(상승) · ΔV 장부 637.9 + 1,047.4 + 1,218.6 m/s · 닫힌 해 A(TVC ±8°, RP 172.8 kg, M0 503.8 kg) → 10.008 · 64.13 km · 착지 1,248.4 km · 닫힌 해 B(TVC ±8°, RDE 363 s, 480 kg) → 10.112 · 64.93 km · 착지 1,316.0 km · RDE 435 kg → 9.543 · 58.20 km다.</p>
+        <p><strong>이 장의 답을 한 줄로 줄이면 이렇다.</strong> <strong>“10장의 1-D 닫힌 설계점(480 kg · 2.5 kN AB 터보 · A_cap 0.1437 m² · JP-7 87.5 + JP-7/LOX 149.0 kg · 로켓 4,800 N · Isp 330 s)은 3-DOF에서 정점 58.80 km · 최대 M 9.52(차단 M 9.30) — 60 km에 1.2 km, M 10에 0.48 모자란다. 원인은 연료가 아니라 42 km 위 양력 포화(α 12°에서도 n 0.70~1.0)다. 상단 로켓 TVC ±8° + RP 23.8 kg(M0 503.8 kg)이면 M 10.008 · 64.13 km로 닫힌다(닫힌 해 A · JP-7 기준 주 기준선). JP-7/GOX RDE Isp 338 s에서는 480 kg 그대로 M 9.674 · 63.31 km로 미달하고, RP +11 %(165.4 kg · M0 496.4 kg)에서 M 10.014 · 64.27 km로 닫힌다(닫힌 해 B′). 재진입 피크는 q 284.9 kPa · q_w 15.04 MW/m²(4,203 K)이고, 낙하산 회수로 1,031.8 s · 1,224.9 km에서 착지한다.”</strong></p>
+        <p>숫자로 다시 묶으면 — 기준선: 터보 139.0 s(M 2.50 · 19.03 km · 52.6 km · 42.07 kg) → DMRJ 296.2 s(M 5.94 · 29.73 km · 476.6 km · JP-7 45.40 kg, α 4~6°) → 로켓 100.5 s(4,800 N · RP 149.0 kg · 차단 M 9.30 · 54.84 km · V 3,005 m/s) → 정점 58.80 km(564.5 s · 791.7 km) → RCS 43.8 s(56.5~58.8 km) → 재진입 활공 γ −8°(587.1 s~768 s) → q_w 최대 15.04 MW/m²(672.7 s · 23.37 km · M 8.52 · 4,203 K) → q 최대 284.9 kPa(704.5 s · 14.17 km · M 5.44) → D 최대 7.88 kN(712 s · 3.3 g) → 드로그 768.1 s(6.95 km · M 0.97 · 10.6 kN · 4.4 g) → 메인 923.8 s(0.99 km · 33 m/s) → 착지 1,031.8 s · 1,224.9 km · 8.4 m/s · T0 최대 4,755 K · T_t3 843 K · 탑재 열유속 최대 3.45 MW/m²(상승) · ΔV 장부 637.9 + 1,047.4 + 1,218.6 m/s · 닫힌 해 A(TVC ±8°, RP 172.8 kg, M0 503.8 kg) → 10.008 · 64.13 km · 착지 1,248.4 km · 닫힌 해 B′(TVC ±8°, JP-7/GOX RDE 338 s, RP +11 % · M0 496.4 kg) → 10.014 · 64.27 km · 착지 1,265.7 km · RDE 435 kg(338 s) → 9.243 · 57.45 km다. 이전 CH₄ 가정(363 s)의 닫힌 해 B는 10.112 · 64.93 km · <a href="p21-backup-ch11-ch4-3dof.html">백업</a>.</p>
 
         <div class="callout">
           <strong>다음 장 예고 — 12장: 이 장이 남긴 열 · 자세 · 회수 · TVC 질량을 닫는다</strong>
@@ -570,7 +595,7 @@
 
         <div class="callout">
           <strong>미결 · 추후 확정 항목 (열린 결정)</strong>
-          ① <strong>닫힌 해 선택</strong> — A(기준선 480 kg + TVC + RP 23.8 kg → M0 503.8 kg)와 B(480 kg + TVC + RDE Isp 363 s) 중 어느 쪽을 기준선으로 올릴지는 사용자 결정이다. RDE 기술 성숙도(6장은 440 N · 0.5~3 s)가 저울이다.<br>
+          ① 닫힌 해 선택 — JP-7 기준으로는 A(기준선 480 kg + TVC + RP 23.8 kg → M0 503.8 kg · M 10.008 · 64.13 km)가 주 기준선이고, B′(JP-7/GOX RDE 338 s + RP +11 % → M0 496.4 kg · M 10.014 · 64.27 km · 7.4 kg 가벼움)는 RDE가 성숙하면 갈아 끼우는 업그레이드 트랙이다. RDE 기술 성숙도(6장은 440 N · 0.5~3 s)가 저울이다.<br>
           ② <strong>TVC 질량 · 한계</strong> — ±8° 편향 액추에이터를 성장 여유 21.2 kg 안에 들었다고 가정했다. 실제 질량 · 힘 · 응답 속도(42 km 위에서 γ를 1~2° 지키는 속도)를 12장에서 산정한다.<br>
           ③ <strong>재진입 열</strong> — 15.04 MW/m² · 4,203 K. 8~10장의 “C-SiC 2,000 K = 1.29 MW/m²” 표기와 이 장의 ε 0.85 식(2,000 K = 0.77 MW/m²)이 달랐다 — <strong>12장에서 0.7712 MW/m²로 통일</strong>했다(1.29는 2,275 K 값). TPS 두께 · 질량은 12장 표 7-1.<br>
           ④ <strong>재진입 형상</strong> — S_ref 1.04 m² · α_max 12°로는 48 km에서 n 0.59가 한계라 γ −8°의 가파른 활공이 된다. 날개 면적 확대 · α_max 16~20°(플랩) · 고고도 감속 장치 중 무엇이 q_w를 낮추는지 비교가 필요하다(이 장은 세지 않았다).<br>
