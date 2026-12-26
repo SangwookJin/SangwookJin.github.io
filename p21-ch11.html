@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>★ 챌린지 11장(초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가? — 바람과 불의 공학</title>
-<meta name="description" content="★ 챌린지 11장(초안) [챌린지 2-2] — 10장의 닫힌 설계점(challenge2_baseline.json)을 그대로 읽어 RK4 3-DOF로 적분(traj_3dof_ch2.py). 기준선 480 kg · Isp 330 s은 정점 58.80 km(60 km에 1.2 km 미달) · 최대 M 9.52(차단 M 9.30)로 미달 — 원인은 42 km 위 양력 포화(α 12° · n 0.70~1.0). 상단 로켓 TVC ±8° + RP 23.8 kg(M0 503.8 kg)이면 M 10.008 · 64.13 km, + RDE Isp 363 s(480 kg)면 M 10.112 · 64.93 km로 닫힌다. RDE 435 kg은 9.54 · 58.20. 재진입 활공: RCS 43.8 s(56.5~58.8 km) · q 284.9 kPa(14.2 km) · q_w 15.04 MW/m²(23.4 km · 4,203 K) · 드로그 768 s · 메인 924 s · 착지 1,031.8 s · 1,224.9 km · 8.4 m/s. ΔV 장부 637.9 + 1,047.4 + 1,218.6 m/s · 민감도 8종 · 손계산 2문항 · 스크립트·CSV 4종.">
+<title>★ 실현형 챌린지 2장(구 11장, 초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가? — 바람과 불의 공학</title>
+<meta name="description" content="★ 실현형 챌린지 2장(구 11장, 초안) [챌린지 2-2] — 10장의 닫힌 설계점(challenge2_baseline.json)을 그대로 읽어 RK4 3-DOF로 적분(traj_3dof_ch2.py). 기준선 480 kg · Isp 330 s은 정점 58.80 km(60 km에 1.2 km 미달) · 최대 M 9.52(차단 M 9.30)로 미달 — 원인은 42 km 위 양력 포화(α 12° · n 0.70~1.0). 상단 로켓 TVC ±8° + RP 23.8 kg(M0 503.8 kg)이면 M 10.008 · 64.13 km, + RDE Isp 363 s(480 kg)면 M 10.112 · 64.93 km로 닫힌다. RDE 435 kg은 9.54 · 58.20. 재진입 활공: RCS 43.8 s(56.5~58.8 km) · q 284.9 kPa(14.2 km) · q_w 15.04 MW/m²(23.4 km · 4,203 K) · 드로그 768 s · 메인 924 s · 착지 1,031.8 s · 1,224.9 km · 8.4 m/s. ΔV 장부 637.9 + 1,047.4 + 1,218.6 m/s · 민감도 8종 · 손계산 2문항 · 스크립트·CSV 4종.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
@@ -14,22 +14,22 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="바람과 불의 공학">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="★ 챌린지 11장(초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가?">
+<meta property="og:title" content="★ 실현형 챌린지 2장(구 11장, 초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가?">
 <meta property="og:description" content="10장의 닫힌 설계점(480 kg · 2.5 kN AB 터보 · A_cap 0.1437 m² · JP-7 87.5 + CH₄/LOX 149.0 kg · 로켓 4,800 N)을 3-DOF로 검증. 기준선 그대로는 정점 58.80 km · 최대 M 9.52(차단 M 9.30)로 미달 — 42 km 위 양력 포화. TVC ±8° + RP 23.8 kg → M 10.01 · 64.13 km, TVC + RDE Isp 363 s → M 10.11 · 64.93 km. 재진입 q 284.9 kPa · q_w 15.04 MW/m²(4,203 K) → 낙하산 회수 1,031.8 s · 1,224.9 km · 8.4 m/s. ΔV 장부 · 민감도 · 손계산 2문항 · traj_3dof_ch2.py · 초안.">
 <meta property="og:url" content="https://sangwookjin.github.io/p21-ch11.html">
 <meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch11-fig1-3dof-traj-4panel.png">
 <meta property="article:published_time" content="2026-12-25">
-<meta property="article:section" content="★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험">
+<meta property="article:section" content="★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261225o">
+<link rel="stylesheet" href="assets/style.css?v=20261226a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "★ 챌린지 11장(초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가?",
+  "headline": "★ 실현형 챌린지 2장(구 11장, 초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가?",
   "description": "10장의 닫힌 설계점(480 kg · 2.5 kN AB 터보 · A_cap 0.1437 m² · JP-7 87.5 + CH₄/LOX 149.0 kg · 로켓 4,800 N)을 3-DOF로 검증. 기준선 그대로는 정점 58.80 km · 최대 M 9.52(차단 M 9.30)로 미달 — 42 km 위 양력 포화. TVC ±8° + RP 23.8 kg → M 10.01 · 64.13 km, TVC + RDE Isp 363 s → M 10.11 · 64.93 km. 재진입 q 284.9 kPa · q_w 15.04 MW/m²(4,203 K) → 낙하산 회수 1,031.8 s · 1,224.9 km · 8.4 m/s. ΔV 장부 · 민감도 · 손계산 2문항 · traj_3dof_ch2.py · 초안.",
   "inLanguage": "ko",
   "datePublished": "2026-12-25",
@@ -37,7 +37,7 @@
   "url": "https://sangwookjin.github.io/p21-ch11.html",
   "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch11.html",
   "image": "https://sangwookjin.github.io/assets/img/p21-ch11-fig1-3dof-traj-4panel.png",
-  "articleSection": "★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험",
+  "articleSection": "★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급",
   "author": {
     "@type": "Person",
     "name": "진상욱",
@@ -63,7 +63,7 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="./">홈</a>
       <a href="prologue.html">프롤로그</a>
-      <a href="index.html#p21-outline">★ 챌린지 목차</a>
+      <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a>
       <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
       <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
@@ -78,10 +78,10 @@
     <article>
       <header class="article-head">
         <nav class="breadcrumb" aria-label="계층 위치">
-          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-star">★ 특별 심화 · 다중복합 사이클 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">★ 챌린지 · 다중복합 사이클 챌린지 (초안)</a>
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-fullscale">★ 실현형 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21f-outline">★ 실현형 챌린지 · 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급</a>
         </nav>
-        <p class="eyebrow">★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험 · 11장 (초안)</p>
-        <span class="chip">★ 챌린지 · 11장 · 초안</span>
+        <p class="eyebrow">★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급 · 2장(구 11장) (초안)</p>
+        <span class="chip">★ 실현형 챌린지 · 2장(구 11장) · 초안</span>
         <h1>[챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: <span style="white-space:nowrap">h ≥ 60 km · M ≥ 10.0</span>은 정말 통과하는가?</h1>
         <div class="article-meta">
           <span>2026. 12. 25.</span>
@@ -586,21 +586,21 @@
         </div>
 
         <div class="callout">
-          <strong>다음 장 — 챌린지 2(12장 · 완결)로 이어진다: ★ 챌린지 12장(초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도</strong>
-          11장이 남긴 열 · 자세 · 질량을 닫는다. 8~11장의 C-SiC 2,000 K 표기를 <strong>0.7712 MW/m²</strong>(ε 0.85)로 통일하고, 6축 매트릭스 <strong>A 25 / B 18</strong> → 닫힌 해 A를 우선 기준선으로 권고. 재진입 15.04~16.44 MW/m²는 <strong>둔두 25 mm + 열유속 상한 1.5 추종</strong>으로 <strong>1.434 MW/m² · 2,335 K · Q 534 MJ/m²</strong> · q_max 85.3 kPa · 드로그 500.4 s · 착지 1,877.2 km. 부위별 TPS <strong>25.82 kg</strong>(+0.87) · <strong>TVC ±8° 200 N·m · 3.65 kg</strong> · 성장 여유 21.18 → <strong>잔여 16.66 kg</strong> · 72 h 턴어라운드 · 최종 오버-언더 배치도 — <a href="p21-ch12.html">★ 챌린지 12장(초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도</a>.
+          <strong>다음 장 — 챌린지 2(12장 · 완결)로 이어진다: ★ 실현형 챌린지 3장(구 12장, 초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도</strong>
+          11장이 남긴 열 · 자세 · 질량을 닫는다. 8~11장의 C-SiC 2,000 K 표기를 <strong>0.7712 MW/m²</strong>(ε 0.85)로 통일하고, 6축 매트릭스 <strong>A 25 / B 18</strong> → 닫힌 해 A를 우선 기준선으로 권고. 재진입 15.04~16.44 MW/m²는 <strong>둔두 25 mm + 열유속 상한 1.5 추종</strong>으로 <strong>1.434 MW/m² · 2,335 K · Q 534 MJ/m²</strong> · q_max 85.3 kPa · 드로그 500.4 s · 착지 1,877.2 km. 부위별 TPS <strong>25.82 kg</strong>(+0.87) · <strong>TVC ±8° 200 N·m · 3.65 kg</strong> · 성장 여유 21.18 → <strong>잔여 16.66 kg</strong> · 72 h 턴어라운드 · 최종 오버-언더 배치도 — <a href="p21-ch12.html">★ 실현형 챌린지 3장(구 12장, 초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도</a>.
         </div>
 
-        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch10.html">★ 챌린지 10장(초안). [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 60 km · M 10을 닫는 설계점 사이징</a> · <a href="p21-ch09.html">★ 챌린지 9장(초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1</a> · <a href="p21-ch08.html">★ 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재</a> · <a href="p21-ch05.html">★ 챌린지 5장(초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — RC 터보 하나로 마하 0 → 4.5까지</a> · <a href="p21-ch06.html">★ 챌린지 6장(초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드</a> · <a href="p21-ch03.html">★ 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a> · <a href="p21-ch02.html">★ 챌린지 2장(초안). 연료 전략 — 등유 · 메탄 · 수소와 냉각</a> · <a href="appendix2.html">부록 2. 항공기·추진기관 개발 응용 수식 편</a></p>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch10.html">★ 실현형 챌린지 1장(구 10장, 초안). [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 60 km · M 10을 닫는 설계점 사이징</a> · <a href="p21-ch09.html">★ 축소형 챌린지 9장(초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1</a> · <a href="p21-ch08.html">★ 축소형 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재</a> · <a href="p21-ch05.html">★ 축소형 챌린지 5장(초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — RC 터보 하나로 마하 0 → 4.5까지</a> · <a href="p21-ch06.html">★ 축소형 챌린지 6장(초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드</a> · <a href="p21-ch03.html">★ 축소형 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a> · <a href="p21-ch02.html">★ 축소형 챌린지 2장(초안). 연료 전략 — 등유 · 메탄 · 수소와 냉각</a> · <a href="appendix2.html">부록 2. 항공기·추진기관 개발 응용 수식 편</a></p>
       </div>
 
       <nav class="pager" aria-label="글 이동">
         <a class="prev" href="p21-ch10.html">
           <span class="k">이전 글</span>
-          <span class="t">★ 챌린지 10장(초안). [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 60 km · M 10을 닫는 설계점 사이징</span>
+          <span class="t">★ 실현형 챌린지 1장(구 10장, 초안). [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 60 km · M 10을 닫는 설계점 사이징</span>
         </a>
         <a class="next" href="p21-ch12.html">
           <span class="k">다음 글</span>
-          <span class="t">★ 챌린지 12장(초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도</span>
+          <span class="t">★ 실현형 챌린지 3장(구 12장, 초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도</span>
         </a>
       </nav>
     </article>
@@ -610,10 +610,10 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
     <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
-    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-star">★ 특별 심화</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">★ 챌린지 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 
-<script src="assets/app.js?v=20261225o"></script>
+<script src="assets/app.js?v=20261226a"></script>
 </body>
 </html>

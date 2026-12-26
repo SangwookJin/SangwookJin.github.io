@@ -496,8 +496,8 @@
     var tree = document.getElementById("explorer-tree");
     if (!tree) return;
     var side = document.getElementById("explorer-side");
-    /* v2: 4책·10권·27편+별책+★ 특별 심화 계층 트리 (책 > 권 > 편 > 장) — data-tree 키가 바뀌어 저장 상태를 새로 시작한다 */
-    var KEY = "thermo-blog-explorer-tree-v2";
+    /* v3: 4책·10권·27편+별책+★ 챌린지 3책(축소형·실현형·비교) 계층 트리 (책 > 권/편 > 장) — data-tree 키가 바뀌어 저장 상태를 새로 시작한다 */
+    var KEY = "thermo-blog-explorer-tree-v3";
     var folders = Array.prototype.slice.call(tree.querySelectorAll("details"));
 
     function readState() {

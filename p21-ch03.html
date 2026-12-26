@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>★ 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN — 바람과 불의 공학</title>
-<meta name="description" content="★ 챌린지 3장(초안) — 챌린지 비행체 형상·공력 통합 설계. 동체 앞면 전압축 램프(θ 8°·β 20.47°·p2/p∞ 2.12·M 4→3.43·전압 회복 95.8 %)·뒷면 SERN(면적비 7.2·이상 추력계수 1.24→1.55, +24.7 %), 3단계 형상(원통+델타+하부 덕트 → 이중델타+2D 배면 흡입구 → 웨이브라이더+SERN+둔두 캡), 기준 기체 35 kg·2.4 m·0.30 m²(실속 39.5 m/s·천음속 항력 638 N), CG 이동 14.3 mm·SM 6.01→5.42 % L(초음속 13.5 %), 포착 면적 34.8 cm²·립 43.5 mm·램프 189 mm·탈설계 ±20 mm, Sutton–Graves 열유속 최대 3.29 MW/m²(30 km)·복사 평형 온도 2,351 K, 회수 0.8~4.0 kg·낙하산 5.84 m²·에어백 10.9 g, 손계산 2문항, 스크립트·CSV. 도해 6·실사 5·NASA CFD 1·표 11·수식 카드 13.">
+<title>★ 축소형 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN — 바람과 불의 공학</title>
+<meta name="description" content="★ 축소형 챌린지 3장(초안) — 챌린지 비행체 형상·공력 통합 설계. 동체 앞면 전압축 램프(θ 8°·β 20.47°·p2/p∞ 2.12·M 4→3.43·전압 회복 95.8 %)·뒷면 SERN(면적비 7.2·이상 추력계수 1.24→1.55, +24.7 %), 3단계 형상(원통+델타+하부 덕트 → 이중델타+2D 배면 흡입구 → 웨이브라이더+SERN+둔두 캡), 기준 기체 35 kg·2.4 m·0.30 m²(실속 39.5 m/s·천음속 항력 638 N), CG 이동 14.3 mm·SM 6.01→5.42 % L(초음속 13.5 %), 포착 면적 34.8 cm²·립 43.5 mm·램프 189 mm·탈설계 ±20 mm, Sutton–Graves 열유속 최대 3.29 MW/m²(30 km)·복사 평형 온도 2,351 K, 회수 0.8~4.0 kg·낙하산 5.84 m²·에어백 10.9 g, 손계산 2문항, 스크립트·CSV. 도해 6·실사 5·NASA CFD 1·표 11·수식 카드 13.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
@@ -14,22 +14,22 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="바람과 불의 공학">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="★ 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN">
+<meta property="og:title" content="★ 축소형 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN">
 <meta property="og:description" content="전압축 램프 p2/p∞ 2.12·SERN A_e/A* 7.2(+24.7 %), 3단계 형상 전략, 기준 기체 35 kg, CG 14.3 mm·SM 6.01→5.42 % L, 립 43.5 mm·램프 189 mm, 립 열유속 최대 3.29 MW/m², 회수 0.8~4.0 kg. 초안.">
 <meta property="og:url" content="https://sangwookjin.github.io/p21-ch03.html">
 <meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch03-fig1-integration.png">
 <meta property="article:published_time" content="2026-12-24">
-<meta property="article:section" content="★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험">
+<meta property="article:section" content="★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261225o">
+<link rel="stylesheet" href="assets/style.css?v=20261226a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "★ 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN",
+  "headline": "★ 축소형 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN",
   "description": "전압축 램프 p2/p∞ 2.12·SERN A_e/A* 7.2(+24.7 %), 3단계 형상 전략, 기준 기체 35 kg, CG 14.3 mm·SM 6.01→5.42 % L, 립 43.5 mm·램프 189 mm, 립 열유속 최대 3.29 MW/m², 회수 0.8~4.0 kg. 초안.",
   "inLanguage": "ko",
   "datePublished": "2026-12-24",
@@ -37,7 +37,7 @@
   "url": "https://sangwookjin.github.io/p21-ch03.html",
   "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch03.html",
   "image": "https://sangwookjin.github.io/assets/img/p21-ch03-fig1-integration.png",
-  "articleSection": "★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험",
+  "articleSection": "★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급",
   "author": {
     "@type": "Person",
     "name": "진상욱",
@@ -63,7 +63,7 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="./">홈</a>
       <a href="prologue.html">프롤로그</a>
-      <a href="index.html#p21-outline">★ 챌린지 목차</a>
+      <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a>
       <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
       <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
@@ -78,10 +78,10 @@
     <article>
       <header class="article-head">
         <nav class="breadcrumb" aria-label="계층 위치">
-          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-star">★ 특별 심화 · 다중복합 사이클 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">★ 챌린지 · 다중복합 사이클 챌린지 (초안)</a>
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-subscale">★ 축소형 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">★ 축소형 챌린지 · RC 터보 250 N급 · 지상/저속 시현기 35 kg급</a>
         </nav>
-        <p class="eyebrow">★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험 · 3장 (초안)</p>
-        <span class="chip">★ 챌린지 · 3장 · 초안</span>
+        <p class="eyebrow">★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급 · 3장 (초안)</p>
+        <span class="chip">★ 축소형 챌린지 · 3장 · 초안</span>
         <h1>챌린지 비행체 형상 · 공력 통합 설계 — <span style="white-space:nowrap">동체 앞면은 램프,</span> <span style="white-space:nowrap">뒷면은 SERN</span></h1>
         <div class="article-meta">
           <span>2026. 12. 24.</span>
@@ -197,7 +197,7 @@
             <tr><td class="sym-cell"><i>C</i><sub>F</sub></td><td><span class="sym-term">추력 계수</span> <span class="sym-origin">(thrust coefficient)</span><br><span class="sym-desc">F = C<sub>F</sub> · p₀ · A*. 면적비 7.2에서 1.547(이상)</span></td><td class="sym-unit-cell">무차원</td></tr>
             <tr><td class="sym-cell">γ</td><td><span class="sym-term">배기 비열비</span> <span class="sym-origin">(nozzle gas ratio of specific heats)</span><br><span class="sym-desc">연소 가스 1.3 (공기 1.4보다 낮다)</span></td><td class="sym-unit-cell">무차원</td></tr>
           </tbody></table></div>
-          <p class="formula-card__note"><i>메모.</i> 60 km에서는 같은 연소기 압력으로 <b>면적비 160</b>이 필요해 물리적으로 만들 수 없다 — ★ 챌린지 2장이 “마하 10은 로켓의 몫”이라고 한 이유를 노즐 쪽에서 다시 확인한 셈이다. 고도가 오를수록 SERN은 <b>과팽창(over-expansion)</b>으로 흐름이 벽에서 떨어지므로, 실제 설계는 고도 보상(16편 4장)과 같은 고민을 만난다.</p>
+          <p class="formula-card__note"><i>메모.</i> 60 km에서는 같은 연소기 압력으로 <b>면적비 160</b>이 필요해 물리적으로 만들 수 없다 — ★ 축소형 챌린지 2장이 “마하 10은 로켓의 몫”이라고 한 이유를 노즐 쪽에서 다시 확인한 셈이다. 고도가 오를수록 SERN은 <b>과팽창(over-expansion)</b>으로 흐름이 벽에서 떨어지므로, 실제 설계는 고도 보상(16편 4장)과 같은 고민을 만난다.</p>
         </section>
 
         <figure class="photo">
@@ -211,14 +211,14 @@
         </figure>
 
         <h2 id="sec2">2. 챌린지 기준 기체 — 35 kg · 2.4 m · 날개 면적 0.30 m²</h2>
-        <p>형상을 말하려면 먼저 <strong>비교할 기준 기체</strong>가 있어야 한다. ★ 챌린지 1장의 <strong>35 kg 기체</strong> 가정(건조 25 kg + 등유 6.6 kg + CH₄/GOX 펄스 추진제 3.4 kg)을 그대로 잡고, 거기에 전장 · 날개 면적 · 날개폭을 세웠다. 2장의 연료 계산(1 MW 냉각 유량, 100 kg 탱크)은 예시용이었고, 3장부터는 이 35 kg이 숫자를 맞추는 기준이다.</p>
+        <p>형상을 말하려면 먼저 <strong>비교할 기준 기체</strong>가 있어야 한다. ★ 축소형 챌린지 1장의 <strong>35 kg 기체</strong> 가정(건조 25 kg + 등유 6.6 kg + CH₄/GOX 펄스 추진제 3.4 kg)을 그대로 잡고, 거기에 전장 · 날개 면적 · 날개폭을 세웠다. 2장의 연료 계산(1 MW 냉각 유량, 100 kg 탱크)은 예시용이었고, 3장부터는 이 35 kg이 숫자를 맞추는 기준이다.</p>
 
         <figure class="table-figure">
           <table class="data-table">
             <caption>표 2-1. 챌린지 기준 기체(초안) — 35 kg 급 · 재활용 복합엔진 실증기</caption>
             <thead><tr><th>항목</th><th>값</th><th>근거 · 식</th><th>메모</th></tr></thead>
             <tbody>
-              <tr><th>이륙 질량 m₀</th><td><strong>35.0 kg</strong></td><td>★ 챌린지 1장 표 2-2 ‘35 kg 기체 기준’</td><td>건조 25.0 kg + 등유 6.6 kg + 펄스 3.4 kg</td></tr>
+              <tr><th>이륙 질량 m₀</th><td><strong>35.0 kg</strong></td><td>★ 축소형 챌린지 1장 표 2-2 ‘35 kg 기체 기준’</td><td>건조 25.0 kg + 등유 6.6 kg + 펄스 3.4 kg</td></tr>
               <tr><th>전장 L<sub>ref</sub></th><td><strong>2.40 m</strong></td><td>기준 치수(초안)</td><td>정적 안정 여유의 기준 길이</td></tr>
               <tr><th>날개 면적 S<sub>ref</sub></th><td><strong>0.30 m²</strong></td><td>기준 치수(초안)</td><td>날개폭 1.20 m (가로세로비 4.8) → <a href="p21-ch13.html">13장</a>에서 <strong>AR 1.65 (0.704 m)</strong>로 정합</td></tr>
               <tr><th>날개 하중 W/S</th><td><strong>116.7 kg/m²</strong></td><td>m₀/S<sub>ref</sub></td><td>35 / 0.30. 일반 RC 제트보다 무겁다</td></tr>
@@ -227,10 +227,10 @@
               <tr><th>RC 터보 + 펄스 로켓</th><td><strong>650 N</strong></td><td>250 N + 400 N</td><td>638 N 대비 +12 N — ‘천음속 골짜기’를 겨우 넘는다</td></tr>
             </tbody>
           </table>
-          <figcaption>표 2-1. 값은 모두 1차 계산(<code>vehicle_aero_integration.py</code>의 <code>ref</code> 행). 날개 면적 0.30 m²는 ★ 챌린지 1장의 천음속 항력 추정(C<sub>d</sub> 0.085, q 25 kPa)과 250 N + 400 N 추력이 맞물리도록 고른 초안값이다. <br><strong>메모 (13장 정합).</strong> 날개폭 1.20 m는 초안 표기였다 — 공력 DB(aero_db_v0.1)의 가로세로비 <strong>AR 1.65</strong>에 맞춘 값은 b = √(1.65 × 0.30) = <strong>0.704 m</strong>이고, 9~12장의 항력·모멘트·궤적은 모두 그 1.65로 계산됐다(→ <a href="p21-ch13.html">★ 챌린지 13장 · 기체 형상 정의서 v0.2</a>).</figcaption>
+          <figcaption>표 2-1. 값은 모두 1차 계산(<code>vehicle_aero_integration.py</code>의 <code>ref</code> 행). 날개 면적 0.30 m²는 ★ 축소형 챌린지 1장의 천음속 항력 추정(C<sub>d</sub> 0.085, q 25 kPa)과 250 N + 400 N 추력이 맞물리도록 고른 초안값이다. <br><strong>메모 (13장 정합).</strong> 날개폭 1.20 m는 초안 표기였다 — 공력 DB(aero_db_v0.1)의 가로세로비 <strong>AR 1.65</strong>에 맞춘 값은 b = √(1.65 × 0.30) = <strong>0.704 m</strong>이고, 9~12장의 항력·모멘트·궤적은 모두 그 1.65로 계산됐다(→ <a href="p21-ch13.html">★ 축소형 vs 실현형 비교 1장(구 13장) · 기체 형상 정의서 v0.2</a>).</figcaption>
         </figure>
 
-        <p>표 2-1의 마지막 두 줄이 ★ 챌린지 1장과 이 장을 잇는 끈이다. ★ 챌린지 1장은 “250 N RC 터보 1기로는 천음속 항력 370 N(25 kg 기준)을 넘지 못한다”고 했다. 35 kg으로 키우고 날개를 0.30 m²로 잡으면 항력은 <strong>638 N</strong>이 되어, 터보 250 N에 <strong>400 N CH₄/GOX 펄스 로켓</strong>을 더한 650 N과 거의 맞먹는다. 즉 “천음속과 점화 골짜기만 로켓으로 메운다”는 1장의 결론이 기체 크기에서도 그대로 닫힌다.</p>
+        <p>표 2-1의 마지막 두 줄이 ★ 축소형 챌린지 1장과 이 장을 잇는 끈이다. ★ 축소형 챌린지 1장은 “250 N RC 터보 1기로는 천음속 항력 370 N(25 kg 기준)을 넘지 못한다”고 했다. 35 kg으로 키우고 날개를 0.30 m²로 잡으면 항력은 <strong>638 N</strong>이 되어, 터보 250 N에 <strong>400 N CH₄/GOX 펄스 로켓</strong>을 더한 650 N과 거의 맞먹는다. 즉 “천음속과 점화 골짜기만 로켓으로 메운다”는 1장의 결론이 기체 크기에서도 그대로 닫힌다.</p>
 
         <figure class="table-figure">
           <table class="data-table">
@@ -240,10 +240,10 @@
               <tr><th>RC 터보제트</th><td>M 0~2 · 지상~10 km</td><td>하부 덕트 정면 흡입(벨마우스). 압축은 터보가 혼자</td><td><strong>1단계</strong> 원통+델타+하부 덕트</td></tr>
               <tr><th>램제트</th><td>M 2~4 · 15~20 km (상승 통로)</td><td>앞면 램프 + 2D 흡입구 + 격리부. 아음속 연소</td><td><strong>2단계</strong> 이중델타+2D 배면 흡입구</td></tr>
               <tr><th>DMRJ (이중모드)</th><td>M 4~7 · 18~30 km</td><td>같은 덕트에서 초음속 연소로 전환 · SERN 팽창</td><td><strong>2단계 연장 → 3단계</strong></td></tr>
-              <tr><th>CH₄/GOX 펄스 로켓</th><td>천음속 골짜기 · M 6.5~10 · 30~60 km</td><td>400 N 보강(천음속·점화) · 고고도 가속(★ 챌린지 2장)</td><td>1·2·3단계 <strong>공통 보조</strong></td></tr>
+              <tr><th>CH₄/GOX 펄스 로켓</th><td>천음속 골짜기 · M 6.5~10 · 30~60 km</td><td>400 N 보강(천음속·점화) · 고고도 가속(★ 축소형 챌린지 2장)</td><td>1·2·3단계 <strong>공통 보조</strong></td></tr>
             </tbody>
           </table>
-          <figcaption>표 2-2. 고도 띠는 ★ 챌린지 2장의 상승 통로(공기흡입 15~30 km, q 25~75 kPa → 풀업 10~25° → 로켓 30~60 km)를 따른 <strong>초안</strong>이다. 1단계 지상 시험은 지상연소 시험 셀(★ 챌린지 1장)과 병행한다.</figcaption>
+          <figcaption>표 2-2. 고도 띠는 ★ 축소형 챌린지 2장의 상승 통로(공기흡입 15~30 km, q 25~75 kPa → 풀업 10~25° → 로켓 30~60 km)를 따른 <strong>초안</strong>이다. 1단계 지상 시험은 지상연소 시험 셀(★ 축소형 챌린지 1장)과 병행한다.</figcaption>
         </figure>
 
         <figure class="photo">
@@ -252,7 +252,7 @@
         </figure>
 
         <h2 id="sec3">3. 3단계 비행체 형상 전략 — 한 번에 다 하지 않는다</h2>
-        <p>“처음부터 60 km·마하 10을 노리는 웨이브라이더를 만들면 되지 않나?” — ★ 챌린지 1장이 지상 시험에서 <strong>3단계 로드맵</strong>을 잡았듯, 기체도 3단계로 나눈다. 이유는 셋이다. 첫째, <strong>재활용</strong>이 목표라서 고치기 쉬운 형상부터 시작해야 한다. 둘째, <strong>제작 난이도</strong>가 단계마다 격이 다르다(원통 판금 → 평판 CNC → 3D 곡면). 셋째, <strong>CG 여유·열보호</strong>가 서로 반대로 움직여서다 — 1단계는 무게중심 여유를, 3단계는 열을 우선한다.</p>
+        <p>“처음부터 60 km·마하 10을 노리는 웨이브라이더를 만들면 되지 않나?” — ★ 축소형 챌린지 1장이 지상 시험에서 <strong>3단계 로드맵</strong>을 잡았듯, 기체도 3단계로 나눈다. 이유는 셋이다. 첫째, <strong>재활용</strong>이 목표라서 고치기 쉬운 형상부터 시작해야 한다. 둘째, <strong>제작 난이도</strong>가 단계마다 격이 다르다(원통 판금 → 평판 CNC → 3D 곡면). 셋째, <strong>CG 여유·열보호</strong>가 서로 반대로 움직여서다 — 1단계는 무게중심 여유를, 3단계는 열을 우선한다.</p>
 
         <figure class="diagram sheet">
           <img src="assets/img/p21-ch03-fig2-three-stages.png" width="1600" height="1205" loading="lazy" decoding="async" alt="3단계 비행체 형상 비교 도해. 세 패널 모두 기수 왼쪽의 평면도. 1단계는 원통 동체에 델타 주익과 하부 점선 덕트, 2단계는 크랭크드 애로우 이중델타와 등 위의 2D 사각 흡입구, 3단계는 웨이브라이더 리프팅 바디와 뒤쪽 SERN 해치, 둔두 캡. 각 패널 오른쪽에 적합 마하·흡입구·제작·CG·한계의 다섯 줄 설명.">
@@ -279,7 +279,7 @@
         </figure>
 
         <h3 id="sec3-1">3-1. 1단계 — 원통형 동체 + 델타 주익 + 하부 외장/반매립 덕트</h3>
-        <p>1단계의 제1 원칙은 <strong>“RC 터보를 뜯고 고치기 쉽게”</strong>다. ★ 챌린지 1장에서 본 대로 상온용 RC 터보는 마하 1.5 이상의 가열 공기를 버티지 못해 고온 구간에서는 아예 떼어 낸다. 지상·저속 시험에서 그 터보를 몇 번이고 붙였다 떼려면, 덕트가 동체 <strong>아래</strong>에 외장(바깥에 붙임)이나 반매립(반쯤 파묻음)으로 있어야 손이 들어간다. 원통형 동체는 판금 롤링 한 번으로 만들고, 델타 주익은 평평한 판 두 장으로 끝난다.</p>
+        <p>1단계의 제1 원칙은 <strong>“RC 터보를 뜯고 고치기 쉽게”</strong>다. ★ 축소형 챌린지 1장에서 본 대로 상온용 RC 터보는 마하 1.5 이상의 가열 공기를 버티지 못해 고온 구간에서는 아예 떼어 낸다. 지상·저속 시험에서 그 터보를 몇 번이고 붙였다 떼려면, 덕트가 동체 <strong>아래</strong>에 외장(바깥에 붙임)이나 반매립(반쯤 파묻음)으로 있어야 손이 들어간다. 원통형 동체는 판금 롤링 한 번으로 만들고, 델타 주익은 평평한 판 두 장으로 끝난다.</p>
         <p>무게중심 여유도 이 단계가 가장 좋다. 날개 하중 116.7 kg/m²은 가벼운 편이 아니지만(실속 39.5 m/s), 1단계는 펄스 로켓의 큰 추진제 탱크가 아직 없어 연료 탱크를 동체 중앙(x ≈ 1.20 m)에 몰아 넣을 수 있다 — 4절에서 보듯 CG 이동이 <strong>14.3 mm(0.60 % L)</strong>로 묶인다.</p>
 
         <section class="formula-card" id="eq-3-1">
@@ -305,7 +305,7 @@
 
         <section class="formula-card" id="eq-3-2">
           <div class="formula-card__head"><span class="formula-card__no">식 3-2</span><h3 class="formula-card__title">천음속 항력 — 638 N, 터보 250 N만으로는 388 N 부족</h3></div>
-          <p class="formula-card__where">항력 D = C<sub>d</sub> q S · 천음속 기준 동압 q = 25 kPa · C<sub>d</sub> 0.085 (★ 챌린지 1장과 같은 값)</p>
+          <p class="formula-card__where">항력 D = C<sub>d</sub> q S · 천음속 기준 동압 q = 25 kPa · C<sub>d</sub> 0.085 (★ 축소형 챌린지 1장과 같은 값)</p>
           <p class="formula-card__why">천음속 골짜기에서 기체를 밀어 올리는 데 드는 항력을 계산하면, 로켓 보강의 필요량이 숫자로 나온다.</p>
           <div class="eq-box">
             <div class="eq-line"><span class="eq-label">항력</span><span class="eq-body"><i>D</i> = C<sub>d</sub> · <i>q</i> · <i>S</i></span></div>
@@ -316,7 +316,7 @@
           </div>
           <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
             <tr><td class="sym-cell"><i>D</i></td><td><span class="sym-term">항력</span> <span class="sym-origin">(drag)</span><br><span class="sym-desc">추력이 넘어야 하는 힘. 638 N</span></td><td class="sym-unit-cell">N</td></tr>
-            <tr><td class="sym-cell">C<sub>d</sub></td><td><span class="sym-term">항력 계수</span> <span class="sym-origin">(drag coefficient)</span><br><span class="sym-desc">천음속 0.085 — ★ 챌린지 1장의 단순 항력 추정과 같은 값</span></td><td class="sym-unit-cell">무차원</td></tr>
+            <tr><td class="sym-cell">C<sub>d</sub></td><td><span class="sym-term">항력 계수</span> <span class="sym-origin">(drag coefficient)</span><br><span class="sym-desc">천음속 0.085 — ★ 축소형 챌린지 1장의 단순 항력 추정과 같은 값</span></td><td class="sym-unit-cell">무차원</td></tr>
             <tr><td class="sym-cell"><i>q</i></td><td><span class="sym-term">동압</span> <span class="sym-origin">(dynamic pressure)</span><br><span class="sym-desc">½ρV² = 0.7 p M². 천음속 기준 25 kPa</span></td><td class="sym-unit-cell">Pa (kPa)</td></tr>
             <tr><td class="sym-cell"><i>p</i>, <i>M</i></td><td><span class="sym-term">정압 · 마하 수</span> <span class="sym-origin">(static pressure, Mach number)</span><br><span class="sym-desc">M 0.9에서 q 25 kPa를 주는 정압 44 kPa → 약 6.5 km 고도</span></td><td class="sym-unit-cell">kPa, 무차원</td></tr>
           </tbody></table></div>
@@ -335,13 +335,13 @@
 
         <figure class="photo">
           <img src="assets/img/p21-ch03-photo5-x43a-windtunnel.jpg" width="1300" height="1039" loading="lazy" decoding="async" alt="어두운 시험 구간 안에서 주황색으로 달아오른 X-43A 모델이 바람을 맞고 있는 모습. 뒤쪽으로 배기와 충격파가 보인다.">
-          <figcaption>그림 3-7. <strong>X-43A 모델, 마하 7 풍동 시험</strong>(NASA 랭글리 8-Foot High Temperature Tunnel). 실제 통합 형상에 가열 유동을 물려 충격파·열을 지상에서 먼저 본다 — 2단계 2D 흡입구도 ★ 챌린지 1장의 직접연결식·준자유류 시험으로 이 순서를 밟는다.<span class="credit">사진: Jeff Caplan / NASA Langley, <a href="https://commons.wikimedia.org/wiki/File:X-43A_model_at_Mach_7_in_wind_tunnel.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
+          <figcaption>그림 3-7. <strong>X-43A 모델, 마하 7 풍동 시험</strong>(NASA 랭글리 8-Foot High Temperature Tunnel). 실제 통합 형상에 가열 유동을 물려 충격파·열을 지상에서 먼저 본다 — 2단계 2D 흡입구도 ★ 축소형 챌린지 1장의 직접연결식·준자유류 시험으로 이 순서를 밟는다.<span class="credit">사진: Jeff Caplan / NASA Langley, <a href="https://commons.wikimedia.org/wiki/File:X-43A_model_at_Mach_7_in_wind_tunnel.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span></figcaption>
         </figure>
 
         <h3 id="sec3-3">3-3. 3단계 — 웨이브라이더 리프팅 바디 + SERN + 둔두 교체형 내열 캡</h3>
         <p>3단계는 <strong>웨이브라이더(Waverider)</strong> 리프팅 바디다. 앞전(leading edge)을 따라 <strong>충격파가 붙어 타도록</strong>(shock attachment) 윗면을 3차원 곡면으로 깎아, 압축된 공기가 윗면 아래에 갇혀 양력을 만든다. 통상 마하 5~7에서 양항비 L/D 3~5를 기대하는 형상이다(초안 값). 동체 뒷면에는 <strong>SERN</strong>을 그대로 두고, 코끝은 뾰족한 점이 아니라 <strong>반경 5~15 mm의 둔두(blunt nose)</strong>로 만든다.</p>
         <p>“왜 뾰족하지 않고 둔두인가?” — 뾰족한 코끝은 충격파를 약하게 만드는 대신 <strong>표면적이 작아 열이 갈 곳이 없다</strong>. 대류 열유속은 코끝 반경의 제곱근에 반비례한다(식 5-2). 반경을 키우면 열유속이 <strong>√R에 비례해 줄고</strong>, 대신 충격파 항력이 조금 는다. 그래서 코끝은 <strong>소모품</strong>으로 본다 — R 5~15 mm의 세라믹·탄소복합 캡을 몇 번 비행마다 갈아 끼우는 구조다.</p>
-        <p>열유속을 보면 놀라운 사실이 하나 나온다. 마하 10 · 60 km(R 10 mm)의 정체점 열유속은 <strong>1.01 MW/m²</strong>인데, 마하 6 · 30 km에서는 <strong>1.47 MW/m²</strong>로 더 높다. 공기 밀도가 60 km보다 60배 가까이 크기 때문이다(ρV³). <strong>가장 뜨거운 곳은 최고 속도가 아니라 상승 통로의 25~30 km</strong>다 — ★ 챌린지 2장의 “고도가 오르면 ρV³가 줄어든다”는 말을 뒤집어 본 숫자다(그림 3-11).</p>
+        <p>열유속을 보면 놀라운 사실이 하나 나온다. 마하 10 · 60 km(R 10 mm)의 정체점 열유속은 <strong>1.01 MW/m²</strong>인데, 마하 6 · 30 km에서는 <strong>1.47 MW/m²</strong>로 더 높다. 공기 밀도가 60 km보다 60배 가까이 크기 때문이다(ρV³). <strong>가장 뜨거운 곳은 최고 속도가 아니라 상승 통로의 25~30 km</strong>다 — ★ 축소형 챌린지 2장의 “고도가 오르면 ρV³가 줄어든다”는 말을 뒤집어 본 숫자다(그림 3-11).</p>
 
         <figure class="photo">
           <img src="assets/img/p21-ch03-photo6-htv2.jpg" width="800" height="882" loading="lazy" decoding="async" alt="위성에서 본 푸른 지구를 배경으로, 페어링을 벗긴 상단 로켓 위에 검은색 리프팅 바디 형상의 HTV-2가 실린 모습.">
@@ -349,7 +349,7 @@
         </figure>
         <h2 id="sec4">4. 체크리스트 ① — 무게중심(CG) vs 공력중심(CP) 이동 관리</h2>
         <p>비행체가 안정하려면 <strong>공력중심(CP, Center of Pressure)</strong>이 <strong>무게중심(CG, Center of Gravity)</strong>보다 뒤에 있어야 한다. 그 거리를 기준 길이로 나눈 것이 <strong>정적 안정 여유(Static Margin, SM)</strong>다(식 4-3). 문제는 두 점이 <strong>둘 다 움직인다</strong>는 것이다 — CG는 연료·추진제가 빠지며 움직이고, CP는 마하가 오르며 뒤로 간다.</p>
-        <p>먼저 CG다. ★ 챌린지 1장 표 2-2의 소모 순서를 그대로 따라 5개 상태를 만들었다 — 이륙(35.0 kg), 천음속 돌파(펄스 1.53 kg 소진, 33.47 kg), 램/DMRJ 진입(펄스 3.40 kg 전부 소진, 31.60 kg), DMRJ 종료(등유 5.6 kg 소진, 26.00 kg), 건조(25.00 kg).</p>
+        <p>먼저 CG다. ★ 축소형 챌린지 1장 표 2-2의 소모 순서를 그대로 따라 5개 상태를 만들었다 — 이륙(35.0 kg), 천음속 돌파(펄스 1.53 kg 소진, 33.47 kg), 램/DMRJ 진입(펄스 3.40 kg 전부 소진, 31.60 kg), DMRJ 종료(등유 5.6 kg 소진, 26.00 kg), 건조(25.00 kg).</p>
 
         <section class="formula-card" id="eq-4-1">
           <div class="formula-card__head"><span class="formula-card__no">식 4-1</span><h3 class="formula-card__title">무게중심 — 질량의 지렛대 합</h3></div>
@@ -716,24 +716,24 @@
         <h2 id="sec10">10. 정리 — 그리고 4장</h2>
         <p>이 장의 답을 한 줄로 줄이면 이렇다. <strong>“공기흡입 복합엔진 챌린지 기체는 동체 앞면(전압축 램프)과 뒷면(SERN)을 엔진으로 쓰도록 설계한다. 1단계는 원통+델타+하부 덕트, 2단계는 이중델타+2D 배면 흡입구(shock-on-lip M 4.0), 3단계는 웨이브라이더+SERN+둔두 교체 캡으로 올라간다.”</strong></p>
         <p>숫자로 다시 묶으면 — 전압축 램프 θ 8°에서 β <strong>20.47°</strong>·p₂/p∞ <strong>2.12</strong>·M 4.0→<strong>3.43</strong>·전압 회복 <strong>95.8 %</strong>, SERN 면적비 <strong>7.2</strong>·이상 <strong>C<sub>F</sub> 1.24→1.55(+24.7 %)</strong>, 기준 기체 35 kg·2.4 m·0.30 m²의 실속 <strong>39.5 m/s</strong>·천음속 항력 <strong>638 N</strong>(터보 250 N + 펄스 400 N = 650 N), CG 이동 <strong>14.3 mm(0.60 % L)</strong>·SM <strong>6.01→5.42 % L</strong>(초음속 13.5 %), 포착 면적 <strong>34.8 cm²</strong>·립 높이 <strong>43.5 mm</strong>·램프 <strong>189 mm</strong>, 탈설계 M 3.0 <strong>+19.8 mm</strong>·M 5.0 <strong>−10.6 mm</strong>, 립·코끝 열유속 최대 <strong>3.29 MW/m²</strong>(M 6·30 km·R 2 mm)·복사 평형 <strong>2,351~2,875 K</strong>, 회수 질량 <strong>0.8~4.0 kg</strong>(2.3~11.4 %)·낙하산 <strong>5.84 m²·2.73 m</strong>·에어백 <strong>10.9 g</strong>이다.</p>
-        <p>이 장으로 ★ 챌린지 3장(초안)이 끝난다. 1장(지상연소 시험 셀) → 2장(연료) → 3장(형상)으로 <strong>“시험 → 연료 → 기체”</strong> 세 기둥이 섰다. 남은 4~5장은 이 세 숫자를 하나의 비행 시험 절차·통합 설계서로 묶는다. 다음 순번은 17편 2부(ACM·터보익스팬더·로켓 터보펌프·터보차저)다. 8절의 열린 결정(특히 ① 1단계 덕트 단면과 ③ 흡입구 폭·램프각)부터 정하면 4장 설계가 바로 내려간다. 이어지는 <a href="p21-ch04.html">4장(초안). 스컹크 웍스식 단기 비행 바탕 자료 팩 — 5장 문서로 143일처럼 띄우는 법</a>에서는 그 숫자들을 다섯 장의 바탕 자료(요구조건서·기준선·ICD·통과 기준표·위험·결정 로그)로 묶는다. 이 기체 전체의 항력·추력 매칭과 25 kg 구조·내열 소재 배분은 <a href="p21-ch08.html">★ 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재</a>에서 이어진다.</p>
+        <p>이 장으로 ★ 축소형 챌린지 3장(초안)이 끝난다. 1장(지상연소 시험 셀) → 2장(연료) → 3장(형상)으로 <strong>“시험 → 연료 → 기체”</strong> 세 기둥이 섰다. 남은 4~5장은 이 세 숫자를 하나의 비행 시험 절차·통합 설계서로 묶는다. 다음 순번은 17편 2부(ACM·터보익스팬더·로켓 터보펌프·터보차저)다. 8절의 열린 결정(특히 ① 1단계 덕트 단면과 ③ 흡입구 폭·램프각)부터 정하면 4장 설계가 바로 내려간다. 이어지는 <a href="p21-ch04.html">4장(초안). 스컹크 웍스식 단기 비행 바탕 자료 팩 — 5장 문서로 143일처럼 띄우는 법</a>에서는 그 숫자들을 다섯 장의 바탕 자료(요구조건서·기준선·ICD·통과 기준표·위험·결정 로그)로 묶는다. 이 기체 전체의 항력·추력 매칭과 25 kg 구조·내열 소재 배분은 <a href="p21-ch08.html">★ 축소형 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재</a>에서 이어진다.</p>
 
         <div class="callout">
           <strong>집에서 해 보기</strong>
           ① <code>vehicle_aero_integration.py</code>에서 <code>THETA_DEG</code>를 6°·10°로 바꿔 β와 L<sub>r</sub>이 어떻게 변하는지 확인하기(식 1-1·5-1). ② <code>X_KERO</code>를 1.05로 옮겨 표 4-2의 ‘앞쪽 배치’를 재현하고, SM이 6.01→7.60 %로 출발하는 대신 이동량이 52.3 mm로 커지는지 보기. ③ <code>LIP_R_MM</code>에 1.0 mm를 넣어 q가 2.35 MW/m²의 √5배로 치솟는지 계산해, “립을 뾰족하게 하면 안 되는 이유”를 몸으로 느끼기. ④ 예제 1을 손계산으로 다시 풀어 β 20.47°와 L<sub>r</sub> 189 mm를 얻기. ⑤ <code>MDOT_AIR</code>를 0.4 kg/s로 바꿔 A<sub>c</sub>와 h<sub>lip</sub>가 비례해 줄어드는지(34.8→27.9 cm², 43.5→34.8 mm) 확인하기.
         </div>
 
-        <p class="sources"><strong>이 장의 주요 자료</strong> — J. D. Anderson Jr., <em>Modern Compressible Flow</em>, 3rd ed. (θ-β-M·경사 충격파) · K. Sutton & R. A. Graves Jr., “A General Stagnation-Point Convective-Heating Equation for Arbitrary Gas Mixtures,” NASA TR R-376 (1971) · NASA NTRS — X-43A Hyper-X · X-51A SED-WR · HIFiRE 형상 통합 문헌 · DARPA — Falcon HTV-2 · <a href="https://commons.wikimedia.org/wiki/File:X-43A.jpg" rel="noopener">Wikimedia Commons — X-43A (NASA/Jim Ross)</a> · <a href="https://commons.wikimedia.org/wiki/File:X-43A_(Hyper_-_X)_Mach_7_computational_fluid_dynamic_(CFD).jpg" rel="noopener">Wikimedia Commons — X-43A Mach 7 CFD (NASA)</a> · <a href="https://commons.wikimedia.org/wiki/File:X-51A_Waverider.jpg" rel="noopener">Wikimedia Commons — X-51A Waverider (USAF)</a> · <a href="https://commons.wikimedia.org/wiki/File:SR-71A_in_flight_near_Beale_AFB_1981.JPEG" rel="noopener">Wikimedia Commons — SR-71A</a> · <a href="https://commons.wikimedia.org/wiki/File:X-43A_model_at_Mach_7_in_wind_tunnel.jpg" rel="noopener">Wikimedia Commons — X-43A wind tunnel</a> · <a href="https://commons.wikimedia.org/wiki/File:HTV-2_image_2.jpg" rel="noopener">Wikimedia Commons — HTV-2 (DARPA)</a> · <a href="https://www.grc.nasa.gov/www/atmos/" rel="noopener">NASA — Earth Atmosphere Model (USSA)</a> · <a href="p21-ch01.html">★ 챌린지 1장. 지상연소 시험 — 직접연결식으로 터보·램·로켓·DMRJ 천이를 검증한다</a> · <a href="p21-ch02.html">★ 챌린지 2장. 등유 vs LCH₄ — 재생냉각·코킹·RC 터보 호환 연료 전략</a> · <a href="p17-ch07.html">11편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST</a> · <a href="p23-ch03.html">14편 3장. 극초음속 3D 흡입구 — 부즈만(Busemann)·REST·웨이브라이더</a> · <a href="p23-ch04.html">14편 4장. 블리드 · 바이패스 · 언스타트(Unstart)와 시동 제어</a> · <a href="p23-ch05.html">14편 5장. NASA 복합엔진 모드 천이 흡입구 — TBCC · RBCC · 가변 스플리터</a> · <a href="sup2-ch10.html">4편 10장. DMRJ 연소기 1D 해석</a> · <a href="sup2-ch11.html">4편 11장. X-51A 추정 1D 연소기 해석</a> · <a href="p21-ch04.html">★ 챌린지 4장(초안). 스컹크 웍스식 단기 비행 바탕 자료 팩</a> · <a href="p21-ch05.html">★ 챌린지 5장(초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐</a>.</p>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — J. D. Anderson Jr., <em>Modern Compressible Flow</em>, 3rd ed. (θ-β-M·경사 충격파) · K. Sutton & R. A. Graves Jr., “A General Stagnation-Point Convective-Heating Equation for Arbitrary Gas Mixtures,” NASA TR R-376 (1971) · NASA NTRS — X-43A Hyper-X · X-51A SED-WR · HIFiRE 형상 통합 문헌 · DARPA — Falcon HTV-2 · <a href="https://commons.wikimedia.org/wiki/File:X-43A.jpg" rel="noopener">Wikimedia Commons — X-43A (NASA/Jim Ross)</a> · <a href="https://commons.wikimedia.org/wiki/File:X-43A_(Hyper_-_X)_Mach_7_computational_fluid_dynamic_(CFD).jpg" rel="noopener">Wikimedia Commons — X-43A Mach 7 CFD (NASA)</a> · <a href="https://commons.wikimedia.org/wiki/File:X-51A_Waverider.jpg" rel="noopener">Wikimedia Commons — X-51A Waverider (USAF)</a> · <a href="https://commons.wikimedia.org/wiki/File:SR-71A_in_flight_near_Beale_AFB_1981.JPEG" rel="noopener">Wikimedia Commons — SR-71A</a> · <a href="https://commons.wikimedia.org/wiki/File:X-43A_model_at_Mach_7_in_wind_tunnel.jpg" rel="noopener">Wikimedia Commons — X-43A wind tunnel</a> · <a href="https://commons.wikimedia.org/wiki/File:HTV-2_image_2.jpg" rel="noopener">Wikimedia Commons — HTV-2 (DARPA)</a> · <a href="https://www.grc.nasa.gov/www/atmos/" rel="noopener">NASA — Earth Atmosphere Model (USSA)</a> · <a href="p21-ch01.html">★ 축소형 챌린지 1장. 지상연소 시험 — 직접연결식으로 터보·램·로켓·DMRJ 천이를 검증한다</a> · <a href="p21-ch02.html">★ 축소형 챌린지 2장. 등유 vs LCH₄ — 재생냉각·코킹·RC 터보 호환 연료 전략</a> · <a href="p17-ch07.html">11편 7장. 초음속·극초음속 흡입구 — 2D 다단 램프·스파이크·DSI·Busemann·REST</a> · <a href="p23-ch03.html">14편 3장. 극초음속 3D 흡입구 — 부즈만(Busemann)·REST·웨이브라이더</a> · <a href="p23-ch04.html">14편 4장. 블리드 · 바이패스 · 언스타트(Unstart)와 시동 제어</a> · <a href="p23-ch05.html">14편 5장. NASA 복합엔진 모드 천이 흡입구 — TBCC · RBCC · 가변 스플리터</a> · <a href="sup2-ch10.html">4편 10장. DMRJ 연소기 1D 해석</a> · <a href="sup2-ch11.html">4편 11장. X-51A 추정 1D 연소기 해석</a> · <a href="p21-ch04.html">★ 축소형 챌린지 4장(초안). 스컹크 웍스식 단기 비행 바탕 자료 팩</a> · <a href="p21-ch05.html">★ 축소형 챌린지 5장(초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐</a>.</p>
       </div>
 
       <nav class="pager" aria-label="글 이동">
         <a class="prev" href="p21-ch02.html">
           <span class="k">이전 글</span>
-          <span class="t">★ 챌린지 2장(초안). 등유 vs LCH₄ — 재생냉각·코킹·RC 터보 호환 연료 전략</span>
+          <span class="t">★ 축소형 챌린지 2장(초안). 등유 vs LCH₄ — 재생냉각·코킹·RC 터보 호환 연료 전략</span>
         </a>
         <a class="next" href="p21-ch04.html">
           <span class="k">다음 글</span>
-          <span class="t">★ 챌린지 4장(초안). 스컹크 웍스식 단기 비행 바탕 자료 팩 — 5장 문서로 143일처럼 띄우는 법</span>
+          <span class="t">★ 축소형 챌린지 4장(초안). 스컹크 웍스식 단기 비행 바탕 자료 팩 — 5장 문서로 143일처럼 띄우는 법</span>
         </a>
       </nav>
     </article>
@@ -743,10 +743,10 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
     <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
-    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-star">★ 특별 심화</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">★ 챌린지 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 
-<script src="assets/app.js?v=20261225o"></script>
+<script src="assets/app.js?v=20261226a"></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>★ 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재 — 바람과 불의 공학</title>
-<meta name="description" content="★ 챌린지 8장(초안) — 35.0 kg · L 2.40 m · S_ref 0.30 m² · S_wet 1.95 m² 4성분 항력 1차 모델. M 1.1(6.5 km, q 37.3 kPa) 항력 726 N vs 공기흡입 218 N(−508 N), +400 N 로켓도 −108 N → 고도 8~10 km 상향(592/446 N, +26/+172 N) 또는 550~600 N 펄스. M 3.0(21 km) +26 N 첫 양수 전환, M 4.0~4.5 −17/−45 N → +2 km면 +57/+24 N. aero_db_v0.1.csv(M 14점 × α 8점 = 112행, C_L·C_D_on·C_D_off·C_m·L/D · v0.1→v0.5→v1.0). 건조 25.0 kg = 구조·TPS 13.2 + 추진 5.6 + 전장·회수 3.7 + 여유 2.5 (CFRP·Al 허니콤·Ti-6Al-4V·Inconel 625·C-SiC·W·TPS · 6.8 kg/m²). 립 3.29 MW/m²(R 2 mm) → 2,875 K · Ti 허용 9.9 kW/m² · 열확산 실리카 20 mm 960 s. 손계산 2문항, 스크립트·CSV.">
+<title>★ 축소형 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재 — 바람과 불의 공학</title>
+<meta name="description" content="★ 축소형 챌린지 8장(초안) — 35.0 kg · L 2.40 m · S_ref 0.30 m² · S_wet 1.95 m² 4성분 항력 1차 모델. M 1.1(6.5 km, q 37.3 kPa) 항력 726 N vs 공기흡입 218 N(−508 N), +400 N 로켓도 −108 N → 고도 8~10 km 상향(592/446 N, +26/+172 N) 또는 550~600 N 펄스. M 3.0(21 km) +26 N 첫 양수 전환, M 4.0~4.5 −17/−45 N → +2 km면 +57/+24 N. aero_db_v0.1.csv(M 14점 × α 8점 = 112행, C_L·C_D_on·C_D_off·C_m·L/D · v0.1→v0.5→v1.0). 건조 25.0 kg = 구조·TPS 13.2 + 추진 5.6 + 전장·회수 3.7 + 여유 2.5 (CFRP·Al 허니콤·Ti-6Al-4V·Inconel 625·C-SiC·W·TPS · 6.8 kg/m²). 립 3.29 MW/m²(R 2 mm) → 2,875 K · Ti 허용 9.9 kW/m² · 열확산 실리카 20 mm 960 s. 손계산 2문항, 스크립트·CSV.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
@@ -14,22 +14,22 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="바람과 불의 공학">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="★ 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재">
+<meta property="og:title" content="★ 축소형 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재">
 <meta property="og:description" content="천음속 골짜기 M 1.1(6.5 km) 항력 726 N vs 공기흡입 218 N(−508 N), +400 N도 −108 N. 고도 8~10 km 상향(592/446 N) 또는 550~600 N 펄스, M 3.0(21 km) +26 N 첫 양수, M 4.0~4.5 +2 km면 +57/+24 N. 공력 DB aero_db_v0.1.csv(M 14 × α 8 = 112행: C_L·C_D_on·C_D_off·C_m·L/D) · v0.1→v0.5→v1.0. 건조 25.0 kg = 구조·TPS 13.2 + 추진 5.6 + 전장·회수 3.7 + 여유 2.5, 립 3.29 MW/m² → 2,875 K, Ti 허용 9.9 kW/m². 초안.">
 <meta property="og:url" content="https://sangwookjin.github.io/p21-ch08.html">
 <meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch08-fig1-drag-thrust.png">
 <meta property="article:published_time" content="2026-12-25">
-<meta property="article:section" content="★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험">
+<meta property="article:section" content="★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261225o">
+<link rel="stylesheet" href="assets/style.css?v=20261226a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "★ 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재",
+  "headline": "★ 축소형 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재",
   "description": "천음속 골짜기 M 1.1(6.5 km) 항력 726 N vs 공기흡입 218 N(−508 N), +400 N도 −108 N. 고도 8~10 km 상향(592/446 N) 또는 550~600 N 펄스, M 3.0(21 km) +26 N 첫 양수, M 4.0~4.5 +2 km면 +57/+24 N. 공력 DB aero_db_v0.1.csv(M 14 × α 8 = 112행: C_L·C_D_on·C_D_off·C_m·L/D) · v0.1→v0.5→v1.0. 건조 25.0 kg = 구조·TPS 13.2 + 추진 5.6 + 전장·회수 3.7 + 여유 2.5, 립 3.29 MW/m² → 2,875 K, Ti 허용 9.9 kW/m². 초안.",
   "inLanguage": "ko",
   "datePublished": "2026-12-25",
@@ -37,7 +37,7 @@
   "url": "https://sangwookjin.github.io/p21-ch08.html",
   "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch08.html",
   "image": "https://sangwookjin.github.io/assets/img/p21-ch08-fig1-drag-thrust.png",
-  "articleSection": "★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험",
+  "articleSection": "★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급",
   "author": {
     "@type": "Person",
     "name": "진상욱",
@@ -63,7 +63,7 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="./">홈</a>
       <a href="prologue.html">프롤로그</a>
-      <a href="index.html#p21-outline">★ 챌린지 목차</a>
+      <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a>
       <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
       <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
@@ -78,10 +78,10 @@
     <article>
       <header class="article-head">
         <nav class="breadcrumb" aria-label="계층 위치">
-          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-star">★ 특별 심화 · 다중복합 사이클 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">★ 챌린지 · 다중복합 사이클 챌린지 (초안)</a>
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-subscale">★ 축소형 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">★ 축소형 챌린지 · RC 터보 250 N급 · 지상/저속 시현기 35 kg급</a>
         </nav>
-        <p class="eyebrow">★ 챌린지 · 다중복합 사이클 챌린지 — 재활용 추진기관과 지상연소 시험 · 8장 (초안)</p>
-        <span class="chip">★ 챌린지 · 8장 · 초안</span>
+        <p class="eyebrow">★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급 · 8장 (초안)</p>
+        <span class="chip">★ 축소형 챌린지 · 8장 · 초안</span>
         <h1>천음속 골짜기 726 N — 항력·추력 매칭 · <span style="white-space:nowrap">aero_db_v0.1</span> · 25 kg 구조·내열 소재</h1>
         <div class="article-meta">
           <span>2026. 12. 25.</span>
@@ -564,24 +564,24 @@
           ⑧ <strong>질량 실측</strong> — G2 중량 실측으로 표 6-1의 12행을 확정하고 성장 여유 2.5 kg을 닫는다.
         </div>
 
-        <p>5장이 “RC 터보 하나로 마하 0 → 4.5까지”의 추진 설계도였다면, 8장은 <strong>그 추진이 실제로 이기는 상대(항력)</strong>와 <strong>그것을 싣는 몸(25 kg)</strong>을 정한 장이다. 다음 <strong>9장</strong>은 이 장의 <code>aero_db_v0.1.csv</code>를 읽어 3-DOF 궤적을 직접 적분한다 — 표 4-1의 정적 매칭이 시간축 위에서 어떤 궤적으로 굴러가는지. 이 장의 <code>aero_db_v0.1.csv</code>를 시간축 위로 굴린 결과는 <a href="p21-ch09.html">★ 챌린지 9장(초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1</a>에서 이어진다 — A·B 정체(M 1.026 · 1.103), C의 19 km 풀업(M 5.124 · 32.5 km), 고도 19 km 문턱. 이 장의 수치를 챌린지 2로 다시 연 결과는 <a href="p21-ch10.html">★ 챌린지 10장(초안). [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 60 km · M 10을 닫는 설계점 사이징</a>에서 이어진다 — 실제 ρ·V·A_cap · 단일기체 TRBCC · 최소 476.3 kg · M 10.0 · 60 km.</p>
+        <p>5장이 “RC 터보 하나로 마하 0 → 4.5까지”의 추진 설계도였다면, 8장은 <strong>그 추진이 실제로 이기는 상대(항력)</strong>와 <strong>그것을 싣는 몸(25 kg)</strong>을 정한 장이다. 다음 <strong>9장</strong>은 이 장의 <code>aero_db_v0.1.csv</code>를 읽어 3-DOF 궤적을 직접 적분한다 — 표 4-1의 정적 매칭이 시간축 위에서 어떤 궤적으로 굴러가는지. 이 장의 <code>aero_db_v0.1.csv</code>를 시간축 위로 굴린 결과는 <a href="p21-ch09.html">★ 축소형 챌린지 9장(초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1</a>에서 이어진다 — A·B 정체(M 1.026 · 1.103), C의 19 km 풀업(M 5.124 · 32.5 km), 고도 19 km 문턱. 이 장의 수치를 챌린지 2로 다시 연 결과는 <a href="p21-ch10.html">★ 실현형 챌린지 1장(구 10장, 초안). [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 60 km · M 10을 닫는 설계점 사이징</a>에서 이어진다 — 실제 ρ·V·A_cap · 단일기체 TRBCC · 최소 476.3 kg · M 10.0 · 60 km.</p>
 
         <div class="callout">
           <strong>집에서 해 보기</strong>
           ① <code>generate_aero_db_v01.py</code>에서 <code>M_GRID</code>에 0.9와 1.15를 더해 천음속 피크가 격자에서 어떻게 잡히는지 보기. ② <code>CORRIDOR</code>의 M 1.1 고도를 6500 → 8000 m로 바꿔 항력이 726 → 592 N으로 내려가는지 확인하기. ③ <code>PLUME_OFF_FACTOR</code>를 1.35 → 1.0으로 바꿔 C_D_off가 C_D_on과 같아지는지 보기. ④ <code>aero_db_v0.1.csv</code>에서 M 1.1 행 8개만 뽑아 α에 대한 C_L을 그리고 기울기가 2.06 rad⁻¹(0.036/°)인지 확인하기. ⑤ 예제 2를 손으로 다시 풀어 3.29 MW/m² → 2,875 K, Ti 허용 9.9 kW/m²를 얻기. ⑥ 그림 8-1(b)에서 최대 L/D 6.31의 자리(M 0.8 · α 8°)와 M 1.1 · α 8°의 3.30을 견주기.
         </div>
 
-        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch03.html">★ 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a> · <a href="p21-ch04.html">★ 챌린지 4장(초안). 스컹크 웍스식 단기 비행 바탕 자료 팩 — 5장 문서로 143일처럼 띄우는 법</a> · <a href="p21-ch05.html">★ 챌린지 5장(초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — RC 터보 하나로 마하 0 → 4.5까지</a> · <a href="p21-ch06.html">★ 챌린지 6장(초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드</a> · <a href="p21-ch07.html">★ 챌린지 7장(초안). RC 터빈 고온화 — 인코넬 vs 티타늄 vs 알루미늄 임펠러와 압축열 함정</a> · <a href="p20-ch02.html">20편 2장. 노즐 윤곽 설계 — 원추 · Rao 포물선 · 특성선법(MOC)</a> · <a href="p20-ch03.html">20편 3장. CFD 해석 실전 — y⁺ · k-ω SST · GCI · 충격파 다이아몬드</a> · <a href="appendix2.html">부록 2. 항공기·추진기관 개발 응용 수식 편</a></p>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch03.html">★ 축소형 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a> · <a href="p21-ch04.html">★ 축소형 챌린지 4장(초안). 스컹크 웍스식 단기 비행 바탕 자료 팩 — 5장 문서로 143일처럼 띄우는 법</a> · <a href="p21-ch05.html">★ 축소형 챌린지 5장(초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — RC 터보 하나로 마하 0 → 4.5까지</a> · <a href="p21-ch06.html">★ 축소형 챌린지 6장(초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드</a> · <a href="p21-ch07.html">★ 축소형 챌린지 7장(초안). RC 터빈 고온화 — 인코넬 vs 티타늄 vs 알루미늄 임펠러와 압축열 함정</a> · <a href="p20-ch02.html">20편 2장. 노즐 윤곽 설계 — 원추 · Rao 포물선 · 특성선법(MOC)</a> · <a href="p20-ch03.html">20편 3장. CFD 해석 실전 — y⁺ · k-ω SST · GCI · 충격파 다이아몬드</a> · <a href="appendix2.html">부록 2. 항공기·추진기관 개발 응용 수식 편</a></p>
       </div>
 
       <nav class="pager" aria-label="글 이동">
         <a class="prev" href="p21-ch07.html">
           <span class="k">이전 글</span>
-          <span class="t">★ 챌린지 7장(초안). RC 터빈 고온화 — 인코넬 vs 티타늄 vs 알루미늄 임펠러와 압축열 함정</span>
+          <span class="t">★ 축소형 챌린지 7장(초안). RC 터빈 고온화 — 인코넬 vs 티타늄 vs 알루미늄 임펠러와 압축열 함정</span>
         </a>
         <a class="next" href="p21-ch09.html">
           <span class="k">다음 글</span>
-          <span class="t">★ 챌린지 9장(초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1</span>
+          <span class="t">★ 축소형 챌린지 9장(초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1</span>
         </a>
       </nav>
     </article>
@@ -591,10 +591,10 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
     <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
-    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-star">★ 특별 심화</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">★ 챌린지 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 
-<script src="assets/app.js?v=20261225o"></script>
+<script src="assets/app.js?v=20261226a"></script>
 </body>
 </html>
