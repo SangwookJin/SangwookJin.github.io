@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>★ 축소형 챌린지 9장(초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1 — 바람과 불의 공학</title>
-<meta name="description" content="★ 축소형 챌린지 9장(초안) — aero_db_v0.1.csv(112행)를 이중선형 보간으로 읽는 RK4 3-DOF(점질량) 수직면 궤적 적분(Δt 0.25 s · 35.0 kg · USSA1976 · 5장 1D 추력). A(6.5 km 통로 + 400 N × 25 s) 최대 M 1.026, B(8~10 km 상향 + 440 N RDE × 25 s) M 1.103에서 정체 — 로켓 ΔV 318~346 m/s를 항력이 365 m/s 먹는다(8장 +26 N은 점의 여유). C(19 km 풀업 + 580 N × 19 s)만 M 5.124 · 32.5 km · 554 s · x 385 km, 최대 둔두 열유속 1.77 MW/m²(T_rad 2,461 K), 활공까지 1,805 s · 612 km. C′(포착 유량 한계) M 0.870. 60 km · M 10 확장: ΔV 1.83 km/s · 추진제 20 kg · 2단 분리 · RCS 40~45 km+. 스크립트·CSV 6종.">
+<title>★ 축소형 챌린지 10장(구 9장, 초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1 — 바람과 불의 공학</title>
+<meta name="description" content="★ 축소형 챌린지 10장(구 9장, 초안) — aero_db_v0.1.csv(112행)를 이중선형 보간으로 읽는 RK4 3-DOF(점질량) 수직면 궤적 적분(Δt 0.25 s · 35.0 kg · USSA1976 · 5장 1D 추력). A(6.5 km 통로 + 400 N × 25 s) 최대 M 1.026, B(8~10 km 상향 + 440 N RDE × 25 s) M 1.103에서 정체 — 로켓 ΔV 318~346 m/s를 항력이 365 m/s 먹는다(8장 +26 N은 점의 여유). C(19 km 풀업 + 580 N × 19 s)만 M 5.124 · 32.5 km · 554 s · x 385 km, 최대 둔두 열유속 1.77 MW/m²(T_rad 2,461 K), 활공까지 1,805 s · 612 km. C′(포착 유량 한계) M 0.870. 60 km · M 10 확장: ΔV 1.83 km/s · 추진제 20 kg · 2단 분리 · RCS 40~45 km+. 스크립트·CSV 6종.">
 <meta name="author" content="진상욱">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="바람과 불의 공학">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="★ 축소형 챌린지 9장(초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1">
+<meta property="og:title" content="★ 축소형 챌린지 10장(구 9장, 초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1">
 <meta property="og:description" content="aero_db_v0.1.csv를 직접 읽는 RK4 3-DOF 궤적 적분. A M 1.026 · B M 1.103 정체(ΔV 장부: 로켓 +305~332 vs 항력 −365), C(19 km 풀업 + 580 N × 19 s)만 M 5.124 · 32.5 km · 555 s · 385 km → 활공 1,805 s · 612 km, 최대 q_w 1.769 MW/m²(2,461 K). 고도 문턱 M 2.0 = 19 km(+34 N). 3단계(60 km · M 10): ΔV 1.83 km/s · 추진제 20 kg · 이륙 55 kg → 2단 · RCS 40~45 km+. 초안.">
 <meta property="og:url" content="https://sangwookjin.github.io/p21-ch09.html">
 <meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch09-fig2-trajectory-compare.png">
@@ -24,12 +24,12 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261226a">
+<link rel="stylesheet" href="assets/style.css?v=20261226c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "★ 축소형 챌린지 9장(초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1",
+  "headline": "★ 축소형 챌린지 10장(구 9장, 초안). 천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · aero_db_v0.1",
   "description": "aero_db_v0.1.csv를 직접 읽는 RK4 3-DOF 궤적 적분. A M 1.026 · B M 1.103 정체(ΔV 장부: 로켓 +305~332 vs 항력 −365), C(19 km 풀업 + 580 N × 19 s)만 M 5.124 · 32.5 km · 555 s · 385 km → 활공 1,805 s · 612 km, 최대 q_w 1.769 MW/m²(2,461 K). 고도 문턱 M 2.0 = 19 km(+34 N). 3단계(60 km · M 10): ΔV 1.83 km/s · 추진제 20 kg · 이륙 55 kg → 2단 · RCS 40~45 km+. 초안.",
   "inLanguage": "ko",
   "datePublished": "2026-12-25",
@@ -80,8 +80,8 @@
         <nav class="breadcrumb" aria-label="계층 위치">
           <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-subscale">★ 축소형 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21-outline">★ 축소형 챌린지 · RC 터보 250 N급 · 지상/저속 시현기 35 kg급</a>
         </nav>
-        <p class="eyebrow">★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급 · 9장 (초안)</p>
-        <span class="chip">★ 축소형 챌린지 · 9장 · 초안</span>
+        <p class="eyebrow">★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급 · 10장(구 9장) (초안)</p>
+        <span class="chip">★ 축소형 챌린지 · 10장(구 9장) · 초안</span>
         <h1>천음속 벽은 정적으로 +26 N, 동적으로는 −365 m/s — 3-DOF 궤적 적분 · <span style="white-space:nowrap">aero_db_v0.1</span></h1>
         <div class="article-meta">
           <span>2026. 12. 25.</span>
@@ -685,13 +685,13 @@
           9장의 “60 km · M 10 확장: 이륙 55 kg → T/W 0.40 불가”를 새 판(챌린지 2)으로 다시 연다. AB 터보젯(필수) + 단일기체 TRBCC + 재활용 · 목표 <strong>h_max ≥ 60 km · M_max ≥ 10.0</strong>. 실제 포착 유량 ρ·V·A_cap로 닫힌 사이징 루프를 돌려 <strong>최소 476.3 kg(기준선 480 kg) · F_class 2.5 kN · A_cap 0.1437 m² · JP-7 87.5 + CH₄/LOX 149.0 kg</strong>, <strong>M 10.0 · 60 km · 692.5 km · 515.5 s</strong>를 얻는다 — <a href="p21-ch10.html">★ 실현형 챌린지 1장(구 10장, 초안) [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 60 km · M 10을 닫는 설계점 사이징</a>.
          이 기준선을 3-DOF로 검증한 결과는 <a href="p21-ch11.html">★ 실현형 챌린지 2장(구 11장, 초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가?</a>에서 이어진다 — 기준선은 정점 58.80 km · M 9.52로 미달, TVC ±8°로 닫는다.</div>
 
-        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch08.html">★ 축소형 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재</a> · <a href="p21-ch05.html">★ 축소형 챌린지 5장(초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — RC 터보 하나로 마하 0 → 4.5까지</a> · <a href="p21-ch06.html">★ 축소형 챌린지 6장(초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드</a> · <a href="p21-ch03.html">★ 축소형 챌린지 3장(초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a> · <a href="p21-ch04.html">★ 축소형 챌린지 4장(초안). 스컹크 웍스식 단기 비행 바탕 자료 팩 — 5장 문서로 143일처럼 띄우는 법</a> · <a href="p21-ch07.html">★ 축소형 챌린지 7장(초안). RC 터빈 고온화 — 인코넬 vs 티타늄 vs 알루미늄 임펠러와 압축열 함정</a> · <a href="p21-ch02.html">★ 축소형 챌린지 2장(초안). 연료 전략 — 등유 · 메탄 · 수소와 냉각</a> · <a href="appendix2.html">부록 2. 항공기·추진기관 개발 응용 수식 편</a></p>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch08.html">★ 축소형 챌린지 9장(구 8장, 초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재</a> · <a href="p21-ch05.html">★ 축소형 챌린지 6장(구 5장, 초안). 미니 J58 · 단품 DMRJ · 보조 로켓(RDE) · 공용 노즐 — RC 터보 하나로 마하 0 → 4.5까지</a> · <a href="p21-ch06.html">★ 축소형 챌린지 7장(구 6장, 초안). 소형 RDE 단독 펄스 로켓 — 설계 · 제작 · 시험 가이드</a> · <a href="p21-ch03.html">★ 축소형 챌린지 4장(구 3장, 초안). 챌린지 비행체 형상 · 공력 통합 설계 — 동체 앞면은 램프, 뒷면은 SERN</a> · <a href="p21-ch04.html">★ 축소형 챌린지 5장(구 4장, 초안). 스컹크 웍스식 단기 비행 바탕 자료 팩 — 5장 문서로 143일처럼 띄우는 법</a> · <a href="p21-ch07.html">★ 축소형 챌린지 8장(구 7장, 초안). RC 터빈 고온화 — 인코넬 vs 티타늄 vs 알루미늄 임펠러와 압축열 함정</a> · <a href="p21-ch02.html">★ 축소형 챌린지 3장(구 2장, 초안). 연료 전략 — 등유 · 메탄 · 수소와 냉각</a> · <a href="appendix2.html">부록 2. 항공기·추진기관 개발 응용 수식 편</a></p>
       </div>
 
       <nav class="pager" aria-label="글 이동">
         <a class="prev" href="p21-ch08.html">
           <span class="k">이전 글</span>
-          <span class="t">★ 축소형 챌린지 8장(초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재</span>
+          <span class="t">★ 축소형 챌린지 9장(구 8장, 초안). 천음속 골짜기 726 N — 항력·추력 매칭 · aero_db_v0.1 · 25 kg 구조·내열 소재</span>
         </a>
         <a class="next" href="p21-ch10.html">
           <span class="k">다음 글</span>
@@ -709,6 +709,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=20261226a"></script>
+<script src="assets/app.js?v=20261226c"></script>
 </body>
 </html>
