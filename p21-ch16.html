@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>★ 실현형 챌린지 4장(신설 · 진단). [챌린지 2-4] 엔진별 작동 범위 — 마하수 vs 비추력(Isp): J58은 M 3.2까지, 챌린지 2는 M 2.5에서 터보를 끈다 — 바람과 불의 공학</title>
+<meta name="description" content="★ 실현형 챌린지 4장(신설 · 진단·개선 기준판) [챌린지 2-4] — 엔진별 작동 범위 마하수 vs 비추력(Isp) 지도. 좌: LH2·JP-7 문헌 곡선 + 로켓 (M 0~12 · 0~4,500 s) · 우: 챌린지 2 JP-7 집중(A 503.8 kg · B′ 496.4 kg 실제 모드 구간: AB 터보젯 M 0.30~2.50 139.8 s → DMRJ 2.50~5.83/6.01 → 로켓 330/338 s → M 10.008/10.014 · 64.13/64.27 km) + J58 실재 기준선(M 0~3.2 · 최고 기록 3.32 · M 2.2 블리드 바이패스 6관 20→25 % · M 3.2 순항 1,900 s · 정지 ~2,084 s · 34,000 lbf). 핵심 진단 문제 ①: M 2.50 정온도 T0 487 K(214 °C) < JP-7 자발화 555 K(282 °C) → DMRJ M 2.5 시동 불가 · M 2.5~3.5 천이 공백. DMRJ 자체 모델 Isp 1,881→1,987→1,539 s · M 6.79 추력 0 · 로켓 전환 −80 %. 모드 천이 타임라인·T0 곡선(그림 16-2) · 연료 체적 비추력 ρ·Isp와 JP-7 vs LH2 탱크 109 vs 441~493 L(그림 16-3) · 수식 카드 3 · 손계산 2문항 · Problem → 개선 후보 매트릭스(표 16-5) · 약어 한 줄 풀이.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-ch16.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="★ 실현형 챌린지 4장(신설 · 진단). [챌린지 2-4] 엔진별 작동 범위 — 마하수 vs 비추력(Isp): J58은 M 3.2까지, 챌린지 2는 M 2.5에서 터보를 끈다">
+<meta property="og:description" content="마하수 vs Isp 지도로 보는 챌린지 2의 핵심 문제 ① — M 2.50 T0 487 K < JP-7 자발화 555 K → DMRJ M 2.5 시동 불가 · M 2.5~3.5 천이 공백. J58 실재 기준선 M 0~3.2 · M 2.2 블리드 바이패스 → M 3.2 순항 1,900 s. DMRJ M 6.79 추력 0 · 로켓 전환 −80 % · A 503.8 kg / B′ 496.4 kg 모드별 설계점 · Problem → 개선 후보 매트릭스.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-ch16.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch16-mach-isp-envelope.png">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:section" content="★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "★ 실현형 챌린지 4장(신설 · 진단). [챌린지 2-4] 엔진별 작동 범위 — 마하수 vs 비추력(Isp): J58은 M 3.2까지, 챌린지 2는 M 2.5에서 터보를 끈다",
+  "description": "마하수 vs Isp 지도로 보는 챌린지 2의 핵심 문제 ① — M 2.50 T0 487 K < JP-7 자발화 555 K → DMRJ M 2.5 시동 불가 · M 2.5~3.5 천이 공백. J58 실재 기준선 M 0~3.2 · M 2.2 블리드 바이패스 → M 3.2 순항 1,900 s. DMRJ M 6.79 추력 0 · 로켓 전환 −80 % · A 503.8 kg / B′ 496.4 kg 모드별 설계점 · Problem → 개선 후보 매트릭스.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "url": "https://sangwookjin.github.io/p21-ch16.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch16.html",
+  "image": "https://sangwookjin.github.io/assets/img/p21-ch16-mach-isp-envelope.png",
+  "articleSection": "★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-fullscale">★ 실현형 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21f-outline">★ 실현형 챌린지 · 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급</a>
+        </nav>
+        <p class="eyebrow">★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급 · 4장(신설) (검토 · 진단)</p>
+        <span class="chip">★ 실현형 챌린지 · 4장(신설) · 검토</span>
+        <h1>[챌린지 2-4 · 진단] 엔진별 작동 범위 — 마하수 vs 비추력(Isp): <span style="white-space:nowrap">J58은 M 3.2까지,</span> 챌린지 2는 M 2.5에서 터보를 끈다</h1>
+        <div class="article-meta">
+          <span>2026. 12. 28.</span>
+          <span>약 34분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead"><strong>검토 단계의 진단 장(章)이다.</strong> 1~3장(구 10~12장)은 <strong>닫힌 설계점 A</strong>(503.8 kg · JP-7/LOX 330 s · TVC ±8° → M 10.008 · 64.13 km)와 <strong>B′</strong>(496.4 kg · JP-7/GOX RDE 338 s · RP +11 % → M 10.014 · 64.27 km)까지 계산해 냈다. 그 닫힘은 <strong>세 모드의 시간 배분</strong> — AB 터보젯 <strong>M 0.30 → 2.50</strong>(139.8 s) · DMRJ <strong>M 2.50 → 5.83 / 6.01</strong>(257.5 / 268.8 s) · 로켓 <strong>M 5.83 / 6.01 → 9.75</strong>(116.8 / 114.2 s) — 위에 서 있다. 이 장은 그 경계를 <strong>마하수–비추력(<i>I</i><sub>sp</sub>) 지도</strong> 한 장에 올려놓고, <strong>“어디부터 고쳐야 하는가”</strong>를 눈에 보이게 만든다. 결론부터 적으면 <strong>문제 ① — 챌린지 2는 M 2.50에서 AB 터보젯을 끄고 DMRJ로 직행하는데, M 2.5의 정온도(총온도) <i>T</i><sub>0</sub>는 <strong>487 K(214 °C)</strong>로 JP-7의 자발화 온도 <strong>555 K(282 °C)</strong>보다 낮다. DMRJ는 M 2.5에서 시동할 수 없고, <strong>M 2.5~3.5가 천이 공백</strong>으로 남는다.</strong> 실제 Pratt &amp; Whitney <strong>J58</strong>(SR-71 · JP-7)은 <strong>M 0~3.2</strong>(최고 기록 M 3.32 · 25.9 km)까지 간다 — <strong>M 0~2.0 일반 AB 터보제트, M 2.2 블리드 바이패스 6관 개방(우회비 20→25 %), M 3.2 순항 <i>I</i><sub>sp</sub> ≈ 1,900 s</strong>(정지 참고 ~2,084 s · 34,000 lbf · 151 kN wet). J58이 M 2.2~3.2를 버티는 동안, 챌린지 2의 모델은 그 구간을 비워 두고 DMRJ가 이미 켜져 있다고 가정한다. 이 장은 그 차이를 <strong>6개 문제(P1~P6) → 개선 후보 매트릭스</strong>로 정리한 <strong>개선 출발점</strong>이다.</p>
+      </header>
+
+      <div class="prose">
+        <div class="callout" id="sec0-change">
+          <b>변경 기록 · 2026-12-28 — 4장 신설(검토 단계): “챌린지 2의 엔진별 작동 범위 마하수 vs Isp 그래프를 하나의 장으로”</b><br>
+          <strong>이유</strong> — 사용자 요청으로 ★ 실현형 챌린지에 독립 장(4장)을 신설했다(URL <code>p21-ch16.html</code> · 1~3장 파일은 pager 외 변경 없음). 같은 날 사용자 맥락 <b>“문제점이 있어서 거기서 부터 개선해 나갈거야”</b>에 따라 이 장을 단순 참고 요약이 아니라 <b>진단 · 개선 기준판</b>으로 구성했다.<br>
+          <strong>핵심 진단 반영</strong> — 사용자가 짚은 두 가지 <b>“J58 engine은 운용 범위가?”</b> · <b>“dmrj는 마하 2.5에서 부터 작동할 수 없어”</b>를 <b>문제 ①(P1)</b>으로 최전면에 올렸다. 그림 16-1 우측 패널과 그림 16-2에 J58 실재 기준선(M 0~3.2 · M 2.2 블리드 바이패스 6관 · M 3.2 순항 1,900 s · 정지 ~2,084 s)을 오버레이하고, <b>M 2.5~3.5 천이 공백 띠</b>를 표시했다.<br>
+          <strong>이전 값 → 새 값</strong> — 신설 장이라 이전 값은 없다. 수치와 판정은 모두 1~3장(<code>p21-ch10~12</code>)의 원문 값과 <code>traj_3dof_ch2.py</code> 엔진 모델(같은 상수)에서 직접 읽거나 계산했고, 아직 사용자가 구체적 문제점을 말하기 전이므로 <b>개선 후보·우선순위는 가설/체크리스트</b>로 표시했다.
+        </div>
+
+        <h2 id="sec1">1. 목표 정의 — 왜 마하수–<i>I</i><sub>sp</sub> 지도가 필요한가</h2>
+        <p>3장까지의 계산은 정교했다. 이륙 503.8 kg, 로켓 RP 172.8 kg, 상단 TVC ±8°, 잔여 여유 16.66 kg. 그러나 그 모든 숫자는 〈<strong>AB 터보젯이 M 2.50까지</strong>, <strong>DMRJ가 M 2.50에서 M 5.83/6.01까지</strong>, <strong>로켓이 그 뒤 M 9.75까지</strong>〉라는 <strong>세 칸의 시간표</strong> 위에 얹혀 있다. 시간표의 경계가 물리적으로 성립하는지는 다른 질문이다.</p>
+        <p>그 질문에 답하는 가장 빠른 그림이 <strong>마하수 vs 비추력(<i>I</i><sub>sp</sub>) 지도</strong>다. 가로축은 비행 마하수, 세로축은 <strong>비추력</strong> — “연료 1 kg의 무게(1 kgf)가 1초 동안 내는 추력”이다. 같은 임무에 연료를 얼마나 싣느냐를 정하는 자다. 엔진마다 자기 잘하는 구간이 있고, 그 구간의 경계는 <strong>정온도 <i>T</i><sub>0</sub></strong>(본래 온도 + 움직임 열 몫) · <strong>동압 <i>q</i></strong> · <strong>연료의 자발화 온도</strong>가 정한다.</p>
+        <p>이 장의 질문은 셋이다. ① 챌린지 2의 A(503.8 kg) · B′(496.4 kg)는 문헌 곡선과 J58 위에서 <strong>어디에</strong> 서 있나? ② 그 위치에서 <strong>비어 있는 구간</strong>과 <strong>뚝 끊기는 구간</strong>은 어디인가? ③ 거기서부터 개선을 시작하려면 <strong>어떤 손잡이(MDO 레버)</strong>가 있나?</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch16-mach-isp-envelope.png" width="2400" height="1350" loading="lazy" decoding="async" alt="마하수 대 비추력(Isp) 그래프 두 패널. 왼쪽 전체 지도는 마하 0~12, Isp 0~4,500초로, 파란색 LH2 터보젯·램제트·스크램제트 곡선, 주황색 JP-7 터보젯·램제트·스크램제트 곡선, 로켓 330~450초 선, 초록색 J58 곡선(M 0~3.2, 2,084~1,900초), 붉은색 챌린지 2 자체 모델 곡선을 보여 주고 마하 2.5~3.5에 옅은 붉은 천이 공백 띠가 있다. 오른쪽 챌린지 2 JP-7 집중 패널은 마하 0~12, Isp 0~2,760초로, J58 실제(SR-71·JP-7) M 0~3.2 곡선과 M 2.2 블리드 바이패스, M 3.2 순항 1,900초 표시, 붉은 챌린지 2 AB 터보젯(M 0.30 535초에서 M 2.50 2,000초), DMRJ(M 2.50 1,881초에서 M 3.5 1,987초, M 6.0 1,539초, M 6.79 추력 0), 로켓 330/338초 막대와 모드 구간 막대 A·B′, 붉은 빗금 친 M 2.5~3.5 천이 공백 띠, 문제 ①-A~①-D 진단 상자가 있다.">
+          <figcaption>그림 16-1. <strong>엔진별 작동 범위 — 마하수 vs 비추력(<i>I</i><sub>sp</sub>): 전체 지도(좌)와 챌린지 2 JP-7 진단(우)</strong>. (좌) 문헌 대표 곡선(LH₂ 3종 · JP-7/케 로신 3종 · 로켓 330~450 s)과 <strong>J58</strong>(초록, M 0~3.2 · 2,084 → 1,900 s), <strong>챌린지 2 자체 엔진 모델</strong>(붉은 실선). (우) 챌린지 2 JP-7 집중 — <strong>A(503.8 kg) · B′(496.4 kg)의 실제 모드 구간</strong>(하단 막대: AB 터보젯 M 0.30~2.50 · 139.8 s / DMRJ 2.50~5.83·6.01 / 로켓 5.83·6.01~9.75)과 <strong>J58 실재 기준선</strong>을 겹쳐, <strong>⚠ M 2.5~3.5 천이 공백</strong>(붉은 빗금)과 문제 ①-A~①-D(①-A M 2.50 <i>T</i><sub>0</sub> 487 K &lt; JP-7 자발화 555 K · ①-B DMRJ 급락 M 6.0 1,539 s → M 6.79 추력 0 · ①-C 로켓 절벽 330/338 s · ①-D M 0.30 Isp 535 s)를 표시했다. 참고 곡선은 문헌 대표 경향을 매끄럽게 재구성한 <strong>개략선</strong>(Segal 2010 Fig.1.1 / McClinton 2002 · Fry 2004 · Heiser &amp; Pratt 1994 · NASA NTM-2001-210564)이며, 챌린지 2 곡선은 <code>traj_3dof_ch2.py</code>의 엔진 모델(같은 상수)로 q 30 kPa·터보 통로를 그대로 계산했다. J58은 appendix2 · NASA TM-104330 · 13편 5장(<code>p22-ch05</code>) 앵커(정지 ~2,084 s · M 3.2 순항 ~1,900 s). 차트: <code>charts_p21_ch16.py</code>.</figcaption>
+        </figure>
+
+        <p>답을 여섯 줄로 먼저 적으면 이렇다.</p>
+        <ul>
+          <li><strong>챌린지 2 A(503.8 kg)의 실제 시간표</strong> — AB 터보젯 <strong>M 0.30 → 2.49 · 139.8 s</strong> → DMRJ <strong>M 2.50 → 5.83 · 257.5 s</strong> → 로켓(JP-7/LOX <strong>330 s</strong>) <strong>M 5.83 → 9.754 · 116.8 s</strong> → 차단 58.30 km · M 9.75 → M 10.008 · 64.13 km.</li>
+          <li><strong>챌린지 2 B′(496.4 kg)의 시간표</strong> — AB 터보젯 <strong>139.8 s</strong> → DMRJ <strong>M 2.50 → 6.01 · 268.8 s</strong> → 로켓(RDE <strong>338 s</strong>) <strong>M 6.01 → 9.755 · 114.2 s</strong> → M 10.014 · 64.27 km.</li>
+          <li><strong>J58 실재 기준선</strong> — <strong>M 0~3.2</strong>(최고 기록 M 3.32 · 25.9 km) · M 0~2.0 일반 AB 터보제트 · <strong>M 2.2 블리드 바이패스 6관 개방(20→25 %)</strong> · <strong>M 3.2 순항 <i>I</i><sub>sp</sub> ≈ 1,900 s</strong> · 정지 참고 <strong>~2,084 s</strong>(34,000 lbf · 151 kN wet).</li>
+          <li><strong>문제 ①-A (핵심)</strong> — 챌린지 2는 <strong>M 2.50</strong>에서 AB 터보젯을 끄고 DMRJ로 직행한다. 그 점의 <i>T</i><sub>0</sub>는 <strong>487.5 K(214 °C)</strong> — JP-7의 자발화 온도 <strong>555 K(282 °C)</strong>보다 68 K 낮다. <strong>DMRJ는 M 2.5에서 시동할 수 없다.</strong> 문헌상 아음속 램제트 M 2.5~3.5 · <strong>DMRJ 실효 시동 ~M 3.5+</strong> · JP-7 스크램 실증(X-51A) <strong>M 4.5+</strong> → <strong>M 2.5~3.5 천이 공백.</strong></li>
+          <li><strong>문제 ①-B · ①-C</strong> — 자체 모델의 DMRJ는 <strong>M 6.0에서 <i>T</i><sub>t2</sub> 1,858 K ↔ <i>T</i><sub>t7</sub> 2,500 K(여유 642 K)</strong>, Isp 1,539 s로 떨어져 <strong>M 6.79에서 추력 0</strong>. A·B′는 그 전에 JP-7이 바닥나 <strong>M 5.83/6.01에서 로켓(330/338 s)으로 −80 % 절벽</strong>을 맞는다.</li>
+          <li><strong>문제 ①-D</strong> — 저마하 AB 터보젯 모델 Isp는 <strong>M 0.30에서 535 s</strong>, T/W 0.63 · α 12° 포화 18.8 s. 이륙·천음속이 가장 불리한 구간이다. 그리고 42 km 위에서는 양력이 무게의 0.70~1.0밖에 안 나와 <strong>TVC ±8°(평균 6.3° · 포화 62 %)</strong>로 메운다.</li>
+        </ul>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 16-1. 챌린지 2 닫힌 해 A · B′ vs J58 실재 기준선 — 한눈 대조</caption>
+            <thead><tr><th>항목</th><th>챌린지 2 A (권고 기준선)</th><th>챌린지 2 B′ (업그레이드 트랙)</th><th>J58 실제 (SR-71 · JP-7)</th></tr></thead>
+            <tbody>
+              <tr><th>이륙 질량 · 상단</th><td><strong>503.8 kg</strong> · JP-7/LOX 로켓 330 s · TVC ±8° · RP 172.8 kg</td><td><strong>496.4 kg</strong> · JP-7/GOX RDE 338 s · RP 165.4 kg · TVC ±8°</td><td>SR-71 두 기 · J58 애프터버닝 터보젯 → 블리드 바이패스 터보램제트 · JP-7</td></tr>
+              <tr><th>운용 마하 범위</th><td>M 0.30 → 10.008 (세 모드)</td><td>M 0.30 → 10.014 (세 모드)</td><td><strong>M 0 → 3.2</strong> (최고 기록 M 3.32) · 고도 ~85,000 ft(25.9 km)</td></tr>
+              <tr><th>터보 구간</th><td>M 0.30–2.49 · 139.8 s · 모델 Isp 535→2,000 s(평균 1,559 s)</td><td>M 0.30–2.50 · 139.8 s · 모델 Isp 535→2,000 s</td><td>M 0–2.0 일반 AB 터보제트 → <strong>M 2.2 블리드 바이패스 6관 개방(20→25 %)</strong> → M 3.2 순항</td></tr>
+              <tr><th>중간 구간</th><td>DMRJ M 2.50–5.83 · 257.5 s · 모델 Isp 1,881→1,987→1,539 s</td><td>DMRJ M 2.50–6.01 · 268.8 s · 같은 모델</td><td>블리드 바이패스로 <strong>M 2.2–3.2</strong> 연속 (M 2.5~3.2 그대로 비행)</td></tr>
+              <tr><th>상단 · 차단</th><td>로켓 M 5.83–9.754 · 116.8 s · M 9.75 · 58.30 km</td><td>로켓 M 6.01–9.755 · 114.2 s · M 9.755 · 58.33 km</td><td>없음 — M 3.2에서 임무 끝(귀환 시 재점화)</td></tr>
+              <tr><th>비추력 <i>I</i><sub>sp</sub></th><td>터보 535→2,000 s · DMRJ ~1,540–1,990 s · 로켓 <strong>330 s</strong></td><td>같음 · RDE <strong>338 s</strong> (+2.4 %)</td><td>정지 참고 <strong>~2,084 s</strong> · M 3.2 순항 <strong>~1,900 s</strong> (TSFC 1.9 lb/(lbf·h))</td></tr>
+              <tr><th>도달점</th><td><strong>M 10.008 · 64.13 km</strong> (M 10 @ 63.96 km · t 543 s)</td><td><strong>M 10.014 · 64.27 km</strong> (M 10 @ 63.97 km · t 550 s)</td><td>실증 비행 — 이륙·M 2.2 천이·M 3.2 순항까지 전 구간 확인</td></tr>
+              <tr><th>최대 열 · 동압</th><td>재진입 16.21 MW/m² · 293.9 kPa → 둔두 25 mm + 상한 1.5 → 1.434 MW/m²</td><td>16.21 MW/m² · 294.1 kPa → 같은 전략 1.44 MW/m²</td><td>M 3.2 · 25.9 km <i>T</i><sub>0</sub> 678.3 K(405 °C) · 흡입구 회복률 0.809</td></tr>
+              <tr><th>판정 · 비고</th><td>통과 · 12장 권고 기준선 (TVC 평균 |δ| 6.3° · 포화 73 s/116.8 s)</td><td>통과 · A보다 7.4 kg 가벼움 (TRL 3~4 · 114.2 s 연소가 관문)</td><td>JP-7 · 34,000 lbf(151 kN wet) · 본 장의 <strong>실재 기준선</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 16-1. 챌린지 2 값은 <code>p21-ch10~12</code> 원문과 <code>traj_3dof_ch2.py</code> 적분 결과에서, J58 값은 13편(<code>p22-ch02</code>·<code>p22-ch05</code>) · <code>appendix2.html</code> · NASA TM-104330에서 인용했다. “모델 Isp”는 챌린지 2 자체 엔진 모델의 통로 값이며 문헌 JP-7 곡선과 다르다(표 16-2 · 3절).</figcaption>
+        </figure>
+
+        <h2 id="sec2">2. 물리적 고려 사항과 제약 — 정온도 <i>T</i><sub>0</sub> · 자발화 · 포착 유량 · 열질식</h2>
+        <p>엔진의 경계는 설계자의 선택이 아니라 <strong>공기가 뜨거워지는 속도</strong>가 정한다. 비행기가 빨라지면 들어오는 공기는 흡입구에서 압축되지 않아도 이미 뜨겁다. 그 온도가 <strong>정온도(총온도) <i>T</i><sub>0</sub></strong>다.</p>
+
+        <section class="formula-card" id="eq-16-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 16-1</span><h3 class="formula-card__title">정온도(총온도) <i>T</i><sub>0</sub>와 자발화 교차 마하수 — “본래 온도 + 움직임 열 몫”</h3></div>
+          <p class="formula-card__where">성층권 <i>T</i><sub>∞</sub> 216.65 K (11~20 km) · M 2.5 → 487.5 K · M 3.2 → 678.3 K(25.9 km <i>T</i><sub>∞</sub> 222.55 K) · M 6.0 → 1,858 K · M 10 → 4,550 K(60 km <i>T</i><sub>∞</sub> 245.5 K에서는 5,154 K)</p>
+          <p class="formula-card__why">정온도는 “공기를 세워 놓았을 때 공기 자신의 온도(<i>T</i><sub>∞</sub>)에 비행 속도가 만든 열 몫을 더한 값”이다. 마하수가 커지면 <i>M</i><sup>2</sup>으로 커져서, M 2.5에서 이미 214 °C, M 6에서 1,858 K(1,585 °C)가 된다. 연료가 스스로 타오르기 시작하는 <strong>자발화 온도</strong>에 닿는 마하수를 이 식으로 거꾸로 풀 수 있다 — <strong>JP-7 555 K(282 °C)는 M 2.79</strong>, 인코넬 718 한계 973 K(650 °C)는 <strong>M 4.18</strong>, J58 터빈 입구 한계 1,363 K는 <strong>M 5.14</strong>, 챌린지 2 DMRJ의 <i>T</i><sub>t7</sub> 2,500 K는 <strong>M 7.26</strong>이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정온도</span><span class="eq-body"><i>T</i><sub>0</sub> = <i>T</i><sub>∞</sub> (1 + 0.2 <i>M</i><sup>2</sup>)</span></div>
+            <div class="eq-line"><span class="eq-label">M 2.50 · 18.6 km</span><span class="eq-body"><i>T</i><sub>0</sub> = 216.65 × (1 + 0.2 × 2.5<sup>2</sup>) = 216.65 × 2.25 = <strong>487.5 K (214.3 °C)</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 3.20 · 25.9 km</span><span class="eq-body"><i>T</i><sub>0</sub> = 222.55 × (1 + 0.2 × 3.2<sup>2</sup>) = 222.55 × 3.048 = <strong>678.3 K (405.2 °C)</strong> — J58 순항</span></div>
+            <div class="eq-line"><span class="eq-label">M 6.00 · 29.9 km</span><span class="eq-body"><i>T</i><sub>0</sub> = 216.65 × (1 + 0.2 × 36) = 216.65 × 8.2 = <strong>1,858 K (1,585 °C)</strong></span></div>
+            <div class="eq-line"><span class="eq-label">자발화 교차</span><span class="eq-body"><i>M</i> = √[(<i>T</i><sub>0</sub>/<i>T</i><sub>∞</sub> − 1) / 0.2] → JP-7 555 K: <i>M</i> = √[(555/216.65 − 1)/0.2] = <strong>2.79</strong></span></div>
+            <div class="eq-line"><span class="eq-label">교차 마하 표</span><span class="eq-body">555 K → M 2.79 · 973 K → 4.18 · 1,363 K → 5.14 · 1,950 K → 6.32 · 2,000 K → 6.42 · 2,500 K → 7.26</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>0</sub></td><td><span class="sym-term">정온도(총온도) — 정지 상태 기준 온도</span> <span class="sym-origin">(stagnation / total temperature)</span><br><span class="sym-desc">“본래 온도 + 움직임 열 몫” — 챌린지 11장의 <i>T</i><sub>t2</sub>와 같은 자리</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>∞</sub></td><td><span class="sym-term">자유류 정온도 — 주위 공기의 본래 온도</span> <span class="sym-origin">(freestream static temperature)</span><br><span class="sym-desc">성층권 216.65 K (11~20 km) · 25.9 km 222.55 K · 60 km 245.5 K</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>M</i></td><td><span class="sym-term">비행 마하수 — 속도 ÷ 그 고도의 음속</span> <span class="sym-origin">(flight Mach number)</span><br><span class="sym-desc"><i>M</i> = <i>V</i>/<i>a</i>(<i>h</i>) · M 2.50이 챌린지 2의 AB 터보젯 종료점</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">0.2</td><td><span class="sym-term">(γ−1)/2 — 공기 γ 1.4의 몫</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">γ 1.4 → (1.4−1)/2 = 0.2</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <p><strong>첫 번째 제약 — JP-7은 일부러 ‘안 타는’ 연료다.</strong> JP-7은 SR-71의 연료로 만들었다. 인화점 60 °C, 끓는점 282~288 °C, 자발화 온도 <strong>555 K(282 °C)</strong>. 성냥을 던져도 꺼질 만큼 휘발성이 낮고, SR-71도 엔진·애프터버너 점화에는 <strong>TEB(트리에틸보레인)</strong>을 썼다(기당 16발 한도). 그런 연료를 <strong>정온도 487 K의 공기</strong>에 분사해 스스로 불이 붙기를 기대하는 것이 챌린지 2의 DMRJ 가정이다. 모델은 연료공기비 <i>f</i>를 <i>c</i><sub>p</sub>(<i>T</i><sub>t7</sub> − <i>T</i><sub>t2</sub>) ÷ (LHV · <i>η</i><sub>b</sub>)로 계산해 M 2.5에서도 연료 0.550 kg/s를 태워 10,141 N을 냈지만, 그 식에는 <strong>점화 지연·자발화 온도·화염 유지</strong>가 들어 있지 않다.</p>
+        <p><strong>두 번째 제약 — 체적 비추력(<i>ρ</i>·<i>I</i><sub>sp</sub>).</strong> 무게 기준 비추력만 보면 LH₂가 JP-7의 2.3배다. 그러나 밀도가 JP-7 800 kg/m³ 대 LH₂ 71 kg/m³로 <strong>11.3배</strong> 차이 나서, <strong>같은 탱크 부피</strong>로 얻는 임펄스(체적 비추력 <i>ρ</i>·<i>I</i><sub>sp</sub>)는 LH₂가 JP-7의 <strong>약 1/5</strong>이다. 챌린지 2가 JP-7을 고른 이유가 여기 있다 — JP-7 87.47 kg은 <strong>109 L</strong>이지만 같은 에너지의 LH₂는 <strong>441 L</strong>(×4.0), 같은 임펄스(Isp 2.5배 가정)면 <strong>493 L</strong>(×4.5)다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch16-volumetric-isp.png" width="2200" height="1050" loading="lazy" decoding="async" alt="연료별 비추력과 체적 비추력 비교 세 패널. (a) 무게 기준 비추력 막대: LH2 3,000초, CH4 1,900초, JP-7 1,300초, RP-1 1,300초. (b) 체적 비추력 막대: LH2 0.21, CH4 0.80, JP-7 1.04, RP-1 1.05 백만 초 곱하기 킬로그램 매 세제곱미터. (c) 챌린지 2 탱크 체적 막대: JP-7 87.5 kg 109리터, LH2 같은 에너지 31.3 kg 441리터(4.0배), LH2 같은 임펄스 35.0 kg 493리터(4.5배).">
+          <figcaption>그림 16-3. <strong>연료별 비추력 vs 체적 비추력 — 챌린지 2가 LH₂ 대신 JP-7을 택한 이유</strong>. (a) 무게 기준 <i>I</i><sub>sp</sub>는 LH₂가 2.3배 좋지만, (b) 밀도를 곱한 체적 비추력 <i>ρ</i>·<i>I</i><sub>sp</sub>는 JP-7이 LH₂의 약 5배다(LH₂ 0.21 vs JP-7 1.04 ×10⁶ s·kg/m³). (c) 챌린지 2 JP-7 87.5 kg은 <strong>109 L</strong>, 같은 에너지 LH₂ 31.3 kg은 <strong>441 L(×4.0)</strong>, 같은 임펄스 LH₂ 35.0 kg은 <strong>493 L(×4.5)</strong>. 탱크 질량 비도 JP-7 6 % vs H₂ 25 %(p21-ch10 표 9-1). 비추력 값은 문헌 대표 곡선(그림 16-1)의 M 5~7 구간 대표값을 쓴 개략 비교다. 차트: <code>charts_p21_ch16.py</code>.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-16-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 16-2</span><h3 class="formula-card__title">비추력 <i>I</i><sub>sp</sub> · 유효배기속도 <i>v</i><sub>e</sub> · 체적 비추력 <i>ρ</i>·<i>I</i><sub>sp</sub></h3></div>
+          <p class="formula-card__where">챌린지 2 A 실측 모델값: M 0.30 F 2,956 N · <i>ṁ</i><sub>f</sub> 0.563 kg/s → 535 s · M 3.5 DMRJ F 6,582 N · 0.338 kg/s → 1,987 s · 로켓 4,800 N · 1.4828 kg/s → 330 s</p>
+          <p class="formula-card__why"><strong>비추력</strong>은 “추력을 연료 무게유량으로 나눈 값”이다. <i>I</i><sub>sp</sub> = <i>F</i> / (<i>ṁ</i><sub>f</sub> <i>g</i><sub>0</sub>) — 분모의 <i>g</i><sub>0</sub>(9.80665 m/s²)를 곱하면 <strong>유효배기속도</strong> <i>v</i><sub>e</sub> = <i>I</i><sub>sp</sub> <i>g</i><sub>0</sub>가 되어 “연료 1 kg이 얼마나 빠른 속도로 뒤로 나가는가”로 읽힌다. 330 s는 3,236 m/s, 1,900 s는 18,633 m/s다. <strong>체적 비추력</strong> <i>ρ</i>·<i>I</i><sub>sp</sub>는 “탱크 1 m³에 얼마의 임펄스가 들어 있는가”다. 챌린지 2의 모드 평균 Isp는 순간값이 아니라 구간의 추력 적분 ∫<i>T</i> d<i>t</i>를 쓴 연료 무게로 나눈 값이다 — A 터보 1,559 s(M 0.30–2.49) · A DMRJ 1,940 s(M 2.50–5.83) · 로켓 330 s.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">비추력</span><span class="eq-body"><i>I</i><sub>sp</sub> = <i>F</i> / (<i>ṁ</i><sub>f</sub> <i>g</i><sub>0</sub>)  [s] · <i>F</i> 추력 [N] · <i>ṁ</i><sub>f</sub> 연료 질량유량 [kg/s] · <i>g</i><sub>0</sub> 9.80665 m/s²</span></div>
+            <div class="eq-line"><span class="eq-label">유효배기속도</span><span class="eq-body"><i>v</i><sub>e</sub> = <i>I</i><sub>sp</sub> <i>g</i><sub>0</sub> [m/s] — 330 s → 3,236 m/s · 1,900 s → 18,633 m/s</span></div>
+            <div class="eq-line"><span class="eq-label">체적 비추력</span><span class="eq-body"><i>ρ</i>·<i>I</i><sub>sp</sub> [s·kg/m³] — JP-7 800 × 1,300 = 1.04×10⁶ · LH₂ 71 × 3,000 = 0.21×10⁶</span></div>
+            <div class="eq-line"><span class="eq-label">모드 평균</span><span class="eq-body"><i>I</i><sub>sp,avg</sub> = ∫<i>T</i> d<i>t</i> / (<i>g</i><sub>0</sub> <i>m</i><sub>f</sub>) — A 터보 721 kN·s ÷ (9.80665 × 47.16 kg) = <strong>1,559 s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">검산 · DMRJ M 2.5</span><span class="eq-body">F 10,141 N ÷ (0.550 kg/s × 9.80665) = <strong>1,881 s</strong> (같은 모델 M 3.5 1,987 s · M 6.0 1,539 s)</span></div>
+            <div class="eq-line"><span class="eq-label">검산 · 로켓</span><span class="eq-body">4,800 N ÷ (1.4828 kg/s × 9.80665) = <strong>330 s</strong> · RDE 338 s는 1.4480 kg/s</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>I</i><sub>sp</sub></td><td><span class="sym-term">비추력 — 추력을 연료 무게유량으로 나눈 값</span> <span class="sym-origin">(specific impulse)</span><br><span class="sym-desc">“연료 1 kgf가 1초 동안 내는 추력” · 클수록 연료를 덜 싣는다</span></td><td class="sym-unit-cell">s</td></tr>
+            <tr><td class="sym-cell"><i>F</i> · <i>ṁ</i><sub>f</sub></td><td><span class="sym-term">추력 · 연료 질량유량</span> <span class="sym-origin">(thrust / fuel mass flow rate)</span><br><span class="sym-desc">챌린지 2 A 터보 M 0.30: F 2,956 N · 0.563 kg/s</span></td><td class="sym-unit-cell">N · kg/s</td></tr>
+            <tr><td class="sym-cell"><i>g</i><sub>0</sub></td><td><span class="sym-term">표준 중력가속도</span> <span class="sym-origin">(standard gravity)</span><br><span class="sym-desc">9.80665 m/s² — 무게유량(kgf/s)으로 바꾸는 자</span></td><td class="sym-unit-cell">m/s²</td></tr>
+            <tr><td class="sym-cell"><i>v</i><sub>e</sub></td><td><span class="sym-term">유효배기속도</span> <span class="sym-origin">(effective exhaust velocity)</span><br><span class="sym-desc"><i>I</i><sub>sp</sub> <i>g</i><sub>0</sub> — 로켓 방정식의 속도 단위 Isp</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i> · <i>ρ</i>·<i>I</i><sub>sp</sub></td><td><span class="sym-term">연료 밀도 · 체적 비추력</span> <span class="sym-origin">(fuel density / volumetric specific impulse)</span><br><span class="sym-desc">JP-7 800 · LH₂ 71 · LCH₄ 422 · RP-1 810 kg/m³</span></td><td class="sym-unit-cell">kg/m³ · s·kg/m³</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <p><strong>세 번째 제약 — 포착 유량과 동압.</strong> 모든 공기흡입 추력은 매 순간 <i>ṁ</i>을 <i>η</i><sub>cap</sub> <i>ρ</i>(<i>h</i>) <i>V</i> <i>A</i><sub>cap</sub>으로 다시 계산한다(η_cap 0.95 · A_cap 0.1437 m²). M 2.5 · 19 km에서 <strong>11.1 kg/s</strong>, M 6.0 · 29.9 km에서는 <strong>4.5 kg/s</strong>로 2.5배 줄어든다 — 고도가 올라가 밀도가 떨어지기 때문이다. 동압 <i>q</i>는 ½<i>ρV</i><sup>2</sup>, 터보 구간 최대 <strong>37.6 kPa</strong>(M 1.33 · 9.09 km), DMRJ 통로 <strong>30.0 kPa</strong>, M 10 · 60 km에서 <strong>1.4 kPa</strong>다. 로켓 구간에서 추력이 모자라는 게 아니라 <strong>양력이 모자라는</strong> 이유가 여기 있다 — 공기가 너무 얇다.</p>
+        <p><strong>네 번째 제약 — 열질식과 충격파.</strong> DMRJ는 연소실 출구 온도를 <i>T</i><sub>t7</sub> 2,500 K로 묶는다. 태울 수 있는 열은 <strong>2,500 K − <i>T</i><sub>t2</sub></strong>뿐이다. M 4.5에서 1,375 K, M 5.5에서 911 K, <strong>M 6.0에서 642 K</strong>, M 6.5에서 349 K로 줄어 <strong>M 7.26에서 0</strong>이 된다. 실제 모델의 DMRJ 추력도 같은 모양이다 — M 3.0에서 8,269 N, M 5.0 2,816 N, M 6.0 <strong>1,079 N</strong>(항력 829 N 대비 순 +252 N), M 6.5 369 N, <strong>M 6.79에서 0</strong>. 충격파 손실은 흡입구 회복률로 들어와 있다 — <i>π</i><sub>d,ram</sub>은 0.92 − 0.085(<i>M</i> − 2.5) → M 2.5 0.92 · M 4.5 0.75 · M 6.0 0.62. 압축기 출구 <i>T</i><sub>t3</sub>는 최대 843 K로 인코넬 718 한계 973 K(650 °C) 아래지만, 그 한계에 정온도가 닿는 것은 <strong>M 4.18</strong>이고 J58 터빈 입구 한계 1,363 K는 <strong>M 5.14</strong>다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch16-mode-transition.png" width="2200" height="1290" loading="lazy" decoding="async" alt="마하수 축을 맞춘 두 단 도해. 위 패널은 모드 천이 타임라인으로 챌린지 2 A·B′의 AB 터보젯 M 0.30~2.50, DMRJ M 2.50~5.83과 2.50~6.01, 로켓 M 5.83·6.01~9.75 막대와 J58 실제 M 0~2.0 일반 AB 터보제트, M 2.2~3.2 블리드 바이패스 6관, M 3.2 순항 표시, 문헌 작동 범위 아음속 램제트 2.5~3.5, DMRJ 실효 시동 3.5+, X-51A JP-7 스크램 4.5~5.1 막대가 있고, M 2.5~3.5에 붉은 빗금 천이 공백 띠, 경계 번호 ①~⑦와 병목 카드가 있다. 아래 패널은 자유류 정온도 T0 상승 곡선으로 M 2.5에서 487 K, M 6에서 1,858 K, M 10에서 4,550 K를 지나며 555 K JP-7 자발화(M 2.79), 973 K 인코넬 한계(M 4.18), 1,363 K J58 터빈 한계(M 5.14), 2,500 K DMRJ T_t7(M 7.26) 기준선과 DMRJ 가열 여유가 소진되는 음영 구간을 보여 준다.">
+          <figcaption>그림 16-2. <strong>모드 천이 타임라인(상)과 자유류 정온도 <i>T</i><sub>0</sub> 곡선(하) — 문제 ①: M 2.5~3.5 천이 공백</strong>. (상) 챌린지 2 A·B′는 M 2.50에서 AB 터보젯을 끄고 DMRJ로 직행하지만, <strong>J58 실제</strong>는 M 2.0까지 일반 AB 터보제트, <strong>M 2.2 블리드 바이패스 6관 개방(20→25 %)</strong>, M 3.2 순항(25.9 km · 1,900 s · 최고 기록 3.32)으로 <strong>M 2.2~3.2를 그대로 비행</strong>한다. 문헌상 아음속 램제트 M 2.5~3.5 · DMRJ 실효 시동 ~M 3.5+ · X-51A JP-7 스크램 실증 M 4.5~5.1(고체 부스터로 M 4.5 가속 후 에틸렌 점화 → JP-7). <strong>붉은 빗금 M 2.5~3.5가 천이 공백.</strong> 경계 ①~⑦의 물리적 병목: ① M 0.30 T/W 0.63 · α 12° 포화 18.8 s · ② M 1.33 q 37.6 kPa · ③ M 2.50 <i>T</i><sub>0</sub> 487 K &lt; 자발화 555 K · ④ M 4.67 DMRJ 최대 스로틀 · ⑤ M 5.83/6.01 JP-7 소진 → 로켓 · ⑥ M 6.00 <i>T</i><sub>t2</sub> 1,858 K → M 6.79 추력 0 · ⑦ 42 km+ 양력 포화 → TVC ±8°. (하) <i>T</i><sub>0</sub>는 성층권 216.65 K 기준 <i>T</i>(1 + 0.2<i>M</i><sup>2</sup>). JP-7 자발화 555 K는 M 2.79(적색 점 M 2.50은 487 K로 68 K 낮음), DMRJ는 M 6에서 여유 642 K만 남아 M 7.26에서 0이 된다. 차트: <code>charts_p21_ch16.py</code>.</figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 엔진별 작동 범위와 선택 근거 — J58 실재 기준선과 챌린지 2 A · B′ 오버레이</h2>
+        <p>그림 16-1 우측이 이 장의 핵심이다. 같은 JP-7을 태우는 엔진들의 곡선을 한 평면에 올리고, 챌린지 2의 실제 모드 구간을 그 위에 얹었다. 네 갈래로 읽는다.</p>
+
+        <h3 id="sec3-1">3-1. J58 — “AB 터보젯은 M 2.5에서 끝나는가?”에 대한 실재 답: 아니오, M 3.2까지 간다</h3>
+        <p>J58(JT11D-20)은 SR-71이 <strong>M 3.2 · 25.9 km</strong>에서 순항하도록 만든 애프터버닝 터보젯이다. 운용 범위는 <strong>M 0~3.2</strong>(최고 기록 M 3.32), 고도 ~85,000 ft(25.9 km), 최대 추력 <strong>34,000 lbf(151 kN wet)</strong>. 핵심은 <strong>M 2.2</strong>다 — NASA TM-104330은 “Mach 2.2 이상에서 압축기 4단의 공기 일부가 <strong>6개 블리드 바이패스 튜브</strong>를 통해 코어를 건너뛰어 애프터버너로 간다”고 적는다. 분기율은 M 2.2 0 → M 2.5 7.5 % → M 2.8 15 % → M 3.0 20 % → <strong>M 3.2 20~25 %</strong>로 커진다. 이 덕에 J58은 “순수 터보제트”에서 “블리드 바이패스 터보램제트”로 성격을 바꾸며 M 3.2까지 간다(13편 2장 · 5장).</p>
+        <p>비추력은 어느 범위인가? M 3.2 순항에서 공개 TSFC 1.9 lb/(lbf·h) → <strong><i>I</i><sub>sp</sub> ≈ 1,900 s</strong>(1D 스윕은 1.71 → 2,105 s), 해수면 정지 참고값 <strong>~2,084 s</strong>다. M 3.2의 <i>T</i><sub>0</sub>는 678 K(405 °C)로 JP-7 자발화 555 K를 넘긴 넘고, 흡입구 회복률 0.809가 압축을 대신한다. <strong>챌린지 2의 AB 터보젯 상한 M 2.50은 J58보다 0.7 마하 낮다.</strong> 챌린지 2 모델은 M 2.5 · 19 km에서 추력 7,329 N(최대)을 내지만, 그 자리는 J58이 아직 AB 터보제트(우회비 7.5 %)로 날고 있는 곳이다.</p>
+
+        <h3 id="sec3-2">3-2. 터보젯 · AB 터보젯 — 문헌 곡선과 챌린지 2 모델의 모양이 반대다</h3>
+        <p>문헌 JP-7 터보젯 곡선은 M 0.3~1.4에서 2,100~2,400 s, M 3.2에서 1,500 s로 완만히 내려간다. 반대로 챌린지 2 AB 터보젯 모델은 <strong>M 0.30에서 535 s</strong>로 시작해 M 1.10 1,430 s, M 2.00 1,898 s, M 2.50 <strong>2,000 s</strong>로 <strong>올라간다</strong>. 왜? 모델이 M 0.3부터 애프터버너를 최대(<strong><i>T</i><sub>t7</sub> 1,950 K</strong>)로 켜기 때문이다. 공기 280 K를 1,950 K로 데우는 연료(0.563 kg/s)가 추력 2,956 N에 비해 너무 많다. 문헌 AB 터보젯이 ~1,500–2,000 s인 자리에서 535 s는 <strong>모델이 저마하를 어둡게 그린</strong> 것이다. 정리하면 — <strong>챌린지 2의 터보 모델은 저마하에서 비관적(Isp 낮음), DMRJ 모델은 고마하에서 낙관적(Isp 높음)</strong>이다.</p>
+
+        <h3 id="sec3-3">3-3. 램제트 · DMRJ — “M 2.5에서 켜는 이중모드”는 어디에 있나</h3>
+        <p>문헌의 자리는 분명하다. 아음속 램제트는 대략 <strong>M 2.5~3.5</strong>에서 램 압축이 충분해지고, <strong>이중모드 램제트(DMRJ)</strong>는 아음속 램 연소에서 초음속 연소로 넘어가는 엔진으로 <strong>실효 시동 M 3.5+</strong>, 탄화수소 스크램제트의 실증은 <strong>X-51A의 M 4.5~5.1</strong>(고체 부스터로 M 4.5까지 가속한 뒤 에틸렌으로 점화해 JP-7로 전환, 최고 M 5.1 · 210 s)이다. JP-7 스크램제트의 문헌 Isp는 M 6 부근 <strong>1,000~1,500 s</strong>다.</p>
+        <p>챌린지 2의 “DMRJ”는 모델 안에서 <strong>M 2.50부터 <i>T</i><sub>t7</sub> 2,500 K의 아음속 램 연소</strong>로 켜진다(초음속 연소 모드는 모델에 없다). 그래서 곡선이 M 2.50 1,881 s → M 3.5 <strong>1,987 s</strong> → M 4.5 1,926 s → M 5.5 1,736 s → M 6.0 1,539 s → M 6.5 1,052 s → <strong>M 6.79 0</strong>의 모양이 된다. ① <strong>M 2.50 시동</strong>은 정온도(487 K &lt; 555 K)로 성립하지 않고, ② <strong>M 3.5~5.5의 Isp 1,740~1,990 s</strong>는 문헌 JP-7 램/스크램 대역(1,000~1,500 s)보다 높다. 3-DOF에서 드러난 부담도 여기 붙는다 — DMRJ 구간에서 양력을 만들려면 받음각 α 4~6°가 필요하고, 그 항력이 1-D보다 <strong>+139.3 m/s</strong>(758.1 vs 618.8 m/s) 커졌으며, <strong>M 4.67부터는 스로틀 1.0</strong>에 붙어 6.0 m/s²를 유지하지 못한다. JP-7은 M 5.83(A) / 6.01(B′)에서 바닥난다.</p>
+
+        <h3 id="sec3-4">3-4. RDE · 로켓 — 330 s와 338 s는 “거의 같다”</h3>
+        <p>상단 로켓은 JP-7/LOX 압력식 <strong>4,800 N · Isp 330 s</strong>(A), RDE 상단은 JP-7/GOX 모델 <strong>Isp 338 s</strong>(B′ · 8장 c* 비 0.923). 차이는 2.4 %뿐이라 질량 이점이 이전 CH₄ 가정 23.8 kg에서 <strong>7.4 kg</strong>으로 줄었다(A 503.8 → B′ 496.4 kg). RDE는 480 kg 그대로는 M 9.674 · 63.31 km로 미달하고, RP +11 %(165.4 kg)에서 M 10.014 · 64.27 km로 닫힌다. 그리고 로켓 구간은 M 5.83/6.01~9.75 — 문헌 JP-7 스크램제트(1,000~1,500 s)와 LH₂ 스크램제트(2,000~3,000 s)가 놓인 영역을 <strong>330 s 로켓으로 가로지른다</strong>. 이것이 그림 16-1 우측의 <strong>①-C 로켓 절벽</strong>이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 16-2. 엔진별 작동 범위 대조 — J58 실재 · 문헌 대표 · 챌린지 2 자체 모델</caption>
+            <thead><tr><th>엔진 · 모드</th><th>작동 마하 범위</th><th>대표 <i>I</i><sub>sp</sub></th><th>경계를 정하는 것</th><th>출처 · 근거</th></tr></thead>
+            <tbody>
+              <tr><th>J58 (SR-71 · JP-7)</th><td><strong>M 0 ~ 3.2</strong> (최고 기록 3.32) · 25.9 km</td><td>정지 참고 <strong>~2,084 s</strong> · M 3.2 순항 <strong>~1,900 s</strong></td><td>M 2.2 블리드 바이패스 6관(20→25 %) · <i>T</i><sub>0</sub> 678 K · 흡입구 회복 0.809</td><td>appendix2 · NASA TM-104330 · p22-ch02·05</td></tr>
+              <tr><th>문헌 JP-7 터보젯</th><td>M 0.3 ~ 3.2</td><td>2,100~2,400 → 1,500 s</td><td>터빈·재료 온도, <i>T</i><sub>0</sub> 973 K(M 4.18)</td><td>그림 16-1 개략 곡선(Segal 2010 · Fry 2004 등)</td></tr>
+              <tr><th>챌린지 2 AB 터보젯 (모델)</th><td><strong>M 0.30 ~ 2.50</strong> (139.8 s)</td><td>535 → 2,000 s (평균 1,559 s)</td><td><i>T</i><sub>t7</sub> 1,950 K 최대 · 압축기 5.0 · <i>T</i><sub>t3</sub> 843 K</td><td>p21-ch10 표 2-1 · p21-ch11 표 3-1 · 자체 모델 계산</td></tr>
+              <tr><th>문헌 아음속 램제트</th><td>M 2.5 ~ 3.5</td><td>~1,200–1,800 s</td><td>램 압축 · 화염 유지 · 물리 목</td><td>Segal 2010 · RTO-EN-AVT-116</td></tr>
+              <tr><th>문헌 DMRJ (이중모드)</th><td>실효 시동 <strong>M 3.5+</strong> ~ M 6</td><td>~1,000–1,500 s (JP-7)</td><td>초음속 연소 천이 · 열질식</td><td>AIAA 2009-1255 · X-51A</td></tr>
+              <tr><th>문헌 JP-7 스크램제트</th><td>X-51A 실증 M 4.5~5.1 (설계 ~6)</td><td>~1,000–1,500 s</td><td>점화(에틸렌→JP-7) · <i>T</i><sub>0</sub></td><td>USAF X-51A fact sheet · AIAA 2009-1255</td></tr>
+              <tr><th>챌린지 2 DMRJ (모델)</th><td><strong>M 2.50 ~ 6.79</strong> (A 소진 5.83 · B′ 6.01)</td><td>1,881 → 1,987 → 1,539 → 0 s (평균 A 1,940 s)</td><td><i>T</i><sub>t7</sub> 2,500 K − <i>T</i><sub>t2</sub> → M 6.79에서 0 · q 30 kPa 통로</td><td>p21-ch11 표 5-1 · 자체 모델 계산</td></tr>
+              <tr><th>챌린지 2 로켓 A (JP-7/LOX)</th><td>M 5.83 ~ 9.754 (116.8 s) → M 10.008</td><td><strong>330 s</strong> · 4,800 N · RP 172.8 kg</td><td>양력 포화(42 km+) → TVC ±8°</td><td>p21-ch11 표 8-1</td></tr>
+              <tr><th>챌린지 2 RDE B′ (JP-7/GOX)</th><td>M 6.01 ~ 9.755 (114.2 s) → M 10.014</td><td><strong>338 s</strong> · 4,800 N · RP 165.4 kg</td><td>RDE TRL 3~4 · 100 kHz 계측 · 114.2 s 연소</td><td>p21-ch11 표 8-1 · p21-ch12 표 3-1</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 16-2. “문헌 대표” 줄의 수치는 그림 16-1의 개략 곡선과 공개 문헌에서 읽은 <strong>대역</strong>이다. 판정에 쓰는 정밀 값은 챌린지 2의 원문 수치(굵은 글씨)다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 16-3. 챌린지 2 A · B′ · 기준선의 모드별 설계점 (p21-ch10~12 원문)</caption>
+            <thead><tr><th>모드</th><th>항목</th><th>기준선 (480.0 kg · 대조)</th><th>A (503.8 kg · 권고 기준선)</th><th>B′ (496.4 kg · 업그레이드)</th></tr></thead>
+            <tbody>
+              <tr><th rowspan="4">① AB 터보젯</th><td>마하 구간</td><td>M 0.30 ~ 2.50</td><td>M 0.30 ~ 2.49</td><td>M 0.30 ~ 2.50</td></tr>
+              <tr><td>고도 · 시간</td><td>2.0 → 19.0 km · 139.0 s</td><td>2.0 → 19.0 km · 139.8 s</td><td>2.0 → 19.0 km · 139.8 s</td></tr>
+              <tr><td>연료 · 모델 평균 Isp</td><td>JP-7 45.4 kg · 1,565 s</td><td>JP-7 47.2 kg · <strong>1,559 s</strong></td><td>JP-7 ≈47 kg · ≈1,560 s</td></tr>
+              <tr><td>순간 Isp 곡선</td><td colspan="3">535 s (M 0.30) → 1,430 s (M 1.10) → 2,000 s (M 2.50) · 최대 추력 7.23 kN (M 1.19 · 7.7 km) · q 최대 37.6 kPa (M 1.33)</td></tr>
+              <tr><th rowspan="4">② DMRJ<br>(q 30 kPa · <i>T</i><sub>t7</sub> 2,500 K)</th><td>마하 구간</td><td>M 2.50 ~ 5.94</td><td>M 2.50 ~ 5.83</td><td>M 2.50 ~ 6.01</td></tr>
+              <tr><td>고도 · 시간</td><td>19.1 → 29.7 km · 296.2 s</td><td>19.05 → 29.46 km · 257.5 s</td><td>19.0 → 29.9 km · 268.8 s</td></tr>
+              <tr><td>연료 · 모델 평균 Isp</td><td>JP-7 42.1 kg · 1,903 s</td><td>JP-7 40.3 kg · <strong>1,940 s</strong></td><td>JP-7 ≈40 kg · ≈1,920–1,940 s</td></tr>
+              <tr><td>순간 Isp 곡선</td><td colspan="3">1,881 s (M 2.50) → 1,987 s (M 3.5) → 1,539 s (M 6.0) → 0 (M 6.79) · α 4~6° · M 4.67부터 스로틀 1.0 · 최대 추력 4.31 kN (M 2.77)</td></tr>
+              <tr><th rowspan="4">③ 상단 로켓</th><td>마하 구간</td><td>M 5.94 ~ 9.30 차단</td><td>M 5.83 ~ 9.754 차단</td><td>M 6.01 ~ 9.755 차단</td></tr>
+              <tr><td>고도 · 시간</td><td>29.7 → 54.84 km · 100.5 s</td><td>29.46 → 58.30 km · 116.8 s</td><td>29.9 → 58.33 km · 114.2 s</td></tr>
+              <tr><td>추진제 · Isp</td><td>JP-7/LOX 149.0 kg · 330 s</td><td>JP-7/LOX 172.8 kg · <strong>330 s</strong></td><td>JP-7/GOX RDE 165.4 kg · <strong>338 s</strong></td></tr>
+              <tr><td>로켓 ΔV 장부</td><td>1,514 − 191 − 105 → 1,219 m/s</td><td>1,670 − 208 − 118 → <strong>1,344 m/s</strong></td><td>1,649 − 203 − 117 → <strong>1,330 m/s</strong></td></tr>
+              <tr><th>최종 결과</th><td>M · h · 판정</td><td>M 9.520 · 58.80 km · <strong>미달</strong></td><td><strong>M 10.008 · 64.13 km · 통과</strong></td><td><strong>M 10.014 · 64.27 km · 통과</strong></td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 16-3. 기준선·A는 <code>traj_3dof_ch2.py</code> 이력 CSV에서 구간별 ∫<i>T</i> d<i>t</i>/(<i>g</i><sub>0</sub> <i>m</i><sub>f</sub>)로 계산한 모델 평균 Isp다. B′는 별도 이력 CSV가 없어 11장 표 8-1의 구간 시간(268.8 s · 114.2 s)과 ΔV 장부에서 추정한 ≈값으로 표시했다. “로켓 ΔV 장부”는 추진 − 항력 − 중력이다.</figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 동적 검증과 모드 천이 한계 — 3-DOF가 드러낸 것</h2>
+        <p>1-D 장부(1장 · 구 10장)는 통로가 비행경로각을 정하고 받음각을 2°로 고정했다. 3-DOF(2장 · 구 11장)는 받음각을 직접 풀고 양력을 쓰면서 <strong>ΔV 장부가 어디서 새는지</strong> 보여 줬다. 이 장의 진단은 그 숫자를 그대로 쓴다.</p>
+        <ul>
+          <li><strong>천음속 벽 — M 0.30 · 18.8 s α 12° 포화.</strong> 이륙 T/W 0.63으로는 M 0.3에서 수평도 못 지킨다(n 0.71 · 고도 0.2 km 처짐). M 1.1 · 9.5 km에서 최대 추력 11,451 N · T/W 2.43으로 천음속을 넘고, 동압 최대는 M 1.33의 37.6 kPa다. 터보 순 ΔV는 1-D 637.9와 3-DOF 637.9 m/s로 같지만, 양력 항력이 +104 m/s, 스로틀이 +91 m/s를 메웠다.</li>
+          <li><strong>DMRJ 구간 — 받음각 4~6°의 값.</strong> 양력 항력으로 항력 ΔV가 618.8 → <strong>758.1 m/s(+139.3)</strong>, 시간이 278.1 → 296.2 s로 늘었다(기준선). M 4.67부터 최대 스로틀. JP-7은 M 5.94(기준선) · <strong>M 5.83(A)</strong> · M 6.01(B′)에서 소진된다.</li>
+          <li><strong>로켓 구간 — 42 km 위 양력 포화.</strong> t 495 s(M 7.36 · 42.6 km)부터 α가 12°에 붙어도 하중배수 n은 0.99 → 0.70으로 떨어진다(C_L 0.25 · q 7.4 → 2.6 kPa). 항력 ΔV +97.4 m/s, 순 ΔV 1,330.3 → 1,218.6 m/s(−111.7). 기준선은 <strong>정점 58.80 km(1.2 km 미달) · 최대 M 9.52</strong>로 판정 미달이다.</li>
+          <li><strong>닫는 열쇠 TVC ±8° — 그리고 그 대가.</strong> 노즐을 8° 기울이면 <i>T</i> sin(<i>α</i> + <i>δ</i>)는 4,800 × sin 20° → 1.64 kN이 되어 수직으로 더해져 무게 2.7 kN을 받친다. A·B′는 TVC로 통과했지만 평균 |δ| 6.3° · 포화 73 s/116.8 s(<strong>62 %</strong>) · 추력 방향 손실 약 2 % · 구동계 질량 3.65 kg(토크 200 N·m) · 공력 형상이 아니라 <strong>로켓이 모자란 양력을 대신 메우는 구조</strong>다.</li>
+          <li><strong>열과 질량.</strong> 재진입 q_w는 기준선 15.04 → A·B′ <strong>16.21 MW/m²(4,282 K)</strong> · q 293.9/294.1 kPa. 12장이 둔두 25 mm + 열유속 상한 1.5로 <strong>1.434 MW/m² · 2,335 K · Q 534 MJ/m² · q_max 85.3 kPa</strong>까지 낮췄다. 질량은 성장 여유 21.18 − TVC 3.65 − TPS +0.87 → <strong>잔여 16.66 kg</strong>이고, 여유 밖으로 +3.6 kg을 더하면 A가 M 9.882 · 63.38 km로 다시 미달한다.</li>
+        </ul>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 16-4. ΔV 장부 — 1-D(1장) vs 3-DOF(2장) [m/s · s]</caption>
+            <thead><tr><th>구간</th><th>방법</th><th>추진</th><th>항력</th><th>중력</th><th>순 ΔV</th><th>시간 [s]</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th rowspan="2">AB 터보젯</th><td>1-D</td><td>1,443.9</td><td>359.4</td><td>446.6</td><td>637.9</td><td>136.9</td><td>α 2° 고정</td></tr>
+              <tr><td>3-DOF</td><td>1,534.6</td><td>463.4</td><td>433.3</td><td>637.9</td><td>139.0</td><td>양력 항력 +104</td></tr>
+              <tr><th rowspan="2">DMRJ</th><td>1-D</td><td>1,789.6</td><td>618.8</td><td>98.1</td><td>1,072.7</td><td>278.1</td><td>M 2.50 → 6.00</td></tr>
+              <tr><td>3-DOF</td><td>1,897.2</td><td><strong>758.1</strong></td><td>91.7</td><td>1,047.4</td><td>296.2</td><td>α 4~6° · JP-7 M 5.94 소진</td></tr>
+              <tr><th rowspan="2">상단 로켓</th><td>1-D</td><td>1,543.1</td><td>93.2</td><td>119.6</td><td>1,330.3</td><td>100.4</td><td>통로 V–h 직선</td></tr>
+              <tr><td>3-DOF</td><td>1,514.0</td><td><strong>190.6</strong></td><td>104.6</td><td>1,218.6</td><td>100.5</td><td>42 km+ α 12° 포화</td></tr>
+              <tr><th>합계</th><td>3-DOF</td><td>4,945.8</td><td>1,412.1</td><td>629.6</td><td><strong>2,903.8</strong></td><td>535.8</td><td>차단 M 9.30 · 54.84 km → 정점 58.80 km</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 16-4. 기준선 480 kg의 장부(3장 · 구 11장 표 6-1). 3-DOF는 스로틀을 더 열어 추진을 169 m/s 더 냈지만, 양력 항력이 341 m/s 늘어 순 ΔV가 137 m/s 줄었다. 닫힌 해 A·B′는 TVC ±8° + RP(+23.8 / +16.4 kg)로 이 차이를 메운 것이다.</figcaption>
+        </figure>
+
+        <h2 id="sec5">5. ④–⑤ 진단 및 개선 출발점 — Problem → 개선 후보 매트릭스</h2>
+        <p>이 장은 “참고 요약”이 아니라 <strong>개선을 시작할 기준판</strong>이다. 사용자가 아직 구체적인 문제점 목록을 말하기 전이므로, 1~3장의 원문 수치에서 <strong>객관적으로 보이는 쟁점만</strong> 가설·체크리스트로 줄 세웠다. 각 항목은 <strong>문제 → 근거 수치 → 원인 → 개선 후보(MDO 레버) → 검증 방법</strong> 순이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 16-5. Problem → 개선 후보 매트릭스 (진단·가설 · 우선순위 P0~P2)</caption>
+            <thead><tr><th>문제 (우선순위)</th><th>원문 수치 · 근거</th><th>원인</th><th>개선 후보 (MDO 레버)</th><th>검증 · 기대(가설)</th></tr></thead>
+            <tbody>
+              <tr><th>P1 · 문제 ①-A<br>DMRJ M 2.5 시동 불가 · 천이 공백<br><strong>(P0 · 최우선)</strong></th><td>p21-ch10 표 2-1 “터보젯 M 0.30 → 2.50 · DMRJ M 2.50 → 6.00” · p21-ch11 표 3-1 “M ≥ 2.50 → DMRJ” · M 2.5 · 18.6–19.0 km <i>T</i><sub>0</sub> <strong>487.5 K(214 °C)</strong> &lt; JP-7 자발화 <strong>555 K(282 °C)</strong> · M 2.5 <i>T</i><sub>t2</sub> 487 K</td><td>AB 터보젯 상한을 M 2.50으로 자르고, 같은 점에서 DMRJ를 켠다. M 2.5는 아음속 램제트의 하한 가장자리이며 DMRJ 실효 시동(~3.5+) 아래다. J58은 M 2.2~3.2를 블리드 바이패스로 버틴다</td><td><strong>① J58형 블리드 바이패스 6관</strong>으로 AB 터보젯 상한을 M 3.0~3.2로 연장<br><strong>②</strong> M 2.5~3.5(또는 ~4.0) 구간을 <strong>순수 램제트</strong>(물리 목 · 화염유지기 · TEB/에틸렌 파일럿)로 메우기<br><strong>③</strong> 보조 로켓/이젝터(<strong>RBCC</strong>)로 M 3.5~4.5까지 가속<br><strong>④ DMRJ 시동 마하 상향(M 3.5~4.5+)</strong></td><td>3-DOF(<code>traj_3dof_ch2.py</code>) 전환 조건을 M 3.5~4.5로 바꿔 재적분 · 전환·가속 질량을 16.66 kg 잔여 안에서 계산 · 기대: M 2.5~3.5 구간의 비물리 연소 제거, DMRJ 구간 시작 Isp가 1,900 s→문헌 대역으로 내려오는 대신 <strong>연소는 성립</strong></td></tr>
+              <tr><th>P2 · DMRJ Isp 낙관<br>(P0~P1)</th><td>자체 모델 DMRJ <strong>1,881~1,987 s</strong>(M 2.5~3.5) · 1,539 s(M 6.0) vs 문헌 JP-7 램/스크램 <strong>1,000~1,500 s</strong> · p21-ch10 미결 ③ “DMRJ Isp 낙관”</td><td>이상 팽창 · η_n 0.95 · η_b 0.95 · π_DMRJ 0.82 · <i>T</i><sub>t7</sub> 2,500 K. 초음속 연소 손실 · 혼합 손실 · 점화 지연 없음</td><td>DMRJ Isp를 문헌 곡선 대역으로 보수화(η_b 0.8~0.85 · π_d,ram · 팽창 손실 반영) · <i>T</i><sub>t7</sub> 2,500 → 2,200~2,300 K 민감도 · A_cap 재사이징</td><td>10장의 민감도(<i>T</i><sub>t7</sub> 2,200 K)와 11장 표 7-2(DMRJ/로켓 Isp)를 A·B′에 다시 적용 · 기대: M0 · RP · A_cap이 얼마나 오르는지 정량화</td></tr>
+              <tr><th>P3 · 고마하 급락 · 로켓 절벽<br>(P1)</th><td>DMRJ M 6.0 <strong>1,079 N</strong>(순 +252 N) → M 6.5 369 N → <strong>M 6.79 추력 0</strong>(<i>T</i><sub>t2</sub> 2,332 K vs 2,500 K) · A M 5.83 / B′ M 6.01에서 로켓 <strong>330/338 s</strong>(−80 %) · 로켓 116.8/114.2 s</td><td><i>T</i><sub>t7</sub> 2,500 K로는 <i>T</i><sub>t2</sub>가 차오르며 가열 여유가 0이 된다. 초음속 연소(스크램) 모드가 모델에 없다</td><td>① <strong>초음속 연소(스크램) 모드 추가</strong>(M 4.5~6.5) · ② <i>T</i><sub>t7</sub> 상향 + 재생냉각/C-SiC · ③ JP-7 → LH₂ 또는 혼합 연료(그림 16-3의 체적 대가 유념) · ④ 상단 Isp 330 → 338(RDE) / 380(H₂ 상단, 10장 +15 kg)</td><td>스크램 모델을 q 30 kPa 통로에 얹어 재적분 · 상단 ΔV 1,344 → ? · 로켓 RP 172.8 kg 감소 여부를 3-DOF로 확인</td></tr>
+              <tr><th>P4 · 저마하 AB 터보젯 Isp 함정<br>(P1)</th><td>모델 Isp M 0.30 <strong>535 s</strong> · M 1.10 1,430 s · M 2.50 2,000 s · 이륙 T/W 0.63 · α 12° 포화 18.8 s · n 0.71 · 문헌 JP-7 터보젯 2,100~2,400 s</td><td>M 0.3부터 <i>T</i><sub>t7</sub> 1,950 K 최대 재열 · 모델이 저마하를 비관적으로 계산. 실제 이륙은 AB 부분·드라이 스케줄</td><td>저마하 스로틀 스케줄(T_t7 가변) · 이륙 T/W 상향(코어 3.0 kN) · 캐터펄트/모선 투하 · a_t 정책(5.0 → 에너지 상승)</td><td>터보 구간 JP-7 47.2 kg · 시간 139.8 s가 얼마나 주는지 · 이륙 활주(M &lt; 0.3) 모델 보완</td></tr>
+              <tr><th>P5 · 42 km+ 양력 포화 → TVC<br>(P1~P2)</th><td>기준선 정점 <strong>58.80 km</strong> · M 9.52 미달 · 42.6 km부터 α 12° 포화(n 0.99→0.70) · TVC 평균 |δ| 6.3° · 포화 73 s/116.8 s(62 %) · 질량 3.65 kg · RP +23.8 kg(A) / +16.4 kg(B′)</td><td>q가 7.4 → 2.6 kPa로 떨어지며 α 12° 양력이 1.9 → 0.7 kN. 로켓이 양력 부족분을 추력 방향으로 메운다</td><td>① 형상 <i>S</i><sub>ref</sub>·α 상한 확대 · ② 로켓 통로를 V–h 직선 대신 <strong>양력·동압 통로</strong>로 재설계 · ③ TVC 상시화(질량 3.65 kg) · ④ 차단점 상향(RP 분배)</td><td>TVC 없는 A가 만족하는 q–α 통로 탐색 · 기대: RP 172.8 kg과 TVC 질량 3.65 kg의 동시 절감</td></tr>
+              <tr><th>P6 · 질량 여유 · B′ 기술 성숙도<br>(P2)</th><td>성장 여유 21.18 − TVC 3.65 − TPS +0.87 → <strong>잔여 16.66 kg</strong> · 여유 밖 +3.6 kg이면 A M 9.882 미달 · B′ 이점 <strong>7.4 kg</strong> · RDE 6장 440 N · 0.5~3 s · TRL 3~4 vs 114.2 s</td><td>개선안마다 질량 비용이 잔여 16.66 kg에서 빠진다. B′는 RDE 3 s → 114.2 s(38배) · 100 kHz+ 계측이 관문</td><td>개선안 질량 비용 선합산(블리드 튜브 · 램 화염유지기 · 점화 파일럿 · 스크램 라이너) · A 기준선 유지 + B′ 업그레이드 트랙 · TPS 25.82 kg 재확인</td><td>각 개선안을 10장 질량 모델에 넣어 M0 · 잔여 여유 표를 다시 닫기</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 16-5. <strong>Problem → 개선 후보 매트릭스.</strong> 문제 P1(천이 공백)은 사용자가 직접 짚은 것이고, 나머지는 1~3장 원문 수치에서 객관적으로 보이는 쟁점을 가설로 정리한 것이다. 개선 후보의 최종 선택과 우선순위는 사용자의 구체적 문제 지적 이후 확정한다.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <strong>다음 MDO 반복 — 세 축으로 먼저 돌려 본다 (검토 가설)</strong><br>
+          <b>축 ① — 터보젯 상한 연장.</b> J58형 <b>블리드 바이패스 6관</b>을 챌린지 2 코어(π_c 5.0 · F_class 2.5 kN)에 얹어 상한을 M 2.50 → <b>M 3.0~3.2</b>로 늘린다. M 2.2에서 개방해 M 3.2에서 우회비 20~25 % — J58이 이미 증명한 길이다(13편 2장 · 5장).<br>
+          <b>축 ② — M 2.5~3.5(또는 ~4.0) 공백 메우기.</b> 세 후보를 같은 무게·같은 A_cap에서 비교한다 — (a) <b>순수 램제트</b>(물리 목 · 화염유지기 · TEB/에틸렌 파일럿), (b) <b>RBCC 보조 로켓/이젝터</b>로 M 3.5~4.5까지 가속, (c) 모선/부스터 분리(단일기체 조건과 충돌하므로 최후).<br>
+          <b>축 ③ — DMRJ 시동 마하 상향.</b> 모드 전환을 M 2.50 → <b>M 3.5~4.5+</b>로 올리고, 3-DOF(<code>traj_3dof_ch2.py</code>)로 A·B′를 다시 적분한다. 기대 효과는 세 가지로 검산한다 — DMRJ 구간 시간(257.5/268.8 s) 변화 · JP-7 소진 마하(5.83/6.01 → ?) · RP 172.8/165.4 kg과 M0(503.8/496.4 kg) 변화.
+        </div>
+
+        <div class="callout">
+          <strong>이 장의 답을 한 줄로 줄이면 이렇다.</strong>
+          <strong>“챌린지 2는 M 2.50에서 AB 터보젯을 끄고 M 2.50에서 DMRJ를 켜는데, 그 점의 정온도는 487.5 K(214 °C)로 JP-7 자발화 555 K(282 °C)보다 68 K 낮다. J58은 M 2.2 블리드 바이패스로 M 3.2까지 가고(M 3.2 순항 1,900 s), 챌린지 2의 DMRJ는 M 6.0에서 여유 642 K만 남아 M 6.79에 추력이 0이 되며, A·B′는 그 전에 M 5.83/6.01에서 330/338 s 로켓으로 −80 % 절벽을 맞는다. 고칠 곳은 첫 번째 칸부터다 — 터보젯을 M 3.0~3.2로 늘리고, M 2.5~3.5를 램제트·RBCC로 메우고, DMRJ를 M 3.5~4.5+에서 켠 뒤 3-DOF로 다시 적분한다.”</strong>
+        </div>
+
+        <h2 id="sec6">6. 열린 결정 · 참고 문헌 · 출처</h2>
+        <div class="callout">
+          <strong>열린 결정 (사용자 확인 대기 · 검토 가설)</strong><br>
+          ① <strong>사용자가 짚을 구체적 문제점</strong> — 이 장은 “문제점이 있어서 거기서부터 개선해 나갈거야”에 맞춘 기준판이다. 표 16-5의 P1~P6 중 무엇을 첫 번째로 고칠지, 또는 표에 없는 다른 문제(예: 흡입구·형상·열)가 있는지는 사용자 몫이다.<br>
+          ② <strong>축 ①·②·③의 순서와 조합</strong> — 터보 M 3.2 연장 + 램제트 공백 메우기 + DMRJ M 3.5+ 상향은 따로도, 한 묶음으로도 3-DOF에서 시험할 수 있다.<br>
+          ③ <strong>DMRJ Isp 보수화 수준</strong> — 문헌 JP-7 대역(1,000~1,500 s) 어디에 놓을지(엔진 효율 가정)에 따라 A_cap과 RP가 크게 움직인다.<br>
+          ④ <strong>J58형 블리드 바이패스의 질량 비용</strong> — 6관·밸브·가변 IGV를 480~504 kg급에 축소했을 때의 질량·복잡도는 아직 계산하지 않았다(잔여 16.66 kg과 견주어야 한다).<br>
+          ⑤ <strong>기준선 A 유지 여부</strong> — 이 진단의 개선으로 RDE B′의 이점(7.4 kg)이 커지면 A·B′ 구도가 바뀔 수 있다. 현재 권고는 12장 그대로 A.
+        </div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch10.html">★ 실현형 챌린지 1장(구 10장, 초안). [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 진짜로 60 km · M 10을 닫는 설계점 사이징</a> · <a href="p21-ch11.html">★ 실현형 챌린지 2장(구 11장, 초안). [챌린지 2-2] 단일기체 TRBCC — 진짜 3-DOF 궤적 검증: h ≥ 60 km · M ≥ 10.0은 정말 통과하는가?</a> · <a href="p21-ch12.html">★ 실현형 챌린지 3장(구 12장, 초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도</a> · <a href="p22-ch02.html">13편 2장. J58(JT11D-20) 종단면 해부 — 9단 압축기 · 8캔 연소기 · 6개 블리드 바이패스 튜브</a> · <a href="p22-ch05.html">13편 5장. J58 전 구간 스윕 — 마하 0.0 → 3.2, 33점</a> · <a href="appendix2.html">부록 2. 항공기·추진기관 개발 응용 수식 편</a> · <a href="p21-ch15.html">★ 축소형 vs 실현형 비교 2장(구 15장, 초안). 전 단계 궤적 한눈 비교</a></p>
+        <p class="sources"><strong>문헌 출처 (그림 16-1~3 · 본문 대역)</strong> — Segal, C. (2010), <em>The Scramjet Engine: Processes and Characteristics</em>, Cambridge Univ. Press, Fig. 1.1(개략 곡선, McClinton 2002 인용) · Segal, C. (2004), “Propulsion Systems for Hypersonic Flight”, RTO-EN-AVT-116(Fig. 1, Billig 1996a) · Fry, R. S. (2004), “A Century of Ramjet Propulsion Technology Evolution”, <em>J. Propulsion and Power</em> 20(1), 27–58, <a href="https://doi.org/10.2514/1.9178" rel="noopener">doi:10.2514/1.9178</a> · Heiser, W. H. &amp; Pratt, D. T. (1994), <em>Hypersonic Airbreathing Propulsion</em>, AIAA Education Series, <a href="https://doi.org/10.2514/4.470356" rel="noopener">doi:10.2514/4.470356</a> · Whitlow, W., Blech, R. A., Blankson, I. M. (2001), “Innovative Airbreathing Propulsion”, NASA/TM-2001-210564(NTM-2001-210564) · Conners, T. R. (1997), “Predicted Performance of a Thrust-Enhanced SR-71 Aircraft with an External Payload”, NASA TM-104330(J58 · M 2.2 블리드 바이패스 6관 · 34,000 lbf) · Roberts, K. (2008), “Analysis and Design of a Hypersonic Scramjet Engine with a Starting Mach Number of 4.00”, Univ. of Texas at Austin(M 6 탄화수소 스크램 Isp ~1,000 s · 상한 ~1,500 s · AIAA 2009-1255) · U.S. Air Force, “X-51A Waverider” Fact Sheet(고체 부스터 M 4.5 · 에틸렌 점화 → JP-7 · M 5.1) · JP-7 자발화 555 K · flash 60 °C · 밀도 779~806 kg/m³(RCAIDE JP7 · Roberts 2008 · Wikipedia “JP-7” · SR-71A-1 Flight Manual).</p>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>traj_3dof_ch2.py</code>의 모드 전환 조건(M 2.50 이상)을 <code>3.50</code>·<code>4.00</code>으로 바꿔 A의 DMRJ 구간이 몇 초로 늘고 JP-7이 어느 마하에서 바닥나는지 보기. ② <code>dmrj_thrust</code>를 M 2.5~7.0에서 0.1씩 스윕해 추력이 0이 되는 M 6.79와 <i>T</i><sub>t2</sub> 2,332 K를 직접 얻기. ③ 정온도 식 <i>T</i><sub>∞</sub>(1 + 0.2<i>M</i><sup>2</sup>)으로 자발화 555 K 교차 마하(2.79)와 M 3.2 · 25.9 km의 <i>T</i><sub>0</sub> 678.3 K를 손으로 구하기. ④ 거의 같은 식으로 J58의 TSFC 1.9 lb/(lbf·h) → Isp 1,895 s를 계산하기. ⑤ 87.47 kg ÷ 800 kg/m³ → 109.3 L와 35.0 kg ÷ 71 kg/m³ → 493 L를 비교해 체적 비추력이 왜 JP-7을 고르게 했는지 확인하기. ⑥ 표 16-5의 P1 개선 후보(블리드 바이패스 · 램 화염유지기 · 파일럿 점화)의 질량을 잔여 16.66 kg 안에 넣을 수 있는지 어림하기.
+        </div>
+
+        <section class="formula-card" id="eq-16-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 16-3</span><h3 class="formula-card__title">손계산 예제 2문항 — M 2.5 천이 공백 검산과 A 로켓 구간 Isp 검산</h3></div>
+          <p class="formula-card__where">예제 1: M 2.50 · 18.6 km 성층권(<i>T</i><sub>∞</sub> 216.65 K) · A_cap 0.1437 m² · ρ 0.1102 kg/m³ · V 737.8 m/s · η_cap 0.95<br>예제 2: 닫힌 해 A 로켓 구간 — 4,800 N · Isp 330 s · RP 172.8 kg · m_ign 415.25 kg → m_cut 243.38 kg · 116.8 s · ΔV 장부 1,670 − 208 − 118 = 1,344 m/s</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">예제 1 (1)</span><span class="eq-body"><i>T</i><sub>0</sub> = 216.65 (1 + 0.2 × 2.5<sup>2</sup>) = <strong>487.5 K (214.3 °C)</strong> &lt; JP-7 자발화 555 K → <strong>68 K 부족</strong></span></div>
+            <div class="eq-line"><span class="eq-label">예제 1 (2)</span><span class="eq-body">자발화 도달 마하 <i>M</i> = √[(555/216.65 − 1)/0.2] = <strong>2.79</strong> → M 2.5~2.79는 불가 · 실효 시동 ~3.5+면 공백 폭 <strong>≈ 1.0~2.3 마하</strong></span></div>
+            <div class="eq-line"><span class="eq-label">예제 1 (3)</span><span class="eq-body"><i>ṁ</i> = 0.95 × 0.1102 × 737.8 × 0.1437 = <strong>11.10 kg/s</strong> · DMRJ 모델 F 10,141 N · 0.550 kg/s → <strong>1,881 s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">예제 2 (1)</span><span class="eq-body"><i>I</i><sub>sp</sub> = 4,800 / (1.4828 × 9.80665) = <strong>330 s</strong> · 연소 시간 172.8/1.4828 = <strong>116.5 s</strong> (실제 116.8 s)</span></div>
+            <div class="eq-line"><span class="eq-label">예제 2 (2)</span><span class="eq-body">이상 ΔV = 330 × 9.80665 × ln(415.25/243.38) = 3,236 × 0.5342 = <strong>1,729 m/s</strong> → TVC·α cos 손실 ×0.966 → <strong>1,670 m/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">예제 2 (3)</span><span class="eq-body">장부 1,670 − 항력 208 − 중력 118 = <strong>1,344 m/s</strong> · 차단 M 9.754 · 58.30 km → 관성 상승 <strong>h_max 64.13 km</strong></span></div>
+          </div>
+        </section>
+
+        <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-28</strong> — 4장 신설(검토). ★ 실현형 챌린지에 <code>p21-ch16.html</code>을 4장으로 추가(1~3장은 pager 연결만). 그림 16-1~16-3(2000 px 이상) 신규, 표 16-1~16-5 · 수식 카드 3 · 손계산 2문항 · 약어 한 줄 풀이 신규. 2026-12-28 사용자 요청 “챌린지 2에서 엔진별 작동 범위 마하수 vs isp 그래프를 하나의 장으로” + 맥락 “문제점이 있어서 거기서 부터 개선해 나갈거야” + 지적 “J58 engine은 운용 범위가?” · “dmrj는 마하 2.5에서 부터 작동할 수 없어” 반영 → 진단·개선 기준판 · URL <code>p21-ch16.html</code>.</p>
+
+        <h2 id="abbr">약어 한 줄 풀이</h2>
+        <ul>
+          <li><strong>Isp</strong> — Specific impulse · 비추력 — 추력을 연료 무게유량으로 나눈 값으로, “연료 1 kgf가 1초 동안 내는 추력(초)”이다. 클수록 같은 임무에 연료를 덜 싣는다.</li>
+          <li><strong>AB</strong> — Afterburner · 애프터버너(재연소 장치) — 터빈 뒤 배기 가운데에 다시 연료를 뿌려 태우는 장치. 추력을 크게 키우지만 비추력은 내려간다.</li>
+          <li><strong>TRBCC</strong> — Turbojet–Ramjet Based Combined Cycle · 터보젯–램제트 기반 복합 사이클 — 터보젯과 램제트(여기서는 DMRJ)를 한 덕트에 함께 넣어 모드마다 바꿔 쓰는 기관 방식.</li>
+          <li><strong>RBCC</strong> — Rocket-Based Combined Cycle · 로켓 기반 복합 사이클 — 로켓을 저속 가속과 이젝터(주변 공기를 빨아들이는 장치)에 쓰고 고속에서 램/스크램으로 넘기는 복합 사이클.</li>
+          <li><strong>TBCC</strong> — Turbine-Based Combined Cycle · 터빈 기반 복합 사이클 — 터빈 엔진으로 저속을, 램/스크램으로 고속을 맡기는 복합 사이클.</li>
+          <li><strong>DMRJ</strong> — Dual-Mode Ramjet · 이중모드 램제트 — 아음속 램 연소(램 모드)와 초음속 연소(스크램 모드)를 한 연소실에서 전환하는 램제트. 실효 시동은 대략 M 3.5 이상으로 본다.</li>
+          <li><strong>RDE</strong> — Rotating Detonation Engine · 회전 폭연 엔진 — 연소실 안을 폭연파가 한 방향으로 돌며 연소하는 엔진. 10·11장 B′에서는 상단 로켓 대신의 후보(Isp 338 s)다.</li>
+          <li><strong>JP-7</strong> — Jet Propellant 7 · JP-7 등유 계열 항공유 — SR-71을 위해 만든 고인화점·고열안정성 연료. 인화점 60 °C · 자발화 555 K(282 °C) · 밀도 약 800 kg/m³ · LHV 43 MJ/kg.</li>
+          <li><strong>LH₂</strong> — Liquid Hydrogen · 액체 수소 — 밀도 71 kg/m³로 JP-7의 1/11 수준. 무게 기준 Isp는 2.3배 좋지만 체적 비추력은 약 1/5이다.</li>
+          <li><strong>LCH₄</strong> — Liquid Methane · 액체 메탄 — 밀도 422 kg/m³의 극저온 연료. 10장의 이전 검토(645 kg)에서 JP-7로 대체됐다.</li>
+          <li><strong>RP-1</strong> — Rocket Propellant 1 · 로켓용 등유 — 밀도 약 810 kg/m³. JP-7과 체적 비추력은 비슷하지만 열안정성(코킹)에서 JP-7이 SR-71급 재생냉각에 유리하다.</li>
+          <li><strong>LOX</strong> — Liquid Oxygen · 액체 산소 — 로켓의 산화제(비점 90 K). JP-7/LOX 압력식 로켓이 챌린지 2 A의 상단(Isp 330 s · 4,800 N)이다.</li>
+          <li><strong>GOX</strong> — Gaseous Oxygen · 기체 산소 — JP-7/GOX 모델 RDE(B′)의 산화제 형태. 8장 c* 비 0.923에서 Isp 338 s가 나왔다.</li>
+          <li><strong>TEB</strong> — Triethylborane · 트리에틸보레인 — 공기에 닿으면 스스로 타오르는 점화 보조제. SR-71은 J58과 애프터버너 점화에 TEB를 썼다(기당 16발).</li>
+          <li><strong>TVC</strong> — Thrust Vector Control · 추력 편향 제어 — 노즐을 짐벌로 기울여 추력 방향을 바꾼다. 닫힌 해 A·B′는 로켓을 ±8°(평균 6.3°) 기울여 양력 부족분을 메운다.</li>
+          <li><strong>3-DOF</strong> — Three Degrees of Freedom · 3자유도 — 점질량의 위치 x · 고도 h · 속도 V · 비행경로각 γ만 푸는 궤적 운동 모델. 받음각 α를 양력에서 역보간한다.</li>
+          <li><strong>RK4</strong> — Runge–Kutta 4th order · 4차 룽게–쿠타 — 시간 적분을 4차 정확도로 하는 고전 수치 기법(스텝 0.25 s).</li>
+          <li><strong>MDO</strong> — Multidisciplinary Design Optimization · 다분야 설계 최적화 — 엔진·형상·질량·열·궤적을 한 반복 루프로 함께 조정하는 설계 방법.</li>
+          <li><strong>CJ</strong> — Chapman–Jouguet · 채프먼–주게 — 폭연파와 충격파·연소의 정합 조건으로, 회전 폭연(RDE)의 이론 매칭 속도(CJ 속도)를 정할 때 쓴다.</li>
+          <li><strong>q</strong> — Dynamic pressure · 동압 — “움직임 압력”. <i>q</i>는 ½<i>ρV</i><sup>2</sup>이며, 터보 천음속 최대 37.6 kPa · DMRJ 통로 30.0 kPa · M 10에서 1.4 kPa다.</li>
+          <li><strong>T₀ · T_t2 · T_t7</strong> — Stagnation (total) temperature · 정온도(총온도) — “본래 온도 + 움직임 열 몫”. 자유류 T₀는 <i>T</i><sub>∞</sub>(1 + 0.2<i>M</i><sup>2</sup>), 엔진 단면의 T_t2~T_t7은 같은 압축·가열 경로의 온도다. AB T_t7 1,950 K · DMRJ T_t7 2,500 K.</li>
+          <li><strong>q_w · T_rad</strong> — Stagnation-point heat flux · radiation equilibrium temperature — 둔두 정체점에 들어오는 대류 열유속과 그 열을 복사로 내보낸 평형 온도. 재진입 최대 16.21 MW/m² · 4,282 K.</li>
+          <li><strong>TPS</strong> — Thermal Protection System · 열보호 시스템 — 재진입 열을 견디는 둔두(C/C+UHTC) · C-SiC · 실리카 타일 · 절연 · 실의 총칭(25.82 kg).</li>
+          <li><strong>C/C · C-SiC · UHTC</strong> — Carbon–Carbon · 탄소-탄소 복합재 / 탄화규소 세라믹 기지 복합재 / Ultra-High-Temperature Ceramic · 초고온 세라믹 — 챌린지 2 TPS의 소재 네 갈래. C-SiC 복사 한계는 2,000 K에서 0.7712 MW/m².</li>
+          <li><strong>USSA1976</strong> — U.S. Standard Atmosphere 1976 · 미국 표준 대기 1976 — 밀도 ρ(h) · 온도 T(h) · 음속 a(h)를 고도별로 주는 8층 표준 대기.</li>
+          <li><strong>TRL</strong> — Technology Readiness Level · 기술성숙도 — 기술이 몇 단계까지 실증됐는지 나타내는 1~9 등급. RDE 상단은 TRL 3~4(440 N · 0.5~3 s)로 본다.</li>
+        </ul>
+
+        <div class="callout">
+          <strong>다음 장 — ★ 축소형 vs 실현형 비교 1장(구 13장)으로 이어진다: 기체 형상 정의서 v0.2 — 3면도 · 치수선 · AR 1.65 정합 &amp; 3D 외형(STL/OBJ)</strong>
+          ★ 실현형 챌린지 1~3장 뒤에 이 진단 장(4장)이 붙었다. 실현형의 닫힌 해 A · B′를 견줄 형상 기준은 <a href="p21-ch13.html">★ 축소형 vs 실현형 비교 1장(구 13장, 초안). 기체 형상 정의서 v0.2 — 3면도 · 치수선 · AR 1.65 정합 &amp; 3D 외형(STL/OBJ)</a>에 있다.
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p21-ch12.html">
+          <span class="k">이전 글</span>
+          <span class="t">★ 실현형 챌린지 3장(구 12장, 초안 · 완결). [챌린지 2-3 · 완결] 닫힌 해 A vs B · 재진입 15~16 MW/m² TPS · TVC ±8° · 재활용 회수 — 오버-언더 통합 배치도</span>
+        </a>
+        <a class="next" href="p21-ch13.html">
+          <span class="k">다음 글</span>
+          <span class="t">★ 축소형 vs 실현형 비교 1장(구 13장, 초안). 기체 형상 정의서 v0.2 — 3면도 · 치수선 · AR 1.65 정합 &amp; 3D 외형(STL/OBJ)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
