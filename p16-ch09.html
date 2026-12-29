@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10편 9장. TriJet과 로켓 보조 TBCC(TRRE·XTER) — M 2.5~4.0 천이 공백을 푸는 3채널 복합사이클 — 바람과 불의 공학</title>
+<meta name="description" content="TriJet(Aerojet)·TRRE(BPMRI)·XTER(샤먼대) 3대 로켓 보조 TBCC 계열 비교 — ACCII 3D 내전식 가변 흡입구(총수축비 7.03·내수축비 2.03·shock-on-lip M 7.0)와 SAC(지속 공력 목), ERJ 이젝터 혼합 1D 수식 카드 6장과 기호·단위 표, 파이썬 1D 스윕(trijet_erj_1d.py·CSV 284행)으로 본 순수 TBCC·TriJet·R+TBCC·터보램제트 네 구성 비교, NASA 랭글리 풍동·8-ft HTT·X-43A·X-51A 실사 사진 4장, ★ 실현형 챌린지 2에의 ERJ 가교 정량 검토, 예제 3문항.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p16-ch09.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="10편 9장. TriJet과 로켓 보조 TBCC(TRRE·XTER) — M 2.5~4.0 천이 공백을 푸는 3채널 복합사이클">
+<meta property="og:description" content="TriJet·TRRE·XTER 비교, ACCII 3D 내전식 가변 흡입구와 SAC, ERJ 이젝터 혼합 1D 수식 6장, 파이썬 스윕(trijet_erj_1d.py·CSV 284행), 실사 4장, ★ 챌린지 2 ERJ 가교 검토, 예제 3문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p16-ch09.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p16-ch09-fig1-trijet-arch.png">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:section" content="10편 · 엔진별 1차원·사이클 해석 실전 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "10편 9장. TriJet과 로켓 보조 TBCC(TRRE·XTER) — M 2.5~4.0 천이 공백을 푸는 3채널 복합사이클",
+  "description": "TriJet·TRRE·XTER 비교, ACCII 3D 내전식 가변 흡입구와 SAC, ERJ 이젝터 혼합 1D 수식 6장, 파이썬 스윕(trijet_erj_1d.py·CSV 284행), 실사 4장, ★ 챌린지 2 ERJ 가교 검토, 예제 3문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "url": "https://sangwookjin.github.io/p16-ch09.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p16-ch09.html",
+  "image": "https://sangwookjin.github.io/assets/img/p16-ch09-fig1-trijet-arch.png",
+  "articleSection": "10편 · 엔진별 1차원·사이클 해석 실전 총람",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p16-outline">10편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 시험 · 해석 · 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석 · 사이클</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p16-outline">10편 · 엔진별 1차원·사이클 해석 실전 총람</a>
+        </nav>
+        <p class="eyebrow">10편 · 엔진별 1차원·사이클 해석 실전 총람 · 9장</p>
+        <span class="chip">10편 · 9장</span>
+        <h1>TriJet과 로켓 보조 TBCC(TRRE·XTER) — <span style="white-space:nowrap">M 2.5~4.0 천이 공백을</span> <span style="white-space:nowrap">푸는 3채널 복합사이클</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 30.</span>
+          <span>약 42분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">기성 M 2.5급 터빈은 M 2.5에서 숨이 차고, DMRJ(이중모드 램제트)는 M 4가 돼야 제대로 켜진다. 그 사이 <strong>천이 공백(thrust pinch)</strong>을 어떻게 메우느냐가 TBCC(터빈 기반 복합 사이클)의 승부처다. 이 장은 <strong>TriJet(터빈 + ERJ + DMRJ 3채널)</strong>, <strong>TRRE(터보 + 로켓 2기 + 램/스크램)</strong>, <strong>XTER(4채널 3엔진)</strong> 세 계열을 비교하고, <strong>ACCII 3D 내전식 가변 흡입구</strong>와 <strong>SAC(지속 공력 목)</strong>를 해부한 뒤, ERJ 이젝터 혼합 <strong>1D 수식 카드 6장</strong>과 파이썬 스윕(<code>trijet_erj_1d.py</code>·CSV 284행), NASA 랭글리 시험 사진 4장, <strong>★ 실현형 챌린지(챌린지 2)에의 ERJ 가교 검토</strong>, 뒤쪽 예제 3문항까지 이어 간다. 이 장으로 10편이 <strong>10 / 10</strong>으로 완결된다.</p>
+      </header>
+
+      <div class="prose">
+        <div class="callout">
+          <b>변경 기록 · 2026-12-30 — 신규 발행 (10편 9장 · TriJet과 로켓 보조 TBCC, URL: p16-ch09.html)</b> — 2026-12-29 사용자 요청 “트라이젯에 관해서도 자세히 정리해줘” → “ㅇㅇ” 승인에 따라 8장(터보램제트) 직후 9장으로 발행했다. ‘자세히’ 기준(2026-12-24)에 따라 ① 1D 수식 카드 6장 + 모든 기호·단위 표 ② 흑백 동판화풍 도해 2장(그림 9-1·9-2) + 2,400 px 차트 2장(그림 9-3·9-4) ③ 뒤쪽 수치 예제 3문항(손계산 = <code>trijet_erj_1d.py</code> 출력) ④ 파이썬 스윕 스크립트 · CSV(284행)를 담았다. 10편의 마지막 장이며, 8장의 다음 글 pager 와 11편 프롤로그의 이전 글 pager 를 이 장으로 잇는다.
+        </div>
+
+        <h2 id="sec1">1. 왜 TriJet인가 — M 2.5~4.0 ‘천이 공백’을 세 번째 채널로 메운다</h2>
+        <p>8장 끝에서 우리는 터보제트와 램제트를 한 몸에 얹는 <strong>터보램제트(Turboramjet)</strong>를 해부했다. 그 장 그림 8-1(c)에 <strong>M 2.5~3.5(문헌에 따라 4.0)</strong>의 <strong>천이 공백(thrust pinch, 추력 골짜기)</strong>이 회색 띠로 그려져 있었다. 이 장은 바로 그 띠를 어떻게 메우는지를 다룬다.</p>
+        <p>공백은 두 엔진의 벽이 서로 어긋나서 생긴다. <strong>터보제트(turbojet)</strong>는 M 2.5 부근에서 압축기 입구 정온도 <i>T</i><sub>02</sub>가 <strong>487.5 K</strong>에 이르고, 압축기가 더 눌러 주면 출구 온도 <i>T</i><sub>03</sub>이 재료 한계(10편 기준 1,100 K)를 넘는다. 반대로 <strong>DMRJ(Dual-Mode RamJet · 이중모드 램제트)</strong>는 그 아래 마하수에서 아직 제 힘을 못 쓴다 — JP-7 자발화온도 555 K에 닿는 마하수가 M 2.79(8장 계산)이고, 문헌의 실효 DMRJ 시동은 <strong>M 3.5 이상</strong>이다. 그래서 M 2.5에서 터보가 내려가고 M 4.0에서 램이 올라오는 사이에 <strong>아무도 책임지지 않는 구간</strong>이 생긴다.</p>
+        <p>미국 Aerojet은 이 공백을 두 가지 방법으로 풀려 했다. 첫째가 <strong>PyroJet</strong> — 터빈 두 기와 DMRJ를 붙이고 <strong>M 4.5급 RTA 터빈</strong>으로 터보 구간을 늘리는 안이었다. 그러나 RTA(Ram-Air Turbojet, 램 압축 보조 터빈)는 기술 성숙도가 낮아 개발 위험이 너무 컸다. 그래서 2007년 Aerojet은 특허(US Patent 7,216,474)에서 <strong>세 번째 채널</strong>을 꺼낸다 — 터빈 옆에 <strong>ERJ(Ejector RamJet · 이젝터 램제트)</strong>를 하나 더 얹어, 기성 M 2.5급 터빈이 멈추는 지점부터 DMRJ가 제 몫을 하는 지점까지를 로켓의 힘을 빌려 잇는 <strong>TriJet</strong>이다.</p>
+        <p>“TriJet”이라는 이름은 <strong>세 개의 추력 발생기</strong>에서 왔다 — ① <strong>터빈 채널</strong>(기성 M 2.5급 터보제트), ② <strong>ERJ 채널</strong>(로켓 제트로 공기를 끌어들이는 이젝터 + 램 연소), ③ <strong>DMRJ 채널</strong>(M 4 이상 램/스크램). 셋이 흡입구 하나, 노즐 하나를 공유한다. 6장에서 본 갈래로 말하면 <strong>T+RBCC</strong>(터빈 + 로켓 기반 복합 사이클, 로켓을 덕트 안에 넣는 방식)의 한 형태다.</p>
+        <p>Boeing과 Aerojet의 공동 연구(AIAA 2009-7420, Siebenhaar &amp; Bogar)는 <strong>JP-10</strong>(탄화수소 항공유)을 쓰는 <strong>길이 75 ft(약 22.9 m)</strong>의 M 7 순항 기체에 PyroJet과 TriJet을 각각 얹어 <strong>항속거리</strong>로 견주었다. 결과는 놀라울 만큼 단순하다 — <strong>두 개념의 항속거리는 10 % 이내</strong>였다. M 4급 터빈을 기다리지 않고 기성 M 2.5급 터빈과 ERJ로도 비슷한 거리를 낼 수 있다는 것이 TriJet의 주장이었다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch09-fig1-trijet-arch.png" width="2600" height="1760" loading="lazy" decoding="async" alt="세 패널 흑백 단면도. A. Aerojet TriJet: 왼쪽 3D 내전식 흡입구 뒤로 위 터보 채널(압축기·연소기·터빈), 가운데 ERJ 채널(로켓 이젝터와 후연소), 아래 DMRJ 채널(코어 버닝 연소실)이 나뉘고, 오른쪽 공용 노즐 안에 ERJ 플룸이 만든 가상 공력 목(점선 타원)이 있다. B. TRRE: 위 상단 터보 덕트와 아래 고속 덕트(후방 로켓 이젝터, 전방 메인 로켓, 램/스크램 연소기)가 오버-언더로 놓이고 공용 노즐로 이어진다. C. XTER: 상단 이젝터 램제트, 하단 스크램제트가 4채널 3엔진으로 놓인다.">
+          <figcaption>그림 9-1. <strong>로켓 보조 3채널 복합사이클 3종 단면 비교</strong> — (A) Aerojet TriJet(3채널: 터빈 + ERJ + DMRJ, 공용 노즐 안의 점선 타원이 SAC 가상 목), (B) TRRE(오버-언더 2덕트 + LOX/케르신 로켓 2기), (C) XTER(4채널 3엔진: 상단 ERJ · 하단 스크램 · 좌우 터보). 흑백 동판화풍 선화, 유동 좌→우. 도해: <code>drawings_p16_ch09.py</code>.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-1. 한눈에 보는 10편 9장 — 로켓 보조 TBCC, 이 장의 지도</caption>
+            <thead><tr><th>갈래</th><th>내용</th><th>핵심 숫자</th></tr></thead>
+            <tbody>
+              <tr><td>문제</td><td>M 2.5급 터빈은 M 2.5에서 멈추고 DMRJ는 M 3.5~4.0에서야 켜진다 — M 2.5~4.0 <strong>천이 공백</strong></td><td>M 2.5 · <i>T</i><sub>02</sub> 487.5 K → M 2.794 자발화 555 K</td></tr>
+              <tr><td>세 계열</td><td>① Aerojet <strong>TriJet</strong>(터빈 + ERJ + DMRJ, 3채널) ② 중국 BPMRI <strong>TRRE</strong>(오버-언더 2덕트 + 로켓 2기) ③ 샤먼대 <strong>XTER</strong>(4채널 3엔진)</td><td>모두 M 0~6~7급 · T+RBCC 갈래</td></tr>
+              <tr><td>핵심 기술</td><td><strong>ACCII</strong>(3D 내전식 가변 통합 흡입구) · <strong>SAC</strong>(ERJ 플룸이 만든 지속 공력 목)</td><td>총수축비 7.03 · 내수축비 2.03 · M 7.0 shock-on-lip</td></tr>
+              <tr><td>1D 모델</td><td>ERJ 운동량·엔탈피 혼합 — 로켓 <i>ṁ</i><sub>r</sub>·<i>u</i><sub>r</sub> + 2차 공기 <i>ṁ</i><sub>a</sub>·<i>u</i><sub>a</sub>, 엔트레인먼트 비 β = <i>ṁ</i><sub>a</sub>/<i>ṁ</i><sub>r</sub>, 증강비 Φ, 등가 I<sub>sp</sub></td><td>식 9-1 ~ 9-6 · <code>trijet_erj_1d.py</code> · CSV 284행</td></tr>
+              <tr><td>네 구성</td><td>순수 TBCC · TriJet · R+TBCC(외장 부스터) · 터보램제트 연장(8장)을 같은 상승 궤적 M 0→7에서 비교</td><td>M 3.0: TriJet 1,033 N/(kg/s)·941 s ↔ 터보램제트 1,000·2,293 s</td></tr>
+              <tr><td>★ 챌린지 2</td><td>503.8 kg TRBCC의 M 2.82→3.5 구간에 TriJet형 ERJ 점화 보조를 얹으면? — 8장 VSV(5.8 kg)와 정량 비교</td><td>ERJ 보조 6.82 kg·평균 Isp 1,439 s ↔ VSV 5.8 kg·2,039 s</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec2">2. 3대 로켓 보조 TBCC 계열 — TriJet · TRRE · XTER</h2>
+        <p>TriJet이 던진 아이디어 — “로켓을 덕트 안에 넣어 이젝터로 공기를 끌어들이자” — 는 세 갈래로 자랐다. 미국 Aerojet의 <strong>TriJet</strong>(2007~2009, 특허·풍동 시험·개념 연구), 중국 베이징 동력기계연구소의 <strong>TRRE</strong>(2016~, 직결·자유제트 지상시험), 중국 샤먼대의 <strong>XTER</strong>(2018~, 4채널 흡입구·최적제어·비행시험 보도)다. 먼저 각 계열의 골격을 보고, 끝에서 ‘실재·시험·개념’을 갈라 둔다.</p>
+
+        <h3>2.1 Aerojet TriJet — 세 채널이 한 흡입구·한 노즐을 나눠 쓴다</h3>
+        <p>TriJet의 비행 모드는 세 구간이다. <strong>M 0~2.5</strong>는 기성 M 2.5급 터보제트가 맡는다. <strong>M 2.5~4.0</strong>은 천이 구간 — 터보 채널의 도어가 닫히고, <strong>ERJ 채널</strong>(로켓 이젝터 + 후연소)과 <strong>DMRJ 채널</strong>(램 연소)이 함께이 구간을 책임진다. <strong>M 4.0~7.0</strong>은 DMRJ/스크램제트가 맡고, ERJ는 M 4.5 부근에서 유량을 끊는다. 흡입구 목 뒤에서 <strong>터빈·ERJ·DMRJ 세 갈래</strong>로 유량을 나누는 것이 3채널의 핵심이다.</p>
+        <p>TriJet을 읽을 때 놓치기 쉬운 두 가지가 있다. 첫째, DMRJ 유로에는 <strong>도어가 없다</strong> — 모든 마하수에서 열려 있고, 저마하에서는 SAC(지속 공력 목)로 연소하면서 공기 유량을 최대한 챙긴다. 둘째, DMRJ는 <strong>중심 연소(core burning)</strong>다 — 화염을 중심에 두어 벽면 열부하를 줄이고, 수축-발산이 아니라 원형·타원형 단면으로 젖은 둘레를 최소화한다. Aerojet의 Siebenhaar는 “중심 연소는 열부하를 40~50 % 줄인다”고 말했다.</p>
+        <p>또 하나, AFRL(미 공군연구소)의 추력 공백 발표에서 자주 인용되는 문구가 <strong>“ERJ 플룸이 DMRJ 연소실의 지속 공력 목(SAC)을 만든다”</strong>는 것이다. 이것이 TriJet과 보통 TBCC를 가르는 결정적인 장치이고, 이 장 4절에서 따로 해부한다.</p>
+
+        <h3>2.2 TRRE — 오버-언더 두 덕트에 로켓 두 기를 얹는다</h3>
+        <p><strong>TRRE(Turbo-aided Rocket-augmented Ramjet Combined Cycle Engine · 터보 보조 로켓 증강 램제트 복합 엔진)</strong>는 중국 베이징 동력기계연구소(BPMRI, Beijing Power Machinery Research Institute)가 2016년경부터 공개한 개념이다. 구조는 단순하다 — <strong>오버-언더 두 덕트</strong>다. 위쪽 <strong>저속 덕트</strong>에 터보엔진(이륙~M 2), 아래쪽 <strong>고속 덕트</strong>에 <strong>LOX/케르신 로켓 2기</strong>와 램/스크램 연소기가 들어간다. 로켓 두 기의 역할이 다르다 — <strong>뒤쪽 로켓</strong>은 천음속 가속과 모드 천이(M 2 부근)를 돕고, <strong>앞쪽 메인 로켓</strong>은 램-로켓 복합 연소로 M 3~6+의 화염 안정화를 맡는다.</p>
+        <p>BPMRI는 2016년에 흡입구·노즐 풍동시험과 <strong>직결연소 시험(M 1.8 천이, M 2~6 정상 상태)</strong>를 마쳤다고 발표했고(AIAA 2017-2351 · IAC-16/C4/9/15 · IAC-17/C4/9/18), 2017년에는 원형(principle prototype)의 자유제트 시험을, 2020년에는 엔지니어링 원형의 자유제트 시험을 계획했다. 2017년 발표에 따르면 <strong>포착면적 1 m² 엔진이 모드 천이점에서 약 16,000 lb(약 8 t) 추력</strong>을 내고, 비행 스케줄은 2020년까지 원형 검증 → 2020~25년 소형 수평이착륙 자유비행기 → 2025~30년 고속 터빈 통합의 3단계였다. 이 장에서 확인한 공개 문헌은 <strong>지상시험·발표 단계</strong>까지이며, 2025년 이후의 비행 성공 여부는 <strong>[미확인]</strong>이다.</p>
+
+        <h3>2.3 XTER · XTENDER — 네 채널, 세 엔진, 하나의 흡입구와 노즐</h3>
+        <p>중국 샤먼대 항공우주학부의 <strong>XTER(Xiamen Turbine-based Ejector Ramjet · 샤먼 터빈 기반 이젝터 램제트)</strong>는 TriJet의 축소·연구용 후손이다. <strong>4채널 3엔진</strong>이다 — 위쪽 채널은 <strong>이젝터 램제트(ERJ)</strong>(로켓 이젝터 + 램 연소 직렬), 아래쪽 채널은 <strong>스크램제트</strong>, 좌우 채널은 <strong>터보제트 2기</strong>다. 넷이 <strong>3D 내전식 흡입구 하나와 단일 팽창 램프 노즐(SERN)</strong>을 공유한다. 천이점은 터보→이젝터가 <strong>M 2.5</strong>, 이젝터→스크램이 <strong>M 3~4.5</strong>다.</p>
+        <p>샤먼대가 2022년 <i>Acta Aerodynamica Sinica</i>에 발표한 흡입구 해석에 따르면, XTER 흡입구는 M 0~6 전 구간에서 <strong>총유량비가 0.75 이상</strong>이고, M 2.5 천이 뒤의 이젝터·스크램 채널 <strong>전압력 회복 계수는 0.85 안팎 또는 그 이상</strong>이다. 이젝터→스크램 천이(M 3~4.5) 구간에서는 유량이 <strong>0.81→0.90</strong>으로 오르고, 이젝터 덕트는 천이 과정의 <strong>앞 62.5 %</strong>까지 높은 회복을 유지했다. 2023년 <i>Energies</i>의 최적제어 연구(He, Zhang &amp; Sun)는 터보→이젝터 천이를 <strong>M 2.29→2.39</strong>로 잡고, 흡입구 스플리터 개도와 각 채널 연료량을 최적화해 <strong>추력 추종 오차 2.5 % 이내</strong>를 보였다.</p>
+        <p>또한 샤먼대 계열의 2025년 <i>Chinese Journal of Aeronautics</i> 실험(Liu, Chen, Huang &amp; You)은 로켓 이젝터 <strong>1기 추력 510~1,100 N</strong>, <strong>비추력 250 s 이상</strong>, 무냉각 수명 <strong>약 4 s</strong>, 그리고 이젝터가 ERJ의 작동 한계를 <strong>M 2.0 · 13 km</strong>까지 내려 준다는 것을 보였다. 같은 실험은 “M 3 이하에서는 램 연소실이 로켓 이젝터 없이 스스로 화염을 유지하지 못했다”고 적고 있다 — ERJ의 진짜 값이 <strong>추력 증강</strong>만이 아니라 <strong>점화·화염 안정화</strong>에 있다는 증거다. 참고로 샤먼대는 2019년 4월 23일 <strong>자기-1(嘉庚-1)</strong> 비행시험에서 XTER 형상을 포함한 쌍승파체(double waverider) 모델을 시험했다고 보도됐지만(최고 고도 26.2 km · 4,300 km/h 이상), <strong>XTER 엔진 자체가 그 비행에서 작동했는지는 확인되지 않았다</strong>.</p>
+        <p>같은 계열의 앞선 개념 <strong>XTENDER</strong>(IAC-18/C4/9/6, 2018)는 M 0~6 4덕트 흡입구를 제안했다 — 좌우 터보제트 <strong>M 2.5 미만</strong>, 상단 이젝터 <strong>M 2.5~4.5</strong>, 내전식 흡입구 본체 <strong>M 4.5~6</strong>. XTER의 직접적인 전신이다.</p>
+
+        <h3>2.4 R+TBCC vs T+RBCC — 로켓을 ‘밖에’ 두느냐 ‘안에’ 넣느냐</h3>
+        <p>Guo 등(<i>Energies</i> 2020, 13(11):2911)은 로켓 보조 TBCC를 두 갈래로 갈라 정리했다. <strong>T+RBCC</strong>는 로켓을 고속 덕트 <strong>안에</strong> 넣어 이젝터 램제트(ERJ)로 쓰는 방식(TriJet · TRRE · XTER)이고, <strong>R+TBCC</strong>는 로켓을 기체 <strong>밖에</strong> 별도 부스터로 다는 방식이다(LAPCAT II의 로켓/DMRJ, 베이징 기전연구소 개념 등). R+TBCC는 통합 설계가 간단하지만 <strong>추가 항력·불활성 질량</strong>이 늘고, T+RBCC는 <strong>로켓-사이클 정합 설계의 복잡성</strong>을 치른다.</p>
+        <p>그들의 궤적 최적화(M 5 도달) 결과가 흥미롭다. TBCC 단독 최소시간 궤적 614.5 s · 최소연료 궤적 719.2 s에 대해, <strong>로켓 보조 최소연료 궤적은 648.4 s(−9.8 %)</strong>였고 M 5 도달 총연료는 4,568.4 → <strong>4,444.2 kg(−2.7 %)</strong>으로 줄었다(로켓 질량을 연료로 치면 −1.9 %). 그들의 최종 권고는 <strong>“기체 항력이 작으면 작은 부스터(R+TBCC)가 단순·적합, 항력이 크면 로켓을 덕트 안에 통합한 T+RBCC(ERJ)가 경제적”</strong>이다. 이 장의 6절 1D 스윕이 바로 이 갈림길을 같은 궤적 위에서 숫자로 다시 그린다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-2. 3대 로켓 보조 TBCC 계열 비교 — TriJet · TRRE · XTER</caption>
+            <thead><tr><th>항목</th><th>Aerojet TriJet</th><th>BPMRI TRRE</th><th>샤먼대 XTER</th></tr></thead>
+            <tbody>
+              <tr><td>국가 · 기관</td><td>미국 · Aerojet(+ Boeing)</td><td>중국 · 베이징 동력기계연구소(BPMRI)</td><td>중국 · 샤먼대 항공우주학부</td></tr>
+              <tr><td>구조</td><td>3채널(터보 · ERJ · DMRJ), 단일 3D 내전식 흡입구 · 공용 노즐</td><td>오버-언더 2덕트(상단 터보 / 하단 로켓 2기 + 램·스크램)</td><td>4채널 3엔진(상단 ERJ · 하단 스크램 · 좌우 터보 2기), 단일 흡입구 · SERN</td></tr>
+              <tr><td>작동 마하수</td><td>M 0~2.5 터보 / 2.5~4.0 ERJ+SAC / 4~7 DMRJ·스크램</td><td>M 0~2 터보 / 2~6+ 로켓+램·스크램 (설계 목표 M 10급)</td><td>M 0~6 · 터보→이젝터 2.5 · 이젝터→스크램 3~4.5</td></tr>
+              <tr><td>로켓</td><td>ERJ용 로켓(덕트 내 이젝터, 탄화수소 JP-10 기체)</td><td>LOX/케르신 로켓 2기(후방: 천이 · 전방: 화염 안정화)</td><td>소형 로켓 이젝터 1기(510~1,100 N · Isp 250 s+)</td></tr>
+              <tr><td>연료</td><td>JP-10</td><td>케르신(램·스크램) + LOX/케르신(로켓)</td><td>케르신 계열</td></tr>
+              <tr><td>공개 상태</td><td>특허(2007) · 풍동시험(ACCII, 2007) · 개념 연구(2009~2011)</td><td>직결연소 M 1.8·M 2~6 발표(2016~17) · 자유제트 계획(2017·2020)</td><td>흡입구 해석(2022) · 최적제어(2023) · 이젝터 직결시험(2025) · 비행시험 보도(2019, 엔진 작동 미확인)</td></tr>
+              <tr><td>한 줄 평가</td><td>“기성 M 2.5 터빈으로 M 7까지” — 원형에 가장 가까운 설계안</td><td>“로켓 2기로 천이와 화염 안정화를 한 번에” — 구조 단순, 로켓 소모 큼</td><td>“4채널로 모든 속도를 촘촘히” — 연구·검증에 최적화된 소형 실험체</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-3. 어디까지가 ‘실재’이고 어디부터가 ‘개념’인가 — 2026-12-30 기준 공개 문헌</caption>
+            <thead><tr><th>수준</th><th>해당 항목</th><th>근거</th></tr></thead>
+            <tbody>
+              <tr><td>실재 · 비행</td><td>SR-71/J58(M 3.2 블리드 바이패스) — TriJet이 ‘기성 터빈’이라 부르는 기준선</td><td>13편 2·5장, 8장</td></tr>
+              <tr><td>지상 · 풍동 시험</td><td>ACCII 흡입구 모형(NASA 랭글리 UPWT, M 2.3~4.6, 2007) · TRRE 직결연소(M 1.8·2~6, 2016) · XTER 로켓 이젝터 직결시험(2025)</td><td>AIAA 2008-2637 · AIAA 2017-2351 · CJA 2025</td></tr>
+              <tr><td>개념 · 설계 연구</td><td>TriJet 전체 기체(M 7, 75 ft, JP-10) · PyroJet 비교 · TRRE 자유제트/비행(2017·2020 계획) · XTER 4채널 통합 최적제어</td><td>AIAA 2009-7420 · IAC-17/C4/9/18 · Energies 2023</td></tr>
+              <tr><td>미확인</td><td>TRRE 2025년 이후 비행시험 · 자기-1 비행에서 XTER 엔진의 실제 작동</td><td>이 장에서 확인 못 함</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec3">3. 핵심 기술 ① ACCII — 3D 내전식 가변 통합 흡입구</h2>
+        <p>TriJet의 첫 번째 기둥은 흡입구다. 이름이 길다 — <strong>ACCII(Advanced Combined Cycle Integrated Inlet · 진보된 복합사이클 통합 흡입구)</strong>. 한 줄로 말하면 <strong>“네 귀퉁이에서 공기를 안쪽으로 모아 누르는 3D 흡입구에 문 두 짝을 달아, 세 갈래 출구로 나눠 보내는 흡입구”</strong>다.</p>
+
+        <h3>3.1 3D 내전식(inward-turning) — 2D 램프·원뿔과 무엇이 다른가</h3>
+        <p>흡입구는 크게 세 가족이다. 종이 접기처럼 <strong>2D 램프(평면 충격파)</strong>, 원뿔 스파이크 같은 <strong>축대칭(원뿔 충격파)</strong>, 그리고 <strong>3D 내전식(inward-turning)</strong>이다. 내전식은 네 벽이 모두 안쪽으로 휘어 들어오며 공기를 <strong>사방에서</strong> 누른다. 충격파가 겹치는 대신 <strong>압축이 매끄럽게 이어지고</strong>, 모서리(코너)가 없어 코너 유동 손실이 줄고, 유량 포착률이 높고, 넘친 공기(스필)로 인한 항력이 작다.</p>
+        <p>ACCII는 <strong>절단 부즈만(truncated Busemann)</strong> 유동장을 <strong>스트림라인 추적(streamline tracing)</strong>으로 잘라 만든 3D 내전식 흡입구다. 부즈만 흐름은 등엔트로피 압축이 한 초점으로 모이는 이상 유동장인데, 너무 길어서 뒤쪽을 잘라 쓴다. 설계 유동장은 <strong>M 6</strong>이지만, 3D <strong>충격파-립 정합(shock-on-lip)</strong>은 <strong>M 7.0</strong>에 맞췄다. 이때 <strong>총수축비 <i>A</i><sub>0</sub>/<i>A</i>* = 7.03</strong>, <strong>참고 내수축비 2.03</strong>이다.</p>
+
+        <div class="callout">
+          <b>내수축비(internal contraction ratio)를 우리말로</b> — 내전식 흡입구가 “시동(started)”하려면 목(가장 좁은 곳) 뒤에서 배압이 아무리 올라도 충격파가 밖으로 밀려나오지 않아야 한다. 그 한계를 정하는 것이 <b>내수축비</b>(립에서 목까지의 면적비, 또는 목면적 ÷ 립면적)다. 비가 너무 크면 저마하에서 시동하지 못한다(unstart). 그래서 ACCII는 <b>가변 도어</b>로 저마하에서 목을 넓혀 내수축비를 낮춘다(참고값 2.03).
+        </div>
+
+        <h3>3.2 문 두 짝 — 전문(앞문)·후문, 그리고 유사 원뿔 실링</h3>
+        <p>ACCII의 가변 구조는 단순하다. 목 뒤에서 <strong>터빈 채널</strong>과 <strong>ERJ 채널</strong>로 들어가는 입구에 <strong>전문(앞문, front door)</strong>이 있다. 전문은 사실 <strong>내전식 흡입구 내형면의 일부</strong>다 — 저마하에서는 위로 돌려 목을 넓히고, 고마하에서는 내려 목을 좁혀 압축을 살린다. 그 뒤의 <strong>후문(뒷문, rear door)</strong>은 전문과 짝을 이뤄 <strong>저속 채널 확산부(diffuser)</strong>의 성능을 보조한다. 두 문이 만나는 어깨(shoulder) 부분에서는 <strong>유사 원뿔(cone-like) 실링</strong>이 개폐 중의 누설을 막는다.</p>
+        <p>중요한 점 — <strong>DMRJ 채널에는 문이 없다</strong>. 목 뒤 <strong>세 갈래 출구</strong>(터빈·ERJ·DMRJ) 가운데 DMRJ 유로는 모든 마하수에서 열려 있고, 저마하에서는 SAC로 연소한다. 즉 ACCII는 “고속 유로를 항상 열어 두고, 저속 유로 둘만 도어로 여닫는” 흡입구다.</p>
+
+        <h3>3.3 NASA 랭글리 풍동 시험(2007) — 무엇을 확인했고 무엇이 남았나</h3>
+        <p>Aerojet은 ACCII 시험모형을 만들어 <strong>2007년 가을 NASA 랭글리 <i>Unitary Plan Wind Tunnel</i>(UPWT)</strong>에서 시험했다(AIAA 2008-2637, O’Brien · Davis · Colville). 조건은 <strong>M 2.3~4.6</strong>, 레이놀즈 수 <strong>2×10<sup>6</sup>~4.95×10<sup>6</sup>/ft</strong>, 받음각 <strong>0~2.5°</strong>였다. 결과는 세 가지로 요약된다 — ① <strong>M 2.3까지 흡입구 시동</strong>(내전식인데도!), ② <strong>M 4 이상에서 전 수축비 운용</strong>, ③ <strong>도어 구동과 배압으로 내부 유량 재분배</strong>. 데이터는 <strong>8,000점 이상</strong> 모였고, Aerojet 발표에는 “세 입구가 동시에 배압을 받으며 상호작용하는 통합 운용을 확인했다”고 적혀 있다.</p>
+        <p>남은 과제도 분명하다. 내전식 흡입구는 <strong>원뿔형 충격파/경계층 간섭(SBLI)</strong>이 독특하게 나타난다 — 3D 분리 구조, 규칙 반사에서 마하 반사로의 전이, 간헐적 재부착이 그것이다(좌 풍원, 2022 리뷰의 DNS 정리). Aerojet은 이후 ① 앞·뒷문 형상 최적화, ② 흡입량·흡입 위치 확대, ③ 와류 발생기(vortex generator)로 경계층 제어를 계속했다. ACCII는 <strong>“설계 도구와 풍동 검증까지 잘 정리된 3D 내전식 가변 흡입구의 교과서 사례”</strong>로 남아 있다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch09-fig2-accii-sac.png" width="2600" height="1650" loading="lazy" decoding="async" alt="위 패널: 절단 Busemann 3D 내전식 흡입구 단면. 왼쪽 포착면에서 위·아래 벽이 안쪽으로 모여 목을 이루고, 목 아래 힌지에 전문(앞문)이 닫힘 실선과 열림 점선으로 그려지며, 뒤쪽에 후문, 목 아래에 유사 원뿔 실링, 오른쪽에 터빈·ERJ·DMRJ 세 출구가 있다. 오른쪽에는 마하수별 도어 스케줄 표(열림○·부분◐·닫힘●). 아래 패널: 왼쪽 'SAC 없이'는 고정 목에서 레일리 폐색으로 인테이크 언스타트, 오른쪽 'SAC 있음'은 ERJ의 과소팽창 플룸이 공용 노즐 안에 점선 타원의 가상 공력 목을 만든다.">
+          <figcaption>그림 9-2. <strong>ACCII 3D 내전식 가변 흡입구(위)와 SAC 지속 공력 목(아래)</strong> — 위: 절단 Busemann 유동장 · 설계 M 6 · shock-on-lip M 7.0 · 총수축비 7.03 · 참고 내수축비 2.03, 전문·후문·유사 원뿔 실링과 도어 스케줄. 아래: SAC가 없으면 고정 목에서 열적 폐색, SAC가 있으면 ERJ 플룸이 공용 노즐 안에 가상 목을 만든다. 흑백 동판화풍 선화. 도해: <code>drawings_p16_ch09.py</code>.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-4. ACCII 흡입구 제원 — 공개 자료(Aerojet · AIAA · 좌 풍원 리뷰) 종합</caption>
+            <thead><tr><th>항목</th><th>값</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td>형식</td><td>3D 내전식(inward-turning), 스트림라인 추적</td><td>절단 Busemann 기본 유동장</td></tr>
+              <tr><td>설계 유동장 마하수</td><td>M 6</td><td>기본 유동장을 자른 마하수</td></tr>
+              <tr><td>충격파-립 정합</td><td>M 7.0</td><td>3D shock-on-lip</td></tr>
+              <tr><td>총수축비 <i>A</i><sub>0</sub>/<i>A</i>*</td><td><strong>7.03</strong></td><td>포착면 ÷ 목면적</td></tr>
+              <tr><td>참고 내수축비</td><td><strong>2.03</strong></td><td>가변 도어로 저마하에서 완화</td></tr>
+              <tr><td>출구</td><td>3갈래 — 터빈(저속) · ERJ · DMRJ(도어 없음)</td><td>목 뒤 분배</td></tr>
+              <tr><td>가변 기구</td><td>전문(앞문) · 후문(뒷문) · 유사 원뿔 실링</td><td>전문은 내형면의 일부</td></tr>
+              <tr><td>풍동 시험</td><td>NASA 랭글리 UPWT · 2007 가을 · M 2.3~4.6 · <i>Re</i> 2~4.95×10<sup>6</sup>/ft · α 0~2.5°</td><td>8,000+ 데이터 · M 2.3 시동 확인</td></tr>
+              <tr><td>관련 특허</td><td>US Patent 7,216,474(2007) · US 7,886,516(2011, SAC·공용 연소기·노즐)</td><td>Aerojet</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-5. ACCII 도어 스케줄 — 마하수에 따라 어느 문을 열고 닫는가 (Aerojet 공개 발표, 2011)</caption>
+            <thead><tr><th>마하수</th><th>터빈 입구</th><th>터빈 배기</th><th>ERJ 입구</th><th>ERJ 배기</th><th>DMRJ</th><th>이 구간에서 무슨 일이</th></tr></thead>
+            <tbody>
+              <tr><td>0 ~ 1+</td><td>열림</td><td>열림</td><td>열림</td><td>열림</td><td>열림</td><td>터보가 주력, ERJ가 보조 — 천음속 추력 여유</td></tr>
+              <tr><td>1+ ~ 2.5</td><td>부분</td><td>열림</td><td>부분</td><td>닫힘</td><td>열림</td><td>터보 → ERJ로 유량을 넘기기 시작</td></tr>
+              <tr><td>2.5 ~ 4+</td><td>닫힘</td><td>닫힘</td><td>부분</td><td>열림</td><td>열림</td><td><strong>ERJ + SAC</strong> — ERJ 플룸이 공력 목을 만들고 DMRJ가 저마하 램 연소</td></tr>
+              <tr><td>4+ ~ 7</td><td>닫힘</td><td>닫힘</td><td>닫힘</td><td>닫힘</td><td>열림</td><td>DMRJ/스크램 단독 (ERJ는 M 4.5 부근에서 유량 차단)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec4">4. 핵심 기술 ② SAC — 지속 공력 목(Sustained Aerodynamic Choke)</h2>
+        <p>두 번째 기둥은 <strong>SAC(Sustained Aerodynamic Choke · 지속 공력 목)</strong>다. 이름을 풀면 “<strong>공기역학적으로 만든 목을 계속 유지한다</strong>”이다. 왜 목을 ‘물리적으로’ 만들지 않고 ‘공기역학적으로’ 만드는가 — 여기에 TriJet의 묘수가 숨어 있다.</p>
+
+        <h3>4.1 왜 DMRJ는 M 2.5에서 열적 폐색(thermal choke)에 걸리는가</h3>
+        <p>연소실에서 연료를 태우면 공기의 <strong>정온도(총온도)</strong>가 오른다. 아음속 연소(램 모드)에서 열을 너무 많이 넣으면 유속이 음속에 닿고 — 그 순간 연소실이 <strong>목</strong>이 되어 버린다(레일리 흐름의 <strong>열적 폐색</strong>). 목 뒤에서 배압이 오르면 그 충격파가 흡입구 밖으로 밀려와 <strong>인테이크 언스타트(unstart)</strong>가 난다. 정량적으로, 연소실 입구 마하수 <i>M</i><sub>c</sub> 0.25에서 음속까지 데울 수 있는 온도비는 <i>T</i><sub>0</sub>비 ≈ 0.248이므로 <strong><i>T</i><sub>t3,choke</sub> = <i>T</i><sub>t2</sub>/0.248</strong>이다 — M 2.5에서 <strong>1,964 K</strong>, M 3.0에서 <strong>2,444 K</strong>, M 3.5에서 <strong>3,012 K</strong>다.</p>
+        <p>문제는 M 2.5~3.0에서 이 천장(1,964~2,444 K)이 탄화수소 연소 온도 상한(2,800 K)보다 훨씬 낮다는 것이다. 연소실을 키우면 되지 않나? — 그러면 목이 커져 <strong>저마하에서 흡입구 시동(내수축비)</strong>이 깨진다. “고마하를 위해 목을 작게, 저마하를 위해 목을 크게”라는 모순이 여기서 터진다.</p>
+
+        <h3>4.2 해법 — 저속 채널의 과소팽창 플룸이 ‘가상 목’을 만든다</h3>
+        <p>SAC는 이 모순을 <strong>노즐 뒤쪽에서</strong> 푼다. ERJ(저속) 채널의 노즐을 <strong>과소팽창(underexpanded)</strong>으로 설계한다 — 노즐 출구 압력이 주위보다 높아, 제트가 노즐을 나온 뒤 <strong>이상적인 면적보다 더 부풀어 오른다</strong>. 이 부푼 플룸(ERJ <i>ṁ</i><sub>r</sub>+<i>ṁ</i><sub>a</sub> 유동)이 공용 노즐 안으로 들어와, 옆으로 흐르는 DMRJ 유동을 <strong>가로막는다</strong>. 그 결과:</p>
+        <ul>
+          <li>물리적 목은 목 뒤 <strong>연소실 앞</strong>에 있지만, 실제로 유동이 음속(M = 1)에 닿는 곳은 <strong>훨씬 뒤쪽의 공용 노즐 안</strong>이 된다 — 이 가상의 목이 <strong>공력 목(aerodynamic choke)</strong>이다.</li>
+          <li>목이 뒤로 밀리면 그 앞의 <strong>연소실 유효 면적과 길이가 커진다</strong>. 열을 더 넣어도 폐색이 늦게 온다 → <strong>M 2.5에서도 램 연소가 성립</strong>한다.</li>
+          <li>ERJ 플룸은 단순한 “벽”이 아니라 <strong>추력도 낸다</strong> — 이젝터의 추력 증강(Φ)이 함께 온다. 특허(US 7,886,516)는 이 조합에서 “터빈 단독이 노즐을 채우는 경우보다 합산 추력이 최대 약 50 % 높다”고 적고 있다.</li>
+        </ul>
+        <p>Aerojet의 발표 문구가 정확히 이 장면을 가리킨다 — “<strong>ERJ 플룸이 DMRJ 연소실의 지속 공력 목(SAC)을 만든다</strong>”. 1D 모델에서 이 효과를 어떻게 다루는지가 식 9-3이다. 이 장의 모델은 SAC가 걸리는 구간(<strong>M 2.7~3.1</strong>, 레일리 폐색이 먼저 걸리는 곳)에서만 폐색 한계를 풀어 준다. 그 결과는 정직하게 작다 — <strong>M 3.0에서 <i>F</i> 914.03 → 963.72 N/(kg/s)(+5.4 %), <i>I</i><sub>sp</sub> 1,485.1 → 1,466.7 s(−1.2 %)</strong>. M 2.5에서는 연료가 먼저 화학양론 한계(φ = 1)에 닿아(<i>T</i><sub>t3</sub> 1,901 K < 폐색 1,964 K) SAC 이득이 0이다. 즉 이 모델에서 SAC의 숫자는 “<strong>방아쇠의 크기</strong>”가 아니라 “<strong>방아쇠가 당겨진 뒤의 작은 보너스</strong>”이고, 진짜 값은 <strong>“M 2.5에서 DMRJ가 램 모드로 돌아간다”는 사실 자체</strong>다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-6. SAC 유무에 따른 DMRJ 채널(1D 모델 · 포착 공기 1 kg/s 당) — M 2.5~3.2</caption>
+            <thead><tr><th><i>M</i></th><th><i>T</i><sub>t2</sub> [K]</th><th>폐색 <i>T</i><sub>t3,choke</sub> [K]</th><th>SAC 없음 <i>F</i></th><th>SAC 없음 <i>I</i><sub>sp</sub> [s]</th><th>SAC 있음 <i>F</i></th><th>SAC 있음 <i>I</i><sub>sp</sub> [s]</th><th>Δ<i>F</i></th></tr></thead>
+            <tbody>
+              <tr><td>2.5</td><td>487.5</td><td>1,964</td><td>727.05</td><td>1,106.5</td><td>727.05</td><td>1,106.5</td><td>0 % (화학양론 한계)</td></tr>
+              <tr><td>2.6</td><td>509.6</td><td>2,053</td><td>776.42</td><td>1,181.7</td><td>776.42</td><td>1,181.7</td><td>0 %</td></tr>
+              <tr><td>2.7</td><td>532.5</td><td>2,145</td><td>815.70</td><td>1,259.0</td><td>825.14</td><td>1,255.8</td><td>+1.16 %</td></tr>
+              <tr><td>2.8</td><td>556.4</td><td>2,241</td><td>848.09</td><td>1,337.6</td><td>873.08</td><td>1,328.8</td><td>+2.95 %</td></tr>
+              <tr><td>2.9</td><td>581.1</td><td>2,341</td><td>880.88</td><td>1,412.9</td><td>919.25</td><td>1,399.1</td><td>+4.36 %</td></tr>
+              <tr><td><strong>3.0</strong></td><td>606.6</td><td><strong>2,444</strong></td><td>914.03</td><td>1,485.1</td><td><strong>963.72</strong></td><td><strong>1,466.7</strong></td><td><strong>+5.44 %</strong></td></tr>
+              <tr><td>3.1</td><td>633.1</td><td>2,550</td><td>953.65</td><td>1,480.8</td><td>969.25</td><td>1,475.2</td><td>+1.64 %</td></tr>
+              <tr><td>3.2</td><td>660.3</td><td>2,660</td><td>975.52</td><td>1,484.7</td><td>975.52</td><td>1,484.7</td><td>0 % (폐색 없음)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec5">5. 1D 스테이션과 핵심 수식 카드 — ERJ 이젝터를 식으로 적는다</h2>
+        <p>이제 TriJet의 1D 모델을 세운다. 8장과 같은 스테이션 관례(0 자유류 → 9 출구)를 쓰되, ERJ와 로켓을 위해 네 개의 스테이션을 더한다 — <strong>16 로켓(1차 유동)</strong>, <strong>13 ERJ 2차 공기</strong>, <strong>6 ERJ 혼합기 출구</strong>, <strong>7 ERJ 후연소 출구</strong>. DMRJ 채널은 <strong>3(격리부 입구 = 흡입구 출구)</strong> → <strong>4(연소실 출구)</strong> → <strong>8(공용 노즐 목)</strong> → <strong>9(출구)</strong>로 흐른다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-7. TriJet 1D 스테이션 정의 — 0 · 2 · 13 · 16 · 6 · 7 · 3 · 4 · 8 · 9</caption>
+            <thead><tr><th>스테이션</th><th>자리</th><th>상태 변수</th><th>이 장의 값 · 기호</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>자유류</td><td><i>T</i><sub>∞</sub>, <i>p</i><sub>∞</sub>, <i>V</i><sub>0</sub> = <i>M a</i>(<i>h</i>)</td><td>M 2.5 · 14.5 km → <i>T</i><sub>∞</sub> 216.65 K · <i>V</i><sub>0</sub> 737.7 m/s</td></tr>
+              <tr><td>2</td><td>ACCII 흡입구 출구(목 뒤)</td><td><i>T</i><sub>02</sub>, <i>p</i><sub>02</sub></td><td>램 압축 + 회복률 π<sub>d</sub> (식 9-1)</td></tr>
+              <tr><td>16</td><td>ERJ 로켓(1차 유동) — 노즐 출구</td><td><i>ṁ</i><sub>r</sub>, <i>u</i><sub>r</sub>, <i>T</i><sub>0r</sub>, <i>M</i><sub>r</sub> = 2.5</td><td><i>u</i><sub>r</sub> 2,600 m/s · <i>T</i><sub>0r</sub> 3,200 K · I<sub>sp,r</sub> 265 s</td></tr>
+              <tr><td>13</td><td>ERJ 2차 공기(이젝터로 끌려온 흡입 공기)</td><td><i>ṁ</i><sub>a</sub> = β<i>ṁ</i><sub>r</sub>, <i>T</i><sub>02</sub>, <i>u</i><sub>a</sub> = 0.30<i>V</i><sub>0</sub></td><td>β 3.0 · M 2.5에서 <i>u</i><sub>a</sub> 221.3 m/s</td></tr>
+              <tr><td>6</td><td>ERJ 혼합기 출구</td><td><i>T</i><sub>06</sub>, <i>p</i><sub>06</sub>, <i>u</i><sub>m</sub></td><td>운동량·엔탈피·전압력 혼합 (식 9-1 · 9-2)</td></tr>
+              <tr><td>7</td><td>ERJ 후연소 출구</td><td><i>T</i><sub>07</sub> = 2,300 K, <i>p</i><sub>07</sub></td><td>π<sub>ab</sub> 0.95 · η<sub>b</sub> 0.98</td></tr>
+              <tr><td>3</td><td>DMRJ 격리부 입구(= 흡입구 출구)</td><td><i>T</i><sub>02</sub>, <i>p</i><sub>02</sub></td><td>ACCII에서 그대로 받는다</td></tr>
+              <tr><td>4</td><td>DMRJ 연소실 출구</td><td><i>T</i><sub>t3</sub> ≤ 2,800 K</td><td>레일리 폐색 또는 SAC (식 9-3) · Mc 0.25</td></tr>
+              <tr><td>8</td><td>공용 노즐 목(가상 목 포함)</td><td><i>A</i>*, <i>M</i> = 1</td><td>SAC 가상 목은 ERJ 플룸이 만든다</td></tr>
+              <tr><td>9</td><td>노즐 출구</td><td><i>V</i><sub>e</sub>, <i>F</i></td><td>완전 팽창 · <i>F</i> = (1+<i>f</i>)<i>V</i><sub>e</sub> − <i>V</i><sub>0</sub></td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <section class="formula-card" id="eq-9-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 9-1</span><h3 class="formula-card__title">자유류 정온도·정압력과 ERJ 혼합 — 운동량·엔탈피·전압력의 세 줄</h3></div>
+          <p class="formula-card__where">M 2.5 · 14.5 km: <i>T</i><sub>∞</sub> 216.65 K · <i>p</i><sub>∞</sub> 13.03 kPa · <i>V</i><sub>0</sub> 737.7 m/s · π<sub>d</sub> 0.8703 → <i>T</i><sub>02</sub> 487.46 K · <i>p</i><sub>02</sub> 193.80 kPa · β 3.0 · η<sub>mix,E</sub> 0.96</p>
+          <p class="formula-card__why">ERJ는 <strong>로켓의 빠른 제트(1차)로 공기(2차)를 끌어들이는</strong> 장치다. 1차 질량 <i>ṁ</i><sub>r</sub>에 대해 2차 질량 <i>ṁ</i><sub>a</sub>가 얼마나 따라오는지를 <strong>엔트레인먼트 비 β = <i>ṁ</i><sub>a</sub>/<i>ṁ</i><sub>r</sub></strong>라 한다. 두 줄기가 상수면 혼합기에서 섞일 때 ① <strong>운동량</strong>은 질량 가중 평균으로 속도를 정하고(<i>u</i><sub>m</sub>), ② <strong>에너지</strong>는 질량×비열 가중으로 온도를 정하며(<i>T</i><sub>06</sub>), ③ <strong>전압력</strong>은 질량 가중 평균에 혼합 손실 <i>η</i><sub>mix,E</sub>를 곱해 근사한다. 8장의 바이패스·블리드 혼합(식 8-3)과 같은 골격이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정온도 · 정압력</span><span class="eq-body"><i>T</i><sub>02</sub> = <i>T</i><sub>∞</sub>(1 + 0.2<i>M</i><sup>2</sup>) · <i>p</i><sub>02</sub> = <i>p</i><sub>∞</sub>(1 + 0.2<i>M</i><sup>2</sup>)<sup>3.5</sup>·π<sub>d</sub></span></div>
+            <div class="eq-line"><span class="eq-label">엔트레인먼트 비</span><span class="eq-body">β = <i>ṁ</i><sub>a</sub>/<i>ṁ</i><sub>r</sub> · 혼합물 1 kg당 로켓 몫 1/(1+β), 2차 공기 몫 β/(1+β)</span></div>
+            <div class="eq-line"><span class="eq-label">운동량 혼합</span><span class="eq-body"><i>u</i><sub>m</sub> = <i>η</i><sub>mix,E</sub> · (<i>u</i><sub>r</sub> + β<i>u</i><sub>a</sub>)/(1 + β) · <i>u</i><sub>a</sub> = 0.30<i>V</i><sub>0</sub></span></div>
+            <div class="eq-line"><span class="eq-label">엔탈피 혼합</span><span class="eq-body"><i>T</i><sub>06</sub> = [<i>c</i><sub>p,h</sub><i>T</i><sub>0r</sub> + β<i>c</i><sub>p,c</sub><i>T</i><sub>02</sub>]/[<i>c</i><sub>p,h</sub> + β<i>c</i><sub>p,c</sub>]</span></div>
+            <div class="eq-line"><span class="eq-label">전압력 혼합</span><span class="eq-body"><i>p</i><sub>06</sub> = <i>η</i><sub>mix,E</sub> · [<i>p</i><sub>0r</sub> + β<i>p</i><sub>02</sub>]/(1 + β) · <i>p</i><sub>0r</sub> = <i>p</i><sub>∞</sub>(1 + 0.2<i>M</i><sub>r</sub><sup>2</sup>)<sup>3.5</sup> (완전 팽창, <i>M</i><sub>r</sub> 2.5)</span></div>
+            <div class="eq-line"><span class="eq-label">M 2.5 · β 3.0</span><span class="eq-body"><i>u</i><sub>a</sub> = 221.30 m/s · <i>u</i><sub>m</sub>(η 전) 815.98 → <strong>783.34 m/s</strong> · <i>T</i><sub>06</sub> = <strong>1,239.85 K</strong></span></div>
+            <div class="eq-line"><span class="eq-label">전압력</span><span class="eq-body"><i>p</i><sub>0r</sub> = 13.03×17.086 = <strong>222.67 kPa</strong> → <i>p</i><sub>06</sub> = 0.96×(222.67+3×193.80)/4 = <strong>192.98 kPa</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>02</sub>, <i>p</i><sub>02</sub></td><td><span class="sym-term">흡입구 출구 정온도·정압력</span> <span class="sym-origin">(inlet-exit total temperature · total pressure)</span><br><span class="sym-desc">“본래 온도 + 움직임 열 몫”과 “본래 압력 + 움직임 압력”을 회복률까지 반영</span></td><td class="sym-unit-cell">K · kPa</td></tr>
+            <tr><td class="sym-cell">π<sub>d</sub></td><td><span class="sym-term">흡입구 전압력 회복률</span> <span class="sym-origin">(inlet total-pressure recovery, MIL-E-5008B 계열)</span><br><span class="sym-desc">0.98(M≤1) → 0.8703(M 2.5) → 0.8088(M 3.0)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">β</td><td><span class="sym-term">엔트레인먼트 비 (이젝터 흡입비)</span> <span class="sym-origin">(entrainment ratio = <i>ṁ</i><sub>a</sub>/<i>ṁ</i><sub>r</sub>)</span><br><span class="sym-desc">로켓 1 kg이 끌어들이는 2차 공기 kg — 이 장 설계값 3.0</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>r</sub>, <i>ṁ</i><sub>a</sub></td><td><span class="sym-term">로켓 추진제 질량 유량 · 2차(끌려온) 공기 질량 유량</span> <span class="sym-origin">(rocket / secondary air mass flow)</span><br><span class="sym-desc">이 장은 “ERJ 스트림 1 kg/s” 또는 “포착 공기 1 kg/s” 기준으로 정규화</span></td><td class="sym-unit-cell">kg/s</td></tr>
+            <tr><td class="sym-cell"><i>u</i><sub>r</sub>, <i>u</i><sub>a</sub>, <i>u</i><sub>m</sub></td><td><span class="sym-term">로켓 노즐 출구 속도 · 2차 공기 속도 · 혼합 속도</span> <span class="sym-origin">(rocket exit · secondary · mixed velocity)</span><br><span class="sym-desc"><i>u</i><sub>r</sub> 2,600 m/s (LOX/JP-10 상당, I<sub>sp,r</sub> 265 s)</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>0r</sub></td><td><span class="sym-term">로켓 연소실 정온도(총온도)</span> <span class="sym-origin">(rocket chamber total temperature)</span><br><span class="sym-desc">3,200 K — 로켓 제트의 “총 에너지” 높이</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>M</i><sub>r</sub></td><td><span class="sym-term">로켓 노즐 출구 마하수</span> <span class="sym-origin">(rocket nozzle exit Mach number)</span><br><span class="sym-desc">2.5 — 출구 정압 = 주위 정압(완전 팽창) 가정</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>0r</sub>, <i>p</i><sub>06</sub></td><td><span class="sym-term">로켓 제트 전압력 · ERJ 혼합기 출구 전압력</span> <span class="sym-origin">(rocket total pressure · mixer-exit total pressure)</span><br><span class="sym-desc">질량 가중 평균 × <i>η</i><sub>mix,E</sub> 근사</span></td><td class="sym-unit-cell">kPa</td></tr>
+            <tr><td class="sym-cell"><i>c</i><sub>p,h</sub>, <i>c</i><sub>p,c</sub></td><td><span class="sym-term">고온부(연소가스) · 냉부(공기) 정압비열</span> <span class="sym-origin">(specific heat at constant pressure, hot / cold)</span><br><span class="sym-desc">1,157.0 · 1,004.7 J/(kg·K) — γ<sub>h</sub> 1.33 · γ<sub>c</sub> 1.40</span></td><td class="sym-unit-cell">J/(kg·K)</td></tr>
+            <tr><td class="sym-cell"><i>η</i><sub>mix,E</sub></td><td><span class="sym-term">ERJ 혼합 효율(운동량·전압력 손실)</span> <span class="sym-origin">(ejector mixing efficiency)</span><br><span class="sym-desc">0.96 — 상수면 혼합의 간략 근사</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-9-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 9-2</span><h3 class="formula-card__title">ERJ 후연소 · 추력 증강비 Φ · 등가 비추력 — “로켓 1 kg이 공기를 데리고 몇 초를 버는가”</h3></div>
+          <p class="formula-card__where">M 2.5 · β 3.0 · <i>T</i><sub>07</sub> 2,300 K · π<sub>ab</sub> 0.95 · η<sub>b</sub> 0.98 · η<sub>n</sub> 0.98 → <i>V</i><sub>e</sub> 1,595.70 m/s · <i>F</i> 1,298.82 N/(kg/s) · Φ 1.9982 · I<sub>sp</sub> 479.46 s</p>
+          <p class="formula-card__why">혼합기가 내놓은 <i>T</i><sub>06</sub>(1,239.85 K)에 ERJ 후연소가 연료를 더 부어 <strong><i>T</i><sub>07</sub> = 2,300 K</strong>까지 올린다. 이 온도에서 공용 노즐을 완전 팽창시키면 출구 속도 <i>V</i><sub>e</sub>가 나오고, 추력은 “<strong>(1 + 연료비)·<i>V</i><sub>e</sub> − <i>V</i><sub>0</sub></strong>”다. 이때 비교 기준은 두 가지 — 같은 로켓만 단독으로 썼을 때의 추력 <i>F</i><sub>rocket</sub> = (<i>ṁ</i><sub>r</sub>/<i>ṁ</i><sub>mix</sub>)·<i>u</i><sub>r</sub>와, 총 추진제(로켓 + 후연소 연료)의 무게로 나눈 <strong>등가 비추력</strong>이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">후연소 연료비</span><span class="eq-body"><i>f</i><sub>ab</sub> = <i>c</i><sub>p,mix</sub>(<i>T</i><sub>07</sub> − <i>T</i><sub>06</sub>)/(<i>η</i><sub>b</sub><i>h</i><sub>PR</sub>) · <i>c</i><sub>p,mix</sub> = 1,042.9 J/(kg·K)</span></div>
+            <div class="eq-line"><span class="eq-label">총 연료비</span><span class="eq-body"><i>f</i><sub>total</sub> = 1/(1+β) + <i>f</i><sub>ab</sub> &nbsp;(로켓 추진제 몫 + 후연소 연료 몫)</span></div>
+            <div class="eq-line"><span class="eq-label">출구 속도 · 추력</span><span class="eq-body"><i>p</i><sub>07</sub> = π<sub>ab</sub><i>p</i><sub>06</sub> · <i>V</i><sub>e</sub> = √[2<i>c</i><sub>p,h</sub><i>T</i><sub>07</sub>(1 − (<i>p</i><sub>∞</sub>/<i>η</i><sub>n</sub><i>p</i><sub>07</sub>)<sup>(γ−1)/γ</sup>)] · <i>F</i> = (1+<i>f</i><sub>total</sub>)<i>V</i><sub>e</sub> − <i>V</i><sub>0</sub></span></div>
+            <div class="eq-line"><span class="eq-label">증강비 Φ</span><span class="eq-body">Φ = <i>F</i> / <i>F</i><sub>rocket</sub> · <i>F</i><sub>rocket</sub> = [1/(1+β)]·<i>u</i><sub>r</sub> = 0.25×2,600 = 650.00 N/(kg/s)</span></div>
+            <div class="eq-line"><span class="eq-label">등가 비추력</span><span class="eq-body">I<sub>sp,E</sub> = <i>F</i>/(<i>f</i><sub>total</sub>·<i>g</i><sub>0</sub>) · 로켓 단독 I<sub>sp,r</sub> = <i>u</i><sub>r</sub>/<i>g</i><sub>0</sub> = 265.1 s</span></div>
+            <div class="eq-line"><span class="eq-label">M 2.5 계산</span><span class="eq-body"><i>f</i><sub>ab</sub> 0.02623 → <i>f</i><sub>total</sub> 0.27623 · <i>V</i><sub>e</sub> 1,595.70 m/s → <i>F</i> = 1.27623×1,595.70 − 737.67 = <strong>1,298.82 N/(kg/s)</strong></span></div>
+            <div class="eq-line"><span class="eq-label">증강 · 비추력</span><span class="eq-body">Φ = 1,298.82/650.00 = <strong>1.9982</strong> · I<sub>sp,E</sub> = 1,298.82/(0.27623×9.80665) = <strong>479.46 s</strong> (로켓 265.1 s의 1.81배)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>07</sub>, <i>p</i><sub>07</sub></td><td><span class="sym-term">ERJ 후연소 출구 정온도·정압력</span> <span class="sym-origin">(ERJ afterburner-exit total temperature · pressure)</span><br><span class="sym-desc">2,300 K 상한 — ERJ 램 연소실의 온도</span></td><td class="sym-unit-cell">K · kPa</td></tr>
+            <tr><td class="sym-cell"><i>f</i><sub>ab</sub>, <i>f</i><sub>total</sub></td><td><span class="sym-term">후연소 연료-혼합물비 · 총 추진제-혼합물비</span> <span class="sym-origin">(afterburner · total fuel-to-mixture ratio)</span><br><span class="sym-desc">로켓 추진제(LOX 포함)도 연료 쪽 질량으로 센다</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>h</i><sub>PR</sub></td><td><span class="sym-term">JP-10/등유 저위발열량</span> <span class="sym-origin">(lower heating value)</span><br><span class="sym-desc">43.0 MJ/kg — 8장과 같은 값</span></td><td class="sym-unit-cell">J/kg</td></tr>
+            <tr><td class="sym-cell"><i>η</i><sub>b</sub>, π<sub>ab</sub>, <i>η</i><sub>n</sub></td><td><span class="sym-term">연소 효율 · 후연소 전압력비 · 노즐 효율</span> <span class="sym-origin">(burner efficiency · afterburner pressure ratio · nozzle efficiency)</span><br><span class="sym-desc">0.98 · 0.95 · 0.98</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>V</i><sub>e</sub>, <i>V</i><sub>0</sub></td><td><span class="sym-term">노즐 출구 속도 · 비행 속도</span> <span class="sym-origin">(nozzle exit velocity · flight velocity)</span><br><span class="sym-desc">완전 팽창 가정 — 압력 추력 항은 0</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>F</i></td><td><span class="sym-term">ERJ 스트림 1 kg/s 당 추력</span> <span class="sym-origin">(thrust per unit ERJ stream flow)</span><br><span class="sym-desc">이 장의 모든 <i>F</i>는 “포착 공기 1 kg/s 당”으로 정규화한 값</span></td><td class="sym-unit-cell">N/(kg/s)</td></tr>
+            <tr><td class="sym-cell">Φ</td><td><span class="sym-term">추력 증강비 (증강 계수)</span> <span class="sym-origin">(thrust augmentation ratio)</span><br><span class="sym-desc">같은 로켓 유량으로 로켓 단독 대비 몇 배 추력인가 — 여기선 2.00</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">I<sub>sp,E</sub>, I<sub>sp,r</sub></td><td><span class="sym-term">ERJ 등가 비추력 · 로켓 비추력</span> <span class="sym-origin">(equivalent · rocket specific impulse)</span><br><span class="sym-desc">추력 ÷ (추진제 무게유량) [s] — 1초 동안 추진제 1 kg중의 힘</span></td><td class="sym-unit-cell">s</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-9-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 9-3</span><h3 class="formula-card__title">레일리 폐색 한계와 SAC — “M 2.5에서 DMRJ가 숨 쉴 수 있는 온도”</h3></div>
+          <p class="formula-card__where">Mc 0.25 · γ<sub>ram</sub> 1.30 · <i>T</i><sub>cap</sub> 2,800 K · <i>f</i><sub>st</sub> 0.067 · η<sub>b,ram</sub> 0.90 × 램프 → M 3.0: 폐색 2,444 K → SAC 2,560 K · F 914.03 → 963.72 (+5.44 %)</p>
+          <p class="formula-card__why">아음속 연소에서 열을 넣을수록 유속은 느려지고, 음속(M = 1)에 닿으면 약간의 열만 더 넣어도 압력 손실이 폭발한다 — 이것이 <strong>레일리 폐색</strong>이다. 폐색까지 넣을 수 있는 온도비를 <strong><i>T</i><sub>0r</sub>(M<sub>c</sub>)</strong>라 하면 <i>T</i><sub>t3,choke</sub> = <i>T</i><sub>t2</sub>/<i>T</i><sub>0r</sub>(M<sub>c</sub>)다. <strong>SAC</strong>는 ERJ 플룸이 뒤쪽에 가상 목을 만들어 주므로 이 천장을 <strong>화학양론(<i>dT</i><sub>st</sub>) 또는 <i>T</i><sub>cap</sub>까지만</strong> 풀어 준다. 단, 전압력 손실은 폐색(<i>M</i> = 1) 때의 값으로 그대로 잡는다 — 면적이 늘어 열부가는 늘지만 압력 손실은 공짜가 아니다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">레일리 온도비</span><span class="eq-body"><i>T</i><sub>0r</sub>(<i>M</i>) = 2(γ+1)<i>M</i><sup>2</sup>(1 + 0.5(γ−1)<i>M</i><sup>2</sup>)/(1 + γ<i>M</i><sup>2</sup>)<sup>2</sup> · <i>T</i><sub>0r</sub>(0.25) = 0.24822</span></div>
+            <div class="eq-line"><span class="eq-label">폐색 한계</span><span class="eq-body"><i>T</i><sub>t3,choke</sub> = <i>T</i><sub>t2</sub>/0.24822 → M 2.5 1,964 K · M 3.0 2,444 K · M 3.5 3,012 K</span></div>
+            <div class="eq-line"><span class="eq-label">열부가 상한</span><span class="eq-body">SAC 없음: <i>dT</i> = min(<i>dT</i><sub>st</sub>, <i>T</i><sub>cap</sub>−<i>T</i><sub>t2</sub>, <i>T</i><sub>t3,choke</sub>−<i>T</i><sub>t2</sub>) · SAC 있음: min(<i>dT</i><sub>st</sub>, <i>T</i><sub>cap</sub>−<i>T</i><sub>t2</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">화학양론</span><span class="eq-body"><i>dT</i><sub>st</sub> = <i>f</i><sub>st</sub>η<sub>b</sub><i>h</i><sub>PR</sub>/[(1+<i>f</i><sub>st</sub>)<i>c</i><sub>p,ram</sub>] · <i>c</i><sub>p,ram</sub> 1,243.9 J/(kg·K)</span></div>
+            <div class="eq-line"><span class="eq-label">M 3.0 비교</span><span class="eq-body"><i>T</i><sub>t2</sub> 606.62 K · 폐색 없음 <i>dT</i> 1,838 K → SAC <i>dT</i> 1,953 K (T<sub>t3</sub> 2,444 → 2,560 K) · <i>F</i> 914.03 → 963.72 N/(kg/s) · I<sub>sp</sub> 1,485.1 → 1,466.7 s</span></div>
+            <div class="eq-line"><span class="eq-label">M 2.5</span><span class="eq-body"><i>dT</i><sub>st</sub> 1,414 K < 폐색 1,477 K → 화학양론이 먼저 걸려 SAC 이득 0 (727.05 그대로)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>M</i><sub>c</sub></td><td><span class="sym-term">연소실 입구 마하수</span> <span class="sym-origin">(combustor-inlet Mach number)</span><br><span class="sym-desc">0.25 — DMRJ 아음속 연소의 대표값(8장과 동일)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">γ<sub>ram</sub></td><td><span class="sym-term">램/연소가스 비열비</span> <span class="sym-origin">(ratio of specific heats, ram)</span><br><span class="sym-desc">1.30 → <i>c</i><sub>p,ram</sub> 1,243.9 J/(kg·K)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>t2</sub>, <i>T</i><sub>t3</sub></td><td><span class="sym-term">연소실 입구 · 출구 정온도</span> <span class="sym-origin">(combustor-inlet · exit total temperature)</span><br><span class="sym-desc">8장 표기 <i>T</i><sub>02</sub> · <i>T</i><sub>07</sub>과 같은 뜻(위치 표기 차이)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>0r</sub>(<i>M</i>)</td><td><span class="sym-term">레일리 흐름 정온도비</span> <span class="sym-origin">(Rayleigh-flow total-temperature ratio)</span><br><span class="sym-desc">M = 1에서 1, M = 0.25에서 0.24822</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>t3,choke</sub></td><td><span class="sym-term">열적 폐색 정온도 한계</span> <span class="sym-origin">(thermal-choke total-temperature limit)</span><br><span class="sym-desc">이 온도를 넘기면 레일리 폐색 → 인테이크 언스타트</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>cap</sub></td><td><span class="sym-term">연소 온도 상한</span> <span class="sym-origin">(combustor temperature cap)</span><br><span class="sym-desc">2,800 K — 8장과 같은 값</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>f</i><sub>st</sub>, <i>dT</i><sub>st</sub></td><td><span class="sym-term">화학양론 연료공기비 · 화학양론 온도상승</span> <span class="sym-origin">(stoichiometric fuel-air ratio · temperature rise)</span><br><span class="sym-desc">0.067 · φ = 1에서의 최대 <i>dT</i></span></td><td class="sym-unit-cell">– · K</td></tr>
+            <tr><td class="sym-cell">η<sub>b,ram</sub></td><td><span class="sym-term">램 연소 효율</span> <span class="sym-origin">(ram-burner efficiency)</span><br><span class="sym-desc">0.90 × 램프 [(M−1.5)/1.5]<sup>0.8</sup> — 저마하에서 낮게</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-9-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 9-4</span><h3 class="formula-card__title">3채널 분배 λ<sub>ERJ</sub>와 TriJet 합계 — 두 채널을 “포착 공기 1 kg/s”로 합산</h3></div>
+          <p class="formula-card__where">λ<sub>ERJ</sub>: 0.25(M 2.5) → 0.15(M 4.0), 구간 밖은 0 · β 3.0 · M 3.0: λ 0.21667 · <i>F</i><sub>ERJ</sub> 278.0 + <i>F</i><sub>DMRJ</sub> 754.9 = <strong>1,032.92</strong> · <i>f</i> 0.11187 · I<sub>sp</sub> 941.51 s · TSFC 0.38990</p>
+          <p class="formula-card__why">천이 구간(M 2.5~4.0)에서 흡입구가 잡아온 공기 1 kg/s는 <strong>ERJ 채널</strong>과 <strong>DMRJ 채널</strong>로 나뉜다. ERJ 채널 몫을 λ<sub>ERJ</sub>, DMRJ 채널 몫을 1−λ<sub>ERJ</sub>라 하면, 전체 추력은 두 채널 추력의 가중합이고 연료는 두 채널 연료의 가중합이다. λ<sub>ERJ</sub>를 M 2.5에서 0.25, M 4.0에서 0.15로 서서히 줄이는 것은 “ERJ는 가교가 끝날수록 조금씩 빠지고 DMRJ가 중심을 가져간다”는 모드 스케줄을 흉내 낸 것이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">분배</span><span class="eq-body">λ<sub>ERJ</sub>(M) = 0.25 + (0.15 − 0.25)(M − 2.5)/1.5 &nbsp;(2.5 &lt; M &lt; 4.0) · ERJ 채널 ṁ<sub>r</sub> = λ<sub>ERJ</sub>/β</span></div>
+            <div class="eq-line"><span class="eq-label">합산 추력</span><span class="eq-body"><i>F</i> = λ<sub>ERJ</sub>·<i>F</i><sub>ERJ</sub> + (1 − λ<sub>ERJ</sub>)·<i>F</i><sub>DMRJ</sub> &nbsp;[N per kg/s 포착 공기]</span></div>
+            <div class="eq-line"><span class="eq-label">합산 연료·비추력</span><span class="eq-body"><i>f</i> = λ<sub>ERJ</sub>·<i>f</i><sub>ERJ</sub> + (1 − λ<sub>ERJ</sub>)·<i>f</i><sub>DMRJ</sub> · I<sub>sp</sub> = <i>F</i>/(<i>f</i>·<i>g</i><sub>0</sub>) · TSFC = 3,600<i>f</i>/<i>F</i></span></div>
+            <div class="eq-line"><span class="eq-label">M 3.0 계산</span><span class="eq-body">λ<sub>ERJ</sub> = 0.21667 · <i>F</i><sub>ERJ</sub> 1,283.11×0.21667 = 278.0 · <i>F</i><sub>DMRJ</sub> 963.72×0.78333 = 754.9 → <strong>1,032.92 N/(kg/s)</strong></span></div>
+            <div class="eq-line"><span class="eq-label">연료 · 비추력</span><span class="eq-body"><i>f</i> = 0.21667×0.27410 + 0.78333×0.06700 = 0.05939 + 0.05248 = <strong>0.11187</strong> → I<sub>sp</sub> = 1,032.92/(0.11187×9.80665) = <strong>941.51 s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 2.51 (천이 직후)</span><span class="eq-body">λ 0.2493 · <i>F</i> 873.3 · <i>f</i> 0.11916 · I<sub>sp</sub> <strong>747.4 s</strong> — M 2.5 터보(2,432.9 s)에서 −69 %</span></div>
+            <div class="eq-line"><span class="eq-label">M 4.0 (DMRJ 인계)</span><span class="eq-body">λ 0 → DMRJ 단독: <i>F</i> 967.47 · <i>f</i> 0.06468 · I<sub>sp</sub> <strong>1,525.3 s</strong> · TSFC 0.24067</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">λ<sub>ERJ</sub></td><td><span class="sym-term">ERJ 채널로 가는 포착 유량 몫</span> <span class="sym-origin">(ERJ-channel share of captured mass flow)</span><br><span class="sym-desc">0.25(M 2.5) → 0.15(M 4.0) · 나머지 1−λ는 DMRJ 채널</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>F</i><sub>ERJ</sub>, <i>F</i><sub>DMRJ</sub></td><td><span class="sym-term">ERJ · DMRJ 채널의 단위 유량당 추력</span> <span class="sym-origin">(channel thrust per unit flow)</span><br><span class="sym-desc">ERJ은 식 9-2, DMRJ는 식 9-3에서<br>포착 공기 1 kg/s로 환산</span></td><td class="sym-unit-cell">N/(kg/s)</td></tr>
+            <tr><td class="sym-cell"><i>f</i><sub>ERJ</sub>, <i>f</i><sub>DMRJ</sub></td><td><span class="sym-term">각 채널의 연료-공기비(포착 공기 기준)</span> <span class="sym-origin">(channel fuel-to-captured-air ratio)</span><br><span class="sym-desc">ERJ은 로켓 추진제 + 후연소 연료, DMRJ는 램 연료</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">I<sub>sp</sub></td><td><span class="sym-term">비추력 (equivalent specific impulse)</span> <span class="sym-origin">(specific impulse)</span><br><span class="sym-desc">추력 ÷ (총 추진제 질량유량 × <i>g</i><sub>0</sub>)</span></td><td class="sym-unit-cell">s</td></tr>
+            <tr><td class="sym-cell">TSFC</td><td><span class="sym-term">추력 비연료소비율</span> <span class="sym-origin">(thrust-specific fuel consumption)</span><br><span class="sym-desc">시간당 추력 1 N을 내는 데 쓰는 연료 kg</span></td><td class="sym-unit-cell">kg/(N·h)</td></tr>
+            <tr><td class="sym-cell"><i>g</i><sub>0</sub></td><td><span class="sym-term">표준 중력가속도</span> <span class="sym-origin">(standard gravity)</span><br><span class="sym-desc">9.80665 m/s²</span></td><td class="sym-unit-cell">m/s²</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-9-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 9-5</span><h3 class="formula-card__title">R+TBCC 외장 부스터 — “단순하지만 추진제를 3배 태운다”</h3></div>
+          <p class="formula-card__where">부스터 추력 = 0.40 × M 2.5 터보 추력 = 0.40 × 1,070.49 = <strong>428.20 N/(kg/s)</strong> · I<sub>sp,b</sub> 320 s · ṁ<sub>b</sub> 0.13645 kg/(s·kg/s) · TSFC 1.14718 kg/(N·h) · 구간 M 2.5~4.0</p>
+          <p class="formula-card__why">R+TBCC는 로켓을 <strong>기체 밖 부스터</strong>로 단다. 단순한 만큼 추진제 소모가 정직하게 드러난다 — 부스터 추력 <i>F</i><sub>b</sub>를 I<sub>sp,b</sub> 320 s의 로켓으로 내려면 <strong>초당 추력 1 N당 1/(320×9.80665) kg</strong>의 추진제가 든다. 같은 M 2.5에서 터보제트는 0.04487 kg/(s·kg/s)를 태우는데, 부스터는 0.13645로 <strong>3.0배</strong>다. 즉 “골짜기를 메우는 값”이 추력이 아니라 <strong>연료와 질량(부스터 자체 + 탱크)</strong>으로 청구된다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">부스터 추력</span><span class="eq-body"><i>F</i><sub>b</sub> = 0.40 × <i>F</i><sub>turbo</sub>(M 2.5) = 0.40 × 1,070.49 = <strong>428.20 N/(kg/s)</strong></span></div>
+            <div class="eq-line"><span class="eq-label">추진제 유량</span><span class="eq-body">ṁ<sub>b</sub> = <i>F</i><sub>b</sub>/(I<sub>sp,b</sub>·<i>g</i><sub>0</sub>) = 428.20/(320×9.80665) = <strong>0.13645 kg/(s·kg/s)</strong></span></div>
+            <div class="eq-line"><span class="eq-label">비추력·TSFC</span><span class="eq-body">구간 I<sub>sp</sub> = 320.0 s · TSFC = 3,600×0.13645/428.20 = <strong>1.14718 kg/(N·h)</strong> (터보의 7.6배)</span></div>
+            <div class="eq-line"><span class="eq-label">비교 · M 3.0</span><span class="eq-body">TriJet 1,032.9 N/(kg/s)·941.5 s ↔ R+TBCC 428.2·320.0 s ↔ 터보램제트 1,000.3·2,292.9 s</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>F</i><sub>b</sub></td><td><span class="sym-term">외장 부스터 로켓 추력</span> <span class="sym-origin">(booster rocket thrust)</span><br><span class="sym-desc">M 2.5 터보 추력의 40 %로 잡은 설계 가정</span></td><td class="sym-unit-cell">N/(kg/s)</td></tr>
+            <tr><td class="sym-cell">I<sub>sp,b</sub></td><td><span class="sym-term">부스터 로켓 비추력</span> <span class="sym-origin">(booster specific impulse)</span><br><span class="sym-desc">320 s — LOX/등유 상급 가정(문헌 300~330 s)</span></td><td class="sym-unit-cell">s</td></tr>
+            <tr><td class="sym-cell">ṁ<sub>b</sub></td><td><span class="sym-term">부스터 추진제 질량 유량</span> <span class="sym-origin">(booster propellant flow per unit captured air)</span><br><span class="sym-desc">포착 공기 1 kg/s 당</span></td><td class="sym-unit-cell">kg/(s·kg/s)</td></tr>
+            <tr><td class="sym-cell"><i>F</i><sub>turbo</sub></td><td><span class="sym-term">M 2.5에서 순수 터보제트 추력</span> <span class="sym-origin">(turbojet thrust at M 2.5)</span><br><span class="sym-desc">8장과 같은 식으로 1,070.49 N/(kg/s)</span></td><td class="sym-unit-cell">N/(kg/s)</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-9-6">
+          <div class="formula-card__head"><span class="formula-card__no">식 9-6</span><h3 class="formula-card__title">★ 챌린지 2 ERJ 다리 — 추진제 질량·추가 질량·구간 평균 비추력</h3></div>
+          <p class="formula-card__where">q 30 kPa 통로 M 2.82→3.5 · 503.8 kg · 로켓 I<sub>sp,r</sub> 250 s(CJA 2025 실측 상당) · 하드웨어 4.0 kg(추정) · 잔여 질량 여유 16.66 kg</p>
+          <p class="formula-card__why">챌린지 2의 M 2.82→3.5 구간을 ERJ로 이으려면 <strong>얼마의 로켓 추진제와 하드웨어</strong>가 드는지가 결정적이다. 가속 시간은 힘 = 질량 × 가속도로 적분하고, 로켓 추진제는 추력 × 시간 ÷ (I<sub>sp</sub>·<i>g</i><sub>0</sub>)다. 구간 평균 비추력은 <strong>구간에서 낸 총충격량 ÷ 태운 연료 무게</strong>다. 질량 예산은 8장이 남긴 <strong>16.66 kg</strong> 안에 들어와야 한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">가속 시간</span><span class="eq-body"><i>dt</i> = <i>dV</i>/<i>a</i> · <i>a</i> = (<i>F</i> − <i>D</i>)/<i>m</i> · <i>dV</i> = <i>a</i><sub>s</sub>(<i>h</i>)·<i>dM</i> · <i>m</i> = 503.8 kg · <i>D</i> = <i>q S</i><sub>ref</sub><i>C</i><sub>D</sub>(<i>M</i>)</span></div>
+            <div class="eq-line"><span class="eq-label">로켓 추진제</span><span class="eq-body"><i>m</i><sub>prop</sub> = <i>F</i><sub>r</sub>·<i>t</i>/(I<sub>sp,r</sub>·<i>g</i><sub>0</sub>) · <i>F</i><sub>r</sub> 500 N → 500×13.84/(250×9.80665) = <strong>2.82 kg</strong></span></div>
+            <div class="eq-line"><span class="eq-label">추가 질량</span><span class="eq-body">Δ<i>m</i> = <i>m</i><sub>prop</sub> + <i>m</i><sub>hw</sub> = 2.82 + 4.0 = <strong>6.82 kg</strong> → 남는 여유 16.66 − 6.82 = <strong>9.84 kg</strong></span></div>
+            <div class="eq-line"><span class="eq-label">구간 평균 비추력</span><span class="eq-body">I<sub>sp,seg</sub> = ∫<i>F</i> <i>dt</i> / (<i>m</i><sub>fuel</sub>·<i>g</i><sub>0</sub>) → DMRJ + ERJ 500 N: 1,439 s · VSV 터보: 2,039 s · DMRJ 단독: 1,971 s</span></div>
+            <div class="eq-line"><span class="eq-label">ERJ 단독 가교</span><span class="eq-body"><i>F</i><sub>r</sub> 1,100 N · β 2.0 → ERJ 1,795→1,742 N (항력 1,243→1,080) · <i>t</i> <strong>166.3 s</strong> · 추진제 74.6 kg + 4.0 = <strong>78.6 kg</strong> → 여유 초과 ✗</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>m</i>, <i>a</i>, <i>dV</i></td><td><span class="sym-term">기체 질량 · 가속도 · 속도 증분</span> <span class="sym-origin">(mass · acceleration · velocity increment)</span><br><span class="sym-desc"><i>m</i> 503.8 kg(닫힌 해 A) · <i>dV</i> = 음속×<i>dM</i></span></td><td class="sym-unit-cell">kg · m/s² · m/s</td></tr>
+            <tr><td class="sym-cell"><i>F</i>, <i>D</i></td><td><span class="sym-term">추력 · 항력</span> <span class="sym-origin">(thrust · drag)</span><br><span class="sym-desc"><i>D</i> = <i>q S</i><sub>ref</sub><i>C</i><sub>D</sub> · aero_db v0.2 α 2°</span></td><td class="sym-unit-cell">N</td></tr>
+            <tr><td class="sym-cell"><i>F</i><sub>r</sub>, I<sub>sp,r</sub></td><td><span class="sym-term">로켓 이젝터 1기 추력 · 로켓 비추력</span> <span class="sym-origin">(rocket ejector thrust · rocket specific impulse)</span><br><span class="sym-desc">500 N(점화 보조) 또는 1,100 N(단독 가교) · 250 s</span></td><td class="sym-unit-cell">N · s</td></tr>
+            <tr><td class="sym-cell"><i>m</i><sub>prop</sub>, <i>m</i><sub>hw</sub></td><td><span class="sym-term">로켓 추진제 질량 · ERJ 하드웨어 질량</span> <span class="sym-origin">(rocket propellant · ERJ hardware mass)</span><br><span class="sym-desc">하드웨어 4.0 kg = 이젝터 1.2 + 탱크·공급 2.0 + 밸브 0.5 + 열차폐 0.3 [파생 설계 추정]</span></td><td class="sym-unit-cell">kg</td></tr>
+            <tr><td class="sym-cell">I<sub>sp,seg</sub></td><td><span class="sym-term">구간 평균 비추력</span> <span class="sym-origin">(segment average specific impulse)</span><br><span class="sym-desc">∫<i>F</i> <i>dt</i> ÷ (구간 연료 무게)</span></td><td class="sym-unit-cell">s</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <h2 id="sec6">6. 파이썬 1D 사이클 해석 — 같은 상승 궤적에서 네 구성을 견주다</h2>
+        <p>이제 식 9-1 ~ 9-5를 그대로 옮긴 스크립트 <code>trijet_erj_1d.py</code>를 돌린다. 표준 라이브러리(<code>math</code>·<code>csv</code>·<code>os</code>)만 쓰고, 8장과 <strong>같은 상승 궤적</strong>(M 0→0.8에서 0→11 km, 0.8~2는 11 km, 2~4는 11→25 km)에 9장의 연장(M 4→7은 25→30 km)을 붙여 <strong>M 0.0~7.0을 0.1 간격</strong>으로 훑는다. 모든 값은 <strong>포착 공기 1 kg/s 당</strong>이다.</p>
+        <ul>
+          <li><strong>순수 TBCC</strong> — M 0~2.5: 10편 기준 터보제트(OPR 15 · <i>T</i><sub>03</sub> 한계 1,100 K · TIT 1,800 K · AB 2,200 K, M 0.9 이상 점화). <strong>M 2.5~4.0: 천이 공백</strong>(터빈 정지, DMRJ 미시동 → <i>F</i> = 0). M 4.0~7.0: DMRJ 램→스크램(8장 램 모델, 레일리 Mc 0.25 · <i>T</i><sub>cap</sub> 2,800 K).</li>
+          <li><strong>TriJet</strong> — M 0~2.5: 위 터보제트. <strong>M 2.5~4.0: ERJ 채널 + DMRJ(SAC) 채널</strong>(λ<sub>ERJ</sub> 0.25→0.15, β 3.0, ERJ 후연소 2,300 K). M 4.0~7.0: DMRJ/스크램.</li>
+          <li><strong>R+TBCC</strong> — 순수 TBCC와 같되 M 2.5~4.0은 <strong>외장 부스터 로켓</strong>만: 428.20 N/(kg/s), I<sub>sp</sub> 320 s (식 9-5).</li>
+          <li><strong>터보램제트 연장(8장)</strong> — M 0~4.0: 8장의 동축 터보램제트(바이패스 α(M), <i>OPR</i><sub>max</sub>로 압축 압력비를 낮춰가며 터빈이 M 4.0까지 계속). M 4.0~7.0: DMRJ/스크램.</li>
+        </ul>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">1D 사이클 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">trijet_erj_1d.py — 4구성 스윕 + ERJ 혼합 + 예제 1~3 + ★ 챌린지 2 ERJ 다리</span>
+            <span class="dl-card__d">터보제트·동축 터보램제트(8장 재현)·ERJ 이젝터·SAC 램/스크램을 같은 궤적에서 계산해 <code>trijet_erj_1d_sweep.csv</code>(284행)를 쓰고, 예제 1~3의 손계산 값을 콘솔에 찍는다. 8절용으로 p21-ch10 식 10-2 기준선·가변 π<sub>c</sub>·DMRJ·ERJ 500 N·1,100 N을 q 30 kPa 통로에서 적분해 시간·연료·평균 비추력·질량 예산을 낸다.</span>
+            <span class="dl-card__meta">trijet_erj_1d.py · 39,731 B · 914줄<br>sha256 ca8e68b1…9ae2ad</span>
+            <a class="dl-btn" href="assets/downloads/trijet_erj_1d.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 CSV · 284행 (4구성 × M 0.0~7.0, 0.1 간격)</span>
+            <span class="dl-card__t">trijet_erj_1d_sweep.csv — engine · mode · mach · λ<sub>ERJ</sub> · OPR · T<sub>02</sub> · T<sub>06</sub> · T<sub>07</sub> · F/ṁ₀ · I<sub>sp</sub> · TSFC</span>
+            <span class="dl-card__d">engine 4종(pure_tbcc · trijet · r_plus_tbcc · turboramjet) × mach 0.0~7.0 × altitude_km · mode · λ<sub>ERJ</sub> · OPR · T<sub>02</sub> · T<sub>06</sub> · T<sub>07</sub> · <i>f</i><sub>ERJ</sub> · <i>f</i><sub>DMRJ</sub> · <i>f</i><sub>total</sub> · V<sub>e</sub> · V<sub>0</sub> · F/ṁ₀ · I<sub>sp</sub> · TSFC · valid · note.</span>
+            <span class="dl-card__meta">trijet_erj_1d_sweep.csv · 33,150 B · 285줄(헤더 포함)<br>sha256 09250943…3d68c4</span>
+            <a class="dl-btn" href="assets/downloads/trijet_erj_1d_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 trijet_erj_1d.py</code> — 같은 폴더에 CSV를 쓰고, 대표점 표·예제 1~3·★ 챌린지 2 검산을 콘솔에 출력한다. 이 절의 모든 숫자는 그 출력값이다.</p>
+
+        <h3>6.1 M 0→7 스윕 — 천이 공백에서 네 구성이 갈라지고, M 4.0에서 다시 만난다</h3>
+        <p>그림 9-3과 표 9-8이 스윕의 결론이다. 읽는 순서는 세 가지다. <strong>첫째</strong>, M 0~2.5에서는 네 구성이 완전히 같다 — 같은 터보제트다(M 0 1,115.8 N/(kg/s)·3,632 s, M 2.5 1,070.5·2,433 s). <strong>둘째</strong>, <strong>M 2.5~4.0의 천이 공백</strong>에서 넷이 갈라진다. 순수 TBCC는 <strong>추력 0</strong>(공백), R+TBCC는 <strong>428.2 N/(kg/s)·320 s</strong>, TriJet은 <strong>873→1,037 N/(kg/s)·747→1,070 s</strong>, 터보램제트 연장은 <strong>1,045→923 N/(kg/s)·2,316→2,277 s</strong>. <strong>셋째</strong>, M 4.0 이상은 모두 같은 DMRJ/스크램으로 수렴한다 — M 4.0 967.5·1,525 s → M 5.0 763.4·1,537 s → M 7.0 175.6·1,192 s.</p>
+        <p>M 7에서 추력이 175.6 N/(kg/s)까지 주는 것은 <strong>열침(heat sink)이 바닥나서</strong>다. 30 km · M 7의 정온도 <i>T</i><sub>02</sub>는 <strong>2,339.8 K</strong> — 연소 상한 <i>T</i><sub>cap</sub> 2,800 K까지 남은 온도 여유가 겨우 460 K다. 그래서 연료를 조금(0.015)만 태우고, M 6까지 <i>T</i><sub>02</sub>가 1,776.5 K에서 상한까지 1,023 K가 있던 것과 비교하면 열침이 1/2.2로 줄어든다. “탄화수소로 M 7 순항이 가능한가?”라는 질문의 답이 이 숫자에 그대로 드러난다 — 가능하긴 하되 <strong>추력은 가늘고</strong>, M 7 기체는 대면적 흡입구나 더 높은 온도 상한(초음속 연소·재생냉각)을 요구한다.</p>
+        <p>또 하나 흥미로운 점 — M 4.0에서 <strong>터보램제트 연장</strong>이 DMRJ로 인계하는 순간, 추력은 830.3(2,259.9 s)에서 967.5 N/(kg/s)(1,525.3 s)로 <strong>추력은 오르고 비추력은 떨어진다(942 s 하락)</strong>. 반대로 TriJet은 M 3.99에서 1,002.0·1,069.6 s로 DMRJ(1,525 s)에 매끄럽게 닿는다. “모드 인계에서 무엇을 얻고 무엇을 잃는가”를 이 두 줄이 대비해 보여 준다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch09-fig3-erj-sweep.png" width="2400" height="1600" loading="lazy" decoding="async" alt="네 패널 차트. (a) 단위 유량당 추력 대 마하수: 네 구성이 M 0~2.5에서 겹치고 M 2.5~4.0 회색 띠에서 순수 TBCC는 0, R+TBCC는 428, TriJet은 870~1,037, 터보램제트는 1,045~923으로 갈라진 뒤 M 4.0에서 다시 만난다. (b) 비추력 로그 눈금: M 2.5에서 2,433초가 M 2.51 TriJet 747초로 떨어지고, R+TBCC 320초, 터보램제트는 2,300초대. (c) 천이 구간 확대 추력. (d) 천이 구간 확대 비추력.">
+          <figcaption>그림 9-3. <strong>M 0→7 네 구성 성능 스윕</strong> — (a) <i>F</i>/<i>ṁ</i><sub>0</sub>, (b) I<sub>sp</sub>(로그), (c) 천이 구간 확대 추력, (d) 천이 구간 확대 비추력. 회색 띠가 M 2.5~4.0 천이 공백. 차트: <code>charts_p16_ch09.py</code>.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-8. 네 구성 대표점 — <i>F</i>/<i>ṁ</i><sub>0</sub> [N/(kg/s)] · I<sub>sp</sub> [s] · TSFC [kg/(N·h)]</caption>
+            <thead><tr><th><i>M</i></th><th>고도 [km]</th><th>순수 TBCC</th><th>TriJet</th><th>R+TBCC</th><th>터보램제트 연장(8장)</th></tr></thead>
+            <tbody>
+              <tr><td>0.0</td><td>0.0</td><td>1,115.8 · 3,632 · 0.1011</td><td>1,115.8 · 3,632 · 0.1011</td><td>1,115.8 · 3,632 · 0.1011</td><td>1,115.8 · 3,632 · 0.1011</td></tr>
+              <tr><td>0.5</td><td>6.9</td><td>1,047.5 · 3,196 · 0.1149</td><td>1,047.5 · 3,196 · 0.1149</td><td>1,047.5 · 3,196 · 0.1149</td><td>1,047.5 · 3,196 · 0.1149</td></tr>
+              <tr><td>1.0</td><td>11.0</td><td>1,290.1 · 2,522 · 0.1456</td><td>1,290.1 · 2,522 · 0.1456</td><td>1,290.1 · 2,522 · 0.1456</td><td>1,290.1 · 2,522 · 0.1456</td></tr>
+              <tr><td>2.0</td><td>11.0</td><td>1,170.1 · 2,491 · 0.1474</td><td>1,170.1 · 2,491 · 0.1474</td><td>1,170.1 · 2,491 · 0.1474</td><td>1,169.6 · 2,462 · 0.1491</td></tr>
+              <tr><td>2.5</td><td>14.5</td><td>1,070.5 · 2,433 · 0.1509</td><td>1,070.5 · 2,433 · 0.1509</td><td>1,070.5 · 2,433 · 0.1509</td><td>1,076.3 · 2,339 · 0.1569</td></tr>
+              <tr><td><strong>2.7</strong></td><td>15.9</td><td><strong>— (공백)</strong></td><td>936.2 · 821 · 0.4473</td><td>428.2 · 320 · 1.1472</td><td>1,045.1 · 2,316 · 0.1585</td></tr>
+              <tr><td><strong>3.0</strong></td><td>18.0</td><td><strong>— (공백)</strong></td><td><strong>1,032.9 · 942 · 0.3899</strong></td><td>428.2 · 320 · 1.1472</td><td>1,000.3 · 2,293 · 0.1601</td></tr>
+              <tr><td>3.2</td><td>19.4</td><td>— (공백)</td><td>1,035.7 · 970 · 0.3786</td><td>428.2 · 320 · 1.1472</td><td>970.0 · 2,285 · 0.1606</td></tr>
+              <tr><td>3.5</td><td>21.5</td><td>— (공백)</td><td>1,036.9 · 1,012 · 0.3629</td><td>428.2 · 320 · 1.1472</td><td>922.7 · 2,277 · 0.1612</td></tr>
+              <tr><td>4.0</td><td>25.0</td><td>967.5 · 1,525 · 0.2407</td><td>967.5 · 1,525 · 0.2407</td><td>967.5 · 1,525 · 0.2407</td><td>830.3 · 2,260 · 0.1624</td></tr>
+              <tr><td>4.5</td><td>25.8</td><td>875.3 · 1,539 · 0.2386</td><td>875.3 · 1,539 · 0.2386</td><td>875.3 · 1,539 · 0.2386</td><td>875.3 · 1,539 · 0.2386</td></tr>
+              <tr><td>5.0</td><td>26.7</td><td>763.4 · 1,537 · 0.2389</td><td>763.4 · 1,537 · 0.2389</td><td>763.4 · 1,537 · 0.2389</td><td>763.4 · 1,537 · 0.2389</td></tr>
+              <tr><td>6.0</td><td>28.3</td><td>496.3 · 1,488 · 0.2467</td><td>496.3 · 1,488 · 0.2467</td><td>496.3 · 1,488 · 0.2467</td><td>496.3 · 1,488 · 0.2467</td></tr>
+              <tr><td>7.0</td><td>30.0</td><td>175.6 · 1,192 · 0.3079</td><td>175.6 · 1,192 · 0.3079</td><td>175.6 · 1,192 · 0.3079</td><td>175.6 · 1,192 · 0.3079</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h3>6.2 천이 구간 해부 — M 2.5에서 2.51로 넘어가는 순간 무슨 일이</h3>
+        <p>표 9-9가 TriJet 천이 구간(M 2.51~3.99)의 속살이다. M 2.5에서 2.51로 넘어가는 <strong>한 걸음</strong>에 추력은 1,070.5 → 873.3 N/(kg/s)(−18 %), 비추력은 2,432.9 → 747.4 s(<strong>−69 %</strong>), TSFC는 0.1509 → 0.4912 kg/(N·h)로 뛴다. 이것이 “천이의 값”이다 — 터빈을 끄고 로켓을 켜는 순간, 같은 추력을 내려고 3배 넘게 태운다.</p>
+        <p>그 뒤로는 두 채널의 합이 완만하게 좋아진다. λ<sub>ERJ</sub>가 0.249 → 0.151로 줄고, ERJ 채널 추력 323.8 → 179.0 N/(kg/s), DMRJ 채널 추력 549.5 → 823.1 N/(kg/s)로 넘어가면서 합산 비추력은 <strong>747 → 1,070 s</strong>로 오른다. TSFC도 0.491 → 0.343 kg/(N·h)로 내려온다. M 4.0에서 λ가 0이 되고 DMRJ 단독이 되면 비추력은 <strong>1,525 s</strong>로 껑충 뛴다 — 로켓 추진제라는 비싼 연료가 빠지기 때문이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-9. TriJet 천이 구간 상세 — M 2.51~3.99 (포착 공기 1 kg/s 당 · β 3.0)</caption>
+            <thead><tr><th><i>M</i></th><th>λ<sub>ERJ</sub></th><th><i>F</i><sub>ERJ</sub> [N/(kg/s)]</th><th><i>F</i><sub>DMRJ</sub> [N/(kg/s)]</th><th><i>F</i> 합계</th><th><i>f</i> 합계</th><th>I<sub>sp</sub> [s]</th><th>TSFC</th></tr></thead>
+            <tbody>
+              <tr><td>2.51</td><td>0.249</td><td>323.8</td><td>549.5</td><td>873.3</td><td>0.11916</td><td>747.4</td><td>0.4912</td></tr>
+              <tr><td>2.60</td><td>0.243</td><td>315.6</td><td>587.5</td><td>903.1</td><td>0.11782</td><td>781.6</td><td>0.4697</td></tr>
+              <tr><td>2.70</td><td>0.237</td><td>306.3</td><td>629.9</td><td>936.2</td><td>0.11633</td><td>820.7</td><td>0.4473</td></tr>
+              <tr><td>2.80</td><td>0.230</td><td>297.0</td><td>672.3</td><td>969.3</td><td>0.11484</td><td>860.7</td><td>0.4265</td></tr>
+              <tr><td>2.90</td><td>0.223</td><td>287.6</td><td>713.9</td><td>1,001.5</td><td>0.11335</td><td>900.9</td><td>0.4075</td></tr>
+              <tr><td><strong>3.00</strong></td><td>0.217</td><td>278.0</td><td>754.9</td><td><strong>1,032.9</strong></td><td>0.11187</td><td><strong>941.5</strong></td><td>0.3899</td></tr>
+              <tr><td>3.10</td><td>0.210</td><td>268.3</td><td>765.7</td><td>1,034.0</td><td>0.11039</td><td>955.1</td><td>0.3843</td></tr>
+              <tr><td>3.20</td><td>0.203</td><td>258.5</td><td>777.2</td><td>1,035.7</td><td>0.10892</td><td>969.6</td><td>0.3786</td></tr>
+              <tr><td>3.50</td><td>0.183</td><td>228.5</td><td>808.3</td><td>1,036.9</td><td>0.10451</td><td>1,011.7</td><td>0.3629</td></tr>
+              <tr><td>3.80</td><td>0.163</td><td>198.2</td><td>832.8</td><td>1,031.0</td><td>0.10014</td><td>1,049.8</td><td>0.3497</td></tr>
+              <tr><td>3.99</td><td>0.151</td><td>179.0</td><td>823.1</td><td>1,002.0</td><td>0.09553</td><td>1,069.6</td><td>0.3432</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <div class="callout">
+          <b>모델이 가정한 것 — 어디까지 믿을까</b>
+          ① 완전 팽창 이상 노즐이고 마찰·열손실·해리는 없다(8장과 같은 한계). ② ERJ 혼합은 <b>질량 가중 전압력 평균 × <i>η</i><sub>mix,E</sub> 0.96</b> 근사이고, 로켓 노즐은 <b>주위 정압까지 완전 팽창(<i>M</i><sub>r</sub> 2.5)</b>했다고 본다 — 정확한 이젝터 상수면·Fabri 폐색 모델은 문헌마다 다르다. ③ ERJ 후연소 온도 <b>2,300 K</b>는 가정값이고, 2차 공기 유입 속도 <b>0.30<i>V</i><sub>0</sub></b>·λ<sub>ERJ</sub> 스케줄(0.25→0.15)도 이 장의 설계 선택이다. ④ 순수 TBCC의 <b>M 2.5~4.0 <i>F</i> = 0</b>은 “터빈 정지 + DMRJ 미시동”이라는 정의를 그대로 그린 것이지, 실제 기체가 1 N도 못 낸다는 뜻이 아니다(드래그·글라이드 가속을 뺀 엔진 추력만 표시). ⑤ 스크램(M 4.5~7)은 8장 램 모델의 <b>등가 연장</b>(레일리 Mc 0.25 · <i>T</i><sub>cap</sub> 2,800 K)이다 — 실제 초음속 연소의 압력 손실·혼합 손실은 더 크다.
+        </div>
+
+        <h2 id="sec7">7. 실제 시험과 사진 — NASA 랭글리의 풍동, 그리고 X-43A · X-51A</h2>
+        <p>TriJet(ACCII)의 풍동 시험은 NASA <strong>랭글리 연구센터(Langley Research Center)</strong>의 풍동에서 했다. 이 절에서는 그 풍동과, TriJet의 고속 채널(M 4~7 DMRJ·스크램)이 기대는 스크램제트 시험·비행의 실사 사진 네 장을 본다.</p>
+
+        <h3>7.1 Unitary Plan Wind Tunnel — 1956년의 제어반, 2007년의 ACCII</h3>
+        <p>NASA 랭글리의 <strong>Unitary Plan Wind Tunnel(UPWT)</strong>은 1950년대 NACA가 초음속·천음속 시험용으로 계획한 풍동 단지다. 사진은 1956년의 <strong>제어반(control panels)</strong>이다 — 벽을 따라 늘어선 계기판과, 종이 기록을 들고 계기를 읽는 시험원들. 2007년 가을, 이 단지의 시험부에서 Aerojet의 <strong>ACCII 흡입구 모형</strong>이 M 2.3~4.6에서 시험됐다(AIAA 2008-2637). “M 2.3까지 시동·M 4 이상 전 수축비·도어로 유량 재분배”라는 결과가 바로 이 풍동에서 나왔다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch09-photo1-upwt-control.jpg" width="2000" height="1600" loading="lazy" decoding="async" alt="1956년 NASA 랭글리 Unitary Plan Wind Tunnel의 제어반. 벽면을 따라 웨스팅하우스 계기판이 늘어서 있고, 시험원들이 벽 앞과 책상 앞에서 계기를 읽고 기록지를 정리한다. 흑백 사진.">
+          <figcaption>그림 9-4. <strong>Unitary Plan Wind Tunnel 제어반</strong>(NASA 랭글리, 1956). ACCII 흡입구 모형의 풍동 시험(2007, M 2.3~4.6)이 이 풍동 단지에서 열렸다.</figcaption>
+          <span class="credit">사진: NACA/NASA, <a href="https://commons.wikimedia.org/wiki/File:Control_Panels_of_the_Unitary_Wind_Tunnel_-_GPN-2000-001934.jpg" rel="noopener">Wikimedia Commons</a> (GPN-2000-001934), Public domain</span>
+        </figure>
+
+        <h3>7.2 8-Foot High Temperature Tunnel — 마하 5~7의 공기를 태워서 불어 넣는 풍동</h3>
+        <p>8장에서 본 X-51A의 SJX61-2 스크램제트도, 아래 사진의 대형 스크램제트 모형도 모두 <strong>8-Foot High Temperature Tunnel(8-ft HTT)</strong>에서 시험됐다. 이 풍동은 공기를 1,000~2,000 K 이상으로 데워(수소·산소를 태워) M 4·5·7의 비행 조건을 모사한다 — 즉 <strong>“연소가 실제로 붙는지를 보는”</strong> 풍동이다. 사진에는 단면이 커다란 스크램제트 모형(덕트 안에 들어가는 연소기)과 그것을 점검하는 시험원이 보인다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch09-photo2-htt-scramjet.jpg" width="1248" height="1536" loading="lazy" decoding="async" alt="NASA 랭글리 8-Foot High Temperature Tunnel 안에 설치된 대형 스크램제트 모형. 갈색·구리빛의 긴 판 구조 연소기 위로 흰 셔츠를 입은 시험원이 몸을 숙여 점검하고 있고, 뒤로 거대한 원형 덕트 입구가 보인다. 사진 아래에 NASA 랭글리 연구센터, EL-1996-00096 이라고 적혀 있다.">
+          <figcaption>그림 9-5. <strong>8-Foot High Temperature Tunnel 안의 대형 스크램제트 모형</strong>(NASA 랭글리). 고엔탈피 풍동에서 연소기가 실제로 불을 붙이는지 보는 자리다 — TriJet의 M 4~7 고속 채널이 기대는 시험 설비.</figcaption>
+          <span class="credit">사진: NASA 랭글리 연구센터, <a href="https://commons.wikimedia.org/wiki/File:Large_Scale_Scramjet_in_8_Foot_High_Temperature_Tunnel_DVIDS698139.jpg" rel="noopener">Wikimedia Commons</a> (EL-1996-00096), Public domain (축소)</span>
+        </figure>
+
+        <h3>7.3 X-43A — 스크램제트로 마하 9.6을 찍은 무인기</h3>
+        <p><strong>X-43A</strong>(Hyper-X)는 NASA가 스크램제트 비행을 증명한 무인 시험기다. 2004년 3월 27일 M 6.83, 같은 해 11월 16일 <strong>M 9.6</strong>(약 11,000 km/h)을 약 10초간 냈다. 사진은 <strong>8-ft HTT에서 M 7 조건으로 시험 중인 X-43A 실물 크기 모형</strong>이다 — 덕트 안의 모형 앞으로 충격파와 유동이 빛으로 그려진다. X-43A의 비행은 “초음속 연소가 실제로 추력을 낸다”는 것을 보였지만, 수소 연료·짧은 시간·로켓 부스트라는 한계가 있었다. TriJet의 M 4~7 DMRJ/스크램도 같은 문제(탄화수소로 얼마나 오래 버티는가)를 안고 있다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch09-photo3-x43a-htt.jpg" width="2000" height="1598" loading="lazy" decoding="async" alt="NASA 랭글리 8-Foot High Temperature Tunnel 안의 X-43A 실물 크기 모형. 각진 비행체가 오른쪽 위로 향해 놓여 있고, 앞부분과 윗면을 따라 밝은 주황빛 유동과 충격파가 흐른다. 풍동 벽면과 배관이 배경에 보인다.">
+          <figcaption>그림 9-6. <strong>X-43A 실물 크기 모형, 8-ft HTT에서 M 7 조건 시험</strong>(NASA 랭글리). X-43A는 2004년 비행에서 M 6.83과 M 9.6을 스크램제트로 냈다.</figcaption>
+          <span class="credit">사진: Jeff Caplan/NASA 랭글리, <a href="https://commons.wikimedia.org/wiki/File:X-43A_model_at_Mach_7_in_wind_tunnel.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h3>7.4 X-51A Waverider — JP-7로 M 5.1, 210초</h3>
+        <p><strong>X-51A Waverider</strong>는 미국 공군·DARPA·NASA·보잉·P&amp;W가 만든 JP-7 연료 스크램제트 시험기다. 2013년 5월 1일 4번째 비행에서 <strong>M 5.1을 210초</strong>간 냈다 — 공기호흡 극초음속 비행으로는 당시 최장 기록이었다. 사진은 그 비행 직전, B-52 폭격기 날개 아래에 매달린 X-51A다. TriJet이 “M 4 이상은 DMRJ/스크램”이라 말할 때, 그 고속 채널의 <strong>실현 가능성을 가장 멀리 밀어 본 실물</strong>이 이 기체다. 다만 X-51A는 M 5.1이 한계였고, JP-7 스크램제트를 M 7까지 밀어 올리는 일은 아직 열린 문제다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch09-photo4-x51a-b52.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="하늘을 나는 B-52 폭격기의 오른쪽 날개 아래에 매달린 X-51A 웨이브라이더. 회색 기체의 기수에 0024 번호가 보이고, 날개 밑 파일런에 길쭉한 X-51A가 붙어 있으며 위쪽에 엔진 나셀들이 보인다.">
+          <figcaption>그림 9-7. <strong>X-51A Waverider, B-52 날개 아래에서 5.1 마하 비행을 준비</strong>(2013-05-01). 이 비행에서 X-51A는 M 5.1을 210초간 냈다.</figcaption>
+          <span class="credit">사진: U.S. Air Force/Bobbi Zapka, <a href="https://commons.wikimedia.org/wiki/File:X-51A_before_its_5.1_Mach_flight.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <h2 id="sec8">8. ★ 실현형 챌린지(챌린지 2) 적용 검토 — TriJet형 ERJ를 챌린지 2에 얹으면?</h2>
+        <p>이 절은 사용자 스티어링(챌린지 2 적용)에 따라 8장 7절의 터보램제트 연장안과 <strong>TriJet형 ERJ 가교안</strong>을 같은 무대(챌린지 2 닫힌 해 A, 503.8 kg)에서 정량 비교한다. 표기 규칙은 8장과 같다 — <strong>[확인됨]</strong>은 p21 문서·기준선 JSON·OML에 이미 있는 값, <strong>[파생 설계 추정]</strong>은 이 장이 이번에 계산·제안한 값이다.</p>
+
+        <h3>8.1 기준선이 정해 둔 것 [확인됨]</h3>
+        <p>챌린지 2의 차는 503.8 kg(닫힌 해 A) · 길이 4.463 m · 참조면적 1.0375 m² · 습윤면적 6.744 m²의 단일기체 TRBCC다. 흡입구는 배면 2D 가변 램프, 자유류 포착 단면 <strong><i>A</i><sub>cap</sub> 0.1437 m²</strong>, 상단 코어 <strong><i>A</i><sub>core</sub> 0.0218 m²</strong>(α = 1 − <i>A</i><sub>core</sub>/<i>A</i><sub>cap</sub> = 84.85 %는 하단 DMRJ·바이패스 덕트로). 엔진 상수는 <strong>π<sub>c</sub> 5.0 · η<sub>c</sub> 0.80 · <i>T</i><sub>t4</sub> 1,250 K · η<sub>t</sub> 0.86 · π<sub>AB</sub> 0.93 · <i>T</i><sub>t7,AB</sub> 1,950 K · <i>T</i><sub>t3</sub> 한계 973 K</strong>, 코어 단독 최대 추력 클래스 <i>F</i><sub>class</sub> 2.5 kN(M 1.1 · 9.5 km)이다. 궤적은 M 0.30 · 2.0 km에서 시작해 AB 터보제트로 M 2.49(139.8 s · JP-7 47.2 kg) → DMRJ M 2.50→5.83(257.5 s · 40.3 kg) → 로켓(116.8 s)으로 M 10 · 64 km에 도달한다. 질량 마감은 건조 233.01 kg에서 TVC 3.65 kg · TPS +0.87 kg을 쓰고 <strong>잔여 여유 16.66 kg</strong>이 남은 상태다(8장 표 8-9).</p>
+
+        <h3>8.2 문제 — M 2.82~3.5 구간에서 실제로 막히는 것은 ‘추력’이 아니라 ‘점화’다 [확인됨]</h3>
+        <p>8장이 정리한 대로, 기준선 코어(π<sub>c</sub> 5.0)는 q 30 kPa 통로에서 <strong>M 2.824(20.12 km)</strong>에 <i>T</i><sub>t3</sub> 973 K에 닿는다(표 9-10의 기준선: M 2.82에서 <i>T</i><sub>t3</sub> 971.2 K · <i>F</i> 6,683 N · I<sub>sp</sub> 2,025 s). 그 점의 정온도는 이미 560 K로 JP-7 자발화 555 K를 넘지만, 문헌의 DMRJ 실효 시동은 M 3.5 이상이다. 즉 남는 문제는 <strong>“M 2.82~3.5에서 DMRJ에 불을 붙이고 화염을 유지할 수 있느냐”</strong>다. 8장은 이 문제에 ① 가변 IGV/VSV로 π<sub>c</sub>를 낮춰 터보 코어를 M 3.5까지 연장(추가 질량 5.8 kg)을 권했는데, 이번에는 ② <strong>TriJet형 ERJ</strong>(로켓 이젝터를 DMRJ 덕트에 넣어 점화·화염 안정화 보조)를 같은 자리에 얹어 본다.</p>
+
+        <h3>8.3 ERJ를 챌린지 2에 얹는 세 가지 방법 [파생 설계 추정]</h3>
+        <p><strong>방법 ① ERJ 점화 보조(로켓 500 N · β 2.0).</strong> DMRJ 채널에 소형 로켓 이젝터 1기(추력 500 N, LOX/JP-7, I<sub>sp</sub> 250 s 상당)를 넣어 M 2.82에서 불을 붙이고 M 3.5까지 화염을 잡아 준다. 1D 모델에서 β 2.0의 ERJ는 <strong>Φ 1.58~1.63</strong>, 추력 <strong>792~816 N</strong>을 더한다. DMRJ 연소실 뒤에 이 추력이 얹히면 합산 추력은 M 2.82 8,937+816 = <strong>9,753 N</strong>, M 3.0 8,269+811 = <strong>9,080 N</strong>, M 3.5 6,582+792 = <strong>7,374 N</strong>이다. 로켓 추진제가 비추력을 끌어내려 구간 합산 I<sub>sp</sub>는 M 2.82 1,477 s → M 3.5 1,388 s(단독 DMRJ 1,941~1,987 s). 적분하면 구간(M 2.82→3.5)은 <strong>13.84 s · 총 연료 8.32 kg · 구간 평균 I<sub>sp</sub> 1,439 s</strong>. 질량은 로켓 추진제 <strong>2.82 kg</strong> + 하드웨어 <strong>4.0 kg</strong>(이젝터 1.2 + 탱크·공급 2.0 + 밸브 0.5 + 열차폐 0.3) = <strong>6.82 kg</strong> → 남는 여유 <strong>9.84 kg</strong>.</p>
+        <p><strong>방법 ② ERJ 단독 가교(로켓 1,100 N · β 2.0, 터보 코어 정지).</strong> “TriJet처럼 터보를 M 2.5에서 끄고 ERJ로 M 3.5까지 가자”는 원안 그대로다. ERJ 추력은 1,795(M 2.82) → 1,742 N(M 3.5)로 항력 1,243 → 1,080 N을 간신히 넘지만, 그 차이(<strong>F−D 552~662 N</strong>)로 503.8 kg을 밀어 올리려면 <strong>166.3 s</strong>가 걸리고 로켓 추진제만 <strong>74.6 kg</strong>(+ 하드웨어 4.0 = 78.6 kg)이 든다. 잔여 여유 16.66 kg의 <strong>4.7배</strong> — <strong>불가능</strong>하다. 챌린지 2의 터보 코어는 M 2.824~3.5까지 계속 쓸 수 있으므로, TriJet 원안의 “ERJ 단독 가교”를 흉내 낼 이유가 없다.</p>
+        <p><strong>방법 ③ DMRJ 단독(자발화 가정, 하드웨어 0 kg).</strong> 기준선 코어로 M 2.824까지 간 뒤, M 2.794에서 자발화 조건을 갓 넘긴 DMRJ에 바로 불을 붙인다. 적분 결과 <strong>15.57 s · JP-7 6.18 kg · 구간 평균 I<sub>sp</sub> 1,971 s</strong>, 추가 질량 0 kg(여유 16.66 kg 그대로). 가장 가볍고 비추력도 좋지만 <strong>“M 2.82~3.5에서 DMRJ가 스스로 화염을 유지한다”</strong>는 가정이 전제다 — CJA 2025 실험은 M ≤ 3에서 램 연소실이 로켓 이젝터 없이 스스로 화염을 유지하지 못했다고 보고한다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-10. ★ 챌린지 2 — M 2.82→3.5 구간을 잇는 네 가지 안 (503.8 kg · q 30 kPa 통로 · [파생 설계 추정])</caption>
+            <thead><tr><th>안</th><th>추가 질량</th><th>남는 여유</th><th>구간 시간</th><th>구간 연료</th><th>구간 평균 I<sub>sp</sub></th><th>구간 추력 · 특징</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A. 8장 가변 π<sub>c</sub>(VSV)+블리드</strong></td><td>+5.8 kg</td><td>10.86 kg</td><td>23.06 s</td><td>6.41 kg (JP-7)</td><td><strong>2,039 s</strong></td><td>F 5,475 N(M 3.2) · 4,614 N(M 3.5) · 점화 불필요(터보)</td></tr>
+              <tr><td>B. DMRJ + ERJ 500 N 점화 보조</td><td>+6.82 kg</td><td>9.84 kg</td><td>13.84 s</td><td>8.32 kg (로켓 포함)</td><td>1,439 s</td><td>DMRJ 8,269 N + ERJ 811 N(M 3.0) · <strong>점화·화염 안정화</strong></td></tr>
+              <tr><td>C. DMRJ 단독(자발화 가정)</td><td>+0 kg</td><td>16.66 kg</td><td>15.57 s</td><td>6.18 kg (JP-7)</td><td>1,971 s</td><td>DMRJ 8,937→6,582 N · M 2.82~3.5 자발화·화염 유지 가정</td></tr>
+              <tr><td>D. ERJ 단독 가교(로켓 1,100 N)</td><td>+78.6 kg</td><td>−61.9 kg ✗</td><td>166.29 s</td><td>74.16 kg</td><td>405 s</td><td>ERJ 1,795→1,742 N vs D 1,243→1,080 N · 여유 초과로 <strong>불가</strong></td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch09-fig4-ch2-bridge.png" width="2400" height="1400" loading="lazy" decoding="async" alt="세 패널 차트. (a) M 2.50~3.50 추력과 항력: VSV 터보 코어(푸른 실선)와 기준선(회색 점선, M 2.824 뒤는 무효), DMRJ(녹색 긴 점선), DMRJ+ERJ 500 N(보라 짧은 점선), ERJ 단독 1,100 N(주황), 항력(검정)을 그렸다. (b) 구간 평균 비추력 가로 막대: VSV 2,039 s, DMRJ 단독 1,971 s, DMRJ+ERJ 1,439 s, ERJ 단독 405 s. (c) 추가 질량 막대: VSV 5.80 kg, ERJ 점화 보조 6.82 kg, ERJ 단독 78.6 kg과 남은 여유 16.66 kg 선.">
+          <figcaption>그림 9-8. <strong>★ 챌린지 2 — M 2.82→3.5 천이 구간을 무엇으로 잇는가</strong> — (a) 추력 vs 항력, (b) 구간 평균 비추력·연료·시간, (c) 질량 예산(잔여 여유 16.66 kg). 차트: <code>charts_p16_ch09.py</code>.</figcaption>
+        </figure>
+
+        <h3>8.4 판정 — 8장 VSV가 여전히 1순위, ERJ는 ‘점화 보험’으로만</h3>
+        <p>네 안을 같은 잣대로 놓으면 결론이 분명하다.</p>
+        <ul>
+          <li><strong>1순위는 8장의 가변 π<sub>c</sub>(VSV)+블리드(안 A)</strong>다. 추가 질량 5.8 kg으로 여유 10.86 kg을 남기고, 구간 평균 비추력 2,039 s로 가장 좋으며, <strong>점화라는 사건 자체가 없다</strong>(터보 코어는 불을 붙일 필요가 없다). M 3.5에서도 <i>F</i> 4,614 N · <i>F</i>−<i>D</i> +3,534 N으로 여유가 크다.</li>
+          <li><strong>TriJet형 ERJ(안 B)는 “DMRJ 저마하 화염 안정성이 실험에서 실패할 때”의 보험</strong>이다. 6.82 kg으로 여유 9.84 kg 안에 들어오고, M 2.82~3.5 구간을 13.84 s로 가장 빨리 지나가며(로켓 이젝터의 추력 증강 덕), 이젝터가 화염을 붙잡아 준다는 문헌 근거(CJA 2025 · XTER)도 있다. 그러나 구간 평균 I<sub>sp</sub>가 2,039 → 1,439 s로 내려가고(로켓 추진제 2.82 kg이 비싼 연료), 연료도 6.41 → 8.32 kg으로 늘며, 질량도 1.02 kg 더 든다. <strong>“공짜가 아니라 보험료”</strong>다.</li>
+          <li><strong>TriJet 원안의 ‘ERJ 단독 가교’(안 D)는 챌린지 2에서 성립하지 않는다.</strong> TriJet은 기성 M 2.5급 터빈이 M 2.5에서 완전히 죽기 때문에 ERJ가 ‘추력’을 대신해야 했지만, 챌린지 2의 코어는 M 2.824까지(공짜로) · VSV를 달면 M 3.5까지 계속 돈다. <strong>“공백의 크기가 다르면 처방도 다르다”</strong> — 이것이 이 절의 가장 중요한 결론이다.</li>
+          <li>그리고 네 안 모두에서 <strong>M 3.2의 <i>F</i>−<i>D</i>가 +3,500 N 이상</strong>이다 — 8장이 말한 “문제는 추력이 아니라 점화와 열”이 ERJ를 얹어도 그대로다. ERJ는 추력을 더하려고 다는 것이 아니라, <strong>불을 붙이고 불을 잡아 주려고</strong> 다는 것이다.</li>
+        </ul>
+        <p>정리하면 권고는 이렇다. ① 기준선 π<sub>c</sub> 5.0의 <strong>공짜 연장(M 2.824)</strong>을 먼저 확정한다(0 kg, 여유 16.66 kg). ② 8장의 <strong>VSV+블리드(5.8 kg)</strong>를 파생 설계 1순위로 둔다. ③ DMRJ의 M 2.82~3.5 자발화·화염 유지가 직결시험에서 확인되지 않으면 <strong>ERJ 점화 보조(6.82 kg)</strong>를 예비안으로 채택한다 — 질량은 여유 안에 들고, 대가는 구간 I<sub>sp</sub> 1,439 s · 연료 +1.9 kg이다. ④ ERJ 단독 가교는 검토 대상에서 뺀다.</p>
+
+        <h2 id="sec9">9. 뒤쪽 수치 예제 3문항 — 손계산과 스크립트 교차 검증</h2>
+        <p>세 문제 모두 <code>trijet_erj_1d.py</code>의 <code>example1()</code> · <code>example2()</code> · <code>example3()</code>가 그대로 출력하는 값이다. 손계산을 먼저 하고 아래 스크립트 출력과 소수점까지 맞춰 본다.</p>
+
+        <h3>예제 1 — M 2.5 · 14.5 km에서 ERJ 스트림 1 kg/s(β 3.0)의 혼합 상태·추력·증강비·등가 비추력</h3>
+        <p><strong>물음</strong>: 자유류 M 2.5 · 고도 14.5 km(<i>T</i><sub>∞</sub> 216.65 K · <i>p</i><sub>∞</sub> 13.03 kPa). ERJ 스트림 1 kg/s(로켓 + 2차 공기)에 대해 엔트레인먼트 비 β = 3.0, 로켓 <i>u</i><sub>r</sub> 2,600 m/s · <i>T</i><sub>0r</sub> 3,200 K · <i>M</i><sub>r</sub> 2.5, 후연소 <i>T</i><sub>07</sub> 2,300 K일 때 ① 혼합 속도 <i>u</i><sub>m</sub> ② 혼합 온도 <i>T</i><sub>06</sub> ③ 혼합 전압력 <i>p</i><sub>06</sub> ④ 총 연료비 <i>f</i><sub>total</sub> ⑤ 출구 속도 <i>V</i><sub>e</sub> · 추력 <i>F</i> ⑥ 증강비 Φ ⑦ 등가 비추력 I<sub>sp,E</sub>를 구하라(η<sub>mix,E</sub> 0.96).</p>
+        <div class="eq-box">
+          <div class="eq-line"><span class="eq-label">1단계 · 자유류</span><span class="eq-body"><i>T</i><sub>02</sub> = 216.65×(1 + 0.2×2.5<sup>2</sup>) = 216.65×2.25 = <strong>487.46 K</strong> · <i>V</i><sub>0</sub> = 2.5×295.1 = 737.67 m/s · π<sub>d</sub> = 1 − 0.075×1.5<sup>1.35</sup> = 0.8703</span></div>
+          <div class="eq-line"><span class="eq-label">2단계 · 정압력</span><span class="eq-body"><i>p</i><sub>02</sub> = 13.03×2.25<sup>3.5</sup>×0.8703 = 13.03×17.086×0.8703 = <strong>193.80 kPa</strong></span></div>
+          <div class="eq-line"><span class="eq-label">3단계 · 운동량</span><span class="eq-body">혼합물 1 kg = 로켓 0.25 kg + 공기 0.75 kg · <i>u</i><sub>a</sub> = 0.30×737.67 = 221.30 m/s · <i>u</i><sub>m</sub> = 0.96×(2,600 + 3×221.30)/4 = 0.96×815.98 = <strong>783.34 m/s</strong></span></div>
+          <div class="eq-line"><span class="eq-label">4단계 · 엔탈피</span><span class="eq-body"><i>T</i><sub>06</sub> = (0.25×1,157.0×3,200 + 0.75×1,004.7×487.46)/(0.25×1,157.0 + 0.75×1,004.7) = (925,600 + 367,330)/1,042.78 = <strong>1,239.85 K</strong></span></div>
+          <div class="eq-line"><span class="eq-label">5단계 · 전압력</span><span class="eq-body"><i>p</i><sub>0r</sub> = 13.03×(1 + 0.2×2.5<sup>2</sup>)<sup>3.5</sup> = 13.03×17.086 = 222.67 kPa · <i>p</i><sub>06</sub> = 0.96×(0.25×222.67 + 0.75×193.80) = 0.96×201.02 = <strong>192.98 kPa</strong> → <i>p</i><sub>07</sub> = 0.95×192.98 = 183.33 kPa</span></div>
+          <div class="eq-line"><span class="eq-label">6단계 · 후연소</span><span class="eq-body"><i>f</i><sub>ab</sub> = 1,042.78×(2,300 − 1,239.85)/(0.98×43.0×10<sup>6</sup>) = 0.02623 → <i>f</i><sub>total</sub> = 0.25000 + 0.02623 = <strong>0.27623</strong></span></div>
+          <div class="eq-line"><span class="eq-label">7단계 · 출구 속도</span><span class="eq-body"><i>V</i><sub>e</sub> = √[2×1,157.0×2,300×(1 − (13.03/(0.98×183.33))<sup>0.2481</sup>)] = √[5.322×10<sup>6</sup>×0.4784] = <strong>1,595.70 m/s</strong></span></div>
+          <div class="eq-line"><span class="eq-label">8단계 · 추력</span><span class="eq-body"><i>F</i> = 1.27623×1,595.70 − 737.67 = 2,036.5 − 737.7 = <strong>1,298.82 N/(kg/s)</strong></span></div>
+          <div class="eq-line"><span class="eq-label">9단계 · 증강비</span><span class="eq-body"><i>F</i><sub>rocket</sub> = 0.25×2,600 = 650.00 N/(kg/s) → Φ = 1,298.82/650.00 = <strong>1.9982</strong></span></div>
+          <div class="eq-line"><span class="eq-label">10단계 · 비추력</span><span class="eq-body">I<sub>sp,E</sub> = 1,298.82/(0.27623×9.80665) = <strong>479.46 s</strong> · 로켓 단독 I<sub>sp,r</sub> = 2,600/9.80665 = 265.1 s (1.81배)</span></div>
+        </div>
+        <p><strong>검산</strong>: 스크립트 <code>example1()</code> 출력 — <i>u</i><sub>m</sub> 783.34 m/s · <i>T</i><sub>06</sub> 1,239.85 K · <i>p</i><sub>06</sub> 192.98 kPa · <i>f</i><sub>total</sub> 0.27623 · <i>V</i><sub>e</sub> 1,595.70 m/s · <i>F</i> 1,298.82 · Φ 1.9982 · I<sub>sp</sub> 479.46 s. <strong>소수점까지 같다.</strong></p>
+
+        <h3>예제 2 — M 3.0 · 18.0 km에서 TriJet 천이 모드의 합산 추력·연료비·비추력</h3>
+        <p><strong>물음</strong>: 자유류 M 3.0 · 18.0 km(<i>T</i><sub>∞</sub> 216.65 K · <i>p</i><sub>∞</sub> 7.505 kPa). TriJet 천이 모드(λ<sub>ERJ</sub> 스케줄 · β 3.0 · ERJ <i>T</i><sub>07</sub> 2,300 K · DMRJ SAC)에서 ① λ<sub>ERJ</sub> ② ERJ 채널 <i>F</i>·<i>f</i> ③ DMRJ(SAC) 채널 <i>F</i>·<i>f</i> ④ 합산 <i>F</i>·<i>f</i>·I<sub>sp</sub>·TSFC를 구하라. SAC가 없을 때와 비교하라.</p>
+        <div class="eq-box">
+          <div class="eq-line"><span class="eq-label">1단계 · 자유류</span><span class="eq-body"><i>T</i><sub>02</sub> = 216.65×2.8 = <strong>606.62 K</strong> · <i>p</i><sub>02</sub> = 7.505×2.8<sup>3.5</sup>×0.8088 = <strong>222.97 kPa</strong> · <i>V</i><sub>0</sub> 885.20 m/s</span></div>
+          <div class="eq-line"><span class="eq-label">2단계 · λ</span><span class="eq-body">λ<sub>ERJ</sub> = 0.25 − 0.10×(3.0 − 2.5)/1.5 = <strong>0.21667</strong> (DMRJ 몫 0.78333)</span></div>
+          <div class="eq-line"><span class="eq-label">3단계 · ERJ</span><span class="eq-body"><i>u</i><sub>a</sub> 265.56 m/s · <i>u</i><sub>m</sub>(η 전) 849.17 → 815.20 m/s · <i>T</i><sub>06</sub> 1,325.95 K · <i>p</i><sub>06</sub> 191.31 kPa → <i>F</i><sub>ERJ</sub> = <strong>1,283.11</strong> N/(kg/s) · <i>f</i><sub>ERJ</sub> = <strong>0.27410</strong> · Φ 1.974</span></div>
+          <div class="eq-line"><span class="eq-label">4단계 · DMRJ SAC</span><span class="eq-body">폐색 한계 606.62/0.24822 = 2,444 K · SAC면 <i>dT</i> 1,953 K → <i>T</i><sub>t3</sub> 2,560 K · <i>F</i><sub>DMRJ</sub> = <strong>963.72</strong> · <i>f</i> = <strong>0.06700</strong> (φ = 1) · I<sub>sp</sub> 1,466.7 s</span></div>
+          <div class="eq-line"><span class="eq-label">5단계 · 합산</span><span class="eq-body"><i>F</i> = 0.21667×1,283.11 + 0.78333×963.72 = 278.0 + 754.9 = <strong>1,032.92 N/(kg/s)</strong></span></div>
+          <div class="eq-line"><span class="eq-label">6단계 · 연료</span><span class="eq-body"><i>f</i> = 0.21667×0.27410 + 0.78333×0.06700 = 0.05939 + 0.05248 = <strong>0.11187</strong></span></div>
+          <div class="eq-line"><span class="eq-label">7단계 · 비추력</span><span class="eq-body">I<sub>sp</sub> = 1,032.92/(0.11187×9.80665) = <strong>941.51 s</strong> · TSFC = 3,600×0.11187/1,032.92 = <strong>0.38990 kg/(N·h)</strong></span></div>
+          <div class="eq-line"><span class="eq-label">SAC 없음 비교</span><span class="eq-body"><i>F</i><sub>DMRJ</sub> 914.03 · <i>f</i> 0.062758 → 합산 <i>F</i> 994.00 · <i>f</i> 0.10855 · I<sub>sp</sub> 933.8 s — SAC가 합산 추력 +3.9 % · 비추력 +0.8 %</span></div>
+          <div class="eq-line"><span class="eq-label">참고</span><span class="eq-body">같은 점 순수 TBCC <i>F</i> 0(공백) · R+TBCC 428.20 · 320 s · 터보램제트(8장) 1,000.31 · 2,292.9 s</span></div>
+        </div>
+        <p><strong>검산</strong>: 스크립트 <code>example2()</code> 출력 — λ 0.2167 · ERJ <i>F</i> 1,283.11 · <i>f</i> 0.27410 · I<sub>sp</sub> 477.3 s · Φ 1.974 · DMRJ(SAC) <i>F</i> 963.72 · <i>f</i> 0.06700 · I<sub>sp</sub> 1,466.7 s · 합계 <i>F</i> 1,032.92 · <i>f</i> 0.11187 · I<sub>sp</sub> 941.51 s · TSFC 0.38990. <strong>소수점까지 같다.</strong></p>
+
+        <h3>예제 3 — M 2.5에서 β를 1→5로 올리면? — 증강비·비추력·추력의 맞바꿈, 그리고 R+TBCC 부스터</h3>
+        <p><strong>물음</strong>: 자유류 M 2.5 · 14.5 km(<i>C</i><sub>p</sub> 등은 예제 1과 같다). β를 1.0, 2.0, 3.0, 4.0, 5.0으로 바꿀 때 ① <i>u</i><sub>m</sub> ② <i>T</i><sub>06</sub> ③ <i>F</i> ④ Φ ⑤ I<sub>sp,E</sub> ⑥ <i>f</i><sub>total</sub>을 표로 만들고 경향을 말하라. 또 같은 점에서 R+TBCC의 외장 부스터(<i>F</i><sub>b</sub> 428.20 N/(kg/s) · I<sub>sp</sub> 320 s)의 추진제 유량·TSFC를 구해 TriJet과 견주라.</p>
+        <div class="eq-box">
+          <div class="eq-line"><span class="eq-label">β 5.0 손계산</span><span class="eq-body"><i>u</i><sub>m</sub> = 0.96×(2,600 + 5×221.30)/6 = 0.96×617.75 = <strong>593.04 m/s</strong></span></div>
+          <div class="eq-line"><span class="eq-label">엔탈피</span><span class="eq-body"><i>T</i><sub>06</sub> = (1,157.0×3,200 + 5×1,004.7×487.46)/(1,157.0 + 5×1,004.7) = 6,151,168/6,180.5 = <strong>995.2 K</strong></span></div>
+          <div class="eq-line"><span class="eq-label">후연소</span><span class="eq-body"><i>c</i><sub>p,mix</sub> = (1,157.0 + 5×1,004.7)/6 = 1,030.0 J/(kg·K) → <i>f</i><sub>ab</sub> = 1,030.0×(2,300 − 995.2)/(0.98×43.0×10<sup>6</sup>) = 0.03193</span></div>
+          <div class="eq-line"><span class="eq-label">연료 · 비추력</span><span class="eq-body"><i>f</i><sub>total</sub> = 1/6 + 0.03193 = <strong>0.1986</strong> · <i>F</i> 1,171.75 · Φ 2.704 · I<sub>sp</sub> = 1,171.75/(0.1986×9.80665) = <strong>601.8 s</strong></span></div>
+          <div class="eq-line"><span class="eq-label">R+TBCC 부스터</span><span class="eq-body"><i>F</i><sub>b</sub> = 0.40×1,070.49 = 428.20 N/(kg/s) · ṁ<sub>b</sub> = 428.20/(320×9.80665) = <strong>0.13645 kg/(s·kg/s)</strong> · TSFC 1.14718 kg/(N·h)</span></div>
+          <div class="eq-line"><span class="eq-label">부스터 vs 터보</span><span class="eq-body">같은 M 2.5에서 터보 연료 유량 0.04487 kg/(s·kg/s) → 부스터는 <strong>3.04배</strong>를 태운다</span></div>
+        </div>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-11. 예제 3 — M 2.5 · 14.5 km ERJ β 스윕 (ERJ 스트림 1 kg/s 기준)과 R+TBCC 부스터</caption>
+            <thead><tr><th>β</th><th><i>u</i><sub>m</sub> [m/s]</th><th><i>T</i><sub>06</sub> [K]</th><th><i>F</i> [N/(kg/s)]</th><th>Φ</th><th>I<sub>sp,E</sub> [s]</th><th><i>f</i><sub>total</sub></th></tr></thead>
+            <tbody>
+              <tr><td>1.0</td><td>1,354.2</td><td>1,939.2</td><td>1,682.1</td><td>1.294</td><td>336.8</td><td>0.5093</td></tr>
+              <tr><td>2.0</td><td>973.6</td><td>1,478.6</td><td>1,426.2</td><td>1.646</td><td>410.9</td><td>0.3539</td></tr>
+              <tr><td><strong>3.0</strong></td><td><strong>783.3</strong></td><td><strong>1,239.8</strong></td><td><strong>1,298.8</strong></td><td><strong>1.998</strong></td><td><strong>479.5</strong></td><td><strong>0.2762</strong></td></tr>
+              <tr><td>4.0</td><td>669.2</td><td>1,093.8</td><td>1,222.5</td><td>2.351</td><td>542.9</td><td>0.2296</td></tr>
+              <tr><td>5.0</td><td>593.0</td><td>995.2</td><td>1,171.8</td><td>2.704</td><td>601.8</td><td>0.1986</td></tr>
+              <tr><td>R+TBCC 부스터</td><td>—</td><td>—</td><td>428.2</td><td>—</td><td>320.0</td><td>0.13645</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p><strong>경향 읽기</strong>: β를 올리면 <strong>Φ(1.294→2.704)와 I<sub>sp</sub>(336.8→601.8 s)가 오른다</strong> — 같은 로켓으로 더 많은 공기를 끌어들이니 연료 1 kg이 더 오래 일한다. 그러나 <strong>스트림 1 kg/s 당 추력 <i>F</i>는 1,682→1,172 N으로 내려가고</strong>, 혼합 온도 <i>T</i><sub>06</sub>도 1,939→995 K로 떨어진다(로켓의 뜨거운 제트가 희석된다). “비추력이냐 비추력(단위 유량당 추력)이냐”의 맞바꿈이다 — TriJet의 β 3.0은 그 중간(Φ 2.0, I<sub>sp</sub> 479 s, <i>F</i> 1,299)을 잡은 것이다. 한편 R+TBCC 부스터는 추력 428 N/(kg/s)에 I<sub>sp</sub> 320 s, TSFC 1.147 — TriJet(1,299 N · 479 s · TSFC 0.77)의 <strong>1/3 추력 · 1/1.5 비추력</strong>이다. <strong>검산</strong>: 스크립트 <code>example3()</code> 출력과 표 9-11의 모든 값이 소수점까지 같다.</p>
+
+        <h2 id="sec10">10. 집에서 해 보기 · 약어 한 줄 풀이 · 다음 편</h2>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>trijet_erj_1d.py</code>를 내려받아 <code>python3 trijet_erj_1d.py</code>를 돌리고, 콘솔의 “예제 1~3” 값이 이 장의 예제 1~3과 같은지 확인하기. ② <code>trijet_erj_1d_sweep.csv</code>에서 <code>engine=trijet</code>과 <code>engine=turboramjet</code> 행만 골라 <i>F</i>/<i>ṁ</i><sub>0</sub>와 I<sub>sp</sub>를 M 2.0~4.5로 그려 보기 — 그림 9-3(c)·(d)를 직접 그리는 셈이다. ③ <code>ERJ_T_AB</code>를 2,300 → 2,000 K로 낮추거나 <code>ERJ_BETA</code>를 3.0 → 5.0으로 바꿔 스윕을 다시 돌리고, M 3.0 TriJet의 I<sub>sp</sub>가 어떻게 움직이는지 보기(β 5는 로켓 유량이 줄어 <i>F</i>도 같이 준다). ④ <code>ram_point(..., sac=True)</code>와 <code>sac=False</code>를 M 2.5~3.2에서 비교해 SAC가 걸리는 구간을 CSV의 <code>note</code>(“SAC”)에서 찾기. ⑤ 8절: <code>CH2_HERITAGE_ERJ_MASS</code>를 4.0 → 2.0 kg으로, 하드웨어를 절반으로 줄였을 때 ERJ 점화 보조안의 남는 여유가 얼마가 되는지 계산하기. ⑥ 식 9-1로 β 4.0 · M 2.5의 <i>u</i><sub>m</sub>·<i>T</i><sub>06</sub>을 손으로 계산해 표 9-11과 맞춰 보기.
+        </div>
+
+        <h3>약어 한 줄 풀이</h3>
+        <ul>
+          <li><strong>ACCII</strong> — Advanced Combined Cycle Integrated Inlet · 진보된 복합사이클 통합 흡입구 · TriJet의 3D 내전식 가변 흡입구(총수축비 7.03)</li>
+          <li><strong>Aerojet</strong> — 에어로젯 (미국 추진기관 회사) · 2007년 TriJet 특허를 낸 곳(현 Aerojet Rocketdyne)</li>
+          <li><strong>AIAA</strong> — American Institute of Aeronautics and Astronautics · 미국 항공우주학회 (논문 출처 표기)</li>
+          <li><strong>BPMRI</strong> — Beijing Power Machinery Research Institute · 베이징 동력기계연구소 · TRRE를 발표한 중국 연구기관</li>
+          <li><strong>CFD</strong> — Computational Fluid Dynamics · 수치유체역학 (전산 유동 해석)</li>
+          <li><strong>CJA</strong> — Chinese Journal of Aeronautics · 중국 항공우주학회 영문 학술지 (XTER 이젝터 직결시험 논문)</li>
+          <li><strong>DMRJ</strong> — Dual-Mode RamJet · 이중모드 램제트 · 아음속 연소(램)와 초음속 연소(스크램)를 한 채널에서 오가는 엔진</li>
+          <li><strong>ERJ</strong> — Ejector RamJet · 이젝터 램제트 · 로켓(이젝터)으로 공기를 끌어들여 램 연소하는 채널</li>
+          <li><strong>HTT</strong> — High Temperature Tunnel · 고온 풍동 · NASA 랭글리 8-Foot HTT(고엔탈피 풍동)</li>
+          <li><strong>IGV / VSV</strong> — Inlet Guide Vane / Variable Stator Vane · 입구 안내깃 / 가변 고정익 · 압축기 압력비를 낮추는 가변 기하</li>
+          <li><strong>I<sub>sp</sub></strong> — Specific Impulse · 비추력 · 추력 × 시간 ÷ 추진제 무게 [s]</li>
+          <li><strong>JP-7 / JP-10</strong> — 케로신 계열 항공유 · JP-7은 SR-71·X-51A(자발화 555 K), JP-10은 TriJet 기체의 탄화수소 연료</li>
+          <li><strong>LOX</strong> — Liquid Oxygen · 액체 산소 (로켓 산화제)</li>
+          <li><strong>Mc</strong> — Combustor-inlet Mach number · 연소실 입구 마하수 (이 장 램 0.25)</li>
+          <li><strong>NACA</strong> — National Advisory Committee for Aeronautics · 미 항공자문위원회 (NASA의 전신, UPWT 제어반 사진 출처)</li>
+          <li><strong>NASA</strong> — National Aeronautics and Space Administration · 미 항공우주국</li>
+          <li><strong>OPR / π<sub>c</sub></strong> — Overall / compressor Pressure Ratio · 전체 압력비 / 압축기 압력비</li>
+          <li><strong>PyroJet</strong> — 파이로젯 · Aerojet의 앞선 TBCC 안(터빈 2기 + DMRJ, M 4급 RTA 터빈 필요)</li>
+          <li><strong>R+TBCC</strong> — Rocket-augmented Turbine-Based Combined Cycle · 외장 로켓 부스터를 단 TBCC</li>
+          <li><strong>RBCC</strong> — Rocket-Based Combined Cycle · 로켓 기반 복합 사이클 (로켓을 덕트 안에)</li>
+          <li><strong>RTA</strong> — Ram-Air Turbojet (램 압축 보조 터빈) · M 4.5급 터빈 기술로 PyroJet이 기대려던 것</li>
+          <li><strong>SAC</strong> — Sustained Aerodynamic Choke · 지속 공력 목 · ERJ 플룸이 공용 노즐 안에 만드는 가상 목</li>
+          <li><strong>SBLI</strong> — Shock Wave / Boundary Layer Interaction · 충격파–경계층 간섭 (ACCII의 원뿔형 SBLI)</li>
+          <li><strong>SCRAM / 스크램제트</strong> — Supersonic Combustion Ramjet · 초음속 연소 램제트</li>
+          <li><strong>SERN</strong> — Single Expansion Ramp Nozzle · 단일 팽창 램프 노즐</li>
+          <li><strong>T+RBCC</strong> — Turbine + Rocket-Based Combined Cycle · 터빈에 로켓 통합 덕트(ERJ)를 더한 갈래 (TriJet·TRRE·XTER)</li>
+          <li><strong>TBCC</strong> — Turbine-Based Combined Cycle · 터빈 기반 복합 사이클</li>
+          <li><strong>TEB</strong> — Triethylborane · 트리에틸보레인 · JP-7 같은 둔감 연료를 점화하는 자발화 촉매</li>
+          <li><strong>TRRE</strong> — Turbo-aided Rocket-augmented Ramjet Combined Cycle · 터보 보조 로켓 증강 램제트 복합 엔진 (BPMRI)</li>
+          <li><strong>TSFC</strong> — Thrust-Specific Fuel Consumption · 추력 비연료소비율 [kg/(N·h)]</li>
+          <li><strong>UPWT</strong> — Unitary Plan Wind Tunnel · NASA 랭글리 통합계획 풍동 (ACCII 시험 2007)</li>
+          <li><strong>XTER</strong> — Xiamen Turbine-based Ejector Ramjet · 샤먼대 터빈 기반 이젝터 램제트 (4채널 3엔진)</li>
+          <li><strong>XTENDER</strong> — Xiamen Turbine Engine and Dual-mode Ejector Ramjet · XTER의 전신 4덕트 개념</li>
+          <li><strong>λ<sub>ERJ</sub></strong> — ERJ channel share · ERJ 채널로 가는 포착 유량 몫 (M 2.5 0.25 → M 4.0 0.15)</li>
+          <li><strong>β</strong> — Entrainment ratio · 엔트레인먼트 비 = ṁ<sub>a</sub>/ṁ<sub>r</sub> (로켓 1 kg이 끌어들이는 공기 kg)</li>
+          <li><strong>Φ</strong> — Thrust augmentation ratio · 추력 증강비 (ERJ 추력 ÷ 로켓 단독 추력)</li>
+          <li><strong>π<sub>d</sub></strong> — Inlet total-pressure recovery · 흡입구 전압력 회복률</li>
+          <li><strong>π<sub>ab</sub></strong> — Afterburner total-pressure ratio · 후연소 전압력비 (0.95)</li>
+          <li><strong>η<sub>mix,E</sub></strong> — Ejector mixing efficiency · ERJ 혼합 효율 (0.96)</li>
+          <li><strong>A*</strong> — Nozzle-choke area · 초크 목 면적 (SAC 가상 목은 A*의 위치를 뒤로 옮긴다)</li>
+          <li><strong>F/ṁ<sub>0</sub></strong> — Specific thrust · 단위 포착 유량당 추력 [N/(kg/s)]</li>
+        </ul>
+
+        <h3>다음 편 예고 — 10편 완결, 다음은 11편</h3>
+        <p>이 장으로 10편 「엔진별 1차원·사이클 해석 실전 총람」이 <strong>프롤로그 + 전 9장(10 / 10) 완결</strong>됐다. 1부의 공기흡입 세 형제(터보제트·터보팬·터보프롭), 2부의 로켓·램제트·복합엔진·전 엔진 비교·터보램제트·TriJet까지 — 이제 1차원 사이클의 지도가 한 장으로 이어진다. 다음은 <a href="p17-prologue.html">11편 「항공기·드론·로켓 설계 실전 예제」 프롤로그</a>다. 종이비행기 5 g에서 우주발사체까지, “설계의 공통 사슬”을 이어서 따라간다.</p>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p16-ch08.html">8장. 터보램제트 완전 해부</a> · <a href="p16-ch06.html">6장. 복합엔진 사이클 — TBCC·RBCC·예냉각 SABRE</a> · <a href="p16-ch05.html">5장. 램제트·스크램제트</a> · <a href="p23-ch05.html">14편 5장. 풍동 시험 — Over-Under TBCC·TriJet/ACCII</a> · <a href="p21-ch16.html">챌린지 2 4장. 엔진별 작동 범위 진단</a> · <a href="p21-ch10.html">챌린지 2 1장. 480 kg 기준선</a> · <a href="p21-ch12.html">챌린지 2 3장. 완결 A/B′·TPS·TVC·질량</a> · A. Siebenhaar &amp; T. J. Bogar, <a href="https://doi.org/10.2514/6.2009-7420" rel="noopener">“Integration and Vehicle Performance Assessment of the Aerojet ‘TriJet’ Combined-Cycle Engine”, AIAA 2009-7420</a> (2009) · T. F. O’Brien, D. Davis &amp; J. R. Colville, <a href="https://doi.org/10.2514/6.2008-2637" rel="noopener">“The Advanced Combined-Cycle Integrated Inlet Test Program — Test Results”, AIAA 2008-2637</a> (2008) · 左逢源(좌 풍원), <a href="https://jst.tsinghuajournals.com/article/2022/4307/20220321.htm" rel="noopener">「内转式TBCC组合动力进气道设计方法研究进展」, 清华大学学报 62(3), 555–561</a> (2022) · B. Wei, W. Ling, F. Luo &amp; Q. Gang, <a href="https://doi.org/10.2514/6.2017-2351" rel="noopener">“Propulsion Performance Research and status of TRRE Engine experiment”, AIAA 2017-2351</a> (2017) · <a href="https://iafastro.directory/iac/archive/browse/IAC-16/C4/9/35268/" rel="noopener">IAC-16/C4/9/15 “Performance evaluation and the status of TRRE”</a> · <a href="https://iafastro.directory/iac/archive/browse/IAC-17/C4/9/40154/" rel="noopener">IAC-17/C4/9/18 “TRRE Technology Development”</a> · <a href="http://iafastro.directory/iac/archive/browse/IAC-18/C4/9/41954/" rel="noopener">IAC-18/C4/9/6 “Design and analysis of a four-ducts inward turning inlet for XTENDER engine”</a> · Z. Cai et al., <a href="https://doi.org/10.7638/kqdlxxb-2021.0393" rel="noopener">“Design concept and aerodynamic characteristics of XTER TBCC inlet”, Acta Aerodynamica Sinica 40(1), 218–231</a> (2022) · Z. He, J. Zhang &amp; H. Sun, <a href="https://doi.org/10.3390/en16041791" rel="noopener">“Optimal Control of TBCC Engines in Mode Transition”, Energies 16(4), 1791</a> (2023) · H. Liu, Y. Chen, Y. Huang &amp; Y. You, <a href="https://doi.org/10.1016/j.cja.2025.104000" rel="noopener">“Experimental study on combustion stability and performance of rocket ejector-ramjet engine”, Chinese Journal of Aeronautics</a> (2025) · F. Guo, W. Luo, F. Gui, J. Zhu &amp; Y. You, <a href="https://doi.org/10.3390/en13112911" rel="noopener">“Efficiency Analysis and Integrated Design of Rocket-Augmented Turbine-Based Combined Cycle Engines with Trajectory Optimization”, Energies 13(11), 2911</a> (2020) · 裴希同 외, <a href="https://doi.org/10.16511/j.cnki.qhdxxb.2026.26.008" rel="noopener">「涡轮基组合循环发动机模态转换技术研究进展」, 清华大学学报 65(12), 2410–2448</a> (2025) · US Patent <a href="https://www.freepatentsonline.com/7216474.html" rel="noopener">7,216,474 “Integrated air inlet system for multi-propulsion aircraft engines”</a> (2007) · US Patent <a href="https://www.patents-review.com/a/20090071120-combined-cycle-integrated-combustor-nozzle-system.html" rel="noopener">7,886,516 / US 2009/0071120 “Combined cycle integrated combustor and nozzle system”</a> (Bulman, Aerojet) · <a href="https://www.nextbigfuture.com/2011/06/aerojet-has-new-mach-7-plus-reusable.html" rel="noopener">NextBigFuture, “Aerojet has new Mach 7 plus reusable hypersonic vehicle plans”</a> (2011) · <a href="https://www.engineering.com/is-chinas-reusable-hypersonic-space-launcher-actually-a-weapon/" rel="noopener">Engineering.com, “Is China’s Reusable Hypersonic Space Launcher Actually a Weapon?”</a> (2019) · <a href="https://commons.wikimedia.org/wiki/File:Control_Panels_of_the_Unitary_Wind_Tunnel_-_GPN-2000-001934.jpg" rel="noopener">NASA/NACA — Unitary Plan Wind Tunnel control panels</a> · <a href="https://commons.wikimedia.org/wiki/File:Large_Scale_Scramjet_in_8_Foot_High_Temperature_Tunnel_DVIDS698139.jpg" rel="noopener">NASA Langley — Large Scale Scramjet in 8-Foot HTT</a> · <a href="https://commons.wikimedia.org/wiki/File:X-43A_model_at_Mach_7_in_wind_tunnel.jpg" rel="noopener">NASA Langley — X-43A model at Mach 7</a> · <a href="https://commons.wikimedia.org/wiki/File:X-51A_before_its_5.1_Mach_flight.jpg" rel="noopener">USAF — X-51A before its 5.1 Mach flight</a> · <a href="appendix2.html#part-h">부록 2 H절 — 수식 카드</a> · <a href="index.html#p16-outline">10편 전체 목차</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p16-ch08.html">
+          <span class="k">이전 글</span>
+          <span class="t">10편 8장. 터보램제트(Turboramjet) 완전 해부 — 아키텍처·1D 사이클·블리드/천이 제어·예제</span>
+        </a>
+        <a class="next" href="p17-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">11편 프롤로그. 종이비행기부터 우주발사체까지 — 설계의 공통 사슬</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
