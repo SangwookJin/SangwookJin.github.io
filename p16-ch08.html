@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10편 8장. 터보램제트(Turboramjet) 완전 해부 — 아키텍처·1D 사이클·블리드/천이 제어·예제 — 바람과 불의 공학</title>
+<meta name="description" content="터보제트와 램제트를 한 몸에 — 두 개의 벽(압축기 출구 온도 T03·압력비 OPR_max), 4가지 아키텍처(직렬·동축·블리드 바이패스 J58·예냉각), 스테이션 0~9의 1D 수식 카드와 기호 표, 파이썬 1D 사이클 스윕(turboramjet_1d.py·CSV 2종), 천이·블리드 제어와 실패 모드, Griffon II·SR-71 J58 실사 사진 5장, ★ 실현형 챌린지(챌린지 2) 터보램제트 파생 설계와 성능, 예제 3문항.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p16-ch08.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="10편 8장. 터보램제트(Turboramjet) 완전 해부 — 아키텍처·1D 사이클·블리드/천이 제어·예제">
+<meta property="og:description" content="터보램제트 완전 해부 — 아키텍처 4종·1D 수식 카드·파이썬 사이클 스윕·천이 제어·Griffon II와 J58·★ 챌린지 2 파생 설계·예제 3문항.">
+<meta property="og:url" content="https://sangwookjin.github.io/p16-ch08.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p16-ch08-fig1-why-turboramjet.png">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:section" content="10편 · 엔진별 1차원·사이클 해석 실전 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "10편 8장. 터보램제트(Turboramjet) 완전 해부 — 아키텍처·1D 사이클·블리드/천이 제어·예제",
+  "description": "터보램제트 완전 해부 — 아키텍처 4종·1D 수식 카드·파이썬 사이클 스윕·천이 제어·Griffon II와 J58·★ 챌린지 2 파생 설계·예제 3문항.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "url": "https://sangwookjin.github.io/p16-ch08.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p16-ch08.html",
+  "image": "https://sangwookjin.github.io/assets/img/p16-ch08-fig1-why-turboramjet.png",
+  "articleSection": "10편 · 엔진별 1차원·사이클 해석 실전 총람",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p16-outline">10편 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-2">제2책 · 시험 · 해석 · 설계 실전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#vol-4">제4권 · 1D 해석 · 사이클</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p16-outline">10편 · 엔진별 1차원·사이클 해석 실전 총람</a>
+        </nav>
+        <p class="eyebrow">10편 · 엔진별 1차원·사이클 해석 실전 총람 · 8장</p>
+        <span class="chip">10편 · 8장</span>
+        <h1>터보램제트(Turboramjet) 완전 해부 — <span style="white-space:nowrap">아키텍처·1D 사이클·</span> <span style="white-space:nowrap">블리드/천이 제어·예제</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 29.</span>
+          <span>약 45분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">터보제트와 램제트를 한 몸에 얹은 엔진이 <strong>터보램제트(Turboramjet)</strong>다. 이 장은 정지에서 마하 3.5+까지 가로막는 <strong>두 개의 벽</strong>(압축기 출구 온도 <i>T</i><sub>03</sub> · 압력비 <i>OPR</i><sub>max</sub>)에서 출발해, 네 가지 아키텍처(직렬·동축·블리드 바이패스 J58·예냉각), 스테이션 0~9의 <strong>1D 수식 카드 6장</strong>과 기호·단위 표, 파이썬 1D 사이클 스윕(<code>turboramjet_1d.py</code>·CSV 2종), 천이·블리드 제어와 실패 모드, Griffon II와 SR-71 J58의 실사 사진, <strong>★ 실현형 챌린지(챌린지 2)에 얹을 터보램제트 파생 설계</strong>, 그리고 뒤쪽 예제 3문항까지 차례로 해부한다.</p>
+      </header>
+
+      <div class="prose">
+        <div class="callout">
+          <b>변경 기록 · 2026-12-29 — 신규 발행 (10편 8장 · 터보램제트 심화 보강, URL: p16-ch08.html)</b> — 2026-12-29 사용자 요청 “블로그에 터보램제트 관련 내용도 정리해 줄래. 최대한 자세하게”에 따라 신규 발행했다. 같은 날 스티어링으로 <b>7절(★ 실현형 챌린지 2 터보램제트 상세 설계)</b>을 더했다. 6장(TBCC·RBCC·SABRE)과 13편(SR-71/J58)과 겹치는 이야기는 링크로 줄이고, 여기서는 터보램제트 공학 자체를 1D 수식부터 제어·실례·예제까지 한 권의 소논문처럼 다룬다.
+        </div>
+
+        <h2 id="sec1">1. 왜 터보제트와 램제트를 한 몸에 합치는가</h2>
+        <p><strong>터보제트(turbojet)</strong>는 정지에서도 공기를 빨아들여 압축기로 눌러 주기 때문에 제 무게를 이기고 날아오를 수 있다. 그러나 마하 2.5를 넘기면 압축기로 들어오는 공기의 <strong>본래 온도</strong>가 벌써 높아서, 압축기가 더 눌러 줄수록 출구 온도가 재료 한계를 넘는다. 반대로 <strong>램제트(ramjet)</strong>는 압축기를 갖지 않고 비행 속도가 만드는 <strong>움직임 압력</strong>만으로 공기를 누르는 관 하나짜리 엔진이라, 마하 3~6에서는 가볍고 강하지만 <strong>정지에서는 추력이 0</strong>이다.</p>
+        <p>둘의 구멍은 정확히 반대쪽에 있다. 그래서 오래전부터 “<strong>저마하에서는 터보제트로, 고마하에서는 램(또는 터보+램 동시)으로</strong>”라는 생각이 있었다 — 같은 흡입구, 같은 노즐, 같은 기체에 두 사이클을 함께 얹는 <strong>복합 사이클</strong>이 터보램제트다. 6장에서 본 TBCC(Turbine-Based Combined Cycle · 터빈 기반 복합 사이클)의 가장 고전적인 형태가 바로 이것이다.</p>
+
+        <h3>1.1 두 개의 벽 — 온도 벽과 압력비 벽</h3>
+        <p>첫 번째 벽은 <strong>온도</strong>다. 자유류 정온도(본래 온도에 움직임 열 몫을 더한 값) <i>T</i><sub>02</sub> = <i>T</i><sub>∞</sub>(1 + 0.2<i>M</i><sup>2</sup>)는 성층권(<i>T</i><sub>∞</sub> 216.65 K)에서 M 2.5에 <strong>487.5 K(214 °C)</strong>, M 3.2에 <strong>678.3 K(405 °C)</strong>이 된다. 압축기는 이 온도를 <i>T</i><sub>03</sub> = <i>T</i><sub>02</sub>[1 + (<i>OPR</i><sup>(γ−1)/γ</sup> − 1)/<i>η</i><sub>c</sub>]로 더 끌어올린다. 10편 기준 계열(설계 OPR 15 · <i>η</i><sub>c</sub> 0.88)은 <i>T</i><sub>03</sub> 한계를 1,100 K로 잡는데, M 2.8 · 18 km에서 OPR 15를 그대로 쓰면 <i>T</i><sub>03</sub>이 <strong>1,295 K</strong>로 한계를 195 K 넘는다.</p>
+        <p>두 번째 벽은 <strong>압력비</strong>다. <i>T</i><sub>03</sub>을 한계 1,100 K에 묶어 두면 압축기가 쓸 수 있는 압력비의 천장 <i>OPR</i><sub>max</sub>(<i>M</i>) = [1 + (<i>T</i><sub>03,max</sub>/<i>T</i><sub>02</sub> − 1)·<i>η</i><sub>c</sub>]<sup>γ/(γ−1)</sup>이 마하수와 함께 무너진다 — M 2.5에 13.6, M 2.8에 <strong>8.77</strong>, M 3.0에 6.62, M 3.2에 5.02, M 3.5에 3.37, M 4.0에는 1.81이다. 압력비가 무너지면 압축비가 줄어 <strong>연소실에 넣을 수 있는 연료도 줄고</strong>, 같은 추력을 내려면 공기를 훨씬 많이 흘려야 한다. 그림 8-1이 이 두 벽과 네 엔진의 자리를 한 장에 담았다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch08-fig1-why-turboramjet.png" width="2400" height="1350" loading="lazy" decoding="async" alt="세 패널 도해. (a) 온도 대 마하수: T02 램 압축 곡선, OPR 15의 T03 곡선이 1,100 K 한계에 닿아 평평해지고, OPR 8.8 J58 곡선은 1,000 K 상한에 닿는다. 973 K 인코넬 718 선과 555 K JP-7 자발화 선이 수평으로 놓여 있다. (b) OPR_max 대 마하수(로그): 1,100 K와 1,000 K, 973 K 세 천장 곡선과 설계 압력비 15와 8.8, 5.0 수평선. (c) 네 엔진의 작동 마하수 막대: 순수 터보제트 0~4.4, 동축 터보램제트 0~4.4, 블리드 바이패스 J58형 0~3.2(3.2~4는 점선), 램제트 2.0~5.4, 그 위에 M 2.5~3.5 천이 공백 음영.">
+          <figcaption>그림 8-1. <strong>왜 터보램제트인가 — 두 개의 벽과 네 엔진의 자리</strong>. (a) <i>T</i><sub>02</sub>는 마하수의 제곱으로 오르고, <i>T</i><sub>03</sub> 한계(1,100 K·1,000 K·973 K)에 닿으면 압축기가 OPR을 깎아야 한다. (b) 그 결과 <i>OPR</i><sub>max</sub>(<i>M</i>)이 천장처럼 내려온다 — M 2.8 · 18 km에서 8.77(예제 1). (c) 터보램제트는 터보제트와 램제트 사이를 메우고, M 3.2에서 램제트와 추력은 거의 같아지면서 I<sub>sp</sub>는 1.5배(2,285 s ↔ 1,485 s)다. 차트: <code>charts_p16_ch08.py</code>.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-1. 한눈에 보는 터보램제트 — 이 장의 지도</caption>
+            <thead><tr><th>갈래</th><th>내용</th><th>핵심 숫자</th></tr></thead>
+            <tbody>
+              <tr><td>정의</td><td>같은 흡입구·노즐에 터보제트(압축기·터빈)와 램제트(관)를 함께 얹어, 저마하에서는 터보로, 고마하에서는 램(또는 터보+램 혼합)로 추력을 내는 복합 사이클</td><td>정지 ~ M 3.5+</td></tr>
+              <tr><td>두 벽</td><td>온도 벽 <i>T</i><sub>03</sub> 한계(1,100 K · 인코넬 718 973 K · J58 제어 1,000 K)와 압력비 벽 <i>OPR</i><sub>max</sub>(<i>M</i>)</td><td>M 2.8 → 8.77 · M 3.2 → 5.02</td></tr>
+              <tr><td>네 아키텍처</td><td>① 직렬·오버-언더 ② 동축·랩어라운드 ③ 블리드 바이패스(J58형) ④ 예냉각 터보램제트/터보로켓 결합형</td><td>표 8-2 · 그림 8-2</td></tr>
+              <tr><td>1D 모델</td><td>스테이션 0→2→3→4→5→6/7→8→9, 분배비 α(M)·블리드 b(M), 혼합 엔탈피·전압력, <i>F</i>/<i>ṁ</i><sub>0</sub>·I<sub>sp</sub>·TSFC</td><td>식 8-1 ~ 8-6 · <code>turboramjet_1d.py</code></td></tr>
+              <tr><td>실례</td><td>Nord 1500 Griffon II(프랑스, 1957~61, M 2.19) · P&amp;W J58(SR-71, M 3.2) · HYPR90(일본, 지상시험) · ATREX(예냉각, 지상시험)</td><td>사진 그림 8-5 ~ 8-9</td></tr>
+              <tr><td>★ 챌린지 2</td><td>503.8 kg 기체의 오버-언더 TRBCC에 가변 IGV/VSV + J58형 4단 블리드를 얹어 M 2.5~3.5 천이 공백을 메우는 파생 설계</td><td>M 3.2 · 5,487 N · I<sub>sp</sub> 2,048 s</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec2">2. 네 가지 대표 아키텍처 — 터보와 램을 어떻게 한 몸에 얹는가</h2>
+        <p>“한 몸에 얹는다”는 말은 실제로는 <strong>공기를 두 갈래로 나누는 방법</strong>이 무엇이냐에 따라 완전히 다른 엔진이 된다. 크게 네 갈래다 — 유로를 위아래나 앞뒤로 나란히 두는 <strong>직렬·오버-언더</strong>, 코어를 환형 덕트로 감싸는 <strong>동축·랩어라운드</strong>, 압축기 중간에서 공기를 빼서 애프터버너로 보내는 <strong>블리드 바이패스</strong>, 그리고 압축기 앞 공기를 연료로 미리 식히는 <strong>예냉각</strong>이다.</p>
+
+        <h3>2.1 직렬·오버-언더 (Tandem · Over-Under)</h3>
+        <p>가장 직관적인 형태는 <strong>공통 흡입구 하나에 가변 스플리터(splitter) 한 장</strong>을 두고, 위쪽 유로로 터보제트 코어, 아래쪽 유로로 램제트(또는 이중모드 램제트 DMRJ)를 보내는 것이다. 두 유로는 각자 연소기를 가졌다가 뒤에서 <strong>공용 애프터버너/노즐</strong>로 합류한다. 코어와 램이 서로 독립적으로 돌 수 있어 천이 창이 넓고, 시험·해석이 가장 쉽다. 대가는 스플리터의 밀봉과 구동, 이중 유로의 질량·부피, 그리고 유로 분배 때 생기는 손실이다.</p>
+        <p>대표 실례는 NASA 글렌 10×10 ft 풍동에서 시험한 TBCC 모델(CCE-LIMX·HiTECC)이고, 6장에서 다룬 개념과 연결된다. 이 장의 <strong>7절(★ 챌린지 2)</strong>도 바로 이 직렬·오버-언더 배치다 — 상단에 AB 터보제트 코어, 하단에 DMRJ·바이패스 겸용 덕트, 뒤에 공용 애프터버너와 SERN이 놓인다. <a href="p16-ch06.html">6장. 복합엔진 사이클 — TBCC·RBCC·예냉각 SABRE</a>에서 TBCC의 일반론을 본다면, 여기서는 ‘터보 쪽 코어’를 한 층 깊게 판다.</p>
+
+        <h3>2.2 동축·랩어라운드 (Coaxial · Wrap-around)</h3>
+        <p>코어 터보제트를 가운데 두고 그 바깥을 <strong>환형(annular) 램 덕트</strong>가 감싸는 형태다. 맨 앞 스피너와 흡입구는 공용이고, 바깥 덕트로 들어온 공기는 압축기를 거치지 않고 바로 터빈 뒤 <strong>혼합기</strong>로 가서 코어 배기와 섞인다. 이 바이패스의 질량 분배비가 <strong>α = <i>ṁ</i><sub>bypass</sub> / <i>ṁ</i><sub>total</sub></strong>다. 유량이 큰 덕트를 코어 바깥에 얹기 때문에 압축기 부담을 줄이고, 차가운 바이패스 공기가 애프터버너를 냉각해 주며, 가변 스플리터 없이 α를 바꿀 수 있다.</p>
+        <p>실제로 비행한 유일한 동축 터보램제트가 프랑스의 <strong>Nord 1500 Griffon II</strong>(1957~1961, Atar 101E-3 터보제트 34.3 kN + Nord 램제트 67.8 kN, 최고 M 2.19)다. 일본의 <strong>HYPR90-C</strong>는 터보 M 0~3 · 램 M 2.5~5를 목표로 환형 램 덕트를 가진 변순환 개념으로 지상 고공시험까지 갔고, <strong>ATREX</strong>는 여기에 예냉각을 더한 개념 연구였다(6절). 대가는 환형 덕트의 전압력 손실, 혼합 손실, 그리고 코어가 덕트 속에 묻혀 정비·교체가 어렵다는 점이다.</p>
+
+        <h3>2.3 블리드 바이패스 터보제트 (J58형 · Bleed-Bypass)</h3>
+        <p>세 번째는 ‘램제트를 따로 달지 않는다’는 발상이다. <strong>Pratt &amp; Whitney J58</strong>은 9단 축류 압축기 가운데 <strong>4단 뒤에서 코어 공기의 일부 b를 뽑아</strong> 6개의 외부 튜브로 애프터버너로 직행시킨다. 압축기와 터빈은 나머지 (1−<i>b</i>) 공기만 계속 압축·구동하고, 블리드 공기는 압축기 뒷단을 건너뛰므로 <strong>전체 압력비가 떨어지는 것처럼</strong> 보인다 — 이륙 OPR 8.8이 M 3.2에서는 <strong>실효 2.4~3</strong>으로 내려간다. 즉 사이클이 “터보제트 → 터보램제트”로 저절로 변한다. J58은 이 때문에 <strong>최초의 실전 TBCC</strong>로 불린다.</p>
+        <p>예상 밖의 소득도 있었다. 흡입구가 받아들일 수 있는 유량과 엔진이 먹을 수 있는 유량을 맞춰 <strong>서지 여유</strong>가 생기고, 튜브를 지난 블리드 공기(약 220 °C 차가움)가 애프터버너 라이너를 <strong>냉각막</strong>으로 덮는다. P&amp;W는 순항 조건에서 <strong>공기유량 +22 %, 순추력 +19 %, 연료소비 20 % 이득</strong>을 기록했다(Langston, <i>Mechanical Engineering</i> 2013). 대가는 튜브·밸브·구동기의 질량과 복잡함, 그리고 <strong>M 3.2가 실용 상한</strong>이라는 점이다. 4절에서 이 엔진을 1D 모델로 세워 ‘블리드 20 %’가 사이클만으로는 얼마를 주는지 정직하게 계산한다.</p>
+
+        <h3>2.4 예냉각 터보램제트 · 터보로켓 결합형 (Precooled)</h3>
+        <p>온도 벽 <i>T</i><sub>03</sub>을 압축기 뒤에서 맞서 싸우는 대신, <strong>압축기 앞에서 공기를 미리 식히자</strong>는 발상이다. 액체수소(또는 케로신)를 열교환기에 통과시켜 들어오는 공기를 차갑게 하면, 같은 마하수에서 <i>T</i><sub>02</sub>가 내려가 <i>T</i><sub>03</sub> 한계에 훨씬 늦게 닿는다. 일본 ISAS의 <strong>ATREX</strong>(Air Turbo Ramjet Engine with eXpander cycle)는 팬 입구를 180 K까지 식혀 추력 1.8배 · I<sub>sp</sub> 1.2배를 노렸고, 해면 정지에서 M 6 · 35 km를 목표로 1990년대 노시로 다목적 시험장에서 1/4 축소형(ATREX-500, 팬 입구 300 mm · 길이 2,200 mm) 지상시험을 63회 · 누적 3,300 s 했다. 비행은 하지 못했고 <strong>프리쿨러 결빙</strong>이 큰 걸림돌이었다.</p>
+        <p>영국 REL의 <strong>SABRE</strong>(Skylon, 6장)와 EU <strong>LAPCAT A2</strong>의 <strong>Scimitar</strong>(20편 4장)도 같은 예냉각 계열의 <strong>개념</strong>이다. 한 가지 구분은 꼭 해 둔다 — 예냉각 엔진은 연료를 냉각제로 쓰는 만큼 <strong>열관리·결빙·열교환기 질량</strong>이 전체 설계를 지배하며, 아직 비행한 예는 없다. 참고로 ‘터보로켓(air turborocket)’은 가스발생기로 터빈을 돌려 압축기를 구동하는 <strong>다른 계열</strong>이지만, 문헌에서 ‘터보램제트’라는 이름을 함께 쓰는 경우가 있어 주의가 필요하다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch08-fig2-architecture.png" width="2600" height="1780" loading="lazy" decoding="async" alt="흑백 동판화풍 단면 비교 세 패널. A 직렬 오버-언더: 공통 흡입구와 가변 스플리터 뒤 상단 터보제트 코어(압축기·연소기·터빈)와 하단 램 덕트(지그재그 격리부·램 연소실)가 공용 애프터버너와 가변 SERN 노즐로 합류한다. B 동축 랩어라운드: 중앙 코어 터보제트(스피너·압축기·연소기·터빈·테일콘) 바깥으로 위아래 환형 램 덕트가 흐르고 혼합기 뒤 공용 램 버너와 노즐로 간다. C 블리드 바이패스 J58형: 9단 압축기(앞 4단·뒤 5단), 8캔 연소기, 2단 터빈, 아래로 4단 뒤 블리드 튜브가 애프터버너로 직행하고 가변 1차 노즐과 이젝터가 있다. 모든 패널 유동은 좌에서 우로 흐르고 스테이션 0, 2, 3, 4, 5, 6, 7, 8, 9 번호가 붙어 있다.">
+          <figcaption>그림 8-2. <strong>터보램제트 3대 아키텍처 단면 비교</strong> — 흑백 동판화풍 선화(유동 좌→우, 기수 좌향). A. 직렬·오버-언더(공통 흡입구 + 가변 스플리터), B. 동축·랩어라운드(코어 바깥 환형 램 덕트, α), C. 블리드 바이패스 J58형(4단 뒤 6관 → 애프터버너). ④ 예냉각형은 압축기 앞에 열교환기를 더하는 변형이라 그림은 6장 그림을 참고한다. 그림: <code>drawings_p16_ch08.py</code>.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-2. 네 아키텍처 비교 — 유로 분리 방식 · 실례/상태 · 장점 · 대가</caption>
+            <thead><tr><th>아키텍처</th><th>유로 분리 방식</th><th>실례 · 상태</th><th>장점</th><th>대가 · 천이 난이도</th></tr></thead>
+            <tbody>
+              <tr><td>① 직렬·오버-언더</td><td>공통 흡입구 + 가변 스플리터(상단 터보 코어 / 하단 램·DMRJ), 공용 애프터버너·노즐</td><td>NASA 글렌 10×10 ft TBCC 풍동 시험 · 챌린지 2 TRBCC(7절)</td><td>두 사이클 독립 운용, 천이 창이 넓다, 시험·해석 쉬움</td><td>스플리터 밀봉·구동, 이중 유로 질량, 분배 손실 · 천이 중간</td></tr>
+              <tr><td>② 동축·랩어라운드</td><td>중앙 코어 터보제트 + 바깥 환형 램 덕트, 터빈 뒤 혼합기</td><td>Nord 1500 Griffon II(비행, 1957~61) · HYPR90-C(지상 고공시험) · ATREX(예냉각)</td><td>α로 유량 분배, 바이패스가 애프터버너 냉각, 정면적 소</td><td>환형 덕트 압력 손실 · 혼합 손실, 코어 정비 어려움 · 천이 중~높음</td></tr>
+              <tr><td>③ 블리드 바이패스</td><td>압축기 4단 뒤에서 b를 뽑아 튜브로 애프터버너 직행(램 덕트 없음)</td><td>P&amp;W J58 / SR-71 · A-12 · YF-12(실전, M 3.2)</td><td>단일 유로로 실전 검증, 서지 여유, 애프터버너 냉각, 추력 +19 %</td><td>튜브·밸브 질량, 압축기 후단 부담, M 3.2 상한 · 천이 낮음(밸브만)</td></tr>
+              <tr><td>④ 예냉각·터보로켓 결합</td><td>압축기 앞 열교환기로 T<sub>02</sub> 냉각, 또는 가스발생기·터빈으로 압축기 구동</td><td>ATREX(지상시험) · SABRE · Scimitar LAPCAT A2(개념)</td><td>T<sub>03</sub> 한계를 넘어 M 5+까지 압축기 유지</td><td>결빙·열교환기 질량·열관리, 비행 실적 없음 · 개발 난이도 최상</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec3">3. 1D 스테이션 정의와 핵심 수식 카드</h2>
+        <p>터보램제트를 계산하는 순서는 터보제트와 똑같이 <strong>스테이션(station)을 따라 한 줄로</strong> 흐른다. 다른 점은 딱 두 가지 — ⑤→⑥에서 <strong>바이패스나 블리드 공기가 코어 배기와 섞이고</strong>, ⑥→⑦에서 <strong>공용 애프터버너(또는 램 버너)가 다시 열을 넣는다</strong>는 것이다. 스테이션 번호는 10편 공통 관례(0 자유류 → 9 출구)를 따르고, 보조 유로로 들어오는 공기는 <strong>13(바이패스 덕트)</strong>, <strong>16(블리드 튜브)</strong>으로 부른다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-3. 스테이션 정의 — 0 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 13 · 16</caption>
+            <thead><tr><th>스테이션</th><th>자리</th><th>상태 변수</th><th>이 장의 값·기호</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>자유류(아직 압축되지 않은 흐름)</td><td><i>T</i><sub>∞</sub>, <i>p</i><sub>∞</sub>, <i>V</i><sub>0</sub> = <i>M a</i>(<i>h</i>)</td><td>216.65 K(성층권) · 11 km 22.63 kPa</td></tr>
+              <tr><td>2</td><td>흡입구 출구 = 압축기 입구</td><td><i>T</i><sub>02</sub>, <i>p</i><sub>02</sub></td><td>램 압축 + 회복률 π<sub>d</sub> (식 8-1)</td></tr>
+              <tr><td>3</td><td>압축기 출구</td><td><i>T</i><sub>03</sub>, <i>p</i><sub>03</sub> = OPR·<i>p</i><sub>02</sub></td><td>OPR = min(OPR<sub>des</sub>, OPR<sub>max</sub>) (식 8-2)</td></tr>
+              <tr><td>4</td><td>주연소실 출구 = 터빈 입구</td><td><i>T</i><sub>04</sub>(TIT), <i>p</i><sub>04</sub> = π<sub>b</sub><i>p</i><sub>03</sub></td><td>10편 계열 1,800 K · J58 1,363 K · 챌린지 2 1,250 K</td></tr>
+              <tr><td>5</td><td>터빈 출구</td><td><i>T</i><sub>05</sub>, <i>p</i><sub>05</sub> = <i>p</i><sub>04</sub>/π<sub>t</sub></td><td>터빈이 압축기 일을 빼 간 뒤</td></tr>
+              <tr><td>6</td><td>혼합기 출구(바이패스·블리드 합류)</td><td><i>T</i><sub>06</sub>, <i>p</i><sub>06</sub></td><td>질량·엔탈피·전압력 가중 (식 8-3)</td></tr>
+              <tr><td>7</td><td>애프터버너 / 램 버너 출구(노즐 입구)</td><td><i>T</i><sub>07</sub>, <i>p</i><sub>07</sub> = π<sub>ab</sub><i>p</i><sub>06</sub></td><td>2,200 K(α 0) → 2,400 K(α 0.60) · J58 2,000 K</td></tr>
+              <tr><td>8</td><td>노즐 목(초크, <i>M</i> = 1)</td><td><i>T</i><sub>8</sub> = <i>T</i><sub>07</sub>·2/(γ+1), <i>p</i><sub>8</sub></td><td>초크 목 면적 <i>A</i>* (식 8-6)</td></tr>
+              <tr><td>9</td><td>노즐 출구</td><td><i>T</i><sub>9</sub>, <i>p</i><sub>9</sub> = <i>p</i><sub>a</sub>, <i>V</i><sub>e</sub></td><td>완전 팽창 · <i>F</i> = (1+<i>f</i><sub>total</sub>)<i>V</i><sub>e</sub> − <i>V</i><sub>0</sub></td></tr>
+              <tr><td>13</td><td>바이패스·램 덕트(동축의 환형 덕트, 직렬의 하단 덕트)</td><td><i>T</i><sub>02</sub>, <i>p</i><sub>13</sub> = π<sub>duct</sub><i>p</i><sub>02</sub></td><td>분배비 α (동축) · 챌린지 2 α 0.8485</td></tr>
+              <tr><td>16</td><td>블리드 튜브(압축기 4단 뒤 ~ 애프터버너)</td><td><i>T</i><sub>b</sub>, <i>p</i><sub>b</sub> = π<sub>4</sub><i>p</i><sub>02</sub></td><td>분율 b (J58형, 0→0.20)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <section class="formula-card" id="eq-8-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 8-1</span><h3 class="formula-card__title">자유류 정온도·정압력과 흡입구 전압력 회복률 π<sub>d</sub> — “본래 온도 + 움직임 열 몫”</h3></div>
+          <p class="formula-card__where">성층권 <i>T</i><sub>∞</sub> 216.65 K · M 0.8 → <i>T</i><sub>02</sub> 244.4 K · M 2.5 → 487.5 K · M 2.8 → 556.4 K · M 3.2 → 660.4 K · M 4.0 → 909.9 K</p>
+          <p class="formula-card__why">정온도(총온도, stagnation/total temperature)는 “공기를 세워 놓았을 때의 온도”다. 자유류의 본래 온도 <i>T</i><sub>∞</sub>에 비행 속도가 만든 <strong>움직임 열 몫</strong> 0.2<i>M</i><sup>2</sup><i>T</i><sub>∞</sub>를 더한 값이고, 정압력(p<sub>02</sub>)은 같은 몫을 압력으로 바꾼 값이다. 실제 흡입구는 충격파·경계층 때문에 전압력을 조금 잃는데, 그 비율이 <strong>회복률 π<sub>d</sub></strong>이고 이 장은 MIL-E-5008B 계열 경험식(초음속에서 1 − 0.075(<i>M</i>−1)<sup>1.35</sup>)을 쓴다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">정온도</span><span class="eq-body"><i>T</i><sub>02</sub> = <i>T</i><sub>∞</sub> (1 + 0.2 <i>M</i><sup>2</sup>)</span></div>
+            <div class="eq-line"><span class="eq-label">정압력</span><span class="eq-body"><i>p</i><sub>02</sub> = <i>p</i><sub>∞</sub> (1 + 0.2 <i>M</i><sup>2</sup>)<sup>3.5</sup> · π<sub>d</sub></span></div>
+            <div class="eq-line"><span class="eq-label">회복률</span><span class="eq-body">π<sub>d</sub> = 0.98 (<i>M</i> ≤ 1) · π<sub>d</sub> = 1 − 0.075(<i>M</i> − 1)<sup>1.35</sup> (<i>M</i> &gt; 1)</span></div>
+            <div class="eq-line"><span class="eq-label">M 0.8 · 11 km</span><span class="eq-body"><i>T</i><sub>02</sub> = 216.65 × 1.128 = <strong>244.4 K</strong> · <i>p</i><sub>02</sub> = 22.63 × 1.128<sup>3.5</sup> × 0.98 = <strong>33.8 kPa</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 2.8 · 18 km</span><span class="eq-body"><i>T</i><sub>02</sub> = 216.65 × 2.568 = <strong>556.4 K</strong> · π<sub>d</sub> 0.834 · <i>p</i><sub>02</sub> = 7.50 × 2.568<sup>3.5</sup> × 0.834 = <strong>169.9 kPa</strong></span></div>
+            <div class="eq-line"><span class="eq-label">M 3.2 · 19.4 km</span><span class="eq-body"><i>T</i><sub>02</sub> = 216.65 × 3.048 = <strong>660.4 K</strong> · π<sub>d</sub> 0.783 · <i>p</i><sub>02</sub> = 6.02 × 3.048<sup>3.5</sup> × 0.783 = <strong>232.8 kPa</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>02</sub></td><td><span class="sym-term">압축기 입구 정온도(총온도)</span> <span class="sym-origin">(compressor-face total temperature)</span><br><span class="sym-desc">“본래 온도 + 움직임 열 몫” — 흡입구에서 공기가 세워진 온도</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>∞</sub></td><td><span class="sym-term">자유류 정온도 — 주위 공기의 본래 온도</span> <span class="sym-origin">(freestream static temperature)</span><br><span class="sym-desc">성층권 216.65 K(11~20 km) · 25 km 221.6 K</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>M</i></td><td><span class="sym-term">비행 마하수 — 속도 ÷ 그 고도의 음속</span> <span class="sym-origin">(flight Mach number)</span><br><span class="sym-desc"><i>M</i> = <i>V</i><sub>0</sub>/<i>a</i>(<i>h</i>)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">0.2</td><td><span class="sym-term">(γ−1)/2 — 공기 γ 1.4의 몫</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">γ 1.4 → (1.4−1)/2 = 0.2 · 3.5 = γ/(γ−1)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>02</sub></td><td><span class="sym-term">압축기 입구 정압력(총압력)</span> <span class="sym-origin">(compressor-face total pressure)</span><br><span class="sym-desc">“본래 압력 + 움직임 압력”을 흡입구 손실까지 반영</span></td><td class="sym-unit-cell">Pa · kPa</td></tr>
+            <tr><td class="sym-cell">π<sub>d</sub></td><td><span class="sym-term">흡입구 전압력 회복률</span> <span class="sym-origin">(inlet total-pressure recovery, MIL-E-5008B 계열)</span><br><span class="sym-desc">0.98(M≤1) → 0.834(M 2.8) → 0.783(M 3.2)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>γ</i>, <i>R</i></td><td><span class="sym-term">비열비 · 공기 기체상수</span> <span class="sym-origin">(ratio of specific heats · specific gas constant)</span><br><span class="sym-desc">γ 1.4(냉부) · 1.33(고온부) · 1.30(램) · <i>R</i> 287.05 J/(kg·K)</span></td><td class="sym-unit-cell">– · J/(kg·K)</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-8-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 8-2</span><h3 class="formula-card__title">압축기 온도·압력비와 <i>T</i><sub>03</sub> 한계가 정하는 <i>OPR</i><sub>max</sub>(<i>M</i>)</h3></div>
+          <p class="formula-card__where">10편 기준 계열: OPR<sub>des</sub> 15 · <i>η</i><sub>c</sub> 0.88 · <i>T</i><sub>03,max</sub> 1,100 K · J58형: OPR<sub>des</sub> 8.8 · <i>T</i><sub>03,max</sub> 1,000 K · 챌린지 2: π<sub>c</sub> 5.0 · <i>η</i><sub>c</sub> 0.80 · <i>T</i><sub>t3</sub> 한계 973 K</p>
+          <p class="formula-card__why">압축기는 온도를 <strong>온도비</strong>만큼 끌어올리고, 그 온도비는 <strong>압력비의 (γ−1)/γ 제곱</strong>에 효율 <i>η</i><sub>c</sub>를 곱한 만큼이다. 그래서 출구 온도 <i>T</i><sub>03</sub>이 재료 한계에 닿으면 압력비는 더 올릴 수 없다. 이때의 천장이 <i>OPR</i><sub>max</sub>이고, 실제 계산은 <strong>OPR = min(OPR<sub>des</sub>, OPR<sub>max</sub>)</strong>로 잡는다. 식을 거꾸로 풀면 “이 마하수에서 <i>T</i><sub>03</sub> 한계를 지키는 최대 압력비”가 나온다 — 예제 1이 그 계산이다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">출구 온도</span><span class="eq-body"><i>T</i><sub>03</sub> = <i>T</i><sub>02</sub> [1 + (OPR<sup>(γ−1)/γ</sup> − 1)/<i>η</i><sub>c</sub>]</span></div>
+            <div class="eq-line"><span class="eq-label">출구 압력</span><span class="eq-body"><i>p</i><sub>03</sub> = OPR · <i>p</i><sub>02</sub> · <i>p</i><sub>04</sub> = π<sub>b</sub> <i>p</i><sub>03</sub> (π<sub>b</sub> 0.96)</span></div>
+            <div class="eq-line"><span class="eq-label">압력비 한계</span><span class="eq-body"><i>OPR</i><sub>max</sub> = [1 + (<i>T</i><sub>03,max</sub>/<i>T</i><sub>02</sub> − 1)·<i>η</i><sub>c</sub>]<sup>γ/(γ−1)</sup>, OPR = min(OPR<sub>des</sub>, <i>OPR</i><sub>max</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">M 2.8 · 18 km</span><span class="eq-body"><i>T</i><sub>02</sub> 556.36 K → <i>OPR</i><sub>max</sub> = [1 + (1.9771 − 1)×0.88]<sup>3.5</sup> = <strong>8.774</strong> (OPR 15이면 <i>T</i><sub>03</sub> 1,295 K — 한계 +195 K)</span></div>
+            <div class="eq-line"><span class="eq-label">M 3.0 · 18 km</span><span class="eq-body"><i>T</i><sub>02</sub> 606.6 K → <i>OPR</i><sub>max</sub> = <strong>6.616</strong> · M 3.2 · 19.4 km → <strong>5.023</strong> · M 3.5 · 21.5 km → <strong>3.371</strong></span></div>
+            <div class="eq-line"><span class="eq-label">J58 제어 1,000 K</span><span class="eq-body">M 3.2 · 19.4 km: [1 + (1.5145 − 1)×0.88]<sup>3.5</sup> = <strong>3.694</strong> — 이 구조로 예제 3의 OPR이 8.8에서 3.69로 내려간다</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>T</i><sub>03</sub></td><td><span class="sym-term">압축기 출구 정온도</span> <span class="sym-origin">(compressor-exit total temperature)</span><br><span class="sym-desc">압축기가 공기에 넣은 일이 온도로 남은 값 — 냉각 터빈 블레이드·디스크 재료 한계를 정한다</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell">OPR</td><td><span class="sym-term">전체 압력비(압축기 압력비 π<sub>c</sub>)</span> <span class="sym-origin">(overall / compressor pressure ratio)</span><br><span class="sym-desc">흡입구 출구 정압력 ÷ 압축기 출구 정압력</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>η</i><sub>c</sub></td><td><span class="sym-term">압축기 등엔트로피 효율</span> <span class="sym-origin">(compressor isentropic efficiency)</span><br><span class="sym-desc">0.88(10편 계열) · 0.80(챌린지 2 단소형 코어) · 0.85(J58 1D 앵커)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>03,max</sub></td><td><span class="sym-term">압축기 출구 온도 한계</span> <span class="sym-origin">(compressor-exit temperature limit)</span><br><span class="sym-desc">1,100 K(10편 기준) · 1,000 K(J58 제어) · 973 K(인코넬 718, 650 °C)</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>03</sub>, <i>p</i><sub>04</sub></td><td><span class="sym-term">압축기 출구·연소실 출구 정압력</span> <span class="sym-origin">(compressor-exit · burner-exit total pressure)</span><br><span class="sym-desc">연소실 압력 손실 π<sub>b</sub> 0.96을 곱한다</span></td><td class="sym-unit-cell">Pa · kPa</td></tr>
+            <tr><td class="sym-cell">π<sub>b</sub></td><td><span class="sym-term">주연소실 전압력 손실비</span> <span class="sym-origin">(burner total-pressure ratio)</span><br><span class="sym-desc">0.96 (챌린지 2는 π<sub>BCC</sub> 0.95)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>γ</i></td><td><span class="sym-term">비열비</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">γ/(γ−1) = 3.5 (공기 1.4)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-8-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 8-3</span><h3 class="formula-card__title">분배비 α · 블리드 b와 혼합기 — 질량·엔탈피·전압력의 가중 평균</h3></div>
+          <p class="formula-card__where">동축 α(M): 0(≤1.8) → 0.45(M 2.5) → 0.55(M 3.0) → 0.60(≥3.5) · J58형 b(M): 0(≤2.2) → 0.075(M 2.5) → 0.15(M 2.8) → 0.20(≥3.0) · 챌린지 2 α = 0.8485 (고정)</p>
+          <p class="formula-card__why">바이패스와 블리드는 <strong>“어떤 공기가 압축기를 건너뛰는가”</strong>의 두 가지 방식이다. 동축의 <strong>α</strong>는 코어 밖 환형 덕트로 간 공기의 몫, 블리드의 <strong>b</strong>는 압축기 4단까지만 압축되고 빠져나간 공기의 몫이다. 블리드 공기의 온도·압력은 4단까지의 압력비 π<sub>4</sub> = OPR<sup>4/9</sup>로 계산한다. 두 줄기가 터빈 뒤에서 섞일 때 온도는 <strong>에너지(질량×비열×온도)</strong> 가중, 압력은 <strong>질량 가중</strong>으로 평균하고, 혼합 손실 <i>η</i><sub>mix</sub> 0.97을 곱한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">분배비</span><span class="eq-body">α = <i>ṁ</i><sub>bypass</sub> / <i>ṁ</i><sub>total</sub> · b = <i>ṁ</i><sub>bleed</sub> / <i>ṁ</i><sub>comp</sub></span></div>
+            <div class="eq-line"><span class="eq-label">블리드 상태</span><span class="eq-body">π<sub>4</sub> = OPR<sup>4/9</sup> · <i>T</i><sub>b</sub> = <i>T</i><sub>02</sub>[1 + (π<sub>4</sub><sup>(γ−1)/γ</sup> − 1)/<i>η</i><sub>c</sub>] · <i>p</i><sub>b</sub> = π<sub>4</sub> <i>p</i><sub>02</sub></span></div>
+            <div class="eq-line"><span class="eq-label">압축기 일</span><span class="eq-body"><i>w</i><sub>c</sub> = (1 − b) <i>c</i><sub>p,c</sub>(<i>T</i><sub>03</sub> − <i>T</i><sub>02</sub>) + b <i>c</i><sub>p,c</sub>(<i>T</i><sub>b</sub> − <i>T</i><sub>02</sub>) &nbsp;(b = 0이면 터보제트)</span></div>
+            <div class="eq-line"><span class="eq-label">혼합 온도</span><span class="eq-body"><i>T</i><sub>06</sub> = [(1 − α) <i>c</i><sub>p,h</sub> <i>T</i><sub>05</sub> + α <i>c</i><sub>p,c</sub> <i>T</i><sub>b</sub>] / [(1 − α) <i>c</i><sub>p,h</sub> + α <i>c</i><sub>p,c</sub>]</span></div>
+            <div class="eq-line"><span class="eq-label">혼합 압력</span><span class="eq-body"><i>p</i><sub>06</sub> = <i>η</i><sub>mix</sub> [(1 − α) <i>p</i><sub>05</sub> + α <i>p</i><sub>b</sub>] — 질량 가중 평균(근사)</span></div>
+            <div class="eq-line"><span class="eq-label">예제 2</span><span class="eq-body">α 0.45 · <i>T</i><sub>05</sub> 1,150 K · <i>T</i><sub>02</sub> 487.5 K → <i>c</i><sub>p,mix</sub> 1,088.40 J/(kg·K) · <i>T</i><sub>06</sub> = <strong>874.81 K</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">α</td><td><span class="sym-term">바이패스 분배비 — 전체 공기 중 코어를 건너뛰는 몫</span> <span class="sym-origin">(bypass mass-flow fraction)</span><br><span class="sym-desc">코어 대비 바이패스비 B = α/(1−α) · 챌린지 2 α 0.8485 → B 5.6</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">b</td><td><span class="sym-term">블리드 분율 — 압축기 공기 중 4단 뒤에서 빠지는 몫</span> <span class="sym-origin">(bleed fraction)</span><br><span class="sym-desc">J58: M 2.2에서 열려 M 3.0에 20 % (NASA TM-104330 계열 값)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>b</sub>, <i>p</i><sub>b</sub></td><td><span class="sym-term">블리드 공기의 정온도·정압력</span> <span class="sym-origin">(bleed-air total temperature / pressure)</span><br><span class="sym-desc">예제 3 M 3.2: <i>T</i><sub>b</sub> 795.8 K — 애프터버너를 식히는 차가운 공기</span></td><td class="sym-unit-cell">K · Pa</td></tr>
+            <tr><td class="sym-cell">π<sub>4</sub></td><td><span class="sym-term">4단까지의 압력비</span> <span class="sym-origin">(pressure ratio over the first 4 of 9 stages)</span><br><span class="sym-desc">π<sub>4</sub> = OPR<sup>4/9</sup> · 챌린지 2 파생안은 8단 중 4단 → π<sub>c</sub><sup>1/2</sup></span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>c</i><sub>p,c</sub>, <i>c</i><sub>p,h</sub></td><td><span class="sym-term">냉부·고온부 정압비열</span> <span class="sym-origin">(cold / hot specific heat at constant pressure)</span><br><span class="sym-desc">1,004.7 (γ 1.40) · 1,156.9 J/(kg·K) (γ 1.33) · 램 1,243.9 (γ 1.30)</span></td><td class="sym-unit-cell">J/(kg·K)</td></tr>
+            <tr><td class="sym-cell"><i>η</i><sub>mix</sub></td><td><span class="sym-term">혼합기 전압력 효율(손실)</span> <span class="sym-origin">(mixer total-pressure efficiency)</span><br><span class="sym-desc">0.97 — 상수면·이젝터 혼합 모델의 간략 근사</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">π<sub>duct</sub></td><td><span class="sym-term">바이패스·램 덕트 전압력 손실비</span> <span class="sym-origin">(bypass-duct total-pressure ratio)</span><br><span class="sym-desc">0.96 (챌린지 2는 π<sub>BYP</sub> 0.92)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>ṁ</i><sub>total</sub>, <i>ṁ</i><sub>bypass</sub></td><td><span class="sym-term">전체·바이패스 질량 유량</span> <span class="sym-origin">(total / bypass mass flow rate)</span><br><span class="sym-desc">예제 3의 <i>ṁ</i><sub>0</sub> = 1 kg/s 기준으로 <i>F</i>/<i>ṁ</i><sub>0</sub>를 쓴다</span></td><td class="sym-unit-cell">kg/s</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-8-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 8-4</span><h3 class="formula-card__title">연료공기비(<i>f</i><sub>c</sub> · <i>f</i><sub>ab</sub>) · 노즐 출구 속도 · 추력</h3></div>
+          <p class="formula-card__where">JP-7/등유 저위발열량 <i>h</i><sub>PR</sub> 43.0 MJ/kg · <i>η</i><sub>b</sub> 0.98 · π<sub>ab</sub> 0.95 · π<sub>n</sub> 0.98 · 10편 계열 T<sub>07</sub> 2,200 K(α 0) → 2,400 K(α 0.60) · J58형 2,000 K</p>
+          <p class="formula-card__why">연료는 <strong>“올려야 할 온도 ÷ 연료가 낼 수 있는 온도”</strong>로 계산한다. 주연소실은 <i>T</i><sub>03</sub>에서 <i>T</i><sub>04</sub>까지, 애프터버너(또는 램 버너)는 혼합 온도 <i>T</i><sub>06</sub>에서 <i>T</i><sub>07</sub>까지다. 노즐은 고온·고압 가스를 <strong>환경 압력 <i>p</i><sub>a</sub>까지 완전 팽창</strong>시켜 속도 <i>V</i><sub>e</sub>로 바꾸고, 추력은 “나가는 운동량 − 들어오는 운동량”이다. 단위 유량당 추력 <i>F</i>/<i>ṁ</i><sub>0</sub> [N/(kg/s)]는 엔진끼리 공기 1 kg으로 견주는 잣대다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">주연소실</span><span class="eq-body"><i>f</i><sub>c</sub> = <i>c</i><sub>p,h</sub>(<i>T</i><sub>04</sub> − <i>T</i><sub>03</sub>) / (<i>η</i><sub>b</sub> <i>h</i><sub>PR</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">애프터버너</span><span class="eq-body"><i>f</i><sub>ab</sub> = <i>c</i><sub>p,mix</sub>(<i>T</i><sub>07</sub> − <i>T</i><sub>06</sub>) / (<i>η</i><sub>b</sub> <i>h</i><sub>PR</sub>) · <i>p</i><sub>07</sub> = π<sub>ab</sub> <i>p</i><sub>06</sub></span></div>
+            <div class="eq-line"><span class="eq-label">노즐 속도</span><span class="eq-body"><i>V</i><sub>e</sub> = √{ 2 <i>c</i><sub>p,h</sub> <i>T</i><sub>07</sub> [1 − (<i>p</i><sub>a</sub> / (π<sub>n</sub> <i>p</i><sub>07</sub>))<sup>(γ−1)/γ</sup>] }</span></div>
+            <div class="eq-line"><span class="eq-label">추력</span><span class="eq-body"><i>F</i>/<i>ṁ</i><sub>0</sub> = (1 + <i>f</i><sub>total</sub>) <i>V</i><sub>e</sub> − <i>V</i><sub>0</sub> · <i>f</i><sub>total</sub> = (1 − α) <i>f</i><sub>c</sub> + <i>f</i><sub>ab</sub></span></div>
+            <div class="eq-line"><span class="eq-label">예제 2</span><span class="eq-body"><i>T</i><sub>07</sub> 2,200 K → <i>f</i><sub>ab</sub> = 1,088.40 × (2,200 − 874.81) / (0.98×43.0×10<sup>6</sup>) = <strong>0.03423</strong></span></div>
+            <div class="eq-line"><span class="eq-label">예제 2 · 상한</span><span class="eq-body"><i>T</i><sub>07,cap</sub> = 2,200 + 200×(α/0.60) = 2,350 K → <i>f</i><sub>ab</sub> = <strong>0.03810</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>f</i><sub>c</sub>, <i>f</i><sub>ab</sub></td><td><span class="sym-term">주연소실·애프터버너 연료공기비(질량 기준)</span> <span class="sym-origin">(core / afterburner fuel–air ratio)</span><br><span class="sym-desc">예제 3 M 3.2: <i>f</i><sub>c</sub> 0.01007 · <i>f</i><sub>ab</sub> 0.02559(b=0) / 0.02686(b=0.20)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>h</i><sub>PR</sub></td><td><span class="sym-term">연료 저위발열량</span> <span class="sym-origin">(lower heating value of fuel)</span><br><span class="sym-desc">JP-7/등유 43.0 MJ/kg (10편 기준) · 13편 J58 43.5 MJ/kg</span></td><td class="sym-unit-cell">J/kg</td></tr>
+            <tr><td class="sym-cell"><i>η</i><sub>b</sub></td><td><span class="sym-term">연소 효율</span> <span class="sym-origin">(combustion efficiency)</span><br><span class="sym-desc">0.98(터보 계열) · 0.90(램, 낮은 M에서 램프) · 챌린지 2 0.97(주)·0.95(AB)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>07</sub></td><td><span class="sym-term">재열 출구 정온도(노즐 입구)</span> <span class="sym-origin">(afterburner-exit total temperature)</span><br><span class="sym-desc">2,200 K(α 0) · 2,350 K(α 0.45) · 2,400 K(α 0.60) · J58 2,000 K</span></td><td class="sym-unit-cell">K</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>07</sub>, π<sub>ab</sub></td><td><span class="sym-term">재열 출구 정압력 · 애프터버너 전압력 손실비</span> <span class="sym-origin">(afterburner-exit total pressure · afterburner pressure ratio)</span><br><span class="sym-desc">π<sub>ab</sub> 0.95 (챌린지 2 0.93)</span></td><td class="sym-unit-cell">Pa · –</td></tr>
+            <tr><td class="sym-cell"><i>V</i><sub>e</sub>, <i>V</i><sub>0</sub></td><td><span class="sym-term">노즐 출구 속도 · 비행 속도</span> <span class="sym-origin">(nozzle exit velocity · flight velocity)</span><br><span class="sym-desc"><i>V</i><sub>0</sub> = <i>M</i>·<i>a</i>(<i>h</i>) · 예제 3: 944.2 m/s</span></td><td class="sym-unit-cell">m/s</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>a</sub>, π<sub>n</sub></td><td><span class="sym-term">주위 정압력 · 노즐 전압력 손실비</span> <span class="sym-origin">(ambient static pressure · nozzle pressure ratio)</span><br><span class="sym-desc">π<sub>n</sub> 0.98(10편 계열) · 챌린지 2 <i>η</i><sub>n</sub> 0.95</span></td><td class="sym-unit-cell">Pa · –</td></tr>
+            <tr><td class="sym-cell"><i>F</i>/<i>ṁ</i><sub>0</sub></td><td><span class="sym-term">단위 유량당 순추력(비추력의 ‘힘’ 짝)</span> <span class="sym-origin">(specific thrust)</span><br><span class="sym-desc">추력 ÷ 흡입 공기유량 [N/(kg/s)] · 비추력은 여기에 시간을 곱한 개념</span></td><td class="sym-unit-cell">N/(kg/s)</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-8-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 8-5</span><h3 class="formula-card__title">비추력 <i>I</i><sub>sp</sub> · 연료소비율 TSFC · 전체효율 <i>η</i><sub>o</sub> = <i>η</i><sub>th</sub>·<i>η</i><sub>p</sub></h3></div>
+          <p class="formula-card__where">예제 3 M 3.2: 순수 모드 <i>F</i>/<i>ṁ</i><sub>0</sub> 784.07 N/(kg/s) · I<sub>sp</sub> 2,242.5 s · TSFC 0.16370 kg/(N·h) · 블리드 모드 784.02 · 2,290.0 s · 0.16030</p>
+          <p class="formula-card__why">비추력(<i>I</i><sub>sp</sub>, specific impulse)은 “<strong>연료 1 kg이 1 kg중의 힘을 몇 초 동안 내는가</strong>”다. TSFC(thrust-specific fuel consumption · 추력 비연료소비율)는 그 반대 — “1 N의 추력을 1시간 내는 데 연료 몇 kg이 드는가”다. 둘은 정확히 역수 관계(<i>I</i><sub>sp</sub> [s] = 3600 ÷ (TSFC [kg/(N·h)] × <i>g</i><sub>0</sub>))이고, 전체효율은 열효율(연료 열을 운동에너지로)과 추진효율(제트 운동에너지 중 추력 일로 남은 몫)의 곱이다. 이 세 줄이 4장 이후 모든 엔진을 같은 잣대로 견주는 이유다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">비추력</span><span class="eq-body"><i>I</i><sub>sp</sub> = <i>F</i> / (<i>f</i><sub>total</sub> <i>ṁ</i><sub>0</sub> <i>g</i><sub>0</sub>) = 3600 / (TSFC · <i>g</i><sub>0</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">연료소비율</span><span class="eq-body">TSFC = (<i>f</i><sub>total</sub> <i>ṁ</i><sub>0</sub> · 3600) / <i>F</i> &nbsp;[kg/(N·h)] — <i>g</i><sub>0</sub> 9.80665 m/s²</span></div>
+            <div class="eq-line"><span class="eq-label">열효율</span><span class="eq-body"><i>η</i><sub>th</sub> = [(1 + <i>f</i><sub>total</sub>) <i>V</i><sub>e</sub><sup>2</sup> − <i>V</i><sub>0</sub><sup>2</sup>] / (2 <i>f</i><sub>total</sub> <i>h</i><sub>PR</sub>)</span></div>
+            <div class="eq-line"><span class="eq-label">추진효율</span><span class="eq-body"><i>η</i><sub>p</sub> = 2 <i>V</i><sub>0</sub> / [(1 + <i>f</i><sub>total</sub>) <i>V</i><sub>e</sub> + <i>V</i><sub>0</sub>]</span></div>
+            <div class="eq-line"><span class="eq-label">전체효율</span><span class="eq-body"><i>η</i><sub>o</sub> = <i>F</i> <i>V</i><sub>0</sub> / (<i>f</i><sub>total</sub> <i>ṁ</i><sub>0</sub> <i>h</i><sub>PR</sub>) = <i>η</i><sub>th</sub> · <i>η</i><sub>p</sub></span></div>
+            <div class="eq-line"><span class="eq-label">검산</span><span class="eq-body">TSFC 0.060 kg/(N·h) ↔ I<sub>sp</sub> 6,118 s · TSFC 0.16370 ↔ 2,242.5 s (3600 ÷ (0.16370×9.80665))</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>I</i><sub>sp</sub></td><td><span class="sym-term">비추력 — 추력 × 시간 ÷ 연료 무게</span> <span class="sym-origin">(specific impulse)</span><br><span class="sym-desc">공기흡입 2,000~3,500 s, 로켓 330 s(챌린지 2 상단)</span></td><td class="sym-unit-cell">s</td></tr>
+            <tr><td class="sym-cell">TSFC</td><td><span class="sym-term">추력 비연료소비율 — 1 N 추력을 1시간 내는 연료 질량</span> <span class="sym-origin">(thrust-specific fuel consumption)</span><br><span class="sym-desc">작을수록 좋다 · 0.16 kg/(N·h) = 160 g/(N·h)</span></td><td class="sym-unit-cell">kg/(N·h)</td></tr>
+            <tr><td class="sym-cell"><i>g</i><sub>0</sub></td><td><span class="sym-term">표준 중력가속도</span> <span class="sym-origin">(standard gravity)</span><br><span class="sym-desc"><i>I</i><sub>sp</sub> = <i>F</i>/(<i>ṁ</i><sub>f</sub> <i>g</i><sub>0</sub>)에서 “kg을 kgf로” 바꾸는 몫</span></td><td class="sym-unit-cell">m/s²</td></tr>
+            <tr><td class="sym-cell"><i>η</i><sub>th</sub></td><td><span class="sym-term">열효율 — 연료 열 중 제트 운동에너지로 바뀐 몫</span> <span class="sym-origin">(thermal efficiency)</span><br><span class="sym-desc">노즐 출구 속도의 제곱에 비례</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>η</i><sub>p</sub></td><td><span class="sym-term">추진효율 — 제트 운동에너지 중 추력 일로 남은 몫</span> <span class="sym-origin">(propulsive efficiency)</span><br><span class="sym-desc"><i>V</i><sub>e</sub> ≈ <i>V</i><sub>0</sub>일수록 1에 가깝다</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>η</i><sub>o</sub></td><td><span class="sym-term">전체효율 — 연료 열 중 항공기 일로 남은 몫</span> <span class="sym-origin">(overall efficiency)</span><br><span class="sym-desc"><i>F V</i><sub>0</sub> / (<i>ṁ</i><sub>f</sub> <i>h</i><sub>PR</sub>) = <i>η</i><sub>th</sub>·<i>η</i><sub>p</sub></span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>f</i><sub>total</sub></td><td><span class="sym-term">총 연료공기비</span> <span class="sym-origin">(total fuel–air ratio)</span><br><span class="sym-desc">주연소실 + 애프터버너 연료 ÷ 흡입 공기</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-8-6">
+          <div class="formula-card__head"><span class="formula-card__no">식 8-6</span><h3 class="formula-card__title">연속 방정식으로 단면적을 묻다 — 초크 목 면적 <i>A</i>*</h3></div>
+          <p class="formula-card__where">챌린지 2 파생 설계 검산: M 1.10 · 9.5 km → <i>ṁ</i><sub>exit</sub> 20.70 kg/s · <i>p</i><sub>t7</sub> 63.4 kPa → <i>A</i>* 0.3565 m² · M 3.20 · 21.7 km → 8.91 kg/s · 138.8 kPa → <strong>0.0702 m²</strong> (OML v0.2 SERN 출구 0.0674 m²)</p>
+          <p class="formula-card__why">1D 사이클은 “유량·온도·압력”만 맞히고 <strong>면적</strong>은 말하지 않는다. 형상(OML)과 맞는지 보려면 연속 방정식을 거꾸로 풀어야 한다. 단면 <i>A</i>를 지나는 질량 유량은 <i>ṁ</i> = <i>ρ V A</i>이고, 정온도·정압력과 단면 마하수 <i>M</i>만 알면 정적 상태(<i>T</i>, <i>p</i>, <i>ρ</i>, <i>V</i>)를 거쳐 <i>A</i>가 나온다. 노즐 목처럼 <i>M</i> = 1로 초크된 단면은 이 식이 <strong>초크 목 면적 <i>A</i>*</strong>가 된다 — 7절에서 이 검산으로 OML의 SERN 출구가 M 3.2의 목과 4 % 안에서 맞고, 천음속 M 1.10에서는 5.3배 모자란다는 사실을 찾는다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">연속 방정식</span><span class="eq-body"><i>A</i> = <i>ṁ</i>/(<i>ρ V</i>) · <i>T</i> = <i>T</i><sub>t</sub>/(1 + 0.2<i>M</i><sup>2</sup>) · <i>p</i> = <i>p</i><sub>t</sub>/(1 + 0.2<i>M</i><sup>2</sup>)<sup>3.5</sup> · <i>V</i> = <i>M</i>√(γ<i>RT</i>)</span></div>
+            <div class="eq-line"><span class="eq-label">초크 목</span><span class="eq-body"><i>A</i>* = <i>ṁ</i><sub>exit</sub> √<i>T</i><sub>t7</sub> / [<i>p</i><sub>t7</sub> √(γ/<i>R</i>) (2/(γ+1))<sup>(γ+1)/(2(γ−1))</sup>] &nbsp;(γ 1.4, R 287.05 → √(γ/R)·0.5787 = 0.04042)</span></div>
+            <div class="eq-line"><span class="eq-label">검산 · M 1.10</span><span class="eq-body"><i>A</i>* = 20.70 × √1,950 / (63,400 × 0.04042) = 914.0 / 2,562 = <strong>0.357 m²</strong> — OML SERN 출구의 5.3배</span></div>
+            <div class="eq-line"><span class="eq-label">검산 · M 3.20</span><span class="eq-body"><i>A</i>* = 8.91 × √1,950 / (138,800 × 0.04042) = 393.6 / 5,610 = <strong>0.0702 m²</strong> — OML 0.0674 m²와 +4 %</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>A</i></td><td><span class="sym-term">단면적</span> <span class="sym-origin">(cross-sectional area)</span><br><span class="sym-desc">스테이션 2·3·4·5·6·7·13 단면은 가정한 마하수(0.55·0.35·0.30·0.45·0.35·0.40·0.60)로 계산</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell"><i>A</i>*</td><td><span class="sym-term">초크 목 면적(노즐 목)</span> <span class="sym-origin">(choked nozzle throat area)</span><br><span class="sym-desc">M = 1 단면 — 형상(OML)과 사이클 유량을 잇는 잣대</span></td><td class="sym-unit-cell">m²</td></tr>
+            <tr><td class="sym-cell"><i>ρ</i></td><td><span class="sym-term">밀도</span> <span class="sym-origin">(density)</span><br><span class="sym-desc"><i>ρ</i> = <i>p</i>/(<i>R T</i>)</span></td><td class="sym-unit-cell">kg/m³</td></tr>
+            <tr><td class="sym-cell"><i>T</i><sub>t</sub>, <i>p</i><sub>t</sub></td><td><span class="sym-term">정온도·정압력(총온도·총압력) 표기</span> <span class="sym-origin">(total temperature / total pressure)</span><br><span class="sym-desc">이 장의 <i>T</i><sub>02</sub>·<i>p</i><sub>07</sub> 등과 같은 개념 · 챌린지 2 원문은 <i>T</i><sub>t7</sub>·<i>p</i><sub>t7</sub>로 쓴다</span></td><td class="sym-unit-cell">K · Pa</td></tr>
+            <tr><td class="sym-cell"><i>A</i><sub>exit</sub></td><td><span class="sym-term">노즐 출구 면적(OML)</span> <span class="sym-origin">(OML nozzle exit area)</span><br><span class="sym-desc">p21-ch13 OML v0.2 SERN 출구 290×272 mm = 0.0674 m²</span></td><td class="sym-unit-cell">m²</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <h2 id="sec4">4. 파이썬 1D 사이클 해석 — 같은 상승 궤적에서 네 엔진을 견주다</h2>
+        <p>이제 식 8-1 ~ 8-6을 그대로 옮긴 스크립트 <code>turboramjet_1d.py</code>를 돌린다. 표준 라이브러리(<code>math</code>·<code>csv</code>·<code>os</code>)만 쓰고, 6장 <code>cycle_combined.py</code>와 <strong>같은 상승 궤적</strong>(M 0→0.8에서 0→11 km, 0.8~2는 11 km, 2~4는 11→25 km) 위에서 네 엔진을 같은 날에 견준다.</p>
+        <ul>
+          <li><strong>순수 터보제트(AB)</strong> — OPR 설계 15 · <i>T</i><sub>03</sub> 한계 1,100 K · TIT 1,800 K · AB 2,200 K · M 0.9 이상에서 애프터버너 점화(그 아래 드라이).</li>
+          <li><strong>램제트</strong> — 5·6장과 같은 식(밀리터리 회복률·레일리 열부가 Mc 0.25·<i>T</i><sub>cap</sub> 2,800 K·<i>η</i><sub>b</sub> 0.90 램프), 유효 M 2.0~5.4.</li>
+          <li><strong>동축 터보램제트</strong> — 코어는 위 터보제트 계열, 바깥 램 덕트가 α(M)로 바이패스(0 → 0.45(M 2.5) → 0.55(M 3.0) → 0.60(M 3.5+)), 혼합 버너 상한 <i>T</i><sub>07</sub> 2,200 + 200(α/0.60) K.</li>
+          <li><strong>블리드 바이패스(J58형)</strong> — OPR 설계 8.8 · <i>T</i><sub>03</sub> 한계 1,000 K · TIT 1,363 K · AB 2,000 K · 4단(9단 중) 블리드 b(M): 0(M≤2.2) → 0.20(M≥3.0). 설계 영역 M ≤ 3.2.</li>
+        </ul>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">1D 사이클 스크립트 · 표준 라이브러리</span>
+            <span class="dl-card__t">turboramjet_1d.py — 4개 엔진 스윕 + 예제 1~3 + ★ 챌린지 2 파생 설계</span>
+            <span class="dl-card__d">터보제트·램제트·동축 터보램제트·J58형 블리드를 같은 궤적에서 계산해 <code>turboramjet_1d_sweep.csv</code>(164행)를 쓰고, 예제 1~3의 손계산 값을 콘솔에 찍는다. 7절용으로 챌린지 2 기준선 재현(식 10-2)·파생 가변 π<sub>c</sub>·블리드·DMRJ를 계산해 <code>turboramjet_ch2_sweep.csv</code>(89행)도 만든다.</span>
+            <span class="dl-card__meta">turboramjet_1d.py · 42,333 B · 936줄<br>sha256 de23934d…e78c24</span>
+            <a class="dl-btn" href="assets/downloads/turboramjet_1d.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">스윕 CSV · 164행 (4엔진 × M 0.0~4.0)</span>
+            <span class="dl-card__t">turboramjet_1d_sweep.csv — engine · mach · OPR · T<sub>03</sub> · T<sub>06</sub> · T<sub>07</sub> · F/ṁ₀ · I<sub>sp</sub> · TSFC</span>
+            <span class="dl-card__d">engine 4종(pure_turbojet_AB · coaxial_turboramjet · bleed_bypass_J58 · ramjet) × mach 0.0~4.0(0.1 간격) × altitude_km · α · b · OPR · OPR_max · T<sub>02</sub>~T<sub>07</sub> · f<sub>c</sub> · f<sub>ab</sub> · f<sub>total</sub> · V<sub>e</sub> · V<sub>0</sub> · F/mdot · I<sub>sp</sub> · TSFC · valid · note.</span>
+            <span class="dl-card__meta">turboramjet_1d_sweep.csv · 24,793 B<br>sha256 365bfe4c…1e3593</span>
+            <a class="dl-btn" href="assets/downloads/turboramjet_1d_sweep.csv" download>스윕 CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">★ 챌린지 2 CSV · 89행</span>
+            <span class="dl-card__t">turboramjet_ch2_sweep.csv — 기준선·가변 π<sub>c</sub>·블리드·DMRJ (M 0.30~3.50)</span>
+            <span class="dl-card__d">mode 4종(ch2 손계산 재현용 baseline · vsv · bleed · ch2_dmrj) × 터보 통로 15점(M 0.30~2.50) + q 30 kPa 통로 11점(M 2.50~3.50). T<sub>t2</sub>~T<sub>t7</sub> · p<sub>t7</sub> · ṁ · α · b · π<sub>c</sub> · f · V<sub>e</sub> · F · F/mdot · I<sub>sp</sub> · TSFC · q · D · F−D · valid.</span>
+            <span class="dl-card__meta">turboramjet_ch2_sweep.csv · 23,445 B<br>sha256 e592b83f…4da5af</span>
+            <a class="dl-btn" href="assets/downloads/turboramjet_ch2_sweep.csv" download>챌린지 2 CSV 내려받기</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:6px">실행: <code>python3 turboramjet_1d.py</code> — 같은 폴더에 두 CSV를 쓰고, 네 엔진 대표점 표·예제 1~3·챌린지 2 검산을 콘솔에 출력한다. 이 절의 모든 숫자는 그 출력값이다.</p>
+
+        <h3>4.1 스테이션 0~9의 T–s 선도 — M 0.8 순수 터보제트와 M 3.0 동축 터보램제트</h3>
+        <p>그림 8-3 왼쪽은 M 0.8 · 11 km의 <strong>순수 터보제트(드라이, AB OFF)</strong>, 가운데는 M 3.0 · 18 km의 <strong>동축 터보램제트(α 0.55)</strong>다. 세로는 온도, 가로는 엔트로피다. 두 그림에서 가장 다른 곳은 <strong>5→6 구간</strong>이다 — 순수 터보제트는 온도·압력이 그대로라 점이 겹치지만, 동축 터보램제트는 1,375.5 K의 코어 배기에 606.6 K의 차가운 바이패스가 섞여 <strong>혼합 온도가 979.6 K로 뚝 떨어지고 엔트로피도 왼쪽으로</strong> 움직인다(바이패스 공기가 원래 낮은 엔트로피를 갖고 있기 때문이다). 그 다음 6→7에서 재열로 다시 2,383.3 K까지 치솟는다. 표 8-4가 두 점의 스테이션 값을 그대로 옮긴 것이다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch08-fig3-station-ts.png" width="2500" height="1250" loading="lazy" decoding="async" alt="세 패널. (a) M 0.8 순수 터보제트 드라이의 T-s 선도: 스테이션 0에서 2로 램 압축, 3으로 압축, 4로 1,800 K 연소, 5 터빈에서 1,525 K로 떨어지고, 5-6-7이 겹친 뒤 8 목과 9 출구로 수직에 가깝게 팽창한다. (b) M 3.0 동축 터보램제트 α 0.55: 5에서 6으로 온도가 979.6 K로 떨어지며 엔트로피가 왼쪽으로 꺾이고, 6에서 7로 2,383 K까지 재열한 뒤 노즐로 팽창한다. (c) 분배비 스케줄: 동축 α(M)는 M 1.8부터 올라 2.5에서 0.45, 3.0에서 0.55, 3.5에서 0.60이고, J58형 블리드 b(M)는 M 2.2부터 올라 3.0에서 0.20에 이른다.">
+          <figcaption>그림 8-3. <strong>스테이션 0~9의 T–s 선도와 분배비 스케줄</strong> — (a) M 0.8 순수 터보제트(드라이), (b) M 3.0 동축 터보램제트(α 0.55), (c) α(M)·b(M) 스케줄. 정온도 상태로 0→2 램 압축, 2→3 압축기, 3→4 연소, 4→5 터빈, 5→6 혼합(왼쪽으로 꺾임), 6→7 재열, 7→8→9 노즐. 차트: <code>charts_p16_ch08.py</code>.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-4. T–s 선도의 스테이션 값 — (a) M 0.8 · 11 km 순수 터보제트(드라이) / (b) M 3.0 · 18 km 동축 터보램제트(α 0.55)</caption>
+            <thead><tr><th>스테이션</th><th>(a) <i>T</i> [K]</th><th>(a) <i>p</i> [kPa]</th><th>(a) <i>s</i>−<i>s</i><sub>0</sub> [kJ/(kg·K)]</th><th>(b) <i>T</i> [K]</th><th>(b) <i>p</i> [kPa]</th><th>(b) <i>s</i>−<i>s</i><sub>0</sub> [kJ/(kg·K)]</th></tr></thead>
+            <tbody>
+              <tr><td>0 자유류</td><td>216.6</td><td>22.6</td><td>0.000</td><td>216.7</td><td>7.5</td><td>0.000</td></tr>
+              <tr><td>2 압축기 입구</td><td>244.4</td><td>33.8</td><td>0.006</td><td>606.6</td><td>223.0</td><td>0.061</td></tr>
+              <tr><td>3 압축기 출구</td><td>568.7</td><td>507.1</td><td>0.077</td><td>1,100.0</td><td>1,475.1</td><td>0.116</td></tr>
+              <tr><td>4 터빈 입구</td><td>1,800.0</td><td>486.8</td><td>1.422</td><td>1,800.0</td><td>1,416.1</td><td>0.698</td></tr>
+              <tr><td>5 터빈 출구</td><td>1,524.9</td><td>230.0</td><td>1.445</td><td>1,375.5</td><td>416.1</td><td>0.738</td></tr>
+              <tr><td>6 혼합기 출구</td><td>1,524.9</td><td>223.1</td><td>1.454</td><td>979.6</td><td>295.8</td><td>0.444</td></tr>
+              <tr><td>7 재열 출구</td><td>1,524.9</td><td>223.1</td><td>1.454</td><td>2,383.3</td><td>281.0</td><td>1.487</td></tr>
+              <tr><td>8 노즐 목(<i>M</i>=1)</td><td>1,308.9</td><td>118.1</td><td>1.460</td><td>2,045.8</td><td>148.8</td><td>1.493</td></tr>
+              <tr><td>9 노즐 출구</td><td>868.7</td><td>22.6</td><td>1.460</td><td>974.9</td><td>7.5</td><td>1.493</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>표에서 (a)의 OPR은 15.00(<i>T</i><sub>03</sub> 568.7 K), (b)의 OPR은 <strong>6.62</strong>(<i>T</i><sub>03</sub>이 한계 1,100 K에 걸려 <i>OPR</i><sub>max</sub>로 깎였다)이다. (b)의 5→6에서 온도가 1,375.5 → 979.6 K로 떨어지고 <i>s</i>가 0.738 → 0.444로 줄어든 것은, 차가운 바이패스 공기가 이미 낮은 엔트로피를 갖고 들어와서다. (a)의 6·7·8·9 구간 압력은 223.1 → 118.1 → 22.6 kPa로, 노즐의 전압력 손실 π<sub>n</sub> 0.98과 초크(<i>p</i><sub>8</sub> = 0.5283 π<sub>n</sub> <i>p</i><sub>07</sub>)가 들어 있다.</p>
+
+        <h3>4.2 M 0~4 성능 스윕 — I<sub>sp</sub> · <i>F</i>/<i>ṁ</i><sub>0</sub> · <i>T</i><sub>03</sub> · <i>OPR</i><sub>max</sub></h3>
+        <p>그림 8-4와 표 8-5가 스윕의 결론이다. 읽는 순서는 세 가지다. 첫째, <strong>순수 터보제트</strong>는 M 0.9까지 2,500~3,600 s의 I<sub>sp</sub>를 내지만 <i>T</i><sub>03</sub>이 한계 1,100 K에 닿는 M 2.5 이후 OPR이 무너지며 <i>F</i>/<i>ṁ</i><sub>0</sub>가 M 3.0 968 → M 4.0 750 N/(kg/s)로 내려간다. 둘째, <strong>동축 터보램제트</strong>는 α를 열기 시작하는 M 2.0부터 조금씩 앞서고, M 3.2에 <strong>970 N/(kg/s) · I<sub>sp</sub> 2,285 s</strong>로 순수 터보제트(926 · 2,315 s)보다 추력 +4.7 %를 얻는다 — I<sub>sp</sub>는 1.3 % 낮아지는 대가다. 셋째, <strong>램제트</strong>는 M 3.2에서 <strong>975.5 N/(kg/s)</strong>로 추력은 가장 크지만 I<sub>sp</sub>는 1,485 s로 터보램제트의 65 %밖에 안 된다. 넷째, <strong>J58형</strong>은 TIT 1,363 K · AB 2,000 K로 설계된 실제 엔진이라 <i>F</i>/<i>ṁ</i><sub>0</sub>가 낮고(784 N/(kg/s) @M 3.2), 대신 I<sub>sp</sub>가 마하수와 무관하게 2,300 s 안팎으로 평탄하다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch08-fig4-perf-sweep.png" width="2400" height="1500" loading="lazy" decoding="async" alt="네 패널 성능 스윕. (a) 비추력 대 마하수: 순수 터보제트는 M 0.9에서 2,500초대로 떨어지고 2,300초대로 완만히 감소, 동축 터보램제트는 2,500초에서 2,260초, J58형은 2,300초에서 2,450초 사이, 램제트는 M 2에서 682초에서 시작해 M 4에서 1,525초. (b) 단위 유량당 추력: 순수 터보제트 M 0.9에서 1,299까지 뛰었다가 M 4에서 750, 동축은 M 4에서 830, J58형은 780~1,080, 램제트는 M 3.2~3.5에서 976~990. (c) 압축기 출구 온도: 터보제트와 동축 코어는 M 2.5에서 1,100 K에 닿아 평평해지고 J58형은 M 2.5 부근에서 1,000 K에 닿는다. (d) 쓴 압력비와 OPR_max(1,100 K와 1,000 K) 곡선이 로그 눈금으로 M 2.5 이후 함께 내려간다.">
+          <figcaption>그림 8-4. <strong>M 0~4 성능 스윕 — I<sub>sp</sub> · <i>F</i>/<i>ṁ</i><sub>0</sub> · <i>T</i><sub>03</sub> · <i>OPR</i><sub>max</sub></strong>. (a) I<sub>sp</sub>: 램제트는 최대 가열(<i>T</i><sub>cap</sub> 2,800 K) 기준이라 낮게, 터보 계열은 완전 팽창 기준이라 높게 나온다. (b) <i>F</i>/<i>ṁ</i><sub>0</sub>: M 3.2에서 동축 970 · 램 976 · 순수 TJ 926 · J58형 784 N/(kg/s). (c) <i>T</i><sub>03</sub>이 한계에 닿은 뒤 OPR이 깎이며 F가 내려간다. (d) 쓴 압력비와 <i>OPR</i><sub>max</sub>. 블리드 J58형은 실선 ≤ M 3.2, 점선 &gt; M 3.2(설계 영역 밖). 차트: <code>charts_p16_ch08.py</code>.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-5. 네 엔진 대표점 — <i>F</i>/<i>ṁ</i><sub>0</sub> [N/(kg/s)] · I<sub>sp</sub> [s] (TSFC는 그림 8-4와 부록 CSV)</caption>
+            <thead><tr><th><i>M</i></th><th>고도 [km]</th><th>순수 TJ <i>F</i>/<i>ṁ</i><sub>0</sub></th><th>순수 TJ I<sub>sp</sub></th><th>동축 <i>F</i>/<i>ṁ</i><sub>0</sub></th><th>동축 I<sub>sp</sub></th><th>J58형 <i>F</i>/<i>ṁ</i><sub>0</sub></th><th>J58형 I<sub>sp</sub></th><th>램제트 <i>F</i>/<i>ṁ</i><sub>0</sub></th><th>램제트 I<sub>sp</sub></th></tr></thead>
+            <tbody>
+              <tr><td>0.0</td><td>0.0</td><td>1,115.8</td><td>3,632</td><td>1,115.8</td><td>3,632</td><td>1,110.9</td><td>2,456</td><td>–</td><td>–</td></tr>
+              <tr><td>0.3</td><td>4.1</td><td>1,066.1</td><td>3,319</td><td>1,066.1</td><td>3,319</td><td>1,071.4</td><td>2,333</td><td>–</td><td>–</td></tr>
+              <tr><td>0.8</td><td>11.0</td><td>1,038.2</td><td>3,100</td><td>1,038.2</td><td>3,100</td><td>1,084.9</td><td>2,329</td><td>–</td><td>–</td></tr>
+              <tr><td>0.9</td><td>11.0</td><td>1,299.1</td><td>2,526</td><td>1,299.1</td><td>2,526</td><td>1,079.4</td><td>2,328</td><td>–</td><td>–</td></tr>
+              <tr><td>1.2</td><td>11.0</td><td>1,275.3</td><td>2,523</td><td>1,275.3</td><td>2,523</td><td>1,068.5</td><td>2,348</td><td>–</td><td>–</td></tr>
+              <tr><td>2.0</td><td>11.0</td><td>1,170.1</td><td>2,491</td><td>1,169.6</td><td>2,462</td><td>987.8</td><td>2,346</td><td>448.0</td><td>682</td></tr>
+              <tr><td>2.5</td><td>14.5</td><td>1,070.5</td><td>2,433</td><td>1,076.3</td><td>2,339</td><td>894.2</td><td>2,302</td><td>727.0</td><td>1,107</td></tr>
+              <tr><td>3.0</td><td>18.0</td><td>967.9</td><td>2,347</td><td>1,000.3</td><td>2,293</td><td>816.2</td><td>2,300</td><td>914.0</td><td>1,485</td></tr>
+              <tr><td>3.2</td><td>19.4</td><td>926.0</td><td>2,315</td><td>970.0</td><td>2,285</td><td>784.0</td><td>2,290</td><td>975.5</td><td>1,485</td></tr>
+              <tr><td>3.5</td><td>21.5</td><td>861.8</td><td>2,269</td><td>922.7</td><td>2,277</td><td>–</td><td>–</td><td>989.8</td><td>1,506</td></tr>
+              <tr><td>4.0</td><td>25.0</td><td>750.5</td><td>2,194</td><td>830.3</td><td>2,260</td><td>–</td><td>–</td><td>967.5</td><td>1,525</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <div class="callout">
+          <b>모델이 가정한 것 — 어디까지 믿을까</b>
+          ① 완전 팽창 이상 노즐이고 마찰·열손실·해리는 없다. ② 혼합기 전압력은 <b>질량 가중 평균 × <i>η</i><sub>mix</sub> 0.97</b>이라는 간략 근사다 — 상수면·이젝터 혼합 모델은 문헌마다 다르다. ③ 램제트는 최대 가열(<i>T</i><sub>cap</sub> 2,800 K·φ→1) 기준이어서 I<sub>sp</sub>가 낮게 나오고, 동축 터보램제트의 T<sub>07</sub> 상한(2,200→2,400 K)은 램제트보다 보수적이다. ④ 그래서 이 모델의 J58형 I<sub>sp</sub>는 실기 순항(I<sub>sp</sub> 약 1,900 s, TSFC 1.9 lb/(lbf·h))보다 높다. 절대값보다 <b>엔진끼리의 차이와 경향</b>을 읽는 데 쓰자.
+        </div>
+
+        <h2 id="sec5">5. 모드 천이 · 블리드/가변 기하학 제어와 실패 모드</h2>
+        <p>터보램제트의 1D 사이클은 식 8-1 ~ 8-6으로 간단하지만, <strong>실제로 그 사이클을 사이사이 이어 붙이는 일</strong>이 훨씬 어렵다. 그림 8-1(c)의 M 2.5~3.5 ‘천이 공백’이 바로 그 어려움이 드러나는 자리다. 이 절에서는 터보→램(또는 터보→터보램) 전환에서 무엇이 고장 나는지, 어떤 밸브와 도어로 막는지 정리한다.</p>
+
+        <h3>5.1 천이 추력 골짜기(thrust bucket)</h3>
+        <p>천이(thrust bucket)는 <strong>“터보가 끝나는 마하수”와 “램이 시작되는 마하수” 사이에서 추력이 뚝 꺼지는 구간</strong>이다. 터보 모드는 <i>T</i><sub>03</sub> 한계로, 램 모드는 충분한 램 압축(보통 M 2.5 이상)과 자발화 온도로 각각 위아래가 잘린다. 두 구간이 겹치면(예: 터보 M 0~3.2, 램 M 2.0~5.4) 그 겹침 안에서 <strong>미리 다음 모드를 켜 두고</strong> 앞 모드를 끄는 교대(handover)로 골짜기를 메운다. 겹침이 없으면 골짜기는 깊어지고, 겹침이 있어도 두 모드가 동시에 켜져 있을 때 유량·압력이 서로 싸우지 않도록 <strong>전환선을 순방향과 역방향으로 다르게(히스테리시스)</strong> 잡는다.</p>
+        <p>추력 골짜기의 다른 얼굴은 <strong>연료</strong>다. 램 모드는 연료를 많이 먹으므로(I<sub>sp</sub> 1,485 s ↔ 터보램제트 2,285 s) 천이 구간을 램으로 버티면 같은 임무에 연료가 훨씬 많이 든다. 그래서 ‘얼마나 빨리 램으로 넘어가느냐’가 아니라 ‘<strong>터보 쪽을 얼마나 오래 붙잡아 둘 수 있느냐</strong>’가 승부처가 된다 — 7절의 파생 설계가 정확히 이 문제를 다룬다.</p>
+
+        <h3>5.2 언스타트(unstart)와 스파이크·도어 제어</h3>
+        <p><strong>언스타트</strong>는 흡입구 안에 붙잡아 둔 <strong>수직 충격파(노멀 쇼크)</strong>가 연소실 압력에 밀려 흡입구 밖으로 밀려나는 현상이다. SR-71은 언스타트가 나면 기체가 즉시 옆으로 돌아(yaw) 조종사가 손으로 충격파를 되돌려야 했다(Langston 2013). 막는 손잡이는 세 가지다 — ① <strong>가변 스파이크(센터바디)</strong>를 앞뒤로 움직여 경사 충격파를 립에 붙인다(shock-on-lip), ② <strong>전방 바이패스 도어</strong>로 남는 공기를 밖으로 흘려 보내 흡입구 압력을 낮춘다(spill), ③ <strong>연소실 연료를 잠깐 줄여</strong> 배압을 떨어뜨린다. 램제트·DMRJ에서는 <strong>격리부(isolator)</strong>의 충격파열(shock train)이 같은 일을 견디는 완충 장치다.</p>
+        <p>직렬·오버-언더 배치에는 여기에 <strong>분배 도어(splitter damper)</strong>가 더해진다. 저마하에서는 램 덕트를 닫아 공기를 모두 코어로 보내고, 고마하에서는 램(또는 DMRJ) 덕트를 열어 분배비를 정한다. 도어를 빠르게 움직이면 충격파가 흔들려 언스타트·서지(surge)가 나므로, 도어 위치와 엔진 회전수·압력비를 <strong>동시에 스케줄</strong>하는 제어기가 필요하다.</p>
+
+        <h3>5.3 블리드 밸브와 가변 스테이터(VSV) 시퀀스 — J58의 예</h3>
+        <p>J58은 M 2.2에서 <strong>후방 바이패스 도어(블리드 밸브)</strong>를 열기 시작해 M 3.0에 20 %(M 3.2에서는 20~25 %)까지 뽑는다. 이 시퀀스에서 서지 여유를 지키는 또 다른 손잡이가 <strong>가변 입구 안내 깃(IGV)</strong>과 <strong>가변 고정자 깃(VSV)</strong>이다. 압축기 뒷단의 공기가 20 % 빠져나가면 앞단이 ‘먹을 수 있는 것보다 많이’ 삼키려 하므로, IGV·VSV로 유량을 줄이고 압력비를 낮춰 <strong>서지선에서 멀어진다</strong>. 표 8-6은 이 시퀀스를 정리한 것이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-6. J58형 블리드 밸브·가변 스테이터 시퀀스 (M 2.2 → 3.2)와 이 장의 1D 스케줄</caption>
+            <thead><tr><th><i>M</i> (J58)</th><th>블리드 b (J58 문헌)</th><th>이 장의 선형 스케줄 b(M)</th><th>함께 움직이는 것</th><th>목적</th></tr></thead>
+            <tbody>
+              <tr><td>≤ 2.2</td><td>0 % (닫힘)</td><td>0</td><td>스파이크 앞쪽, 전방 바이패스 도어 닫힘</td><td>보통의 AB 터보제트</td></tr>
+              <tr><td>2.5</td><td>7.5 %</td><td>0.075</td><td>후방 바이패스 도어 개방, IGV 조금 닫힘</td><td>흡입구 유량과 엔진 유량 맞춤</td></tr>
+              <tr><td>2.8</td><td>15 %</td><td>0.150</td><td>VSV로 후단 유량 제한, 스파이크 뒤로</td><td>서지 여유 확보, 압축기 일 감소</td></tr>
+              <tr><td>3.0</td><td>20 %</td><td>0.200</td><td>블리드 공기로 AB 라이너 냉각</td><td>실효 OPR 2.4~3 · AB 열부하 저감</td></tr>
+              <tr><td>3.2</td><td>20~25 %</td><td>0.200 (설계 상한)</td><td>최대 순항 · 흡입구가 추력 54 %</td><td>터보램제트 순항 (M 3.32 · 25.9 km 기록)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>표에서 이 장의 1D 모델은 2.2→3.0을 <strong>선형</strong>으로 잡았는데, J58 문헌값(2.5 7.5 % · 2.8 15 % · 3.0 20 %)과 정확히 맞아떨어진다 — 우연이 아니라 원형이 그렇게 설계됐기 때문이다. 다만 7절의 <strong>챌린지 2 파생안</strong>은 코어가 작고 M 2.5에서 이미 <i>T</i><sub>t2</sub>가 487.5 K로 높아, 블리드를 조금 더 일찍(M 2.0→2.8) 연다.</p>
+
+        <h3>5.4 스크리치 · 열적 폐색 · 애프터버너 상호작용</h3>
+        <p><strong>스크리치(scratch)</strong>는 연소실·애프터버너 안에서 생기는 고주파 연소 불안정(스크리치·하울링)이다. 램 버너와 애프터버너가 같은 덕트를 쓰는 직렬 배치에서는 화염 안정기(V-gutter) 앞뒤의 압력 섭동이 서로를 키우기 쉽다. <strong>열적 폐색(thermal choke)</strong>은 레일리 열부가의 성질 때문에 연소로 온도를 올릴수록 마하수가 1로 밀려 <strong>덕트가 막혀 버리는</strong> 한계다 — 5장의 레일리 <i>T</i><sub>0</sub>/<i>T</i><sub>0</sub>* 식에서 <i>T</i><sub>03</sub>가 초크 온도에 닿으면 더 이상의 연료는 흡입구를 밀어내 언스타트를 부른다.</p>
+        <p>애프터버너와 램 버너의 상호작용도 신경 쓸 몫이다. 동축배치에서 <i>T</i><sub>07</sub> 상한을 α에 따라 2,200 → 2,400 K로 올려 잡은 것(식 8-3·8-4)은 <strong>차가운 바이패스 공기가 라이너를 식혀 주기 때문</strong>이다. 반대로 바이패스가 닫혀 α≈0이면 상한은 순수 애프터버너의 2,200 K로 돌아간다. 터보와 램이 동시에 켜져 있는 ‘혼합 모드’에서는 두 버너의 연료 스케줄을 한 제어기가 함께 잡아야 화염이 서로 밀어내지 않는다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-7. 천이·제어의 실패 모드 — 어디서 · 무엇이 먼저 보이는가 · 어떻게 막는가</caption>
+            <thead><tr><th>현상</th><th>어디서</th><th>원인</th><th>먼저 보이는 신호</th><th>대응</th></tr></thead>
+            <tbody>
+              <tr><td>언스타트 (unstart)</td><td>흡입구·격리부</td><td>연소실 배압·도어 급이동으로 수직 충격파가 립 밖으로 밀림</td><td>흡입구 압력 급상승 · 추력 급락 · 기체 옆미끄럼</td><td>연료 감소 → 전방 바이패스 도어 열기 → 스파이크 되돌리기</td></tr>
+              <tr><td>서지 (surge)</td><td>압축기</td><td>블리드 개방·불균일 유량으로 압축기 후단 초크, 앞단 실속</td><td>압축기 압력 진동 · 회전수 흔들림</td><td>IGV·VSV 닫기, 블리드 램프(2.2→3.0)로 천천히 열기</td></tr>
+              <tr><td>추력 골짜기</td><td>천이 구간 M 2.5~3.5</td><td>터보 한계(<i>T</i><sub>03</sub>)와 램 하한(압축·자발화)의 겹침 부족</td><td>가속도 감소 · 연료 급증</td><td>모드 겹침 구간에서 교대, 히스테리시스 전환선, 가변 π<sub>c</sub>·블리드로 터보 연장</td></tr>
+              <tr><td>스크리치·하울링</td><td>애프터버너·램 버너</td><td>V-gutter 압력 섭동 · 두 버너의 상호 작용</td><td>고주파 압력 진동 · 소음</td><td>연료 분사 위치·패턴 조정, 혼합기 형상</td></tr>
+              <tr><td>열적 폐색 (thermal choke)</td><td>램 버너·공용 AB</td><td>레일리 열부가로 마하수가 1에 밀려 덕트 막힘</td><td>총압력 회복률 급락 · 연료를 더 넣어도 추력 안 늚</td><td><i>T</i><sub>07</sub> 상한(<i>T</i><sub>cap</sub>), 격리부 확장, 중복도 조절</td></tr>
+              <tr><td>블리드 과다</td><td>압축기 4단·튜브</td><td>b가 서지 한계를 넘어 코어 구동력 상실</td><td>터빈 일 부족 · <i>T</i><sub>05</sub> 과열</td><td>b 상한(0.20) · 밸브 스케줄 · VSV와 연동</td></tr>
+              <tr><td>애프터버너 불발·꺼짐</td><td>공용 AB</td><td>점화 시 <i>T</i><sub>06</sub>가 자발화 온도 아래, 또는 블리드로 희석 과다</td><td>추력 · 온도 미상승</td><td>점화기(TEB)·파일럿 화염 유지, 블리드 램프 순서 조정</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <div class="callout">
+          <b>우리 챌린지 2의 천이 공백 — <a href="p21-ch16.html">p21-ch16. [챌린지 2-4] 엔진별 작동 범위 — 마하수 vs 비추력</a></b>
+          p21-ch16이 진단한 문제 ①(P1)이 바로 이 절의 ‘추력 골짜기’다. 챌린지 2 기준선은 AB 터보제트를 <b>M 2.50에서 끄고</b> DMRJ를 켜게 되어 있는데, 그 점의 자유류 정온도 <i>T</i><sub>0</sub>는 <b>487.5 K(214 °C)</b>로 JP-7 자발화 온도 <b>555 K(282 °C)</b>보다 68 K 낮다 — <b>시동이 안 된다</b>. 자발화 교차 마하수는 <b>M 2.794</b>이고, 문헌의 DMRJ 실효 시동은 M 3.5+다. 그래서 <b>M 2.5~3.5가 공백</b>이 된다. 7절에서 이 공백을 터보램제트 쪽에서 메운다.
+        </div>
+
+        <h2 id="sec6">6. 실제 역사 사례와 실사 사진 — Griffon II, J58, 그다음</h2>
+        <p>터보램제트는 개념만의 이야기가 아니다. <strong>실제로 비행한 것</strong>(Griffon II, J58), <strong>지상 고공시험까지 간 것</strong>(HYPR90, ATREX), <strong>개념으로 남은 것</strong>(SABRE, Scimitar)을 구분해 두면 어디까지가 실증이고 어디부터가 바람인지 보인다.</p>
+
+        <h3>6.1 Nord 1500 Griffon II — 비행한 유일한 동축 터보램제트 (프랑스, 1957~1961)</h3>
+        <p>프랑스 Nord-Aviation의 Griffon II는 <strong>기수 아래쪽 흡입구 하나로 1.5 m 지름의 램제트를 감싼</strong> 동축·랩어라운드 터보램제트다. 안쪽 코어는 SNECMA Atar 101E-3 터보제트(34.3 kN), 바깥 램제트는 Nord Stato-Réacteur(67.8 kN)다. 1957년 1월 23일 첫 비행, 같은 해 4월 6일 첫 램제트 점화 비행을 했다. 흡입구를 52 → 68 dm²로 키우고 나서야 램제트가 제 숨을 쉬었다.</p>
+        <p>1959년 2월 25일 André Turcat가 100 km 폐회로 기록 <strong>1,643 km/h</strong>, 10월 5일 <strong>2,320 km/h</strong>, 10월 13일 <strong>M 2.19 · 약 15,240 m</strong>를 찍었다. M 2에서 램제트가 전체 추력의 <strong>약 80 %</strong>(15,000 m에서 4,200 kgf)를 냈다. 그러나 램제트는 <strong>켜고 끄기(on/off, tout ou rien)만 가능</strong>해 스로틀을 세밀하게 못 밀었고, 이 제어 문제와 열로 인해 양산되지 못했다. 156회 비행 뒤 1961년 6월 5일 마지막 비행을 했고, 지금은 르 부르제 항공우주박물관에 있다.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch08-photo1-griffon2.jpg" width="2000" height="1331" loading="lazy" decoding="async" alt="르 부르제 항공우주박물관에 전시된 Nord 1500 Griffon II의 기수 부분과 아래쪽 흡입구. 삼각날개와 카나드가 있는 금속색 기체의 기수를 정면 왼쪽에서 찍었다.">
+          <figcaption>그림 8-5. <strong>Nord 1500 Griffon II</strong>(르 부르제 항공우주박물관) — 기수 아래 흡입구 하나가 코어 터보제트와 그 바깥의 환형 램 덕트로 공기를 나눠 보낸다. 1957~61년 156회 비행, 최고 M 2.19.</figcaption>
+          <span class="credit">사진: Jean-Christophe BENOIST, <a href="https://commons.wikimedia.org/wiki/File:Nord_1500_Griffon_II.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0 (축소)</span>
+        </figure>
+
+        <h3>6.2 Pratt &amp; Whitney J58 — 블리드 바이패스로 M 3.2를 버틴 엔진 (미국, 1960년대~)</h3>
+        <p>J58(JT11D-20)은 9단 축류 압축기(가변 IGV), 8캔 연소기, 2단 터빈을 가진 애프터버닝 터보제트로 출발했다. 그러나 그냥 터보제트로는 SR-71의 흡입구와 유량이 맞지 않았다 — “초음속 순항에서 흡입구가 받아들이는 공기량을 엔진이 삼킬 수 없었다”(Brown, J58/SR-71 propulsion integration). P&amp;W의 Robert Abernethy가 제안한 해법이 <strong>4단 뒤에서 6개 튜브로 공기를 빼 애프터버너로 보내는</strong> 블리드 바이패스였고(미국 특허 3,344,606), 이는 <strong>22 % 공기유량 · 19 % 순추력 · 20 % 연료소비 이득</strong>을 냈다(Langston 2013).</p>
+        <p>수치를 모으면 이렇다 — 이륙 압력비 8.8, M 3.2의 실효 압력비 2.4~3, 연속 터빈 입구 온도 1,363 K(1,090 °C), 애프터버너 1,760 °C(2,033 K), 정지 공기유량 136 kg/s(300 lb/s), 추력 151 kN(34,000 lbf wet · K형), 무게 약 3,200 kg, 정지에서의 추력 대 무게비 5.2. M 3.2 순항에서는 <strong>흡입구 54 % · 엔진 17.6 % · 이젝터 노즐 28.4 %</strong>로 추력을 나눠 갖는다 — 엔진 몫보다 흡입구와 노즐이 더 큰 엔진이다. 최고 기록은 M 3.32 · 25.9 km.</p>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch08-photo2-j58.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="미시간주 칼라마주 에어 주 동물원에 전시된 프랫 앤 휘트니 J58 엔진. 은색 압축기 케이싱과 검은 애프터버너 부분, 그 위를 지나는 블리드 튜브들이 보인다.">
+          <figcaption>그림 8-6. <strong>Pratt &amp; Whitney J58</strong>(에어 주, 칼라마주) — 압축기 케이싱 바깥으로 <strong>6개의 블리드 튜브</strong>가 지나 애프터버너로 들어간다. 이 튜브가 J58을 ‘터보램제트에 가까운’ 엔진으로 만든다.</figcaption>
+          <span class="credit">사진: Michael Barera, <a href="https://commons.wikimedia.org/wiki/File:Air_Zoo_December_2019_004_(Pratt_%26_Whitney_J58).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0 (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch08-photo3-j58-nozzle.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="SR-71의 J58 엔진 노즐과 애프터버너 내부를 뒤에서 올려다본 사진. 이젝터 노즐의 원형 구조와 내부 링, 주름진 금속 표면이 보인다.">
+          <figcaption>그림 8-7. <strong>SR-71 J58의 애프터버너·이젝터 노즐 내부</strong>(뒤에서) — M 3.2에서 추력의 28.4 %를 내는 노즐이다. 이젝터 노즐은 주위 공기를 빨아들여 팽창을 돕는다.</figcaption>
+          <span class="credit">사진: greyloch, <a href="https://commons.wikimedia.org/wiki/File:Blackbird_SR-71_engine_nozzle.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.0 (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch08-photo4-sr71-takeoff.jpg" width="2000" height="1595" loading="lazy" decoding="async" alt="이륙 활주 중인 NASA SR-71B(831)의 뒤에서 올려다본 사진. 두 엔진의 애프터버너 불꽃이 충격파 다이아몬드(마름모 모양의 밝고 어두운 줄무늬)를 보이며 길게 뻗어 있다.">
+          <figcaption>그림 8-8. <strong>이륙하는 SR-71B(831)</strong> — 애프터버너 불꽃 속의 충격파 다이아몬드(shock diamonds)가 노즐 출구 압력과 주위 압력의 차이를 보여 준다. NASA가 오비탈 사이언스·드라이덴과 함께 촬영 임무를 수행하던 시절(EC92-1284)의 사진.</figcaption>
+          <span class="credit">사진: NASA, <a href="https://commons.wikimedia.org/wiki/File:SR-71_Takeoff_with_Afterburner_Showing_Shock_Diamonds_in_Exhaust.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (축소)</span>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p16-ch08-photo5-j58-ground-test.jpg" width="939" height="500" loading="lazy" decoding="async" alt="지상 시험대에서 가동 중인 J58 엔진. 수평으로 길게 뻗은 주황색 화염이 충격파 다이아몬드를 만들며 뿜어져 나온다.">
+          <figcaption>그림 8-9. <strong>지상 정지시험 중인 J58</strong>(CIA 문서 사진) — 정지에서도 애프터버너 풀 연소를 버티는 모습. SR-71의 이륙 추력은 이 상태에서 나온다(CIA, A-12 자료).</figcaption>
+          <span class="credit">사진: CIA, <a href="https://commons.wikimedia.org/wiki/File:Pratt_%26_Whitney_J58_ground_test.jpg" rel="noopener">Wikimedia Commons</a>, Public domain (원본 939×500)</span>
+        </figure>
+
+        <h3>6.3 그다음 — 지상시험(HYPR90 · ATREX)과 개념(SABRE · Scimitar)</h3>
+        <p><strong>HYPR90-T / HYPR90-C</strong>(일본, 1989~ HYPR 프로젝트 · NEDO)는 마하 5급 극초음속 수송기의 복합엔진을 목표로 했다. 터보 엔진이 M 0~3, 램제트가 M 2.5~5를 맡는다. HYPR90-T는 변순환 터보팬(이륙 터빈 입구 1,710 K → M 3에서 1,873 K, 압축기 출구 936 K)이고, HYPR90-C는 별도 환형 램 덕트를 가진 동축형이다. 1995년 터보 엔진 시험, 1998년 12월~1999년 3월 GE 고도 시험설비에서 <strong>모드 전환을 포함한 실물크기 CCE 시연</strong>까지 갔다 — <strong>비행은 하지 않았다</strong>.</p>
+        <p><strong>ATREX</strong>(ISAS/JAXA · IHI, 1986~)는 액체수소로 공기를 미리 식히는 <strong>예냉각 팬 부스트 램제트</strong>다. 해면 정지에서 M 6 · 35 km까지가 목표였고, 1/4 축소형 ATREX-500으로 1990년대 노시로에서 <strong>63회 · 누적 3,300 s</strong> 지상시험을 했다. 프리쿨러로 팬 입구를 180 K까지 식혀 추력 1.8배 · I<sub>sp</sub> 1.2배를 얻는 것이 목표였지만 <strong>열교환기 결빙</strong>과 질량이 남았다. 영국 REL의 <strong>SABRE</strong>(6장)와 EU LAPCAT A2의 <strong>Scimitar</strong>(20편 4장)는 같은 예냉각 계열의 <strong>개념</strong>이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-8. 터보램제트 역사 사례 — 실재 비행 · 지상시험 · 개념을 구분해서</caption>
+            <thead><tr><th>프로그램</th><th>나라 · 시기</th><th>방식</th><th>작동점 · 수치</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr><td>Nord 1500 Griffon II</td><td>프랑스 · 1957~1961</td><td>동축·랩어라운드 (Atar 101E-3 34.3 kN + Nord 램제트 67.8 kN)</td><td>M 0~2.19 · 15,240 m · M 2에서 램제트가 추력 약 80 %</td><td><strong>실재 비행</strong> (156회, 양산 안 됨 — 램제트 on/off)</td></tr>
+              <tr><td>P&amp;W J58 (JT11D-20)</td><td>미국 · 1960년대~</td><td>블리드 바이패스 터보제트 (4단 뒤 6관 → 애프터버너)</td><td>이륙 OPR 8.8 · M 3.2 실효 2.4~3 · TIT 1,363 K · 151 kN · 136 kg/s</td><td><strong>실전</strong> (SR-71 · A-12 · YF-12, M 3.2)</td></tr>
+              <tr><td>HYPR90-T / HYPR90-C</td><td>일본 · 1989~1999</td><td>변순환 터보팬(T) / 환형 램 덕트 동축(C)</td><td>터보 M 0~3 · 램 M 2.5~5 · TIT 1,710~1,873 K</td><td><strong>지상 고공시험</strong> (GE 고도 설비 모드 전환 시연, 비행 없음)</td></tr>
+              <tr><td>ATREX (ATREX-500)</td><td>일본 · 1986~</td><td>예냉각 팬 부스트 램제트 + 팽창 사이클, 액체수소</td><td>해면 정지 ~ M 6 · 35 km · 1/4 축소형(팬 입구 300 mm)</td><td><strong>지상시험</strong> (노시로 63회 · 3,300 s, 비행 없음)</td></tr>
+              <tr><td>SABRE (Skylon)</td><td>영국 · 2000년대~</td><td>예냉각 터보로켓 결합형 (헬륨 루프)</td><td>M 5.5 · 26 km까지 공기흡입 → 로켓</td><td><strong>개념·부품시험</strong> (6장)</td></tr>
+              <tr><td>Scimitar (LAPCAT A2)</td><td>EU · 2005~</td><td>예냉각 터보램제트 (액체수소)</td><td>M 5 순항 · 300석급</td><td><strong>개념 연구</strong> (20편 4장)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec7">7. ★ 실현형 챌린지(챌린지 2)에 쓰이는 터보램제트 — 상세 설계와 성능</h2>
+        <p>이 절은 사용자 스티어링(“챌린지 2에 쓰이는 터보램제트에 관해 잘 찾아서 적어주면 어떨까? 자세한 설계? 성능과 함께”)에 따라 더한 절이다. 무대는 <a href="p21-ch10.html">p21-ch10</a>(480 kg 기준선) · <a href="p21-ch11.html">p21-ch11</a>(3-DOF 닫힌 해) · <a href="p21-ch12.html">p21-ch12</a>(완결 A/B′ · TPS · TVC · 질량) · <a href="p21-ch13.html">p21-ch13</a>(기체 형상 v0.2 OML) · <a href="p21-ch16.html">p21-ch16</a>(엔진 작동 범위 진단)이다. 모든 수치는 두 종류로 나눠 적는다 — <strong>[확인됨]</strong>은 p21 문서·기준선 JSON·OML에 이미 있는 값, <strong>[파생 설계 추정]</strong>은 이 장이 이번에 계산·제안한 값이다. 스크립트 <code>turboramjet_1d.py</code>의 <code>ch2_engine()</code>이 p21 식 10-2를 그대로 재현하므로 숫자는 CSV <code>turboramjet_ch2_sweep.csv</code>로 검산할 수 있다.</p>
+
+        <h3>7.1 지금의 기준선이 정해 둔 것 [확인됨]</h3>
+        <p>챌린지 2의 차는 <strong>총 503.8 kg(닫힌 해 A)</strong> · 길이 4.463 m · 참조면적 1.0375 m² · 습윤면적 6.744 m²짜리 단일기체 TRBCC(Turbojet–Ramjet Based Combined Cycle · 터보제트–램제트 기반 복합 사이클)다. 흡입구는 <strong>배면 2D 가변 램프 θ 8° · 립 330×210 mm(A<sub>lip</sub> 0.0693 m²)</strong>, 자유류 포착 단면 <strong>A<sub>cap</sub> 0.1437 m²</strong>다. 이 가운데 상단 코어가 차지하는 몫이 <strong>A<sub>core</sub> 0.0218 m²</strong>(15.15 %)라서, 나머지 <strong>α = 1 − A<sub>core</sub>/A<sub>cap</sub> = 84.85 %</strong>가 하단 DMRJ·바이패스 덕트로 간다(질량비). 엔진 상수는 π<sub>c</sub> 5.0 · η<sub>c</sub> 0.80 · T<sub>t4</sub> 1,250 K · η<sub>t</sub> 0.86 · π<sub>AB</sub> 0.93 · T<sub>t7</sub> 1,950 K · T<sub>t3</sub> 한계 973 K이고, 코어 단독 최대 추력 클래스는 <strong>F<sub>class</sub> 2.5 kN</strong>(M 1.1 · 9.5 km, 엔진 질량 38.5 kg = F<sub>class</sub>/65)이다.</p>
+        <p>비행은 M 0.30 · 2.0 km에서 시작해 <strong>터보 통로 15점</strong>(M 0.30→2.50, 2.0→19.0 km)을 AB 터보제트로 오르고, <strong>DMRJ 통로</strong>(q 30 kPa, M 2.50→5.83)를 지나, <strong>JP-7/LOX 로켓</strong>(I<sub>sp</sub> 330 s · 4,800 N · 172.8 kg)으로 M 10 · 64 km에 간다. 닫힌 해 A의 모드 시간은 AB 터보 <strong>139.8 s</strong>(JP-7 47.2 kg) · DMRJ <strong>257.5 s</strong>(40.3 kg) · 로켓 116.8 s다. 질량 마감은 건조 233.01 kg(성장 여유 21.18 kg 포함)에서 TVC ±8° 3.65 kg · TPS +0.87 kg을 쓰고 <strong>잔여 여유 16.66 kg</strong>이 남은 상태다. 아래 표 8-9가 이 기준선 요약이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-9. [확인됨] 챌린지 2 기준선 — 차량·기하·엔진 상수·궤적 (p21-ch10~13, ch16)</caption>
+            <thead><tr><th>항목</th><th>값</th><th>출처 · 비고</th></tr></thead>
+            <tbody>
+              <tr><td>차량 질량 · 형상</td><td>기준선 480 kg(최소 476.3) · 닫힌 해 A <strong>503.8 kg</strong> · L 4.463 m · S<sub>ref</sub> 1.0375 m² · S<sub>wet</sub> 6.744 m²</td><td>p21-ch10 표 3-1 · p21-ch11 · ch13</td></tr>
+              <tr><td>흡입구 · 포착 면적</td><td>2D 램프 θ 8° · 립 330×210 mm · A<sub>lip</sub> 0.0693 m² · <strong>A<sub>cap</sub> 0.1437 m²</strong> · <strong>A<sub>core</sub> 0.0218 m²</strong> → α 84.85 %</td><td>p21-ch13 OML v0.2</td></tr>
+              <tr><td>코어 엔진 상수</td><td>π<sub>c</sub> 5.0 · η<sub>c</sub> 0.80 · T<sub>t4</sub> 1,250 K · η<sub>t</sub> 0.86 · η<sub>m</sub> 0.99 · π<sub>BCC</sub> 0.95 · π<sub>BYP</sub> 0.92 · π<sub>AB</sub> 0.93 · η<sub>b</sub> 0.97(주)/0.95(AB) · η<sub>n</sub> 0.95 · η<sub>cap</sub> 0.95 · <strong>T<sub>t3</sub> 한계 973 K</strong></td><td>challenge2_baseline.json · 식 10-2</td></tr>
+              <tr><td>공용 애프터버너 · DMRJ</td><td>T<sub>t7</sub> 1,950 K(AB) · T<sub>t7</sub> 2,500 K · π<sub>DMRJ</sub> 0.82(DMRJ) · <i>f</i><sub>stoich</sub> 0.067</td><td>p21-ch10 식 10-2·10-3</td></tr>
+              <tr><td>추력 클래스</td><td>F<sub>class</sub> 2.5 kN(코어 단독 AB, M 1.1) · 엔진 38.5 kg · 상단 로켓 4,800 N · I<sub>sp</sub> 330 s · RP 172.8 kg</td><td>p21-ch10 · ch12</td></tr>
+              <tr><td>터보 통로(15점)</td><td>M 0.30 · 2.0 km → M 2.50 · 19.0 km · F 2,955.5 → 12,177.5(M 1.05) → 7,328.9 N · I<sub>sp</sub> 535 → 2,000 s</td><td>p21-ch10 표 5-1a(표 8-11에 전재)</td></tr>
+              <tr><td>닫힌 해 A 타임라인</td><td>AB 터보 M 0.30→2.49 · 139.8 s · JP-7 47.2 kg · DMRJ M 2.50→5.83 · 257.5 s · 40.3 kg · 로켓 116.8 s · M 10 @ 548.8 s</td><td>p21-ch11 · ch12</td></tr>
+              <tr><td>질량 마감</td><td>건조 233.01 kg(성장 여유 21.18 포함) − TVC 3.65 − TPS +0.87 → <strong>잔여 여유 16.66 kg</strong></td><td>p21-ch12</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h3>7.2 문제 — M 2.50에서 DMRJ는 아직 못 켠다 [확인됨 · p21-ch16]</h3>
+        <p>p21-ch16의 진단은 한 문장이다 — <strong>“M 2.50 천이점의 자유류 정온도 487.5 K(214 °C)는 JP-7 자발화 온도 555 K(282 °C)보다 68 K 낮으므로 DMRJ는 시동할 수 없다.”</strong> JP-7의 자발화 교차 마하수는 <strong>M 2.794</strong>(이 장에서 별도로 확인: q 30 kPa 통로에서 <i>T</i><sub>0</sub> = 555 K가 되는 M 2.7944)이고, 문헌의 DMRJ 실효 시동은 M 3.5+, X-51A의 JP-7 스크램제트도 M 4.5~5.1에서였다. 그래서 <strong>M 2.5~3.5가 공백</strong>이 된다. p21-ch16의 P1 개선 후보 ①이 바로 “J58형 블리드 바이패스로 AB 터보제트 상한을 M 3.0~3.2로 연장”하는 것이다. 이 절이 그 후보 ①을 구체화한다.</p>
+        <p>한 가지 더: 기준선의 π<sub>c</sub> 5.0은 <strong>T<sub>t3</sub> 한계 973 K</strong>에 언제 닿는가? q 30 kPa 통로에서 계산하면 <strong>M 2.824 · 20.12 km</strong>다 — 그 점의 정온도 <i>T</i><sub>0</sub>는 <strong>562.5 K</strong>로 이미 JP-7 자발화 555 K를 넘는다. 즉 <strong>추가 하드웨어 없이도 기준선 코어는 M 2.82까지 갈 수 있고, 그 점에서 DMRJ를 켜면 된다.</strong> 공백은 M 2.5~3.5가 아니라 <strong>M 2.5~2.82</strong>로 줄어든다(파생 설계 ①).</p>
+
+        <h3>7.3 파생 설계 ① — “공짜 연장”: 같은 코어를 T<sub>t3</sub> 973 K까지 [파생 설계 추정]</h3>
+        <p>새 부품을 하나도 달지 않고, <strong>π<sub>c</sub> 5.0 고정</strong>인 기준선 코어를 <i>T</i><sub>t3</sub> 한계 973 K까지 계속 미는 안이다. q 30 kPa 통로에서 <i>T</i><sub>t3</sub>는 M 2.50 843.2 K → 2.60 881.4 → 2.70 921.1 → 2.80 962.4 → <strong>2.824 973.0 K</strong>로 오른다. 그때 추력은 6,668 N · I<sub>sp</sub> 2,025 s · 정미 여유 <i>F</i>−<i>D</i> +5,426 N이다. M 2.824에서 DMRJ 인계가 성립하므로(자발화 교차 M 2.794 통과) <strong>공백은 M 2.5~2.82로 56 % 축소</strong>된다. 질량 증가 <strong>0 kg</strong>. 단, M 2.82에서 DMRJ에 넘기려면 DMRJ의 격리부·점화기(TEB 등)와 저마하 화염 유지가 확보되어야 한다 — DMRJ 실효 시동이 문헌상 M 3.5+라는 점은 여전히 숙제다.</p>
+
+        <h3>7.4 파생 설계 ② — 가변 IGV/VSV로 π<sub>c</sub>(M)를 낮춰 M 3.5까지 [파생 설계 추정]</h3>
+        <p>기준선의 <i>T</i><sub>t3</sub> 한계 위반은 <strong>압축기가 과하게 누르기 때문</strong>이므로, 압축기 가변 스테이터(VSV·IGV)로 <strong>π<sub>c</sub>를 <i>OPR</i><sub>max</sub>(<i>M</i>)에 맞춰 낮추면</strong> <i>T</i><sub>t3</sub>를 973 K에 붙잡아 둔 채 마하수를 더 올릴 수 있다. 스케줄은 π<sub>c</sub>(<i>M</i>) = min(5.0, [1 + (973/<i>T</i><sub>t2</sub> − 1)·0.80]<sup>3.5</sup>): M 2.9 4.50 · 3.0 3.925 · 3.1 3.431 · 3.2 <strong>3.006</strong> · 3.3 2.640 · 3.4 2.324 · 3.5 <strong>2.051</strong>이다. 결과는 표 8-10의 오른쪽 — M 3.2에서 <strong>F 5,475 N · I<sub>sp</sub> 2,043 s · F−D +4,326 N</strong>, M 3.5에서 <strong>4,614 N · 2,034 s · +3,534 N</strong>다. 같은 점의 DMRJ는 F 7,565 N(3.2) · 6,582 N(3.5)로 더 크지만 I<sub>sp</sub>가 1,978~1,987 s로 낮고 <strong>자발화 미달·점화 지연</strong>이라는 물리적 벽이 있다. 터보램제트 연장은 그 벽을 <strong>점화 없이</strong> 넘는다 — 3.5까지도 <i>T</i><sub>t3</sub> 973 K, <i>T</i><sub>t4</sub> 1,250 K(이미 기준선 값) 안에서 돈다.</p>
+
+        <h3>7.5 파생 설계 ③ — J58형 4단 블리드 b(M) [파생 설계 추정]</h3>
+        <p>J58처럼 <strong>8단 압축기 가운데 4단 뒤에서 b를 뽑아</strong>(π<sub>4</sub> = π<sub>c</sub><sup>4/8</sup> = √π<sub>c</sub>) 4개의 튜브로 공용 애프터버너에 보낸다. 스케줄은 b(M): 0(M≤2.0) → <strong>0.125(M 2.5)</strong> → <strong>0.20(M 2.8)</strong> → 0.20 유지다. 이 장의 모델이 말하는 효과는 <strong>정직하게 두 갈래</strong>다. ㉠ <strong>사이클 이득은 작다</strong> — M 3.2에서 VSV 단독(5,475 N · 2,043.3 s) 대비 블리드(5,487 N · 2,048.0 s)로 F +0.23 % · I<sub>sp</sub> +0.23 %뿐이다. ㉡ <strong>열·공력 이득이 진짜다</strong> — 터빈 출구 온도 <i>T</i><sub>t5</sub>가 939.5 → 903.7 K(−36 K)로 내려가 터빈·디스크 열부하가 줄고, <i>T</i><sub>t6</sub>도 707.3 → 698.9 K로 내려가며, <strong>블리드 공기 <i>T</i><sub>b</sub> 807 K</strong>가 애프터버너 라이너를 덮어 냉각막을 만든다. 압축기 후단을 지나는 공기가 20 % 줄어 <strong>서지 여유</strong>도 생긴다. 질량은 <strong>4단 블리드 4관(Ø≈28 mm · 1.4 m) 1.8 kg + 클램프 0.3 + 밸브·구동기 0.9 + VSV 링크·액추에이터 0.6 + 제어기·센서 0.4 + 열차폐 0.25 ≈ 4.3 kg</strong>, 여기에 <strong>가변 SERN 목 액추에이터 1.5 kg</strong>을 더해 약 <strong>5.8 kg</strong> — 잔여 여유 16.66 kg 안에서 쓰고 <strong>약 10.9 kg이 남는다</strong>(7.8절 표 8-12).</p>
+
+        <h3>7.6 치수 · 단면적 · 유량 — 스테이션별 추정 [파생 설계 추정]</h3>
+        <p>스테이션 단면적은 식 8-6(연속 방정식)으로 3개의 대표점에서 계산했다. 각 단면의 마하수는 <strong>가정</strong>이다 — 2(압축기 입구) 0.55 · 3(압축기 출구) 0.35 · 4(터빈 입구) 0.30 · 5(터빈 출구·블리드 합류) 0.45 · 6(혼합기 출구) 0.35 · 7(AB 출구) 0.40 · 13(바이패스 덕트) 0.60. 표 8-10이 대표 3점(M 1.10 · 9.50 km 최대 유량 / M 2.50 · 19.0 km DMRJ 인계 / M 3.20 · 21.71 km q 30 kPa 파생 연장)의 온도·압력·단면적이고, 표 8-11이 p21 터보 통로 15점(확인됨)이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-10. [파생 설계 추정] 대표 3점의 스테이션 정온도 · 정압력 · 단면적 · 유량 (파생 블리드 b(M) 적용)</caption>
+            <thead><tr><th>스테이션</th><th>M 1.10 · 9.50 km T<sub>t</sub> [K] · p<sub>t</sub> [kPa] · A [m²]</th><th>M 2.50 · 19.0 km</th><th>M 3.20 · 21.71 km</th></tr></thead>
+            <tbody>
+              <tr><td>0 자유류</td><td>281.2 · <i>p</i><sub>∞</sub> 28.5 kPa · <i>q</i> 24.2 kPa · <i>V</i><sub>0</sub> 331.8 m/s</td><td>487.5 · <i>p</i><sub>∞</sub> 6.4 kPa · <i>q</i> 28.0 kPa · 737.7 m/s</td><td>665.6 · <i>p</i><sub>∞</sub> 4.2 kPa · <i>q</i> 30.0 kPa · 947.9 m/s</td></tr>
+              <tr><td>2 압축기 입구</td><td>281.2 · 60.7 · A 0.0258</td><td>487.5 · 95.3 · A 0.0113</td><td>665.6 · 161.9 · A 0.0065</td></tr>
+              <tr><td>3 압축기 출구 (π<sub>c</sub>)</td><td>486.4 · 303.5 · A 0.0096 (5.00)</td><td>843.2 · 476.6 · A 0.0037 (5.00)</td><td>973.0 · 486.7 · A 0.0030 (<strong>3.006</strong>)</td></tr>
+              <tr><td>4 터빈 입구 (T<sub>t4</sub> 1,250 K)</td><td>1,250 · 288.3 · A 0.0189</td><td>1,250 · 452.8 · A 0.0055</td><td>1,250 · 462.4 · A 0.0041</td></tr>
+              <tr><td>5 터빈 출구</td><td>1,042.7 · 136.2 · A 0.0161</td><td>867.9 · 97.4 · A 0.0136</td><td>903.7 · 118.6 · A 0.0105</td></tr>
+              <tr><td>16 블리드 (T<sub>b</sub> · b)</td><td>281.2 K · b 0</td><td>645.0 K · b 0.125</td><td>807.2 K · b 0.20</td></tr>
+              <tr><td>6 혼합기 출구</td><td>398.3 · 68.2 · A 0.2567</td><td>541.3 · 91.4 · A 0.1165</td><td>698.9 · 149.2 · A 0.0674</td></tr>
+              <tr><td>7 AB 출구 (T<sub>t7</sub> 1,950 K)</td><td>1,950 · 63.4 · A 0.5669</td><td>1,950 · 85.0 · A 0.2199</td><td>1,950 · 138.8 · A 0.1116</td></tr>
+              <tr><td>13 바이패스 덕트 (α 0.8485)</td><td>281.2 · 55.8 · A 0.1489</td><td>487.5 · 87.7 · A 0.0652</td><td>665.6 · 149.0 · A 0.0373</td></tr>
+              <tr><td>8 초크 목 <i>A</i>* (식 8-6)</td><td><strong>0.3565 m²</strong> (ṁ<sub>exit</sub> 20.70 kg/s)</td><td>0.1383 m² (10.75 kg/s)</td><td><strong>0.0702 m²</strong> (8.91 kg/s)</td></tr>
+              <tr><td>유량 · 추력</td><td>ṁ 19.88 (코어 3.01 · 바이패스 16.87) · F 11,451 N · I<sub>sp</sub> 1,430 s</td><td>ṁ 10.38 (1.57 · 8.81 · 블리드 0.20) · F 7,338 N · 2,002 s</td><td>ṁ 8.64 (1.31 · 7.33 · 블리드 0.26) · F <strong>5,487 N</strong> · <strong>2,048 s</strong></td></tr>
+              <tr><td>항력 · 정미 여유</td><td><i>q</i> 24.2 kPa · D 1,070 N · F−D +10,380 N</td><td><i>q</i> 28.0 kPa · D 1,242 N · +6,095 N</td><td><i>q</i> 30.0 kPa · D 1,149 N · <strong>+4,338 N</strong></td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-11. [확인됨 · p21-ch10 표 5-1a] 챌린지 2 AB 터보제트 통로 15점 — 이 장 스크립트로 재현 (<i>F</i>·I<sub>sp</sub>·D 소수까지 p21과 일치)</caption>
+            <thead><tr><th><i>M</i></th><th>고도 [km]</th><th><i>T</i><sub>t2</sub> [K]</th><th>ṁ<sub>total</sub> [kg/s]</th><th>ṁ<sub>core</sub> [kg/s]</th><th><i>F</i> [N]</th><th>I<sub>sp</sub> [s]</th><th><i>D</i> [N]</th><th><i>F</i>−<i>D</i> [N]</th></tr></thead>
+            <tbody>
+              <tr><td>0.30</td><td>2.0</td><td>280.1</td><td>13.71</td><td>2.08</td><td>2,955.5</td><td>535.0</td><td>221.9</td><td>+2,733.7</td></tr>
+              <tr><td>0.45</td><td>2.6</td><td>282.2</td><td>19.21</td><td>2.91</td><td>5,350.9</td><td>691.9</td><td>463.1</td><td>+4,887.8</td></tr>
+              <tr><td>0.60</td><td>3.4</td><td>285.2</td><td>23.36</td><td>3.54</td><td>8,055.9</td><td>858.2</td><td>743.7</td><td>+7,312.3</td></tr>
+              <tr><td>0.75</td><td>4.6</td><td>287.3</td><td>25.35</td><td>3.84</td><td>10,438.5</td><td>1,026.1</td><td>993.8</td><td>+9,444.7</td></tr>
+              <tr><td>0.85</td><td>5.8</td><td>286.6</td><td>24.83</td><td>3.76</td><td>11,354.1</td><td>1,139.0</td><td>1,086.4</td><td>+10,267.7</td></tr>
+              <tr><td>0.95</td><td>7.0</td><td>286.4</td><td>23.88</td><td>3.62</td><td>11,950.5</td><td>1,246.7</td><td>1,149.2</td><td>+10,801.3</td></tr>
+              <tr><td>1.05</td><td>8.4</td><td>285.0</td><td>22.00</td><td>3.33</td><td>12,177.5</td><td>1,377.3</td><td>1,148.3</td><td>+11,029.1</td></tr>
+              <tr><td>1.10</td><td>9.5</td><td>281.2</td><td>19.88</td><td>3.01</td><td>11,450.7</td><td>1,430.0</td><td>1,070.3</td><td>+10,380.4</td></tr>
+              <tr><td>1.20</td><td>10.6</td><td>282.4</td><td>18.62</td><td>2.82</td><td>11,352.9</td><td>1,515.0</td><td>1,076.0</td><td>+10,276.8</td></tr>
+              <tr><td>1.35</td><td>11.8</td><td>295.6</td><td>17.45</td><td>2.64</td><td>11,247.7</td><td>1,614.7</td><td>1,127.5</td><td>+10,120.2</td></tr>
+              <tr><td>1.50</td><td>12.9</td><td>314.1</td><td>16.30</td><td>2.47</td><td>10,922.1</td><td>1,697.4</td><td>1,170.3</td><td>+9,751.8</td></tr>
+              <tr><td>1.75</td><td>14.6</td><td>349.3</td><td>14.54</td><td>2.20</td><td>10,177.1</td><td>1,811.3</td><td>1,218.3</td><td>+8,958.7</td></tr>
+              <tr><td>2.00</td><td>16.3</td><td>390.0</td><td>12.71</td><td>1.93</td><td>9,083.3</td><td>1,897.5</td><td>1,217.1</td><td>+7,866.2</td></tr>
+              <tr><td>2.25</td><td>17.9</td><td>436.0</td><td>11.11</td><td>1.68</td><td>7,956.5</td><td>1,959.1</td><td>1,196.9</td><td>+6,759.6</td></tr>
+              <tr><td>2.50</td><td>19.0</td><td>487.5</td><td>10.38</td><td>1.57</td><td>7,328.9</td><td>1,999.6</td><td>1,242.4</td><td>+6,086.6</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h3>7.7 성능표 — q 30 kPa 통로 M 2.5~3.5: 기준선 · 가변 π<sub>c</sub> · 블리드 · DMRJ</h3>
+        <p>표 8-12와 그림 8-10이 파생 설계의 성능이다. <strong>기준선(π<sub>c</sub> 5.0 고정)</strong>은 M 2.82에서 <i>T</i><sub>t3</sub> 973 K를 넘어 무효가 되지만, <strong>가변 π<sub>c</sub>(VSV)</strong>는 M 3.5까지 <i>T</i><sub>t3</sub> 973 K를 지키며 <strong>F 6,093 N(3.0) → 5,475(3.2) → 4,614 N(3.5)</strong>, I<sub>sp</sub> 2,038~2,043 s를 낸다. <strong>블리드</strong>는 여기에 +0.2 % 내외를 더한다. <strong>DMRJ</strong>는 F가 8,269(3.0) → 7,565(3.2) → 6,582 N(3.5)로 더 크지만 I<sub>sp</sub>가 1,880~1,990 s이고 자발화·점화 벽이 있다. 항력 D(M)은 OML의 C<sub>D</sub>(α 2°, aero_db v0.2)로 계산했고, 모든 점에서 <i>F</i>−<i>D</i>가 +3,500 N 이상으로 여유가 크다 — 문제는 <strong>추력이 아니라 점화와 열</strong>이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-12. q 30 kPa 통로 M 2.50~3.50 — 가변 π<sub>c</sub>(VSV) · 블리드 b(M) · DMRJ ([파생 설계 추정], M 2.50은 p21 터보 통로와 고도·동압이 달라 7,840 N)</caption>
+            <thead><tr><th><i>M</i></th><th>고도 [km]</th><th>π<sub>c</sub> (VSV)</th><th><i>T</i><sub>t3</sub> [K]</th><th>F<sub>VSV</sub> [N]</th><th>I<sub>sp</sub> [s]</th><th>F<sub>블리드</sub> [N]</th><th>F−D<sub>블리드</sub> [N]</th><th>F<sub>DMRJ</sub> [N]</th><th>F−D<sub>DMRJ</sub> [N]</th></tr></thead>
+            <tbody>
+              <tr><td>2.50</td><td>18.57</td><td>5.000</td><td>843.2</td><td>7,840</td><td>1,999.6</td><td>7,850</td><td>+6,521</td><td>10,141</td><td>+8,812</td></tr>
+              <tr><td>2.60</td><td>19.07</td><td>5.000</td><td>881.4</td><td>7,466</td><td>2,010.6</td><td>7,481</td><td>+6,179</td><td>9,758</td><td>+8,455</td></tr>
+              <tr><td>2.70</td><td>19.55</td><td>5.000</td><td>921.1</td><td>7,104</td><td>2,019.0</td><td>7,127</td><td>+5,851</td><td>9,382</td><td>+8,106</td></tr>
+              <tr><td>2.80</td><td>20.01</td><td>5.000</td><td>962.4</td><td>6,754</td><td>2,024.8</td><td>6,784</td><td>+5,536</td><td>9,014</td><td>+7,765</td></tr>
+              <tr><td>2.90</td><td>20.46</td><td>4.500</td><td>973.0</td><td>6,417</td><td>2,032.0</td><td>6,442</td><td>+5,220</td><td>8,636</td><td>+7,414</td></tr>
+              <tr><td>3.00</td><td>20.89</td><td>3.925</td><td>973.0</td><td>6,093</td><td>2,038.3</td><td>6,114</td><td>+4,918</td><td>8,269</td><td>+7,074</td></tr>
+              <tr><td>3.10</td><td>21.30</td><td>3.431</td><td>973.0</td><td>5,779</td><td>2,042.0</td><td>5,795</td><td>+4,623</td><td>7,912</td><td>+6,740</td></tr>
+              <tr><td>3.20</td><td>21.71</td><td>3.006</td><td>973.0</td><td>5,475</td><td>2,043.3</td><td>5,487</td><td>+4,338</td><td>7,565</td><td>+6,416</td></tr>
+              <tr><td>3.30</td><td>22.10</td><td>2.640</td><td>973.0</td><td>5,179</td><td>2,042.3</td><td>5,189</td><td>+4,063</td><td>7,227</td><td>+6,101</td></tr>
+              <tr><td>3.40</td><td>22.49</td><td>2.324</td><td>973.0</td><td>4,892</td><td>2,039.2</td><td>4,900</td><td>+3,796</td><td>6,900</td><td>+5,797</td></tr>
+              <tr><td>3.50</td><td>22.86</td><td>2.051</td><td>973.0</td><td>4,614</td><td>2,034.0</td><td>4,620</td><td>+3,540</td><td>6,582</td><td>+5,502</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch08-fig5-ch2-design.png" width="2400" height="1500" loading="lazy" decoding="async" alt="네 패널 그래프. (a) q 30 kPa 통로 M 2.5~3.5 순추력: DMRJ가 10,141 N에서 6,582 N으로 내려가고, 파생 가변 πc와 블리드 곡선은 7,840에서 4,620 N, 기준선은 M 2.824에서 6,668 N에서 끊기며 그 위는 점선이다. 항력 D는 1,300~1,080 N의 점선. (b) 비추력: 터보램제트 계열은 2,000~2,048초, DMRJ는 1,880~1,990초. (c) T_t3: 기준선은 M 2.824에서 973 K를 넘어 1,310 K까지 오르고 가변 πc와 블리드는 973 K에 붙어 있으며, 점선 πc는 5.0에서 2.05까지 내려간다. (d) 초크 목 면적 A*: M 1.1에서 0.357 제곱미터로 최대, M 2.5에서 0.138, M 3.2에서 0.0702 제곱미터로 내려가 OML SERN 출구 0.0674 제곱미터 선과 만난다.">
+          <figcaption>그림 8-10. <strong>★ 챌린지 2 터보램제트 파생 설계 — q 30 kPa 통로 M 2.5~3.5</strong>. (a) 순추력 여유: 기준선(π<sub>c</sub> 5.0 고정)은 M 2.824에서 <i>T</i><sub>t3</sub> 973 K에 닿아 끝나고, 가변 π<sub>c</sub>(VSV)가 M 3.5까지 잇는다. (b) I<sub>sp</sub>는 터보램제트 2,000~2,048 s ↔ DMRJ 1,880~1,990 s. (c) 가변 스테이터가 <i>T</i><sub>t3</sub>를 973 K에 붙잡는다(점선 π<sub>c</sub> 5.0 → 2.05). (d) 초크 목 면적 <i>A</i>*는 M 1.10 0.357 m² ↔ M 3.20 0.070 m² — OML v0.2 SERN 출구 0.0674 m²와 M 3.2에서 +4 % 안에서 맞고, 천음속에서는 5.3배 모자란다. 차트: <code>charts_p16_ch08.py</code>.</figcaption>
+        </figure>
+
+        <h3>7.8 질량 분해와 제어 시퀀스</h3>
+        <p>파생 부품의 질량은 성장 여유 안에서 감당된다. 표 8-13(질량)과 표 8-14(제어 시퀀스)가 그 장부다. 질량은 <strong>관·밸브·링크·제어기·액추에이터</strong>를 각각 어림한 <strong>파생 설계 추정</strong>이고, 기준선 질량(건조 233.01 kg · 성장 여유 21.18 kg · 잔여 16.66 kg)은 <strong>확인됨</strong>이다. 5.8 kg을 쓰고도 약 10.9 kg이 남으므로, 목 계수(5 %)를 다시 잡아도 여유가 있다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-13. 질량 분해 — [확인됨] 기준선 여유 + [파생 설계 추정] 추가 부품 (~5.8 kg)</caption>
+            <thead><tr><th>항목</th><th>질량 [kg]</th><th>근거 · 구분</th></tr></thead>
+            <tbody>
+              <tr><td>건조 질량 (성장 여유 21.18 kg 포함)</td><td>233.01</td><td>[확인됨] p21-ch10 · 그 안에 기체·TPS 60.7 · 엔진 38.5(F<sub>class</sub>/65) · DMRJ 덕트 35.9 · 로켓 15.6 · SERN 17.0 · 계통 24.0 · 탱크 20.1 · 성장 여유 21.2</td></tr>
+              <tr><td>TVC ±8° + TPS 증감</td><td>−3.65 − 0.87 = −4.52</td><td>[확인됨] p21-ch12 (성장 여유 안에서 사용)</td></tr>
+              <tr><td><strong>잔여 여유</strong></td><td><strong>16.66</strong></td><td>[확인됨] p21-ch12</td></tr>
+              <tr><td>4단 블리드 4관 (Ø≈28 mm · 1.4 m · Ti 합금)</td><td>1.8</td><td>[파생 추정] 관 0.45 kg × 4</td></tr>
+              <tr><td>클램프 · 플랜지 · 열차폐</td><td>0.55</td><td>[파생 추정] 0.30 + 0.25</td></tr>
+              <tr><td>블리드 밸브 2기 + 구동기</td><td>0.9</td><td>[파생 추정] M 2.0→2.8 램프</td></tr>
+              <tr><td>가변 IGV/VSV 링크 + 액추에이터</td><td>0.6</td><td>[파생 추정] π<sub>c</sub> 5.0→2.05 스케줄</td></tr>
+              <tr><td>제어기 · 센서(압력 2 · 온도 2) · 하네스</td><td>0.4</td><td>[파생 추정] T<sub>t3</sub> 973 K 추종 루프</td></tr>
+              <tr><td>가변 SERN 목 액추에이터</td><td>1.5</td><td>[파생 추정] 천음속 <i>A</i>* 0.357 m² 대응(7.9절)</td></tr>
+              <tr><td>파생 추가 합계</td><td><strong>5.75</strong></td><td>잔여 여유 16.66 → <strong>10.91</strong> 남음</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-14. [파생 설계 추정] 챌린지 2 터보램제트 제어 시퀀스 — 구간별 α · b · π<sub>c</sub> · T<sub>t7</sub></caption>
+            <thead><tr><th>구간 (<i>M</i>)</th><th>모드</th><th>스플리터 α</th><th>블리드 b</th><th>π<sub>c</sub> (IGV/VSV)</th><th>T<sub>t7</sub> [K]</th><th>이벤트 · 확인할 것</th></tr></thead>
+            <tbody>
+              <tr><td>0.30 – 1.10</td><td>AB 터보제트</td><td>0.8485 고정</td><td>0</td><td>5.00</td><td>1,950</td><td>최대 유량 M 1.10 · 9.5 km(F 11,451 N) · 천음속 목 부족 확인</td></tr>
+              <tr><td>1.10 – 2.00</td><td>AB 터보제트</td><td>0.8485</td><td>0</td><td>5.00</td><td>1,950</td><td>T<sub>t3</sub> 486→675 K, 여유 충분</td></tr>
+              <tr><td>2.00 – 2.50</td><td>AB 터보제트</td><td>0.8485</td><td>0 → 0.125</td><td>5.00</td><td>1,950</td><td>블리드 밸브 개방 시작(M 2.0) · p21 인계점 M 2.50</td></tr>
+              <tr><td>2.50 – 2.82</td><td>파생 ① 공짜 연장</td><td>0.8485</td><td>0.125 → 0.20</td><td>5.00</td><td>1,950</td><td>T<sub>t3</sub> 843→973 K · M 2.794 JP-7 자발화 · M 2.824 DMRJ 후보 인계점</td></tr>
+              <tr><td>2.82 – 3.50</td><td>파생 ②③ 가변 π<sub>c</sub>+블리드</td><td>0.8485</td><td>0.20</td><td>5.00 → 2.05 (T<sub>t3</sub> 973 K 추종)</td><td>1,950</td><td>M 3.0 π<sub>c</sub> 3.925 · M 3.2 3.006 (F 5,487 N) · M 3.5 2.051 (4,620 N)</td></tr>
+              <tr><td>3.20 (또는 3.50)</td><td>DMRJ 인계</td><td>램 덕트 전용(스플리터 닫힘)</td><td>밸브 닫힘</td><td>코어 정지(풍차)</td><td>2,500</td><td>T<sub>0</sub> 666 K(3.2) &gt; 555 K · DMRJ 격리부·점화기 필요</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p16-ch08-fig6-ch2-layout.png" width="2600" height="1580" loading="lazy" decoding="async" alt="위쪽은 챌린지 2 오버-언더 TRBCC 단면 개념도로, 기수 왼쪽의 2D 램프와 가변 스플리터 뒤로 상단 8단 압축기 코어(πc 5.0에서 3.0, T_t4 1,250 K, 2단 터빈), 위로 4개의 블리드 튜브, 하단 DMRJ·바이패스 덕트, 공용 애프터버너(T_t7 1,950 K), 공용 SERN 노즐이 놓여 있다. 아래쪽은 제어 시퀀스 타임라인으로 M 0.30~2.50 p21 기준선 AB 터보제트, M 2.50~3.50 파생 터보램제트 연장, p21 DMRJ 가정, 블리드 b(M) 곡선, πc(M) 곡선, M 2.79와 2.82와 3.20 사건 표시가 있다.">
+          <figcaption>그림 8-11. <strong>★ 챌린지 2 터보램제트 파생 설계 — 오버-언더 단면(위)과 제어 시퀀스(아래)</strong>. 유동 좌→우, 기수 좌향. 상단 코어(8단 압축기 π<sub>c</sub> 5.0→3.0 · <i>T</i><sub>t4</sub> 1,250 K · 2단 터빈) + 하단 DMRJ·바이패스 덕트(α 84.85 %) + 공용 애프터버너(<i>T</i><sub>t7</sub> 1,950 K) + 공용 SERN. 아래 타임라인의 점선 두 개가 M 2.79(JP-7 자발화)와 M 2.82(<i>T</i><sub>t3</sub> 973 K)다. 그림: <code>drawings_p16_ch08.py</code>.</figcaption>
+        </figure>
+
+        <h3>7.9 형상 정합 검산과 남은 과제 — 초크 목 면적 <i>A</i>* [파생 설계 추정]</h3>
+        <p>1D 사이클의 추력은 ‘면적 없는 엔진’의 값이다. OML v0.2의 <strong>SERN 출구 290×272 mm = 0.0674 m²</strong>와 맞는지 식 8-6으로 검산하면 흥미로운 사실이 나온다. <strong>M 3.20 · 21.7 km(q 30 kPa)</strong>에서 초크 목은 <strong>0.0702 m²</strong> — OML 출구 0.0674 m²와 <strong>+4 %</strong> 안에서 맞는다. 반면 <strong>M 1.10 · 9.5 km(최대 유량 20.70 kg/s · <i>p</i><sub>t7</sub> 63.4 kPa)</strong>에서는 <strong>0.357 m²</strong>가 필요해 OML 출구의 <strong>5.3배</strong>다(M 1.35은 0.331 m², M 2.50은 0.138 m²). 원인은 바이패스 84.85 %가 혼합 전압력을 68.2 kPa로 희석한 데 있다 — 같은 유량을 2배의 압력으로 흘리면 목은 절반이면 된다.</p>
+        <p>그래서 남는 설계 과제는 세 가지다. ① <strong>가변 SERN 목</strong>: 천음속에서 목을 0.36 m²까지 여는 2D 플랩(표 8-13의 1.5 kg) 또는 ② <strong>천음속 포착 감소(spill)</strong>과 바이패스 조절로 유량·압력을 줄이기, ③ <strong>OML 립·덕트 치수 재조정</strong>이다. p21-ch10이 이미 ‘가변 흡입구 실현성’을 열린 항목으로 두었는데, 노즐 목도 같은 목록에 올려야 한다. 그 밖에 <strong>블리드 튜브 Ø≈28 mm 가정</strong>의 압력 손실, <strong>8단 압축기 가변 스테이터의 내열(인코넬 718)</strong>, <strong>DMRJ 저마하 점화(TEB)</strong>, <strong>재진입 후 회수(72 h 턴어라운드)</strong>가 다음 단계의 검토거리다.</p>
+
+        <div class="callout">
+          <b>7절 한 줄 요약</b> — 기준선(p21)은 <b>M 2.50</b>에서 DMRJ를 켜게 되어 있으나 <i>T</i><sub>0</sub> 487.5 K &lt; JP-7 자발화 555 K라 시동이 안 된다. ① 같은 코어를 <b>T<sub>t3</sub> 973 K까지</b> 그대로 밀면 <b>M 2.824</b>(<i>T</i><sub>0</sub> 562.5 K)까지 가서 공백이 M 2.5~2.82로 줄고(추가 질량 0), ② <b>가변 IGV/VSV</b>로 π<sub>c</sub>를 2.05까지 낮추면 <b>M 3.5</b>까지 F 4,614 N · I<sub>sp</sub> 2,034 s로 연장되며, ③ <b>J58형 4단 블리드</b>는 사이클 이득 +0.2 %에 더해 <i>T</i><sub>t5</sub> −36 K · AB 냉각막을 준다. 질량은 약 5.8 kg으로 잔여 여유 16.66 kg 안에서 쓰고 약 10.9 kg이 남는다. 형상 검산에서는 OML SERN 출구가 M 3.2와는 +4 %로 맞고 천음속 M 1.10과는 5.3배 어긋나 <b>가변 목 또는 spill</b>이 과제로 남는다.
+        </div>
+
+        <h2 id="sec8">8. 뒤쪽 수치 예제 3문항 — 손계산과 스크립트 교차 검증</h2>
+        <p>세 문제 모두 <code>turboramjet_1d.py</code>의 <code>example1()</code> · <code>example2()</code> · <code>example3()</code>가 그대로 출력하는 값이다. 손계산을 먼저 하고 아래 스크립트 출력과 소수점까지 맞춰 본다.</p>
+
+        <h3>예제 1 — 고도 18 km · M 2.8에서 <i>T</i><sub>03</sub> = 1,100 K 한계를 만족하는 <i>OPR</i><sub>max</sub></h3>
+        <p><strong>물음</strong>: 고도 18 km(성층권 <i>T</i><sub>∞</sub> 216.65 K)를 M 2.8로 날 때, 압축기 출구 정온도 <i>T</i><sub>03</sub>을 1,100 K 이하로 지키는 최대 압력비 <i>OPR</i><sub>max</sub>는? (압축기 효율 <i>η</i><sub>c</sub> 0.88, 공기 γ 1.4)</p>
+        <div class="eq-box">
+          <div class="eq-line"><span class="eq-label">1단계 · <i>T</i><sub>02</sub></span><span class="eq-body"><i>T</i><sub>02</sub> = 216.65 × (1 + 0.2 × 2.8<sup>2</sup>) = 216.65 × 2.568 = <strong>556.36 K</strong></span></div>
+          <div class="eq-line"><span class="eq-label">2단계 · 온도비</span><span class="eq-body"><i>T</i><sub>03</sub>/<i>T</i><sub>02</sub> = 1,100/556.36 = 1.9771 → 상승 여유 = 0.9771</span></div>
+          <div class="eq-line"><span class="eq-label">3단계 · <i>OPR</i><sub>max</sub></span><span class="eq-body"><i>OPR</i><sub>max</sub> = [1 + 0.9771 × 0.88]<sup>3.5</sup> = 1.8598<sup>3.5</sup> = <strong>8.7741</strong></span></div>
+          <div class="eq-line"><span class="eq-label">검산</span><span class="eq-body"><i>T</i><sub>03</sub>(8.7741) = 556.36 × [1 + (8.7741<sup>0.2857</sup> − 1)/0.88] = <strong>1,100.00 K</strong> ✓</span></div>
+          <div class="eq-line"><span class="eq-label">비교</span><span class="eq-body">설계 OPR 15를 그대로 쓰면 <i>T</i><sub>03</sub> = 556.36 × 2.327 = <strong>1,294.7 K</strong> — 한계 1,100 K를 <strong>194.7 K 초과</strong></span></div>
+        </div>
+        <p>그래서 10편 기준 계열(OPR 15)은 M 2.8 · 18 km에서 쓸 수 있는 압력비가 <strong>8.7741</strong>까지 내려가고, 그 이득 감소는 <i>F</i>/<i>ṁ</i><sub>0</sub>와 I<sub>sp</sub>를 함께 깎는다(그림 8-4). 스크립트 출력: <code>T02 = 556.36 K · OPR_max = 8.7741 · 검산 T03 = 1100.00 K</code>.</p>
+
+        <h3>예제 2 — M 2.5 · α 0.45일 때 혼합 전온도 <i>T</i><sub>06</sub>와 애프터버너 연료공기비 <i>f</i><sub>ab</sub></h3>
+        <p><strong>물음</strong>: M 2.5에서 동축 터보램제트의 바이패스 분배비가 α 0.45다. 코어 터빈 출구 <i>T</i><sub>05</sub> 1,150 K, 바이패스(덕트) <i>T</i><sub>02</sub> 487.5 K일 때 혼합 전온도 <i>T</i><sub>06</sub>는? 애프터버너로 <i>T</i><sub>07</sub> 2,200 K(또는 α에 따른 상한 2,350 K)까지 올리려면 연료공기비 <i>f</i><sub>ab</sub>는? (<i>c</i><sub>p,h</sub> 1,156.9 · <i>c</i><sub>p,c</sub> 1,004.7 J/(kg·K) · <i>η</i><sub>b</sub> 0.98 · <i>h</i><sub>PR</sub> 43.0 MJ/kg)</p>
+        <div class="eq-box">
+          <div class="eq-line"><span class="eq-label">1단계 · <i>c</i><sub>p,mix</sub></span><span class="eq-body">(1 − 0.45)×1,156.9 + 0.45×1,004.7 = 636.30 + 452.10 = <strong>1,088.40 J/(kg·K)</strong></span></div>
+          <div class="eq-line"><span class="eq-label">2단계 · <i>T</i><sub>06</sub></span><span class="eq-body">[0.55×1,156.9×1,150 + 0.45×1,004.7×487.5] / 1,088.40 = (731,738 + 220,401) / 1,088.40 = <strong>874.81 K</strong></span></div>
+          <div class="eq-line"><span class="eq-label">3단계 · <i>f</i><sub>ab</sub> (2,200 K)</span><span class="eq-body">1,088.40 × (2,200 − 874.81) / (0.98 × 43.0×10<sup>6</sup>) = 1,442,343 / 42,140,000 = <strong>0.03423</strong></span></div>
+          <div class="eq-line"><span class="eq-label">4단계 · 상한 2,350 K</span><span class="eq-body"><i>T</i><sub>07,cap</sub> = 2,200 + 200 × (0.45/0.60) = 2,350 K → <i>f</i><sub>ab</sub> = 1,088.40 × 1,475.19 / 42.14×10<sup>6</sup> = <strong>0.03810</strong></span></div>
+        </div>
+        <p>바이패스 α가 커질수록 차가운 공기가 섞여 <i>T</i><sub>06</sub>가 내려가고, 같은 <i>T</i><sub>07</sub>까지 올리는 애프터버너 연료는 늘어난다 — 그래서 α가 클수록 <i>T</i><sub>07</sub> 상한을 200 K 올려 잡아(바이패스가 라이너를 식혀 주므로) 연료를 벌충했다. 스크립트 출력: <code>c_p,mix = 1088.40 J/(kg·K) · T06 = 874.81 K · f_ab = 0.03423 · 2350 K → 0.03810</code>.</p>
+
+        <h3>예제 3 — M 3.2에서 블리드 바이패스 모드(b 0.20) vs 순수 터보제트 모드(b 0) 비교</h3>
+        <p><strong>물음</strong>: J58형 엔진(OPR 설계 8.8 · <i>T</i><sub>03</sub> 한계 1,000 K · TIT 1,363 K · AB 2,000 K · 9단 중 4단 블리드)을 M 3.2 · 19.4 km(상승 궤적 고도, <i>T</i><sub>∞</sub> 216.65 K)에서 <strong>b = 0(순수 터보제트 모드)</strong>과 <strong>b = 0.20(블리드 바이패스 모드)</strong>로 각각 계산해 <i>F</i>/<i>ṁ</i><sub>0</sub> · I<sub>sp</sub> · TSFC를 비교하라.</p>
+        <p><strong>손계산</strong>: 먼저 <i>T</i><sub>02</sub> = 216.65 × (1 + 0.2 × 3.2<sup>2</sup>) = 216.65 × 3.048 = <strong>660.35 K</strong>. 1,000 K 한계로 <i>OPR</i><sub>max</sub> = [1 + (1,000/660.35 − 1)×0.88]<sup>3.5</sup> = 1.5145<sup>3.5</sup> = <strong>3.694</strong>(설계 8.8 대신 채택) → <i>T</i><sub>03</sub> = <strong>1,000.0 K</strong>. π<sub>4</sub> = 3.694<sup>4/9</sup> = 1.790 → <i>T</i><sub>b</sub> = 660.35 × [1 + (1.790<sup>0.2857</sup> − 1)/0.88] = <strong>795.8 K</strong>. <i>b</i> = 0이면 <i>w</i><sub>c</sub> = 1,004.7×(1,000 − 660.35) = 341.2 kJ/kg → <i>T</i><sub>05</sub> = 1,363 − 341,200/(0.99×1.01007×1,156.9) = <strong>1,068.0 K</strong>; <i>b</i> = 0.20이면 <i>w</i><sub>c</sub> = 0.8×341.2 + 0.2×1,004.7×(795.8 − 660.35) = 300.2 kJ/kg → <i>T</i><sub>05</sub> = <strong>1,038.6 K</strong>(−29.4 K). 이하 수치는 표 8-15.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-15. 예제 3 — M 3.2 · 19.4 km, J58형 엔진의 두 모드 (스크립트 출력값 그대로)</caption>
+            <thead><tr><th>항목</th><th>순수 터보제트 모드 (b = 0)</th><th>블리드 바이패스 모드 (b = 0.20)</th><th>차이</th></tr></thead>
+            <tbody>
+              <tr><td>OPR · <i>T</i><sub>02</sub> · <i>T</i><sub>03</sub></td><td>3.694 · 660.3 K · 1,000.0 K</td><td>3.694 · 660.3 K · 1,000.0 K</td><td>같음</td></tr>
+              <tr><td><i>T</i><sub>04</sub>(TIT) · <i>T</i><sub>b</sub></td><td>1,363 K · (795.8 K, 안 씀)</td><td>1,363 K · 795.8 K</td><td>—</td></tr>
+              <tr><td><i>T</i><sub>05</sub> 터빈 출구</td><td>1,068.0 K</td><td>1,038.6 K</td><td><strong>−29.4 K</strong></td></tr>
+              <tr><td><i>T</i><sub>06</sub> 혼합기 출구</td><td>1,068.0 K</td><td>995.3 K</td><td>−72.7 K</td></tr>
+              <tr><td><i>T</i><sub>07</sub> 재열 출구</td><td>2,000 K</td><td>2,000 K</td><td>—</td></tr>
+              <tr><td><i>f</i><sub>c</sub> · <i>f</i><sub>ab</sub> · <i>f</i><sub>total</sub></td><td>0.01007 · 0.02559 · 0.03565</td><td>0.01007 · 0.02686 · 0.03491</td><td>−2.1 % (총 연료)</td></tr>
+              <tr><td><i>V</i><sub>e</sub> · <i>V</i><sub>0</sub></td><td>1,668.8 · 944.2 m/s</td><td>1,669.9 · 944.2 m/s</td><td>+1.1 m/s</td></tr>
+              <tr><td><strong><i>F</i>/<i>ṁ</i><sub>0</sub> [N/(kg/s)]</strong></td><td><strong>784.07</strong></td><td><strong>784.02</strong></td><td>−0.06 N · −0.01 %</td></tr>
+              <tr><td><strong>I<sub>sp</sub> [s]</strong></td><td><strong>2,242.5</strong></td><td><strong>2,290.0</strong></td><td><strong>+47.5 s · +2.12 %</strong></td></tr>
+              <tr><td><strong>TSFC [kg/(N·h)]</strong></td><td><strong>0.16370</strong></td><td><strong>0.16030</strong></td><td><strong>−0.00340 · −2.08 %</strong></td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>해석 — 사이클만 보면 블리드의 이득은 <strong>I<sub>sp</sub> +2.12 %(1,000 lb 연료로 21 s 더)</strong>이고 추력은 거의 같다. J58이 실전에서 <strong>추력 +19 % · 연료 20 % 이득</strong>을 낸 것은 이 그림 밖의 효과 — 서지 여유·유량 정합으로 <strong>더 많은 공기를 흡입구가 받아들이게</strong> 하고, 블리드 공기가 애프터버너를 식혀 <strong>더 뜨겁게 연소</strong>하며, 이젝터 노즐이 그 열을 추력으로 바꾸기 때문이다. 그래서 이 모델을 “블리드가 추력을 19 % 올린다”고 읽으면 안 된다 — <strong>사이클 자체의 몫은 작고, 시스템(흡입구·노즐·냉각)의 몫이 크다</strong>는 것이 정직한 결론이다. 스크립트 출력: <code>차이: F −0.01 % · Isp +2.12 % · TSFC −2.08 %</code>.</p>
+
+        <h2 id="sec9">9. 집에서 해 보기 · 약어 한 줄 풀이 · 주요 참고자료</h2>
+
+        <div class="callout">
+          <strong>집에서 해 보기</strong>
+          ① <code>turboramjet_1d.py</code>를 내려받아 <code>python3 turboramjet_1d.py</code>를 돌리고, 콘솔의 “예제 1~3” 값이 이 장의 표 8-15·본문과 같은지 확인하기. ② <code>turboramjet_1d_sweep.csv</code>에서 <code>engine=coaxial_turboramjet</code> 행만 골라 α(M)와 <i>T</i><sub>06</sub>, I<sub>sp</sub>를 그려 보기. ③ <code>turboramjet_1d.py</code>에서 <code>ALPHA_MAX</code>를 0.50으로, <code>T_AB_COAX_GAIN</code>을 100으로 바꿔 M 3.2의 <i>F</i>/<i>ṁ</i><sub>0</sub>가 얼마나 변하는지 스윕 다시 돌리기. ④ 챌린지 2 절: <code>turboramjet_ch2_sweep.csv</code>의 <code>mode=bleed</code>에서 M 3.2 행의 <i>T</i><sub>t5</sub>와 <i>F</i>−<i>D</i>를 찾고, <code>CH2_BLEED_M1</code>을 3.2로 바꿨을 때 π<sub>c</sub>(3.2)가 어떻게 되는지 보기. ⑤ 식 8-6으로 M 2.0 · 16.3 km의 초크 목 <i>A</i>*를 직접 계산해 OML 출구 0.0674 m²와 견주기.
+        </div>
+
+        <h3>약어 한 줄 풀이</h3>
+        <ul>
+          <li><strong>AB</strong> — Afterburner · 애프터버너(재연소 장치) · 터빈 뒤에서 연료를 다시 뿌려 재열하는 장치</li>
+          <li><strong>ATREX</strong> — Air Turbo Ramjet Engine with eXpander cycle · 공기터보램제트(팽창 사이클) · 일본 ISAS의 예냉각 터보램제트 시험 엔진</li>
+          <li><strong>CCE</strong> — Combined Cycle Engine · 복합 사이클 엔진 · 터보와 램·로켓을 한 몸에 얹은 엔진</li>
+          <li><strong>DMRJ</strong> — Dual-Mode Ramjet · 이중모드 램제트 · 아음속 연소 램제트와 초음속 연소 스크램제트를 한 덕트에서 오가는 엔진</li>
+          <li><strong>HYPR</strong> — Hypersonic Transport Propulsion System · 극초음속 수송 추진 시스템 · 일본 NEDO의 터보램제트 연구 프로그램</li>
+          <li><strong>IGV</strong> — Inlet Guide Vane · 입구 안내 깃 · 압축기 맨 앞의 가변 입구 깃</li>
+          <li><strong>VSV</strong> — Variable Stator Vane · 가변 고정자 깃 · 압축기 각 단의 가변 스테이터, IGV와 함께 유량·압력비를 조절</li>
+          <li><strong>J58</strong> — Pratt &amp; Whitney J58 (JT11D-20) · SR-71의 블리드 바이패스 터보제트</li>
+          <li><strong>JP-7</strong> — Jet Propellant 7 · SR-71용 저휘발성 케로신계 연료 (자발화 555 K, 끓는점 282~288 °C)</li>
+          <li><strong>LAPCAT</strong> — Long-term Advanced Propulsion Concepts and Technologies · EU 장기 고속 추진 연구 (A2 Scimitar)</li>
+          <li><strong>MIL-E-5008B</strong> — Military Specification MIL-E-5008B · 미국 군용 항공 엔진 흡입구 전압력 회복률 경험식의 근거 규격</li>
+          <li><strong>NPR</strong> — Nozzle Pressure Ratio · 노즐 압력비 (노즐 입구 정압력 ÷ 주위 정압력)</li>
+          <li><strong>OML</strong> — Outer Mold Line · 기체 외형선 · p21-ch13의 3D 외형 파일</li>
+          <li><strong>OPR</strong> — Overall Pressure Ratio · 전체 압력비 (압축기 출구 정압력 ÷ 압축기 입구 정압력)</li>
+          <li><strong>π<sub>c</sub></strong> — compressor pressure ratio · 압축기 압력비 (OPR과 같은 뜻으로 챌린지 2 문헌이 쓰는 표기)</li>
+          <li><strong>SABRE</strong> — Synergetic Air-Breathing Rocket Engine · 예냉각 터보로켓 결합 엔진 (Skylon)</li>
+          <li><strong>SERN</strong> — Single Expansion Ramp Nozzle · 단일 팽창 램프 노즐</li>
+          <li><strong>TBCC</strong> — Turbine-Based Combined Cycle · 터빈 기반 복합 사이클</li>
+          <li><strong>RBCC</strong> — Rocket-Based Combined Cycle · 로켓 기반 복합 사이클</li>
+          <li><strong>TRBCC</strong> — Turbojet–Ramjet Based Combined Cycle · 터보제트–램제트 기반 복합 사이클 (챌린지 2)</li>
+          <li><strong>TEB</strong> — Triethylborane · 트리에틸보레인 · JP-7 같은 둔감 연료를 점화하는 자발화 촉매</li>
+          <li><strong>TIT</strong> — Turbine Inlet Temperature · 터빈 입구 온도 (<i>T</i><sub>04</sub> 또는 <i>T</i><sub>t4</sub>)</li>
+          <li><strong>TPS</strong> — Thermal Protection System · 열보호 시스템</li>
+          <li><strong>TSFC</strong> — Thrust-Specific Fuel Consumption · 추력 비연료소비율 [kg/(N·h)]</li>
+          <li><strong>I<sub>sp</sub></strong> — Specific Impulse · 비추력 · 추력 × 시간 ÷ 연료 무게 [s]</li>
+          <li><strong>RDE</strong> — Rotating Detonation Engine · 회전 폭연 엔진 (챌린지 2 B′안의 상단)</li>
+          <li><strong>TVC</strong> — Thrust Vector Control · 추력 방향 제어 (짐벌 ±8°)</li>
+        </ul>
+
+        <h3>다음 9장 예고</h3>
+        <p>이 장은 터보와 램을 잇는 <strong>터보램제트</strong>를 해부했다. 다음 <strong>9장 예정 「TriJet과 로켓 보조 TBCC(TRRE · XTER)」</strong>에서는 삼중 사이클(터보+램+로켓)과 로켓 보조 복합엔진을 다룬다 — 여기서 세운 스테이션·혼합·<i>A</i>* 도구를 그대로 이어 쓴다. 그 뒤로는 <a href="p17-prologue.html">11편 「항공기·드론·로켓 설계 실전 예제」 프롤로그</a>로 이어진다.</p>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p16-ch05.html">5장. 램제트·스크램제트</a> · <a href="p16-ch06.html">6장. 복합엔진 사이클 — TBCC·RBCC·예냉각 SABRE</a> · <a href="p16-ch07.html">7장. 전 엔진 통합 비교</a> · <a href="p21-ch10.html">챌린지 2 1장. 480 kg 기준선</a> · <a href="p21-ch11.html">챌린지 2 2장. 3-DOF 닫힌 해</a> · <a href="p21-ch12.html">챌린지 2 3장. 완결 A/B′·TPS·TVC·질량</a> · <a href="p21-ch13.html">챌린지 2 형상 정의서 v0.2 (OML)</a> · <a href="p21-ch16.html">챌린지 2 4장. 엔진별 작동 범위 진단</a> · <a href="p22-ch02.html">13편 2장. J58 속살</a> · <a href="p22-ch05.html">13편 5장. J58 1D 스윕</a> · <a href="p10-ch04.html">20편 4장. 터보램제트 역사(LAPCAT A2)</a> · Langston, Lee S., “SR-71 Blackbird: J58 engine”, <a href="https://www.enginehistory.org/GasTurbines/P%26W/me-2013-dec3.pdf" rel="noopener">Mechanical Engineering, Dec 2013</a> · W. H. Brown, <a href="https://www.firebirdv8.com/sr/j58propulsion.pdf" rel="noopener">J58/SR-71 Propulsion Integration</a> · <a href="https://en.wikipedia.org/wiki/Pratt_%26_Whitney_J58" rel="noopener">Pratt &amp; Whitney J58 (위키백과)</a> · <a href="https://en.wikipedia.org/wiki/Nord_1500_Griffon" rel="noopener">Nord 1500 Griffon (위키백과)</a> · <a href="https://www.museeairespace.fr/aller-plus-haut/collections/nord-aviation-nord-1500-02-griffon-ii/" rel="noopener">Musée de l’Air et de l’Espace — Nord 1500-02 Griffon II</a> · Fujimura et al., <a href="https://doi.org/10.4271/951991" rel="noopener">HYPR90-T Turbo Engine Research (SAE 951991)</a> · <a href="https://en.wikipedia.org/wiki/ATREX" rel="noopener">ATREX (위키백과)</a> · <a href="https://www.isas.jaxa.jp/j/enterp/tech/flight/04.shtml" rel="noopener">JAXA ISAS — ATREX</a> · Tanatsugu et al., <a href="https://www.jstage.jst.go.jp/article/jsts/8/2/8_2_38/_article/-char/en" rel="noopener">Development Study on Air Turbo Ramjet (1992)</a> · <a href="appendix2.html#part-h">부록 2 H절 — 수식 카드</a> · <a href="index.html#p16-outline">10편 전체 목차</a>.</p>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p16-ch07.html">
+          <span class="k">이전 글</span>
+          <span class="t">10편 7장. 전 엔진 통합 비교 — 어떤 임무에 어떤 엔진을 고를까</span>
+        </a>
+        <a class="next" href="p17-prologue.html">
+          <span class="k">다음 글</span>
+          <span class="t">11편 프롤로그. 종이비행기부터 우주발사체까지 — 설계의 공통 사슬</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
