@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3장. 챌린지 1·2 복합사이클 가변 흡입구 &amp; 가변 메커니즘 상세 설계 — 바람과 불의 공학</title>
+<meta name="description" content="★ 축소형 vs 실현형 비교 3장(신설). 실제 가변 흡입구 사례(SR-71/YF-12·XB-70·F-15·F-14·Concorde·NASA CCE-LIMX)의 사진·원도면을 출처와 함께 조사한 뒤, 챌린지 1(축소형 35 kg)은 2단 가변 램프(δ1 3.2→11.6° · A_th 6.95→1.50 cm²), 챌린지 2(실현형 503.8 kg)는 3단 가변 램프 + 회전 카울 립 + 스플리터 + 폐쇄 도어 + 쇼크트랩으로 설계. M 2.8→6.0에서 π_d 0.926→0.952(MIL 0.834→0.359 초과), ICR 1.68→26.3, 목 412→26 cm². 4절 링크·볼스크루 액추에이터(최대 힌지 273 N·m ×1.5), 오버센터 래치, 핑거·세라믹 로프 씰, 언스타트 2–8 ms 감지 제어 블록도. 질량 챌린지 1 1.09 kg · 챌린지 2 8.12 kg(잔여 10.91 kg 안). 수식 카드 6개 · 예제 3문항 · 파이썬 스크립트·CSV · 도해 5장.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-ch18.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="3장. 챌린지 1·2 복합사이클 가변 흡입구 & 가변 메커니즘 상세 설계">
+<meta property="og:description" content="★ 축소형 vs 실현형 비교 3장(신설). 실제 가변 흡입구 사례(SR-71/YF-12·XB-70·F-15·F-14·Concorde·NASA CCE-LIMX)의 사진·원도면을 출처와 함께 조사한 뒤, 챌린지 1(축소형 35 kg)은 2단 가변 램프(δ1 3.2→11.6° · A_th 6.95→1.50 cm²), 챌린지 2(실현형 503.8 kg)는 3단 가변 램프 + 회전 카울 립 + 스플리터 + 폐쇄 도어 + 쇼크트랩으로 설계. M 2.8→6.0에서 π_d 0.926→0.952(MIL 0.834→0.359 초과), ICR 1.68→26.3, 목 412→26 cm². 4절 링크·볼스크루 액추에이터(최대 힌지 273 N·m ×1.5), 오버센터 래치, 핑거·세라믹 로프 씰, 언스타트 2–8 ms 감지 제어 블록도. 질량 챌린지 1 1.09 kg · 챌린지 2 8.12 kg(잔여 10.91 kg 안). 수식 카드 6개 · 예제 3문항 · 파이썬 스크립트·CSV · 도해 5장.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-ch18.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/p21-ch18-fig4-aeroperf-sweep.png">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:section" content="★ 축소형 vs 실현형 비교 — 축소형(35 kg)과 실현형(480~503.8 kg)을 같은 기준으로">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "3장. 챌린지 1·2 복합사이클 가변 흡입구 & 가변 메커니즘 상세 설계",
+  "description": "★ 축소형 vs 실현형 비교 3장(신설). 실제 가변 흡입구 사례(SR-71/YF-12·XB-70·F-15·F-14·Concorde·NASA CCE-LIMX)의 사진·원도면을 출처와 함께 조사한 뒤, 챌린지 1(축소형 35 kg)은 2단 가변 램프(δ1 3.2→11.6° · A_th 6.95→1.50 cm²), 챌린지 2(실현형 503.8 kg)는 3단 가변 램프 + 회전 카울 립 + 스플리터 + 폐쇄 도어 + 쇼크트랩으로 설계. M 2.8→6.0에서 π_d 0.926→0.952(MIL 0.834→0.359 초과), ICR 1.68→26.3, 목 412→26 cm². 4절 링크·볼스크루 액추에이터(최대 힌지 273 N·m ×1.5), 오버센터 래치, 핑거·세라믹 로프 씰, 언스타트 2–8 ms 감지 제어 블록도. 질량 챌린지 1 1.09 kg · 챌린지 2 8.12 kg(잔여 10.91 kg 안). 수식 카드 6개 · 예제 3문항 · 파이썬 스크립트·CSV · 도해 5장.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "url": "https://sangwookjin.github.io/p21-ch18.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch18.html",
+  "image": "https://sangwookjin.github.io/assets/img/p21-ch18-fig4-aeroperf-sweep.png",
+  "articleSection": "★ 축소형 vs 실현형 비교 — 축소형(35 kg)과 실현형(480~503.8 kg)을 같은 기준으로",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-compare">★ 축소형 vs 실현형 비교</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21c-outline">★ 축소형 vs 실현형 비교 · 상시 비교책</a>
+        </nav>
+        <p class="eyebrow">★ 축소형 vs 실현형 비교 — 축소형(35 kg)과 실현형(480~503.8 kg)을 같은 기준으로 · 3장 (신설)</p>
+        <span class="chip">★ 축소형 vs 실현형 비교 · 3장 (신설) · 초안</span>
+        <h1>3장. 챌린지 1·2 복합사이클 가변 흡입구 &amp; 가변 메커니즘 상세 설계</h1>
+        <div class="article-meta">
+          <span>2026. 12. 30.</span>
+          <span>약 52분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead"><strong>초안(Draft · 신설).</strong> 복합 사이클이 실제로 돈다는 것은 <strong>흡입구가 마하를 따라 변한다</strong>는 뜻이다. 이 장은 실제로 쓰인 가변 흡입구 여섯(SR-71/YF-12 · XB-70 · F-15 · F-14 · Concorde · NASA CCE-LIMX)의 사진·원도면을 먼저 보고, 그 원리를 <strong>챌린지 1(축소형 35 kg)</strong>은 <strong>2단 가변 램프</strong>, <strong>챌린지 2(실현형 503.8 kg)</strong>는 <strong>3단 가변 램프 + 회전 카울 립 + 모드 분기 스플리터 + 폐쇄 도어 + 쇼크트랩</strong>으로 옮긴다. M 2.8→6.0에서 회복률 π_d 0.926→0.952(MIL-E-5007D 0.834→0.359 넘김), 목 412→26 cm², 최대 힌지 모멘트 273 N·m×1.5, 질량 8.12 kg(잔여 10.91 kg 안) — 기구(4절 링크·볼스크루·오버센터 래치·핑거/세라믹 로프 씰)와 제어(2–8 ms 언스타트 감지)까지 조립도 수준으로 적었다.</p>
+      </header>
+
+      <div class="prose">
+
+        <div class="callout" id="sec0-change">
+          <b>변경 기록 · 2026-12-30 — 신설 (비교 책 3장 · 챌린지 1·2 가변 흡입구 &amp; 가변 메커니즘 상세 설계)</b>
+          <b>이유</b> — 사용자 요청 “챌린지 1, 2의 복합 사이클에 필요한 가변 흡입구 설계를 해주고 가변 메카니즘 설계도 상세히 부탁”, 그리고 같은 날 저녁 지시 “<em>가변 흡입구의 형상에 대해서 검토를 하면서 사례를 먼저 조사하고, 조사한 가변 흡입구의 사진 형상, 스키메틱 다이어그램은 출처를 표기하고 그대로 가져오고, 필요하면 개념도를 따로 그려서 추가</em>”.<br>
+          <strong>이 절차</strong> — 이 장은 <strong>5단계 챌린지 원칙</strong>을 그대로 따른다: ① 목표·운용 포락선 정의(1절) → ② 제약(칸트로비츠·충격선–립 정합·열하중·질량 여유·SBLI·언스타트, 3·4절) → ③ 형상·기구 선택과 근거(2절의 실제 사례 → 3·4·5절) → ④ 동적 시퀀스·공력/기구 하중 검증(6절) → ⑤ 열린 결정·MDO 다음 루프(9절).<br>
+          <strong>표기 원칙</strong> — 앞선 장의 실측값은 <strong>[확인됨]</strong>, 이 장이 새로 푼 형상·각도·면적·질량은 <strong>[파생 설계 추정]</strong>으로 본문과 표에 구분해 적었다. 수치는 모두 <code>assets/downloads/var_inlet_design.py</code>가 같은 이름의 CSV(<code>var_inlet_sweep.csv</code>, 118행)로 다시 내놓는다.<br>
+          <strong>사진·도면 원칙</strong> — 사례 그림은 <strong>다시 그리지 않고</strong> 출처 원문(NASA NTRS PDF 원도면 · 미 공군 문서 · Wikimedia Commons PD/CC)에서 원본 그대로 추출·수록했고, 캡션에 기관·문서번호·Figure 번호·라이선스·원문 링크를, 바로 아래에 <strong>원도면 영어 라벨의 한글 1:1 풀이</strong>를 달았다. 사설 출판물·민간 브로셔 도면은 쓰지 않았다.
+        </div>
+
+        <div class="callout">
+          <b>한눈 요약 (표 18-0) — 가변 흡입구 두 벌</b>
+          <table class="data-table"><thead><tr><th>항목</th><th>챌린지 1 · 축소형 35 kg</th><th>챌린지 2 · 실현형 503.8 kg</th></tr></thead><tbody>
+          <tr><th>흡입구 형식</th><td>2D 배면, <strong>2단 가변 램프</strong> + 모드 분할 스플리터 + 보조·바이패스 문</td><td>2D 배면, <strong>3단 가변 램프 + 회전 카울 립</strong> + 모드 분기 스플리터 + 폐쇄 도어 + 쇼크트랩 블리드</td></tr>
+          <tr><th>기준 치수 [확인됨]</th><td>폭 80 mm · h_lip 43.5 mm · L_r 189 mm · A_cap = A_lip 34.8 cm²</td><td>폭 330 mm · 립 330×210 mm (A_lip 0.0693 m²) · A_cap 0.1437 m² · 램프 0.90 m · A_core 0.0218 m² (α 84.85 %)</td></tr>
+          <tr><th>운용 마하</th><td>M 0.3–2.5(램프 수납·스필) → <strong>M 3.2–5.12</strong>(2단 램프 체결)</td><td>M 0.3–2.5(램프 수납) → M 2.5–3.5(천이) → M 3.5–6.0(DMRJ) → <strong>M &gt; 6.0 폐쇄</strong>(로켓 보호)</td></tr>
+          <tr><th>램프 각도 스케줄</th><td>δ1 3.2°→11.6° · δ2 12.1°→1.3° (합 ≈ 14–15° · β1 20.45° 고정)</td><td>θ 합계 26.0°(M 2.8)→8.6°(M 6.0), Oswatitsch 등압비 3분할 · 회전 립 Z_L 457→181 mm</td></tr>
+          <tr><th>목 · 내수축비</th><td>A_th 6.95→1.50 cm² (정적 설계점 3.49 cm²) · ICR(기하) 5.0→23 · ICR_K 1.30–1.47</td><td>A_th 412→26 cm² (330×125→330×8 mm) · ICR 1.68→26.3 · ICR_K 1.15–1.54</td></tr>
+          <tr><th>회복률 π_d</th><td>0.908–0.925 (MIL-E-5007D 대비 +16~+60 %)</td><td>0.948–0.952 (M 4–6 · MIL 대비 +42~+166 %)</td></tr>
+          <tr><th>메커니즘</th><td>서보 2기(25 kg·cm급) + 크랭크·링크 · 최대 힌지 <strong>2.30 N·m</strong>(M 3.2)</td><td>4절 링크 + 볼스크루 EMA 3기(2.0 kN) · 최대 힌지 <strong>273 N·m</strong>(M 3.0) × 안전율 1.5 = 410 N·m · 오버센터 래치</td></tr>
+          <tr><th>질량 예산 [파생]</th><td><strong>1.09 kg</strong> (건조 25.0 kg의 4.4 %)</td><td><strong>8.12 kg</strong> ≤ 잔여 <strong>10.91 kg</strong> (여유 2.79 kg)</td></tr>
+          </tbody></table>
+        </div>
+
+        <h2 id="sec1">1. 목표 정의와 운용 포락선 (5단계 ①)</h2>
+        <p>먼저 “무엇을 만족하면 합격인가”를 숫자로 못 박는다. 두 챌린지 모두 <strong>앞선 장에서 확인된 기준선</strong>을 출발점으로 삼는다 — 챌린지 1은 축소형 5장(구 3장, <code>p21-ch03</code>)의 2D 배면 흡입구, 챌린지 2는 실현형 1장(구 10장, <code>p21-ch10</code>)·비교 1장(<code>p21-ch13</code>)의 배면 2D 흡입구와 8장 터보램제트 파생(<code>p16-ch08</code>)이다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 18-1. 기준선 실측 [확인됨] — 이 장의 설계가 지켜야 할 치수와 여유</caption>
+            <thead><tr><th>항목</th><th>챌린지 1 (축소형)</th><th>챌린지 2 (실현형)</th></tr></thead>
+            <tbody>
+              <tr><th>기체</th><td>35.0 kg(건조 25.0 + JP-7 6.6 + JP-7/GOX 펄스 3.4) · L 2.40 m · S_ref 0.30 m² · AR 1.65</td><td>503.8 kg(닫힌 해 A) · L 4.463 m · S_ref 1.0375 m² · S_wet 6.744 m² · MRC x 2.299 m</td></tr>
+              <tr><th>흡입구</th><td>2D 배면 흡입구: 폭 b <strong>80 mm</strong> · 립 높이 h_lip <strong>43.5 mm</strong> · 램프 L_r <strong>189 mm</strong>(수평 187.2 mm) · θ 8°</td><td>2D 배면: 폭 <strong>330 mm</strong> · 립 <strong>330×210 mm</strong> · 램프 x 0.850→1.750 m(0.90 m) · θ 8° · A_core 330×66 mm</td></tr>
+              <tr><th>면적</th><td>A_cap = A_lip <strong>34.8 cm²</strong> · η_cap 0.95</td><td>A_cap <strong>0.1437 m²</strong> · A_lip <strong>0.0693 m²</strong> · A_core 0.0218 m² · α = 1 − A_core/A_cap = <strong>84.85 %</strong></td></tr>
+              <tr><th>설계점</th><td>M 4.0 · 18 km · 0.5 kg/s · 충격선–립 체결 β 20.47°(h_lip = L_r(cosθ·tanβ − sinθ))</td><td>M 4.0(기준선 θ 8° · 충격선–립 β 20.50°, tanβ = tan 8° + 0.210/0.90) · M 6 σ 1.997·A_lip 0.1384 ↔ ηA_cap 0.1365</td></tr>
+              <tr><th>운용 통로</th><td>3-DOF 시나리오 C: M 0.30(1.8 km) → M 1.0(18.05) → 2.5(22.4) → 4.0(28.4) → <strong>5.124(32.5 km · 554 s)</strong></td><td>AB 터보 M 0.30(2.0)→2.50(19.0 km) · DMRJ q 30 kPa M 2.50(18.6)→6.00(29.9) · 로켓 4,800 N M 6.0→9.75→M 10@60 km</td></tr>
+              <tr><th>질량 여유</th><td>건조 25.0 kg 안에서 가변 흡입구 목표 <strong>≈ 1.1 kg</strong> [파생]</td><td>잔여 <strong>16.66 kg</strong> → 8장 터보램제트 파생 5.75 kg 사용 → <strong>10.91 kg 남음</strong> (표 8-13)</td></tr>
+              <tr><th>엔진 상수</th><td>RC 터보 250 N · 미니 J58 바이패스 2관 40×31 mm(24.8 cm²) · 서보 밸브 0/48/90° 응답 ≤ 50 ms · DMRJ 목 Ø 28.7 mm(6.5 cm²)</td><td>πc 5.0 · ηc 0.80 · T_t4 1,250 K · ηt 0.86 · πAB 0.93 · T_t7,AB 1,950 K · F_class 2.5 kN</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 18-1. 앞선 장에서 이미 확인된 값만 적었다. 이 장이 새로 정하는 치수(램프각·목 면적·Z_L·질량)는 모두 <strong>[파생 설계 추정]</strong>으로 따로 표시한다.</figcaption>
+        </figure>
+
+        <p><strong>운용 포락선.</strong> 챌린지 1은 “지상시험·천음속(M 0–2.5) → 케이스 C 확장(M 5.124)”의 두 구간이라 램프가 <strong>접히고 펴지는 2모드</strong>만 있으면 된다. 챌린지 2는 “터보(M 0.3–2.5) → 터보램제트 연장(M 2.5–3.5) → DMRJ(M 3.5–6.0) → 상단 로켓(M 6–10)”의 <strong>네 모드</strong>라 램프·립·스플리터·폐쇄 도어가 모두 필요하다. 아래 표는 두 기체의 궤적 통로 위에서 각 마하의 정온도 T₀·정압 p·동압 q·포착 유량 ṁ(ηρV A_cap)을 다시 계산한 것이다(스크립트 출력).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 18-2. 챌린지 1 설계점 — 궤적 C 통로의 대기 상태와 흡입구 응답 [파생 계산]</caption>
+            <thead><tr><th>M</th><th>h [km]</th><th>모드</th><th>T₀ [K]</th><th>p [kPa]</th><th>q [kPa]</th><th>ṁ_cap [kg/s]</th><th>M_lip</th><th>A_th [cm²]</th><th>π_d</th><th>MIL 기준</th></tr></thead>
+            <tbody>
+<tr><td>0.3</td><td>1.80</td><td>램프 수납</td><td>281.40</td><td>81.49</td><td>5.13</td><td>0.34</td><td>—</td><td>—</td><td>0.980</td><td>1.000</td></tr>
+<tr><td>0.8</td><td>10.80</td><td>램프 수납</td><td>245.80</td><td>23.35</td><td>10.46</td><td>0.29</td><td>—</td><td>—</td><td>0.980</td><td>1.000</td></tr>
+<tr><td>1.2</td><td>18.75</td><td>램프 수납</td><td>279.00</td><td>6.67</td><td>6.72</td><td>0.13</td><td>—</td><td>—</td><td>0.992</td><td>0.992</td></tr>
+<tr><td>2.0</td><td>20.60</td><td>램프 수납</td><td>391.10</td><td>4.98</td><td>13.95</td><td>0.16</td><td>—</td><td>—</td><td>0.925</td><td>0.925</td></tr>
+<tr><td>2.5</td><td>22.40</td><td>램프 수납</td><td>492.90</td><td>3.76</td><td>16.44</td><td>0.15</td><td>—</td><td>—</td><td>0.870</td><td>0.870</td></tr>
+<tr><td>2.8</td><td>23.54</td><td>램프 수납</td><td>565.40</td><td>3.15</td><td>17.27</td><td>0.14</td><td>—</td><td>—</td><td>0.834</td><td>0.834</td></tr>
+<tr><td>3.5</td><td>26.40</td><td>2단 램프</td><td>769.50</td><td>2.03</td><td>17.36</td><td>0.11</td><td>2.68</td><td>5.14</td><td><strong>0.925</strong></td><td>0.742</td></tr>
+<tr><td>4.0</td><td>28.40</td><td>2단 램프</td><td>945.20</td><td>1.49</td><td>16.72</td><td>0.09</td><td>3.07</td><td>3.29</td><td><strong>0.917</strong></td><td>0.669</td></tr>
+<tr><td>4.5</td><td>30.40</td><td>2단 램프</td><td>1,146.60</td><td>1.10</td><td>15.64</td><td>0.08</td><td>3.43</td><td>2.23</td><td><strong>0.874</strong></td><td>0.593</td></tr>
+<tr><td>5.0</td><td>32.50</td><td>2단 램프</td><td>1,380.30</td><td>0.81</td><td>14.10</td><td>0.06</td><td>3.75</td><td>1.60</td><td><strong>0.809</strong></td><td>0.513</td></tr>
+<tr><td>5.1</td><td>32.50</td><td>2단 램프</td><td>1,426.80</td><td>0.81</td><td>14.67</td><td>0.06</td><td>3.81</td><td>1.50</td><td><strong>0.795</strong></td><td>0.496</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 18-2. ⚠ 눈여겨볼 점 — 기준선 3장의 설계점(M 4.0 · <strong>18 km · 0.5 kg/s</strong>)과 궤적 C의 M 4.0(<strong>28.4 km</strong>)은 <strong>고도가 다르다</strong>. 궤적 C에서 M 4.0의 포착 유량은 0.092 kg/s(설계점의 18 %), M 5.0은 0.061 kg/s다. 램프 각도는 마하만의 함수라 같지만(δ1 7.98° · δ2 6.10°), 목 면적은 고도에 따라 3.29 cm²(28.4 km) ↔ 3.49 cm²(18 km · 0.5 kg/s)로 달라진다. 이 장의 스케줄 표는 <strong>궤적 C 실제 고도</strong> 기준이고, 18 km 설계점은 예제 2에서 따로 검산한다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 18-3. 챌린지 2 설계점 — 모드별 대기 상태·유량·목·회복률 [파생 계산]</caption>
+            <thead><tr><th>M</th><th>h [km]</th><th>모드</th><th>T₀ [K]</th><th>p [kPa]</th><th>q [kPa]</th><th>ṁ_cap [kg/s]</th><th>M_lip</th><th>A_th [cm²]</th><th>π_d</th><th>MIL 기준</th><th>ICR</th></tr></thead>
+            <tbody>
+<tr><td>0.8</td><td>5.32</td><td>AB 터보 (수납)</td><td>286.00</td><td>51.75</td><td>23.18</td><td>24.79</td><td>—</td><td>—</td><td>0.980</td><td>1.000</td><td>—</td></tr>
+<tr><td>1.2</td><td>10.35</td><td>AB 터보 (수납)</td><td>284.50</td><td>25.05</td><td>25.25</td><td>19.28</td><td>—</td><td>—</td><td>0.980</td><td>0.992</td><td>—</td></tr>
+<tr><td>2.0</td><td>16.30</td><td>AB 터보 (수납)</td><td>390.00</td><td>9.81</td><td>27.47</td><td>12.71</td><td>—</td><td>—</td><td>0.925</td><td>0.925</td><td>—</td></tr>
+<tr><td>2.5</td><td>19.00</td><td>AB 터보 (수납)</td><td>487.50</td><td>6.41</td><td>28.04</td><td>10.38</td><td>—</td><td>—</td><td>0.870</td><td>0.870</td><td>—</td></tr>
+<tr><td>2.8</td><td>19.98</td><td>천이 (3단 램프)</td><td>556.40</td><td>5.49</td><td>30.14</td><td>9.96</td><td>1.74</td><td>411.60</td><td><strong>0.925</strong></td><td>0.834</td><td>1.68</td></tr>
+<tr><td>3.5</td><td>22.90</td><td>천이 (3단 램프)</td><td>757.40</td><td>3.48</td><td>29.81</td><td>7.83</td><td>2.60</td><td>207.90</td><td><strong>0.945</strong></td><td>0.742</td><td>3.33</td></tr>
+<tr><td>4.0</td><td>24.60</td><td>DMRJ</td><td>929.20</td><td>2.67</td><td>29.91</td><td>6.85</td><td>3.10</td><td>131.20</td><td><strong>0.948</strong></td><td>0.669</td><td>5.28</td></tr>
+<tr><td>5.0</td><td>27.50</td><td>DMRJ</td><td>1,344.90</td><td>1.71</td><td>29.96</td><td>5.45</td><td>4.03</td><td>56.08</td><td><strong>0.951</strong></td><td>0.513</td><td>12.36</td></tr>
+<tr><td>6.0</td><td>29.90</td><td>DMRJ</td><td>1,857.70</td><td>1.19</td><td>29.98</td><td>4.52</td><td>4.93</td><td>26.33</td><td><strong>0.952</strong></td><td>0.359</td><td>26.32</td></tr>
+<tr><td>7.0</td><td>38.86</td><td>폐쇄·로켓 (참고)</td><td>2,676.80</td><td>0.32</td><td>11.13</td><td>1.38</td><td>5.81</td><td>13.43</td><td><strong>0.953</strong></td><td>0.240</td><td>51.58</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 18-3. M 0.3–2.5 구간은 램프를 접고(spoiler·보조 문만) π_d를 MIL 기준선으로 둔다(0.98→0.870). M 2.8부터 3단 램프가 체결되고 π_d가 MIL을 앞지른다. M 7.0 줄의 값은 “열어 둔다면”의 참고값이며 운용은 폐쇄 도어 닫힘이다.</figcaption>
+        </figure>
+
+
+        <h2 id="sec2">2. 실제 가변 흡입구 사례 조사 — 사진 · 원도면 스키매틱 · 비교</h2>
+        <p>형상을 정하기 <strong>전에</strong> 실제로 쓰인 가변 흡입구를 먼저 본다. 원칙은 셋이다 — ① <strong>다시 그리지 않는다</strong>(출처 원문의 사진·스키매틱을 그대로 수록), ② 캡션에 기관·문서번호·Figure 번호·라이선스·원문 링크를 단다, ③ 원도면의 영어 라벨을 1:1로 풀어 한글로 옮긴다. 여섯 사례(SR-71/YF-12 · XB-70 · F-15 · F-14 · Concorde · NASA CCE-LIMX)와 보조 사례(고속 고정 흡입구 X-51A/X-43A)를 본 뒤, 표 18-4에서 “어느 사례의 무엇을 가져오고 무엇을 바꿨는가”를 정리한다.</p>
+
+        <h3 id="sec2-1">2-1. SR-71 / YF-12 — 혼합압축 이동 원뿔(스파이크) · 바이패스</h3>
+        <figure class="photo">
+          <img src="assets/img/p22-ch01-fig1-spike-positions.png" width="1600" height="1358" loading="lazy" decoding="async" alt="YF-12/SR-71 흡입구 절단면과 이동 원뿔(spike) 위치를 그린 NASA Dryden 1978년 보고서 Figure 2. 기수 좌향.">
+          <figcaption>그림 18-2-1. <strong>YF-12/SR-71 흡입구 절단면 — 이동 원뿔(spike)의 위치와 충격파.</strong> <span class="credit">출처: NASA Dryden, 《YF-12 Experiments Symposium, Volume 1》(1978), Figure 2 「Cutaway view of the inlet」, p. 24 · NASA NTRS <a href="https://ntrs.nasa.gov/api/citations/19780024112/downloads/19780024112.pdf" rel="noopener">19780024112</a> · Public domain(미국 정부 저작물). 원문 그대로 수록.</span><br>
+          <strong>도면 읽기</strong> — 원뿔이 <em>앞(forward)</em>으로 나오면 큰 포착 면적·작은 충격각(저마하·시동), <em>뒤(aft)</em>로 들어가면 작은 포착 면적·큰 압축(고마하 M 3.2 순항). 원뿔 표면의 경사충격파들이 카울 립에 모이고(충격선–립 체결), 립 뒤에서는 <strong>바이패스 도어</strong>가 흡입 공기의 일부를 엔진 밖으로 빼낸다. 원뿔의 끝이 목(throat)을 만들고 그 뒤가 아음속 디퓨저·터보제트·DMRJ 겸용 애프터버너로 이어진다.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="assets/img/p22-ch01-photo1-front-close.jpg" width="1000" height="1495" loading="lazy" decoding="async" alt="SR-71 흡입구 앞쪽에서 이동 원뿔과 바이패스 도어를 클로즈업한 미 공군 사진.">
+          <figcaption>그림 18-2-2. <strong>SR-71 흡입구 클로즈업 — 원뿔의 실제 형상.</strong> <span class="credit">사진: U.S. Air Force, Tech. Sgt. Michael Haggerty · <a href="https://commons.wikimedia.org/wiki/Category:Lockheed_SR-71_Blackbird" rel="noopener">Wikimedia Commons</a> · Public domain(미국 정부 저작물).</span></figcaption>
+        </figure>
+        <p><strong>우리 설계가 가져온 것</strong> — “충격선을 립에 고정하고, 남는 공기는 바이패스로 뺀다”는 원리(<em>충격선–립 체결</em>, <em>오버보드 바이패스</em>), 그리고 언스타트 시 원뿔을 뒤로 밀어 재시동하는 절차. <strong>바꾼 것</strong> — 챌린지 1·2는 원뿔(축대칭) 대신 <strong>2D 평면 램프</strong>를 쓴다. 배면 흡입구의 폭이 80 mm·330 mm로 좁고, 평판 램프가 제작·링크 구동에 유리하며, 2D 평면에서만 3장의 기준선 충격파 공식(h_lip = L_r(cosθ tanβ − sinθ))이 그대로 성립하기 때문이다.</p>
+
+        <h3 id="sec2-2">2-2. XB-70 — 2D 3단 가변 램프 + 바이패스 도어 + 자동 제어</h3>
+        <figure class="photo">
+          <img src="assets/img/p21-ch18-case-xb70-schematic.png" width="1700" height="980" loading="lazy" decoding="async" alt="XB-70 흡입구와 충격파 계통을 왼쪽 측면 윗면도로 그린 NASA TN D-5827 Figure 2. Variable-throat ramps, bypass doors, terminal shock position 라벨.">
+          <figcaption>그림 18-2-3. <strong>XB-70 공기 유입 흡입구와 충격파 계통 — 윗면도(왼쪽).</strong> <span class="credit">출처: NASA TN D-5827 《Investigation of a Digital Simulation of the XB-70 Inlet and Its Control》(1966), Figure 2 「Schematic drawing of the XB-70 air-induction inlet and shock-wave system. Top view, left side」 · NASA NTRS <a href="https://ntrs.nasa.gov/api/citations/19700019033/downloads/19700019033.pdf" rel="noopener">19700019033</a> · Public domain(미국 정부 저작물). 원문 그대로 수록.</span><br>
+          <strong>영어 라벨 한글 1:1 풀이</strong> — <em>Variable-throat ramps</em>(가변 목 램프: 램프를 움직여 목 면적을 바꾼다) · <em>Bypass doors</em>(바이패스 도어: 립 뒤 여분 공기를 측면으로 빼낸다) · <em>Terminal shock position — low / normal / high performance</em>(말단 충격파 위치: 저성능·정상·고성능 3자리) · <em>Engine-face plane</em>(엔진 면: 압축기 입구 단면) · <em>Aircraft centerline</em>(기체 중심선).</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="assets/img/p21-ch18-case-xb70-exhibit3.png" width="1700" height="1192" loading="lazy" decoding="async" alt="XB-70 가변 흡입구 단면도(수록 시 90도 회전). Fixed ramps, variable ramps, bypass, terminal shock, subsonic, throat, supersonic 라벨.">
+          <figcaption>그림 18-2-4. <strong>XB-70 가변 흡입구 단면 — EXHIBIT 3 「VARIABLE GEOMETRY INLET」.</strong> <span class="credit">출처: North American Rockwell · USAF, 《B-70 Aircraft Study Final Report, Vol. IV》(SD 72-SH-0003, 1972), p. IV-10, Exhibit 3 · NASA NTRS <a href="https://ntrs.nasa.gov/api/citations/19950002361/downloads/19950002361.pdf" rel="noopener">19950002361</a> · Public domain(미 정부 계약 연구보고서). 원문을 90° 돌려 수록.</span><br>
+          <strong>영어 라벨 한글 1:1 풀이</strong> — <em>Fixed ramps</em>(고정 램프: 앞의 둔한 압축면) · <em>Variable ramps</em>(가변 램프: 뒤의 회전 램프 3단) · <em>Terminal shock</em>(말단 충격파: 덕트 안에 서는 수직충격파) · <em>Throat</em>(목: 가장 좁은 단면) · <em>supersonic</em>(초음속) · <em>subsonic</em>(아음속) · <em>Bypass</em>(바이패스: 목 뒤로 빼는 공기) · <em>A / V³</em>(단면 A와 체적 흐름 표시).</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="assets/img/p21-ch18-case-xb70-intake.jpg" width="1400" height="937" loading="lazy" decoding="async" alt="미국 공군 국립박물관에 전시된 XB-70A 발키리의 흡입구 램프 실제 형상 사진.">
+          <figcaption>그림 18-2-5. <strong>XB-70A 흡입구 상세 — 박물관 소장 실기.</strong> <span class="credit">사진: Roland Turner · <a href="https://commons.wikimedia.org/wiki/File:XB-70A_Valkyrie_intake_detail,_National_Museum_of_the_US_Air_Force,_Dayton,_Ohio,_USA._(31586447447).jpg" rel="noopener">Wikimedia Commons</a> · CC BY-SA 2.0 (축소).</span> 램프의 구획선과 액추에이터 계통, 덕트 접근 패널이 보인다.</figcaption>
+        </figure>
+        <p><strong>가져온 것</strong> — 2D <strong>3단 램프 + 가변 목</strong>, 립 뒤 <strong>바이패스 도어</strong>, 말단 충격파 위치를 압력으로 감시하는 <strong>디지털 제어</strong>. XB-70은 M 3에서 외부 충격파가 립에서 M 2.3, 목에서 M 1.3, 유동 면적이 1/4(압축비 ≈ 10)로 줄어드는 설계였다(SD 72-SH-0003 p. IV-7). <strong>바꾼 것</strong> — XB-70은 고정 램프+가변 램프를 섞었지만, 우리 챌린지 2는 <strong>세 판 모두 가변</strong>으로 두고 <strong>회전 카울 립</strong>을 더해 립 높이 Z_L(M)로 충격선–립을 맞춘다.</p>
+
+        <h3 id="sec2-3">2-3. F-15 — 2D 3단 램프 · 가변 바이패스/디퓨저 램프 · EAIC 전자 제어</h3>
+        <figure class="photo">
+          <img src="assets/img/p21-ch18-case-f15-schematic.png" width="1700" height="1251" loading="lazy" decoding="async" alt="NASA Dryden F-15 추진 계통 문서의 F-15 Air Induction System 흑백 원도면. Cowl, cowl actuator, cowl angle, third ramp angle, first ramp pivot, cowl lip, diffuser ramp actuator, diffuser ramp, bypass door position, engine, stabilator 라벨.">
+          <figcaption>그림 18-2-6. <strong>F-15 공기 유입 계통(Air Induction System) 원도면.</strong> <span class="credit">출처: NASA Dryden, 《F-15 Propulsion System》(F-15 PROPULSION SYSTEM — NASA Dryden 웹 문서, 1995), 「F-15 Air Induction System」 · NASA NTRS <a href="https://ntrs.nasa.gov/api/citations/19950026591/downloads/19950026591.pdf" rel="noopener">19950026591</a> · Public domain(미국 정부 저작물). 원문 그대로 수록.</span><br>
+          <strong>영어 라벨 한글 1:1 풀이</strong> — <em>Cowl</em>(카울: 입구 위 벽) · <em>Cowl Lip</em>(카울 립: 입구 앞날) · <em>Cowl Actuator</em>(카울 액추에이터) · <em>Cowl Angle</em>(카울 각도) · <em>First Ramp Pivot</em>(1번 램프 회전축) · <em>Third Ramp Angle</em>(3번 램프 각도) · <em>Diffuser Ramp</em>(디퓨저 램프: 목 뒤 아래 램프) · <em>Diffuser Ramp Actuator</em>(디퓨저 램프 액추에이터) · <em>Bypass Door Position</em>(바이패스 도어 위치: 목 뒤 여분 공기 배출) · <em>Engine</em>(엔진) · <em>Stabilator</em>(전가동 수평꼬리날개).</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="assets/img/p23-ch02-photo1-f15ex.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="F-15EX 전투기의 흡입구 부근을 아래에서 올려다본 실제 사진.">
+          <figcaption>그림 18-2-7. <strong>F-15EX 흡입구 — 가변 램프 3단이 들어 있는 2D 흡입구.</strong> <span class="credit">사진: Ethan Wagner · <a href="https://commons.wikimedia.org/wiki/File:F-15EX_Eagle_II.jpg" rel="noopener">Wikimedia Commons</a> · Public domain(미국 정부 저작물, 축소).</span></figcaption>
+        </figure>
+        <p><strong>가져온 것</strong> — <strong>1번 램프가 마하수·전온도·받음각으로, 3번 램프가 마하수·전온도로, 바이패스 도어가 마하수·덕트 마하로</strong> 스케줄되고 <strong>2번 램프는 1·3번에 종속(연동 링크)</strong>되는 구조(F-15의 EAIC). 이 “종속 램프 = 4절 링크”가 우리 3단 램프 기구(5절 A)의 직접 모델이다. <strong>바꾼 것</strong> — F-15는 고정 립이고 최대 M 2.5, 우리 챌린지 2는 M 6까지 가므로 <strong>립을 회전</strong>시켜 충격선–립 체결을 지키고, 목을 412→26 cm²까지 <strong>가변 목</strong>으로 닫는다. EAIC 제어 블록도는 6절(그림 18-6-1)에 다시 쓴다.</p>
+
+        <h3 id="sec2-4">2-4. F-14 — 2D 가변 램프 3단(최대 M 2.34, 시험 2.5)</h3>
+        <figure class="photo">
+          <img src="assets/img/p21-ch18-case-f14-inlet.jpg" width="1400" height="1094" loading="lazy" decoding="async" alt="F-14 흡입구 조립체를 운반 대차에 올려 측면에서 찍은 샌디에이고 항공우주 박물관 기록 사진.">
+          <figcaption>그림 18-2-8. <strong>F-14 흡입구 조립체(출고 초기 · 대차 위 측면).</strong> <span class="credit">사진: San Diego Air &amp; Space Museum Archives · <a href="https://commons.wikimedia.org/wiki/File:Catalog_26_0008449_410896463_Piction_ID_-F-14_Inlet_at_Riverside_Plant_(55618660587).jpg" rel="noopener">Wikimedia Commons</a> · Public domain(축소).</span></figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="assets/img/p23-ch02-photo2-f14.jpg" width="1280" height="850" loading="lazy" decoding="async" alt="박물관에 전시된 F-14 전투기의 흡입구 모습.">
+          <figcaption>그림 18-2-9. <strong>F-14 흡입구(박물관 실기).</strong> <span class="credit">사진: Babbage · <a href="https://commons.wikimedia.org/wiki/Category:Grumman_F-14_Tomcat" rel="noopener">Wikimedia Commons</a> · CC BY-SA 2.5 (축소).</span></figcaption>
+        </figure>
+        <p><strong>정직한 공백</strong> — F-14의 가변 램프 스키매틱(원도면)은 NASA NTRS·Wikimedia Commons를 뒤져도 <strong>공개 PD 원도면을 찾지 못했다</strong>(1995년 NASA Dryden F-15 문서 같은 공개 도면이 없다). 그래서 F-14는 <strong>PD 사진 2장</strong>으로만 수록하고, 수치(3단 램프·M 2.34·시험 2.5)는 14편 2장(<code>p23-ch02</code>)의 문헌 정리를 그대로 인용한다. <strong>가져온 것</strong> — 3단 램프의 각도 스케줄 방향(마하 증가 → 램프 각 증가)과 “목 뒤 디퓨저 램프로 유량을 맞춘다”는 구조.</p>
+
+        <h3 id="sec2-5">2-5. Concorde — 2D 2단 가변 램프 + 스필 문 · 저마하 보조 문</h3>
+        <figure class="photo">
+          <img src="assets/img/p21-ch18-case-concorde-intake.png" width="960" height="842" loading="lazy" decoding="async" alt="콩코드 가변 흡입구의 이륙, 초음속, 엔진 정지 세 상태를 그린 PD 도판. Moveable ramps, spill door/intake flap 라벨.">
+          <figcaption>그림 18-2-10. <strong>Concorde 가변 흡입구 — 이륙 · 초음속 · 엔진 정지.</strong> <span class="credit">그림: Burbank(MacMoreno) · <a href="https://commons.wikimedia.org/wiki/File:Concordeintake.svg" rel="noopener">Wikimedia Commons — File:Concordeintake.svg</a> · Public domain(작성자 기증). 원문 그대로 수록.</span><br>
+          <strong>영어 라벨 한글 1:1 풀이</strong> — <em>CONCORDE VARIABLE INTAKE AT TAKE-OFF</em>(이륙 상태의 콩코드 가변 흡입구) · <em>SUPERSONIC</em>(초음속 · 노란 점선이 충격선 다발) · <em>ENGINE SHUT DOWN</em>(엔진 정지 · 스필 문을 열어 공기를 밖으로 흘리는 자세) · <em>Moveable ramps</em>(이동 램프: 2단 평판 램프) · <em>Spill door / Intake flap</em>(스필 문 / 흡입 플랩: 립 아래 문).</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="assets/img/p23-ch02-photo3-concorde.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="전시된 콩코드 초음속 여객기의 흡입구 부분 실제 사진.">
+          <figcaption>그림 18-2-11. <strong>Concorde 흡입구 실기.</strong> <span class="credit">사진: Alpacaaviator · <a href="https://commons.wikimedia.org/wiki/Category:Concorde" rel="noopener">Wikimedia Commons</a> · CC BY-SA 4.0 (축소).</span></figcaption>
+        </figure>
+        <p><strong>가져온 것</strong> — <strong>“엔진이 필요로 하지 않는 공기는 문으로 흘려보낸다”</strong>: 립 아래 <em>스필 문/보조 문</em>과 목 뒤 <em>바이패스</em>. Concorde는 엔진에 M 0.5 상당의 아음속 공기를 넣고(M 2.04), 엔진 정지 시에는 스필 문을 열어 흡입구를 ‘흘리는’ 상태로 둔다. <strong>바꾼 것</strong> — Concorde의 램프는 2단 평판(위·아래)이고 제어가 아날로그-전자 혼합이었으나, 우리는 <strong>3단(V자형 배면 램프) + 디지털 스케줄러</strong>다. <strong>또 가져온 것</strong> — “지상/저마하 이륙 자세에서는 램프를 접고 보조 문을 연다”는 자세(그림 18-2-10 위 패널)가 우리 챌린지 1·2의 <em>터보 모드(램프 수납 · 보조/블로우인 문 열림)</em>와 같다.</p>
+
+        <h3 id="sec2-6">2-6. NASA GRC CCE-LIMX / HiTECC — 터보기반 복합사이클(TBCC) 시험 모델</h3>
+        <figure class="photo">
+          <img src="assets/img/p21-ch18-case-cce-limx.png" width="1700" height="763" loading="lazy" decoding="async" alt="NASA GRC TBCC 시험 모델 CCE-LIMX 풍동 설치 도면. Tunnel ceiling, pivot for AoA, variable ramp, pre-compression forebody plate, low-speed cowl/splitter, high speed cowl, isolator, overboard bypass, low-speed plug, high-speed plug, tunnel floor 라벨.">
+          <figcaption>그림 18-2-12. <strong>CCE-LIMX(TBCC 시험 모델) — 풍동 설치 단면.</strong> <span class="credit">출처: NASA/TM—2012-217714, Csank &amp; Stueber, 「A Turbine Based Combined Cycle Engine Inlet Model and Mode Transition Simulation Based on HiTECC Tool」(2012), Figure 1 · NASA NTRS <a href="https://ntrs.nasa.gov/api/citations/20120014385/downloads/20120014385.pdf" rel="noopener">20120014385</a> · Public domain(미국 정부 저작물). 원문 그대로 수록.</span><br>
+          <strong>영어 라벨 한글 1:1 풀이</strong> — <em>Tunnel Ceiling / Tunnel Floor</em>(풍동 천장 / 바닥) · <em>Pivot for AoA</em>(받음각 회전축) · <em>Variable Ramp</em>(가변 램프) · <em>Pre-compression forebody plate</em>(전압축 전방동체 평판) · <em>Low-Speed Cowl/Splitter</em>(저속 카울/스플리터) · <em>High Speed Cowl</em>(고속 카울: 상단) · <em>Isolator</em>(격리부: 목과 연소기 사이 덕트) · <em>Overboard Bypass</em>(오버보드 바이패스) · <em>Low-Speed Plug / High-Speed Plug</em>(저속/고속 플러그: 격리부 뒤 가운데 몸체) · <em>Flow →</em>(유동 →).</figcaption>
+        </figure>
+        <p><strong>가져온 것</strong> — NASA가 TBCC <strong>모드 천이</strong>를 풍동에서 시험할 때 쓰는 구도가 우리 챌린지 2와 <strong>똑같다</strong>: 전압축 램프 → 위쪽 고속 카울·아래쪽 저속 카울 → <strong>스플리터</strong>(코어/바이패스 분기) → 격리부 → 오버보드 바이패스. <strong>다른 점</strong> — CCE-LIMX는 계측·시험용 모델이라 스플리터와 카울이 고정에 가깝고, 우리 챌린지 2는 스플리터를 0–90° 돌리고 고속 카울 립을 회전시킨다. 이 그림의 라벨(스플리터·격리부·오버보드 바이패스)을 이 장은 그대로 쓴다.</p>
+        <p><strong>보조 — 극초음속 고정 흡입구(X-51A/X-43A).</strong> M 5~10의 작은 극초음속 시험체(X-51A, X-43A)는 <strong>가변 기구가 거의 없다</strong>(<code>p16-ch09-photo4-x51a-b52.jpg</code> — NASA PD 사진). 연료 분사량으로 엔진을 스로틀하고, 흡입구는 고정 형상계(Forebody 압축면)로 끝난다. 그래서 우리 챌린지 2도 M 6 이상(로켓 구간)에서는 <strong>가변을 멈추고 폐쇄 도어만 닫는다</strong>.</p>
+
+        <h3 id="sec2-7">2-7. 사례 → 우리 설계로의 이전 (표 18-4)</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 18-4. 실제 사례에서 가져온 것과 바꾼 것 — “왜 이 형상인가”의 답</caption>
+            <thead><tr><th>설계 선택</th><th>가져온 사례</th><th>바꾼 점 · 이유</th></tr></thead>
+            <tbody>
+              <tr><th>2D 평면 램프 (원뿔 대신)</th><td>XB-70 · F-15 · F-14 · Concorde (SR-71 원뿔은 원리만)</td><td>배면 흡입구 폭 80·330 mm의 좁은 2D 단면 — 평판이 제작·링크 구동에 유리, 3장의 2D 충격파 공식 그대로 성립</td></tr>
+              <tr><th>램프 2단(챌린지 1) / 3단(챌린지 2)</th><td>F-15 3단(2번 램프 종속 연동 링크) · Concorde 2단</td><td>챌린지 1은 35 kg·80 mm 폭이라 2단과 무릎 1개(서보 2기)로 최소화. 챌린지 2는 M 6의 압축비가 커서 3단</td></tr>
+              <tr><th>충격선–립 체결(β1 고정)</th><td>SR-71(원뿔 이동) · XB-70(램프 이동)</td><td>챌린지 1은 립 고정(β_lip 20.45° 고정)으로 δ1을 역풀이, 챌린지 2는 립 회전(Z_L 457→181 mm)으로 β1(M)을 따라간다</td></tr>
+              <tr><th>모드 분기 스플리터</th><td>NASA CCE-LIMX(저속/고속 카울·스플리터) · F-15 디퓨저 램프</td><td>CCE-LIMX의 고정 스플리터를 <strong>0–90° 회전 도어</strong>로 바꿈(코어 15.15 % ↔ DMRJ 84.85 %)</td></tr>
+              <tr><th>보조(블로우인)·스필 문</th><td>Concorde 스필 문/흡입 플랩(이륙·엔진 정지)</td><td>챌린지 1은 천음속·터보를 위해, 챌린지 2는 스필 대신 쇼크트랩 블리드 + 바이패스</td></tr>
+              <tr><th>오버보드 바이패스</th><td>SR-71 · XB-70 · CCE-LIMX</td><td>목 뒤 여분 공기를 빼서 유량 맞춤·언스타트 배출(챌린지 2); 챌린지 1은 미니 J58 2관 40×31 mm</td></tr>
+              <tr><th>고마하 흡입구 폐쇄</th><td>X-51A/X-43A 고정 흡입구(가변 없음) · Concorde 엔진 정지 자세</td><td>M &gt; 6 로켓 보호: 폐쇄·격리 도어 + 오버센터 래치(무전원 잠금)</td></tr>
+              <tr><th>제어(압력 기반 언스타트)</th><td>F-15 EAIC(마하·전온도·AoA 스케줄) · XB-70 디지털 시뮬레이션(TN D-5827)</td><td>EAIC 스케줄에 <strong>고속 압력 감지(2–8 ms) → 덤프 밸브 하드와이어 트립</strong>을 더했다(6절)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 18-4. “어느 실제 사례에서 가져왔고 왜 바꿨는지”를 한 줄씩 연결했다. 모든 사례 그림은 2-1~2-6에서 원본 그대로 수록했다(그림 18-2-1~18-2-12).</figcaption>
+        </figure>
+
+
+        <h2 id="sec3">3. 챌린지 1 (축소형 35 kg) 가변 흡입구 상세 설계 (5단계 ②③)</h2>
+        <h3 id="sec3-1">3-1. 제약 ② — 이 기체에서 가변 흡입구가 넘어야 하는 네 벽</h3>
+        <ul>
+          <li><strong>칸트로비츠 시동 한계</strong> — 내수축비 ICR이 립 마하 M_lip의 한계 ICR_K(M_lip)을 넘으면 고정 목으로는 시동(스타트)할 수 없다. 우리 체결 스케줄에서 M_lip 2.4–3.9 → ICR_K 1.30–1.48. 설계 ICR(기하)은 5.0–24로 훨씬 크므로 <strong>시작용 목 개방(ICR_start 1.20)</strong>을 따로 둔다(그림 18-4a).</li>
+          <li><strong>충격선–립 체결</strong> — 기준선 3장의 <em>단일 램프 8°는 M 4.0에서만</em> 충격선이 립에 닿았다(β 20.47°). M 3.0에서는 β 25.6°(+19.8 mm 립 위 유출), M 5.0에서는 17.6°(−10.6 mm)였다. 2단 가변 램프는 β1을 20.45°로 <strong>고정</strong>한 채 δ1(M)으로 체결을 유지한다.</li>
+          <li><strong>열</strong> — 램프 뒤 정온도 T₂ 311 K(M 3.2) → 369 K(M 5.2) — Al 6061/7075가 충분하고 선단만 Ti-6Al-4V. 모드 분할 도어·언스타트를 견디는 밸브 응답 ≤ 50 ms(서보 0/48/90°).</li>
+          <li><strong>질량 35 kg</strong> — 건조 25.0 kg 안에서 <strong>≈ 1.1 kg</strong>만 쓸 수 있다(4.4 %). 그래서 서보 2기(25 kg·cm급) + 크랭크·링크의 가장 단순한 기구를 고른다.</li>
+        </ul>
+
+        <h3 id="sec3-2">3-2. 형상 선택 ③ — 2단 가변 램프 + 모드 분할 스플리터 + 보조 문 + 바이패스</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch18-fig1-ch1-inlet-arch.png?v=20261230a" width="2400" height="740" loading="lazy" decoding="async" alt="챌린지 1 2단 가변 램프 흡입구 단면 2패널: (a) 터보·천음속 모드에서는 램프 수납과 보조 문 열림, (b) 고속 DMRJ 모드에서는 램프1 7.98도, 램프2 6.10도, 충격선 2장이 고정 립에 체결, 스플리터 닫힘.">
+          <figcaption>그림 18-1. <strong>챌린지 1 가변 흡입구 단면 — (a) 터보·천음속 모드 vs (b) 고속 램·DMRJ 모드.</strong> (a) 램프를 접으면(δ=0) 동체 윗면과 한 면이 되고, <em>보조(블로우인) 문</em>과 <em>바이패스 문</em>(서보 0° · β 0.85)이 열려 천음속·터보 공기를 받는다. (b) 2단 램프가 δ1 7.98° + δ2 6.10°로 펴지고, 앞끝(팁)과 무릎(x 84.2 mm)에서 난 두 충격선이 <strong>고정 립(x 187.2 mm · Z_L 69.8 mm)</strong>에 함께 모인다(β1 20.45°). 스플리터를 닫아 DMRJ 유로로 전량을 보내고, 바이패스 문·보조 문을 닫는다. 차트: <code>charts_p21_ch18.py</code>.</figcaption>
+        </figure>
+
+        <p><strong>스케줄의 원리.</strong> 챌린지 1의 2단 램프는 두 가지 조건을 동시에 풀어 정한다. ① <strong>δ1(M)</strong>: 첫 충격파가 고정 립에 닿는다 — β1(M, δ1) = β_lip = 20.451°(tan β_lip = Z_L/X_L = 69.8/187.2). ② <strong>δ2(M)</strong>: 무릎(x 84.2 mm)에서 난 둘째 충격파도 같은 립에 닿는다 — tan(δ1 + β2) = (Z_L − x_knee tan δ1)/(X_L − x_knee). 무릎을 수평 길이의 45 %(84.2 mm)로 잡은 이유는 “M 5.0에서도 δ2 해가 있는 가장 앞쪽”이 45 %였고 38 %(70 mm)에서는 해가 사라졌기 때문이다(파이썬 탐색).</p>
+        <p><strong>M &lt; 3.2는 램프 수납.</strong> M 2.4 이하에서는 β_lip 20.45°가 최대 편향각을 넘어 δ1 해가 없다(충격선이 립에 닿을 수 없다). 이 구간은 램프를 접고(δ=0) 보조 문을 연 천음속·터보 모드다(표 18-2의 π_d = MIL 기준선).</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 18-5. 챌린지 1 2단 가변 램프 스케줄 [파생 설계 추정] — 궤적 C 고도, β1 20.45° 고정, M 3.2–5.1</caption>
+            <thead><tr><th>M</th><th>h [km]</th><th>δ1 [°]</th><th>δ2 [°]</th><th>β1 [°]</th><th>M_lip</th><th>π_shock</th><th>π_d</th><th>MIL</th><th>여유 [%]</th><th>A_th [cm²]</th><th>CR = ICR</th><th>ICR_K</th><th>시동여유 [%]</th><th>T₂ [N·m]</th></tr></thead>
+            <tbody>
+<tr><td>3.2</td><td>25.14</td><td>3.19</td><td>12.06</td><td>20.45</td><td>2.42</td><td>0.9366</td><td><strong>0.908</strong></td><td>0.783</td><td>15.97</td><td>6.95</td><td>5.01</td><td>1.300</td><td>8.52</td><td>2.30</td></tr>
+<tr><td>3.3</td><td>25.56</td><td>3.97</td><td>11.12</td><td>20.45</td><td>2.51</td><td>0.9447</td><td><strong>0.915</strong></td><td>0.769</td><td>19.02</td><td>6.27</td><td>5.55</td><td>1.320</td><td>9.80</td><td>2.21</td></tr>
+<tr><td>3.4</td><td>25.98</td><td>4.69</td><td>10.25</td><td>20.45</td><td>2.60</td><td>0.9506</td><td><strong>0.921</strong></td><td>0.755</td><td>21.92</td><td>5.67</td><td>6.14</td><td>1.330</td><td>10.98</td><td>2.13</td></tr>
+<tr><td>3.5</td><td>26.40</td><td>5.35</td><td>9.43</td><td>20.45</td><td>2.68</td><td>0.9544</td><td><strong>0.925</strong></td><td>0.742</td><td>24.70</td><td>5.14</td><td>6.77</td><td>1.350</td><td>12.09</td><td>2.05</td></tr>
+<tr><td>3.6</td><td>26.80</td><td>5.96</td><td>8.67</td><td>20.45</td><td>2.76</td><td>0.9563</td><td><strong>0.927</strong></td><td>0.728</td><td>27.36</td><td>4.68</td><td>7.44</td><td>1.360</td><td>13.12</td><td>1.97</td></tr>
+<tr><td>3.7</td><td>27.20</td><td>6.52</td><td>7.96</td><td>20.45</td><td>2.84</td><td>0.9563</td><td><strong>0.927</strong></td><td>0.713</td><td>29.90</td><td>4.27</td><td>8.16</td><td>1.370</td><td>14.08</td><td>1.90</td></tr>
+<tr><td>3.8</td><td>27.60</td><td>7.04</td><td>7.30</td><td>20.45</td><td>2.92</td><td>0.9545</td><td><strong>0.925</strong></td><td>0.699</td><td>32.33</td><td>3.90</td><td>8.92</td><td>1.380</td><td>14.98</td><td>1.83</td></tr>
+<tr><td>3.9</td><td>28.00</td><td>7.53</td><td>6.68</td><td>20.45</td><td>3.00</td><td>0.9511</td><td><strong>0.921</strong></td><td>0.684</td><td>34.67</td><td>3.58</td><td>9.73</td><td>1.390</td><td>15.83</td><td>1.76</td></tr>
+<tr><td>4.0</td><td>28.40</td><td>7.98</td><td>6.10</td><td>20.45</td><td>3.07</td><td>0.9461</td><td><strong>0.917</strong></td><td>0.669</td><td>36.92</td><td>3.29</td><td>10.59</td><td>1.400</td><td>16.62</td><td>1.69</td></tr>
+<tr><td>4.1</td><td>28.80</td><td>8.40</td><td>5.56</td><td>20.45</td><td>3.15</td><td>0.9396</td><td><strong>0.910</strong></td><td>0.654</td><td>39.10</td><td>3.03</td><td>11.50</td><td>1.410</td><td>17.36</td><td>1.62</td></tr>
+<tr><td>4.2</td><td>29.20</td><td>8.79</td><td>5.05</td><td>20.45</td><td>3.22</td><td>0.9319</td><td><strong>0.903</strong></td><td>0.639</td><td>41.22</td><td>2.80</td><td>12.45</td><td>1.420</td><td>18.05</td><td>1.56</td></tr>
+<tr><td>4.3</td><td>29.60</td><td>9.15</td><td>4.57</td><td>20.45</td><td>3.29</td><td>0.9229</td><td><strong>0.894</strong></td><td>0.624</td><td>43.29</td><td>2.59</td><td>13.45</td><td>1.420</td><td>18.70</td><td>1.50</td></tr>
+<tr><td>4.4</td><td>30.00</td><td>9.50</td><td>4.12</td><td>20.45</td><td>3.36</td><td>0.9129</td><td><strong>0.884</strong></td><td>0.609</td><td>45.33</td><td>2.40</td><td>14.50</td><td>1.430</td><td>19.32</td><td>1.44</td></tr>
+<tr><td>4.5</td><td>30.40</td><td>9.81</td><td>3.70</td><td>20.45</td><td>3.43</td><td>0.9018</td><td><strong>0.874</strong></td><td>0.593</td><td>47.35</td><td>2.23</td><td>15.60</td><td>1.440</td><td>19.90</td><td>1.38</td></tr>
+<tr><td>4.6</td><td>30.82</td><td>10.11</td><td>3.30</td><td>20.45</td><td>3.49</td><td>0.8899</td><td><strong>0.862</strong></td><td>0.577</td><td>49.37</td><td>2.08</td><td>16.75</td><td>1.450</td><td>20.44</td><td>1.32</td></tr>
+<tr><td>4.7</td><td>31.24</td><td>10.40</td><td>2.93</td><td>20.45</td><td>3.56</td><td>0.8772</td><td><strong>0.850</strong></td><td>0.561</td><td>51.42</td><td>1.94</td><td>17.94</td><td>1.450</td><td>20.96</td><td>1.27</td></tr>
+<tr><td>4.8</td><td>31.66</td><td>10.66</td><td>2.57</td><td>20.45</td><td>3.62</td><td>0.8638</td><td><strong>0.837</strong></td><td>0.545</td><td>53.50</td><td>1.81</td><td>19.18</td><td>1.460</td><td>21.44</td><td>1.21</td></tr>
+<tr><td>4.9</td><td>32.08</td><td>10.91</td><td>2.24</td><td>20.45</td><td>3.69</td><td>0.8498</td><td><strong>0.823</strong></td><td>0.529</td><td>55.64</td><td>1.70</td><td>20.47</td><td>1.460</td><td>21.90</td><td>1.16</td></tr>
+<tr><td>5.0</td><td>32.50</td><td>11.14</td><td>1.92</td><td>20.45</td><td>3.75</td><td>0.8352</td><td><strong>0.809</strong></td><td>0.513</td><td>57.86</td><td>1.60</td><td>21.81</td><td>1.470</td><td>22.33</td><td>1.11</td></tr>
+<tr><td>5.1</td><td>32.50</td><td>11.36</td><td>1.62</td><td>20.45</td><td>3.81</td><td>0.8202</td><td><strong>0.795</strong></td><td>0.496</td><td>60.10</td><td>1.50</td><td>23.19</td><td>1.470</td><td>22.74</td><td>1.13</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 18-5. ICR = A_lip/A_th(기하, A_lip = A_cap 34.8 cm²). “시동여유” = ICR_K/ICR_start − 1 (ICR_start 1.20). <strong>기하 ICR이 유동 기준보다 2배 큰 것</strong>은 기준선이 립 면 = 포착 면(A_cap 34.8 cm²)으로 보수적으로 잡았기 때문이다 — 실제 속도뭉치(stream tube)는 σ ≈ 1.9만큼 줄어든 ICR_isen(M_lip) 2.5–9.0을 따른다(표의 끝에서 두 번째 전 열 ICR_K와 그림 18-4a).</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 18-6. 챌린지 1 치수·각도·재료 요약 (기준선 [확인됨] vs 이 장 [파생])</caption>
+            <thead><tr><th>부품</th><th>치수 · 각도</th><th>재료</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>램프 1 (팁 힌지)</th><td>L1 = x_knee/cos δ1 = 84.5 mm · 폭 80 mm · δ1 3.2°→11.6°</td><td>Al 7075-T6 판 3 mm + <strong>Ti-6Al-4V 선단 4 mm</strong></td><td>M 4–5 정온도 330–370 K — Al로 충분, 앞끝만 Ti</td></tr>
+              <tr><th>램프 2 (무릎 힌지)</th><td>L2 = (187.2 − 84.2)/cos(δ1+δ2) ≈ 106 mm · δ2 12.1°→1.3°</td><td>Al 6061-T6 판 3 mm</td><td>무릎 핀 x 84.2 mm (45 %)</td></tr>
+              <tr><th>경첩 핀 · 부싱</th><td>Ø 4 mm · 긴 홀(열팽창) ±0.5 mm</td><td>Ti-6Al-4V / 알루미늄 청동 부싱</td><td>ΔL(Ti, 0.19 m × 250 K) 0.45 mm</td></tr>
+              <tr><th>고정 립 · 카울</th><td>립 면 80 × 43.5 mm (34.8 cm²) · x 187.2 mm · Z_L 69.8 mm</td><td>Al 6061 + Ti 립 스트립</td><td>기준선 [확인됨] 그대로</td></tr>
+              <tr><th>모드 분할 스플리터 도어</th><td>80 × 26 mm 판 · 0/90° 회전</td><td>Al 7075</td><td>터보 열림 ↔ DMRJ 닫힘</td></tr>
+              <tr><th>보조(블로우인) 문</th><td>80 × 55 mm · 0–30°</td><td>Al 6061</td><td>천음속·터보 포착</td></tr>
+              <tr><th>바이패스 문 (미니 J58 2관)</th><td>2 × (40 × 31 mm = 24.8 cm²) · 서보 0/48/90°</td><td>Al 6061 + 불소고무 씰</td><td>응답 ≤ 50 ms · β 0.855</td></tr>
+              <tr><th>목 (임계)</th><td>A_th 6.95 cm²(M 3.2) → 3.49(정적 설계점) → 1.50 cm²(M 5.1)</td><td>덕트 80 mm 폭</td><td>80 × 0.87 → 0.19 mm! → 가변 목은 스플리터·덕트 아래 커버로 메운다</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 18-6. 목 면적 1.5–7 cm²는 80 mm 폭에서 높이 0.2–0.9 mm에 해당한다 — “덕트 바닥의 가동 목 커버(슬라이드 판)”로 닫는다고 보는 것이 정직하다(3장 2단계 목 개방과 같은 도어). 이 항목은 9절의 열린 결정 ①이다.</figcaption>
+        </figure>
+
+
+        <h2 id="sec4">4. 챌린지 2 (실현형 503.8 kg) 가변 흡입구 상세 설계 (5단계 ②③)</h2>
+        <h3 id="sec4-1">4-1. 제약 ② — 고정 포착 면적 A_cap 0.1437 m²가 만드는 긴장</h3>
+        <p>챌린지 2의 기준선은 <strong>모든 마하에서 같은 포착 면적 A_cap 0.1437 m²</strong>를 쓴다. 그래서 포착 유량 ṁ = 0.95 ρ V A_cap가 M 2.5의 10.4 kg/s에서 M 6.0의 4.5 kg/s로 줄어드는 반면, 전압력은 2.5 MPa급으로 커진다. <strong>체결의 조건</strong>은 하나뿐이다 — 립 면 A_lip 0.0693 m²를 지난 공기가 계속 ω = ṁ/(ρ_lip V_lip)이 되려면 외부 압축비</p>
+        <div class="eq-box"><div class="eq-line"><span class="eq-label">립 체결 조건</span><span class="eq-body"><i>σ</i>(M) = <i>π</i><sub>t,쇼크</sub> · (A/A*)(M) / (A/A*)(M_lip) · cosθ<sub>tot</sub> = A_cap / (η<sub>cap</sub> A_lip) = 0.1437 / (0.95 × 0.0693) = <strong>2.183</strong> (전 마하 고정)</span></div></div>
+        <p>이 σ 2.183을 매 마하에서 만족하도록 <strong>3단 램프 총 회전각 θ_tot(M)</strong>을 풀고, 그 회전을 <strong>Oswatitsch 등압비 분배</strong>(세 충격파의 정압비를 같게)로 나눈다. 결과가 아래 표다: M 2.8에서 θ_tot 26.0°(7.7+8.6+9.6°) → M 6.0에서 8.6°(2.7+2.9+3.0°). <strong>마하가 오를수록 램프각이 줄어드는</strong> 것이 σ 고정의 결과다(참고: F-15처럼 A_cap을 고정하지 않으면 각을 키운다 — 9절 열린 결정 ④).</p>
+
+        <section class="formula-card" id="eq-18-1">
+          <div class="formula-card__head"><span class="formula-card__no">식 18-1</span><h3 class="formula-card__title">경사충격파 θ–β–M 관계와 충격파 뒤 상태 (압력비·전압력비·마하)</h3></div>
+          <p class="formula-card__where">챌린지 2 · M 5.0 · 27.5 km(q 30 kPa) · θ₁ 3.28° → β₁ 13.76° · M_lip 4.034 · π_shock 0.9814 | 챌린지 1 · M 4.0 · θ₁ 7.98° → β₁ 20.45° · M_lip 3.072 · π_shock 0.9461</p>
+          <p class="formula-card__why"><strong>경사충격파</strong>는 “초음속 공기가 꺾이는 각 θ에 대해, 충격선이 흐름과 이루는 각 β가 얼마인가”를 준다. 같은 θ라도 β의 해는 <em>약한 충격파</em>(작은 β, 손실 작음)와 <em>강한 충격파</em> 둘이 있는데 흡입구는 약한 해를 쓴다. β를 알면 충격선에 수직인 성분 M_n = M sin β로 수직충격파 공식을 그대로 적용해서 뒤의 마하·압력비·전압력비를 얻는다. 겉 각도 θ(그림의 δ)는 <strong>램프가 꺾인 각</strong>이고, β는 <strong>충격선의 각</strong>이다 — 둘을 헷갈리지 않는다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">θ–β–M</span><span class="eq-body">tan θ = 2 cot β · (M² sin²β − 1) / [ M²(γ + cos 2β) + 2 ]   (γ = 1.4)</span></div>
+            <div class="eq-line"><span class="eq-label">수직 성분</span><span class="eq-body">M<sub>n</sub> = M sin β · M<sub>n2</sub> = √[ (1 + 0.2 M<sub>n</sub>²) / (1.4 M<sub>n</sub>² − 0.2) ]</span></div>
+            <div class="eq-line"><span class="eq-label">압력비 · 밀도비</span><span class="eq-body">p₂/p₁ = 1 + (2γ/(γ+1))(M<sub>n</sub>² − 1) · ρ₂/ρ₁ = (γ+1)M<sub>n</sub>² / [(γ−1)M<sub>n</sub>² + 2] · T₂/T₁ = (p₂/p₁)/(ρ₂/ρ₁)</span></div>
+            <div class="eq-line"><span class="eq-label">전압력비</span><span class="eq-body">p<sub>t2</sub>/p<sub>t1</sub> = [ (γ+1)M<sub>n</sub>² / ((γ−1)M<sub>n</sub>²+2) ]<sup>γ/(γ−1)</sup> · [ (γ+1) / (2γM<sub>n</sub>² − (γ−1)) ]<sup>1/(γ−1)</sup></span></div>
+            <div class="eq-line"><span class="eq-label">뒤 마하</span><span class="eq-body">M₂ = M<sub>n2</sub> / sin(β − θ) — β − θ 는 충격선 뒤 흐름 각</span></div>
+            <div class="eq-line"><span class="eq-label">검산 · M 5.0 θ 3.28°</span><span class="eq-body">β₁ 13.76° → M<sub>n</sub> 1.189 → p₂/p₁ 1.419 · p<sub>t2</sub>/p<sub>t1</sub> 0.9944 → M₂ 4.70 · 3단 누적 π_shock 0.9814</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>θ</i></td><td><span class="sym-term">흐름 편향각 — 램프 회전각</span> <span class="sym-origin">(flow deflection angle / ramp angle)</span><br><span class="sym-desc">이 장의 δ1·δ2·δ3와 같은 말. 챌린지 1은 δ, 챌린지 2는 θ로 쓴다</span></td><td class="sym-unit-cell">deg</td></tr>
+            <tr><td class="sym-cell"><i>β</i></td><td><span class="sym-term">충격선 각 — 충격선과 자유류가 이루는 각</span> <span class="sym-origin">(shock wave angle)</span><br><span class="sym-desc">약한 충격파 해(작은 β)를 쓴다. 챌린지 1의 β_lip 20.451°는 립에 고정</span></td><td class="sym-unit-cell">deg</td></tr>
+            <tr><td class="sym-cell"><i>M</i></td><td><span class="sym-term">마하수(충격파 앞)</span> <span class="sym-origin">(Mach number)</span><br><span class="sym-desc">M<sub>n</sub>은 충격선 수직 성분, M<sub>lip</sub>은 마지막 충격파 뒤(립) 마하</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>γ</i></td><td><span class="sym-term">비열비 — 공기 1.4</span> <span class="sym-origin">(ratio of specific heats)</span><br><span class="sym-desc">(γ−1)/2 = 0.2 · γ/(γ−1) = 3.5 · 1/(γ−1) = 2.5</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>p</i> · <i>T</i> · <i>ρ</i></td><td><span class="sym-term">정압 · 정온도 · 밀도</span> <span class="sym-origin">(static pressure / temperature / density)</span><br><span class="sym-desc">첨자 1은 충격파 앞, 2는 뒤</span></td><td class="sym-unit-cell">Pa · K · kg/m³</td></tr>
+            <tr><td class="sym-cell"><i>π</i><sub>t</sub></td><td><span class="sym-term">전압력비 — 충격파 하나의 전압력 손실</span> <span class="sym-origin">(total pressure ratio)</span><br><span class="sym-desc">π_shock = 여러 충격파의 누적 곱</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch18-fig2-ch2-inlet-arch.png?v=20261230a" width="2400" height="1420" loading="lazy" decoding="async" alt="챌린지 2 3단 가변 램프 흡입구 단면 4패널: (a) 터보 모드 M 1.5, (b) 천이 모드 M 2.8, (c) DMRJ 모드 M 5.0, (d) 로켓 보호 M 7. 스플리터, 가변 목, 쇼크트랩 블리드, 폐쇄 도어를 표시.">
+          <figcaption>그림 18-2. <strong>챌린지 2 가변 흡입구 4모드 단면.</strong> (a) 터보 M 1.5 — 램프 수납, 스플리터 열림(코어 330×66 mm로 15.15 %), 하단 덕트는 바이패스. (b) 천이 M 2.8 — 3단 램프 7.7+8.6+9.6°, 목 412 cm²(330×125 mm), 스플리터 반 닫힘. (c) DMRJ M 5.0 — 3단 램프 3.3+3.5+3.8°, 목 56 cm²(330×17 mm), 스플리터 닫힘, 쇼크트랩 블리드 슬롯 5줄. (d) 로켓 보호 M 6–10 — 폐쇄·격리 도어 닫힘, 램프 수납. 차트: <code>charts_p21_ch18.py</code>.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-18-2">
+          <div class="formula-card__head"><span class="formula-card__no">식 18-2</span><h3 class="formula-card__title">Kantrowitz 시동 한계 ICR_K(M)와 등엔트로피 한계 ICR_isen(M)</h3></div>
+          <p class="formula-card__where">M 2.5 → 1.316 vs 2.637 · M 3.0 → 1.390 vs 4.235 · M 4.0 → 1.487 vs 10.72 · M 5.0 → 1.543 vs 25.00 · M 6.0 → 1.577 vs 53.18</p>
+          <p class="formula-card__why"><strong>칸트로비츠 한계</strong>는 “목에 수직충격파가 서는 상태로도 시동이 되는 최대 내수축비”다. 립 앞 유동을 등엔트로피로 A*_1까지 수축한 뒤 수직충격파(전압력 손실 p_t2/p_t1)를 지나 M₂의 A*_2로 넓어진다고 보고, ICR_K = (A/A*)(M₂)로 계산한다. <strong>등엔트로피 한계</strong>는 그 상한(충격파 없이 M 1까지 줄일 수 있는 비)으로, 실제 설계는 두 한계 사이에서 ICR_K 쪽에 붙어 내려간다(챌린지 2 M_lip 4.03의 ICR_K 1.49 vs 등엔트로피 11.05).</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">칸트로비츠</span><span class="eq-body">ICR<sub>K</sub>(M) = (A/A*)<sub>M₂</sub>, M₂ = √[(1+0.2M²)/(1.4M²−0.2)]   → M 3: 1.390 · M 5: 1.543 · M 6: 1.577</span></div>
+            <div class="eq-line"><span class="eq-label">등엔트로피</span><span class="eq-body">ICR<sub>isen</sub>(M) = (A/A*)(M) = (1/M)[(2/(γ+1))(1 + 0.2 M²)]³ → M 3: 4.235 · M 5: 25.00</span></div>
+            <div class="eq-line"><span class="eq-label">면적비</span><span class="eq-body">(A/A*)(M) = (1/M) [(2/(γ+1)) (1 + (γ−1)M²/2)]<sup>(γ+1)/(2(γ−1))</sup> = (1/M)[0.8333(1+0.2M²)]³</span></div>
+            <div class="eq-line"><span class="eq-label">내수축비 정의</span><span class="eq-body">ICR = A_lip / A_th — 챌린지 2: A_lip 0.0693 m² / A_th · 챌린지 1: 34.8 cm² / A_th</span></div>
+            <div class="eq-line"><span class="eq-label">시동 여유</span><span class="eq-body">여유 = ICR<sub>K</sub>(M_lip) / ICR<sub>start</sub> − 1 · 챌린지 2 ICR<sub>start</sub> 1.10 → M 2.8: +5.0 % · M 3.5: +21.2 % · M 5.0: +35.4 % · M 6.0: +40.0 %</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">ICR · ICR<sub>K</sub></td><td><span class="sym-term">내수축비 · 칸트로비츠 시동 한계</span> <span class="sym-origin">(internal contraction ratio / Kantrowitz starting limit)</span><br><span class="sym-desc">ICR = A_lip/A_th. ICR 이 ICR_K 보다 크면 고정 목으로 시동 불가 → 가변 목</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">A/A*</td><td><span class="sym-term">등엔트로피 면적비 — 음속 목 A* 대비 면적</span> <span class="sym-origin">(isentropic area ratio)</span><br><span class="sym-desc">M 1에서 1, M 2에서 1.688, M 3에서 4.235, M 5에서 25.00</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">M<sub>2</sub></td><td><span class="sym-term">수직충격파 뒤 마하</span> <span class="sym-origin">(Mach number behind a normal shock)</span><br><span class="sym-desc">M 3 → 0.475 (ICR_K 1.390)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">ICR<sub>start</sub></td><td><span class="sym-term">시동용 목 개방 내수축비</span> <span class="sym-origin">(starting contraction ratio — throat opened)</span><br><span class="sym-desc">챌린지 1 1.20 · 챌린지 2 1.10 (스플리터·바이패스로 목을 넓힌 상태)</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-18-3">
+          <div class="formula-card__head"><span class="formula-card__no">식 18-3</span><h3 class="formula-card__title">MIL-E-5007D / MIL-E-5008B 전압력 회복률 기준선</h3></div>
+          <p class="formula-card__where">M 2.0 → 0.925 · 2.5 → 0.870 · 3.0 → 0.809 · 4.0 → 0.669 · 5.0 → 0.513 · 6.0 → 0.359 · 7.0 → 0.240 (M 5에서 두 식이 0.513으로 만난다)</p>
+          <p class="formula-card__why"><strong>미 군사 규격</strong>이 “이 마하에서 흡입구 전압력 회복률이 이만큼은 되어야 한다”고 정해 둔 곡선이다. 마하 1 이하는 1.0(아음속 확산 손실 무시), 1~5는 <strong>1 − 0.075(M − 1)^1.35</strong>, 5 이상은 <strong>800/(M⁴ + 935)</strong>. 이 장의 설계 π_d는 모두 이 선을 넘는다(챌린지 1 +16~+60 %, 챌린지 2 +11~+166 %).</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">M ≤ 1</span><span class="eq-body">π<sub>d,MIL</sub> = 1.000</span></div>
+            <div class="eq-line"><span class="eq-label">1 &lt; M ≤ 5</span><span class="eq-body">π<sub>d,MIL</sub> = 1 − 0.075 (M − 1)<sup>1.35</sup> — M 2: 0.925 · M 3: 0.809 · M 4: 0.669 · M 5: 0.513</span></div>
+            <div class="eq-line"><span class="eq-label">M &gt; 5</span><span class="eq-body">π<sub>d,MIL</sub> = 800 / (M⁴ + 935) — M 6: 0.359 · M 7: 0.240</span></div>
+            <div class="eq-line"><span class="eq-label">우리 π_d</span><span class="eq-body">π<sub>d</sub> = π_shock · π<sub>수직충격파</sub>(M_th) · η_duct (M_th 1.10 · η_duct 0.97)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>π</i><sub>d</sub></td><td><span class="sym-term">전압력 회복률 — 흡입구 입구 전압력 ÷ 엔진 면 전압력</span> <span class="sym-origin">(total pressure recovery)</span><br><span class="sym-desc">“돌아온 압력 비율”. 1에 가까울수록 추력 손실이 작다</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell"><i>π</i><sub>d,MIL</sub></td><td><span class="sym-term">MIL 규격 최소 회복률</span> <span class="sym-origin">(MIL-E-5007D / 5008B specification)</span><br><span class="sym-desc">미 해군 항공기 엔진 규격. 터보식 1−0.075(M−1)^1.35</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">η<sub>duct</sub></td><td><span class="sym-term">덕트 손실 계수 — 마찰·블리드·경계층</span> <span class="sym-origin">(duct loss factor)</span><br><span class="sym-desc">0.97 [파생 가정]</span></td><td class="sym-unit-cell">–</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 18-7. 챌린지 2 3단 가변 램프 스케줄 [파생 설계 추정] — q 30 kPa 통로, σ 2.183 고정, Oswatitsch 3분할, M 2.8–6.0</caption>
+            <thead><tr><th>M</th><th>h [km]</th><th>θ1 / θ2 / θ3 [°]</th><th>β1 [°]</th><th>M_lip</th><th>π_shock</th><th>π_d</th><th>MIL</th><th>여유 [%]</th><th>A_th [cm²]</th><th>ICR</th><th>ICR_K</th><th>시동여유 [%]</th><th>T₃ [N·m]</th></tr></thead>
+            <tbody>
+<tr><td>2.8</td><td>19.98</td><td>7.72 / 8.62 / 9.63</td><td>26.91</td><td>1.74</td><td>0.9552</td><td><strong>0.9255</strong></td><td>0.834</td><td>10.95</td><td>411.60</td><td>1.68</td><td>1.150</td><td>4.98</td><td>258.80</td></tr>
+<tr><td>2.9</td><td>20.44</td><td>7.06 / 7.83 / 8.71</td><td>25.55</td><td>1.90</td><td>0.9617</td><td><strong>0.9319</strong></td><td>0.822</td><td>13.42</td><td>371.60</td><td>1.86</td><td>1.190</td><td>8.48</td><td>272.60</td></tr>
+<tr><td>3.0</td><td>20.90</td><td>6.58 / 7.26 / 8.03</td><td>24.41</td><td>2.04</td><td>0.9658</td><td><strong>0.9358</strong></td><td>0.809</td><td>15.70</td><td>336.40</td><td>2.06</td><td>1.220</td><td>11.31</td><td>273.00</td></tr>
+<tr><td>3.1</td><td>21.30</td><td>6.19 / 6.80 / 7.50</td><td>23.41</td><td>2.16</td><td>0.9686</td><td><strong>0.9386</strong></td><td>0.796</td><td>17.94</td><td>305.00</td><td>2.27</td><td>1.250</td><td>13.75</td><td>269.50</td></tr>
+<tr><td>3.2</td><td>21.70</td><td>5.87 / 6.42 / 7.05</td><td>22.52</td><td>2.28</td><td>0.9708</td><td><strong>0.9406</strong></td><td>0.783</td><td>20.20</td><td>276.80</td><td>2.50</td><td>1.270</td><td>15.90</td><td>262.40</td></tr>
+<tr><td>3.3</td><td>22.10</td><td>5.58 / 6.10 / 6.68</td><td>21.71</td><td>2.39</td><td>0.9724</td><td><strong>0.9423</strong></td><td>0.769</td><td>22.51</td><td>251.40</td><td>2.76</td><td>1.300</td><td>17.83</td><td>253.40</td></tr>
+<tr><td>3.4</td><td>22.50</td><td>5.34 / 5.81 / 6.35</td><td>20.96</td><td>2.50</td><td>0.9738</td><td><strong>0.9436</strong></td><td>0.755</td><td>24.90</td><td>228.50</td><td>3.03</td><td>1.320</td><td>19.58</td><td>243.30</td></tr>
+<tr><td>3.5</td><td>22.90</td><td>5.12 / 5.56 / 6.06</td><td>20.27</td><td>2.60</td><td>0.9749</td><td><strong>0.9446</strong></td><td>0.742</td><td>27.38</td><td>207.90</td><td>3.33</td><td>1.330</td><td>21.18</td><td>232.60</td></tr>
+<tr><td>3.6</td><td>23.24</td><td>4.92 / 5.33 / 5.80</td><td>19.63</td><td>2.71</td><td>0.9758</td><td><strong>0.9455</strong></td><td>0.728</td><td>29.96</td><td>189.30</td><td>3.66</td><td>1.350</td><td>22.65</td><td>223.80</td></tr>
+<tr><td>3.7</td><td>23.58</td><td>4.74 / 5.13 / 5.56</td><td>19.04</td><td>2.81</td><td>0.9766</td><td><strong>0.9463</strong></td><td>0.713</td><td>32.66</td><td>172.50</td><td>4.02</td><td>1.360</td><td>24.02</td><td>214.80</td></tr>
+<tr><td>3.8</td><td>23.92</td><td>4.57 / 4.94 / 5.35</td><td>18.48</td><td>2.91</td><td>0.9773</td><td><strong>0.9470</strong></td><td>0.699</td><td>35.50</td><td>157.30</td><td>4.41</td><td>1.380</td><td>25.28</td><td>205.80</td></tr>
+<tr><td>3.9</td><td>24.26</td><td>4.42 / 4.77 / 5.16</td><td>17.96</td><td>3.00</td><td>0.9779</td><td><strong>0.9475</strong></td><td>0.684</td><td>38.47</td><td>143.60</td><td>4.83</td><td>1.390</td><td>26.45</td><td>197.00</td></tr>
+<tr><td>4.0</td><td>24.60</td><td>4.28 / 4.61 / 4.98</td><td>17.47</td><td>3.10</td><td>0.9784</td><td><strong>0.9480</strong></td><td>0.669</td><td>41.61</td><td>131.20</td><td>5.28</td><td>1.400</td><td>27.55</td><td>188.30</td></tr>
+<tr><td>4.1</td><td>24.90</td><td>4.15 / 4.47 / 4.82</td><td>17.01</td><td>3.20</td><td>0.9789</td><td><strong>0.9485</strong></td><td>0.654</td><td>44.91</td><td>120.00</td><td>5.78</td><td>1.410</td><td>28.57</td><td>180.90</td></tr>
+<tr><td>4.2</td><td>25.20</td><td>4.03 / 4.33 / 4.66</td><td>16.57</td><td>3.29</td><td>0.9793</td><td><strong>0.9489</strong></td><td>0.639</td><td>48.40</td><td>109.80</td><td>6.31</td><td>1.420</td><td>29.53</td><td>173.70</td></tr>
+<tr><td>4.3</td><td>25.50</td><td>3.91 / 4.20 / 4.52</td><td>16.15</td><td>3.39</td><td>0.9797</td><td><strong>0.9492</strong></td><td>0.624</td><td>52.09</td><td>100.60</td><td>6.89</td><td>1.430</td><td>30.43</td><td>166.70</td></tr>
+<tr><td>4.4</td><td>25.80</td><td>3.81 / 4.08 / 4.39</td><td>15.76</td><td>3.48</td><td>0.9800</td><td><strong>0.9496</strong></td><td>0.609</td><td>56.01</td><td>92.31</td><td>7.51</td><td>1.440</td><td>31.28</td><td>159.90</td></tr>
+<tr><td>4.5</td><td>26.10</td><td>3.71 / 3.97 / 4.27</td><td>15.39</td><td>3.57</td><td>0.9803</td><td><strong>0.9499</strong></td><td>0.593</td><td>60.17</td><td>84.75</td><td>8.18</td><td>1.450</td><td>32.07</td><td>153.30</td></tr>
+<tr><td>4.6</td><td>26.38</td><td>3.61 / 3.87 / 4.15</td><td>15.03</td><td>3.67</td><td>0.9806</td><td><strong>0.9501</strong></td><td>0.577</td><td>64.59</td><td>77.88</td><td>8.90</td><td>1.460</td><td>32.82</td><td>147.40</td></tr>
+<tr><td>4.7</td><td>26.66</td><td>3.52 / 3.77 / 4.04</td><td>14.69</td><td>3.76</td><td>0.9808</td><td><strong>0.9504</strong></td><td>0.561</td><td>69.30</td><td>71.64</td><td>9.67</td><td>1.470</td><td>33.53</td><td>141.70</td></tr>
+<tr><td>4.8</td><td>26.94</td><td>3.44 / 3.68 / 3.94</td><td>14.37</td><td>3.85</td><td>0.9810</td><td><strong>0.9506</strong></td><td>0.545</td><td>74.34</td><td>65.96</td><td>10.51</td><td>1.480</td><td>34.20</td><td>136.10</td></tr>
+<tr><td>4.9</td><td>27.22</td><td>3.36 / 3.59 / 3.84</td><td>14.06</td><td>3.94</td><td>0.9812</td><td><strong>0.9508</strong></td><td>0.529</td><td>79.72</td><td>60.79</td><td>11.40</td><td>1.480</td><td>34.83</td><td>130.80</td></tr>
+<tr><td>5.0</td><td>27.50</td><td>3.28 / 3.50 / 3.75</td><td>13.76</td><td>4.03</td><td>0.9814</td><td><strong>0.9510</strong></td><td>0.513</td><td>85.50</td><td>56.08</td><td>12.36</td><td>1.490</td><td>35.43</td><td>125.60</td></tr>
+<tr><td>5.1</td><td>27.74</td><td>3.21 / 3.42 / 3.66</td><td>13.48</td><td>4.13</td><td>0.9816</td><td><strong>0.9511</strong></td><td>0.496</td><td>91.60</td><td>51.78</td><td>13.38</td><td>1.500</td><td>36.00</td><td>121.40</td></tr>
+<tr><td>5.2</td><td>27.98</td><td>3.14 / 3.35 / 3.58</td><td>13.21</td><td>4.22</td><td>0.9818</td><td><strong>0.9513</strong></td><td>0.480</td><td>98.13</td><td>47.86</td><td>14.48</td><td>1.500</td><td>36.54</td><td>117.20</td></tr>
+<tr><td>5.3</td><td>28.22</td><td>3.07 / 3.27 / 3.50</td><td>12.95</td><td>4.31</td><td>0.9819</td><td><strong>0.9514</strong></td><td>0.464</td><td>105.00</td><td>44.28</td><td>15.65</td><td>1.510</td><td>37.05</td><td>113.20</td></tr>
+<tr><td>5.4</td><td>28.46</td><td>3.01 / 3.21 / 3.42</td><td>12.70</td><td>4.40</td><td>0.9821</td><td><strong>0.9516</strong></td><td>0.448</td><td>112.40</td><td>41.00</td><td>16.90</td><td>1.510</td><td>37.53</td><td>109.40</td></tr>
+<tr><td>5.5</td><td>28.70</td><td>2.95 / 3.14 / 3.35</td><td>12.46</td><td>4.49</td><td>0.9822</td><td><strong>0.9517</strong></td><td>0.432</td><td>120.10</td><td>38.00</td><td>18.24</td><td>1.520</td><td>37.99</td><td>105.60</td></tr>
+<tr><td>5.6</td><td>28.94</td><td>2.89 / 3.08 / 3.28</td><td>12.23</td><td>4.58</td><td>0.9823</td><td><strong>0.9518</strong></td><td>0.417</td><td>128.30</td><td>35.25</td><td>19.66</td><td>1.520</td><td>38.43</td><td>102.00</td></tr>
+<tr><td>5.7</td><td>29.18</td><td>2.83 / 3.02 / 3.21</td><td>12.01</td><td>4.67</td><td>0.9824</td><td><strong>0.9519</strong></td><td>0.402</td><td>136.90</td><td>32.73</td><td>21.18</td><td>1.530</td><td>38.85</td><td>98.50</td></tr>
+<tr><td>5.8</td><td>29.42</td><td>2.78 / 2.96 / 3.15</td><td>11.79</td><td>4.75</td><td>0.9825</td><td><strong>0.9520</strong></td><td>0.387</td><td>145.90</td><td>30.41</td><td>22.79</td><td>1.530</td><td>39.25</td><td>95.11</td></tr>
+<tr><td>5.9</td><td>29.66</td><td>2.73 / 2.90 / 3.09</td><td>11.59</td><td>4.84</td><td>0.9826</td><td><strong>0.9521</strong></td><td>0.373</td><td>155.50</td><td>28.28</td><td>24.50</td><td>1.540</td><td>39.63</td><td>91.83</td></tr>
+<tr><td>6.0</td><td>29.90</td><td>2.68 / 2.85 / 3.03</td><td>11.39</td><td>4.93</td><td>0.9827</td><td><strong>0.9522</strong></td><td>0.359</td><td>165.60</td><td>26.33</td><td>26.32</td><td>1.540</td><td>40.00</td><td>88.66</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 18-7. 회전 카울 립 높이 Z_L(M) = X_L tan β1: M 2.8 457 mm → 3.5 332 → 4.0 283 → 5.0 220 → 6.0 181 mm(기준 336 mm 대비 −116 ~ +120 mm · 경첩 반경 0.85 m에서 ±8° 회전). 무릎 좌표(x1, x2)도 이에 맞춰 0.402→0.262 m, 0.658→0.449 m로 따라 올라간다 — 이것이 4절 링크의 일이다.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 18-8. 챌린지 2 형상 스케줄 — 회전 립(Z_L) · 무릎 좌표 · 램프 판 길이 [파생 설계 추정]</caption>
+            <thead><tr><th>M</th><th>Z_L [mm]</th><th>x1 [mm]</th><th>x2 [mm]</th><th>L1 / L2 / L3 [mm]</th><th>θ_tot [°]</th><th>σ 검산</th></tr></thead>
+            <tbody>
+              <tr><td>2.8</td><td>456.7</td><td>401.8</td><td>658.0</td><td>405 / 267 / 269</td><td>25.97</td><td>2.183</td></tr>
+              <tr><td>3.5</td><td>332.4</td><td>314.0</td><td>529.5</td><td>315 / 219 / 387</td><td>16.73</td><td>2.183</td></tr>
+              <tr><td>4.0</td><td>283.2</td><td>291.7</td><td>497.1</td><td>293 / 207 / 415</td><td>13.87</td><td>2.183</td></tr>
+              <tr><td>5.0</td><td>220.5</td><td>271.4</td><td>464.6</td><td>272 / 195 / 443</td><td>10.53</td><td>2.183</td></tr>
+              <tr><td>6.0</td><td>181.2</td><td>261.6</td><td>449.3</td><td>262 / 189 / 456</td><td>8.56</td><td>2.183</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 18-8. 고정 좌표가 아니라 스케줄이다 — 램프 판은 앞끝 힌지에서 돌고, 무릎(연결 핀)은 4절 링크가 따라 올린다. L1·L2·L3는 각 마하의 판 길이(무릎 간 거리). 값은 <code>var_inlet_design.py</code> 콘솔 출력과 같다.</figcaption>
+        </figure>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch18-fig4-aeroperf-sweep.png?v=20261230a" width="2400" height="1960" loading="lazy" decoding="async" alt="가변 흡입구 성능 스윕 4패널: (a) 내수축비 대 칸트로비츠·등엔트로피 한계(로그), (b) 회복률 대 MIL-E-5007D, (c) 임계 목 면적(로그), (d) 램프 힌지 모멘트(로그).">
+          <figcaption>그림 18-4. <strong>가변 흡입구 성능 스윕 4패널.</strong> (a) 설계 내수축비(굵은 검정) vs 칸트로비츠 시동 한계(회색) vs 등엔트로피 한계(회색 점선). 설계 ICR이 ICR_K를 훨씬 넘으므로 시동 때는 목을 1.10–1.20으로 연다. (b) π_d(M) vs MIL-E-5007D(회색) — 두 챌린지 모두 규격선 위. 점선은 기준선 1D 모델의 램 회복률 0.92 − 0.085(M − 2.5). (c) 임계 목 면적: 챌린지 2의 412→26 cm²(fixed A_cap의 결과). (d) 램프 힌지 모멘트: 챌린지 2 최대 273 N·m @M 3.0, 챌린지 1 최대 2.3 N·m @M 3.2. 차트: <code>charts_p21_ch18.py</code>.</figcaption>
+        </figure>
+
+
+        <h2 id="sec5">5. 가변 메커니즘 상세 설계 A–E (5단계 ③④)</h2>
+        <p>이 절이 사용자 요청의 핵심 “가변 메커니즘 설계”다. A 구동 기구(4절 링크·볼스크루), B 모드 분기 스플리터·폐쇄 도어와 오버센터 래치, C 고온 씰과 열팽창, D 액추에이터·센서·언스타트 제어, E 부품 목록(BOM)·질량·전력 예산의 다섯 묶음으로 적는다. 그림 18-3이 A~C를 한 장에 조립도로 모은다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch18-fig3-mechanism-detail.png?v=20261230a" width="2400" height="1700" loading="lazy" decoding="async" alt="가변 메커니즘 상세 조립도 4패널: (a) 3단 램프 구동 4절 링크와 볼스크루 선형 액추에이터, (b) 오버센터 토글 래치, (c) 핑거 씰과 세라믹 브레이드 로프 씰 확대 단면과 열팽창 홀, (d) 쇼크트랩 블리드 유로.">
+          <figcaption>그림 18-3. <strong>가변 메커니즘 상세 조립도.</strong> (a) 램프 3판·무릎 힌지·크랭크(r 0.10 m)·연결 링크(4절)·볼스크루(Ø12 · 리드 4 mm)·너트 캐리지·리니어 가이드·추력 베어링·BLDC+감속 1:24·토크튜브·오버센터 래치·무릎 힌지 ⑫종. (b) 오버센터 토글 래치 — 압력 하중이 래치를 더 잠그는 방향. (c) 측벽 핑거 씰 3겹(Ni 0.2 mm)·세라믹 브레이드 로프 씰(Nextel 312 / Al2O3 · Ø6 mm · 압축 25 %)·경첩 긴 홀(ΔL 4.3 mm). (d) 카울 내벽 경사 슬롯 5줄 → 블리드 플레넘 → 바이패스. 차트: <code>charts_p21_ch18.py</code>.</figcaption>
+        </figure>
+
+        <h3 id="sec5-1">A. 다단 램프 구동 기구 — 4절 링크 + 볼스크루 + 토크튜브</h3>
+        <p>세 램프를 각각 독립 액추에이터로 미는 대신 <strong>“1개 액추에이터 = 1개 무릎”</strong> 구조로 묶는다. 램프 3의 무릎에 달린 <strong>크랭크 암</strong>을 볼스크루 너트 캐리지가 <strong>연결 링크(4절 링크)</strong>로 밀고, 같은 축의 <strong>토크튜브</strong>가 반대쪽 측벽의 같은 램프를 동기로 돌린다(좌우 대칭 1:1). 요구 행정은 34 mm, 감속은 1:24. 기구 자유도는 1(크랭크 회전 = 1 자유도 4절 링크).</p>
+
+        <section class="formula-card" id="eq-18-4">
+          <div class="formula-card__head"><span class="formula-card__no">식 18-4</span><h3 class="formula-card__title">램프 공력 하중 · 힌지 모멘트 · 링크 액추에이터 소요 추력/토크</h3></div>
+          <p class="formula-card__where">챌린지 2 · M 3.0 최대 T₃ 273.0 N·m (F₃ 1,678 N) · M 5.0 T₃ 125.6 N·m · 챌린지 1 · M 4.0 T₂ 1.69 N·m</p>
+          <p class="formula-card__why"><strong>램프 힌지 모멘트</strong>는 “램프 판 위에 걸리는 압력 차(판 정면 정압 − 뒤판 대기 정압)가 판 면적에 곱해져, 판 무게중심(판 길이의 절반)에 작용한다”는 가장 단순한 정역학이다. 실제 압력 분포는 판 앞뒤로 기울지만, 설계 초기에는 판 <strong>평균 정압</strong>으로 충분하고(FEM·CFD로 다음 루프에서 본다), <strong>안전율 1.5</strong>를 곱해 액추에이터를 고른다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">판 하중</span><span class="eq-body">F<sub>i</sub> = (p<sub>i</sub> − p<sub>∞</sub>) · b · L<sub>i</sub>  ·  L<sub>i</sub> = 판 길이 [m] · b = 폭 [m]</span></div>
+            <div class="eq-line"><span class="eq-label">힌지 모멘트</span><span class="eq-body">T<sub>h,i</sub> = F<sub>i</sub> · L<sub>i</sub> / 2  (판 무게중심 = L<sub>i</sub>/2)</span></div>
+            <div class="eq-line"><span class="eq-label">링크 힘</span><span class="eq-body">F<sub>link</sub> = SF · T<sub>h,i</sub> / (2 r sin φ)  ·  좌우 링크 2개 · r 0.10 m · φ ≈ 90° → M 3.0: 1.5×273/(2×0.10) = <strong>2.05 kN</strong></span></div>
+            <div class="eq-line"><span class="eq-label">볼스크루 토크</span><span class="eq-body">T<sub>screw</sub> = F<sub>link</sub> · l / (2π η) = 2,050 × 0.004 / (2π × 0.90) = <strong>1.45 N·m</strong> (l 리드 4 mm)</span></div>
+            <div class="eq-line"><span class="eq-label">모터 토크</span><span class="eq-body">T<sub>motor</sub> = T<sub>screw</sub> / (i η<sub>gear</sub>) = 1.45 / (24 × 0.85) = <strong>0.071 N·m</strong> → BLDC 60 mN·m급</span></div>
+            <div class="eq-line"><span class="eq-label">검산 · 챌린지 1</span><span class="eq-body">M 4.0: F₁ 11.3 N · F₂ 31.8 N (L₂ 106 mm · b 80 mm) → T₁ 0.48 · T₂ 1.69 N·m → 서보 25 kg·cm = 2.5 N·m (×1.5 = 2.54 ~ 초과분)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell"><i>F</i><sub>i</sub> · <i>T</i><sub>h</sub></td><td><span class="sym-term">램프 판 하중 · 힌지 모멘트</span> <span class="sym-origin">(panel aerodynamic force / hinge moment)</span><br><span class="sym-desc">i = 1, 2, 3(램프 번호) · 챌린지 2 최대 T₃ 273 N·m (M 3.0)</span></td><td class="sym-unit-cell">N · N·m</td></tr>
+            <tr><td class="sym-cell"><i>p</i><sub>i</sub> − <i>p</i><sub>∞</sub></td><td><span class="sym-term">판 정압 − 자유류 정압</span> <span class="sym-origin">(ramp surface static pressure − freestream static)</span><br><span class="sym-desc">p_i는 i번 충격파 뒤 정압 · 뒤판 대기는 p∞로 가정</span></td><td class="sym-unit-cell">Pa</td></tr>
+            <tr><td class="sym-cell">SF · <i>r</i> · φ</td><td><span class="sym-term">안전율 · 크랭크 반지름 · 링크 각</span> <span class="sym-origin">(safety factor / crank radius / link angle)</span><br><span class="sym-desc">SF 1.5 · r 0.10 m · sin φ ≈ 1(가장 불리한 자세)</span></td><td class="sym-unit-cell">– · m · deg</td></tr>
+            <tr><td class="sym-cell"><i>l</i> · η · <i>i</i></td><td><span class="sym-term">볼스크루 리드 · 효율 · 감속비</span> <span class="sym-origin">(ball-screw lead / efficiency / gear ratio)</span><br><span class="sym-desc">l 4 mm · η 0.90 · i 24 → 모터 0.071 N·m</span></td><td class="sym-unit-cell">mm · – · –</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <h3 id="sec5-2">B. 모드 분기 스플리터 · 폐쇄 도어 기구 — 오버센터(자기 잠금) 래치</h3>
+        <p><strong>스플리터(모드 분기 도어)</strong>는 입구를 상단 코어(330×66 mm · 15.15 %)와 하단 DMRJ 유로(84.85 %)로 가르는 판이다. 터보 모드에서는 수평(코어 열림), 천이에서는 반 닫힘, DMRJ에서는 90° 닫힘(하단 전량), 로켓 보호에서는 <strong>폐쇄·격리 도어</strong>가 입구 전체를 막는다. 회전은 리니어 액추에이터 + 크랭크이고, 도어 축에는 <strong>오버센터 토글 래치</strong>를 둔다 — 닫힌 상태에서 토글 핀 B가 고정 핀 A–도어 암 C의 데드센터 너머 ‘잠금 쪽’으로 넘어가 있어, 압력 하중(역류·플러터)이 도어를 더 닫는 방향으로 작용한다. 전원·유압이 끊겨도 자기 잠금이 유지되어 <strong>플러터·역열림·언스타트 확산을 막는다</strong>. 해제는 액추에이터가 핀 B를 데드센터 반대쪽으로 4 mm만 밀면 스프링이 넘겨 준다(해제 0.15 s).</p>
+
+        <h3 id="sec5-3">C. 고온 씰링 &amp; 열팽창 보상</h3>
+        <p>가변 흡입구의 누설은 곧 추력 손실이고, 가열은 간극을 키운다. 세 장치로 막는다 — ① 측벽 틈의 <strong>핑거 씰</strong>(Ni 합금 0.2 mm · 3겹, 램프 진동·열팽창을 휨으로 흡수), ② 측벽 홈의 <strong>세라믹 브레이드 로프 씰</strong>(Nextel 312 / Al2O3 · Ø6 mm, 홈 깊이 4.5 mm → 압축 25 %), ③ <strong>경첩 핀의 긴 홀(열팽창 슬롯)</strong>과 <strong>단열 스페이서</strong>(C/C·SiC/Ti 2중 구조).</p>
+
+        <section class="formula-card" id="eq-18-5">
+          <div class="formula-card__head"><span class="formula-card__no">식 18-5</span><h3 class="formula-card__title">열팽창 간극 ΔL = α · L · ΔT와 씰 압축량 요구</h3></div>
+          <p class="formula-card__where">Ti-6Al-4V 램프 0.90 m ΔT 500 K → 4.28 mm · Al 7075 램프 같은 조건 → 10.62 mm · 차 6.34 mm · 챌린지 1 Ti 선단 0.19 m ΔT 250 K → 0.45 mm</p>
+          <p class="formula-card__why"><strong>열팽창</strong>은 “길이 × 선팽창계수 × 온도차”다. 램프 길이 0.90 m가 ΔT 500 K로 가열되면 Ti는 4.28 mm, Al 7075는 10.62 mm 늘어난다(2.5배). Ti와 Al을 섞어 쓰면 <strong>두 재료의 차이 6.34 mm</strong>가 경첩·씰에 간극으로 나타난다 — 그래서 경첩 홀을 6 mm 이상 긴 구멍으로 만들고, 핑거 씰이 휨으로 흡수한다. <strong>씰 압축량</strong>은 “홈 깊이에서 로프가 눌려 들어가는 양” — 로프 Ø6 mm가 25 % 눌리면 1.5 mm이고, 홈 깊이 4.5 mm에서 냉간 예압이 15 % 이상 남도록 조정한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">열팽창</span><span class="eq-body">ΔL = α · L · ΔT — Ti 9.5×10⁻⁶ × 0.90 × 500 = <strong>4.28 mm</strong> · Al 23.6×10⁻⁶ × 0.90 × 500 = <strong>10.62 mm</strong></span></div>
+            <div class="eq-line"><span class="eq-label">재료 차</span><span class="eq-body">ΔL<sub>Al</sub> − ΔL<sub>Ti</sub> = (23.6 − 9.5)×10⁻⁶ × 0.90 × 500 = <strong>6.34 mm</strong> → 경첩 긴 홀 ≥ 6.5 mm · 핑거 씰 휨 행정 3 mm × 3겹</span></div>
+            <div class="eq-line"><span class="eq-label">씰 압축</span><span class="eq-body">δ<sub>seal</sub> = d<sub>rope</sub> (1 − h<sub>groove</sub>/d<sub>rope</sub>) = 6 × (1 − 0.75) = <strong>1.5 mm (25 %)</strong> · 냉간 예압 ≥ 15 %</span></div>
+            <div class="eq-line"><span class="eq-label">검산 · 챌린지 1</span><span class="eq-body">Ti 선단 0.19 m × 250 K × 9.5×10⁻⁶ = 0.45 mm → 홀 ±0.5 mm</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">ΔL · α</td><td><span class="sym-term">길이 변화 · 선팽창계수</span> <span class="sym-origin">(thermal expansion / coefficient of thermal expansion)</span><br><span class="sym-desc">Ti 9.5×10⁻⁶ · Al 7075 23.6×10⁻⁶ /K</span></td><td class="sym-unit-cell">m · 1/K</td></tr>
+            <tr><td class="sym-cell">L · ΔT</td><td><span class="sym-term">기준 길이 · 온도 상승</span> <span class="sym-origin">(length / temperature rise)</span><br><span class="sym-desc">램프 0.90 m · ΔT 500 K(냉부 300 → 핫 800 K 가정)</span></td><td class="sym-unit-cell">m · K</td></tr>
+            <tr><td class="sym-cell">δ<sub>seal</sub></td><td><span class="sym-term">씰 압축량(눌림)</span> <span class="sym-origin">(seal compression)</span><br><span class="sym-desc">로프 Ø6 mm · 홈 깊이 4.5 mm → 25 %</span></td><td class="sym-unit-cell">mm</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <h3 id="sec5-4">D. 액추에이터 · 센서 · 언스타트 제어 루프</h3>
+        <div class="callout">
+          <b>전기기계식(EMA) vs 유압/공압 — 챌린지 2는 EMA로 간다</b>
+          <ul>
+            <li><strong>EMA(서보 + 볼스크루/롤러스크루)</strong> — 최대 2.0 kN · 행정 34 mm · 응답 0.3–0.7 s(램프) · 질량 0.65 kg/기 · 전력 피크 35 W/기 · 누유 없음 · 전원 차단 시 오버센터 래치로 위치 유지. <strong>채택.</strong></li>
+            <li><strong>유압(3,000 psi)</strong> — 같은 힘에서 부피·질량이 크고(펌프·축압기·라인), 고온(1,858 K 정온도 공기)에서 작동유 위험. 북미 XB-70·F-15 세대는 유압이었지만 소형 무인기에서는 과하다.</li>
+            <li><strong>공압(고압 질소)</strong> — 빠르지만 위치 유지가 어렵고 블리드에 포착 공기를 쓴다. <strong>비상 덤프 밸브는 스프링 복귀(전원 차단 → 열림)</strong>로 남긴다(fail-safe).</li>
+          </ul>
+        </div>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/p21-ch18-fig5-control-loop.png?v=20261230a" width="2400" height="1500" loading="lazy" decoding="async" alt="가변 흡입구 제어 블록도: 고속 압력 센서, FPGA 언스타트 감지기, 모드 스케줄러와 비상 로직, 액추에이터(램프 EMA, 립, 스플리터, 폐쇄 도어, 블리드 밸브), 응답 시간 예산, 재시동 5단계.">
+          <figcaption>그림 18-5. <strong>언스타트 감지 → 블리드/바이패스 급개방 + 모드 천이 제어 블록도.</strong> ① 고속 압력(PCB/Kulite 100 kHz) → ② FPGA 하드 루프(2–8 ms에 UNSTART 플래그) → ③ 모드 스케줄러·비상 로직 → ⑤ 액추에이터(덤프 밸브 20–50 ms · 램프 0.3–0.7 s · 립 0.4 s · 스플리터 1.5–4 s · 폐쇄 도어 0.5 s · 래치 해제 0.15 s). 하단 띠는 재시동 5단계. 차트: <code>charts_p21_ch18.py</code>.</figcaption>
+        </figure>
+
+        <section class="formula-card" id="eq-18-6">
+          <div class="formula-card__head"><span class="formula-card__no">식 18-6</span><h3 class="formula-card__title">블리드/바이패스 질량유량 ṁ_bleed와 오리피스 면적</h3></div>
+          <p class="formula-card__where">챌린지 2 M 5.0: 3 % 블리드 0.1635 kg/s → 등가 오리피스 2.57 cm² (C_d 0.65) · M 4.0 언스타트 덤프 15 % = 1.027 kg/s → 27.9 cm² (C_d 0.70) · 챌린지 1 M 4.0: 3 % = 0.0028 kg/s → 0.15 cm²</p>
+          <p class="formula-card__why"><strong>블리드</strong>는 “말단 충격파가 설 자리(목·격리부 입구)의 경계층과 3차원 모서리 흐름을 뽑아내는” 공기다. 보통 포착 유량의 2–4 %다. <strong>오리피스 면적</strong>은 그 유량을 음속(초크) 오리피스로 빼는 데 필요한 최소 단면이다 — 압력비가 2배만 넘으면 음속이므로 √T/p_t 형태의 질량유량 함수로 계산한다. <strong>언스타트 덤프</strong>는 15 %를 20–50 ms에 빼낼 수 있는 큰 문을 요구한다(그림 18-5의 ⑤ 블리드/바이패스 밸브).</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">유량 함수</span><span class="eq-body">q(M) = M (1 + 0.2 M²)⁻³ · G = ṁ/A = p<sub>t</sub> √(γ/R) · q(M) / √T<sub>t</sub>  [kg/(m²·s)]</span></div>
+            <div class="eq-line"><span class="eq-label">블리드</span><span class="eq-body">ṁ<sub>bleed</sub> = f<sub>b</sub> · ṁ<sub>cap</sub> · f<sub>b</sub> 3 % → M 5.0: 0.03×5.45 = <strong>0.1635 kg/s</strong></span></div>
+            <div class="eq-line"><span class="eq-label">오리피스</span><span class="eq-body">A<sub>b</sub> = ṁ<sub>bleed</sub> / (C<sub>d</sub> · G(M=1)) = 0.1635 / (0.65 × 778) = <strong>2.57 cm²</strong> (p_t 889 kPa · T_t 1,316 K)</span></div>
+            <div class="eq-line"><span class="eq-label">언스타트 덤프</span><span class="eq-body">A<sub>dump</sub> = 0.15 × 6.85 / (0.70 × G(M 4.0)) = <strong>27.9 cm²</strong> (M 4.0 · p_t 397 kPa)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이 — 이 수식에 나오는 모든 기호</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">ṁ<sub>bleed</sub> · f<sub>b</sub></td><td><span class="sym-term">블리드 질량유량 · 블리드 비율</span> <span class="sym-origin">(bleed mass flow / bleed fraction)</span><br><span class="sym-desc">f<sub>b</sub> 3 %(정상) · 15 %(언스타트 덤프)</span></td><td class="sym-unit-cell">kg/s · –</td></tr>
+            <tr><td class="sym-cell">A<sub>b</sub> · C<sub>d</sub></td><td><span class="sym-term">오리피스 면적 · 유출계수</span> <span class="sym-origin">(orifice area / discharge coefficient)</span><br><span class="sym-desc">C<sub>d</sub> 0.65(블리드 슬롯) · 0.70(덤프 문)</span></td><td class="sym-unit-cell">m² · –</td></tr>
+            <tr><td class="sym-cell">q(M) · G</td><td><span class="sym-term">질량유량 함수 · 단위면적 질량유량</span> <span class="sym-origin">(mass-flow function / mass flux)</span><br><span class="sym-desc">G = p<sub>t</sub>√(γ/R)·q(M)/√T<sub>t</sub> · M 1에서 q = 0.5787</span></td><td class="sym-unit-cell">– · kg/(m²·s)</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <h3 id="sec5-5">E. 부품 목록(BOM) · 질량·전력 예산 — 챌린지 1 vs 챌린지 2</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 18-9. 가변 흡입구 BOM · 질량 · 전력 예산 [파생 설계 추정] — 잔여 질량과의 정합성 검산</caption>
+            <thead><tr><th>항목</th><th>챌린지 1 [kg]</th><th>챌린지 2 [kg]</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>1. 램프 판 (Al + Ti 선단)</th><td>0.34</td><td>2.55</td><td>Ch1: 2판 80 mm 폭 · Ch2: 3판 330 mm 폭(L1–L3 표 18-8)</td></tr>
+              <tr><th>2. 경첩 핀 · 부싱 · 링크 (Ti)</th><td>0.06</td><td>0.48</td><td>Ch1 2개소 · Ch2 3개소 + 4절 링크 좌우</td></tr>
+              <tr><th>3. 액추에이터</th><td>0.18</td><td>1.95</td><td>Ch1: 서보 2기(60 g × 2)+크랭크 · Ch2: EMA 3기 × 0.65 kg (2.0 kN)</td></tr>
+              <tr><th>4. 회전 카울 립 + 액추에이터</th><td>—</td><td>1.10</td><td>Ch1 립 고정(기준선)</td></tr>
+              <tr><th>5. 스플리터 · 폐쇄 도어 · 래치</th><td>0.16 (스플리터+서보 1)</td><td>0.92</td><td>Ch2: 스플리터 + 폐쇄·격리 도어 + 오버센터 래치 2</td></tr>
+              <tr><th>6. 보조 문 · 바이패스 밸브</th><td>0.13 (보조문 + 바이패스 서보)</td><td>0.35 (쇼크트랩 플레넘·슬롯·배관)</td><td>Ch2 바이패스 도어는 표 8-13 기존 항목에 포함</td></tr>
+              <tr><th>7. 씰 (핑거 · 세라믹 로프 · 스페이서)</th><td>0.05</td><td>0.22</td><td>Ch1 2줄 · Ch2 6줄 + C/C·SiC 단열 스페이서</td></tr>
+              <tr><th>8. 센서 · 배선 · 제어기 증분</th><td>0.17</td><td>0.55</td><td>Ch1: 압력 2·위치 2 · Ch2: 고속 압력 4·LVDT 5·하네스</td></tr>
+              <tr><th><strong>합계</strong></th><td><strong>1.09</strong></td><td><strong>8.12</strong></td><td>Ch1 건조 25.0 kg의 4.4 %</td></tr>
+              <tr><th>한도</th><td>≈ 1.1 (목표)</td><td><strong>10.91</strong> (16.66 − 5.75)</td><td>Ch2 여유 <strong>2.79 kg</strong> (25.6 %)</td></tr>
+              <tr><th>전력 — 피크 / 평균</th><td>12 W / 2 W</td><td><strong>250 W</strong>(천이 1.5–4 s) / 15 W</td><td>Ch2 덤프 밸브 솔레노이드 2×40 W · 50 ms</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 18-9. 챌린지 2의 잔여 질량은 16.66 kg(TVC·TPS 차감 후) → 8장 터보램제트 파생 5.75 kg 사용 → <strong>10.91 kg</strong>. 가변 흡입구 8.12 kg을 넣으면 <strong>2.79 kg</strong>이 남아, 8장 표 8-13의 “가변 SERN 목 액추에이터 1.5 kg · 블리드 밸브 2기 0.9 kg …” 항목과 겹치지 않게 정리했다(중복 방지).</figcaption>
+        </figure>
+
+
+        <h2 id="sec6">6. 동적 시퀀스 · 하중 검증 · 제어 (5단계 ④)</h2>
+        <p><strong>모드 천이 타임라인.</strong> 챌린지 2의 한 번의 비행(548.8 s)에서 모드가 바뀌는 순간은 세 번이다 — M 2.50(19.0 km, 터보 종료)·M 2.8–3.5(천이)·M 6.0(로켓 절벽). 아래 표는 그 순간에 무엇이 얼마나 빨리 움직이는지를 모은 시간 예산이다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 18-10. 챌린지 2 모드 천이 시퀀스와 응답 시간 예산 [파생 설계 추정]</caption>
+            <thead><tr><th>이벤트</th><th>터보 → 천이 (M 2.5–2.8)</th><th>천이 → DMRJ (M 3.5)</th><th>DMRJ → 로켓 (M 6.0)</th></tr></thead>
+            <tbody>
+              <tr><th>의무</th><td>3단 램프 펴기 · 스플리터 반 닫힘 · 목 412 cm²</td><td>스플리터 닫힘 · 목 208 cm² · 블리드 3 % 개방</td><td>폐쇄·격리 도어 닫힘 · 로켓 점화</td></tr>
+              <tr><th>액추에이터 동작</th><td>θ_tot 26.0° · Z_L 457 mm(립 상승) · 1.5–4 s</td><td>스플리터 90° · 목 208 cm² · 0.5–1.0 s</td><td>도어 0–90° · 0.5 s · 래치 잠금 · 0.15 s</td></tr>
+              <tr><th>제어 루프</th><td>스케줄 추종(10 ms) · 시동여유 5 % 가장 박함</td><td>충격파 위치(SPR) PI · 시동여유 21 %</td><td>도어 위치 확인 후 점화 인터록</td></tr>
+              <tr><th>비상(언스타트)</th><td>감지 2–8 ms → 덤프 20–50 ms → 램프 후퇴 0.3–0.7 s</td><td>같음 · 재시동 0.5–2 s</td><td>— (엔진 정지 시 폐쇄 유지)</td></tr>
+            </tbody>
+          </table>
+          <figcaption>표 18-10. 챌린지 1의 천이도 같은 짜임(터보→2단 램프, M 3.2)이며, 서보 응답 ≤ 50 ms(p21-ch05)로 더 빠르다. 언스타트 감지는 그림 18-5의 FPGA 하드 루프(2–8 ms)가 맡는다.</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <img src="assets/img/p21-ch18-case-f15-eaic.png" width="1700" height="1250" loading="lazy" decoding="async" alt="F-15 흡입구 제어 계통(EAIC) 블록도: 마하·전온도·받음각 입력, 1·2·3번 램프와 바이패스 도어, 디퓨저 램프, 엔진으로 이어지는 원도면.">
+          <figcaption>그림 18-6-1. <strong>F-15 흡입구 제어 계통(Inlet Control System) 블록도 — EAIC.</strong> <span class="credit">출처: NASA Dryden, 《F-15 Propulsion System》(1995), 「F-15 Inlet Control System」 · NASA NTRS <a href="https://ntrs.nasa.gov/api/citations/19950026591/downloads/19950026591.pdf" rel="noopener">19950026591</a> · Public domain. 원문 그대로 수록.</span><br>
+          <strong>영어 라벨 한글 1:1 풀이</strong> — <em>Electronic Engine Control</em>(전자 엔진 제어 · EAIC의 상위 계통) · <em>First / Second / Third Ramp</em>(1·2·3번 램프; 2번은 종속) · <em>Bypass Door</em>(바이패스 도어) · <em>Diffuser Ramp</em>(디퓨저 램프) · <em>Engine</em>(엔진) · 입력 <em>Mach / Total Temperature / Angle of Attack</em>(마하·전온도·받음각). 이 스케줄 입력이 우리 스케줄러(그림 18-5 ③)의 뼈대이고, 여기에 <strong>고속 압력(2–8 ms) → 덤프 트립</strong>을 더했다.</figcaption>
+        </figure>
+
+        <p><strong>하중 검증 요약.</strong> 최대 힌지 모멘트는 챌린지 1 2.30 N·m(M 3.2 · T₂), 챌린지 2 273.0 N·m(M 3.0 · T₃). 안전율 1.5를 곱하면 3.45 N·m(서보 25 kg·cm 2.5 N·m ×2 = 5 N·m 여유) · 410 N·m(링크 2개 × 0.10 m → F 2.05 kN → EMA 2.0 kN 3기). 모드가 천이하는 구간에서 하중이 가장 크다(표 18-5·18-7의 T₂·T₃ 열: M 3.2–3.0이 최대).</p>
+
+
+        <h2 id="sec7">7. 뒤쪽 수치 예제 3문항 — 손계산과 스크립트 출력의 소수점 일치</h2>
+
+        <section class="formula-card" id="eq-18-7">
+          <div class="formula-card__head"><span class="formula-card__no">예제 1</span><h3 class="formula-card__title">챌린지 2 · M 5.0 (27.5 km · q 30 kPa) — 3단 램프 회복률 π_d와 가변 목 A_th</h3></div>
+          <p class="formula-card__where">조건: A_cap 0.1437 m² · A_lip 0.0693 m² · η_cap 0.95 → σ = 2.183 · T_t2 1,316 K · p_t2 889 kPa (M 5.0 · 27.5 km · ṁ 5.45 kg/s)</p>
+          <p class="formula-card__why"><strong>풀이 순서</strong> — ① σ 2.183을 만족하는 θ_tot를 찾는다(스크립트 bisection). ② Oswatitsch 등압비로 3분할. ③ θ–β–M으로 β1과 π_shock. ④ 목 마하 1.10의 수직충격파 전압력비(0.9985)와 η_duct 0.97을 곱해 π_d. ⑤ 임계 목 면적 A_th = ṁ/(G(M 1.10, p_t,lip, T_t2)). ⑥ ICR = A_lip/A_th, 칸트로비츠 한계 ICR_K(M_lip).</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">① 회전각</span><span class="eq-body">θ_tot <strong>10.53°</strong> = θ1 <strong>3.28°</strong> + θ2 <strong>3.50°</strong> + θ3 <strong>3.75°</strong>  (M_lip 4.034 · β1 13.76°)</span></div>
+            <div class="eq-line"><span class="eq-label">② 충격파</span><span class="eq-body">π_shock = 0.9944 × 0.9946 × 0.9948 = <strong>0.9814</strong> → π_d = 0.9814 × 0.9985 × 0.97 = <strong>0.9510</strong> (MIL 0.5126 · 여유 +85.5 %)</span></div>
+            <div class="eq-line"><span class="eq-label">③ 목 면적</span><span class="eq-body">G(1.10) = p_t √(γ/R) q(1.10)/√T_t = 888.8 kPa × 0.04006 / 36.28 = 981.5 kg/(m²·s) → A_th = 5.45 / 981.5 = <strong>56.08 cm²</strong> (330 × 17 mm)</span></div>
+            <div class="eq-line"><span class="eq-label">④ 수축비</span><span class="eq-body">ICR = 0.0693 / 0.005608 = <strong>12.36</strong> · ICR_K(M_lip 4.034) = <strong>1.490</strong> · ICR_isen 11.05 · ICR_start 1.10 → 시동여유 1.490/1.10 − 1 = <strong>35.4 %</strong></span></div>
+            <div class="eq-line"><span class="eq-label">⑤ 립 · 하중</span><span class="eq-body">Z_L = 0.900 × tan 13.76° = <strong>0.2205 m</strong>(기준 0.3365 대비 −116.0 mm) · x1 0.271 · x2 0.465 m · F₃ 567 N · T₃ <strong>125.6 N·m</strong></span></div>
+            <div class="eq-line"><span class="eq-label">⑥ 블리드</span><span class="eq-body">ṁ_b = 0.03 × 5.45 = <strong>0.1635 kg/s</strong> → A_b = 0.1635/(0.65 × 778.0) = <strong>2.57 cm²</strong></span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">σ</td><td><span class="sym-term">외부 압축비(립 체결 조건)</span> <span class="sym-origin">(overall external compression ratio)</span></td><td class="sym-unit-cell">–</td></tr>
+            <tr><td class="sym-cell">θ_tot</td><td><span class="sym-term">3단 램프 총 회전각</span> <span class="sym-origin">(total ramp turning angle)</span></td><td class="sym-unit-cell">deg</td></tr>
+            <tr><td class="sym-cell">G</td><td><span class="sym-term">단위면적 질량유량</span> <span class="sym-origin">(mass flux)</span></td><td class="sym-unit-cell">kg/(m²·s)</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-18-8">
+          <div class="formula-card__head"><span class="formula-card__no">예제 2</span><h3 class="formula-card__title">챌린지 1 · M 4.0 — 2단 램프 δ1·δ2와 힌지 모멘트 (궤적 C 28.4 km · 정적 설계점 18 km)</h3></div>
+          <p class="formula-card__where">기하: X_L 187.2 mm · Z_L 69.8 mm · x_knee 84.2 mm · β_lip = atan(69.8/187.2) = 20.451° · b 80 mm · A_lip 34.8 cm²</p>
+          <p class="formula-card__why"><strong>풀이 순서</strong> — ① β1(M, δ1) = 20.451°가 되는 δ1을 푼다(M 4.0 → 7.98°). ② 그 δ1 뒤의 흐름 마하 M₂ = 3.42로 둘째 충격파 각 β2가 (Z_L − x_knee tan δ1)/(X_L − x_knee) = 33.8°가 되는 δ2를 푼다(6.10°). ③ 세 상태의 압력으로 램프 하중·힌지 모멘트를 (식 18-4)로 계산한다.</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">① δ1</span><span class="eq-body">tan β_lip = 69.8/187.2 = 0.3729 → β_lip 20.451° → M 4.0의 θ–β–M 역풀이 <strong>δ1 7.98°</strong> (δ1+δ2 14.08° · β1 20.45°)</span></div>
+            <div class="eq-line"><span class="eq-label">② δ2</span><span class="eq-body">tan(δ1+β2) = (69.8 − 84.2 tan 7.98°)/(187.2 − 84.2) = 33.8° → <strong>δ2 6.10°</strong> · M_lip <strong>3.072</strong> · π_shock <strong>0.9461</strong></span></div>
+            <div class="eq-line"><span class="eq-label">③ π_d</span><span class="eq-body">π_d = 0.9461 × 0.9985 × 0.97 = <strong>0.9167</strong> (MIL 0.6695 · +36.9 %) — 18 km 설계점도 같은 값</span></div>
+            <div class="eq-line"><span class="eq-label">④ 목</span><span class="eq-body">궤적 C(28.4 km · 0.0919 kg/s): A_th <strong>3.29 cm²</strong>(ICR 10.59) · 정적 설계점(18 km · 0.5 kg/s · p_t 1,078 kPa): A_th <strong>3.49 cm²</strong>(ICR 9.97) · ICR_K 1.399 · 시동여유 16.6 %</span></div>
+            <div class="eq-line"><span class="eq-label">⑤ 하중</span><span class="eq-body">L1 84.9 mm · L2 106.4 mm → F₁ 11.3 N(Δp 1.66 kPa) · F₂ 31.8 N(Δp 3.74 kPa) → T₁ <strong>0.48</strong> · T₂ <strong>1.69 N·m</strong> (×1.5 = 2.54 → 서보 2.5 N·m 2기)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">δ1 · δ2</td><td><span class="sym-term">1·2번 램프 회전각</span> <span class="sym-origin">(ramp deflection angles)</span></td><td class="sym-unit-cell">deg</td></tr>
+            <tr><td class="sym-cell">β_lip</td><td><span class="sym-term">립 체결 충격선 각(고정)</span> <span class="sym-origin">(shock-on-lip angle)</span></td><td class="sym-unit-cell">deg</td></tr>
+            <tr><td class="sym-cell">x_knee</td><td><span class="sym-term">무릎(2번 램프 힌지) 수평 위치</span> <span class="sym-origin">(knee position)</span></td><td class="sym-unit-cell">mm</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="formula-card" id="eq-18-9">
+          <div class="formula-card__head"><span class="formula-card__no">예제 3</span><h3 class="formula-card__title">Kantrowitz 한계 표 · 열팽창 · 언스타트 덤프 오리피스</h3></div>
+          <p class="formula-card__where">M 2.5 · 3.0 · 4.0 · 5.0 · 6.0의 ICR_K vs ICR_isen · Ti 램프 0.90 m ΔT 500 K → 4.28 mm · Al 10.62 mm · 차 6.34 mm · 덤프 15 % (M 4.0) → 27.9 cm²</p>
+          <div class="eq-box">
+            <div class="eq-line"><span class="eq-label">ICR_K(M)</span><span class="eq-body">M 2.5 <strong>1.316</strong> · 3.0 <strong>1.390</strong> · 4.0 <strong>1.487</strong> · 5.0 <strong>1.543</strong> · 6.0 <strong>1.577</strong></span></div>
+            <div class="eq-line"><span class="eq-label">ICR_isen(M)</span><span class="eq-body">M 2.5 <strong>2.64</strong> · 3.0 <strong>4.23</strong> · 4.0 <strong>10.72</strong> · 5.0 <strong>25.00</strong> · 6.0 <strong>53.18</strong> — 비 3.05배(M 3) → 16.2배(M 5)</span></div>
+            <div class="eq-line"><span class="eq-label">열팽창</span><span class="eq-body">Ti 9.5×10⁻⁶ × 0.90 × 500 = <strong>4.28 mm</strong> · Al 23.6×10⁻⁶ × 0.90 × 500 = <strong>10.62 mm</strong> · 차 <strong>6.34 mm</strong> → 경첩 긴 홀 ≥ 6.5 mm</span></div>
+            <div class="eq-line"><span class="eq-label">덤프 오리피스</span><span class="eq-body">M 4.0: ṁ 6.85 kg/s × 0.15 = <strong>1.027 kg/s</strong> · p_t 396.8 kPa · T_t 909 K → G(M=1) = 552.5 kg/(m²·s) → A = 1.027/(0.70 × 552.5) = <strong>26.6 cm²</strong> (스크립트 출력 C_d 0.7 · 음속 등가 <strong>27.9 cm²</strong>)</span></div>
+          </div>
+          <div class="symbols"><p class="symbols__cap">기호 풀이</p><table class="symbols-table"><thead><tr><th>기호</th><th>뜻과 원문</th><th>단위</th></tr></thead><tbody>
+            <tr><td class="sym-cell">A<sub>dump</sub></td><td><span class="sym-term">언스타트 덤프 오리피스 면적</span> <span class="sym-origin">(unstart dump orifice area)</span></td><td class="sym-unit-cell">cm²</td></tr>
+            <tr><td class="sym-cell">ΔT</td><td><span class="sym-term">온도 상승</span> <span class="sym-origin">(temperature rise)</span></td><td class="sym-unit-cell">K</td></tr>
+          </tbody></table></div>
+        </section>
+        <p class="sources"><strong>손계산 검산</strong> — 예제 1~3의 모든 값은 <code>python3 assets/downloads/var_inlet_design.py</code>의 콘솔 출력과 소수점까지 같다(파이썬 <code>math</code>만 사용). 예제 1의 “목 면적 G” 계산에서 √T_t = √1,316 = 36.28, 표의 값은 56.08 cm², 예제 3의 덤프 면적은 스크립트 내부 반올림 경로에 따라 27.9 cm²로 찍힌다(손계산 26.6 cm²는 C_d 0.7·G 정확값 — 같은 식의 반올림 차이).</p>
+
+
+        <h2 id="sec8">8. 열린 결정과 MDO 다음 루프 (5단계 ⑤)</h2>
+        <ol>
+          <li><strong>A_cap 0.1437 m² 고정이 만드는 ICR 26 (챌린지 2 · M 6).</strong> 정유량 임계 운용을 그대로 따르면 목 면적이 M 6에서 <strong>26.3 cm²(330 × 8 mm)</strong>까지 닫혀야 한다. 기계적으로도 가능하지만 제작·측정의 여유가 작다. <em>대안</em>: 고마하에서 외부 압축을 더 늘려 M_lip을 2.4로 낮추면(3단 램프 총 30°+ · π_shock 0.70 @M 5) ICR을 2.4로 묶을 수 있지만, 립이 잡을 수 있는 공기가 요구량의 3–6배가 되어 <strong>스필 항력</strong>이 든다. 정량 비교는 다음 MDO 루프(외부 압축 vs 스필 항력 vs 질량)의 몫이다.</li>
+          <li><strong>챌린지 1의 A_cap 34.8 cm² 벽.</strong> 3-DOF 시나리오 C의 32.5 km에서 포착 유량은 0.061 kg/s(설계점 0.5 kg/s의 12 %)다. 가변 흡입구로 램프각을 다 맞춰도 <strong>포착 면적이 모자라면 유량은 안 늘어난다</strong> — 이 장은 A_cap을 기준선 그대로 34.8 cm²로 두었다. A_cap 확대(예: 2배) vs 상승 궤적 변경이 다음 결정이다.</li>
+          <li><strong>M 2.8 시동 여유 5.0 %</strong> — 가장 박한 지점. 칸트로비츠 한계 ICR_K(M_lip 1.74) 1.155 vs ICR_start 1.10. 이 구간은 터보램제트 연장(p16-ch08: M 3.5까지 VSV·4단 블리드)과 겹쳐서 운용할 수 있으므로, 램프 체결을 2.8보다 늦추거나(3.0: 여유 11.3 %) 스플리터를 더 열어 ICR을 낮추는 선택을 MDO에서 정한다.</li>
+          <li><strong>램프각 스케줄의 방향</strong> — σ 2.183 고정 때문에 마하가 오르면 램프각이 <em>줄어든다</em>(26.0°→8.6°). F-15/F-14처럼 “마하 ↑ → 램프각 ↑”이 자연스러운데, 이 차이는 기준선이 A_cap을 고정한 데서 온다. 만약 A_cap(M)을 줄이는 “수요 포착” 스케줄을 채택하면 램프각은 증가 방향으로 돌아선다.</li>
+          <li><strong>F-14 원도면 미확보</strong> — 사례 2-4는 사진만 수록했다. NASA NTRS·Commons를 재검색하거나 미 해군 기술문서(NATC)를 보강하면 원도면을 더할 수 있다.</li>
+          <li><strong>3차원·점성 검증.</strong> 이 장의 모든 하중·회복률은 2D 무점성 경사충격파 + 판 평균 정압 + SF 1.5다. SBLI(충격파–경계층 간섭), 모서리 3차원 와류, 램프 판 압력 분포는 다음 루프의 RANS/CFD(또는 풍동 계측)로 확인하고, 확인되면 식 18-4의 압력 분포 적분으로 바꾼다.</li>
+        </ol>
+
+
+        <h2 id="sec9">9. 이 장의 약어 — 처음 나올 때 새 줄에 하나씩</h2>
+        <ul class="abbr-list">
+          <li><strong>A_cap</strong> — Capture Area · Capture(포착) + Area(면적) · 자유류에서 흡입구가 떠서 잡는 단면. 축소형 34.8 cm² → 실현형 1,437 cm².</li>
+          <li><strong>A_lip</strong> — Lip Area · Lip(입구 앞날) + Area(면적) · 립 면. 챌린지 2 330×210 mm = 0.0693 m².</li>
+          <li><strong>A_th</strong> — Throat Area · Throat(목) + Area(면적) · 임계 목 면적. 챌린지 1 6.95→1.50 cm² · 챌린지 2 412→26 cm².</li>
+          <li><strong>ICR</strong> — Internal Contraction Ratio · Internal(내부) + Contraction(수축) + Ratio(비) · 내수축비. A_lip/A_th.</li>
+          <li><strong>ICR_K</strong> — Kantrowitz Starting Limit · Kantrowitz(칸트로비츠) + Starting(시동) + Limit(한계) · 시동 가능한 최대 내수축비.</li>
+          <li><strong>ICR_isen</strong> — Isentropic Contraction Limit · Isentropic(등엔트로피) + Contraction(수축) + Limit(한계) · 충격파 없는 상한 (A/A*)(M).</li>
+          <li><strong>CR</strong> — Contraction Ratio · Contraction(수축) + Ratio(비) · A_cap/A_th. 챌린지 1은 A_lip = A_cap이라 ICR과 같다.</li>
+          <li><strong>σ</strong> — Overall External Compression Ratio · Overall(전체) + External(외부) + Compression(압축) + Ratio(비) · 외부 압축비. 챌린지 2 2.183 고정.</li>
+          <li><strong>π_d</strong> — Total Pressure Recovery · Total(전체) + Pressure(압력) + Recovery(회복) · 전압력 회복률.</li>
+          <li><strong>π_shock</strong> — Shock Total Pressure Ratio · Shock(충격파) + Total Pressure(전압력) + Ratio(비) · 경사충격파 누적 전압력비.</li>
+          <li><strong>MIL-E-5007D</strong> — Military Specification · Military(군용) + Specification(규격) + 5007D(번호) · 미 항공기 엔진 규격의 전압력 회복률 기준선.</li>
+          <li><strong>M_lip</strong> — Lip Mach Number · Lip(입구 앞날) + Mach(마하) + Number(수) · 마지막 경사충격파 뒤(립) 마하.</li>
+          <li><strong>β · θ</strong> — Shock Angle / Deflection Angle · 충격선 각 / 흐름 편향각(램프 회전각). β_lip 20.451°.</li>
+          <li><strong>Oswatitsch</strong> — Oswatitsch Split · Oswatitsch(학자 이름) + Split(분배) · 여러 충격파의 정압비를 같게 나누는 최적 분배.</li>
+          <li><strong>SBLI</strong> — Shock Wave–Boundary Layer Interaction · Shock(충격파) + Boundary(경계) + Layer(층) + Interaction(간섭) · 충격파–경계층 간섭.</li>
+          <li><strong>EMA</strong> — Electro-Mechanical Actuator · Electro(전기) + Mechanical(기계) + Actuator(구동기) · 서보+볼스크루 전기기계식 액추에이터.</li>
+          <li><strong>BLDC</strong> — Brushless DC Motor · Brushless(브러시 없는) + DC(직류) + Motor(전동기) · 브러시 없는 직류 모터.</li>
+          <li><strong>LVDT</strong> — Linear Variable Differential Transformer · Linear(선형) + Variable(가변) + Differential(차동) + Transformer(변성기) · 선형 위치 센서.</li>
+          <li><strong>FPGA</strong> — Field Programmable Gate Array · Field(현장) + Programmable(프로그램 가능) + Gate(논리) + Array(배열) · 고속 하드 논리 소자.</li>
+          <li><strong>SPR</strong> — Shock Position Regulation · Shock(충격파) + Position(위치) + Regulation(정조) · 말단 충격파 위치 제어.</li>
+          <li><strong>EAIC</strong> — Electronic Air Induction Control · Electronic(전자) + Air(공기) + Induction(유입) + Control(제어) · F-15의 전자 흡입구 제어.</li>
+          <li><strong>TRBCC</strong> — Turbojet–Ramjet Based Combined Cycle · Turbojet(터보제트) + Ramjet(램제트) + Based(기반) + Combined(복합) + Cycle(사이클) · 터보제트–램제트 기반 복합 사이클.</li>
+          <li><strong>DMRJ</strong> — Dual-Mode Ramjet · Dual(이중) + Mode(모드) + Ramjet(램제트) · 이중모드 램제트.</li>
+          <li><strong>TBCC</strong> — Turbine Based Combined Cycle · Turbine(터빈) + Based(기반) + Combined(복합) + Cycle(사이클) · 터빈 기반 복합 사이클.</li>
+          <li><strong>CCE-LIMX</strong> — Combined Cycle Engine – Limestone Model eXperiment · Combined(복합) + Cycle(사이클) + Engine(엔진) + Limestone(시험 모델 이름) · NASA GRC의 TBCC 풍동 시험 모델.</li>
+          <li><strong>HiTECC</strong> — High speed Turbine Engine Combustion Code · High(고속) + Turbine(터빈) + Engine(엔진) + Combustion(연소) + Code(코드) · NASA의 TBCC 모드 천이 해석 도구.</li>
+          <li><strong>NTRS</strong> — NASA Technical Reports Server · NASA(미 항공우주국) + Technical(기술) + Reports(보고서) + Server(서버) · NASA 공개 보고서 서버.</li>
+          <li><strong>PD</strong> — Public Domain · Public(공공) + Domain(영역) · 저작권이 없는 공공 영역 저작물.</li>
+          <li><strong>CC0 · CC BY-SA</strong> — Creative Commons 0 / Attribution–ShareAlike · Creative Commons(크리에이티브 커먼즈) + 0(권리 포기) / Attribution(출처 표시) + ShareAlike(동일 조건) · 자유 이용 라이선스.</li>
+          <li><strong>BOM</strong> — Bill of Materials · Bill(명세) + of(~의) + Materials(자재) · 부품 목록표.</li>
+          <li><strong>SF</strong> — Safety Factor · Safety(안전) + Factor(배수) · 안전율 1.5.</li>
+          <li><strong>TPS</strong> — Thermal Protection System · Thermal(열) + Protection(보호) + System(시스템) · 열보호 시스템.</li>
+          <li><strong>TVC</strong> — Thrust Vector Control · Thrust(추력) + Vector(방향) + Control(제어) · 추력 방향 제어(짐벌).</li>
+          <li><strong>RC</strong> — Radio Control · Radio(전파) + Control(조종) · 원격 조종, 또는 250 N급 소형 터보제트.</li>
+          <li><strong>JP-7</strong> — Jet Propellant-7 · Jet(제트기) + Propellant(추진제) + 7(일곱 번째) · 등유 계열 항공유.</li>
+          <li><strong>q</strong> — Dynamic Pressure · Dynamic(움직임) + Pressure(압력) · 동압 ½ρV². DMRJ 통로 30 kPa.</li>
+          <li><strong>ṁ</strong> — Mass Flow Rate · Mass(질량) + Flow(흐름) + Rate(율) · 질량유량 [kg/s].</li>
+        </ul>
+
+        <p class="sources"><strong>이 장의 자료와 내려받기</strong> — 계산 스크립트 <a href="assets/downloads/var_inlet_design.py">var_inlet_design.py</a>(표준 라이브러리만 · <code>python3 var_inlet_design.py</code>) · 스윕 CSV <a href="assets/downloads/var_inlet_sweep.csv">var_inlet_sweep.csv</a>(118행 = 챌린지 1 50 + 챌린지 2 68) · 도해 5장: <code>assets/img/p21-ch18-fig1-ch1-inlet-arch.png</code> · <code>p21-ch18-fig2-ch2-inlet-arch.png</code> · <code>p21-ch18-fig3-mechanism-detail.png</code> · <code>p21-ch18-fig4-aeroperf-sweep.png</code> · <code>p21-ch18-fig5-control-loop.png</code> · 사례 원도면 7장: <code>p21-ch18-case-f15-schematic.png</code> · <code>p21-ch18-case-f15-eaic.png</code> · <code>p21-ch18-case-xb70-schematic.png</code> · <code>p21-ch18-case-xb70-exhibit3.png</code> · <code>p21-ch18-case-xb70-intake.jpg</code> · <code>p21-ch18-case-f14-inlet.jpg</code> · <code>p21-ch18-case-concorde-intake.png</code> · <code>p21-ch18-case-cce-limx.png</code><br>
+        앞선 장: <a href="p21-ch03.html">★ 축소형 챌린지 5장(구 3장, 초안) — 챌린지 비행체 형상·공력 통합 설계(A_cap 34.8 cm²)</a> · <a href="p21-ch05.html">★ 축소형 챌린지 7장(구 5장, 초안) — 미니 J58 · 단품 DMRJ · 보조 로켓 · 공용 노즐</a> · <a href="p21-ch09.html">★ 축소형 챌린지 1장(구 9장, 초안) — 3-DOF 궤적 적분(케이스 C)</a> · <a href="p21-ch10.html">★ 실현형 챌린지 1장(구 10장, 초안) — AB 터보젯 TRBCC 닫힌 설계점</a> · <a href="p21-ch13.html">★ 축소형 vs 실현형 비교 1장(구 13장, 초안) — 기체 형상 정의서 v0.2</a> · <a href="p21-ch15.html">★ 축소형 vs 실현형 비교 2장(구 15장, 초안) — 전 단계 궤적 한눈 비교</a> · <a href="p16-ch08.html">10편 8장 — 터보램제트 완전 해부(8장 파생 설계)</a> · <a href="p16-ch09.html">10편 9장 — ACCII 가변 도어·원뿔 실링 · SAC</a> · <a href="p23-ch02.html">14편 2장 — 초음속 가변 흡입구(3단 램프) 문헌 정리</a> · <a href="p22-ch01.html">13편 1장 — SR-71/YF-12 흡입구</a></p>
+
+        <div class="callout">
+          <b>변경 기록 · 2026-12-30 — 수정</b> — ① 실제 사례 조사 절(2절)을 장 앞쪽으로 올리고, 원도면 7장을 출처·라이선스·Figure 번호와 함께 수록. ② 그 사례에서 가져온 형상·기구의 연결 표(표 18-4)를 추가. ③ 수치 예제 3문항의 값은 스크립트 출력과 소수점 일치로 정리.
+        </div>
+
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p21-ch15.html">
+          <span class="k">이전 글</span>
+          <span class="t">★ 축소형 vs 실현형 비교 2장(구 15장, 초안). 전 단계 궤적 한눈 비교 — 축소형 A·B·C·C′ vs 실현형 기준선·닫힌 해 A·B′</span>
+        </a>
+        <a class="next" href="p21-backup-ch02-lch4.html">
+          <span class="k">다음 글 · 이전 검토 · 백업</span>
+          <span class="t">[이전 검토 · 백업] 축소형 4장(구 2장) — 등유 vs LCH₄ 재생냉각·코킹·RC 터보 호환 연료 전략</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
