@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 2 · 06 핫와이어 — 열선·열막으로 흐름의 속도와 난류를 재는 법 — 바람과 불의 공학</title>
+<meta name="description" content="별책 2 「정밀 계측 총람」 06 핫와이어(Hot-Wire Anemometry) 단독 장 — 열선·열막 센서 구조(W/Pt 2.5~5 µm, l/d) · 킹의 법칙(E² = A + B·U^n)과 Collis–Williams · 유체 온도 보정(Hultmark) · 오버히트·브리지 · 정온도(CTA)·정전류(CCA)·정전압(CVA)과 휘트스톤 브리지 · 제곱파 시험·주파수 응답·공간 분해능(k₁L) · 단일선·경사·X·3중선/4선 프로브와 요·피치 교정(Jørgensen/Bruun) · 벽면 근접·열막 전단응력·온도 구배·습도·오염·드리프트(ISPR) · 초음속 질량유속 ρu와 전온도 T₀·Kovasznay 변동/모드 다이어그램 · 난류 통계·적분/테일러/콜모고로프 스케일 · 샘플링·앨리어싱·GUM 불확도 · 적용(풍력터빈 후류 16채널·파이프·엔진 흡기·압축성 합성제트) · 원문 그림 45종(CC BY 4.0·3.0 · NASA Langley 공공 영역) + 자체 계산 8종 + 개념도 2종 + 표 16종 + 수식 카드 13 + 손계산 5문항 + 스크립트·CSV 3종 + A4 PDF.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/meas-ch06-hot-wire.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 2 · 06 핫와이어 — 열선·열막으로 흐름의 속도와 난류를 재는 법">
+<meta property="og:description" content="핫와이어 한 분야를 킹의 법칙에서 Kovasznay 변동 다이어그램·GUM 불확도까지 — 원문 그림 45종 · 수식 카드 13 · 손계산 5문항 · 스크립트·CSV 3종 · A4 PDF.">
+<meta property="og:url" content="https://sangwookjin.github.io/meas-ch06-hot-wire.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/meas-ch06-f05-sensor-model-photo.jpg">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:section" content="별책 2 · 정밀 계측 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<style>
+  .fig-src-line { color: var(--ink-muted); }
+  .fig-label-line { color: var(--ink-soft); }
+  .prose code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 2 · 06 핫와이어 — 열선·열막으로 흐름의 속도와 난류를 재는 법",
+  "description": "핫와이어 한 분야를 킹의 법칙에서 Kovasznay 변동 다이어그램·GUM 불확도까지 — 원문 그림 45종 · 수식 카드 13 · 손계산 5문항 · 스크립트·CSV 3종 · A4 PDF.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "url": "https://sangwookjin.github.io/meas-ch06-hot-wire.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/meas-ch06-hot-wire.html",
+  "image": "https://sangwookjin.github.io/assets/img/meas-ch06-f05-sensor-model-photo.jpg",
+  "articleSection": "별책 2 · 정밀 계측 총람",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "바람과 불의 공학", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2m-outline">별책 2 목차</a>
+      <a href="downloads.html">📥 PDF 내려받기</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <article class="vol1">
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-sup">별책 · 현장 매뉴얼과 수식 사전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#sup2m-outline">별책 2 · 정밀 계측 총람</a>
+        </nav>
+        <p class="eyebrow">별책 2 · 정밀 계측 총람 · 06 (확장편 · 2026-12-31)</p>
+        <span class="chip">별책 2 · 06</span>
+        <h1>핫와이어 — 열선·열막으로 <span style="white-space:nowrap">흐름의 속도와 난류를 재는 법</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 31. 발행</span>
+          <span>약 55분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">압력·온도·열유속(별책 2 01~05)이 <strong>표면</strong>이 겪는 일을 쟀다면, <strong>핫와이어(hot-wire anemometer, HWA)</strong>는 <strong>흐름 자체가 얼마나 빠르고 얼마나 빠르게 흔들리는가</strong>를 한 점에서 마이크로초 단위로 잰다. 5 µm 굵기의 가는 금속선을 수백 도로 달군 채 흐름에 넣으면, 흐름이 열을 빼앗아 가는 양이 곧 속도가 된다 — 킹의 법칙 E² = A + B·U^n에서 시작해 정온도(CTA)·정전류(CCA)·정전압(CVA) 구동과 휘트스톤 브리지, 제곱파 시험과 주파수 응답, 단일선·X·3중선/4선 프로브와 요·피치 교정, 벽면 근접·오염·드리프트, 초음속의 Kovasznay 변동 다이어그램, 난류 통계·스케일, 샘플링·GUM 불확도까지 열다섯 부로 정리했다 — 원문 그림 45종(CC BY 4.0·3.0 · NASA Langley 공공 영역)과 자체 계산 8종, 개념도 2종, 수식 카드 13장, 손계산 예제 5문항, 파이썬 스크립트·CSV 3종, A4 PDF.</p>
+      </header>
+
+      <div class="callout">
+        <strong>📄 A4 판 PDF(특집 챕터) 내려받기 — 원문 그림 45종과 수식 카드·손계산 예제로 확장</strong>
+        이 장의 A4 특집 챕터 <a href="downloads/meas-ch06-hot-wire-a4.pdf" download>meas-ch06-hot-wire-a4.pdf</a>를 함께 올렸다. PDF에는 이 글과 같은 원문 그림 45종(CC BY 4.0·3.0 · NASA Langley 공공 영역) · 자체 계산 8종 · 개념도 2종 · <strong>수식 카드 13장</strong> · <strong>손계산 예제 5문항</strong> · <strong>현장 설치·교정 체크리스트·증상표</strong> · <strong>참고문헌 30항목</strong>이 모두 들어 있다. 다른 배포 PDF는 <a href="downloads.html">📥 PDF 내려받기</a> 페이지에 모아 두었다.
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-31</strong> — 별책 2 「정밀 계측 총람」에 <strong>06 핫와이어 단독 장</strong>을 새로 올렸다(총 편수 257 → 258편). 2부(온도·열유속·난류)의 네 번째 항목으로, 열선·열막 센서 구조(W/Pt 2.5~5 µm, l/d) · 킹의 법칙(E² = A + B·U^n)과 Collis–Williams · 유체 온도 보정(Hultmark) · 오버히트·휘트스톤 브리지 · 정온도(CTA)·정전류(CCA)·정전압(CVA) · 제곱파 시험·주파수 응답·공간 분해능(k₁L) · 단일선·경사·X·3중선/4선 프로브와 요·피치 교정(Jørgensen/Bruun) · 벽면 근접·열막 전단응력·온도 구배·습도·오염·드리프트(ISPR) · 초음속 질량유속 ρu와 전온도 T₀·Kovasznay 변동/모드 다이어그램 · 난류 통계·적분/테일러/콜모고로프 스케일 · 샘플링·앨리어싱·저역통과 필터·GUM 불확도 · 적용(풍력터빈 후류 16채널·파이프·엔진 흡기·압축성 합성제트)까지 깊게 다뤘다. 기존 01~05와 별책 1은 본문을 그대로 둔다.</p>
+
+      <div class="prose">
+
+        <h2 id="sec1">1. 질문 — 핫와이어는 무엇을 재는가</h2>
+        <h3 id="s1-1">1-1 이야기 전에 그림 먼저 — 핫와이어의 신호 사슬</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-c01-signal-chain.jpg" width="1900" height="1181" loading="lazy" decoding="async" alt="핫와이어 신호 사슬 개념도(유동장→열선→브리지→서보 앰프→신호 조정→취득→환산→난류 통계)">
+          <figcaption>그림 6-1. 핫와이어의 신호 사슬 — ① 유동장(속도 U·방향·난류강도 Tu·온도 T_a·밀도 ρ) → ② 가열 열선(d 2.5~5 µm, l/d ≥ 200, 오버히트 a = R_w/R_a, 열손실 Nu·Re) → ③ 휘트스톤 브리지(R_w를 한 팔에, 평형 저항 R_c로 오버히트 설정) → ④ 서보 앰프(CTA 피드백 루프, T_w 일정, 대역폭 수십~수백 kHz) → ⑤ 신호 조정(오프셋·이득·저역통과 필터 fc, 차폐·접지) → ⑥ 취득(ADC 12~16 bit, 샘플링 fs) → ⑦ 환산(킹의 법칙 E→U, 온도 보정·요 보정) → ⑧ 난류 통계(평균 U·u_rms·Tu·스펙트럼·적분/콜모고로프 스케일). 위 줄은 ①→④, 아래 줄은 ⑤→⑧ 순서로 읽고, 각 상자 아래 붉은 글(⚠)이 단계마다 속도·난류 값이 틀어지는 곳이다. <span class="fig-src-line">자체 계산 · hot_wire_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>U</b> = 유속 — 흐름의 속도 [m/s] · <b>Tu</b> = 난류강도 = u_rms/U · <b>T_a</b> = 유체(주위) 온도 [K] · <b>d</b> = 열선 지름 [m] — 보통 2.5~5 µm · <b>l/d</b> = 열선 길이/지름 비 — 200 이상이면 끝단 손실이 작다 · <b>a = R_w/R_a</b> = 오버히트 비 — 가열 중 저항 ÷ 차가운 저항, 보통 1.5~2.0 · <b>Nu</b> = 누셀 수 = h·d/k_f — 무차원 열전달 · <b>Re</b> = 레이놀즈 수 = ρUd/μ · <b>R_c</b> = 브리지 평형(설정) 저항 — 오버히트를 정한다 · <b>CTA</b> = 정온도 열선 유속계 — 열선 온도를 일정하게 유지한다 · <b>ADC</b> = 아날로그-디지털 변환기 · <b>fs</b> = 샘플링 주파수 [Hz] · <b>fc</b> = 저역통과 필터 차단 주파수 [Hz] · <b>u_rms</b> = 속도 변동의 제곱평균제곱근 [m/s] · <b>E(f)</b> = 난류 에너지 스펙트럼</span></figcaption>
+        </figure>
+        <p>핫와이어는 <strong>가열한 가는 선이 흐름에 빼앗기는 열의 양을 전압으로 바꾸는 변환기</strong>다. 열선에 전류를 흘려 온도를 올리면, 선 주위를 지나가는 공기가 열을 실어 가고, 그만큼 선은 식으려 한다. 정온도 유속계(CTA)는 「식지 않게」 전류를 더 밀어 넣어 온도를 일정하게 붙잡고, 그때 <strong>더 넣어 준 전력(→ 브리지 전압 E)</strong>을 읽는다. 그래서 E가 클수록 흐름이 빠르다.</p>
+        <p>이 사슬에서 어렵고 값이 비싼 것은 열선이 아니라 <strong>「어떤 조건에서 잰 전압을 어떤 속도로 바꾸느냐」</strong>다. 교정은 풍동에서 온도·압력·습도까지 같게 맞춰 해야 하고(그림 6-49·표 6-14), 시험 중 유체 온도가 바뀌거나 선이 오염되면 같은 전압이 다른 속도를 뜻하게 된다. 4~10부가 전부 그 이야기다.</p>
+        <h3 id="s1-2">1-2 그림 먼저 — 열선 한 가닥의 원리 (교과서 개념도)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f01-hotwire-concept.jpg" width="1000" height="617" loading="lazy" decoding="async" alt="열선 유속계의 원리 개념도(저항 하나가 가열기와 온도 센서를 겸한다)">
+          <figcaption>그림 6-2. 열선 유속계의 원리 — 저항 하나가 <strong>가열기이자 온도 센서</strong>다. 전류 i가 흐르면 저항이 뜨거워지고(Joule 열), 흐름(fluid flow path)이 열을 빼앗아 가면 저항값이 바뀐다. 위쪽 곡선은 선을 따라가며 열이 빠져나가는 모양(heat dissipation)을 나타낸다. 저항의 온도 의존성(금속의 저항온도계수 α)이 이 장치를 「열을 재는 저항」으로 만든다. <span class="fig-src-line">J. T. W. Kuo, L. Yu, E. Meng, <i>Micromachined Thermal Flow Sensors—A Review</i>, Micromachines 3(3) 550 (2012), Fig 1 · <a href="https://doi.org/10.3390/mi3030550">doi:10.3390/mi3030550</a> · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Fluid flow path</b> = 유체 흐름 길(흐름 방향) · <b>Heat dissipation</b> = 열 발산(선을 따라 열이 빠져나가는 모양) · <b>Resistor</b> = 저항 — 가열기이자 온도 센서 · <b>i</b> = 전류 · <b>+ V −</b> = 저항 양단 전압</span></figcaption>
+        </figure>
+        <p>그림 6-2 한 장에 이 장의 절반이 들어 있다. <strong>저항 하나가 가열기이자 온도계</strong>다. 전류를 흘리면 저항이 Joule 열로 뜨거워지고(온도 T_w), 흐름이 열을 빼앗아 가면 선이 식으면서 저항이 줄어든다. 즉 <strong>흐름의 세기가 저항의 변화 → 전압의 변화</strong>로 바뀐다. 여기에 「항상 같은 온도로 유지해 주는」 전자 회로(휘트스톤 브리지 + 서보 앰프)를 붙인 것이 정온도 유속계(CTA)이고, 그것이 오늘날 핫와이어의 주된 모습이다.</p>
+        <h3 id="s1-3">1-3 이 장의 다섯 질문</h3>
+        <div class="callout"><strong>이 장의 다섯 질문</strong><br>
+① 가는 선은 무엇으로 어떻게 만들고, 왜 지름 2.5~5 µm·길이/지름 비 200 이상이어야 하는가 — 그리고 열선(hot-wire)과 열막(hot-film)은 무엇이 다른가(2부) · ② 흐름이 선을 식히는 양은 왜 「킹의 법칙 E² = A + B·U^n」 꼴이고, 유체 온도가 바뀌면 어떻게 보정하는가(3부) · ③ 정온도(CTA)·정전류(CCA)·정전압(CVA)은 무엇이 다르고, 휘트스톤 브리지와 피드백은 어떻게 이들을 만드는가(4부) · ④ 응답 속도(수십~수백 kHz)는 무엇이 정하고, 제곱파 시험으로 어떻게 읽으며, X·3중선 프로브의 요·피치 감도는 어떻게 교정하는가(5~6부) · ⑤ 벽면 근처·온도 구배·오염·단선·초음속 압축성 유동·난류 통계·샘플링·불확도는 어떻게 다루는가(7~11부)</div>
+        <h3 id="s1-4">1-4 열식 유속계의 다섯 가지 얼굴 — 무엇을 고정하고 무엇을 읽나</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-1. 열식 유속계의 동작 모드 — 고정하는 것 · 읽는 것 · 특징 · 주 용도</caption>
+            <thead><tr><th scope="col">모드</th><th scope="col">고정하는 것</th><th scope="col">읽는 것(출력)</th><th scope="col">강점</th><th scope="col">약점 · 주 용도</th></tr></thead>
+            <tbody>
+              <tr><td>정온도 (CTA, constant temperature)</td><td>열선 온도 T_w(저항 R_w)</td><td>온도를 유지하는 데 드는 브리지 전압 E (→ 전력)</td><td>대역폭 수십~수백 kHz, 과열 안정, 가장 흔함</td><td>피드백 진동·저오버히트에서 불안정 · 난류·풍동의 표준</td></tr>
+              <tr><td>정전류 (CCA, constant current)</td><td>열선 전류 I</td><td>전류를 일정히 둔 채 열선 양단 전압 E(t)</td><td>저오버히트에서 전온도 민감도 큼, CCA 보상으로 대역 확장</td><td>열선이 식거나 뜨거워지는 드리프트 · 초음속 변동 다이어그램</td></tr>
+              <tr><td>정전압 (CVA, constant voltage)</td><td>열선 양단 전압</td><td>열선 전류(→ 전압·전류 비)</td><td>브리지 없이 넓은 대역·낮은 잡음, 전온도 측정에 유리</td><td>리드 저항 보정 필요 · 초음속·극초음속 경계층</td></tr>
+              <tr><td>정전력 (constant power)</td><td>가열 전력 P</td><td>열선 저항(온도) 변화</td><td>회로가 가장 단순</td><td>응답 느림·공간 분해능 제한 · MEMS 열막·열량식 센서</td></tr>
+              <tr><td>열량식 (calorimetric)</td><td>가열기(가운데)</td><td>상·하류 온도 센서의 차 ΔT</td><td>흐름 방향까지 구분, 저속에 강함</td><td>응답 느림 · MEMS 벽면 전단응력·역류 감지</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">Kuo 등(2012)은 가열 전력 또는 온도를 고정하고 온도·전력·온도차를 읽는 여섯 가지 동작 모드가 가능하다고 정리한다. 이 장은 그중 「열선 유속계」로 불리는 세 가지(CTA·CCA·CVA)를 4부에서 자세히 다루고, 열막(벽면) 센서의 정전력·열량식 모드는 7부에서 다룬다.</p>
+        </figure>
+        <p>표 6-1에서 오른쪽 두 줄(정전력·열량식)은 주로 <strong>반도체 공정으로 만든 열막(MEMS) 센서</strong>의 방식이고, 왼쪽 세 줄이 연구용·상용 <strong>열선 프로브</strong>의 세 가지 구동 모드다. 이름은 「무엇을 일정하게 붙잡느냐」에서 나온다 — 온도를 붙잡으면 CTA, 전류를 붙잡으면 CCA, 전압을 붙잡으면 CVA다.</p>
+
+        <h2 id="sec2">2. 열선과 열막 센서 — 무엇으로 어떻게 만드는가</h2>
+        <h3 id="s2-1">2-1 그림 먼저 — 열선 유속계의 가장 단순한 그림</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f02-hwa-schematic.jpg" width="1300" height="620" loading="lazy" decoding="async" alt="열선 유속계의 기본 구성 도해(지지대 사이의 가는 선, 흐름, 전류)">
+          <figcaption>그림 6-3. 열선 유속계의 기본 구성 — 두 지지대(wire support) 사이에 가는 선(thin wire)이 팽팽하게 걸리고, 유체(fluid flow)가 그 선을 지나며 열을 빼앗는다. 전류(electric current)는 지지대를 통해 선을 통과한다. 지지대는 대개 직경 0.1~0.5 mm의 금속 막대 두 개이고, 선은 지지대 끝에 점용접(spot weld)된다. <span class="fig-src-line">S. Ferrari, R. Rossi, A. Di Bernardino, <i>A Review of Laboratory and Numerical Techniques to Simulate Turbulent Flows</i>, Energies 15(20) 7580 (2022), Fig 2 · <a href="https://doi.org/10.3390/en15207580">doi:10.3390/en15207580</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Thin wire</b> = 가는 선(열선) — 지름 2.5~5 µm · <b>Wire support</b> = 선 지지대(프롱, prong) — 선을 잡고 전류를 보낸다 · <b>Fluid flow</b> = 유체 흐름 — 선에 수직으로 지나간다 · <b>Electric current</b> = 전류 — 선을 가열한다</span></figcaption>
+        </figure>
+        <p>그림 6-3의 세 부품 — <strong>선(thin wire), 지지대(wire support), 전류</strong> — 가 전부다. 선의 굵기는 사람 머리카락의 1/10 남짓(2.5~5 µm), 길이는 1~2 mm다. 이 선이 흐름을 「보는」 창이다. 선이 굵으면 열용량이 커서 응답이 느리고 공간 분해능이 나빠지며, 선이 가늘면 약해서 부러지기 쉽다. 그래서 지름과 길이는 <strong>응답 속도 · 기계적 강도 · 끝단 손실</strong> 사이의 줄다리기로 정해진다.</p>
+        <h3 id="s2-2">2-2 재료와 치수 — 텅스텐·백금, 그리고 「l/d ≥ 200」의 이유</h3>
+        <p>열선 재료는 <strong>높은 온도계수 α(저항이 온도에 따라 잘 변한다), 높은 융점·강도, 낮은 열전도율(열이 지지대로 새지 않게)</strong>을 가져야 한다. 텅스텐(W)은 α ≈ 0.0045 /K, 융점 3,422 °C로 가장 흔하며, 백금(Pt)은 화학적으로 안정하고 α ≈ 0.00385 /K로 고온·산화성 환경에 쓰인다. 백금-10%로듐(Pt–10%Rh)은 더 단단하고 내열성이 좋아 극초음속 풍동에서, 백금-이리듐(Pt–Ir)은 강도를 보강한 합금으로 쓰인다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f03-cnt-hwa.jpg" width="1250" height="731" loading="lazy" decoding="async" alt="열선 유속계(HWA) 모식도와 탄소나노튜브 열선의 SEM·HRTEM 사진">
+          <figcaption>그림 6-4. 열선 유속계의 구성과 아주 가는 선의 실제 모습 — (a) 열선 유속계(HWA)의 모식도: 두 프롱(지지대) 사이에 매단 선에 흐름이 지나간다. (b) 이중벽 탄소나노튜브(DWCNT) 다발을 선으로 쓴 시험 소자의 주사전자현미경(SEM) 사진(스케일 200 nm)과 고분해능 투과전자현미경(HRTEM) 삽입 그림(스케일 5 nm). 직경 수십 nm~수십 µm이면 지금의 텅스텐 선(2.5~5 µm)보다 훨씬 작아 공간 분해능은 좋아지지만, 저항온도계수가 낮고(이 소자 1,980 ppm/K ≈ 0.002 /K) 교정 지수가 n ≈ 1.2로 달라진다. <span class="fig-src-line">D. Wang, W. Xiong, Z. Zhou, R. Zhu, X. Yang, W. Li, Y. Jiang, Y. Zhang, <i>Highly Sensitive Hot-Wire Anemometry Based on Macro-Sized Double-Walled Carbon Nanotube Strands</i>, Sensors 17(8) 1756 (2017), Fig 1 · <a href="https://doi.org/10.3390/s17081756">doi:10.3390/s17081756</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Flow</b> = 흐름 · <b>Prong</b> = 프롱(지지대) · <b>DWCNT strand</b> = 이중벽 탄소나노튜브 다발 — 선의 재료 · <b>SEM</b> = 주사전자현미경 사진 · <b>HRTEM</b> = 고분해능 투과전자현미경 사진 · <b>5 nm / 200 nm</b> = 삽입 그림과 본 그림의 스케일 막대</span></figcaption>
+        </figure>
+        <p>그림 6-5는 반도체 공정으로 만든 <strong>미세가공 열막(micromachined hot film)</strong>이다. 텅스텐 선을 손으로 점용접하는 대신, 백금 박막을 포토리소그래피로 패터닝해 폭 10 µm 남짓의 「열선」을 만든다. 열막은 열선보다 튼튼하고 작게 만들 수 있지만, <strong>기판(실리콘·폴리이미드)으로 열이 새어나가</strong> 감도와 응답이 떨어지기 쉬워 열절연층(캐비티·막)을 둔다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f04-hotfilm-sem.jpg" width="1250" height="951" loading="lazy" decoding="async" alt="미세가공 백금 열막의 SEM 사진(단자 사이의 10 µm 폭 열막)">
+          <figcaption>그림 6-5. 미세가공 백금(Pt) 저항 열막 — 전극 단자(terminal) 사이에 폭 10 µm 남짓의 백금 열막(hot film)이 놓여 있다. 확대 그림의 스케일 막대는 10 µm, 전체 그림은 100 µm다. 반도체 공정으로 패터닝하므로 선의 굵기·위치 재현성이 좋고, 여러 개의 선을 한 칩에 배열할 수 있다. 기판으로 열이 새는 것을 줄이려 열절연층(막·캐비티)을 두는 것이 설계의 핵심이다. <span class="fig-src-line">J. T. W. Kuo, L. Yu, E. Meng, <i>Micromachined Thermal Flow Sensors—A Review</i>, Micromachines 3(3) 550 (2012), Fig 4 · <a href="https://doi.org/10.3390/mi3030550">doi:10.3390/mi3030550</a> · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>terminal</b> = 전극 단자 — 전류를 흘려 넣고 저항을 읽는다 · <b>hot film</b> = 열막(히터 겸 온도 센서, 폭 ~10 µm) · <b>10 µm / 100 µm</b> = 확대·전체 그림의 스케일 막대</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f05-sensor-model-photo.jpg" width="1250" height="779" loading="lazy" decoding="async" alt="열선 센서의 3차원 모델과 사진(감응 소자·홀더·베이스·출력 단자)">
+          <figcaption>그림 6-6. 실제 열선 센서의 3차원 모델(a)과 사진(b) — ① 감응 소자(니크롬 실, sensitive element), ② 전류를 보내는 홀더(프롱), ③ 센서 베이스, ④ 출력 단자. 이 소자는 파이프·엔진 흡기처럼 먼지와 맥동이 있는 곳에서 쓰도록 튼튼하게 만든 것으로, 응답 시정수 0.5~3.0 ms·상대 불확도 5.1 % 수준이다. <span class="fig-src-line">L. Plotnikov, <i>A Thermal Anemometry Method for Studying the Unsteady Gas Dynamics of Pipe Flows: Development, Modernisation, and Application</i>, Sensors 23(24) 9750 (2023), Fig 5 · <a href="https://doi.org/10.3390/s23249750">doi:10.3390/s23249750</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>sensitive element (nichrome thread)</b> = 감응 소자(니크롬 실) — 가열·온도 검출 · <b>current-conducting holders</b> = 전류 홀더(프롱) · <b>sensor base</b> = 센서 베이스 · <b>output terminals</b> = 출력 단자</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f06-dual-layer-hotfilm.jpg" width="1250" height="970" loading="lazy" decoding="async" alt="폴리이미드 기판 위 이중층 열막 유속 센서의 사진과 층 구조">
+          <figcaption>그림 6-7. 유연 기판 위 이중층 열막 유속 센서 — 위 사진은 폴리이미드(PI) 필름 위에 만든 이중층 열막 센서와 그 확대, 아래 그림은 층 구조다. 감응 히터(sensing heater) 아래에 같은 온도의 가드 히터(guarding heater)를 두어 기판으로 새는 열을 막으면, 같은 유속에서 더 큰 온도차(→ 더 큰 감도)를 얻는다. <span class="fig-src-line">Y.-C. Yan, C.-Y. Jiang, R.-B. Chen, B.-H. Ma, J.-J. Deng, S.-J. Zheng, J. Luo, <i>Highly Sensitive Flow Sensor Based on Flexible Dual-Layer Heating Structures</i>, Sensors 20(22) 6657 (2020), Fig 2 · <a href="https://doi.org/10.3390/s20226657">doi:10.3390/s20226657</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Sensing heater</b> = 감응 히터 — 흐름에 열을 주는 윗층 박막 · <b>Guarding heater</b> = 가드 히터 — 기판 쪽 열손실을 막는 아랫층 박막 · <b>Electrical-insulating layer</b> = 전기 절연층 · <b>PI foil</b> = 폴리이미드 필름 기판 · <b>NPU</b> = 시험 제작 기관 표기</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f07-microwire-sem.jpg" width="1250" height="938" loading="lazy" decoding="async" alt="벽면 장착 3선 마이크로 열막 센서 SEM 사진(가운데 가열선, 상·하류 감지선)">
+          <figcaption>그림 6-8. 벽면 장착 3선 마이크로 열막 센서의 SEM 사진 — 가운데 <strong>가운데 가열선(central heated wire)</strong>이 흐름에 열을 주고, 위·아래 두 <strong>상류·하류 감지선(upstream/downstream wire)</strong>이 그 열을 받아 흐름 방향을 구분한다. 선 폭 3 µm, 두께는 그림의 스케일 막대(1 mm)·확대(10 µm)로 짐작할 수 있다. 선이 기판에서 떠 있어(substrate-free) 열손실이 적고, 규칙적인 산화막 미세 다리(micro-bridge)가 기계적 강도를 준다. <span class="fig-src-line">C. Ghouila-Houri, Q. Gallas, E. Garnier, A. Merlen, R. Viard, A. Talbi, P. Pernod, <i>Wall Shear Stress Calorimetric Micro-Sensor Designed for Flow Separation Detection and Active Flow Control</i>, Proceedings 1(4) 376 (2017), Fig 1 · <a href="https://doi.org/10.3390/proceedings1040376">doi:10.3390/proceedings1040376</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Air flow</b> = 공기 흐름(화살표 방향) · <b>Central heated wire</b> = 가운데 가열선 — 상·하류 감지선을 데운다 · <b>Upstream wire / Downstream wire</b> = 상류·하류 감지선 — 흐름 방향에 따라 냉각이 달라진다 · <b>3 µm / 10 µm / 1 mm</b> = 선 폭과 스케일 막대</span></figcaption>
+        </figure>
+        <p>이 선들의 공통점은 <strong>「길이/지름 비(l/d)를 크게, 가능하면 200 이상으로」</strong>라는 것이다. 그 이유가 그림 6-9다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f08-wire-temp-dist.jpg" width="1250" height="1033" loading="lazy" decoding="async" alt="열선을 따라가는 온도 분포(가운데는 균일, 양 끝은 지지대로 열이 빠져나가 낮아진다)">
+          <figcaption>그림 6-9. 대류로 냉각되는 열선을 따라가는 온도 분포 — 텅스텐 선(d_w = 5×10⁻⁴ cm = 5 µm, L = 0.25 cm, T_o = 296 K, I² = 2.5×10⁻³ A²)의 가운데 온도는 310.8 K로 거의 일정하지만, 양 끝(x_w = ±0.12 cm 부근)에서는 지지대로 열이 빠져나가 15 K 가까이 뚝 떨어진다. 이 「끝단 손실(end loss)」이 심하면 선 길이의 유효 부분이 줄고, 길이가 짧을수록 속도 감도가 떨어진다. 그래서 l/d를 크게(200~600) 잡아 가운데 대부분을 균일한 온도 구역으로 만든다. <span class="fig-src-line">P. C. Stainback, K. A. Nagabushana, <i>Review of Hot-Wire Anemometry Techniques and the Range of their Applicability for Various Flows</i>, Electronic J. Fluids Engineering (ASME) 1996, Fig 8 (원문 인용 21) · scholar.lib.vt.edu · 공공 영역 (NASA Langley · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>T_w, K</b> = 열선 온도 [K] · <b>x_w, cm</b> = 선을 따라간 위치 [cm] — 0이 가운데 · <b>Tungsten Wire</b> = 텅스텐 선 · <b>d_w = 5×10⁻⁴ cm</b> = 선 지름 5 µm · <b>L = 0.25 cm</b> = 선 길이 2.5 mm · <b>T_o = 296 K</b> = 주위(유체) 온도 · <b>I² = 2.5×10⁻³ A²</b> = 가열 전류의 제곱 · <b>T_w = 310.8 K</b> = 가운데 온도</span></figcaption>
+        </figure>
+        <p>그림 6-9를 보면 선 가운데 2/3는 310.8 K로 평평하고, 양 끝 0.03 cm 남짓에서만 온도가 무너진다. l/d = 0.25 cm / 5×10⁻⁴ cm = 500이어서 끝단의 영향이 가운데까지 닿지 않는 것이다. 만일 l/d = 50인 짧은 선이라면 <strong>선 전체가 끝단 손실을 받아</strong> 속도에 대한 감도가 크게 줄고, 「교정식」도 재현성도 나빠진다. 이 장 뒤쪽에서 X 프로브·3중선 프로브·요 보정을 다룰 때도, <strong>프롱 끝에 생기는 이 온도·유동 교란</strong>이 요·피치 감도의 원인이 된다(6부).</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-2. 열선·열막 센서 재료와 치수 — 무엇을 쓰고, 얼마나 가늘게, 얼마나 길게</caption>
+            <thead><tr><th scope="col">재료 · 구조</th><th scope="col">저항온도계수 α [1/K]</th><th scope="col">지름·폭</th><th scope="col">길이 / l·d 비</th><th scope="col">특징 · 주 용도</th></tr></thead>
+            <tbody>
+              <tr><td>텅스텐 (W)</td><td>≈ 0.0045</td><td>2.5~5 µm</td><td>l/d 200~600 (보통 1~2 mm)</td><td>α가 커 감도 좋고 값싸다. 산화·고온에 약함 · 대부분의 난류·풍동</td></tr>
+              <tr><td>백금 (Pt)</td><td>≈ 0.00385</td><td>2.5~5 µm</td><td>l/d 200~400</td><td>화학적으로 안정·고온 내구 · 연소기·오염 환경</td></tr>
+              <tr><td>백금–10%로듐 (Pt–10%Rh)</td><td>≈ 0.0017</td><td>2.5~5 µm</td><td>l/d 200~400</td><td>단단하고 내열 · 극초음속 풍동·경계층</td></tr>
+              <tr><td>백금–이리듐 (Pt–Ir)</td><td>≈ 0.0015</td><td>2.5~5 µm</td><td>l/d 200~400</td><td>강도 보강 합금 · 진동·충격 환경</td></tr>
+              <tr><td>니크롬 실 (Nichrome)</td><td>≈ 0.0004</td><td>지지대 사이 실</td><td>센서 설계에 따름</td><td>튼튼·파이프용(그림 6-6) · 시정수 0.5~3 ms</td></tr>
+              <tr><td>백금 박막 (열막)</td><td>≈ 0.0038</td><td>폭 10 µm, 두께 ~0.1 µm</td><td>박막 패터닝</td><td>반도체 공정·재현성 · MEMS 열막(그림 6-5)</td></tr>
+              <tr><td>니켈 박막 (열막)</td><td>≈ 0.006</td><td>두께 0.3~5 µm</td><td>길이 1~4 mm · 폭 10~100 µm</td><td>α가 커 감도 높다 · 유연 기판 벽면 전단응력(그림 6-36)</td></tr>
+              <tr><td>탄소나노튜브 (DWCNT)</td><td>≈ 0.002 (1,980 ppm/K)</td><td>수십 nm</td><td>수십 µm~cm</td><td>극소·고감도 시험 단계 · 지수 n ≈ 1.2로 다름(그림 6-4)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">값은 대표값이며 소자·제조사·온도 범위에 따라 다르다. α는 0 °C 부근 값이고, 텅스텐은 온도가 오르면 α가 조금 커진다. 저온응답·내구성은 α·지름·재료의 함수다.</p>
+        </figure>
+
+        <h2 id="sec3">3. 킹의 법칙 — 열손실은 왜 속도의 0.45~0.5제곱인가</h2>
+        <h3 id="s3-1">3-1 그림 먼저 — 정온도 유속계의 전압–속도 직선 (E² vs √u)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f09-cta-voltage-velocity.jpg" width="1250" height="807" loading="lazy" decoding="async" alt="정온도 유속계의 E² 대 √u 직선(유체 온도 4종)">
+          <figcaption>그림 6-10. 정온도 유속계로 잰 전압의 제곱(E²)과 √u의 관계 — 오버히트 비 1.8에서, 유체 온도 T_o를 291·304·307·313 °C로 바꾸며 잰 네 직선이다. E²을 √u에 대어 보면 곧은 직선이 된다 — 이것이 n = 0.5인 고전적 킹의 법칙(E² = A + B·√u)이고, 실제 공기에서는 지수 n ≈ 0.45가 더 잘 맞는다(그림 6-15·식 1). 온도가 바뀌면 직선이 옆으로(위아래로) 이동한다 — 그래서 온도 보정이 필요하다. <span class="fig-src-line">P. C. Stainback, K. A. Nagabushana, <i>Review of Hot-Wire Anemometry Techniques and the Range of their Applicability for Various Flows</i>, Electronic J. Fluids Engineering (ASME) 1996, Fig 15 (원문 인용 93) · scholar.lib.vt.edu · 공공 영역 (NASA Langley · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>E²</b> = 브리지 전압의 제곱 · <b>√u</b> = 속도의 제곱근 · <b>T_o °C: 291 · 304 · 307 · 313</b> = 각 선의 유체 온도 · <b>Over Heat Ratio = 1.8</b> = 오버히트 비 1.8</span></figcaption>
+        </figure>
+        <p>그림 6-10을 보는 순간 「킹의 법칙」이 눈에 들어온다. <strong>E²을 √u에 대면 직선</strong>이다. 즉 E² = A + B·√u. 왜 그럴까? 열선에서 흐름으로 가는 열은 <strong>선 표면의 대류 열전달</strong>이고, 원통 주위의 대류 열전달은 무차원 수로 쓰면 <strong>Nusselt 수 Nu = f(Re, Pr)</strong>다. 레이놀즈 수 Re = ρUd/μ는 속도 U에 비례하고, 원통에서 Nu는 대략 √Re(층류 경계층의 열전달 이론, King 1914)에 비례한다. 따라서 열손실 Q ∝ Nu·k_f·(T_w − T_a) ∝ √U·(T_w − T_a), 그리고 CTA는 T_w − T_a를 일정히 붙잡으므로 <strong>열손실 Q는 온도를 유지하는 전력 P = E²/R_w에 비례 → E² ∝ √U</strong>가 된다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f10-heatloss-cylinder.jpg" width="1250" height="671" loading="lazy" decoding="async" alt="원통 주위 열손실: 누셀 수 대 레이놀즈 수(King과 Boussinesq)">
+          <figcaption>그림 6-11. 원통(열선) 주위의 열손실 — 가로축 레이놀즈 수 Re_t(10⁻²~10⁴), 세로축 누셀 수 Nu_t. 실선 「King」은 이론식(√Re 비례), 점선 「Boussinesq」는 다른 근사다. 레이놀즈 수가 넓은 범위에서 Nu가 Re^0.45~0.5에 따라 오르는 것이 보인다 — 이것이 킹의 법칙 지수의 뿌리다. 레이놀즈 수가 아주 작으면(Re < 1) 자연 대류와 혼합 대류가 들어와 직선에서 벗어나므로, 저속에서는 별도의 교정이 필요하다(그림 6-14·6-37). <span class="fig-src-line">P. C. Stainback, K. A. Nagabushana, <i>Review of Hot-Wire Anemometry Techniques and the Range of their Applicability for Various Flows</i>, Electronic J. Fluids Engineering (ASME) 1996, Fig 16 (원문 인용 21) · scholar.lib.vt.edu · 공공 영역 (NASA Langley · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Nu_t</b> = 누셀 수(온도차 기준) — 무차원 열전달 · <b>Re_t</b> = 레이놀즈 수(온도차 기준) · <b>King</b> = 킹의 이론선(√Re 비례) · <b>Boussinesq</b> = 부시네스크 근사선</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (1) — 킹의 법칙과 Collis–Williams 상관식 — E² = A + B·U^n, Nu = 0.24 + 0.56·Re^0.45</strong><br>
+          <img src="assets/img/meas-ch06-eq01.svg" alt="식 (1)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          A는 U = 0(정지 공기)에서의 E²이고, B·U^n이 흐름이 가져간 열을 전압으로 바꾼 몫이다. A = E₀²는 자연 대류·복사·단열 손실이 섞인 「영점」이라 온도에 민감하다. n = 0.45는 Collis–Williams(1959)가 공기에서 제안한 값이고, n = 0.5는 King(1914)의 이론값이다. 교정은 (A, B, n)을 최소제곱으로 맞추는 일이다.
+        </div>
+        <p>그림 6-12는 같은 법칙을 「전류의 제곱 i² 대 속도의 제곱근 w^0.5」로 그린 실제 결과다. 왼쪽(a)은 교과서(모노그래프)의 자료, 오른쪽(b)은 이 연구의 열선 센서로 잰 값인데, 둘 다 직선이다. 즉 <strong>어느 구동 모드·어느 재료든 「열손실 ∝ 속도^0.5」</strong>이라는 골격은 같고, 세부 지수(n)와 계수(A, B)만 다르다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f11-i2-sqrtw.jpg" width="1250" height="482" loading="lazy" decoding="async" alt="열선 센서의 i² 대 w^0.5 직선(모노그래프 자료와 저자 실험)">
+          <figcaption>그림 6-12. 정온도 열선 센서의 전류 제곱(i²)과 속도 제곱근(w^0.5)의 직선 관계 — (a) 모노그래프의 자료, (b) 저자의 실험 자료(i — 전류 [A], w — 공기 속도 [m/s]). i²(또는 E²)가 w^0.5에 대해 직선이면 킹의 법칙(n = 0.5)이 성립한다는 뜻이다. 파이프·엔진 흡기 같은 산업 유동의 맥동 측정에 쓰는 센서로 확인한 결과다. <span class="fig-src-line">L. Plotnikov, <i>A Thermal Anemometry Method for Studying the Unsteady Gas Dynamics of Pipe Flows…</i>, Sensors 23(24) 9750 (2023), Fig 6 · <a href="https://doi.org/10.3390/s23249750">doi:10.3390/s23249750</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>i²</b> = 전류의 제곱 — 전력에 비례 · <b>w^0.5</b> = 속도의 제곱근 [m/s]^½ · <b>(a) monograph</b> = (a) 모노그래프 자료 · <b>(b) author’s data</b> = (b) 저자 실험 데이터</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f12-calibration-curve.jpg" width="1250" height="632" loading="lazy" decoding="async" alt="열선 유속계의 교정 곡선(출력 전압 대 속도, 0~90 m/s)">
+          <figcaption>그림 6-13. 열선 유속계의 교정 곡선 — 가로축 공기 속도 w [m/s](0~90 m/s), 세로축 출력 전압 U [V]. 속도가 오르면 전압이 오르되 점점 완만해진다(√U 꼴). 0~90 m/s 전 구간을 한 곡선으로 맞추는 것이 교정의 기본이며, 저속(0.1~5 m/s)과 고속(30~90 m/s)을 같은 식으로 맞추면 저속에서 오차가 커지기 쉽다. <span class="fig-src-line">L. Plotnikov, <i>A Thermal Anemometry Method for Studying the Unsteady Gas Dynamics of Pipe Flows…</i>, Sensors 23(24) 9750 (2023), Fig 7 · <a href="https://doi.org/10.3390/s23249750">doi:10.3390/s23249750</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>U, V</b> = 출력 전압 [V] · <b>w, m/s</b> = 공기 속도 [m/s]</span></figcaption>
+        </figure>
+        <p>그림 6-13의 교정 곡선은 <strong>0~90 m/s에서 전압이 1.6 V → 3.4 V로 오르는데, 곡선의 기울기(감도)는 고속으로 갈수록 급격히 줄어든다</strong>. 그림 6-15(자체 계산)에서 보듯 30 m/s의 감도는 18 mV/(m/s)이지만 90 m/s에서는 8 mV/(m/s)밖에 되지 않는다. 즉 <strong>고속에서는 1 mV의 전압 잡음이 0.12 m/s의 속도 잡음이 되고, 저속에서는 0.005 m/s밖에 되지 않는다</strong>. 감도가 낮은 구역(또는 저오버히트)에서 상대감도 (dE/E)/(dU/U)가 어떻게 변하는지가 불확도를 정한다.</p>
+        <h3 id="s3-2">3-2 유체 온도가 바뀌면 — 「같은 전압, 다른 속도」</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f13-profile-temp-corrected.jpg" width="1250" height="550" loading="lazy" decoding="async" alt="온도 보정 전후의 경계층 속도 분포(피토관과 비교)">
+          <figcaption>그림 6-14. 온도 보정 전·후의 경계층 속도 분포 — 가로축 정규화 속도, 세로축 벽에서의 높이 z [mm](0~20 mm). 파란 <strong>HW (raw signal)</strong>는 보정 전 원신호(전압을 그대로 속도로 바꾼 것), 빨간 <strong>HW (by King's law)</strong>는 킹의 법칙만 적용, 초록 <strong>HW (Corrected)</strong>는 유체 온도 변화를 보정한 것, 검은 <strong>Pitot</strong>은 피토관 기준값이다. 온도 보정을 하지 않으면 벽 근처에서 속도가 크게 어긋나지만, 보정 후에는 피토관과 % 수준에서 맞는다(최대 오차 1.8 %, U = 111 °C로 잡은 열선 온도). <span class="fig-src-line">H. Takahashi, M. Kurita, H. Iijima, S. Koga, <i>Simplified Calibration Method for Constant-Temperature Hot-Wire Anemometry</i>, Applied Sciences 10(24) 9058 (2020), Fig 4 · <a href="https://doi.org/10.3390/app10249058">doi:10.3390/app10249058</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Pitot</b> = 피토관 기준 속도 · <b>HW (Raw Signal)</b> = 열선 원신호(전압) · <b>HW (by King’s law)</b> = 킹의 법칙만 적용 · <b>HW (Corrected)</b> = 온도 보정 후 · <b>Probe Height (mm)</b> = 프로브 높이 [mm] · <b>Normalized Velocity</b> = 정규화 속도 U/U₀</span></figcaption>
+        </figure>
+        <p>그림 6-14는 이 장에서 가장 자주 되풀이될 장면이다. 유체 온도가 바뀌면 <strong>「같은 속도인데 전압이 달라진다」</strong>. 이유는 열손실이 T_w − T_a(가열 온도와 유체 온도의 차)에 비례하기 때문이다(식 3). 유체가 따뜻해지면 차가 줄어 열손실이 줄고, CTA는 그만큼 전력을 덜 넣으므로 E가 내려간다. 이것을 보정하지 않고 교정 곡선에 넣으면 <strong>실제보다 느린 속도</strong>로 읽는다.</p>
+        <div class="callout">
+          <strong>식 (2) — 오버히트 비 — 가열된 열선의 저항과 온도</strong><br>
+          <img src="assets/img/meas-ch06-eq02.svg" alt="식 (2)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          R_a는 유체 온도 T_a에서의 「차가운」 저항, R_w는 가열된 저항이다. 오버히트 비 a(보통 1.5~2.0)를 정하면 T_w = T_a + (a − 1)/α로 열선 온도가 정해진다. 텅스텐(α = 0.0045 /K)에서 a = 1.8이면 T_w − T_a = 0.8/0.0045 = 178 K(20 °C 공기에서 198 °C)다. 오버히트가 클수록 신호·감도가 커지지만, 선이 뜨거워져 산화·수명에 불리하다(그림 6-21).
+        </div>
+        <div class="callout">
+          <strong>식 (3) — 열선의 정상 열평형 — Joule 열 = 대류 + 끝단 손실</strong><br>
+          <img src="assets/img/meas-ch06-eq03.svg" alt="식 (3)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          흘려 넣은 전기 전력(I²R_w)은 대류로 흘러간 열(Nu·π·k_f·l·ΔT)과 지지대로 빠진 열(Q_end)로 나뉜다. l/d가 크면 Q_end가 작아 식의 첫 항이 지배한다(그림 6-9). k_f는 유체의 열전도율, l은 선 길이다. 이 식에서 Nu ∝ √Re → E² ∝ √U의 킹의 법칙이 나온다.
+        </div>
+        <div class="callout">
+          <strong>식 (4) — 온도 보정 — Hultmark형 무차원 묶음과 단순 보정식</strong><br>
+          <img src="assets/img/meas-ch06-eq05.svg" alt="식 (4)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          왼쪽은 Hultmark–Smits(2010)가 제안한 형태로, 전압의 제곱을 열전도율과 온도차로 나눈 무차원 묶음으로 속도를 정리한다(ν·k 모두 유체 온도 T_a의 함수). 오른쪽은 그 단순형으로, 시험 온도 T_a에서 읽은 E를 교정 온도 T_cal의 등가 전압 E_c로 되돌린다. T_w를 모르면 피토관 기준값과의 최적 맞춤으로 T_w를 찾을 수 있다(Takahashi 2020: 최대 오차 2.6 %).
+        </div>
+        <p>그림 6-14의 초록 곡선이 식 (5)를 적용한 결과다. Takahashi 등은 열선 온도 T_w를 모르는 상태에서 <strong>피토관으로 잰 기준 속도 여러 점과의 최적 맞춤</strong>으로 T_w(= 111 °C)를 거꾸로 찾아냈고, 20~80 m/s에서 ±2.6 % 이내로 맞췄다. 중요한 점은 <strong>온도 보정이 단순히 「전압에 계수를 곱하는」 일이 아니라, 교정식 전체를 온도의 함수로 다시 쓰는 일</strong>이라는 것이다.</p>
+        <div class="callout">
+          <strong>식 (5) — 휘트스톤 브리지의 평형 — CTA가 온도를 붙잡는 방법</strong><br>
+          <img src="assets/img/meas-ch06-eq04.svg" alt="식 (5)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          열선 저항 R_w를 브리지 한 팔에 두고, 반대 팔의 비 R₁/R₂(또는 설정 저항 R_c)로 평형점을 정한다. 피드백 앰프는 브리지가 평형을 유지하도록(즉 R_w = R_c·R₁/R₂ = 일정) 전류를 밀어 넣고, 그때의 브리지 전압 E가 출력이다. 오버히트 비 a를 바꾸는 것은 곧 이 설정 저항 R_c를 바꾸는 일이다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-3. 킹의 법칙 매개변수와 지수의 문헌값 — 재료·조건·범위가 다르면 (A, B, n)도 다르다</caption>
+            <thead><tr><th scope="col">자료</th><th scope="col">센서 · 조건</th><th scope="col">교정식</th><th scope="col">지수 n</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td>King (1914)</td><td>백금선, 공기</td><td>E² = A + B·√U</td><td>0.5</td><td>이론·초기 실험의 출발점</td></tr>
+              <tr><td>Collis & Williams (1959)</td><td>원통, 공기, Re 0.02~10⁴</td><td>Nu = 0.24 + 0.56·Re^0.45</td><td>0.45</td><td>공기에서 가장 흔한 상관식</td></tr>
+              <tr><td>Takahashi 등 (2020)</td><td>CTA, 경계층 20~80 m/s, ΔT ≤ 15 K</td><td>E² = a + b·U^0.45</td><td>0.45</td><td>온도 보정과 함께 사용, 최대 오차 2.6 %</td></tr>
+              <tr><td>Plotnikov (2023)</td><td>니크롬 실, 파이프 0~90 m/s</td><td>i² ∝ w^0.5</td><td>0.5</td><td>산업 유동용, 시정수 0.5~3 ms</td></tr>
+              <tr><td>Ligęza (2021)</td><td>텅스텐 3·5 µm, 1~30 m/s, 오버히트 1.8</td><td>모형·정현파 시험으로 대역 결정</td><td>0.5 (모형)</td><td>3 µm τ = 0.42 ms · 5 µm τ = 1.34 ms</td></tr>
+              <tr><td>Wang 등 (2017)</td><td>DWCNT 열선, 0~14 m/s</td><td>E² = A + B·U^n</td><td>1.21~1.23</td><td>탄소나노튜브 — 지수가 2배 이상</td></tr>
+              <tr><td>Zhou 등 (2024)</td><td>극저속 0.1~1 m/s, 20~60 °C · 20~80 %RH</td><td>수정 킹의 법칙 / Van der Hegge Zijnen</td><td>맞춤</td><td>최대 상대오차 5.21 % / 8.53 %</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">지수 n은 대류 열전달의 레이놀즈 수 의존성(√Re ↔ n ≈ 0.45~0.5)에서 온다. 센서 형상·레이놀즈 수 범위·오버히트·유체가 다르면 n도 달라지므로, 교정은 「그 센서·그 조건」에서 다시 해야 한다.</p>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-own1-king-law.jpg" width="1900" height="850" loading="lazy" decoding="async" alt="킹의 법칙 곡선과 감도(자체 계산)">
+          <figcaption>그림 6-15. 자체 계산 — 킹의 법칙과 감도 (E² = 2.0 + 1.6·U^0.45, 오버히트 1.8) — (a) E(U)와 E²(U): E는 √U 꼴로 오르고 E²은 U^0.45에 대해 거의 직선이다. (b) 감도 dE/dU [mV/(m/s)]와 상대감도 (dE/E)/(dU/U) [%/%]: 30 m/s에서 18.1 mV/(m/s)·0.18 %/%(전압 1 % 오차 → 속도 5.6 % 오차), 90 m/s에서 8.1 mV/(m/s). 전압 잡음 5 mV는 30 m/s에서 0.33 m/s(1.1 %), 90 m/s에서 0.55 m/s(0.6 %)의 속도 불확도가 된다. <span class="fig-src-line">자체 계산 · hot_wire_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>A, B, n</b> = 교정 상수 — A = 2.0 V², B = 1.6 V²/(m/s)^n, n = 0.45 · <b>dE/dU</b> = 감도 — 속도 1 m/s 변화가 만드는 전압 변화 [V/(m/s)] · <b>(dE/E)/(dU/U)</b> = 상대감도 — 전압의 상대변화 ÷ 속도의 상대변화</span></figcaption>
+        </figure>
+        <h3 id="s3-3">3-3 교정은 어떻게 하나 — 풍동 제트와 기준 피토관</h3>
+        <p>교정(calibration)은 <strong>「알려진 속도 U_i에서 전압 E_i를 읽어 (A, B, n)을 맞추는」</strong> 일이다. 기준 속도는 보통 교정 풍동의 제트를 피토 정압관(pitot-static tube)으로 재서 얻는다. 절차는 대개 이렇다 — ① 열선을 기준 온도·압력에서 오버히트를 정하고 충분히 「번인(burn-in)」한다(20~24시간, 노화 안정화). ② 저속에서 고속까지 10~20점을 오르내리며(히스테리시스 확인) 전압을 기록한다. ③ 최소제곱으로 (A, B, n)을 맞추고 잔차를 본다. ④ 요·피치 교정이 필요하면 회전 스테이지로 각도를 바꿔 가며 반복한다(6부). ⑤ 시험 뒤 다시 교정해 드리프트를 확인한다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-4. 핫와이어 교정의 종류 — 무엇을 맞추고, 무엇이 기준이며, 어디에 약한가</caption>
+            <thead><tr><th scope="col">교정 방식</th><th scope="col">맞추는 것</th><th scope="col">필요한 자료</th><th scope="col">강점</th><th scope="col">약점 · 조건</th></tr></thead>
+            <tbody>
+              <tr><td>킹의 법칙 (2~3 매개)</td><td>A, B, n (또는 n 고정)</td><td>속도 8~20점 + 온도</td><td>간단·물리적·외삽 가능</td><td>저속·고속에서 곡률이 남음 · 대부분의 풍동</td></tr>
+              <tr><td>다항식 (4~5차)</td><td>계수 5~6개</td><td>속도 15점 이상</td><td>잔차가 작다</td><td>교정 범위 밖 외삽 불가 · 4차 다항식 사용(Kalogirou 2025, 그림 6-46)</td></tr>
+              <tr><td>룩업 테이블·보간</td><td>표 자체</td><td>촘촘한 속도 표</td><td>모형 오차 없음</td><td>온도·드리프트에 둔감 · 실험실</td></tr>
+              <tr><td>온도 보정(Hultmark형)</td><td>U = ν·f(E²/(kΔT))</td><td>T_a·T_w(또는 최적 맞춤)</td><td>온도 변화가 큰 시험에 필수</td><td>T_w를 모르면 기준점 필요(그림 6-14)</td></tr>
+              <tr><td>수정 킹의 법칙·Van der Hegge Zijnen</td><td>극저속용 계수</td><td>저속 0.1~1 m/s, T·RH 제어</td><td>극저속(0.1 m/s) 교정</td><td>습도·온도 민감(5.67 %/°C, 1.27 %/%RH)</td></tr>
+              <tr><td>요·피치 교정 (Jørgensen/Bruun)</td><td>k₁, k₂, h</td><td>요·피치 각도 × 속도</td><td>X·3중선 프로브의 필수 절차</td><td>각도 오차 ±1°가 큰 오차(6부)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">어느 방식이든 「교정 조건 = 시험 조건」이 원칙이다. 온도·압력·습도·난류강도가 다르면 교정식이 그대로 통하지 않는다.</p>
+        </figure>
+
+        <h2 id="sec4">4. 세 가지 구동 모드 — CCA · CTA · CVA와 휘트스톤 브리지</h2>
+        <h3 id="s4-1">4-1 그림 먼저 — 세 모드의 회로를 나란히</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f14-schematic-cca.jpg" width="1300" height="486" loading="lazy" decoding="async" alt="정전류 열선 유속계(CCA) 개략도">
+          <figcaption>그림 6-16. 정전류 열선 유속계(CCA, constant current hot-wire system)의 개략도 — 정전류원(constant current supply)이 브리지(열선이 한 팔)에 일정한 전류를 보내고, 브리지의 불평형 전압을 증폭기(amplifier)로 읽어 E_out을 낸다. 흐름이 선을 식히면 R_w가 줄어 브리지가 기울고, 그 기울기가 속도가 된다. 계단파 교정기(square wave calibrator)와 보상 증폭기(compensator)로 열선의 느린 열적 시정수를 전기적으로 보상한다(그림 6-28). <span class="fig-src-line">P. C. Stainback, K. A. Nagabushana, <i>Review of Hot-Wire Anemometry Techniques and the Range of their Applicability for Various Flows</i>, Electronic J. Fluids Engineering (ASME) 1996, Fig 3 (원문 인용 62) · scholar.lib.vt.edu · 공공 영역 (NASA Langley · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Constant Current Supply</b> = 정전류원 · <b>Square Wave Calibrator</b> = 계단파(제곱파) 교정기 · <b>Hot-wire</b> = 열선(브리지 한 팔) · <b>Compensator</b> = 보상 증폭기 — 열선의 열적 시정수를 전기적으로 보상 · <b>Amplifier</b> = 증폭기 · <b>E_out</b> = 출력 전압</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f15-schematic-cta.jpg" width="1300" height="374" loading="lazy" decoding="async" alt="정온도 열선 유속계(CTA) 개략도">
+          <figcaption>그림 6-17. 정온도 열선 유속계(CTA, constant temperature hot-wire system)의 개략도 — 브리지의 불평형을 피드백 증폭기(feedback amplifier)가 받아 「가변」 전류원(variable current supply)을 밀거나 당겨 열선의 저항(→ 온도)을 항상 평형값에 붙잡는다. 브리지가 평형을 지키는 데 필요한 전류(→ 브리지 전압 E_out)가 곧 속도다. 피드백이 열선의 열적 관성을 대신 상쇄해 주므로 대역폭이 수십~수백 kHz로 늘어난다. <span class="fig-src-line">P. C. Stainback, K. A. Nagabushana, <i>Review of Hot-Wire Anemometry Techniques and the Range of their Applicability for Various Flows</i>, Electronic J. Fluids Engineering (ASME) 1996, Fig 4 (원문 인용 62) · scholar.lib.vt.edu · 공공 영역 (NASA Langley · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>“Variable” Current Supply</b> = 「가변」 전류원 — 피드백이 전류를 조절 · <b>Feedback Amplifier</b> = 피드백 증폭기 · <b>Hot-wire</b> = 열선(브리지 한 팔) · <b>Amplifier</b> = 출력 증폭기 · <b>E_out</b> = 출력 전압</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f16-schematic-cva.jpg" width="1300" height="759" loading="lazy" decoding="async" alt="정전압 열선 유속계(CVA) 개략도">
+          <figcaption>그림 6-18. 정전압 열선 유속계(CVA, constant voltage hot-wire system)의 개략도 — 브리지 없이 연산증폭기가 열선 양단 전압을 고정하고, 흐름이 선을 식히면 전류가 늘어난다. 출력 E_out(또는 전류)을 읽는다. 브리지가 없어 대역폭이 넓고 잡음이 낮아 초음속·극초음속 경계층 측정에 쓰지만, 리드 저항(R_l + R_lead)의 보정이 필요하다. <span class="fig-src-line">P. C. Stainback, K. A. Nagabushana, <i>Review of Hot-Wire Anemometry Techniques and the Range of their Applicability for Various Flows</i>, Electronic J. Fluids Engineering (ASME) 1996, Fig 5 (원문 인용 57) · scholar.lib.vt.edu · 공공 영역 (NASA Langley · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>R_w + R_l + R_lead</b> = 열선 저항 + 리드 저항 — 전압 강하가 여기 걸린다 · <b>E_out</b> = 출력 전압 · <b>op-amp</b> = 연산증폭기 — 열선 전압을 고정한다</span></figcaption>
+        </figure>
+        <p>세 그림(6-16~6-18)을 나란히 놓으면 차이가 한눈에 보인다. <strong>CCA는 전류를 고정하고 전압을 읽으며, CTA는 온도를 고정하고 전류(→ 전압)를 읽고, CVA는 전압을 고정하고 전류를 읽는다</strong>. 셋 다 「열선이 얼마나 식는가」를 재지만, 무엇을 일정하게 잡느냐에 따라 대역폭·잡음·온도 민감도가 달라진다.</p>
+        <h3 id="s4-2">4-2 CTA의 속 — 피드백 루프와 실제 회로</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f17-anemometer-block.jpg" width="1300" height="745" loading="lazy" decoding="async" alt="정온도 유속계의 블록도(PI 피드백 루프와 브리지)">
+          <figcaption>그림 6-19. 정온도 유속계의 블록도 — 브리지(저항 R_i·R_c·R_a와 열선)의 불평형 전압이 PI 제어기(R_c, C_c)와 증폭기(K_a)를 거쳐 DAC를 통해 전류를 조절하고, 그 출력 U_o·U_c가 다시 브리지로 돌아오는 폐루프다. 아래쪽 U_s·I_s·K_u는 열선 양단 전압·전류를 읽는 회로이고 U_r은 기준값이다. 이 루프의 이득과 위상이 대역폭(그림 6-22)과 안정성(진동)을 정한다. <span class="fig-src-line">P. Ligęza, <i>Constant-Temperature Anemometer Bandwidth Shape Determination for Energy Spectrum Study of Turbulent Flows</i>, Energies 14(15) 4495 (2021), Fig 1 · <a href="https://doi.org/10.3390/en14154495">doi:10.3390/en14154495</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>DAC</b> = 디지털-아날로그 변환기 · <b>PI</b> = 비례-적분 제어기 · <b>R_i, R_c, R_a, R_0</b> = 브리지 저항들(설정·평형·열선) · <b>K_a, K_i, K_u</b> = 증폭기 이득 · <b>U_o, U_c, U_r</b> = 출력·제어·기준 전압 · <b>U_s, I_s</b> = 열선 양단 전압·전류</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f18-cta-circuit.jpg" width="1300" height="1308" loading="lazy" decoding="async" alt="정온도 열선 유속계의 실제 전자 회로(브리지·증폭기·트랜지스터·ADC)">
+          <figcaption>그림 6-20. 정온도 열선 유속계의 실제 전자 회로 — 열선 저항 R_s를 브리지 한 팔에 두고, 전압 증폭기(140UD6)와 트랜지스터(KT827A·KT817B), 다이오드(1N5406)로 브리지를 구동한다. ADC는 브리지 출력(→ 속도)을 디지털로 읽는다. 이 연구에서는 선이 끊어지지 않도록 「필라멘트 보호 회로」를 덧붙여 파이프·엔진 흡기 같은 산업 유동에서의 신뢰성을 높였다. <span class="fig-src-line">L. Plotnikov, <i>A Thermal Anemometry Method for Studying the Unsteady Gas Dynamics of Pipe Flows…</i>, Sensors 23(24) 9750 (2023), Fig 2 · <a href="https://doi.org/10.3390/s23249750">doi:10.3390/s23249750</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ADC</b> = 아날로그-디지털 변환기 — 속도 신호를 디지털로 · <b>Rs</b> = 열선(감응 소자)의 저항 · <b>140UD6</b> = 연산증폭기(전압 증폭기) · <b>KT827A · KT817B</b> = 전력 트랜지스터 — 브리지 전류를 조절 · <b>1N5406</b> = 다이오드 — 보호·정류</span></figcaption>
+        </figure>
+        <h3 id="s4-3">4-3 어느 모드를 언제 쓰나 — 오버히트 선택</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-own2-overheat-cta.jpg" width="1900" height="835" loading="lazy" decoding="async" alt="오버히트 비에 따른 열선 온도와 신호·감도(자체 계산)">
+          <figcaption>그림 6-21. 자체 계산 — 오버히트 비의 선택: (a) 오버히트 비 a = R_w/R_a에 따른 열선 온도 T_w(α = 0.0045 /K, T_a = 20 °C). 기준 a = 1.8이면 T_w = 197.8 °C(ΔT = 177.8 K)이고, a ≈ 2.1에서 300 °C에 이른다. 텅스텐은 300 °C를 넘으면 산화·수명 저하가 급격해진다. (b) 오버히트가 클수록 같은 속도에서 브리지 전압(신호)과 감도(∝ √(T_w − T_a))가 커진다 — a = 1.2(T_w 64 °C)는 신호가 가장 작고, a = 2.0(T_w 242 °C)은 가장 크다. <span class="fig-src-line">자체 계산 · hot_wire_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>a = R_w/R_a</b> = 오버히트 비 · <b>T_w</b> = 열선 온도 [°C] · <b>ΔT = T_w − T_a</b> = 가열 온도차 [K]</span></figcaption>
+        </figure>
+        <p>그림 6-21이 오버히트 선택의 줄다리기를 보여 준다. <strong>오버히트를 올리면 신호와 감도가 커져 잡음에 강해지지만, 선이 뜨거워져 산화·수명·드리프트에 불리</strong>하다. 보통은 a = 1.5~1.8(T_w − T_a ≈ 110~180 K)을 쓰고, 오염·수명이 걱정되는 산업 환경에서는 낮추며(a ≈ 1.3~1.5), 초음속에서 질량유속에 주로 민감하게 하려면 높은 오버히트를 쓴다(8부).</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-5. 정전류(CCA) · 정온도(CTA) · 정전압(CVA) 비교 — 무엇을 고정하고, 무엇이 강점인가</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">CCA (정전류)</th><th scope="col">CTA (정온도)</th><th scope="col">CVA (정전압)</th></tr></thead>
+            <tbody>
+              <tr><td>고정하는 것</td><td>열선 전류 I</td><td>열선 온도 T_w (저항 R_w)</td><td>열선 양단 전압 E</td></tr>
+              <tr><td>읽는 것</td><td>전압 E(t) (온도 변화를 직접)</td><td>브리지 전압 E(t) (유지 전력)</td><td>전류 I(t) (→ 전압·전류 비)</td></tr>
+              <tr><td>회로</td><td>정전류원 + 브리지 + 보상 증폭기</td><td>휘트스톤 브리지 + 피드백 앰프</td><td>연산증폭기(브리지 없음)</td></tr>
+              <tr><td>대역폭</td><td>보상에 따라 수백 kHz까지(잡음과의 싸움)</td><td>수십~수백 kHz(피드백 안정도가 한계)</td><td>가장 넓고 낮은 잡음</td></tr>
+              <tr><td>오버히트·온도 민감도</td><td>낮은 오버히트에서 전온도 T₀′에 민감</td><td>온도가 바뀌면 반드시 보정 필요(Hultmark)</td><td>낮은 오버히트에서 전온도 측정 유리</td></tr>
+              <tr><td>드리프트</td><td>열선이 식거나 뜨거워지며 기준이 흔들림</td><td>오버히트가 유지되어 기준이 단단함</td><td>리드 저항 보정이 필요</td></tr>
+              <tr><td>주 용도</td><td>초음속 변동 다이어그램(Kovasznay), 전온도 변동</td><td>난류·풍동의 표준, 경계층·후류</td><td>극초음속 경계층·조용한 풍동(마하 6~11)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">세 모드 모두 열선 자체의 물리(킹의 법칙)는 같다. 차이는 「열선을 어떤 전기적 조건에 두고 무엇을 읽느냐」다. 표의 대역폭은 대표값이며 열선 지름·길이·회로에 따라 달라진다.</p>
+        </figure>
+        <p>초음속에서 이 차이는 결정적이다. Stainback·Nagabushana의 리뷰에 따르면, <strong>CCA는 낮은 오버히트에서 전온도 변동에 민감해 Kovasznay의 변동 다이어그램(8부)에 쓰이고, CTA는 높은 오버히트에서 질량유속 변동에 민감하며, CVA는 대역폭이 넓어 극초음속 경계층의 미세 변동까지 따라간다</strong>(마하 11에서 약 500 kHz 응답 사례). 어느 모드든 「열선 한 가닥이 흐름에서 빼앗기는 열」을 잰다는 점은 같으니, 글의 나머지는 그 열을 얼마나 정확히 해석하느냐에 관한 것이다.</p>
+
+        <h2 id="sec5">5. 동적 응답 — 제곱파 시험과 주파수 특성</h2>
+        <h3 id="s5-1">5-1 그림 먼저 — 3 µm와 5 µm 열선의 주파수 응답</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f19-freqresp-3um.jpg" width="1250" height="901" loading="lazy" decoding="async" alt="3 µm 텅스텐 열선의 주파수 응답(1·3·10·30 m/s)">
+          <figcaption>그림 6-22. 정온도 유속계의 주파수 응답 — 지름 3 µm 텅스텐 열선(오버히트 1.8, 저항 5.11 Ω, 시정수 0.42 ms)으로, 공기 속도 1·3·10·30 m/s에서 MATLAB 모형(−)과 정현파 시험(x)으로 정한 응답 크기 [dB] 대 주파수 [kHz]. 수 kHz 부근에서 −3 dB가 나타나고, 속도가 오를수록 응답이 좋아진다(흐름이 강할수록 열선이 빨리 반응한다). <span class="fig-src-line">P. Ligęza, <i>Constant-Temperature Anemometer Bandwidth Shape Determination for Energy Spectrum Study of Turbulent Flows</i>, Energies 14(15) 4495 (2021), Fig 3 · <a href="https://doi.org/10.3390/en14154495">doi:10.3390/en14154495</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>output amplitude [dB]</b> = 응답 크기 [dB] · <b>frequency [kHz]</b> = 주파수 [kHz] · <b>model</b> = 수학 모형(MATLAB) · <b>test</b> = 정현파 시험(x표) · <b>v = 1 · 3 · 10 · 30 m/s</b> = 각 패널의 공기 속도</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f20-freqresp-5um.jpg" width="1250" height="897" loading="lazy" decoding="async" alt="5 µm 텅스텐 열선의 주파수 응답(1·3·10·30 m/s)">
+          <figcaption>그림 6-23. 같은 유속계에 지름 5 µm 텅스텐 열선(시정수 1.34 ms, 저항 5.23 Ω)을 끼운 주파수 응답 — 3 µm와 같은 속도에서 비교하면, 굵은 5 µm 선은 시정수가 3배 이상 길어 응답이 더 낮은 주파수에서 꺾인다. 지름이 2배가 되면 질량(≈ d²)이 4배, 대류 열전달 면적(≈ d)이 2배여서 시정수가 대략 2배로 는다 — 가는 선이 빠른 이유다. <span class="fig-src-line">P. Ligęza, <i>Constant-Temperature Anemometer Bandwidth Shape Determination…</i>, Energies 14(15) 4495 (2021), Fig 4 · <a href="https://doi.org/10.3390/en14154495">doi:10.3390/en14154495</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>output amplitude [dB]</b> = 응답 크기 [dB] · <b>frequency [kHz]</b> = 주파수 [kHz] · <b>model / test</b> = 모형 / 정현파 시험</span></figcaption>
+        </figure>
+        <p>그림 6-22·6-23은 「핫와이어는 수십~수백 kHz까지 따라간다」는 말이 <strong>열선 자체의 시정수가 아니라 유속계 폐루프의 응답</strong>이라는 것을 보여 준다. 표 6-6에서 보듯 3~5 µm 열선 <strong>자체</strong>의 시정수는 0.42~1.34 ms(차단 주파수 120~380 Hz)에 불과하지만, CTA의 피드백 루프가 그 열적 관성을 대신 상쇄해 응답을 수 kHz 이상으로 끌어올린다. 바로 그 「얼마나 끌어올릴 수 있나」가 제곱파 시험(square-wave test)으로 읽는 값이다.</p>
+        <div class="callout">
+          <strong>식 (6) — 열선 자체의 열적 시정수와 1차 저역통과 응답</strong><br>
+          <img src="assets/img/meas-ch06-eq06.svg" alt="식 (6)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          열선의 열용량 m·c(J/K)를 대류 열전달 계수 Nu·π·k_f·l(W/K)로 나눈 것이 열적 시정수 τ_w다. 지름 d를 줄이면 질량은 d²로, 열전달은 d로 줄어 τ_w ∝ d가 된다(5 µm → 3 µm에서 약 0.6배). 1차 저역통과의 크기는 1/√(1+(2πfτ)²)이고, −3 dB(0.707)가 되는 주파수가 f_c = 1/(2πτ)다.
+        </div>
+        <p>식 (6)에 실제 값을 넣어 보자(예제 2). 5 µm 텅스텐 선(길이 1 mm, ρ_w = 19,300 kg/m³, c_w = 134 J/(kg·K))의 질량은 3.79×10⁻¹⁰ kg, 열용량은 5.08×10⁻⁸ J/K이다. 30 m/s에서 Nu = 1.52, 대류 열전달은 Nu·π·k_f·l ≈ 1.42×10⁻⁴ W/K이므로 τ_w ≈ 0.36 ms, f_c ≈ 446 Hz다. <strong>열선 혼자서는 겨우 수백 Hz</strong>인 것이다.</p>
+        <h3 id="s5-2">5-2 제곱파 시험 — 회로의 응답을 3초 만에 재는 법</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f21-squarewave-setup.jpg" width="1250" height="730" loading="lazy" decoding="async" alt="제곱파 시험과 풍동 시험의 개략도(계단파 응답에서 시정수를 읽는다)">
+          <figcaption>그림 6-24. 제곱파 시험과 풍동 시험의 개략도 — 계단파 발생기(square wave)가 열선의 평형을 순간적으로 흔들면, 정온도 유속계(output)가 본래 값으로 되돌아오는 시간 곡선(오른쪽 아래, Voltage–Time)이 오실로스코프에 뜬다. 이 곡선이 63 %(또는 90 %) 회복하는 시간으로 시정수 τ를 읽는다. 아래쪽은 풍동 시험부와 마이크로마노미터·속도 제어 상자다. <span class="fig-src-line">J.-J. Wang, H. Hu, C.-Z. Chen, <i>The Effect of Sensor Dimensions on the Performance of Flexible Hot Film Shear Stress Sensors</i>, Micromachines 10(5) 305 (2019), Fig 3 · <a href="https://doi.org/10.3390/mi10050305">doi:10.3390/mi10050305</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Square wave / function generator</b> = 제곱파(계단파) 발생기 · <b>Constant-temperature anemometer</b> = 정온도 유속계 · <b>Overheat</b> = 오버히트 조절 · <b>Probe output</b> = 프로브 출력 · <b>Oscilloscope</b> = 오실로스코프 · <b>Time constant τ</b> = 시정수 τ — 회복 곡선에서 읽는다 · <b>Wind tunnel test section</b> = 풍동 시험부 · <b>Micromanometer</b> = 미소압력계(속도 기준) · <b>Data acquisition and processing</b> = 데이터 취득·처리</span></figcaption>
+        </figure>
+        <p>제곱파 시험(square-wave test)은 열선에 계단 모양의 전기 충격을 넣고, 유속계가 제자리로 돌아오는 모양을 오실로스코프로 보는 시험이다. 1차계라면 응답은 <strong>E(t) = E₀ + (E₁ − E₀)(1 − e^(−t/τ))</strong> 꼴이고, <strong>63.2 %(= 1 − 1/e) 도달 시간이 곧 시정수 τ</strong>다. 그림 6-25(자체 계산)처럼 63.2 % 지점을 읽으면 τ_a, 그리고 f_c = 1/(2πτ_a)를 바로 얻는다. 예를 들어 τ_a = 3.2 µs이면 f_c = 49.7 kHz다.</p>
+        <div class="callout">
+          <strong>식 (7) — 제곱파 응답과 CCA 보상 이득</strong><br>
+          <img src="assets/img/meas-ch06-eq07.svg" alt="식 (7)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          계단 입력에 대한 1차 응답에서 63 % 회복 시간이 시정수다. CCA에서는 열선이 식는 것을 전기적으로 보상해야 하는데, 그 보상 이득이 1차 저역통과의 역수 G = √(1+(2πfτ)²)다. 10 kHz에서 τ = 0.36 ms를 보상하려면 27 dB(약 22배)의 이득이 필요하고, 그만큼 잡음도 함께 키운다 — CCA의 한계가 여기서 나온다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-own3-square-wave.jpg" width="1900" height="825" loading="lazy" decoding="async" alt="제곱파 응답과 주파수 응답(자체 계산)">
+          <figcaption>그림 6-25. 자체 계산 — 제곱파 시험과 주파수 응답: (a) 폐루프 시정수 τ_a = 3.2 µs인 CTA의 제곱파 회복 곡선. 63.2 % 지점이 τ이고, f_c = 1/(2πτ) = 49.7 kHz다. (b) 1차 저역통과의 크기 응답(20log|H|): 열선 5 µm(τ = 1.34 ms)은 120 Hz, 3 µm(τ = 0.42 ms)는 380 Hz에서 −3 dB가 되지만, CTA 폐루프(τ_a = 3.2 µs)는 50 kHz까지 평평하다. 유연 열막(τ = 0.10 ms)은 그 사이(1.6 kHz)에 있다. <span class="fig-src-line">자체 계산 · hot_wire_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>τ_a</b> = 폐루프 시정수 — 제곱파 회복 시간 · <b>f_c</b> = 차단 주파수 = 1/(2πτ) · <b>1차 저역통과</b> = |H| = 1/√(1+(2πfτ)²) — 열선 응답의 모형</span></figcaption>
+        </figure>
+        <p>그림 6-26은 <strong>선의 크기(길이·폭·두께)가 시정수를 어떻게 바꾸는지</strong> 보여 준다. 선을 짧게 하면 시정수가 줄어 응답이 빨라지지만(그림 6-26a) 감도도 줄어든다(그림 6-36). 즉 「빠름」과 「민감함」은 맞바꾸는 관계다. Wang 등의 유연 열막 실험에서는 길이 1 mm → 4 mm로 늘리면 시정수가 2~3배로 늘고, 폭·두께도 시정수에 영향을 주었다(그림 6-26b).</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f22-timeconst-geom.jpg" width="1250" height="489" loading="lazy" decoding="async" alt="유연 열막 센서의 길이·폭·두께에 따른 시정수">
+          <figcaption>그림 6-26. 유연 열막 센서의 치수와 시정수 — (a) 길이 1·2·4 mm에 따른 시정수 [s]: 길이가 4 mm면 1 mm보다 2~3배 길다. (b) 폭 20·40·80·100 µm에 따른 시정수: 폭이 넓을수록(열용량 ↑) 시정수가 는다. 두께(200·300·400 nm)의 효과는 상대적으로 작다. 시정수가 ±5 %, 길이·폭이 ±1 %의 추정 정확도를 갖는다. <span class="fig-src-line">J.-J. Wang, H. Hu, C.-Z. Chen, <i>The Effect of Sensor Dimensions on the Performance of Flexible Hot Film Shear Stress Sensors</i>, Micromachines 10(5) 305 (2019), Fig 6 · <a href="https://doi.org/10.3390/mi10050305">doi:10.3390/mi10050305</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Time constant (s)</b> = 시정수 [s] · <b>Length (mm)</b> = 길이 [mm] · <b>Width (µm)</b> = 폭 [µm] · <b>thickness (nm)</b> = 두께 [nm]</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f25-timeconst-speed.jpg" width="1250" height="487" loading="lazy" decoding="async" alt="열선 시스템의 시정수 대 공기 속도">
+          <figcaption>그림 6-27. 열선 유속계 시스템의 시정수 τ_o와 공기 속도 w의 관계 — 40 m/s 부근에서 약 2.2 ms, 100 m/s에서 약 1.4 ms로, 속도가 오를수록 시정수가 줄어든다(강한 흐름일수록 열선이 빨리 반응한다). 이 센서는 파이프·엔진 흡기용으로 시정수 0.5~3.0 ms, 상대 불확도 5.1 % 수준이다. <span class="fig-src-line">L. Plotnikov, <i>A Thermal Anemometry Method for Studying the Unsteady Gas Dynamics of Pipe Flows…</i>, Sensors 23(24) 9750 (2023), Fig 8 · <a href="https://doi.org/10.3390/s23249750">doi:10.3390/s23249750</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>τ_o, ms</b> = 시정수 [ms] · <b>w, m/s</b> = 공기 속도 [m/s]</span></figcaption>
+        </figure>
+        <h3 id="s5-3">5-3 CCA의 보상과 열선의 공간 분해능</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f23-cca-compensation.jpg" width="1300" height="1112" loading="lazy" decoding="async" alt="CCA 주파수 보상 개념도(열선·보상 증폭기·결과 신호)">
+          <figcaption>그림 6-28. 정전류 유속계(CCA)의 주파수 보상 개념 — 열선 신호는 열적 저역통과로 고주파에서 내려앉고(아래로 꺾이는 직선), 보상 증폭기는 그만큼 고주파 이득을 올려 주며(위로 꺾이는 직선), 둘을 곱한 결과 신호(resultant signal)는 넓은 주파수까지 평평해진다. 문제는 보상 이득이 잡음도 함께 키운다는 것 — 고주파로 갈수록 잡음이 신호를 잡아먹어 보상에 한계가 생긴다. <span class="fig-src-line">P. C. Stainback, K. A. Nagabushana, <i>Review of Hot-Wire Anemometry Techniques and the Range of their Applicability for Various Flows</i>, Electronic J. Fluids Engineering (ASME) 1996, Fig 2 · scholar.lib.vt.edu · 공공 영역 (NASA Langley · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Amplifier</b> = 보상 증폭기 이득(고주파에서 올라간다) · <b>Wire</b> = 열선 신호(고주파에서 내려앉는다) · <b>Resultant Signal</b> = 보상 후 결과 신호(평평) · <b>E</b> = 전압 · <b>f</b> = 주파수</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f24-spectral-transfer.jpg" width="1250" height="842" loading="lazy" decoding="async" alt="열선 길이에 따른 스펙트럼 전달 함수(공간 분해능)">
+          <figcaption>그림 6-29. 열선의 공간 분해능이 스펙트럼에 미치는 영향 — 가로축 k₁L(파수 × 선 길이), 세로축은 열선이 읽는 스펙트럼의 전달 함수 F_N/F_A. 곡선 옆 숫자는 η/L(콜모고로프 스케일 ÷ 선 길이)다. 선 길이 L이 콜모고로프 스케일 η보다 훨씬 크면(η/L = 0.01 이하) k₁L ≈ 1(선 길이가 파장의 1/6 남짓)부터 스펙트럼이 깎여 나간다. 즉 <strong>아무리 응답이 빠른 유속계라도 선 길이가 크면 작은 소용돌이를 못 본다</strong> — 시간 분해능(대역폭)과 공간 분해능(선 길이)은 다른 문제다. <span class="fig-src-line">P. C. Stainback, K. A. Nagabushana, <i>Review of Hot-Wire Anemometry Techniques and the Range of their Applicability for Various Flows</i>, Electronic J. Fluids Engineering (ASME) 1996, Fig 9 (원문 인용 143) · scholar.lib.vt.edu · 공공 영역 (NASA Langley · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>F_N / F_A</b> = 열선이 읽은 스펙트럼 ÷ 실제 스펙트럼 · <b>k₁L</b> = 파수 × 선 길이 · <b>η/L</b> = 콜모고로프 스케일 ÷ 선 길이 · <b>η_k = Kolmogorov scale</b> = 콜모고로프 스케일 · <b>L = Length of wire</b> = 열선 길이</span></figcaption>
+        </figure>
+        <p>그림 6-29가 동적 응답의 마지막 조각이다. 유속계의 <strong>시간</strong> 응답(대역폭)이 아무리 빨라도, 선 길이 L이 콜모고로프 스케일 η보다 크면(η/L < 1) 선이 그 안의 작은 소용돌이를 「평균 내어」 버린다. k₁L ≈ 1, 즉 파장 2π/k₁이 선 길이의 약 6배가 되는 주파수부터 스펙트럼이 깎인다. 10 m/s·L = 1 mm이면 그 주파수는 약 1.6 kHz다(그림 6-47). 그러니 <strong>수십 kHz 대역폭의 CTA로 100 kHz까지 기록해도, 1 mm 선은 1.6 kHz 이상의 스펙트럼을 정직하게 보여 주지 못한다</strong>. 빠른 응답과 짧은 선을 함께 가져야 하는 이유다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-6. 동적 응답 비교 — 열선 자체 · 열막 · 유속계 폐루프 · 공간 한계</caption>
+            <thead><tr><th scope="col">대상</th><th scope="col">시정수 τ</th><th scope="col">−3 dB 주파수</th><th scope="col">무엇이 정하나</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td>텅스텐 5 µm (1 mm)</td><td>0.42~1.34 ms</td><td>120~380 Hz</td><td>질량 ÷ 대류 열전달 (∝ d)</td><td>Ligęza 2021 표 1: 5 µm 1.34 ms · 3 µm 0.42 ms</td></tr>
+              <tr><td>텅스텐 3 µm</td><td>0.42 ms</td><td>~380 Hz</td><td>같은 식, 지름 0.6배</td><td>현장에서 가장 흔한 선택</td></tr>
+              <tr><td>유연 열막 (Ni, 1~4 mm)</td><td>0.1~0.3 ms</td><td>0.5~1.6 kHz</td><td>박막 질량·기판 열손실</td><td>Wang 2019: 길이 1 mm에서 가장 빠름</td></tr>
+              <tr><td>CTA 폐루프 (예제 3)</td><td>3.2 µs</td><td>49.7 kHz</td><td>피드백 이득·위상 여유</td><td>과도 이득은 진동·포화를 부른다</td></tr>
+              <tr><td>CCA + 보상</td><td>보상 후 ~µs</td><td>수백 kHz까지</td><td>보상 이득과 잡음의 비</td><td>저오버히트에서 전온도 변동에 유리</td></tr>
+              <tr><td>CVA</td><td>매우 짧음</td><td>가장 넓음</td><td>연산증폭기 대역·리드 보정</td><td>마하 11에서 ~500 kHz 사례(Spina & McGinley 1994)</td></tr>
+              <tr><td>공간 분해능 (선 길이)</td><td>—</td><td>k₁L = 1 → f ≈ U/(2πL)</td><td>선 길이 L</td><td>U = 10 m/s · L = 1 mm → 1.6 kHz</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">«응답(대역폭)»과 «공간 분해능(선 길이)»은 다른 한계다. 시간 응답은 회로(CTA·CVA)로 늘릴 수 있지만, 공간 분해능은 선을 짧게·가늘게 해야만 좋아진다.</p>
+        </figure>
+
+        <h2 id="sec6">6. 프로브 — 단일선 · X · 3중선/4선과 요·피치 교정</h2>
+        <h3 id="s6-1">6-1 그림 먼저 — 프로브 배열과 각도 정의</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-c02-probe-types.jpg" width="1900" height="1183" loading="lazy" decoding="async" alt="핫와이어 프로브 배열 개념도(단일선·경사선·X·3중선/4선)">
+          <figcaption>그림 6-30. 핫와이어 프로브의 네 가지 배열 — (a) 단일선: 흐름에 수직인 선 하나로 속도 크기(한 성분)를 잰다. l/d ≥ 200으로 끝단 손실을 줄인다. (b) 경사 단일선: 선을 45° 기울여 요(yaw) α·피치(pitch) β에 따라 두 성분을 분리한다. (c) X 프로브: 두 선을 ±45°로 교차시켜 한 평면(x–y)의 두 성분(u, v)을 동시에 잰다. (d) 3중선·4선: 세 선을 120° 간격(또는 4선 이중 V)으로 배치해 세 성분(u, v, w)을 잰다. <span class="fig-src-line">자체 계산 · hot_wire_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>요(yaw) α</b> = 유동이 선에 수직인 면에서 벗어난 각 · <b>피치(pitch) β</b> = 선에 수직인 평면 밖으로 기울어진 각 · <b>U_eff</b> = 유효 냉각속도 — 선이 실제로 느끼는 냉각 속도 · <b>단일선 / 경사선 / X / 3중선</b> = 프로브 배열의 네 가지</span></figcaption>
+        </figure>
+        <p>프로브(probe)는 열선을 품은 「손가락」이다. 그림 6-30처럼 선을 어떻게 배열하느냐에 따라 잴 수 있는 것이 달라진다. <strong>단일선</strong>은 흐름에 수직으로 세워 속도 크기 하나만 잰다(정확히는 선에 수직인 성분). <strong>경사 단일선</strong>은 선을 45° 기울여 두 성분을 번갈아 잰다. <strong>X 프로브</strong>는 두 선을 ±45°로 교차시켜 한 평면의 두 성분을 동시에, <strong>3중선 프로브</strong>는 세 선으로 세 성분을 동시에 잰다(4선은 그 모호함을 없앤 것).</p>
+        <p>문제는 어느 경우든 선이 <strong>「수직으로 닿는 흐름」만이 아니라 비스듬히 닿는 흐름에도 냉각된다</strong>는 것이다. 그래서 「실제 냉각속도 U_eff」는 속도 크기 U와 각도의 함수가 되고, 그 관계를 재는 것이 <strong>요·피치 교정</strong>이다. 교정 없이 U를 대입하면 각도만큼 속도가 틀어진다(그림 6-32).</p>
+        <h3 id="s6-2">6-2 Jørgensen의 요·피치 법칙</h3>
+        <div class="callout">
+          <strong>식 (8) — Jørgensen 요·피치 법칙 — 유효 냉각속도의 제곱은 세 성분의 제곱합</strong><br>
+          <img src="assets/img/meas-ch06-eq08.svg" alt="식 (8)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          선에 수직인 성분 U_n은 그대로 냉각에 기여하고(계수 1), 선과 나란한 성분 U_t는 k₁²배로 약하게, 선에 수직인 면 밖 성분(피치) U_b는 k₂²배로 약하게 기여한다. k₁(요 계수)·k₂(피치 계수)는 「얼마나 비스듬한 흐름에도 식는가」를 나타내는 수로, 보통 k₁ ≈ 0.15~0.20, k₂ ≈ 0.04~0.10이다. 경사 프로브에서는 피치 계수를 h로 따로 두기도 한다(Bruun).
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f26-directional-3wire.jpg" width="1250" height="482" loading="lazy" decoding="async" alt="3선 마이크로 센서의 받음각에 따른 저항 변화와 차">
+          <figcaption>그림 6-31. 3선 마이크로 센서의 방향 응답 — (a) 가운데 가열선의 저항 변화 [%] vs 받음각(AOA, −5°~15°), (b) 상·하류 감지선 저항 차 [%] vs 받음각. 각도가 바뀌면 상류·하류 선의 냉각이 달라져 저항 차가 부호까지 바뀐다(15 m/s·22 m/s·28 m/s 세 속도). 하나의 선으로 크기만 재는 대신, 여러 선의 차이로 <strong>방향</strong>을 읽는 원리다. <span class="fig-src-line">C. Ghouila-Houri et al., <i>Wall Shear Stress Calorimetric Micro-Sensor…</i>, Proceedings 1(4) 376 (2017), Fig 4 · <a href="https://doi.org/10.3390/proceedings1040376">doi:10.3390/proceedings1040376</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Resistance variation (%)</b> = 저항 변화 [%] · <b>Angle of attack (°)</b> = 받음각 [°] · <b>(a) central wire</b> = (a) 가운데 가열선 · <b>(b) lateral wires difference</b> = (b) 상·하류 감지선의 차</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-own4-yaw-response.jpg" width="1900" height="836" loading="lazy" decoding="async" alt="Jørgensen 요 응답 곡선과 요 보정 없는 겉보기 속도 오차(자체 계산)">
+          <figcaption>그림 6-32. 자체 계산 — 요 응답과 겉보기 속도 오차: (a) Jørgensen 요 응답 U_eff/U = √(cos²α + k₁²sin²α)를 k₁ = 0.10·0.15·0.20·0.30에 대해 그린 것. α = 90°에서 U_eff/U → k₁이므로, k₁이 클수록 「비스듬한 흐름에도 많이 식는다」. (b) k₁ = 0.20일 때 요 보정을 빼고 정상 냉각(U_eff = U)으로 가정하면, α = 30°에서 속도를 +14.7 %, α = 45°에서 +38.7 % 과대평가한다. 테일러–호프만 방정식의 「−45° 편향」에서 요 오차가 속도를 크게 틀어지게 하는 까닭이다. <span class="fig-src-line">자체 계산 · hot_wire_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>U_eff/U</b> = 유효 냉각속도 ÷ 실제 속도 · <b>k₁</b> = 요 계수 — 보통 0.15~0.20 · <b>α</b> = 요 각도 [°]</span></figcaption>
+        </figure>
+        <p>그림 6-32(b)를 꼭 기억하자. k₁ = 0.20인 평범한 열선이라도, 흐름이 선에 30°만 비스듬히 와도 <strong>요 보정을 빼면 속도를 15 % 크게, 45°에서는 39 % 크게</strong> 잰다. 난류 경계층에서는 흐름이 평균 방향에서 수 도씩 흔들리므로, 요 보정이 없으면 <strong>u′_rms 같은 난류 통계가 통째로 틀어진다</strong>. 그래서 요·피치 교정은 「있으면 좋은 것」이 아니라 X·3중선 프로브의 <strong>필수 절차</strong>다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f27-hwa-setup.jpg" width="1300" height="701" loading="lazy" decoding="async" alt="열선 유속계 시험 장치와 측정 위치(평판 경계층, z = 1~20 mm)">
+          <figcaption>그림 6-33. 열선 유속계 시험 장치와 측정 위치 — 위에서 내려다본 풍동 안에 평판 시험 모델(flat-plate model)을 두고, 열선 프로브를 벽면에 수직으로(z = 1~20 mm) 세워 이동 장치(traversing device)로 경계층을 가로지른다. 열선 신호는 CTA 유닛과 전원(전원 공급)으로 들어가고, 데이터 기록기(A&D RM-1100)로 읽는다. 이처럼 「프로브가 벽에서 얼마나 떨어져 있나」가 측정의 핵심 변수다 — 벽면 근접 효과(7부)가 여기서 시작된다. <span class="fig-src-line">H. Takahashi, M. Kurita, H. Iijima, S. Koga, <i>Simplified Calibration Method for Constant-Temperature Hot-Wire Anemometry</i>, Applied Sciences 10(24) 9058 (2020), Fig 2 · <a href="https://doi.org/10.3390/app10249058">doi:10.3390/app10249058</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wind Tunnel (Top-View Looking Downward)</b> = 풍동(위에서 내려다본 그림) · <b>Flat-Plate Model</b> = 평판 시험 모델 · <b>Hot-Wire Probe (Placed normal to the model surface)</b> = 열선 프로브(모델 표면에 수직) · <b>Traversing Device</b> = 이동 장치(traverse) · <b>CTA Unit & Agilent Power Supply</b> = CTA 유닛 · 전원 공급기 · <b>Data Recorder (A&D Inc. RM-1100)</b> = 데이터 기록기 · <b>z = 1~20 mm</b> = 벽에서의 거리</span></figcaption>
+        </figure>
+        <h3 id="s6-3">6-3 X 프로브의 합·차 신호와 3중선·4선의 모호함</h3>
+        <div class="callout">
+          <strong>식 (9) — X 프로브의 두 냉각속도와 합·차 신호</strong><br>
+          <img src="assets/img/meas-ch06-eq09.svg" alt="식 (9)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          X 프로브의 두 선을 각각 +45°·−45°로 두면, 요 α인 흐름에서 두 선이 느끼는 냉각속도 U_eff,1·U_eff,2가 달라진다. 두 신호를 더하면 주흐름 성분 u, 빼면 수직 성분 v의 추정값이 된다(작은 각도·거의 등방 난류에서). 정확한 계산은 각 선의 Jørgensen 식을 풀어 (u, v)를 구하는 것이다.
+        </div>
+        <p>X 프로브의 「합·차 신호(sum and difference)」는 계산이 간단해 현장에서 많이 쓰지만, 각도가 커지면 비선형이 심해져 오차가 금방 커진다. 그래서 Bruun·Tropea(1985)는 요 교정 절차에 따라 <strong>요 계수가 크게 달라진다는 것</strong>을 보였고, X 프로브 교정에서는 「평균 위치 근처에서의 기울기(요 보정 곡선)」를 재는 방법이 널리 쓰인다. 3중선 프로브(세 선)는 세 성분을 동시에 주지만 각도가 커지면 <strong>해가 유일하지 않은 구역(uniqueness problem)</strong>이 생겨, 4선 프로브가 그 모호함을 없애기 위해 제안되었다. 실무에서는 3중선 프로브라도 평균 흐름 방향과 프로브 축의 어긋남이 ±15°를 넘으면 큰 오차가 난다는 보고가 있다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-7. 프로브 구성 비교 — 무엇을 잴 수 있고, 어떤 각도 교정이 필요한가</caption>
+            <thead><tr><th scope="col">구성</th><th scope="col">선 수</th><th scope="col">잴 수 있는 성분</th><th scope="col">각도 교정</th><th scope="col">강점 · 약점 · 주 용도</th></tr></thead>
+            <tbody>
+              <tr><td>단일선(수직)</td><td>1</td><td>U₁(선에 수직인 성분 하나)</td><td>요(약간)·오버히트</td><td>가장 단순·정확 · 후류·제트·평균 속도</td></tr>
+              <tr><td>경사 단일선(45°)</td><td>1</td><td>두 성분(순차)</td><td>요·피치(k₁, k₂, h)</td><td>하나로 두 성분 · 회전하며 측정(시간이 곱절)</td></tr>
+              <tr><td>X 프로브</td><td>2</td><td>한 평면의 두 성분(u, v)</td><td>두 선 각각의 요·피치(k₁, k₂)</td><td>동시 측정·표준 · 경계층·전단층(레이놀즈 응력)</td></tr>
+              <tr><td>3중선</td><td>3</td><td>세 성분(u, v, w) + 6 응력 성분</td><td>각 선의 요·피치</td><td>3D 난류 · 큰 각도에서 해의 유일성 문제</td></tr>
+              <tr><td>4선(이중 V)</td><td>4</td><td>세 성분(u, v, w)</td><td>각 선의 요·피치</td><td>3중선의 모호함 제거 · 복잡한 3D 유동</td></tr>
+              <tr><td>다채널 배열(16채널 등)</td><td>16</td><td>공간 분포(후류 단면)</td><td>채널별 교정</td><td>후류·풍력터빈·배열 측정(그림 6-52)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">선 수가 늘면 잴 수 있는 성분이 늘지만, 각 선마다 각도 교정이 필요하고 프로브가 커져 공간 분해능이 나빠진다.</p>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-8. 요·피치 계수의 문헌 대표값 — 「어디까지 비스듬해도 식는가」</caption>
+            <thead><tr><th scope="col">계수</th><th scope="col">정의</th><th scope="col">대표값</th><th scope="col">영향</th><th scope="col">출처</th></tr></thead>
+            <tbody>
+              <tr><td>k₁ (요 계수)</td><td>U_eff² = U_n² + k₁²U_t²의 k₁</td><td>≈ 0.15~0.20 (일반 열선)</td><td>90°에서 U_eff/U → k₁. 클수록 요 민감</td><td>Jørgensen 1971 · Bruun 1995</td></tr>
+              <tr><td>k₂ (피치 계수)</td><td>선에 수직인 면 밖 성분의 계수</td><td>≈ 0.04~0.10</td><td>피치 응답은 요보다 훨씬 작다</td><td>Jørgensen 1971</td></tr>
+              <tr><td>h (피치 계수, 경사선)</td><td>경사 프로브의 피치 보정</td><td>≈ 0.1~0.3 (프로브 의존)</td><td>45° 경사선의 피치 응답</td><td>Bruun 1995</td></tr>
+              <tr><td>k (Hinze)</td><td>yaw 응답의 단일 계수</td><td>≈ 0.2~0.3</td><td>열막·원통 응답에도 적용</td><td>Hinze 1975</td></tr>
+              <tr><td>요 각도 오차</td><td>평균 요 각의 불확도</td><td>±1° → 응력 오차 수 %</td><td>X 프로브 합·차 신호에서 민감</td><td>Bruun 등 1990</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">값은 프로브 형상·지름·l/d·레이놀즈 수에 따라 다르다. 문헌값은 출발점이고, 최종적으로는 그 프로브의 요·피치 교정을 해야 한다.</p>
+        </figure>
+
+        <h2 id="sec7">7. 벽면 근접 · 온도 구배 · 오염과 드리프트</h2>
+        <h3 id="s7-1">7-1 그림 먼저 — 벽면의 열막 센서: 전단응력을 어떻게 재나</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f28-wallshear-principle.jpg" width="1300" height="498" loading="lazy" decoding="async" alt="벽면 전단응력·흐름 방향용 열식 센서의 원리(가열기와 상·하류 온도 센서)">
+          <figcaption>그림 6-34. 벽면 전단응력·흐름 방향용 열식 센서의 원리 — 기판(벽면) 위에 가는 가열기(heater)와 주위 온도 센서(ambient temperature sensor T₀), 상류·하류 온도 센서(T_u·T_d)를 둔다. 흐름 U(y)가 가열기 위를 지나가면 열이 하류로 쓸려 온도 분포(T(y))가 비대칭이 되고, 상·하류 온도차로 흐름의 방향과 세기(벽면 전단응력 τ_w)를 안다. 열선을 벽면에 세우는 대신, 벽면에 붙인 «열막»으로 재는 방식이다. <span class="fig-src-line">K. Murakami et al., <i>Development of a Flexible MEMS Sensor for Subsonic Flow</i>, Micromachines 13(8) 1299 (2022), Fig 1 · <a href="https://doi.org/10.3390/mi13081299">doi:10.3390/mi13081299</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Flow U(y)</b> = 흐름 속도 분포 · <b>Heater</b> = 가열기(히터) · <b>Temperature distribution</b> = 가열기 주위 온도 분포 · <b>Ambient temperature sensor (T₀)</b> = 주위 온도 센서 — 기준 온도 · <b>Upstream / Downstream temperature sensor (T_u / T_d)</b> = 상류·하류 온도 센서 · <b>Polyimide</b> = 폴리이미드 기판 · <b>Wall</b> = 벽면</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f29-wall-sensor-tunnel.jpg" width="1250" height="712" loading="lazy" decoding="async" alt="풍동 시험부 벽면에 박힌 유연 MEMS 열식 센서 사진">
+          <figcaption>그림 6-35. 풍동 시험부 벽면에 박힌 유연 MEMS 열식 센서 — 테스트 섹션 벽면에 센서를 벽과 같은 높이로(embedded) 넣고, 완전히 발달한 아음속 고속 유동(30~170 m/s, 마하 0.1~0.5)에서 시험한다. 벽면 전단응력의 1/3제곱(τ_w^{1/3})에 가열기 출력이 비례하고, 상·하류 온도차가 흐름 각도에 따라 사인 꼴로 변해 <strong>벽면 전단응력과 흐름 방향을 동시에</strong> 잴 수 있었다(전단응력 약 35 Pa까지). <span class="fig-src-line">K. Murakami et al., <i>Development of a Flexible MEMS Sensor for Subsonic Flow</i>, Micromachines 13(8) 1299 (2022), Fig 5 · <a href="https://doi.org/10.3390/mi13081299">doi:10.3390/mi13081299</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wind tunnel test section</b> = 풍동 시험부 · <b>MEMS sensor</b> = 벽면에 박은 MEMS 센서 · <b>Flow</b> = 유동 방향</span></figcaption>
+        </figure>
+        <p>벽면 측정에서 열선은 곤란한 점이 많다. 선을 벽에서 1 mm 이내에 세우면 <strong>벽 자체가 열을 빼앗고(열전도), 선이 흐름을 교란하며, 벽면의 강한 속도 구배 때문에 선 위아래가 서로 다른 속도를 본다</strong>. 그래서 벽면 근처에서는 ① 열선을 벽에 충분히 가깝게 못 넣거나, ② 벽면 보정(wall correction)을 쓰거나, ③ 아예 <strong>벽면에 붙인 열막(hot-film) 센서</strong>로 바꾼다(그림 6-34·6-35).</p>
+        <h3 id="s7-2">7-2 벽면 근접 효과와 열막 전단응력 센서</h3>
+        <p>열선을 벽에 가깝게 옮기면(거리 y가 선 지름의 몇 배 이내) <strong>벽이 열선의 열을 빼앗아 열손실이 늘고</strong>, 겉보기 냉각이 커져 속도를 실제보다 크게 읽는다. 이 효과는 y/d가 작을수록 급격하며, 보정 없이는 벽면 첫 측정점(y⁺ < 5~10)의 자료를 믿을 수 없다. 실무에서는 보통 벽에서 충분히 떨어진 자료로 맞춘 「벽면 보정 함수」를 적용하거나, 벽면 전단응력만 필요한 경우 <strong>열막 전단응력 센서</strong>를 벽과 같은 높이(flush)로 박는다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f30-sensitivity-tau13.jpg" width="1250" height="1056" loading="lazy" decoding="async" alt="유연 열막 전단응력 센서의 감도(E² 대 τ_w^{1/3})">
+          <figcaption>그림 6-36. 유연 열막 전단응력 센서의 감도 — 가로축 벽면 전단응력의 1/3제곱 τ_w^{1/3} [Pa^{1/3}], 세로축 전압의 제곱 E² [V²]. 길이 1·2·4 mm 센서 모두 τ_w^{1/3}에 대해 직선이다(즉 E² ∝ τ_w^{1/3}). 길이가 길수록(4 mm) 전압·감도가 높지만, 그림 6-26에서 보듯 시정수는 길다. τ_w^{1/3}에 비례하는 것은 벽면 난류의 층류 부층(점성 부층)에서 열전달이 전단응력에 이렇게 의존하기 때문이다. <span class="fig-src-line">J.-J. Wang, H. Hu, C.-Z. Chen, <i>The Effect of Sensor Dimensions on the Performance of Flexible Hot Film Shear Stress Sensors</i>, Micromachines 10(5) 305 (2019), Fig 7 · <a href="https://doi.org/10.3390/mi10050305">doi:10.3390/mi10050305</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>E² (V²)</b> = 전압의 제곱 · <b>τ_w^{1/3} (Pa^{1/3})</b> = 벽면 전단응력의 1/3제곱 · <b>length (mm)</b> = 센서 길이 [mm]</span></figcaption>
+        </figure>
+        <p>그림 6-36의 직선 — <strong>E² ∝ τ_w^{1/3}</strong> — 이 벽면 열막 센서의 교정식이다. 열선이 U^{1/2}에 비례했던 것과 닮았지만, 지수가 1/3인 것은 벽면 점성 부층의 열전달 법칙 때문이다. 열선은 「흐름 속도」를, 열막은 「벽면 전단응력·흐름 방향」을 잰다고 구분해 두면 좋다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-9. 벽면 열식 센서 네 가지 비교 — 구조 · 감도 · 응답 · 무엇을 재나</caption>
+            <thead><tr><th scope="col">센서</th><th scope="col">구조</th><th scope="col">교정 관계</th><th scope="col">응답·범위</th><th scope="col">재는 것 · 특징</th></tr></thead>
+            <tbody>
+              <tr><td>유연 열막 (Ni, Wang 2019)</td><td>폴리이미드 50 µm 위 Ni 박막 2 mm×10 µm×0.3 µm</td><td>E² ∝ τ_w^{1/3}</td><td>시정수 0.1~0.3 ms(길이로 조절)</td><td>벽면 전단응력 · 길이↔감도·응답 맞바꿈</td></tr>
+              <tr><td>유연 MEMS 열막 (Murakami 2022)</td><td>폴리이미드 위 가열기 + 3쌍 온도 센서</td><td>히터 출력 ∝ τ_w^{1/3}, 온도차 ∝ sin(각도)</td><td>30~170 m/s(마하 0.1~0.5), τ_w ≤ 35 Pa</td><td>전단응력 + 흐름 각도 · 박리 감지</td></tr>
+              <tr><td>이중층 열막 (Yan 2020)</td><td>감응 히터 + 가드 히터(같은 온도)</td><td>감도가 단층보다 크게 향상</td><td>미소 풍동, τ ≤ 5 Pa</td><td>기판 열손실 차단 · 고감도</td></tr>
+              <tr><td>3선 마이크로 센서 (Ghouila-Houri 2017)</td><td>가운데 가열선 + 상·하류 감지선(3 µm, 1 mm)</td><td>저항 변화 vs 받음각</td><td>τ_w ≤ 2.4 Pa, 역류 감지</td><td>방향 감지·박리 감지(능동 유동 제어)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">벽면 열막은 열선보다 튼튼하고 벽과 같은 높이로 박을 수 있지만, 기판으로 열이 새고 교정이 벽면 유동 조건에 묶인다.</p>
+        </figure>
+        <h3 id="s7-3">7-3 온도 구배와 습도 — 「같은 속도, 다른 전압」의 또 다른 원천</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f31-calib-humidity.jpg" width="1250" height="837" loading="lazy" decoding="async" alt="극저속 설비에서 습도별 교정 곡선(30 °C, H = 20/60/80 %RH)">
+          <figcaption>그림 6-37. 극저속 교정 설비(0.1~1.0 m/s)에서 습도별 교정 곡선 — 30 °C에서 상대습도 H = 20·60·80 %RH일 때 전압 E [V] vs 속도 U [m/s]. 습도가 다르면 같은 속도에서 전압이 조금씩 다르고, 저속에서는 그 차이가 상대적으로 크다. 이 설비로 기존의 수정 킹의 법칙은 최대 5.21 %, Van der Hegge Zijnen 식은 8.53 %의 상대오차를 보였다. <span class="fig-src-line">T. Zhou, Z. Zhang, Y. Tian, Z. Xi, X. Dou, W. Liu, G. Zhang, C. Gao, <i>A Calibration Facility for Hot-Wire Anemometers in Extremely Low Speed with Air Temperature and Humidity Variable and Controllable</i>, Applied Sciences 14(4) 1587 (2024), Fig 18 · <a href="https://doi.org/10.3390/app14041587">doi:10.3390/app14041587</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>E (V)</b> = 전압 [V] · <b>U (m/s)</b> = 속도 [m/s] · <b>H = 20%RH / 60%RH / 80%RH</b> = 상대습도 3종 · <b>measured point / calibration</b> = 측정점 / 교정 곡선</span></figcaption>
+        </figure>
+        <p>그림 6-37은 극저속(0.1~1.0 m/s)에서 온도·습도가 바뀌면 교정 곡선이 어떻게 달라지는지 보여 준다. 저자들의 분석에 따르면 <strong>온도 차이는 1 °C당 최대 5.67 %, 습도 차이는 1 %RH당 최대 1.27 %</strong>의 속도 오차를 만들 수 있다. 이는 30 m/s 부근의 예제 4(−15 %/10 K ≈ −1.5 %/K)보다 훨씬 큰 값인데, 저속(0.1 m/s)에서는 열선이 「자연 대류·확산」의 영향까지 받아 감도와 온도·습도 의존성이 커지기 때문이다. <strong>저속일수록 교정 조건의 온도·습도까지 맞춰야 한다</strong>는 뜻이다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-own5-temp-drift.jpg" width="1900" height="822" loading="lazy" decoding="async" alt="유체 온도 드리프트에 따른 속도 오차와 보정 전후(자체 계산)">
+          <figcaption>그림 6-38. 자체 계산 — 유체 온도 드리프트와 보정: (a) 오버히트 a = 1.5·1.8·2.0에서 유체 온도가 ΔT_a만큼 오를 때, 보정 없이 읽은 속도의 상대오차(U = 30 m/s). a = 1.8(T_w = 198 °C)이면 ΔT_a = 10 K에서 −15.2 %, a = 2.0(242 °C)이면 −11.5 %, a = 1.5(131 °C)이면 −22 %나 틀어진다 — 오버히트가 클수록(가열 온도차가 클수록) 온도 민감도가 줄어든다. (b) ΔT_a = 10 K에서 보정 전(빨강, 전 속도에서 −14~−19 %)과 Hultmark 보정 후(초록, 0 %) — 보정식이 교정 조건 차이를 정확히 되돌린다. <span class="fig-src-line">자체 계산 · hot_wire_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ΔT_a</b> = 유체 온도 상승 [K] · <b>a</b> = 오버히트 비 · <b>E_c</b> = 교정 온도 등가 전압 = E·√((T_w − T_cal)/(T_w − T_a))</span></figcaption>
+        </figure>
+        <h3 id="s7-4">7-4 오염 · 드리프트 · 단선 — 「조용히 틀리는」 고장</h3>
+        <p>핫와이어의 가장 무서운 고장은 <strong>갑자기 안 되는 것이 아니라, 조용히 틀리는 것</strong>이다. 선에 먼지·기름·녹이 붙으면(fouling) 선의 표면 상태가 바뀌어 같은 속도에서 다른 전압이 나오고, 선이 산화·피로로 가늘어지면 저항 R_a와 α가 서서히 변한다(aging). 이 둘을 합쳐 <strong>드리프트(drift)</strong>라 부른다.</p>
+        <div class="callout"><strong>드리프트를 막고 잡는 다섯 가지 습관</strong><br>
+① <strong>번인(burn-in)</strong> — 교정 전에 시험보다 높은 온도로 20~24시간 달군다(금속 조직 안정화, 초기 노화를 끝낸다).<br>
+② <strong>시험 전후 교정</strong> — 같은 속도 지점(예: 자유류) 두세 점을 시험 전후에 다시 읽어 이동(offset)을 확인한다.<br>
+③ <strong>중간 단일점 재교정(ISPR)</strong> — 긴 시험에서는 일정 시간마다 프로브를 피토관 옆으로 옮겨 한 점을 다시 잰다. 그 점으로 교정 곡선을 이동·보정하면 온도 변화·오염·노화가 함께 잡힌다(Talluru 등 2014: 18시간 시험에서 온도만 보정하는 방법이 실패한 사례를 ISPR로 잡음).<br>
+④ <strong>R_a·α 재측정</strong> — 저항–온도 곡선을 시험 전후로 재서 R₀·α의 변화(노화)를 본다(Hewes 등 2020: α·R₀가 변하면 오버히트 비가 흔들린다).<br>
+⑤ <strong>여과·차폐</strong> — 오염이 심한 유동은 2 µm 여과기를 쓰고, 프로브를 시험 뒤 먼지가 앉지 않게 보관하며, 단선을 부르는 입자·충격을 피한다. 단선(끊김)은 저항이 무한대로 가는 것으로 즉시 보이고, 「스킵(skip)」은 신호가 순간적으로 튀는 것으로 보인다.</div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-10. 벽면 근접·온도 구배·오염·드리프트의 증상 → 원인 → 처방</caption>
+            <thead><tr><th scope="col">증상</th><th scope="col">흔한 원인</th><th scope="col">현장 처방</th></tr></thead>
+            <tbody>
+              <tr><td>벽에 가까울수록 속도가 크게 나온다</td><td>벽으로의 열전도·벽면 열손실(벽면 근접 효과)</td><td>벽면 보정 함수 적용, y/d > 2~3 이상 사용, 열막 전단응력 센서로 대체</td></tr>
+              <tr><td>시험 도중 천천히 값이 옮겨간다</td><td>유체 온도 변화(ΔT_a), 습도 변화</td><td>Hultmark 온도 보정(식 5), T_a 기록, 오버히트 ↑(그림 6-38)</td></tr>
+              <tr><td>시험 도중 갑자기 몇 % 튄다</td><td>오염·노화(R_a·α 변화), ISPR 필요</td><td>번인 20~24 h, 시험 중간 단일점 재교정(Talluru 2014), R₀·α 재측정</td></tr>
+              <tr><td>저속에서만 크게 어긋난다</td><td>자연 대류·확산, 온도·습도 의존(5.67 %/°C, 1.27 %/%RH)</td><td>극저속 설비로 교정, T·RH 맞춤, Van der Hegge Zijnen식 검토</td></tr>
+              <tr><td>같은 속도인데 전압이 점점 낮아진다</td><td>오염·코팅으로 열전달 감소, 또는 α 감소(노화)</td><td>센서 교체 전 재교정, ISPR로 이동 확인</td></tr>
+              <tr><td>신호가 순간적으로 튀거나 끊긴다</td><td>단선 직전의 미세 균열·스킵, 입자 충돌</td><td>프로브 교체, 여과, 오버히트 낮춤, 진동·충격 차단</td></tr>
+              <tr><td>신호에 큰 진동(발진)이 돈다</td><td>CTA 피드백 이득 과다·케이블 길이·접지</td><td>이득 조정, 케이블 짧게, 접지 한 점, 제곱파 시험으로 안정도 확인</td></tr>
+              <tr><td>고주파에서 스펙트럼이 깎인다</td><td>공간 분해능(선 길이, k₁L > 1)</td><td>더 짧은 선(1 mm 이하)·더 가는 선, 공간 분해능 보정(그림 6-29)</td></tr>
+              <tr><td>요 방향으로 값이 다르다</td><td>요·피치 감도 미보정</td><td>k₁·k₂ 교정(식 8), 프로브 축 정렬 ±1° 이내</td></tr>
+              <tr><td>물리적으로 틀린 값이 나온다</td><td>절대값(熱線 모드)·열선 냉각·온도 보정 순서 오류</td><td>교정 순서 재확인: 온도 보정 → 킹의 법칙 → 요 보정</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">증상은 대개 두 가지 이상이 겹쳐 나타난다. 먼저 「온도·오프셋」을 의심하고(재교정 한 점으로 쉽게 확인), 다음에 「오염·노화」, 마지막으로 「벽면·각도·분해능」을 본다.</p>
+        </figure>
+
+        <h2 id="sec8">8. 압축성 유동 — 질량유속 ρu와 전온도 T₀, Kovasznay 변동 다이어그램</h2>
+        <h3 id="s8-1">8-1 그림 먼저 — 초음속 변동 다이어그램과 모드 다이어그램</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f32-fluctuation-diagram.jpg" width="1250" height="1128" loading="lazy" decoding="async" alt="초음속 유동의 Kovasznay 변동 다이어그램(쌍곡선)">
+          <figcaption>그림 6-39. 초음속 유동의 변동 다이어그램(fluctuation diagram) — 가로축 r = S_ρu/S_T₀(질량유속 감도 ÷ 전온도 감도), 세로축은 Θ = e′/(E·S_T₀)(정규화한 전압 변동). 곡선은 쌍곡선(hyperbola)이고, r = 0의 절편이 <strong>전온도 변동 T₀′</strong>, r → ∞의 점근선 기울기가 <strong>질량유속 변동 (ρu)′</strong>을 준다. 오버히트(→ r)를 바꿔 가며 여러 점을 재어 한 쌍곡선을 맞추면, 한 선으로 두 변동을 분리할 수 있다(Kovasznay 1950·1953). <span class="fig-src-line">P. C. Stainback, K. A. Nagabushana, <i>Review of Hot-Wire Anemometry Techniques and the Range of their Applicability for Various Flows</i>, Electronic J. Fluids Engineering (ASME) 1996, Fig 43 · scholar.lib.vt.edu · 공공 영역 (NASA Langley · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Θ̃ = e′/(E·S_T₀)</b> = 정규화 전압 변동 · <b>r</b> = 민감도 비 S_ρu/S_T₀ · <b>m̃/m</b> = 질량유속 변동(점근선 기울기) · <b>T̃₀/T₀</b> = 전온도 변동(r = 0 절편)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f33-mode-diagram.jpg" width="1250" height="924" loading="lazy" decoding="async" alt="초음속 유동의 Kovasznay 모드 다이어그램(소리·와도·엔트로피)">
+          <figcaption>그림 6-40. 초음속 변동의 모드 다이어그램(mode diagram) — 같은 (r, Θ) 평면에 Kovasznay가 정의한 세 가지 기본 변동 모드를 그린 것이다. <strong>소리(sound)</strong>는 원점을 지나는(또는 유한 음원 속도면 옆으로 옮겨진) 직선, <strong>와도(vorticity)</strong>는 원점 근처의 직선, <strong>염(sentropy)</strong>는 r = −α 절편을 가진 직선이다. 실제 유동의 측정점들이 어느 선에 가까운지를 보면 그 난류가 소리 지배인지, 와도 지배인지, 엔트로피 지배인지 가늠할 수 있다. <span class="fig-src-line">P. C. Stainback, K. A. Nagabushana, <i>Review of Hot-Wire Anemometry Techniques and the Range of their Applicability for Various Flows</i>, Electronic J. Fluids Engineering (ASME) 1996, Fig 44 · scholar.lib.vt.edu · 공공 영역 (NASA Langley · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>r</b> = 민감도 비 · <b>Θ̃</b> = 정규화 전압 변동 · <b>Sound (Zero/Finite Source Velocity)</b> = 소리 모드(음원 속도 0/유한) · <b>Vorticity</b> = 와도 모드 — 난류 소용돌이 · <b>Entropy</b> = 엔트로피 모드 — 온도(밀도) 변동 · <b>−α, β</b> = 모드 직선의 r 절편</span></figcaption>
+        </figure>
+        <p>초음속에서는 열선의 냉각이 <strong>속도 U 하나가 아니라 질량유속 ρu와 전온도(정체 온도) T₀ 둘</strong>에 동시에 의존한다(킹의 법칙을 압축성으로 쓰면 E² = [A + B(ρu)^n](T_w − T_f)). 그래서 변동 전압 E′ 하나만으로는 「빠른 흐름 때문인지, 뜨거운 흐름 때문인지」를 구분할 수 없다. Kovasznay는 <strong>오버히트를 바꾸면 두 감도의 비 r = S_ρu/S_T₀가 달라진다</strong>는 점을 이용해, 여러 오버히트에서 잰 변동점들을 한 쌍곡선에 맞춰 두 변동량을 분리했다. 그 쌍곡선이 그림 6-39, 모드 다이어그램이 그림 6-40이다.</p>
+        <div class="callout">
+          <strong>식 (10) — 압축성 유동의 감도 — Morkovin·Bruun의 변동 관계식</strong><br>
+          <img src="assets/img/meas-ch06-eq10.svg" alt="식 (10)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          초음속에서 열선 전압의 변동은 속도·밀도·전온도 변동의 합으로 쓴다(Morkovin 1955). Bruun은 이를 질량유속 변동 (ρu)′와 전온도 변동 T₀′의 두 항으로 정리하고, 각각의 감도 S_ρu·S_T₀를 교정으로 얻는다. 근저에는 압축성 킹의 법칙 E² = [A + B(ρu)^n](T_w − T_f)이 있다 — 속도 대신 질량유속 ρu가 들어간다는 점이 아음속과 다르다.
+        </div>
+        <div class="callout">
+          <strong>식 (11) — Kovasznay 변동 다이어그램 — 쌍곡선 하나에서 두 변동과 상관을 읽는다</strong><br>
+          <img src="assets/img/meas-ch06-eq11.svg" alt="식 (11)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          전압 변동의 제곱평균을 S_T₀로 나누면 r의 2차식(쌍곡선)이 된다. Θ² = a·r² + b·r + c로 최소제곱 적합하면 — a의 제곱근이 (ρu)′_rms, c의 제곱근이 T₀′_rms, −b/(2√(ac))가 상관 R이다. r → 0의 절편이 전온도 변동, r → ∞의 기울기가 질량유속 변동이다(그림 6-39·예제 5·그림 6-41).
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-own6-kovasznay.jpg" width="1657" height="1075" loading="lazy" decoding="async" alt="Kovasznay 변동 다이어그램 계산(쌍곡선과 세 측정점, 예제 5)">
+          <figcaption>그림 6-41. 자체 계산 — Kovasznay 변동 다이어그램(예제 5): (ρu)′_rms = 4.0 %, T₀′_rms = 1.0 %, 상관 R = −0.30인 유동에서 r = 0.5·1·2인 세 오버히트의 측정점 Θ = 2.49·4.40·8.35 %를 2차식으로 맞추면 세 값(4.0 %, 1.0 %, −0.30)이 그대로 되돌아온다. 점근선(주황 점선)의 기울기가 (ρu)′_rms이고, r = 0 절편(초록 점선)이 T₀′_rms, 최소점의 위치가 상관 R을 담는다. <span class="fig-src-line">자체 계산 · hot_wire_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>r</b> = 민감도 비 S_ρu/S_T₀ · <b>Θ</b> = 정규화 전압 변동 e′/(E·S_T₀) [%] · <b>R</b> = 질량유속–전온도 변동 상관 · <b>점근선</b> = r → ∞ 기울기 = (ρu)′_rms</span></figcaption>
+        </figure>
+        <h3 id="s8-2">8-2 압축성 합성제트에서 — 열선과 냉선을 함께</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f34-coldhotwire-setup.jpg" width="1300" height="724" loading="lazy" decoding="async" alt="압축성 합성제트 측정 장치(열선·냉선·압력 센서 배치)">
+          <figcaption>그림 6-42. 압축성 합성제트의 측정 장치 — (a) 배치도: 데이크(DRUCK) 압력 센서, 정온도 유속계(CTA)·정전류 유속계(CVU/CCA)가 <strong>냉선(cold wire)</strong>와 <strong>열선(hot wire)</strong>, 압력 센서(5P71·Kulite)를 구동한다. 열선이 질량유속을, 냉선이 온도(회복 온도)를 잰다. (b) 3차원 모델. 이 연구의 유동은 온도 20~150 °C, 압력 0.5~4 atm, 속도 300 m/s까지, 30~100 Hz로 맥동한다. <span class="fig-src-line">P. Fernandez, J. Delva, C. Ott, P. Maier, Q. Gallas, <i>Experimental Measurement Benchmark for Compressible Fluidic Unsteady Jet</i>, Actuators 7(3) 58 (2018), Fig 1 · <a href="https://doi.org/10.3390/act7030058">doi:10.3390/act7030058</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Cold wire</b> = 냉선 — 가열하지 않아 온도를 잰다 · <b>Hot wire</b> = 열선 — 질량유속·속도를 잰다 · <b>CTA / CCA</b> = 정온도·정전류 유속계 · <b>Pulsation actuator</b> = 맥동 발생기(합성제트 구동) · <b>Kulite / 5P71 sensor</b> = 압력 센서 · <b>Computer</b> = 컴퓨터(기록)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f35-recovery-temp.jpg" width="1250" height="1039" loading="lazy" decoding="async" alt="합성제트 노즐 출구의 회복 온도 변화(주기 위상)">
+          <figcaption>그림 6-43. 합성제트 노즐 출구의 회복 온도 T_r [K] 변화 — 위상 φ [°](0~720°, 두 주기)에 따라 5030 rpm(파랑)과 9977 rpm(빨강)에서 온도가 320 K ↔ 410 K로 크게 맥동한다. 냉선으로 잰 회복 온도이며, 이 온도가 열선의 신호 해석에 들어가야 한다. <span class="fig-src-line">P. Fernandez et al., <i>Experimental Measurement Benchmark for Compressible Fluidic Unsteady Jet</i>, Actuators 7(3) 58 (2018), Fig 8 · <a href="https://doi.org/10.3390/act7030058">doi:10.3390/act7030058</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>T_r [K]</b> = 회복 온도 [K] · <b>φ [°]</b> = 주기 위상 [°] · <b>f ≈ 5030 rpm / 9977 rpm</b> = 구동 주파수</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f36-massflux-trace.jpg" width="1250" height="1038" loading="lazy" decoding="async" alt="합성제트의 질량유속 변화(주기 위상, 교정 범위 한계선)">
+          <figcaption>그림 6-44. 같은 합성제트의 질량유속 ρu [kg/(m²·s)] 변화 — 점선(−200)은 교정 범위의 한계다. 9977 rpm(빨강)에서는 분출·흡입의 피크가 교정 범위를 넘어가고, 5030 rpm(파랑)은 범위 안에 든다. 압축성 맥동 유동에서는 질량유속이 음(역류)까지 가므로, 단일선 열선만으로는 부호를 못 가리고 냉선·압력·열선을 함께 써서 교정 범위와 방향을 확인해야 한다. <span class="fig-src-line">P. Fernandez et al., <i>Experimental Measurement Benchmark for Compressible Fluidic Unsteady Jet</i>, Actuators 7(3) 58 (2018), Fig 9 · <a href="https://doi.org/10.3390/act7030058">doi:10.3390/act7030058</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ρu [kg/(m²·s)]</b> = 질량유속 [kg/(m²·s)] · <b>φ [°]</b> = 주기 위상 [°] · <b>limit of the calibration range</b> = 교정 범위의 한계</span></figcaption>
+        </figure>
+        <p>그림 6-42~6-44는 초음속은 아니지만 압축성 맥동 유동에서 <strong>열선·냉선·압력 센서를 함께 쓰는 표준 배치</strong>를 보여 준다. 열선(질량유속·속도)과 냉선(온도)을 함께 두면, 열선의 신호에서 온도 효과를 빼고 질량유속만 남길 수 있다. 저자들은 열선·냉선·레이저 도플러(LDA)·압력·슐리렌을 비교해 「모든 기법이 최악의 경우 10 % 이내에서 일치」했고, 오차는 주로 <strong>교정 범위</strong>에서 왔다고 보고했다. 또한 냉선은 열적 관성이 커서 고주파 맥동을 따라가지 못한다는 한계도 확인했다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-11. 압축성 유동 영역별 핫와이어의 거동 — 무엇에 민감하고, 어떻게 해석하나</caption>
+            <thead><tr><th scope="col">영역</th><th scope="col">지배 변수</th><th scope="col">열선 신호</th><th scope="col">해석 방법</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td>비압축성 아음속 (M < 0.3)</td><td>속도 U 하나</td><td>E² = A + B·U^n</td><td>킹의 법칙 + 온도 보정(식 5)</td><td>가장 흔한 사용법</td></tr>
+              <tr><td>아음속 압축성 (0.3 < M < 1)</td><td>속도·밀도·온도</td><td>E′ = S_ρu(ρu)′ + S_T₀T₀′</td><td>두 오버히트 또는 열선+냉선</td><td>변동 다이어그램이 3D 곡면</td></tr>
+              <tr><td>천음속·초음속 (1 < M < 5)</td><td>질량유속 ρu, 전온도 T₀</td><td>E² = [A + B(ρu)^n](T_w − T_f)</td><td>Kovasznay 쌍곡선(식 11)·모드 다이어그램</td><td>CTA는 높은 오버히트·CCA는 낮은 오버히트</td></tr>
+              <tr><td>극초음속 (M > 5)</td><td>ρu, T₀, 슬립 유동</td><td>E  증감이 비선형·민감도 급변</td><td>CVA·두 열선(오버히트 2종)·교정식 다수</td><td>마하 11에서 ~500 kHz 응답 사례</td></tr>
+              <tr><td>맥동·역류(합성제트)</td><td>질량유속 부호</td><td>전압은 부호를 모른다</td><td>열선+냉선+압력, 교정 범위 확인</td><td>역류에서는 열선 단독 불가</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">압축성에서 「질량유속 ρu로 교정한다」는 것이 핵심이다. 속도 U로 교정하면 밀도 변동을 놓친다.</p>
+        </figure>
+        <p>마지막으로 표 6-11의 「모드 다이어그램」을 조금 더 설명한다. Kovasznay는 압축성 난류의 작은 변동이 <strong>소리(압력파, acoustic)·와도(vorticity)·엔트로피(온도·밀도)</strong> 세 가지 기본 모드의 합으로 나타난다고 보았다. 그림 6-40에서 각 모드는 (r, Θ) 평면의 서로 다른 직선(또는 곡선)으로 나타나므로, 측정점들의 자취를 보면 그 지점 난류의 성격을 가늠할 수 있다 — 소리 모드는 원점을 지나는 직선(음원이 정지해 있으면), 와도 모드와 엔트로피 모드는 각자의 절편과 기울기를 갖는다. 이는 「핫와이어 하나로 소리·난류·온도 변동을 구분한다」는 초음속 계측의 고전적 아이디어다.</p>
+
+        <h2 id="sec9">9. 난류 통계 — 한 점의 시계열에서 난류를 읽는다</h2>
+        <h3 id="s9-1">9-1 그림 먼저 — 후류에서 난류강도·테일러 Re·적분 스케일이 자라는 모습</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f37-turbulence-evolution.jpg" width="1250" height="1263" loading="lazy" decoding="async" alt="풍력터빈 후류의 난류강도·테일러 Re·적분 길이 스케일 변화">
+          <figcaption>그림 6-45. 풍력터빈 후류의 난류 성질 변화 — 16채널 열선 배열로 잰 (a) 난류강도 σ_u(t)(x)/U₀(x), (b) 테일러 미소 스케일 기반 레이놀즈 수 Re_λ, (c) 적분 길이 스케일 L_int [m]를 하류 거리 x/D (0~30 D)에 대해 그린 것. 후류가 발달하며 난류강도는 커졌다가 줄고, Re_λ와 적분 스케일은 점점 자란다. 한 점의 속도 시계열(열선)에서 구한 이 세 통계량이 난류의 「세기·중간 스케일·큰 스케일」을 요약한다. <span class="fig-src-line">I. Neunaber, M. Hölling, M. Obligado, <i>Wind Tunnel Study on the Tip Speed Ratio’s Impact on a Wind Turbine Wake Development</i>, Energies 15(22) 8607 (2022), Fig 4 · <a href="https://doi.org/10.3390/en15228607">doi:10.3390/en15228607</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>σ_u(t)(x)/U₀(x)</b> = 난류강도(속도 변동 rms ÷ 기준 속도) · <b>Re_λ</b> = 테일러 미소 스케일 레이놀즈 수 · <b>L_int (m)</b> = 적분 길이 스케일 [m] · <b>x/D</b> = 하류 거리(터빈 지름 단위)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f38-psd.jpg" width="1250" height="576" loading="lazy" decoding="async" alt="속도 변동의 파워스펙트럼 밀도(주흐름·수직 성분, 여러 하류 위치)">
+          <figcaption>그림 6-46. 속도 변동의 파워스펙트럼 밀도(PSD) — 정규화한 Φ_u/σ_u² 대 무차원 파수 k₁h: (a) 주흐름 성분, (b) 수직 성분. 여러 하류 위치(x₁/d = 96·193)의 confined wake와 채널 흐름을 비교했고, 중간 파수(k₁h ≈ 0.1~1)에서 기울기가 대략 k^{−5/3}(관성구간)을 따르다 큰 파수에서는 점성이 깎아 내린다. 열선 시계열을 푸리에 변환해 얻는 이 곡선이 「어느 주파수에 얼마만큼의 에너지가 있나」를 말해 준다. <span class="fig-src-line">I. D. Kalogirou, A. Romeos, A. Giannadakis, G. Mihalakakou, T. Panidis, <i>Vortex Dynamics Effects on the Development of a Confined Turbulent Wake</i>, Fluids 10(11) 283 (2025), Fig 14 · <a href="https://doi.org/10.3390/fluids10110283">doi:10.3390/fluids10110283</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Φ_u/σ_u²</b> = 정규화 파워스펙트럼 밀도 · <b>k₁h</b> = 무차원 파수(파수 × 채널 높이) · <b>(a) longitudinal / (b) normal</b> = (a) 주흐름 성분 / (b) 수직 성분 · <b>x₁/d = 96 · 193</b> = 하류 위치</span></figcaption>
+        </figure>
+        <p>핫와이어가 압력계·온도계와 결정적으로 다른 점이 여기 있다 — <strong>초당 수만~수십만 개의 순간 속도 u(t)를 남긴다</strong>는 것. 그 시계열 하나에서 우리는 평균 U = ⟨u⟩, 변동 u′ = u − U, 제곱평균 u_rms, 난류강도 Tu = u_rms/U, 자기상관 R(τ) = ⟨u′(t)u′(t+τ)⟩/u_rms², 에너지 스펙트럼 E(f), 그리고 세 가지 스케일(적분 L, 테일러 λ, 콜모고로프 η)을 차례로 꺼낸다.</p>
+        <div class="callout">
+          <strong>식 (12) — 난류 통계와 세 스케일 — Tu · 테일러 λ · 콜모고로프 η · 적분 L · −5/3 스펙트럼</strong><br>
+          <img src="assets/img/meas-ch06-eq12.svg" alt="식 (12)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          Tu는 난류의 세기, 적분 길이 L은 큰 소용돌이(에너지 함유) 크기, 테일러 λ는 중간 크기, 콜모고로프 η과 시간 스케일 τ_η = (ν/ε)^{1/2}은 점성이 에너지를 열로 바꾸는 가장 작은 크기다. Kolmogorov의 가설에 따라 관성구간(λ ≫ k⁻¹ ≫ η)에서 에너지 스펙트럼은 f^{−5/3}에 따른다 — 그림 6-46의 파수 기울기와 그림 6-47의 점선이 그것이다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-own7-spectrum.jpg" width="1900" height="1014" loading="lazy" decoding="async" alt="난류 에너지 스펙트럼과 적분·테일러·콜모고로프 스케일(자체 계산)">
+          <figcaption>그림 6-47. 자체 계산 — 난류 에너지 스펙트럼과 세 스케일 (U = 10 m/s, u_rms = 0.5 m/s → Tu = 5 %, L = 0.1 m, ε = u_rms³/L = 1.25 m²/s³, ν = 1.5×10⁻⁵ m²/s). 곡선은 von Kármán형 모형이고 점선은 −5/3 기울기다. 초록 점선: 적분 스케일 f_L ≈ 16 Hz(L = 0.1 m). 보라: 테일러 λ ≈ 6.7 mm → f_λ ≈ 237 Hz. 빨강: 열선 길이 1 mm의 k₁L = 1 한계 ≈ 1.6 kHz. 검정: 콜모고로프 f_η ≈ 7.0 kHz(η ≈ 0.23 mm). Re_λ ≈ 223. — 「열선이 볼 수 있는 주파수」(응답 대역)와 「열선 길이가 평균 내지 않는 주파수」가 다르다는 것이 그림의 요지다. <span class="fig-src-line">자체 계산 · hot_wire_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>E(f)</b> = 정규화 난류 에너지 스펙트럼 · <b>f_L, f_λ, f_η</b> = 적분·테일러·콜모고로프 스케일의 주파수 · <b>k₁L = 1</b> = 열선 길이와 파수가 같아지는 한계(공간 분해능) · <b>−5/3</b> = 콜모고로프 관성구간 기울기</span></figcaption>
+        </figure>
+        <p>그림 6-47에서 세 번호를 눈여겨보자. U = 10 m/s·u_rms = 0.5 m/s·L = 0.1 m면 ε = u_rms³/L = 1.25 m²/s³, η = (ν³/ε)^{1/4} ≈ 0.23 mm, f_η = U/(2π η) ≈ 7.0 kHz, 테일러 λ ≈ 6.7 mm(→ f_λ ≈ 237 Hz), Re_λ ≈ 223이다. <strong>열선 길이 1 mm는 f ≈ 1.6 kHz(k₁L = 1)부터 스펙트럼을 깎기 시작한다</strong>(그림 6-29). 그러니 「CTA로 100 kHz까지 기록했다」는 말만으로는 난류의 작은 소용돌이까지 정직하게 쟀다고 할 수 없다 — <strong>선 길이·응답 대역·필터·샘플링을 함께 봐야 한다</strong>.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-12. 난류 통계량 — 정의 · 식 · 단위 · 열선에서 얻는 법</caption>
+            <thead><tr><th scope="col">통계량</th><th scope="col">정의 · 식</th><th scope="col">단위</th><th scope="col">열선에서 얻는 법</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td>평균 U</td><td>U = ⟨u(t)⟩</td><td>m/s</td><td>시간 평균(기록 길이 ≫ 1/f_L)</td><td>긴 시간 평균이 필요</td></tr>
+              <tr><td>난류강도 Tu</td><td>u_rms/U</td><td>% (또는 −)</td><td>u′의 rms 나누기 평균</td><td>보통 0.1~10 %</td></tr>
+              <tr><td>레이놀즈 응력</td><td>⟨u′v′⟩, ⟨u′w′⟩, ⟨v′w′⟩</td><td>m²/s²</td><td>X·3중선 프로브의 동시 신호</td><td>프로브 교정·정렬에 민감</td></tr>
+              <tr><td>자기상관 R(τ)</td><td>⟨u′(t)u′(t+τ)⟩/u_rms²</td><td>−</td><td>시계열의 지연 곱(FFT로 가속)</td><td>그림 6-46처럼 감쇠</td></tr>
+              <tr><td>적분 길이 L</td><td>U∫R(τ)dτ</td><td>m</td><td>R(τ) 감쇠 면적 × U</td><td>큰 소용돌이 크기</td></tr>
+              <tr><td>테일러 λ</td><td>√(15νu_rms²/ε)</td><td>m</td><td>ε = 15ν⟨(∂u/∂x)²⟩ (Taylor 가설)</td><td>중간 스케일</td></tr>
+              <tr><td>콜모고로프 η</td><td>(ν³/ε)^{1/4}</td><td>m</td><td>ε으로 계산, f_η = U/(2π η)</td><td>가장 작은 소용돌이</td></tr>
+              <tr><td>에너지 스펙트럼 E(f)</td><td>|FFT(u′)|² 정규화</td><td>m²/s²/Hz</td><td>웰치(Welch) 평균법</td><td>관성구간 −5/3</td></tr>
+              <tr><td>왜도·첨도</td><td>⟨u′³⟩/u_rms³, ⟨u′⁴⟩/u_rms⁴</td><td>−</td><td>고차 모멘트</td><td>간헐성·비대칭 진단</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">열선은 한 점의 시계열만 준다. 공간 상관·2점 통계는 여러 채널(배열)이나 이동 측정으로 얻는다.</p>
+        </figure>
+
+        <h2 id="sec10">10. 샘플링 · 앨리어싱 · 저역통과 필터 · GUM 불확도</h2>
+        <h3 id="s10-1">10-1 그림 먼저 — 교정은 「순서」가 있고, 불확도는 「예산」이 있다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f39-calibration-flowchart.jpg" width="1300" height="844" loading="lazy" decoding="async" alt="열선 교정 설비의 일반 교정 순서도(온·습도·속도 조건 반복)">
+          <figcaption>그림 6-48. 극저속 열선 교정 설비의 일반 교정 순서도 — 주제어 컴퓨터 시작 → 시스템 초기화 → 온·습도 제어 설정 → 목표 온·습도 도달 확인 → 차량(이동 평판) 정지 확인 → 기준 속도 설정 → 속도 일치 확인 → 기준 열선 교정 → 속도별 반복 → 습도·온도·속도 조합을 바꿔 반복. 교정이 「한 번의 측정」이 아니라 「조건을 하나씩 고정해 가는 절차」임을 보여 준다. <span class="fig-src-line">T. Zhou et al., <i>A Calibration Facility for Hot-Wire Anemometers in Extremely Low Speed…</i>, Applied Sciences 14(4) 1587 (2024), Fig 5 · <a href="https://doi.org/10.3390/app14041587">doi:10.3390/app14041587</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Start master control computer</b> = 주제어 컴퓨터 시작 · <b>System initialization</b> = 시스템 초기화 · <b>Start humidity / temperature control system</b> = 습도·온도 제어 시작 · <b>Set/enable target temperature · humidity</b> = 목표 온·습도 설정 · <b>Calibrate at set humidity / temperature</b> = 설정 습도·온도에서 교정 · <b>Velocity equals set value?</b> = 속도 일치 확인 · <b>Yes / No</b> = 예 / 아니오</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f40-probe-in-chamber.jpg" width="1250" height="572" loading="lazy" decoding="async" alt="교정 챔버 안의 열선 프로브와 지지대 사진">
+          <figcaption>그림 6-49. 교정 챔버 안에 지지대(strut)로 고정한 열선 유속계와 프로브 — 왼쪽은 유속계 본체와 프로브, 오른쪽은 챔버 안 지지대에 단 프로브다. 교정 중 프로브 자세(요·피치)와 위치가 흔들리면 안 되므로 단단히 고정하고, 프로브 머리가 기준 유동(평판 위 균일 유동) 안에 정확히 들어가게 한다. <span class="fig-src-line">T. Zhou et al., <i>A Calibration Facility for Hot-Wire Anemometers in Extremely Low Speed…</i>, Applied Sciences 14(4) 1587 (2024), Fig 17 · <a href="https://doi.org/10.3390/app14041587">doi:10.3390/app14041587</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Hot-wire anemometer</b> = 열선 유속계 본체 · <b>Probe</b> = 프로브(열선 머리) · <b>Strut</b> = 지지대 — 챔버 안에 프로브를 고정</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f41-calib-error-hist.jpg" width="1250" height="1038" loading="lazy" decoding="async" alt="교정 오차의 히스토그램(평균과 1σ)">
+          <figcaption>그림 6-50. 제안한 교정법의 불확도 — 가로축 속도 교정 오차 [%], 세로축 빈도(출현 횟수). 오차가 0~0.6 % 사이에 몰려 있고 평균 ±1σ가 표시되어 있다(평균 ≈ 0.4 %, 1σ ≈ 0.45 % 수준). 교정 오차가 작아도, 시험 중의 온도·각도·드리프트가 더하면 최종 불확도는 더 커진다 — 그래서 GUM 예산이 필요하다. <span class="fig-src-line">H. Takahashi et al., <i>Simplified Calibration Method for Constant-Temperature Hot-Wire Anemometry</i>, Applied Sciences 10(24) 9058 (2020), Fig 7 · <a href="https://doi.org/10.3390/app10249058">doi:10.3390/app10249058</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Error (%)</b> = 속도 교정 오차 [%] · <b>Appearance Count</b> = 빈도(출현 횟수) · <b>Mean & 1σ</b> = 평균과 1표준편차</span></figcaption>
+        </figure>
+        <p>샘플링에서 가장 흔한 실수는 <strong>기록 주파수를 응답 대역보다 낮게 잡는 것</strong>이다. 나이퀴스트(Nyquist) 정리에 따라 샘플링 주파수 f_s의 절반(f_s/2)을 넘는 주파수는 구분할 수 없고, 그 이상의 에너지는 낮은 주파수로 <strong>접혀 들어와(aliasing)</strong> 가짜 저주파 변동을 만든다. 그래서 ① 유속계 응답 대역과 관심 주파수를 정하고, ② 그 위의 high-frequency 잡음·전자기 간섭을 <strong>저역통과 필터(LPF)</strong>로 먼저 자른 뒤, ③ f_s ≥ 2·f_cut(실무에서는 2.5~5배)로 샘플링한다. Fluids(2025)의 X 프로브 시험에서는 응답 50 kHz 센서에 fc = 3.8 kHz 저역통과 필터를 걸고 12-bit ADC로 256k 샘플을 잡았고, 평균·난류에는 600 Hz, 스펙트럼에는 5 kHz로 샘플링했다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-13. 샘플링 · 필터 설정 예 — 응답 대역 · 필터 · 샘플링 · 기록 길이</caption>
+            <thead><tr><th scope="col">시험</th><th scope="col">유속계·센서 응답</th><th scope="col">저역통과 필터 fc</th><th scope="col">샘플링 f_s</th><th scope="col">기록 길이·기타</th></tr></thead>
+            <tbody>
+              <tr><td>풍동 X 프로브 후류(Kalogirou 2025)</td><td>50 kHz</td><td>3.8 kHz(앨리어싱 방지)</td><td>600 Hz(통계) · 5 kHz(스펙트럼)</td><td>256k 샘플, 12-bit ADC</td></tr>
+              <tr><td>CTA 대역 결정(Ligęza 2021)</td><td>3·5 µm, 1~30 m/s</td><td>정현파 0.1~100 kHz 시험</td><td>시험 신호 15점</td><td>모형과 시험 ±5 % 일치</td></tr>
+              <tr><td>합성제트(압축성, Fernandez 2018)</td><td>열선·냉선·LDA</td><td>맥동 30~100 Hz</td><td>사이클 위상 평균</td><td>온도 20~150 °C, p 0.5~4 atm, U ≤ 300 m/s</td></tr>
+              <tr><td>파이프 산업 유동(Plotnikov 2023)</td><td>시정수 0.5~3.0 ms</td><td>—</td><td>맥동 해상도에 맞춤</td><td>상대 불확도 5.1 %</td></tr>
+              <tr><td>극저속(0.1~1 m/s, Zhou 2024)</td><td>—</td><td>—</td><td>교정 점 10~20점</td><td>T ≤ 60 °C, RH 20~80 %, 오차 5.21 %</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">기록 길이는 가장 낮은 관심 주파수(적분 스케일 f_L)의 수백~수천 배가 되어야 평균이 안정된다.</p>
+        </figure>
+        <div class="callout">
+          <strong>식 (13) — GUM 불확도 전파 — 합성표준불확도와 확장불확도</strong><br>
+          <img src="assets/img/meas-ch06-eq13.svg" alt="식 (13)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          속도 U가 여러 입력량 xᵢ(교정 계수, 기준 속도, 온도, 각도, ADC 값…)의 함수일 때, 각 입력의 표준불확도 uᵢ에 민감도계수 (∂U/∂xᵢ)를 곱해 제곱합한 것이 합성표준불확도 u_c다. 확장불확도 U_exp = k·u_c(k = 2)가 「약 95 % 신뢰 수준」의 값이다. 핫와이어에서는 교정 곡선의 잔차와 온도 보정이 가장 큰 몫을 차지하는 경우가 많다(그림 6-51).
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-own8-gum-budget.jpg" width="1900" height="919" loading="lazy" decoding="async" alt="핫와이어 속도 측정의 GUM 불확도 예산 막대그래프(자체 계산)">
+          <figcaption>그림 6-51. 자체 계산 — 핫와이어 속도 측정의 GUM 불확도 예산(예시): 교정 곡선 맞춤 잔차 1.50 %(분산 몫 37 %), 유체 온도 보정 1.20 %(24 %), 프로브 정렬(요·피치 ±1°) 1.00 %(16 %), 시험 중 드리프트 0.80 %(10 %), 기준 속도(피토관·교정 풍동) 0.80 %(10 %), ADC 양자화·잡음 0.30 %(1 %), 습도 차이 0.25 %(1 %). 합성표준불확도 u_c = 2.47 %, 확장불확도 U(k = 2) = 4.95 %. — 가장 큰 몫은 「교정 곡선 잔차」와 「온도 보정」이다. <span class="fig-src-line">자체 계산 · hot_wire_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>u_c</b> = 합성표준불확도 (제곱합의 제곱근) · <b>U (k = 2)</b> = 확장불확도 — 약 95 % 포함구간 · <b>분산 몫</b> = 각 성분의 분산이 전체 분산에서 차지하는 비율</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-14. 문헌에 보고된 핫와이어 측정 불확도 — 저자 · 조건 · 값</caption>
+            <thead><tr><th scope="col">연구</th><th scope="col">조건</th><th scope="col">보고한 불확도</th><th scope="col">무엇을 포함했나</th></tr></thead>
+            <tbody>
+              <tr><td>Takahashi 등 (2020)</td><td>CTA, 경계층 20~80 m/s, ΔT ≤ 15 K</td><td>최대 2.6 % (열선 온도 최적 맞춤 포함)</td><td>교정·온도 보정·기준 피토관</td></tr>
+              <tr><td>Plotnikov (2023)</td><td>파이프·엔진 흡기, 0~90 m/s</td><td>상대 불확도 5.1 %</td><td>시정수·교정 곡선·설치</td></tr>
+              <tr><td>Zhou 등 (2024)</td><td>극저속 0.1~1.0 m/s, T·RH 변화</td><td>수정 킹 5.21 % · Van der Hegge Zijnen 8.53 %</td><td>온도·습도 차이(5.67 %/°C, 1.27 %/%RH)</td></tr>
+              <tr><td>Fernandez 등 (2018)</td><td>압축성 합성제트, U ≤ 300 m/s</td><td>기법 간 최대 10 % 차</td><td>열선·냉선·LDA·압력 비교</td></tr>
+              <tr><td>이 장의 예시 예산(그림 6-51)</td><td>일반 풍동 CTA, 30 m/s</td><td>u_c = 2.47 %, U(k=2) = 4.95 %</td><td>교정·온도·정렬·드리프트·기준·ADC·습도</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">불확도는 「무엇을 포함했느냐」에 따라 크게 달라진다. 보고할 때는 포함한 성분과 포함하지 않은 성분을 함께 밝혀야 한다.</p>
+        </figure>
+
+        <h2 id="sec11">11. 적용 — 풍동 · 풍력 · 파이프 · 벽면 · 압축성 합성제트</h2>
+        <h3 id="s11-1">11-1 그림 먼저 — 16채널 열선 배열로 풍력터빈 후류를 잰다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f42-turbine-wake-array.jpg" width="1250" height="749" loading="lazy" decoding="async" alt="풍력터빈 후류를 재는 16채널 열선 배열 풍동 개략도">
+          <figcaption>그림 6-52. 풍력터빈 후류를 재는 16채널 열선 배열 — 풍동(시험부 단면 3 m × 3 m, 터빈 지름 D = 58 cm) 안에 모형 터빈을 두고, 하류 1D~30D 구간에서 16개 열선 프로브를 수평으로 배열해 후류 단면을 훑는다. 한 채널이 아니라 배열을 쓰면 같은 순간에 여러 점을 재어 공간 구조(후류 중심·날개 통과 주기)를 볼 수 있다. <span class="fig-src-line">I. Neunaber, M. Hölling, M. Obligado, <i>Wind Tunnel Study on the Tip Speed Ratio’s Impact on a Wind Turbine Wake Development</i>, Energies 15(22) 8607 (2022), Fig 1 · <a href="https://doi.org/10.3390/en15228607">doi:10.3390/en15228607</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>turbine D = 58 cm</b> = 모형 터빈(지름 58 cm) · <b>16 hot-wire probes</b> = 16채널 열선 프로브 배열 · <b>measurements 1D–30D</b> = 하류 1D~30D 측정 구간 · <b>closed test section</b> = 폐쇄형 시험부 · <b>Inflow U∞</b> = 입구 유동</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f43-pipeline-install.jpg" width="1250" height="437" loading="lazy" decoding="async" alt="파이프에 설치한 열선 센서(개념도·3D 모델·실제 설치 사진)">
+          <figcaption>그림 6-53. 파이프에 설치한 열선 센서 — (a) 단면 개념도: 파이프(1) 안에 센서(2)를 보조 스페이서(3)로 가운데에 고정해 유속을 잰다. (b) 3차원 모델, (c) 실제 엔진 배관에 설치한 사진. 산업 유동에서는 교정을 현장 조건에서 해야 하고, 센서가 튼튼해야 하며(시정수 0.5~3.0 ms), 맥동·역류를 견뎌야 한다. <span class="fig-src-line">L. Plotnikov, <i>A Thermal Anemometry Method for Studying the Unsteady Gas Dynamics of Pipe Flows…</i>, Sensors 23(24) 9750 (2023), Fig 9 · <a href="https://doi.org/10.3390/s23249750">doi:10.3390/s23249750</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>1—pipe</b> = 1 — 파이프 · <b>2—hot-wire anemometer sensor</b> = 2 — 열선 센서 · <b>3—auxiliary spacer</b> = 3 — 보조 스페이서(가운데 고정)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f44-engine-intake-trace.jpg" width="1250" height="570" loading="lazy" decoding="async" alt="피스톤 엔진 흡기계의 공기 속도 시간 변화(열선 측정과 문헌 비교)">
+          <figcaption>그림 6-54. 피스톤 엔진 흡기계의 공기 속도 w_x(t) 변화 — 가로축 시간 τ [s], 세로축 국소 속도 [m/s]. 피스톤 지름 210 mm·행정 210 mm·크랭크 1500 rpm에서, 제안한 열선 측정 시스템(1)과 문헌 자료(2)가 맥동 곡선(약 0.04 s 부근에서 30 m/s 넘게 상승)을 잘 맞춘다. 열선이 「맥동하는 엔진 흡기」의 순간 속도를 잴 수 있음을 보여 주는 사례다. <span class="fig-src-line">L. Plotnikov, <i>A Thermal Anemometry Method for Studying the Unsteady Gas Dynamics of Pipe Flows…</i>, Sensors 23(24) 9750 (2023), Fig 11 · <a href="https://doi.org/10.3390/s23249750">doi:10.3390/s23249750</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>w_x, m/s</b> = 국소 공기 속도 [m/s] · <b>τ, s</b> = 시간 [s] · <b>1 — author’s data</b> = 1 — 저자 측정값 · <b>2 — experimental data [41]</b> = 2 — 문헌 실험값 · <b>1500 rpm</b> = 크랭크 회전수</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch06-f45-probe-intrusiveness.jpg" width="1250" height="652" loading="lazy" decoding="async" alt="열선 프로브가 유동을 교란하는지 보는 슐리렌 사진 3장">
+          <figcaption>그림 6-55. 열선·냉선 프로브가 유동을 교란하는지 보는 슐리렌 사진 — (a) 프로브 없음, (b) 프로브를 노즐 출구 위에 둠, (c) 프로브를 출구에서 멀리 둠(9977 rpm). (a)와 (b)를 비교하면 프로브가 충격파·제트 구조를 크게 바꾸지 않음을, (c)로 위치의 영향을 확인한다. 핫와이어는 「흐름 속에 선을 넣는」 접촉 계측이므로, <strong>프로브 자체가 흐름을 바꾸지 않는지</strong>를 반드시 확인해야 한다. <span class="fig-src-line">P. Fernandez et al., <i>Experimental Measurement Benchmark for Compressible Fluidic Unsteady Jet</i>, Actuators 7(3) 58 (2018), Fig 16 · <a href="https://doi.org/10.3390/act7030058">doi:10.3390/act7030058</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a) without probe</b> = (a) 프로브 없음 · <b>(b) probe above orifice</b> = (b) 노즐 출구 위에 프로브 · <b>(c) probe away</b> = (c) 출구에서 멀리 · <b>Schlieren</b> = 슐리렌(밀도 구배 가시화)</span></figcaption>
+        </figure>
+        <p>그림 6-52~6-55는 핫와이어가 실제로 쓰이는 네 무대를 보여 준다 — <strong>풍동 난류·후류(16채널 배열), 벽면 전단응력(열막), 산업 파이프·엔진 흡기(맥동 측정), 압축성 합성제트(열선+냉선)</strong>. 어느 경우든 공통된 확인 사항은 셋이다 — ① 교정 조건과 시험 조건의 온도·압력·습도가 같은가, ② 프로브가 흐름을 바꾸지 않는가(그림 6-55), ③ 응답 대역·선 길이·샘플링이 관심 스케일을 담는가.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-15. 핫와이어 적용 사례 비교 — 무엇을 · 어떤 센서로 · 얼마나 빠르게</caption>
+            <thead><tr><th scope="col">사례</th><th scope="col">센서 · 배열</th><th scope="col">주파수·속도 범위</th><th scope="col">무엇을 얻었나</th><th scope="col">출처</th></tr></thead>
+            <tbody>
+              <tr><td>풍력터빈 후류</td><td>16채널 단일선 배열, 5 µm</td><td>600 Hz·5 kHz 샘플링, 1~30D</td><td>난류강도·Re_λ·적분 스케일·후류 모형</td><td>Neunaber 2022 (그림 6-45·6-52)</td></tr>
+              <tr><td>채널·후류 난류</td><td>X 프로브, 5 µm, 오버히트 1.8, 250 °C</td><td>응답 50 kHz, fc 3.8 kHz</td><td>PSD·자기상관·레이놀즈 응력</td><td>Kalogirou 2025 (그림 6-46)</td></tr>
+              <tr><td>벽면 전단응력</td><td>유연 열막(Ni)·MEM·3선</td><td>시정수 0.1~0.3 ms, τ_w ≤ 35 Pa</td><td>전단응력·흐름 방향·박리 감지</td><td>Wang 2019 · Murakami 2022 · Ghouila-Houri 2017</td></tr>
+              <tr><td>파이프·엔진 흡기</td><td>니크롬 실 센서(CTA)</td><td>시정수 0.5~3.0 ms, 0~90 m/s</td><td>맥동 속도·평균 유속 분포</td><td>Plotnikov 2023 (그림 6-53·6-54)</td></tr>
+              <tr><td>압축성 합성제트</td><td>열선+냉선+압력, 30~100 Hz</td><td>U ≤ 300 m/s, T 20~150 °C, p 0.5~4 atm</td><td>질량유속·회복 온도·기법 비교</td><td>Fernandez 2018 (그림 6-42~6-44·6-55)</td></tr>
+              <tr><td>경계층 교정·온도 보정</td><td>CTA, 20~80 m/s, ΔT ≤ 15 K</td><td>경계층 분포 z = 1~20 mm</td><td>온도 보정법·최대 오차 2.6 %</td><td>Takahashi 2020 (그림 6-33·6-14)</td></tr>
+              <tr><td>극저속 교정(0.1~1 m/s)</td><td>열선 + 온·습도 제어 챔버</td><td>T ≤ 60 °C, RH 20~80 %</td><td>습도·온도 의존 교정식(5.21 %/8.53 %)</td><td>Zhou 2024 (그림 6-37·6-48~6-50)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">같은 열선이라도 목적(난류 통계·벽면 전단응력·산업 맥동·압축성 변동)에 따라 센서·구동 모드·샘플링이 전부 달라진다.</p>
+        </figure>
+
+        <h2 id="sec12">12. 손계산 예제 — 다섯 문제</h2>
+        <p>아래 다섯 문제는 이 장 부속 스크립트 <span class="u">hot_wire_calcs.py</span>로 그대로 검산된다(함수 이름을 각 문제 끝에 적었다). 공기 물성은 Sutherland 점성·ν(T)와 k(T) = 0.0241·(T/293.15)^0.8을 쓰고, 기준 열선은 텅스텐 5 µm·길이 1 mm(ρ_w = 19,300 kg/m³, c_w = 134 J/(kg·K)), R_a(293.15 K) = 3.5 Ω, α = 0.0045 /K, 오버히트 1.8, 교정식 E² = 2.0 + 1.6·U^0.45를 쓴다.</p>
+        <div class="callout"><strong>예제 1 — 킹의 법칙 역산과 감도: E² = 2.0 + 1.6·U^0.45에서 E = 3.20 V를 읽었다</strong><br>
+(a) 속도 U는? (b) 이 속도에서 감도 dE/dU [mV/(m/s)]와 상대감도 (dE/E)/(dU/U)는? (c) 전압이 5 mV 흔들리면 속도는 얼마나 틀리나? 전압을 1 % 크게 읽으면 속도는 몇 % 크게 나오나?<br>
+<strong>풀이</strong> (a) E² = 10.24 V² → U^0.45 = (10.24 − 2.0)/1.6 = 5.15 → U = 5.15^{1/0.45} = <strong>38.18 m/s</strong>. (b) dE/dU = B·n·U^{n−1}/(2E) = 1.6×0.45×38.18^{−0.55}/(2×3.20) = 0.0971/6.40 = 1.518×10⁻² V/(m/s) = <strong>15.18 mV/(m/s)</strong>. 상대감도는 (U/E)·dE/dU = (38.18/3.20)×0.01518 = <strong>0.181 %/%</strong> — 전압 1 % 변화가 속도 1/0.181 = 5.5 % 변화를 뜻한다. (c) 5 mV 잡음 → δU = 0.005/0.01518 = <strong>0.33 m/s (0.86 %)</strong>. 전압을 1 % 크게 읽으면 U는 <strong>+5.64 %</strong> 크게 나온다(38.18 → 40.33 m/s). <span class="u">hot_wire_calcs.hand_examples()['ex1'] · king_velocity() · king_sensitivity() · relative_sensitivity() · 그림 6-15</span></div>
+        <div class="callout"><strong>예제 2 — 오버히트·열손실·열시정수: R_a = 3.5 Ω, 오버히트 1.8, U = 30 m/s</strong><br>
+(a) 가열된 저항 R_w와 열선 온도 T_w(°C)는? (b) 30 m/s에서 레이놀즈 수 Re, 누셀 수 Nu, 열손실 P [mW]는? (c) 열선 자체의 시정수 τ_w와 차단 주파수 f_c는?<br>
+<strong>풀이</strong> (a) R_w = 1.8×3.5 = 6.3 Ω. 식 (2): T_w = T_a + (a − 1)/α = 293.15 + 0.8/0.0045 = 470.9 K = <strong>197.8 °C</strong>(ΔT = 177.8 K). (b) 막 온도 T_f = (470.9 + 293.15)/2 = 382 K에서 ν ≈ 2.39×10⁻⁵ m²/s → Re = Ud/ν = 30×5×10⁻⁶/2.39×10⁻⁵ = <strong>6.27</strong>. Nu = 0.24 + 0.56×Re^0.45 = 0.24 + 0.56×2.27 = <strong>1.52</strong>. k_f(382 K) = 0.0241×(382/293.15)^0.8 = 0.0298 W/(m·K) → P = Nu·π·k_f·l·ΔT = 1.52×π×0.0298×10⁻³×177.8 = <strong>25.3 mW</strong>. (c) 질량 m = ρ_w·πd²l/4 = 19,300×π×(5×10⁻⁶)²×10⁻³/4 = 3.79×10⁻¹⁰ kg, 열용량 m·c = 5.08×10⁻⁸ J/K. 대류 컨덕턴스 G = Nu·π·k_f·l = 1.42×10⁻⁴ W/K → τ_w = m·c/G = 0.357 ms ≈ <strong>0.36 ms</strong>, f_c = 1/(2πτ_w) = <strong>446 Hz</strong>. <span class="u">hot_wire_calcs.hand_examples()['ex2'] · wire_temperature() · wire_heat_loss() · wire_time_constant() · 식 6</span></div>
+        <div class="callout"><strong>예제 3 — 제곱파 시험과 CCA 보상: 63.2 % 회복 시간 3.2 µs, 주파수 10 kHz</strong><br>
+(a) 폐루프 시정수 τ_a와 차단 주파수 f_c는? (b) 10 kHz에서 열선 자체(τ_w = 0.357 ms)의 응답은 몇 %이고 몇 dB인가? (c) CCA로 이 열선을 10 kHz까지 평평하게 보상하려면 이득은 몇 dB인가?<br>
+<strong>풀이</strong> (a) 1차계에서 63.2 % 도달 시간 = 시정수 → τ_a = <strong>3.2 µs</strong>, f_c = 1/(2πτ_a) = 1/(2π×3.2×10⁻⁶) = <strong>49.7 kHz</strong>. (b) |H| = 1/√(1+(2πfτ)²) = 1/√(1+(2π×10⁴×0.357×10⁻³)²) = 1/√(1+22.4²) = 0.0446 → <strong>4.5 %</strong>, 20log₁₀(0.0446) = <strong>−27.0 dB</strong>. (c) 보상 이득 G = √(1+(2πfτ)²) = 22.4 → <strong>+27.0 dB</strong>. 이만큼의 고주파 이득은 잡음도 22배 키우므로, CCA 보상에는 한계가 있다(그림 6-28). CTA는 이 보상을 피드백으로 대신 한다. <span class="u">hot_wire_calcs.hand_examples()['ex3'] · lowpass_db() · cca_compensation_gain_db() · 식 7</span></div>
+        <div class="callout"><strong>예제 4 — 온도 드리프트: 교정 20 °C, 시험 30 °C, U = 30 m/s</strong><br>
+교정 때 T_cal = 293.15 K, T_w = 470.9 K에서 E_cal = 3.065 V였다. 시험 중 유체가 303.15 K로 올랐다(같은 U = 30 m/s). (a) 전압은 얼마가 되나? (b) 보정 없이 킹의 법칙에 넣으면 속도는 얼마로 나오나(오차 %)? (c) Hultmark 보정식 E_c = E·√((T_w − T_cal)/(T_w − T_a))를 적용하면?<br>
+<strong>풀이</strong> (a) E² = (A + B·U^n)·(T_w − T_a)/(T_w − T_cal) = 9.39×(470.9 − 303.15)/(470.9 − 293.15) = 9.39×0.9437 = 8.86 → E = <strong>2.977 V</strong>(3.065 V에서 2.9 % 하락). (b) U_app = ((8.86 − 2.0)/1.6)^{1/0.45} = 4.29^{2.222} = <strong>25.44 m/s</strong> → <strong>−15.2 %</strong> 오차(실제 30 m/s를 25.4 m/s로 읽는다). (c) E_c = 2.977×√((470.9 − 293.15)/(470.9 − 303.15)) = 2.977×1.0293 = <strong>3.065 V</strong> → U = <strong>30.0 m/s</strong>로 정확히 되돌아온다. <span class="u">hot_wire_calcs.hand_examples()['ex4'] · E_temp_scaled() · temp_corrected_E() · temp_error_fraction() · 식 5</span></div>
+        <div class="callout"><strong>예제 5 — Kovasznay 변동 다이어그램: 세 오버히트에서 Θ = 2.49 %, 4.40 %, 8.35 % (r = 0.5, 1, 2)</strong><br>
+초음속 유동에서 민감도 비 r = S_ρu/S_T₀를 0.5·1·2로 바꿔 가며 정규화 전압 변동 Θ를 쟀다. Θ² = a·r² + b·r + c를 최소제곱으로 맞춰 (ρu)′_rms, T₀′_rms, 상관 R을 구하라.<br>
+<strong>풀이</strong> 세 점으로 Θ² = 0.0620·r² + 0.0240·r + 0.0100 (세 점을 지나는 2차식) → a = 0.0016, b = 0.00024, c = 0.0001. (ρu)′_rms = √a = <strong>4.0 %</strong>, T₀′_rms = √c = <strong>1.0 %</strong>, R = −b/(2√(ac)) = −0.00024/(2×0.0016^{0.5}×0.0001^{0.5}) = −0.00024/0.0004 = <strong>−0.30</strong>. 말로 풀면 — r = 0 절편(1.0 %)이 전온도 변동, 큰 r에서의 기울기(4.0 %)가 질량유속 변동, 쌍곡선이 얼마나 아래로 처졌는지가 두 변동의 상관(반대 위상, −0.3)이다. <span class="u">hot_wire_calcs.hand_examples()['ex5'] · fluct_diagram() · fluct_fit() · 식 11 · 그림 6-41</span></div>
+
+        <h2 id="sec13">13. 현장 설치·교정 체크리스트 · 증상표 · 다운로드</h2>
+        <div class="callout"><strong>핫와이어 측정 전 10분 — 무엇을 재나 · 프로브 · 실장 · 회로 · 교정 · 기록</strong><br>
+<strong>무엇을 재나</strong> — 평균 속도인가, 난류 통계(u_rms·스펙트럼·응력)인가, 벽면 전단응력인가, 압축성 변동(ρu·T₀)인가. 관심 주파수(최고·최저), 관심 최소 스케일(η·λ), 난류강도 Tu, 유동 온도 범위, 속도 범위를 먼저 적는다.<br>
+<strong>프로브</strong> — 성분 수(1·2·3)와 배열(단일·경사·X·3중선)을 정하고, 지름(2.5~5 µm)·길이(1~2 mm)·l/d ≥ 200·재료(텅스텐·백금)·오버히트(1.5~1.8)를 고른다. 프로브가 흐름을 바꾸지 않는지(블로킹·슐리렌) 확인한다.<br>
+<strong>실장</strong> — 프로브 축을 흐름에 정확히 수직(±1° 이내)으로, 선이 벽이나 지지대에 가깝지 않게(y/d > 2~3), 프로브 자체의 앞뒤 다른 부품이 후류를 만들지 않게. 벽면 측정이면 열막 센서(flush)를 우선 검토한다.<br>
+<strong>회로</strong> — CTA 브리지 평형(R_c)과 오버히트 설정, 케이블 짧게·차폐·접지 한 점, 오버히트·전원 확인. 제곱파 시험으로 시정수 τ_a와 안정도(발진 없음)를 확인한다.<br>
+<strong>교정</strong> — 교정 풍동의 기준 속도(피토관)와 T_a·p·RH를 기록하고, 열선을 번인(20~24 h)한 뒤 10~20점으로 (A, B, n)을 맞춘다. 필요하면 온도 보정(Hultmark) 계수와 요·피치 계수(k₁, k₂)를 정한다. 교정 잔차·불확도(GUM)를 적는다.<br>
+<strong>취득</strong> — 응답 대역·필터 fc·샘플링 f_s(≥ 2.5·fc)·ADC 비트(12~16)·기록 길이(≫ 1/f_L)를 정하고, 시험 전후로 한 점 재교정(오프셋 확인)을 한다.<br>
+<strong>기록</strong> — 프로브 번호·교정일·(A, B, n)·오버히트·R_a·α·τ_a·k₁·k₂·T_a(t)·필터·f_s·ADC·프로브 위치·원시 시계열을 함께 남긴다.</div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 6-16. 증상 → 원인 → 처방 — 핫와이어 값이 이상할 때 좁히는 순서</caption>
+            <thead><tr><th scope="col">증상</th><th scope="col">흔한 원인</th><th scope="col">현장 처방</th></tr></thead>
+            <tbody>
+              <tr><td>속도가 기준(피토관)보다 크게 나온다</td><td>요·피치 보정 누락, 프로브 축 어긋남(±1° 이상)</td><td>프로브 정렬, k₁·k₂ 교정(식 8), 요 응답 확인</td></tr>
+              <tr><td>속도가 기준보다 작게 나온다</td><td>오버히트 미달·전압 강하(리드 저항), 프로브 오염</td><td>브리지 평형·리드 저항 확인, R_a 재측정, 프로브 청소·교체</td></tr>
+              <tr><td>시험 중 값이 천천히 옮겨간다</td><td>유체 온도·습도 변화, 드리프트(오염·노화)</td><td>Hultmark 온도 보정, ISPR 중간 재교정, T_a 기록</td></tr>
+              <tr><td>저속에서만 어긋난다</td><td>자연 대류·확산, 온도·습도 의존(5.67 %/°C)</td><td>극저속 설비로 교정, 수정 킹·Van der Hegge Zijnen식 검토</td></tr>
+              <tr><td>벽 근처 값이 크게 나온다</td><td>벽면 근접 효과(열전도·속도 구배)</td><td>벽면 보정, y/d > 2~3, 열막 전단응력 센서로 대체</td></tr>
+              <tr><td>고주파 스펙트럼이 깎인다</td><td>선 길이 한계(k₁L > 1), 필터 fc 너무 낮음</td><td>더 짧고 가는 선, fc·f_s 재설정(그림 6-47)</td></tr>
+              <tr><td>신호가 순간적으로 튀거나 끊긴다</td><td>단선 직전(스킵), 입자 충돌, 접지 불량</td><td>프로브 교체, 여과, 오버히트 낮춤, 접지 점검</td></tr>
+              <tr><td>전 주파수에 큰 잡음이 낀다</td><td>케이블·접지·전원 간섭, ADC 범위 오설정</td><td>차폐 케이블·접지 한 점, ADC 범위·이득 조정</td></tr>
+              <tr><td>CTA가 발진한다</td><td>피드백 이득 과다, 케이블 길이·용량성 부하</td><td>이득 낮춤, 케이블 짧게, 제곱파 시험으로 안정도 확인</td></tr>
+              <tr><td>난류강도가 비현실적이다</td><td>기록 길이 부족(큰 스케일 못 담음), 앨리어싱, 평균 제거 안 함</td><td>기록 길이 ↑(수백~수천 주기), fc·f_s 설정, 평균·추세 제거</td></tr>
+              <tr><td>압축성에서 변동 해석이 틀린다</td><td>질량유속 ρu 대신 속도 U로 교정, 오버히트 1개만 사용</td><td>압축성 교정식(식 10), 여러 오버히트·Kovasznay 다이어그램</td></tr>
+              <tr><td>프로브가 시험 직후 부러졌다</td><td>충격·입자·과대 오버히트·진동</td><td>오버히트·여과·지지대 보강, 예비 프로브 준비</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">각 행의 원인·처방은 2~10부에서 다룬 내용의 요약이다. 이상하면 먼저 「한 점 재교정」으로 오프셋을 확인하고, 다음에 「온도·오염」, 마지막으로 「각도·벽면·분해능」을 본다.</p>
+        </figure>
+        <h3 id="s13-1">13-1 다운로드 — 스크립트 · CSV · A4 PDF</h3>
+        <p>이 장의 자체 계산 그림 8장(그림 6-15·6-21·6-25·6-32·6-38·6-41·6-47·6-51)과 예제 5문항의 숫자는 스크립트 하나로 재현된다. 입력값·가정은 스크립트 머리말에, 결과는 CSV 3종에 담았다. A4 특집 챕터 PDF에는 이 글의 원문 그림 45종·자체 그래프 8종·개념도 2종·표 16종·수식 카드 13장·손계산 5문항·참고문헌 30항목이 모두 들어 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">Python · 계산·교정</span>
+            <span class="dl-card__t">hot_wire_calcs.py — 공기 물성·킹의 법칙·오버히트·열손실·시정수·제곱파·온도 보정·요 응답·Kovasznay·난류 스케일·GUM</span>
+            <span class="dl-card__d">mu_air() · nu_air() · king_E() · king_velocity() · king_sensitivity() · relative_sensitivity() · wire_temperature() · wire_heat_loss() · wire_time_constant() · lowpass_db() · cutoff_freq() · square_wave_response() · temp_corrected_E() · yaw_ratio() · fluct_diagram() · fluct_fit() · kolmogorov_scales() · taylor_microscale() · gum_budget() · hand_examples() · CSV 3종</span>
+            <span class="dl-card__meta">Python 3 · 표준 라이브러리만 (matplotlib 불필요)</span>
+            <a class="dl-btn" href="assets/downloads/hot_wire_calcs.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 킹의 법칙 교정표</span>
+            <span class="dl-card__t">hw_king_calibration.csv — U 16점(0.2~90 m/s)의 E · E² · 감도 · 상대감도 · 5 mV 속도 오차</span>
+            <span class="dl-card__d">U_m_per_s · E_V · E2_V2 · dE_dU_mV_per_mps · rel_sens_pct_per_pct · u_U_pct_for_5mV</span>
+            <span class="dl-card__meta">UTF-8 (BOM) · 17행</span>
+            <a class="dl-btn" href="assets/downloads/hw_king_calibration.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 시정수·주파수 응답</span>
+            <span class="dl-card__t">hw_square_wave_freq.csv — 시정수 5종(열선 3·5 µm, 열막, CTA 폐루프 2종) × 주파수 10점의 감쇠 [dB]</span>
+            <span class="dl-card__d">tau_name · tau_s · f_Hz · amplitude_dB</span>
+            <span class="dl-card__meta">UTF-8 (BOM) · 51행</span>
+            <a class="dl-btn" href="assets/downloads/hw_square_wave_freq.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · GUM 불확도 예산</span>
+            <span class="dl-card__t">hw_uncertainty_budget.csv — 성분 7종의 표준불확도 · 분산 몫 · 합성 u_c 2.47 % · 확장 U 4.95 %</span>
+            <span class="dl-card__d">component · type · rel_std_unc_pct · variance_pct2 · share_of_variance_pct</span>
+            <span class="dl-card__meta">UTF-8 (BOM) · 10행</span>
+            <a class="dl-btn" href="assets/downloads/hw_uncertainty_budget.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">A4 PDF · 별책 2 · 06 핫와이어 · 특집 챕터</span>
+            <span class="dl-card__t">meas-ch06-hot-wire-a4.pdf</span>
+            <span class="dl-card__d">원문 그림 45종(CC BY 4.0·3.0 · NASA Langley 공공 영역) · 자체 계산 8종 · 개념도 2종 · 표 16종 · 수식 카드 13 · 손계산 5문항 · 참고문헌 30항목</span>
+            <span class="dl-card__meta">A4 · 양면 제본 · 표지·판권·차례</span>
+            <a class="dl-btn" href="downloads/meas-ch06-hot-wire-a4.pdf" download>PDF 내려받기</a>
+          </div>
+        </div>
+
+        <h2 id="sec14">14. 약어 한 줄 풀이 — 이 장에서 쓰는 약어</h2>
+        <div class="callout">
+          <strong>약어 한 줄 풀이 — 핫와이어 한 분야의 약어를 새 줄에 하나씩, 넉넉한 풀이로</strong><br>
+          <strong>HWA</strong> — hot-wire anemometry / hot-wire anemometer · 열선 유속계(열선 유속 측정법) — 가열한 가는 금속선으로 흐름의 속도·난류를 잰다<br><strong>CTA</strong> — constant-temperature anemometer · 정온도 유속계 — 열선 온도(저항)를 일정하게 유지하고 그에 드는 전압(전력)을 읽는다<br><strong>CCA</strong> — constant-current anemometer · 정전류 유속계 — 열선 전류를 일정하게 두고 전압(온도) 변화를 읽는다<br><strong>CVA</strong> — constant-voltage anemometer · 정전압 유속계 — 열선 양단 전압을 고정하고 전류를 읽는다(브리지 없음)<br><strong>U</strong> — flow velocity · 유속 [m/s] — 흐름의 속도 크기<br><strong>u, v, w</strong> — velocity components · 속도 성분 — 주흐름 u, 수직 v, 스팬 w (또는 평균 ū·변동 u′)<br><strong>u′</strong> — velocity fluctuation · 속도 변동(평균에서 벗어난 순간값) — u = ū + u′<br><strong>u_rms</strong> — root-mean-square velocity fluctuation · 속도 변동의 제곱평균제곱근 √(u′²) [m/s] — 난류의 크기<br><strong>Tu</strong> — turbulence intensity · 난류강도 = u_rms/U [%] — 평균 속도에 대한 변동의 비<br><strong>E</strong> — anemometer output voltage · 유속계 출력 전압 [V] — CTA에서는 브리지 전압<br><strong>E²</strong> — squared bridge voltage · 브리지 전압의 제곱 — 킹의 법칙에서 U^n에 비례<br><strong>A, B, n</strong> — King’s law constants · 킹의 법칙 상수 — E² = A + B·U^n, n ≈ 0.45 (공기)<br><strong>King’s law</strong> — King’s law · 킹의 법칙 — 가열 원통의 대류 열손실 ∝ √U (1914)<br><strong>Nu</strong> — Nusselt number · 누셀 수 = h·d/k_f — 무차원 열전달(대류 ÷ 전도)<br><strong>Re</strong> — Reynolds number · 레이놀즈 수 = ρUd/μ — 관성력 ÷ 점성력<br><strong>Pr</strong> — Prandtl number · 프란틀 수 = μc_p/k — 운동량 확산 ÷ 열 확산(공기 ≈ 0.71)<br><strong>Gr</strong> — Grashof number · 그라스호프 수 — 자연 대류의 세기(저속에서 강제 대류와 겨룬다)<br><strong>R_a</strong> — cold (ambient) wire resistance · 유체 온도 T_a에서의 차가운 열선 저항 [Ω]<br><strong>R_w</strong> — hot (operating) wire resistance · 가열된 열선 저항 [Ω] = R_a[1 + α(T_w − T_a)]<br><strong>R_c</strong> — bridge setting resistance · 브리지 평형(설정) 저항 [Ω] — 오버히트 비를 정한다<br><strong>R_l, R_lead</strong> — lead resistance · 리드(도선) 저항 [Ω] — CVA에서 보정이 필요<br><strong>α (alpha, TCR)</strong> — temperature coefficient of resistance · 저항온도계수 [1/K] — 텅스텐 ≈ 0.0045, 백금 ≈ 0.00385<br><strong>a (overheat ratio)</strong> — overheat ratio · 오버히트 비 a = R_w/R_a = 1 + α(T_w − T_a) — 보통 1.5~2.0<br><strong>T_w</strong> — hot-wire temperature · 가열된 열선 온도 [K] — a와 α로 정해진다<br><strong>T_a</strong> — ambient (fluid) temperature · 유체(주위) 온도 [K] — 시험 조건<br><strong>T_0 / T_t</strong> — total (stagnation) temperature · 전온도(정체 온도) T₀ = T[1 + (γ−1)/2·M²] — 압축성 유동의 기준<br><strong>T_r</strong> — recovery temperature · 회복 온도 — 단열벽이 흐름에서 회복하는 온도 T_r = T∞ + r·u²/(2c_p)<br><strong>T_f</strong> — film temperature · 막 온도 T_f = (T_w + T_a)/2 — 물성을 이 온도에서 평가<br><strong>T_cal</strong> — calibration temperature · 교정 때의 유체 온도 [K]<br><strong>τ_w (tau, wire)</strong> — wire thermal time constant · 열선 자체의 열적 시정수 [s] = m·c/(Nu·π·k_f·l)<br><strong>τ_a</strong> — anemometer loop time constant · 유속계 폐루프 시정수 [s] — 제곱파 회복 63.2 % 시간<br><strong>f_c</strong> — cutoff frequency · 차단 주파수 = 1/(2πτ) — 응답이 −3 dB로 떨어지는 주파수 [Hz]<br><strong>f_s</strong> — sampling frequency · 샘플링 주파수 [Hz] — 대역폭의 2배 이상(나이퀴스트)<br><strong>l/d</strong> — length-to-diameter ratio (aspect ratio) · 열선 길이/지름 비 — 200 이상이어야 끝단 손실이 작다<br><strong>prong</strong> — wire support / prong · 프롱(지지대) — 선을 잡고 전류를 보내며, 끝단 손실·요 감도의 원인이 된다<br><strong>hot wire</strong> — hot wire · 열선 — 흐름 속에 매단 가는 금속선(직경 2.5~5 µm)<br><strong>hot film</strong> — hot film · 열막 — 기판 위에 박막으로 만든 열선(열선보다 튼튼, 기판 열손실 주의)<br><strong>MEMS</strong> — micro-electro-mechanical systems · 미세전자기계 시스템 — 반도체 공정으로 만든 마이크로 센서<br><strong>DWCNT</strong> — double-walled carbon nanotube · 이중벽 탄소나노튜브 — 초미세 열선 재료(시험 단계)<br><strong>U_eff</strong> — effective cooling velocity · 유효 냉각속도 — 선이 실제로 느끼는 냉각 속도(각도에 따라 U보다 작다)<br><strong>k₁</strong> — yaw sensitivity coefficient · 요 계수 — U_eff² = U_n² + k₁²U_t²의 k₁ (보통 0.15~0.20)<br><strong>k₂</strong> — pitch sensitivity coefficient · 피치 계수 — 선에 수직인 면 밖 성분의 계수 (0.04~0.10)<br><strong>h (pitch factor)</strong> — pitch factor for slanted wires · 경사 프로브의 피치 보정 계수 (Bruun)<br><strong>α (yaw angle)</strong> — yaw angle · 요 각도 — 선에 수직인 면에서 유동이 벗어난 각<br><strong>β (pitch angle)</strong> — pitch angle · 피치 각도 — 선에 수직인 평면 밖으로 기울어진 각<br><strong>X-probe</strong> — crossed-wire (X) probe · X 프로브 — ±45°로 교차한 두 선으로 한 평면의 두 성분을 동시에 잰다<br><strong>3-wire / 4-wire</strong> — triple / quadruple hot-wire probe · 3중선·4선 프로브 — 세 성분(u, v, w)을 동시에 잰다(4선은 모호함 제거)<br><strong>Jørgensen’s law</strong> — Jørgensen’s directional sensitivity law · Jørgensen 요·피치 법칙 — U_eff² = U_n² + k₁²U_t² + k₂²U_b²<br><strong>E′</strong> — voltage fluctuation · 전압 변동 — E = Ē + E′<br><strong>e′_rms</strong> — rms voltage fluctuation · 전압 변동의 제곱평균제곱근 [V]<br><strong>ρu</strong> — mass flux (mass velocity) · 질량유속 ρu [kg/(m²·s)] — 압축성 유동에서 열선이 민감한 양<br><strong>(ρu)′</strong> — mass-flux fluctuation · 질량유속 변동 — 초음속 Kovasznay 분석의 변수<br><strong>S_ρu, S_T₀</strong> — sensitivities to ρu and T₀ · 질량유속·전온도 감도 — E′ = S_ρu(ρu)′ + S_T₀T₀′<br><strong>F_u, F_ρ, F_T₀</strong> — Morkovin sensitivity coefficients · Morkovin 감도 계수 — E′/E = −F_u·u′/u − F_ρ·ρ′/ρ + F_T₀·T₀′/T₀<br><strong>r</strong> — sensitivity ratio · 민감도 비 r = S_ρu/S_T₀ — 오버히트로 바꾼다<br><strong>Θ (Theta)</strong> — normalized voltage fluctuation · 정규화 전압 변동 Θ = e′_rms/(E·S_T₀) — 변동 다이어그램의 세로축<br><strong>R (correlation)</strong> — correlation coefficient · 질량유속 변동과 전온도 변동의 상관계수 (−1~+1)<br><strong>Kovasznay diagram</strong> — Kovasznay fluctuation / mode diagram · Kovasznay 변동 다이어그램 — 초음속에서 두 변동을 분리하는 쌍곡선<br><strong>Morkovin</strong> — Morkovin (1956) · Morkovin — 압축성 유동 열선 감도의 고전 정리(AGARDograph 24)<br><strong>ε (epsilon)</strong> — turbulent dissipation rate · 난류 에너지 소산율 [m²/s³] — 콜모고로프 스케일을 정한다<br><strong>η (eta)</strong> — Kolmogorov length scale · 콜모고로프 길이 η = (ν³/ε)^{1/4} — 난류의 가장 작은 소용돌이 크기<br><strong>λ (lambda)</strong> — Taylor microscale · 테일러 미소 스케일 λ = √(15νu_rms²/ε) — 중간 스케일<br><strong>L (integral scale)</strong> — integral length scale · 적분 길이 스케일 L = U∫R(τ)dτ — 난류의 큰 소용돌이 크기<br><strong>L (wire length)</strong> — wire length · 열선 길이 [m] — 공간 분해능 k₁L을 정한다<br><strong>E(f)</strong> — energy spectrum · 난류 에너지 스펙트럼 — 관성구간에서 f^{−5/3} (콜모고로프)<br><strong>ν, μ</strong> — kinematic / dynamic viscosity · 동점성 ν = μ/ρ [m²/s], 점성 μ [Pa·s] — Sutherland 식<br><strong>k_f</strong> — thermal conductivity of fluid · 유체의 열전도율 [W/(m·K)]<br><strong>c_p</strong> — specific heat at constant pressure · 정압 비열 [J/(kg·K)] — 공기 ≈ 1,005<br><strong>P (power)</strong> — heating power · 가열 전력 P = I²R_w [W] — 열손실과 같다<br><strong>ADC</strong> — analog-to-digital converter · 아날로그-디지털 변환기 — 12~16 bit가 흔하다<br><strong>DAQ</strong> — data acquisition · 데이터 취득 장치<br><strong>LPF</strong> — low-pass filter · 저역통과 필터 — 앨리어싱 방지(차단 fc)<br><strong>aliasing</strong> — aliasing · 앨리어싱 — 샘플링이 2×대역 미만일 때 높은 주파수가 낮은 주파수로 접히는 현상<br><strong>Nyquist</strong> — Nyquist frequency · 나이퀴스트 주파수 = f_s/2 — 이 이상의 주파수는 구분할 수 없다<br><strong>ISPR</strong> — intermediate single-point recalibration · 중간 단일점 재교정 — 시험 중 한 점을 다시 재어 교정 이동·드리프트를 보정(Talluru 2014)<br><strong>burn-in</strong> — burn-in (aging) · 번인 — 교정 전 20~24시간 높은 온도로 달궈 노화를 끝내는 것<br><strong>drift</strong> — drift · 드리프트 — 오염·노화·온도 변화로 교정이 서서히 옮겨가는 것<br><strong>fouling</strong> — fouling · 오염 — 먼지·기름·산화물이 선에 붙어 열전달을 바꾸는 것<br><strong>wall proximity</strong> — wall proximity effect · 벽면 근접 효과 — 벽이 열선의 열을 빼앗아 속도를 크게 읽게 하는 것<br><strong>pitot tube</strong> — Pitot-static tube · 피토 정압관 — 교정의 기준 속도를 재는 표준 기구<br><strong>LDA</strong> — laser Doppler anemometry · 레이저 도플러 유속계 — 비접촉 기준(핫와이어와 비교)<br><strong>SBLI</strong> — shock wave–boundary layer interaction · 충격파–경계층 간섭 — 초음속 핫와이어의 주 적용 무대<br><strong>GUM</strong> — Guide to the Expression of Uncertainty in Measurement · 측정불확도 표현 지침(JCGM 100:2008)<br><strong>u_c / U_exp / k</strong> — combined / expanded uncertainty / coverage factor · 합성표준불확도 / 확장불확도 / 포함인자(k = 2, 약 95 %)
+        </div>
+
+        <h2 id="sec15">15. 정리 — 핫와이어는 「가열한 선이 빼앗기는 열」을 속도와 난류로 바꾸는 일이다</h2>
+        <p>이 장을 관통하는 생각은 하나다. <strong>핫와이어는 흐름을 직접 재지 않는다 — 가열한 가는 선이 흐름에 빼앗기는 열(→ 전압 E)을 재고, 그 전압을 교정식(킹의 법칙)으로 속도 U로 되돌린다.</strong> 그 사슬의 첫째 고리는 열선 자체(직경 2.5~5 µm, l/d ≥ 200, 오버히트 1.5~1.8)이고, 둘째 고리는 휘트스톤 브리지와 서보 앰프(CTA) — 열선의 열적 관성을 피드백으로 상쇄해 수십~수백 kHz의 응답을 만드는 부분이다.</p>
+        <p>그래서 이 장의 절반은 <strong>「교정과 조건」</strong>을 다뤘다. 킹의 법칙 E² = A + B·U^n은 열손실 ∝ √Re(√U)에서 나오고(식 1), 오버히트 비 a = R_w/R_a가 열선 온도(식 2)와 신호·감도(그림 6-21)를 정하며, 유체 온도가 바뀌면 같은 속도가 다른 전압으로 읽혀 반드시 보정이 필요했다(식 5, 예제 4: 10 K에 −15 %). 응답 속도는 열선 자체(0.36 ms, 446 Hz)가 아니라 CTA 폐루프(예: 3.2 µs, 49.7 kHz)가 정했고(식 6·7), 선 길이 1 mm는 1.6 kHz부터 공간 분해능의 한계를 만든다(그림 6-29·6-47).</p>
+        <p>프로브가 둘 이상의 선을 쓰면(경사·X·3중선) 각 선의 <strong>요·피치 감도</strong>가 들어온다(식 8·9, 그림 6-32: k₁ = 0.2에서 30° 요 오차면 +15 %). 벽면 근처에서는 벽면 근접 효과를 피해 열막 센서를 쓰고(그림 6-34~6-36), 오염·노화는 번인·중간 단점 재교정(ISPR)·R₀ 재측정으로 잡는다. 초음속에서는 열선이 <strong>질량유속 ρu와 전온도 T₀</strong> 둘에 민감해져(식 10), 오버히트를 바꾼 Kovasznay 변동 다이어그램으로 두 변동을 분리한다(식 11, 그림 6-41, 예제 5: (ρu)′ = 4.0 %, T₀′ = 1.0 %, R = −0.30). 그 시계열에서 적분·테일러·콜모고로프 스케일과 −5/3 스펙트럼을 꺼낸다(식 12).</p>
+        <p>별책 2 「정밀 계측 총람」의 06으로 핫와이어를 떼어 낸 까닭도 그것이다. 01(압력)·02(PSP)·03(열전대·RTD)·04(IR 열화상)·05(열유속)가 각각 <strong>압력·압력장·온도·온도장·열의 양</strong>을 쟀다면, 06은 <strong>「흐름이 얼마나 빠르고, 얼마나 빠르게 흔들리는가」</strong> — 즉 속도장과 난류 — 를 잰다. 03·04·05에서 다룬 온도 측정(열선 온도·유체 온도 보정), 05의 반무한 열전도(열선의 열평형·시정수)가 여기서 하나의 도구로 합쳐진다. 이로써 2부(온도·열유속·난류)의 세 항목이 완결되고, 1부(압력 01·02)와 함께 정밀 계측 총람의 전반부가 갖춰진다. 이 장의 반무한·온도 보정·열전달 사고방식은 뒤의 07~14부(풍동·연소기 계측)로 그대로 이어진다.</p>
+        <div class="callout"><strong>이 장의 핵심 숫자 한 줄 정리</strong><br>
+킹의 법칙 E² = A + B·U^n (n ≈ 0.45) · Collis–Williams Nu = 0.24 + 0.56·Re^0.45 · 오버히트 a = 1.8 → T_w = T_a + 177.8 K (텅스텐 α = 0.0045 /K) · 열선 5 µm·1 mm: m = 3.79×10⁻¹⁰ kg, τ_w = 0.36 ms(446 Hz), 30 m/s에서 P = 25 mW · CTA 폐루프 τ_a = 3.2 µs → f_c = 49.7 kHz · 10 kHz에서 열선 감쇠 −27.0 dB → CCA 보상 +27.0 dB · 30 m/s 감도 18.1 mV/(m/s), 전압 1 % → 속도 5.6 % · 온도 +10 K면 −15.2 %(보정식으로 0 %) · 요 k₁ = 0.20: 30°에서 +14.7 %, 45°에서 +38.7 % · Kovasznay: r = 0.5·1·2, Θ = 2.49·4.40·8.35 % → (ρu)′ = 4.0 %, T₀′ = 1.0 %, R = −0.30 · 난류(U = 10 m/s, Tu = 5 %): ε = 1.25 m²/s³, η = 0.23 mm, λ = 6.7 mm, f_η = 7.0 kHz, k₁L = 1 ≈ 1.6 kHz · GUM u_c = 2.47 %, U(k=2) = 4.95 % · 원문 그림 45종 · 자체 계산 8종 · 개념도 2종 · 표 16종 · 수식 13 · 손계산 5문항 · 자료 30항목</div>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — 참고문헌 30항목 (원문 그림 출처 15항목 — NASA Langley 리뷰 공공 영역 1종(그림 10종) + 오픈액세스 14편(그림 35종 — CC BY 4.0 13편 · CC BY 3.0 1편) · 문헌값 4항목 · 표준·기준 3항목 · 유료 8항목)</p>
+        <ol class="sources-list">
+          <li>P. C. Stainback, K. A. Nagabushana, <b>Review of Hot-Wire Anemometry Techniques and the Range of their Applicability for Various Flows</b>, Electronic J. Fluids Engineering (ASME) (1996). <a href="https://scholar.lib.vt.edu/ejournals/JFE/data/JFE/DB96-DEC/S&amp;N/hot-wire.pdf">scholar.lib.vt.edu</a> — Fig 2(CCA 보상)·Fig 3(CCA)·Fig 4(CTA)·Fig 5(CVA)·Fig 8(열선 온도 분포)·Fig 9(스펙트럼 전달)·Fig 15(E²–√u)·Fig 16(원통 열손실)·Fig 43(변동 다이어그램)·Fig 44(모드 다이어그램) 10종 (NASA Langley · 미국 정부 저작물 · 공공 영역)</li>
+          <li>J. T. W. Kuo, L. Yu, E. Meng, <b>Micromachined Thermal Flow Sensors—A Review</b>, <i>Micromachines</i> 3(3) 550 (2012). <a href="https://doi.org/10.3390/mi3030550">doi:10.3390/mi3030550</a> — Fig 1(열선 원리)·Fig 4(미세가공 Pt 열막) 2종 (CC BY 3.0)</li>
+          <li>D. Wang, W. Xiong, Z. Zhou, R. Zhu, X. Yang, W. Li, Y. Jiang, Y. Zhang, <b>Highly Sensitive Hot-Wire Anemometry Based on Macro-Sized Double-Walled Carbon Nanotube Strands</b>, <i>Sensors</i> 17(8) 1756 (2017). <a href="https://doi.org/10.3390/s17081756">doi:10.3390/s17081756</a> — Fig 1(HWA 모식도·DWCNT SEM) 1종 (CC BY 4.0)</li>
+          <li>C. Ghouila-Houri, Q. Gallas, E. Garnier, A. Merlen, R. Viard, A. Talbi, P. Pernod, <b>Wall Shear Stress Calorimetric Micro-Sensor Designed for Flow Separation Detection and Active Flow Control</b>, <i>Proceedings</i> 1(4) 376 (2017). <a href="https://doi.org/10.3390/proceedings1040376">doi:10.3390/proceedings1040376</a> — Fig 1(3선 마이크로 센서 SEM)·Fig 4(받음각 응답) 2종 (CC BY 4.0)</li>
+          <li>J.-J. Wang, H. Hu, C.-Z. Chen, <b>The Effect of Sensor Dimensions on the Performance of Flexible Hot Film Shear Stress Sensors</b>, <i>Micromachines</i> 10(5) 305 (2019). <a href="https://doi.org/10.3390/mi10050305">doi:10.3390/mi10050305</a> — Fig 3(제곱파·풍동 시험)·Fig 6(치수–시정수)·Fig 7(감도 E²–τ_w^{1/3}) 3종 (CC BY 4.0)</li>
+          <li>Y.-C. Yan, C.-Y. Jiang, R.-B. Chen, B.-H. Ma, J.-J. Deng, S.-J. Zheng, J. Luo, <b>Highly Sensitive Flow Sensor Based on Flexible Dual-Layer Heating Structures</b>, <i>Sensors</i> 20(22) 6657 (2020). <a href="https://doi.org/10.3390/s20226657">doi:10.3390/s20226657</a> — Fig 2(이중층 열막 사진·구조) 1종 (CC BY 4.0)</li>
+          <li>H. Takahashi, M. Kurita, H. Iijima, S. Koga, <b>Simplified Calibration Method for Constant-Temperature Hot-Wire Anemometry</b>, <i>Applied Sciences</i> 10(24) 9058 (2020). <a href="https://doi.org/10.3390/app10249058">doi:10.3390/app10249058</a> — Fig 2(시험 장치)·Fig 4(온도 보정 속도 분포)·Fig 7(교정 오차 분포) 3종 (CC BY 4.0)</li>
+          <li>P. Ligęza, <b>Constant-Temperature Anemometer Bandwidth Shape Determination for Energy Spectrum Study of Turbulent Flows</b>, <i>Energies</i> 14(15) 4495 (2021). <a href="https://doi.org/10.3390/en14154495">doi:10.3390/en14154495</a> — Fig 1(유속계 블록도)·Fig 3(3 µm 주파수 응답)·Fig 4(5 µm 주파수 응답) 3종 (CC BY 4.0)</li>
+          <li>S. Ferrari, R. Rossi, A. Di Bernardino, <b>A Review of Laboratory and Numerical Techniques to Simulate Turbulent Flows</b>, <i>Energies</i> 15(20) 7580 (2022). <a href="https://doi.org/10.3390/en15207580">doi:10.3390/en15207580</a> — Fig 2(열선 유속계 모식도) 1종 (CC BY 4.0)</li>
+          <li>I. Neunaber, M. Hölling, M. Obligado, <b>Wind Tunnel Study on the Tip Speed Ratio’s Impact on a Wind Turbine Wake Development</b>, <i>Energies</i> 15(22) 8607 (2022). <a href="https://doi.org/10.3390/en15228607">doi:10.3390/en15228607</a> — Fig 1(16채널 열선 배열 풍동)·Fig 4(난류강도·Re_λ·적분 스케일) 2종 (CC BY 4.0)</li>
+          <li>K. Murakami, D. Shiraishi, S. Mizumi, Y. Oya, N. Omura, T. Shibata, Y. Ichikawa, M. Motosuke, <b>Development of a Flexible MEMS Sensor for Subsonic Flow</b>, <i>Micromachines</i> 13(8) 1299 (2022). <a href="https://doi.org/10.3390/mi13081299">doi:10.3390/mi13081299</a> — Fig 1(벽면 전단응력 센서 원리)·Fig 5(풍동 벽면 장착) 2종 (CC BY 4.0)</li>
+          <li>L. Plotnikov, <b>A Thermal Anemometry Method for Studying the Unsteady Gas Dynamics of Pipe Flows: Development, Modernisation, and Application</b>, <i>Sensors</i> 23(24) 9750 (2023). <a href="https://doi.org/10.3390/s23249750">doi:10.3390/s23249750</a> — Fig 2(CTA 회로)·Fig 5(센서 모델·사진)·Fig 6(i²–w^0.5)·Fig 7(교정 곡선)·Fig 8(시정수–속도)·Fig 9(파이프 설치)·Fig 11(엔진 흡기 속도) 7종 (CC BY 4.0)</li>
+          <li>T. Zhou, Z. Zhang, Y. Tian, Z. Xi, X. Dou, W. Liu, G. Zhang, C. Gao, <b>A Calibration Facility for Hot-Wire Anemometers in Extremely Low Speed with Air Temperature and Humidity Variable and Controllable</b>, <i>Applied Sciences</i> 14(4) 1587 (2024). <a href="https://doi.org/10.3390/app14041587">doi:10.3390/app14041587</a> — Fig 5(교정 순서도)·Fig 17(챔버 안의 프로브)·Fig 18(습도별 교정 곡선) 3종 (CC BY 4.0)</li>
+          <li>P. Fernandez, J. Delva, C. Ott, P. Maier, Q. Gallas, <b>Experimental Measurement Benchmark for Compressible Fluidic Unsteady Jet</b>, <i>Actuators</i> 7(3) 58 (2018). <a href="https://doi.org/10.3390/act7030058">doi:10.3390/act7030058</a> — Fig 1(열선·냉선·압력 장치)·Fig 8(회복 온도)·Fig 9(질량유속)·Fig 16(프로브 교란 슐리렌) 4종 (CC BY 4.0)</li>
+          <li>I. D. Kalogirou, A. Romeos, A. Giannadakis, G. Mihalakakou, T. Panidis, <b>Vortex Dynamics Effects on the Development of a Confined Turbulent Wake</b>, <i>Fluids</i> 10(11) 283 (2025). <a href="https://doi.org/10.3390/fluids10110283">doi:10.3390/fluids10110283</a> — Fig 14(파워스펙트럼 밀도) 1종 (CC BY 4.0)</li>
+          <li>M. Hultmark, A. J. Smits, <b>Temperature Corrections for Constant Temperature and Constant Current Hot-Wire Anemometers</b>, <i>Meas. Sci. Technol.</i> 21, 105404 (2010). <a href="https://doi.org/10.1088/0957-0233/21/10/105404">doi:10.1088/0957-0233/21/10/105404</a> — U = ν·f(E²/(kΔT)) 온도 보정(식 5)</li>
+          <li>K. M. Talluru, V. Kulandaivelu, N. Hutchins, I. Marusic, <b>A calibration technique to correct sensor drift issues in hot-wire anemometry</b>, <i>Meas. Sci. Technol.</i> 25, 105304 (2014). <a href="https://doi.org/10.1088/0957-0233/25/10/105304">doi:10.1088/0957-0233/25/10/105304</a> — 중간 단일점 재교정(ISPR), 18시간 시험에서 온도만 보정하는 방법은 실패</li>
+          <li>A. Hewes, J. I. Medvescek, L. Mydlarski, B. R. Baliga, <b>Drift compensation in thermal anemometry</b>, <i>Meas. Sci. Technol.</i> (2020). <a href="https://doi.org/10.1088/1361-6501/ab5acb">doi:10.1088/1361-6501/ab5acb</a> — R₀·α 노화에 따른 콜드 저항 드리프트 보정</li>
+          <li>H. Lundström, <b>Investigation of heat transfer from thin wires in air and a new method for temperature correction of hot-wire anemometers</b>, <i>Exp. Therm. Fluid Sci.</i> (2021). <a href="https://doi.org/10.1016/j.expthermflusci.2021.110403">doi:10.1016/j.expthermflusci.2021.110403</a> — 가는 선의 열전달과 온도 보정 신법</li>
+          <li><b>JCGM 100:2008 (GUM)</b> — Evaluation of measurement data — Guide to the expression of uncertainty in measurement. <a href="https://www.bipm.org/en/committees/jc/jcgm/publications">bipm.org</a> — 합성표준불확도·확장불확도(식 13)</li>
+          <li><b>ISO 3966:2020</b> — Measurement of fluid flow in closed conduits — Velocity area method using Pitot static tubes (피토 정압관 기준 속도·교정 — 표준 원문 유료, 요지 인용)</li>
+          <li><b>ISO 2533:1975</b> — Standard Atmosphere (공기 물성·Sutherland 점성 — 표준 대기)</li>
+          <li>L. B. King, <b>On the Convection of Heat from Small Cylinders in a Stream of Fluid: Determination of the Convection Constants of Small Platinum Wires, with Applications to Hot-Wire Anemometry</b>, <i>Phil. Trans. R. Soc. Lond. A</i> 214, 373–432 (1914). <a href="https://doi.org/10.1098/rsta.1914.0024">doi:10.1098/rsta.1914.0024</a> — 킹의 법칙 원논문(유료 · 요약 인용)</li>
+          <li>D. C. Collis, M. J. Williams, <b>Two-dimensional convection from heated wires at low Reynolds numbers</b>, <i>J. Fluid Mech.</i> 6, 357–384 (1959). <a href="https://doi.org/10.1017/S0022112059000696">doi:10.1017/S0022112059000696</a> — Nu = 0.24 + 0.56·Re^0.45 (유료)</li>
+          <li>L. S. G. Kovasznay, <b>The Hot-Wire Anemometer in Supersonic Flow</b>, <i>J. Aeronaut. Sci.</i> 17(9), 565–573 (1950) · <b>Turbulence in Supersonic Flow</b>, <i>J. Aeronaut. Sci.</i> 20(10), 657–674 (1953). <a href="https://doi.org/10.2514/8.1725">doi:10.2514/8.1725</a> — 초음속 열선·변동 다이어그램·모드의 원논문(유료 · 요약 인용)</li>
+          <li>M. V. Morkovin, <b>Fluctuations and Hot-Wire Anemometry in Compressible Flows</b>, AGARDograph 24 (1956) — 압축성 열선 감도 계수 F_u·F_ρ·F_T₀(식 10)</li>
+          <li>F. E. Jørgensen, <b>Directional sensitivity of wire and fiber-film probes</b>, DISA Information No. 11, 31–37 (1971) — 요·피치 계수 k₁·k₂·h (식 8)</li>
+          <li>H. H. Bruun, <b>Hot-Wire Anemometry: Principles and Signal Analysis</b>, Oxford University Press (1995) — X 프로브·3중선·요 교정 총론(Bruun &amp; Tropea 1985, <i>J. Phys. E</i> 18, 405 포함)</li>
+          <li>E. F. Spina, C. B. McGinley, <b>Constant-temperature anemometry in hypersonic flow: critical issues and sample results</b>, <i>Exp. Fluids</i> 17, 365–374 (1994). <a href="https://doi.org/10.1007/BF01877036">doi:10.1007/BF01877036</a> — 마하 11에서 ~500 kHz 응답 사례(유료 · 요약 인용)</li>
+          <li>S. B. Pope, <b>Turbulent Flows</b>, Cambridge University Press (2000) — 난류 통계·에너지 스펙트럼·콜모고로프·테일러·적분 스케일(식 12)</li>
+        </ol>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="meas-ch05-heat-flux.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 2 · 05 열유속 — 가든·슈미트-보엘터·박막·동축 게이지로 흐름의 열을 재는 법</span>
+        </a>
+        <a class="next" href="index.html#sup2m-outline">
+          <span class="k">별책 2 목차</span>
+          <span class="t">별책 2 · 정밀 계측 총람 — 4개 부 · 01~14번 (01 압력 계측 · 02 PSP · 03 열전대·RTD · 04 IR 열화상 · 05 열유속 · 06 핫와이어 · 12 TDLAS · 14 고체연료 초음파)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
