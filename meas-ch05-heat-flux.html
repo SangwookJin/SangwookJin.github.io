@@ -100,8 +100,8 @@
         <h2 id="sec1">1. 질문 — 열유속은 어떻게 재는가</h2>
         <h3 id="s1-1">1-1 이야기 전에 그림 먼저 — 열유속의 신호 사슬</h3>
         <figure class="diagram sheet">
-          <img src="assets/img/meas-ch05-c01-signal-chain.jpg" width="1900" height="844" loading="lazy" decoding="async" alt="열유속의 신호 사슬 개념도(열 환경→표면→게이지→신호→기록→환산→교정·불확도)">
-          <figcaption>그림 5-1. 열유속의 신호 사슬 — ① 열 환경(대류 h(T_r−T_w), 복사 εσ(T_w⁴−T_sur⁴), 전도·촉매 재결합) → ② 표면(흡수율 α·방사율 ε, 온도 T_w, 거칠기, 창 투과 τ) → ③ 게이지(가든·슈미트-보엘터·박막·동축·열량계·TSP·IR) → ④ 신호(µV~mV, 증폭·필터·접지) → ⑤ 기록(ADC·샘플링 fs·대역폭·트리거) → ⑥ 환산(q = V/S, 듀아멜 적분, ρcL dT/dt) → ⑦ 교정과 불확도(흑체·레이저·전도 벤치, NIST 추적성, GUM U). 아래 붉은 상자가 단계마다 실제로 열유속이 틀어지는 곳이다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>q_conv</b> = 대류 열유속 — 유동이 표면에 주는 열 [W/m²] · <b>q_rad</b> = 복사 열유속 — 표면이 주고받는 복사 [W/m²] · <b>T_r</b> = 회복 온도 — 단열벽이 흐름에서 회복하는 온도 [K] · <b>T_w</b> = 벽면(표면) 온도 [K] · <b>T_sur</b> = 주변(반사·배경) 온도 [K] · <b>τ</b> = 창·대기 투과율(0~1) · <b>ε</b> = 방사율(0~1) · <b>α</b> = 흡수율 — 열평형에서 방사율과 같다 · <b>S</b> = 감도(sensitivity) — 열유속 1 W/m²당 전압 [V/(W/m²)] · <b>ADC</b> = 아날로그-디지털 변환기 · <b>fs</b> = 샘플링 주파수 [Hz] · <b>NIST</b> = 미국 국립표준기술연구소 — 열유속 교정의 국가 기준 · <b>GUM</b> = 측정불확도 표현 지침(Guide to the Expression of Uncertainty in Measurement)</span></figcaption>
+          <img src="assets/img/meas-ch05-c01-signal-chain.jpg" width="1900" height="1178" loading="lazy" decoding="async" alt="열유속의 신호 사슬 개념도(열 환경→표면→게이지→신호→기록→환산→교정·불확도)">
+          <figcaption>그림 5-1. 열유속의 신호 사슬 — ① 열 환경(대류 h(T_r−T_w), 복사 εσ(T_w⁴−T_sur⁴), 전도·촉매 재결합) → ② 표면(흡수율 α·방사율 ε, 온도 T_w, 거칠기, 창 투과 τ) → ③ 게이지(가든·슈미트-보엘터·박막·동축·열량계·TSP·IR) → ④ 신호(µV~mV, 증폭·필터·접지) → ⑤ 기록(ADC·샘플링 fs·대역폭·트리거) → ⑥ 환산(q = V/S, 듀아멜 적분, ρcL dT/dt) → ⑦ 교정과 불확도(흑체·레이저·전도 벤치, NIST 추적성, GUM U). 위 줄은 ①→④, 아래 줄은 ⑤→⑦ 순서로 읽고, 각 상자 아래 붉은 글(⚠)이 단계마다 실제로 열유속이 틀어지는 곳이다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>q_conv</b> = 대류 열유속 — 유동이 표면에 주는 열 [W/m²] · <b>q_rad</b> = 복사 열유속 — 표면이 주고받는 복사 [W/m²] · <b>T_r</b> = 회복 온도 — 단열벽이 흐름에서 회복하는 온도 [K] · <b>T_w</b> = 벽면(표면) 온도 [K] · <b>T_sur</b> = 주변(반사·배경) 온도 [K] · <b>τ</b> = 창·대기 투과율(0~1) · <b>ε</b> = 방사율(0~1) · <b>α</b> = 흡수율 — 열평형에서 방사율과 같다 · <b>S</b> = 감도(sensitivity) — 열유속 1 W/m²당 전압 [V/(W/m²)] · <b>ADC</b> = 아날로그-디지털 변환기 · <b>fs</b> = 샘플링 주파수 [Hz] · <b>NIST</b> = 미국 국립표준기술연구소 — 열유속 교정의 국가 기준 · <b>GUM</b> = 측정불확도 표현 지침(Guide to the Expression of Uncertainty in Measurement)</span></figcaption>
         </figure>
         <p>열유속 게이지는 <strong>흐름·복사가 표면에 나르는 열을 전압(V)이나 온도 이력(T(t))으로 바꾸는 변환기</strong>다. 가든과 슈미트-보엘터는 열이 게이지 안에서 만든 <strong>온도차</strong>를 열전대로 읽어 mV로 내고, 박막·동축 열전대는 <strong>표면 온도가 오르는 이력</strong>을 남기며, 우리는 그 이력에 반무한 열전도 해(듀아멜 적분)를 씌워 열유속으로 되돌린다. 슬러그 열량계는 <strong>온도 상승률 dT/dt</strong>를 곧바로 q″ = ρcL·dT/dt로 바꾼다. 어느 쪽이든 <strong>「게이지가 낸 신호 × 교정 감도」</strong>가 열유속이고, 그 감도가 흑체·레이저·전도 기준에 얼마나 단단히 묶여 있느냐가 불확도를 정한다.</p>
         <h3 id="s1-2">1-2 그림 먼저 — 아폴로의 열 계측기 네 가지 (1960년대 NASA 도면)</h3>
@@ -176,7 +176,7 @@
           처음에 T₀로 균일하던 <strong>반무한 고체</strong>(두께가 침투 깊이보다 훨씬 큰 고체) 표면에 t = 0부터 <strong>일정한 열유속 q″</strong>가 들어올 때, 표면 온도 상승 ΔT<sub>s</sub>(t) [K]은 시간의 제곱근 √t에 비례해 오른다. 깊이에 따라 온도가 퍼지는 단면이 √(αt)로 넓어지므로 같은 열을 받아도 표면은 √t처럼 천천히 오르는 것이다. 마지막 식은 이 관계를 뒤집어 <strong>한 순간의 ΔT와 t에서 q″를 되돌리는 식</strong>이다 — 박막·동축 열전대 게이지가 「ΔT(t) → q″」로 가는 가장 단순한 길이다. 이 식은 ΔT가 √t 모양일 때(즉 q″가 일정할 때) 정확하고, q″가 변하면 다음의 듀아멜 적분(식 3)을 써야 한다.
         </div>
         <figure class="diagram sheet">
-          <img src="assets/img/meas-ch05-own1-semi-infinite-step.jpg" width="1900" height="950" loading="lazy" decoding="async" alt="재료 5종의 반무한 고체 계단 열유속 표면 온도 상승 곡선(로그-로그)">
+          <img src="assets/img/meas-ch05-own1-semi-infinite-step.jpg" width="1900" height="943" loading="lazy" decoding="async" alt="재료 5종의 반무한 고체 계단 열유속 표면 온도 상승 곡선(로그-로그)">
           <figcaption>그림 5-4. 반무한 고체의 계단 열유속 응답(자체 계산, 식 2) — 열유속 q″ = 1 MW/m²가 갑자기 들어올 때 표면 온도 상승 ΔT(t) [K], 시간 0.1~100 ms(로그 눈금). 1 ms에서 석영(β 1,499) 23.8 K, 폴리이미드(β 431) 82.8 K, 스테인리스(β 7,999) 4.46 K, 알루미늄(20,100) 1.77 K, 구리(37,053) 0.96 K이다. 같은 열을 받아도 β가 2배면 온도 상승은 절반, 10 ms면 1 ms의 √10 = 3.16배다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>β</b> = 열활동도 √(ρck) — 클수록 천천히 뜨거워진다 · <b>ΔT</b> = 표면 온도 상승 [K]</span></figcaption>
         </figure>
         <h3 id="s2-2">2-2 반무한 가정은 언제까지 맞나 — 푸리에 수(Fo)</h3>
@@ -219,7 +219,7 @@
           두께 L [m]인 판(또는 블록)이 열유속 q″ [W/m²]를 받아 온도가 dT/dt [K/s]로 오를 때, 단위 면적당 열용량 ρcL [J/(m²·K)]에 쌓이는 열이 곧 들어온 열이다. <strong>슬러그 열량계</strong>는 두꺼운 금속 블록이 전체가 균일하게 오르는 구간(Fo = αt/L² ≳ 1)을 쓰고, <strong>박막 스킨</strong>은 두께 L이 0.1~0.5 mm로 얇아 처음부터 두께 방향 온도가 균일(Bi = hL/k ≪ 0.1)한 판을 쓴다. 슬러그는 측정 후 열이 식기를 기다려야 하고(그림 5-7의 6 s 이후), 박막 스킨은 dT/dt가 작아 잡음에 약하다. 둘 다 <strong>뒤·옆면 열손실</strong>을 보정해야 한다(그림 5-8).
         </div>
         <figure class="diagram sheet">
-          <img src="assets/img/meas-ch05-own4-slug-loss.jpg" width="1900" height="950" loading="lazy" decoding="async" alt="슬러그 열량계의 열손실에 따른 겉보기 열유속 감소 곡선">
+          <img src="assets/img/meas-ch05-own4-slug-loss.jpg" width="1900" height="942" loading="lazy" decoding="async" alt="슬러그 열량계의 열손실에 따른 겉보기 열유속 감소 곡선">
           <figcaption>그림 5-8. 슬러그 열량계의 열손실 오차(자체 계산) — 구리 슬러그(두께 L = 10 mm, ρcL = 3.45×10⁶ J/(m²·K))에 참 열유속 100 kW/m²가 들어오고, 뒤·옆면 열손실 계수 h_L = 0·50·150·300 W/(m²·K)일 때 dT/dt로 환산한 「보이는」 열유속. 열손실이 있으면 q_app = q(1 − e^{−t/τ})의 기울기처럼 τ = ρcL/h_L로 줄어든다 — 60 s에서 h_L = 150이면 77 kW/m²(−23 %), 300이면 59 kW/m²(−41 %)다. 그래서 슬러그는 <strong>가열 초기 기울기</strong>로 외삽하거나 열손실 보정을 따로 한다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>h_L</b> = 열손실 계수 — 슬러그에서 빠져나가는 열 [W/(m²·K)] · <b>τ = ρcL/h_L</b> = 열손실 시정수 [s]</span></figcaption>
         </figure>
         <h3 id="s3-2">3-2 듀아멜 적분과 Cook–Felderman 이산식 — 온도 이력에서 열유속으로</h3>
@@ -235,7 +235,7 @@
           듀아멜 적분을 <strong>표본 사이를 직선으로 이은 온도 T(t)</strong>로 해석 적분한 것이 Cook–Felderman 식이다(1962년). n번째 표본의 열유속 q″<sub>n</sub>은 지금까지의 모든 온도 차 (T<sub>i</sub>−T<sub>i−1</sub>)를 √(t<sub>n</sub>−t<sub>i−1</sub>) + √(t<sub>n</sub>−t<sub>i</sub>)로 나눈 합에 2β/√π를 곱한 값이다. 시간 간격 t<sub>i</sub>−t<sub>i−1</sub>이 일정하지 않아도(비균일 샘플링) 그대로 쓸 수 있고, Δt가 일정하면 분모는 Δt에 비례한다. <strong>한 표본의 잡음은 뒤의 모든 q″<sub>n</sub>에 누적</strong>되므로, 샘플링 주파수·해상도·평활 창을 함께 정해야 한다.
         </div>
         <figure class="diagram sheet">
-          <img src="assets/img/meas-ch05-own2-duhamel-inversion.jpg" width="1900" height="950" loading="lazy" decoding="async" alt="듀아멜 적분으로 온도 이력에서 열유속을 역산한 그래프(원시·평활 비교)">
+          <img src="assets/img/meas-ch05-own2-duhamel-inversion.jpg" width="1900" height="942" loading="lazy" decoding="async" alt="듀아멜 적분으로 온도 이력에서 열유속을 역산한 그래프(원시·평활 비교)">
           <figcaption>그림 5-9. Cook–Felderman 역산과 잡음(자체 계산, 식 5) — 스테인리스 304(β 7,999) 표면에 1 ms부터 2 ms 걸쳐 500 kW/m²로 오르고 6 ms까지 유지된 뒤 τ = 2 ms로 식는 열유속을 가정하고, 반무한 해로 합성한 표면 온도(20 kHz 표본)에 가우스 잡음 0.05 K를 더했다. 원시 역산(빨강)은 ±79 kW/m²의 잡음을 보이지만, 5점 이동평균(파랑)을 거치면 ±18 kW/m²로 줄어 참 열유속(검정)을 따라간다 — 대신 상승·하강 모서리가 약 0.5 ms 늦어진다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>q″</b> = 열유속 [kW/m²] · <b>Cook–Felderman</b> = 이산 역산식 (식 5) · <b>Tᵢ</b> = i번째 표본 표면 온도</span></figcaption>
         </figure>
         <figure class="table-figure">
@@ -266,7 +266,7 @@
           첫째 식이 <strong>중심 온도 상승</strong> ΔT<sub>c</sub> [K] — 호일 반지름 R [m]의 제곱에 비례하고 두께 t [m]·열전도율 k [W/(m·K)]에 반비례한다(가장자리 온도는 열싱크 온도). 둘째 식이 출력 전압 V [V] = 제벡계수 S [V/K] × ΔT<sub>c</sub> — 구리–콘스탄탄의 S는 상온에서 약 41 µV/K다. 셋째 식이 <strong>시정수</strong> τ [s] = R²/(α<sub>plane</sub> j₀₁²) — 원판 가장자리 온도를 고정한 원의 첫 번째 방사 고유값 j₀₁ = 2.4048이므로 계수는 1/j₀₁² = 0.1729다. <strong>τ는 R²과 ρc/k(호일 재료의 α 역수)만의 함수이고 두께 t에는 무관</strong>하다 — 두께를 키우면 감도는 떨어지지만 응답은 그대로다.
         </div>
         <figure class="diagram sheet">
-          <img src="assets/img/meas-ch05-own3-gardon-tradeoff.jpg" width="1900" height="857" loading="lazy" decoding="async" alt="가든 게이지의 시정수·중심 온도 상승 대 챔버 지름 그래프(두 패널)">
+          <img src="assets/img/meas-ch05-own3-gardon-tradeoff.jpg" width="1900" height="866" loading="lazy" decoding="async" alt="가든 게이지의 시정수·중심 온도 상승 대 챔버 지름 그래프(두 패널)">
           <figcaption>그림 5-11. 가든 게이지의 설계 상충(자체 계산, 식 6) — 콘스탄탄 호일(ρc/k = 1.66×10⁵ s/m²). (a) 시정수 τ는 챔버 지름 2R의 제곱에 비례한다 — 2R = 2 mm에서 29 ms, 5 mm에서 179 ms(호일 두께 10·25·50 µm 모두 같은 곡선). 그림 5-13의 실측 가든 게이지 상승 시간 154 ms는 2R ≈ 4.6 mm에 해당한다. (b) 중심 온도 상승 ΔT_c는 1 MW/m²에서 R²/t에 비례한다 — 2R = 2 mm·25 µm면 472 K로 호일·코팅 한계(약 400 K)를 넘지만, 같은 지름에서 두께 50 µm면 236 K로 내려간다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>2R</b> = 챔버 지름 — 호일이 자유로이 걸린 지름 [mm] · <b>t</b> = 호일 두께 [µm] · <b>ΔT_c</b> = 중심 온도 상승 [K] · <b>τ</b> = 시정수 [ms]</span></figcaption>
         </figure>
         <p>이 상충이 가든 게이지 설계의 전부다. <strong>감도를 올리려면 R을 키우거나 t를 줄이면 되지만, R을 키우면 시정수가 R²로 길어지고 t를 줄이면 같은 열유속에서 호일이 더 뜨거워진다.</strong> 호일 중심은 코팅이 타 버리는 400 °C(약 673 K)를 넘길 수 없다 — SolarPACES 2024 논문은 이 한계 때문에 250 W/cm²(2.5 MW/m²)용 프로토타입의 챔버 지름을 줄이고 호일을 두껍게 만들어 <strong>호일 온도를 낮추는 설계</strong>를 썼다. 표 5-5는 식 (6)으로 계산한 설계표다.</p>
@@ -468,7 +468,7 @@
           표면에 사인 모양 열유속 q(t) = q<sub>amp</sub> sin(ωt)가 들어올 때 반무한 고체 표면 온도는 같은 주파수의 사인파로 진폭 <strong>ΔT<sub>amp</sub> = q<sub>amp</sub>/(β√(2πf))</strong>이고 위상은 <strong>45° 늦다</strong>(φ = −45°). 진폭이 √f에 반비례하므로 <strong>주파수가 100배 오르면 온도 진폭은 10배 작아진다</strong>. 그림 5-32처럼 100 kHz면 100 kW/m²의 변동도 스테인리스에서 15.8 mK — 어떤 온도계로도 읽기 어렵다. 그래서 고주파 열유속 변동은 「온도를 재서 역산」하는 대신 <strong>열유속 게이지(ALTP·TFT·동축)로 직접</strong> 읽는다.
         </div>
         <figure class="diagram sheet">
-          <img src="assets/img/meas-ch05-own5-harmonic-attenuation.jpg" width="1900" height="950" loading="lazy" decoding="async" alt="주파수에 따른 표면 온도 진폭 곡선(재료 3종, 1/√f 감쇠)">
+          <img src="assets/img/meas-ch05-own5-harmonic-attenuation.jpg" width="1900" height="942" loading="lazy" decoding="async" alt="주파수에 따른 표면 온도 진폭 곡선(재료 3종, 1/√f 감쇠)">
           <figcaption>그림 5-32. 주기 열유속의 표면 온도 진폭(자체 계산, 식 9) — 사인 진폭 q_amp = 100 kW/m², 주파수 1 Hz~1 MHz. 1 kHz에서 스테인리스(β 7,999) 0.16 K, 석영(1,499) 0.84 K, 폴리이미드(431) 2.93 K이고, 100 kHz면 각각 15.8 mK·84 mK·293 mK다. 세로 점선은 박막 열전퇴의 −3 dB 대역폭(약 3 kHz, 그림 5-19)과 ALTP의 10 µs(100 kHz) 응답이다. TSP·IR로 열유속을 역산할 때 어느 주파수까지 믿을지는 <strong>도료·기판의 β와 카메라 잡음</strong>이 정한다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>q_amp</b> = 열유속 사인 진폭 [W/m²] · <b>f</b> = 열유속 변동 주파수 [Hz] · <b>β</b> = 기판·표면의 열활동도</span></figcaption>
         </figure>
         <div class="callout">
@@ -503,7 +503,7 @@
           실제 표면이 유동과 주고받는 총 열유속 [W/m²]이다(벽이 주변보다 뜨거우면 복사 항은 음수가 되어 냉각이 된다). <strong>복사계</strong>로 잴 때는 석영·사파이어 창을 지나오므로 <strong>창 투과율 τ<sub>win</sub>을 복사 몫에만</strong> 곱한다 — 대류는 창을 지나지 못한다(창이 차단). 이 구분이 중요하다: <strong>같은 게이지라도 복사 교정(흑체)과 대류 환경(풍동)에서 감도가 다를 수 있다</strong> — Sandia 보고서와 Huber(2022) 모두 슈미트-보엘터·가든의 대류 감도가 복사 감도와 다르다(약 12 % 낮음)고 보고했다. 총열유속 게이지를 쓸 때는 <strong>복사와 대류의 비</strong>를 함께 적어야 한다.
         </div>
         <figure class="diagram sheet">
-          <img src="assets/img/meas-ch05-own6-rad-conv-split.jpg" width="1900" height="950" loading="lazy" decoding="async" alt="벽면 온도에 따른 대류·복사 열유속 곡선과 합계(ε 0.85·0.20)">
+          <img src="assets/img/meas-ch05-own6-rad-conv-split.jpg" width="1900" height="942" loading="lazy" decoding="async" alt="벽면 온도에 따른 대류·복사 열유속 곡선과 합계(ε 0.85·0.20)">
           <figcaption>그림 5-34. 방사와 대류 몫의 분리(자체 계산, 식 11) — 유동 회복 온도 T_r = 1200 K, 대류 계수 h = 200 W/(m²·K), 주변 T_sur = 300 K일 때 벽면 온도 T_w를 300~1200 K로 바꿔 가며 그린 대류 q_conv, 복사 q_rad(ε 0.85·0.20), 그리고 합계(ε 0.85). T_w가 낮을수록 대류가(300 K에서 180 kW/m²), 높을수록 복사가(1200 K에서 100 kW/m²) 지배하며, ε 0.85에서는 <strong>T_w ≈ 980 K</strong>에서 두 몫이 같아진다. 닦은 금속(ε 0.20)은 복사가 4분의 1로 줄어 합계가 거의 대류만 된다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>T_w</b> = 벽면 온도 [K] · <b>T_r</b> = 유동 회복 온도 [K] · <b>T_sur</b> = 주변·배경 온도 [K] · <b>ε</b> = 표면 방사율</span></figcaption>
         </figure>
         <h3 id="s9-2">9-2 무엇을 재는 게이지인가 — 총열유속 · 복사 · 대류 · 순열유속</h3>
@@ -523,7 +523,7 @@
         </figure>
         <h3 id="s9-3">9-3 그림 먼저 — 플러시 실장이 틀어지는 네 가지</h3>
         <figure class="diagram sheet">
-          <img src="assets/img/meas-ch05-c02-flush-mounting.jpg" width="1900" height="1031" loading="lazy" decoding="async" alt="플러시 실장과 리세스·돌출·틈·열섬 오차 개념도(네 패널)">
+          <img src="assets/img/meas-ch05-c02-flush-mounting.jpg" width="1900" height="1130" loading="lazy" decoding="async" alt="플러시 실장과 리세스·돌출·틈·열섬 오차 개념도(네 패널)">
           <figcaption>그림 5-35. 플러시(flush) 실장과 오차의 네 가지 — (a) <strong>정상</strong>: 게이지 윗면이 주변 벽면과 같은 평면이면 열 경계층이 그대로 지나간다(오차 0의 기준). (b) <strong>리세스(recess)</strong>: 게이지가 벽면보다 h만큼 들어가면 단차 뒤에 캐비티 와동이 생겨 국소 열전달이 줄고 q를 10~40 % 낮게 읽는다(단차 h/δ* < 0.1, 되도록 0). (c) <strong>돌출(protrusion)</strong>: 게이지가 솟으면 앞에 박리 거품·충격이 생겨 열유속을 수십 % 키우고 천이를 앞당긴다(k/δ* < 0.1~0.2). (d) <strong>틈·열섬</strong>: 게이지 옆 0.05~0.1 mm 틈으로 가스가 들어가 측면을 가열하고, 게이지와 주변의 열물성 차이는 표면 온도 분포를 왜곡한다(열섬 hot spot·열우물 cold spot → 측면 전도). <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>flush</b> = 게이지 윗면 = 주변 벽면(플러시) · <b>recess</b> = 리세스 — 게이지가 벽면보다 들어감 · <b>protrusion</b> = 돌출 — 게이지가 벽면보다 솟음 · <b>δ*</b> = 경계층 변위 두께 — 단차를 재는 잣대 · <b>hot spot</b> = 열섬 — 게이지가 주변보다 뜨거운 곳 · <b>lateral conduction</b> = 측면 전도 — 게이지 옆으로 새는 열</span></figcaption>
         </figure>
         <p>실장 오차는 게이지 자체의 정확도(±2~6 %)보다 큰 경우가 많다. <strong>리세스 깊이 h</strong>는 경계층 변위 두께 δ*에 견주어 h/δ* < 0.1로 두라고 권한다 — δ*가 1 mm면 단차는 0.1 mm 이하다. <strong>돌출 높이 k</strong>도 k/δ* < 0.1~0.2가 안전하다. <strong>틈</strong>은 0.05 mm만 벌어져도 고온 가스가 들어가 게이지 옆면을 가열하고, 열전대 리드선이 틈을 지나면 열이 새 나간다. 가장 좋은 처방은 <strong>게이지를 모형과 같은 재료·같은 두께의 플러그에 심어 표면과 함께 연마</strong>하는 것이다(그림 5-24의 동축 열전대가 그렇게 쓰인다).</p>
@@ -603,7 +603,7 @@
           흑체 캐비티(온도 T<sub>bb</sub> [K])가 시편(온도 T₀)에 주는 복사 열유속 [W/m²]이다. <strong>형상계수 F</strong>(0~1)가 개구·거리·각도를 모두 담는다 — 개구의 반지름 b와 거리 h, 센서 지름 d가 F를 정한다(F는 h가 작아질수록 커진다). ε<sub>bb</sub>는 흑체 캐비티의 방사율(0.99 안팎)이다. 감도 S [V/(W/m²)]는 열유속을 바꾸며 잰 점 (q″<sub>cal</sub>, V)의 직선 기울기이고, V₀는 영점(셔터를 닫은 어두운 신호)이다. <strong>「흑체 온도를 안다」보다 「ESR 기준으로 그 위치의 열유속을 안다」</strong>가 NIST 전달 교정의 핵심이다.
         </div>
         <figure class="diagram sheet">
-          <img src="assets/img/meas-ch05-own8-blackbody-calibration.jpg" width="1900" height="950" loading="lazy" decoding="async" alt="흑체 온도에 따른 교정 열유속 곡선(형상계수 3종)">
+          <img src="assets/img/meas-ch05-own8-blackbody-calibration.jpg" width="1900" height="943" loading="lazy" decoding="async" alt="흑체 온도에 따른 교정 열유속 곡선(형상계수 3종)">
           <figcaption>그림 5-43. 흑체 캐비티 교정 열유속(자체 계산, 식 12) — 흑체 온도 400~3200 K에서 형상계수 F = 1(밀착)·0.05(개구에서 수 cm)·0.011(NIST VTBB 1.25 cm 위치)의 복사 열유속 [kW/m²](로그). NIST VTBB는 2973 K·F 0.011에서 약 50 kW/m²이고, F = 1로 꽉 막으면 1500 K만으로도 280 kW/m²가 나온다. 가든 게이지의 250 W/cm²(2,500 kW/m²)는 밀착 흑체로도 2500 K 부근이 필요해, 태양로·레이저 같은 집광원이 쓰이는 이유가 여기 있다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>T_bb</b> = 흑체 캐비티 온도 [K] · <b>F</b> = 형상계수 — 개구·거리·각도의 몫 · <b>ε_bb</b> = 흑체 방사율 0.99</span></figcaption>
         </figure>
         <h3 id="s10-2">10-2 GUM 불확도 예산 — NIST 2.1 %, 상용 가든 6.4 %</h3>
@@ -613,7 +613,7 @@
           측정 방정식 q″ = f(x₁, x₂, …)에서 입력 x<sub>i</sub>의 표준불확도 u<sub>i</sub>가 결과 q″에 미치는 몫을 <strong>민감계수</strong> c<sub>i</sub> = ∂q″/∂x<sub>i</sub>로 곱해 제곱합한 것이 합성표준불확도 u<sub>c</sub>다. 확장불확도 U = k·u<sub>c</sub>는 보통 k = 2(약 95 %)로 적는다. 열유속 측정에서는 보통 <strong>상대 불확도[%]</strong>로 쓴다 — 감도 S·교정·선형성·정렬·방사율·반복성·취득 장비. 이 장의 예제 5(그림 5-44)는 가든 게이지 교정의 여섯 성분을 제곱합해 u<sub>c</sub> = 3.22 %, U = 6.43 %를 얻는다.
         </div>
         <figure class="diagram sheet">
-          <img src="assets/img/meas-ch05-own7-gum-budget.jpg" width="1900" height="930" loading="lazy" decoding="async" alt="가든 게이지 교정의 GUM 불확도 예산 막대그래프(6개 성분과 u_c·U)">
+          <img src="assets/img/meas-ch05-own7-gum-budget.jpg" width="1900" height="901" loading="lazy" decoding="async" alt="가든 게이지 교정의 GUM 불확도 예산 막대그래프(6개 성분과 u_c·U)">
           <figcaption>그림 5-44. 가든 게이지 복사 교정의 GUM 불확도 예산(자체 계산 · Li 2023 Electronics Table 1) — 상대 표준불확도[%]: 흑체 도료(방사율) 2.105(B형), 선형 맞춤 편차 1.853(A형), 가든 게이지 교정(제조사 감도) 1.5(A형), 위치 정렬 0.4(B형), 복사원 불균일·시간 안정도 0.25(B형), 취득 장비 0.001(A형). 제곱합하면 <strong>u_c = 3.22 %, 확장불확도 U = k·u_c = 6.43 %(k = 2)</strong>다. 참고로 NIST VTBB 전달 교정의 U는 약 2.1 %(k = 2, 그림 5-38 계열의 표 5)다 — 기준기와 상용 교정의 차이는 3배다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>u_i</b> = 성분별 상대 표준불확도 [%] · <b>A형</b> = 통계적으로 평가(반복 측정) · <b>B형</b> = 다른 정보로 평가(교정서·문헌) · <b>u_c / U</b> = 합성표준불확도 / 확장불확도</span></figcaption>
         </figure>
         <figure class="table-figure">
