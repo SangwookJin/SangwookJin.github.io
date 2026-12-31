@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 2 · 03 열전대 · RTD — 열전대와 RTD로 온도를 읽는 법 — 바람과 불의 공학</title>
+<meta name="description" content="별책 2 「정밀 계측 총람」 03 열전대·RTD 단독 장 — 제벡 효과와 열전대 8종(K·J·T·E·N·S·R·B) · 냉접점 보상(CJC)·보상도선·접지/잡음 · RTD(Pt100/Pt1000)·캘렌다–반 뒤센·2/3/4선·자기발열 · 시정수·복사·전도·회복계수·동축/박막 열전대 · 고온·극초음속 장착 · ITS-90 교정·GUM 불확도 예산 · 원문 그림 27종(CC BY 4.0·3.0) + 자체 계산 8종 + 개념도 2종 + 표 19종 + 수식 카드 13 + 손계산 5문항 + 스크립트·CSV 3종 + A4 PDF(57쪽).">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/meas-ch03-thermocouple-rtd.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 2 · 03 열전대 · RTD — 열전대와 RTD로 온도를 읽는 법">
+<meta property="og:description" content="열전대·RTD 한 분야를 제벡 효과에서 GUM 불확도까지 — 원문 그림 27종 · 수식 카드 13 · 손계산 5문항 · 스크립트·CSV 3종 · A4 PDF(57쪽).">
+<meta property="og:url" content="https://sangwookjin.github.io/meas-ch03-thermocouple-rtd.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/meas-ch03-f01-seebeck-schematic.png">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:section" content="별책 2 · 정밀 계측 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<style>
+  .fig-src-line { color: var(--ink-muted); }
+  .fig-label-line { color: var(--ink-soft); }
+  .prose code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 2 · 03 열전대 · RTD — 열전대와 RTD로 온도를 읽는 법",
+  "description": "열전대·RTD 한 분야를 제벡 효과에서 GUM 불확도까지 — 원문 그림 27종 · 수식 카드 13 · 손계산 5문항 · 스크립트·CSV 3종 · A4 PDF(57쪽).",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "url": "https://sangwookjin.github.io/meas-ch03-thermocouple-rtd.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/meas-ch03-thermocouple-rtd.html",
+  "image": "https://sangwookjin.github.io/assets/img/meas-ch03-f01-seebeck-schematic.png",
+  "articleSection": "별책 2 · 정밀 계측 총람",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "바람과 불의 공학", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2m-outline">별책 2 목차</a>
+      <a href="downloads.html">📥 PDF 내려받기</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <article class="vol1">
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-sup">별책 · 현장 매뉴얼과 수식 사전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#sup2m-outline">별책 2 · 정밀 계측 총람</a>
+        </nav>
+        <p class="eyebrow">별책 2 · 정밀 계측 총람 · 03 (확장편 · 2026-12-31)</p>
+        <span class="chip">별책 2 · 03</span>
+        <h1>열전대 · RTD — 열전대와 RTD로 <span style="white-space:nowrap">온도를 읽는 법</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 31. 발행</span>
+          <span>약 45분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">온도를 재는 자는 없다. 우리가 읽는 것은 열이 남긴 다른 흔적이다 — 두 금속의 이음새에 생기는 <strong>기전력(열전대)</strong>이거나, 백금 저항이 데워지며 커지는 <strong>저항(RTD)</strong>이다. 별책 2 「정밀 계측 총람」의 03으로, 열전대와 RTD를 <strong>하나의 측정법</strong>으로 떼어 내어 제벡 효과에서 GUM 불확도까지 여덟 단계를 원문 그림 27종(CC BY 4.0·3.0)과 자체 계산 8종, 개념도 2종, 수식 카드 13장, 손계산 예제 5문항, 파이썬 스크립트·CSV, A4 PDF(57쪽)로 정리했다. 압력 쪽은 <a href="meas-ch01-pressure.html">01 압력 계측</a>·<a href="meas-ch02-psp.html">02 PSP</a>에서 이어진다.</p>
+      </header>
+
+      <div class="callout">
+        <strong>📄 A4 판 PDF(57쪽 · 10.0 MB) 내려받기 — 원문 그림 27종과 수식 카드·손계산 예제로 확장</strong>
+        이 장의 A4 특집 챕터 <a href="downloads/meas-ch03-thermocouple-rtd-a4.pdf" download>meas-ch03-thermocouple-rtd-a4.pdf (57쪽 · 10.0 MB)</a>를 함께 올렸다. PDF에는 이 글과 같은 원문 그림 27종(CC BY 4.0·3.0) · 자체 계산 8종 · 개념도 2종 · <strong>수식 카드 13장 + 기호·단위 표</strong> · <strong>손계산 예제 5문항</strong> · <strong>현장 설치 체크리스트·증상표</strong> · <strong>참고문헌 30항목</strong>이 모두 들어 있다. 다른 배포 PDF는 <a href="downloads.html">📥 PDF 내려받기</a> 페이지에 모아 두었다.
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-31</strong> — 별책 2 「정밀 계측 총람」에 <strong>03 열전대 · RTD 단독 장</strong>을 새로 올렸다(총 편수 254 → 255편). 2부(온도·열유속·난류)의 첫 항목으로, 별책 1 3장(<code>sup1-ch03.html</code>)에 압축돼 있던 열전대 K/S/B형·CJC·RTD 2·3·4선·동축 열전대·가드론 열유속 개념을 <strong>모두 계승</strong>하고, 제벡 효과와 8종 기준 함수(NIST ITS-90) · CJC·보상도선·접지/잡음 · Pt100/Pt1000 캘렌다–반 뒤센 · 2/3/4선·자기발열 · 시정수·복사·전도·회복계수 · 동축·박막 열전대 · 고온·극초음속 장착 · ITS-90 교정·GUM 불확도 예산까지 깊게 확장했다. 기존 별책 1 3장과 01·02는 본문을 그대로 둔다.</p>
+
+      <div class="prose">
+
+        <h2 id="sec1">1. 질문 — 온도는 어떻게 전기 신호가 되는가</h2>
+        <h3 id="s1-1">1-1 이야기 전에 그림 먼저 — 열전대·RTD 신호 사슬</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-c01-signal-chain.png" width="2400" height="1086" loading="lazy" decoding="async" alt="열전대·RTD 측정 신호 사슬 개념도">
+          <figcaption>그림 3-1. 열전대·RTD 측정 신호 사슬 — ① 열장(유동·벽·화염) → ② 접합부(열평형) → ③ 센서(제벡 기전력 또는 저항) → ④ 도선(보상도선·3/4선) → ⑤ 냉접점(CJC) → ⑥ 전치단(증폭·ADC) → ⑦ 역함수(ITS-90 다항식·CVD) → ⑧ 온도(불확도 포함). 아래 붉은 상자는 각 단계에서 실제로 틀어지는 곳이다. <span class="fig-src-line">자체 계산 · thermocouple_rtd_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>열평형</b> = 접합부가 주위 기체·벽과 열적으로 평형을 이루는 상태(heat balance) · <b>시정수 τ</b> = 계단 온도 변화에 63.2 %까지 따라가는 시간(time constant) · <b>제벡 EMF</b> = 두 금속의 온도차가 만드는 기전력(electromotive force) [mV] · <b>보상도선</b> = 열전대와 같은 열전 특성을 가진 연장용 도선(compensating/extension wire) · <b>CJC</b> = 냉접점 보상(cold junction compensation) — 기준 접합 온도를 재서 더하는 일 · <b>Σ-Δ ADC</b> = 시그마-델타 아날로그-디지털 변환기(적분형 고해상도 ADC) · <b>CVD</b> = 캘렌다–반 뒤센 식(Callendar–Van Dusen) — Pt 저항의 온도 관계식 · <b>GUM</b> = 측정불확도 표현 지침(Guide to the Expression of Uncertainty in Measurement)</span></figcaption>
+        </figure>
+        <p>시험부의 온도를 얻는 방법은 크게 둘이다. 하나는 <strong>열전대</strong>로, 서로 다른 두 금속 소선을 측정점에서 용접해 붙이고 다른 끝(냉접점)과의 온도차가 만드는 <strong>기전력</strong>을 읽는 것이다. 다른 하나는 <strong>RTD</strong>로, 백금처럼 저항이 온도에 따라 안정하게 변하는 금속에 작은 전류를 흘려 <strong>저항</strong>을 읽는 것이다.</p>
+        <p>둘은 재는 대상이 같지만 성격이 정반대다. 열전대는 <strong>온도차</strong>를 재는 수동 소자라서 기준점(냉접점)이 꼭 필요하지만, 접합을 0.1 mm까지 작게 만들 수 있어 <strong>빠르고 싸고 뜨겁다</strong>(K형 1372 °C, B형 1820 °C). RTD는 <strong>절대 온도</strong>에 가깝고 매우 안정하며 선형에 가깝지만, 소자가 크고 느리며 전류를 흘려야 하므로 <strong>자기발열</strong>이 생긴다.</p>
+        <p>그림 3-1의 여덟 상자 중 어느 하나가 느슨해도 온도는 틀어진다. 접합이 주위와 열평형을 못 이루면(②), 도선이 다른 금속이면(④), 냉접점을 빼먹으면(⑤), 접지 루프가 µV 신호를 덮으면(⑥), 교정 범위 밖으로 외삽하면(⑦) — 값은 그럴듯한데 숫자는 틀린다. 이 장은 이 여덟 상자를 차례대로 파고든다.</p>
+        <h3 id="s1-2">1-2 이 장의 다섯 질문</h3>
+        <div class="callout"><strong>이 장의 다섯 질문</strong><br>
+① 두 금속의 온도차는 왜 전압이 되는가 — 제벡 효과와 열전대 8종(K·J·T·E·N·S·R·B)의 기전력·감도·허용차는 얼마인가(2부) · ② 기준 접합(냉접점)은 어디에 있고, CJC·보상도선·접지·차폐는 어떻게 처리하는가(3부) · ③ Pt100·Pt1000의 저항–온도 식(캘렌다–반 뒤센)은 무엇이고 2선·3선·4선은 리드 저항을 어떻게 지우는가(4부) · ④ 시정수·복사 오차·회복계수·자기발열은 얼마나 크며, 동축·박막 열전대로 어디까지 빠르게 잴 수 있는가(5~6부) · ⑤ 무엇을 기준으로 어떻게 교정하고, 불확도 예산에서 어디에 힘을 써야 하는가(7부)</div>
+        <h3 id="s1-3">1-3 열전대와 RTD — 무엇이 다르고, 언제 어느 것을 쓰나</h3>
+        <p>표 하나로 네 가지 온도 센서를 나란히 놓아 보자. 열전대는 <strong>범위와 속도</strong>, RTD는 <strong>정확도와 안정성</strong>, 서미스터는 <strong>좁은 범위의 높은 감도</strong>, 반도체 IC는 <strong>보드 위의 편함</strong>이 강점이다. 현장에서는 대개 <strong>RTD를 기준으로 두고 열전대를 넓게 깐다</strong> — 예를 들어 연소실 벽은 열전대로, 시험부 정온점은 RTD로 잰다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-1. 온도 센서 4종 한눈 비교 — 열전대 · RTD · 서미스터(NTC) · 반도체 IC</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">열전대 (K형 기준)</th><th scope="col">RTD (Pt100)</th><th scope="col">서미스터 (NTC)</th><th scope="col">반도체 IC</th></tr></thead>
+            <tbody>
+              <tr><td>원리</td><td>제벡 효과 — 두 금속의 온도차 → 기전력(µV)</td><td>금속(백금) 저항의 온도 계수 — T → R</td><td>산화물 반도체의 저항이 지수적으로 감소</td><td>밴드갭 전압의 온도 의존</td></tr>
+              <tr><td>대표 측정 범위</td><td>K −270~1372 °C (S·R 1768, B 1820 °C)</td><td>−200~600 °C (공칭 소자 −200~850 °C)</td><td>−50~150 °C (일부 300 °C)</td><td>−55~150 °C</td></tr>
+              <tr><td>0 °C 부근 감도</td><td>40.5 µV/K (E형 61 µV/K)</td><td>0.391 Ω/K (Pt100) — 0.01 °C ≈ 3.9 mΩ</td><td>−3~−5 %/K (R₂₅ 10 kΩ 기종)</td><td>수 mV/K</td></tr>
+              <tr><td>정확도(대표)</td><td>IEC 60584-1 1급 ±1.5 °C 또는 0.4 %|t|</td><td>IEC 60751 A급 ±(0.15+0.002|t|) °C · AA급 ±(0.1+0.0017|t|) °C</td><td>±0.1~1 °C (교정 시 ±0.02 °C)</td><td>±0.5~2 °C</td></tr>
+              <tr><td>선형성</td><td>나쁨 — 구간별 다항식·역함수 필요</td><td>좋으나 약간 굽음 — 캘렌다–반 뒤센 식</td><td>매우 나쁨 — 스테인하트–하트 식</td><td>좋음</td></tr>
+              <tr><td>응답(베어·노출)</td><td>빠름: 0.1~1 mm 비드 수십 ms~수 s</td><td>느림: 박막 Pt1000 수백 ms, 쉬스 3 mm 수십 s</td><td>패키지에 따라 0.1~수 s</td><td>패키지 1~수십 s</td></tr>
+              <tr><td>소자 크기</td><td>접합 0.05~3 mm(미세 비드)</td><td>박막 1~5 mm, 쉬스 φ3~6 mm</td><td>0.1~3 mm 비드·칩</td><td>1~3 mm 칩</td></tr>
+              <tr><td>자기발열</td><td>없음(수동, 전류 없음)</td><td>있음 — I²R·자기발열계수(1 mA에서 mK급)</td><td>있음(전류·분압)</td><td>적음</td></tr>
+              <tr><td>강점</td><td>넓은 범위·빠름·작음·저렴·내진동</td><td>안정·재현성·절대 정확도·교정 기준</td><td>큰 감도(µK 검출)</td><td>편함·선형·저렴</td></tr>
+              <tr><td>약점</td><td>냉접점 필요·비선형·열화·소선 불균일</td><td>느림·자체 발열·충격 취약·고가</td><td>비선형·범위 좁음·열화</td><td>범위 좁음·절대 정확도 낮음</td></tr>
+              <tr><td>주 용도</td><td>연소·고온·충격파·회전체·광범위 온도장</td><td>실험실 기준·정온조·교정 기준·저온</td><td>실내·생물·저온 측정</td><td>PCB 모니터링·보드 온도</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">수치는 IEC 60584-1 · IEC 60751과 NIST ITS-90 기준 함수에서 계산한 대표값이다. 같은 종류라도 소자·쉬스·설치 방법에 따라 응답과 불확도는 크게 달라진다.</p>
+        </figure>
+        <h3 id="s1-4">1-4 이 장을 읽는 법 — 원문 그림·자체 계산·표기</h3>
+        <p>이 장의 실제 형상·회로·장착 사례는 <strong>오픈액세스 논문의 원문 그림 27종</strong>을 재작도 없이 그대로 실었다(20편 — MDPI의 <i>Processes</i>, <i>Sensors</i>, <i>Micromachines</i>, <i>Energies</i>, <i>Aerospace</i>, <i>Fluids</i>, <i>Applied Sciences</i>, <i>Electronics</i> 등; CC BY 4.0 및 2013년 논문 3편 CC BY 3.0). 그림마다 저자·연도·문헌번호·DOI·Figure 번호·라이선스를 밝히고, 그림 속 영어 라벨을 1:1로 한글로 풀었다.</p>
+        <p>자체 제작 그림은 <strong>계산 그래프 8종</strong>(ITS-90 곡선 · CJC 오차 · Pt100 곡선 · 리드 오차 · 계단응답 · 회복·복사 오차 · 자기발열 · GUM 예산)과 <strong>개념도 2종</strong>(신호 사슬 · 접지·차폐)뿐이며, 계산 그래프는 모두 이 장 부속 스크립트 <span class="u">thermocouple_rtd_calcs.py</span>로 재현된다. 열전대 기준 함수는 NIST ITS-90 데이터베이스(SRD 60 · Monograph 175)의 구간별 다항식 계수를 그대로 썼고, 허용차는 IEC 60584-1:2013, RTD는 IEC 60751:2022의 공표 식을 따랐다.</p>
+
+        <h2 id="sec2">2. 제벡 효과 — 두 금속의 온도차가 전압이 된다</h2>
+        <h3 id="s2-1">2-1 그림 먼저 — 제벡 효과와 열전대 회로</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f01-seebeck-schematic.png" width="1499" height="704" loading="lazy" decoding="async" alt="제벡 효과 모식도(철·구리 두 금속, 뜨거운 점·차가운 점, 전류)">
+          <figcaption>그림 3-2. 제벡 효과의 가장 단순한 그림 — 두 금속(철 Fe와 구리 Cu)을 두 점에서 이어 한쪽(뜨거운 점)을 데우면, 두 점의 온도차에 비례하는 전류가 회로에 흐른다. 전류가 흐른다는 것은 회로에 기전력(EMF)이 생겼다는 뜻이고, 그 크기는 두 금속의 조합과 두 점의 온도차로 정해진다. <span class="fig-src-line">S. Liu, Y. Huang, Y. He, Y. Zhu &amp; Z. Wang, <i>Processes</i> 10(12) 2528 (2022), Fig 1 · doi:10.3390/pr10122528 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Iron</b> = 철(Fe) — 한쪽 소선 · <b>Copper</b> = 구리(Cu) — 다른 쪽 소선 · <b>Hot point</b> = 뜨거운 점(측정 접합) · <b>Cold point</b> = 차가운 점(기준 접합) · <b>Current</b> = 전류 — 기전력이 만든 흐름</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f02-tc-arrangement.png" width="1568" height="560" loading="lazy" decoding="async" alt="열전대 기본 배치(소선 A·B, 측정 접합 t, 기준 접합 t₀, 전압계)">
+          <figcaption>그림 3-3. 열전대의 기본 배치 — 소선 A와 B를 측정 접합(t)에서 잇고, 다른 끝을 기준 접합(t₀)에서 이어 전압계(V)로 개방 전압(EMF)을 읽는다. 전압계는 전류를 거의 흘리지 않으므로, 읽는 값이 곧 두 접합의 온도차가 만든 기전력이다. <span class="fig-src-line">S. Liu, Y. Huang, Y. He, Y. Zhu &amp; Z. Wang, <i>Processes</i> 10(12) 2528 (2022), Fig 2 · doi:10.3390/pr10122528 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>A</b> = 소선 A — 두 금속 중 하나 · <b>B</b> = 소선 B — 다른 금속 · <b>t measuring temperature</b> = 측정 접합의 온도 t · <b>t₀ reference temperature</b> = 기준 접합의 온도 t₀ · <b>EMF</b> = 기전력(열기전력, electromotive force) · <b>V</b> = 전압계(개방 전압을 읽는다)</span></figcaption>
+        </figure>
+        <p>1821년 독일의 토마스 요한 제벡(Thomas Johann Seebeck)이 두 금속 회로의 한쪽을 데우면 자침이 움직이는 것을 보았다(발견 연대는 문헌에 따라 1821~1822년으로 적는다). 그는 처음엔 자기가 생긴 줄 알았지만, 곧 이것이 <strong>온도차가 만든 전류</strong>, 즉 기전력이라는 것이 밝혀졌다. 오늘의 열전대는 이 효과 하나에 냉접점 보상과 다항식 역함수를 얹어 온도계가 되었다.</p>
+        <p>왜 온도차가 전압이 되는가. 금속 안의 자유전자는 온도가 높은 쪽에서 더 활발히 움직여 <strong>차가운 쪽으로 퍼져 나간다</strong>. 그러면 뜨거운 끝은 양전하로, 차가운 끝은 음전하로 대전되어 전위차가 생긴다. 이 전위차의 크기를 온도 1 K당으로 적은 것이 <strong>제벡계수</strong> S [µV/K]다. 열전대 회로에서는 두 금속의 제벡계수 <strong>차이</strong>가 기전력을 만든다.</p>
+        <div class="callout">
+          <strong>식 (1) — 제벡 효과와 열전대 기전력</strong><br>
+          <img src="assets/img/meas-ch03-eq01.svg" alt="식 (1)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          두 금속 A·B로 만든 회로의 측정 접합 온도가 T, 기준 접합이 T<sub>0</sub>일 때의 기전력 ΔE<sub>AB</sub> [mV(또는 µV)]는 두 금속의 제벡계수 차이를 온도 구간에서 적분한 값이다. S<sub>A</sub>·S<sub>B</sub>는 각 금속의 절대 제벡계수 [µV/K]이고, S = dE/dT는 「1 K에 몇 µV가 생기는가」를 뜻하는 <strong>미소 감도</strong>다. 제벡계수가 온도에 따라 변하므로 E(T) 곡선은 완전한 직선이 아니며, 그래서 구간별 다항식(식 3)으로 적는다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-2. 식 (1)의 기호와 단위</caption>
+            <thead><tr><th scope="col">기호</th><th scope="col">이름 (원문)</th><th scope="col">뜻</th><th scope="col">단위</th></tr></thead>
+            <tbody>
+              <tr><td>ΔE<sub>AB</sub></td><td>thermoelectric emf (Seebeck emf)</td><td>두 금속 A·B 회로의 온도차가 만든 기전력</td><td>mV (µV)</td></tr>
+              <tr><td>T, T<sub>0</sub></td><td>measuring / reference junction temperature</td><td>측정 접합과 기준 접합의 온도</td><td>°C (K)</td></tr>
+              <tr><td>S<sub>A</sub>, S<sub>B</sub></td><td>Seebeck coefficient (absolute thermopower)</td><td>금속 A·B의 제벡계수 — 1 K당 전위차</td><td>µV/K</td></tr>
+              <tr><td>S</td><td>differential Seebeck coefficient dE/dT</td><td>열전대의 미소 감도 — 1 K당 기전력 변화</td><td>µV/K</td></tr>
+              <tr><td>E(T)</td><td>emf reference function</td><td>기준 접합 0 °C일 때 온도 T의 기전력(ITS-90 기준 함수)</td><td>mV</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">열전대의 「감도」는 보통 이 S를 뜻한다. K형 100 °C에서 41.4 µV/K, E형은 67.5 µV/K다.</p>
+        </figure>
+        <p>여기서 꼭 짚어야 할 오해가 하나 있다. 기전력은 <strong>접합점 두 곳에서만</strong> 생기는 것이 아니라, <strong>온도 기울기가 있는 소선 전체</strong>에서 생긴다. 그래서 소선 중간에 온도 기울기가 있는데 그 부분의 합금 조성이 불균일하면(가공 경화·산화·국부 가열), 겉보기에는 같은 열전대인데도 읽는 값이 달라진다(소선 불균일 오차, inhomogeneity error). 용접·납땜도 그래서 「접합점만 깨끗하면 된다」가 아니라 「접합점 주위에 불필요한 온도 기울기를 만들지 말라」가 맞다.</p>
+        <p>열전대 회로를 다룰 때 쓰는 <strong>세 가지 기본 법칙</strong>이 있다. ① <strong>균질 회로 법칙</strong> — 한 가지 금속만으로 된 회로는 아무리 온도 기울기를 줘도 기전력이 0이다. ② <strong>중간 금속 법칙</strong> — 제3의 금속을 회로에 끼워 넣어도 그 양 끝이 같은 온도이면 기전력은 변하지 않는다. 납땜·용접·단자대가 열전대 교정을 망치지 않는 까닭이 이것이다. ③ <strong>중간 온도 법칙</strong> — E(T<sub>1</sub>,T<sub>3</sub>) = E(T<sub>1</sub>,T<sub>2</sub>) + E(T<sub>2</sub>,T<sub>3</sub>). 이 셋째가 바로 냉접점 보상(3부)의 근거다.</p>
+        <h3 id="s2-2">2-2 기준 함수와 역함수 — 표가 아니라 다항식이 기준이다</h3>
+        <p>열전대 제조사는 「온도–기전력 표」를 주지만, 국제 기준은 표가 아니라 <strong>구간별 다항식</strong>이다. NIST의 ITS-90 열전대 데이터베이스(SRD 60 · Monograph 175)는 8종(B·E·J·K·N·R·S·T)에 대해 온도 구간마다 계수 c<sub>i</sub>를 공표한다. 기준 접합 0 °C에서 온도 t [°C]의 기전력 E [mV]를 식 (3)의 왼쪽으로, 기전력에서 온도를 구하는 역함수는 오른쪽으로 적는다.</p>
+        <div class="callout">
+          <strong>식 (3) — NIST ITS-90 기준 함수와 역함수</strong><br>
+          <img src="assets/img/meas-ch03-eq03.svg" alt="식 (3)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          첫째 식이 <strong>기준 함수</strong>(온도 → 기전력)다. t는 °C, E는 mV이고, 계수 c<sub>i</sub>는 NIST가 타입·구간별로 공표한다(예: K형 0~1372 °C는 10차 다항식에 가우스 항 a<sub>0</sub>·exp[a<sub>1</sub>(t−a<sub>2</sub>)²]<sup>—</sup>을 더한다: a<sub>0</sub>=0.1185976, a<sub>1</sub>=−1.183432×10⁻⁴, a<sub>2</sub>=126.9686). 둘째 식이 <strong>역함수</strong>(기전력 → 온도)로, 구간별 다항식의 최대 오차는 수십 mK다. 이 장의 스크립트는 기준 함수의 단조성을 이용해 이분법으로 역산하므로 계수 표를 따로 외우지 않아도 된다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f04-tc-voltage-curves.png" width="2400" height="1472" loading="lazy" decoding="async" alt="T형과 J형 열전대의 온도-출력 전압 곡선(0~200 °C)">
+          <figcaption>그림 3-4. T형과 J형 열전대의 온도–출력 전압 곡선(0~200 °C) — 200 °C에서 T형 9.288 mV, J형 10.779 mV. 두 곡선 모두 거의 직선처럼 보이지만 완전한 직선은 아니다 — 그래서 교정을 직선 기울기 하나로 끝내지 않고 다항식으로 맞춘다. T형(구리-콘스탄탄)은 0~125 °C에서 IEC 1급 허용차가 ±0.5 °C뿐이라 실내·저온 측정에 많이 쓰인다. <span class="fig-src-line">A. Chen &amp; C. Chen, <i>Sensors</i> 13(12) 17084 (2013), Fig 1 · doi:10.3390/s131217084 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Temperature</b> = 온도 [°C] · <b>Output Voltage</b> = 출력 전압 [mV] · <b>T type</b> = T형 열전대 — 구리(+)·콘스탄탄(−) · <b>J type</b> = J형 열전대 — 철(+)·콘스탄탄(−)</span></figcaption>
+        </figure>
+        <p>이 장의 자체 계산으로 8종의 기준 함수를 그대로 그려 보면 그림 3-5가 된다. 왼쪽 (a)는 기전력 곡선, 오른쪽 (b)는 그 곡선의 기울기인 제벡계수다. 한눈에 보이듯 <strong>E형이 가장 민감하고</strong>(100 °C에서 67.5 µV/K), K·J·T는 40~55 µV/K, 백금 계열인 S·R은 7~10 µV/K, B형은 0 °C 부근에서 거의 0이고 1000 °C가 넘어야 10 µV/K에 가까워진다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-own1-its90-curves.png" width="2400" height="1081" loading="lazy" decoding="async" alt="열전대 8종의 기전력과 제벡계수 곡선">
+          <figcaption>그림 3-5. NIST ITS-90 기준 함수로 계산한 열전대 8종 — (a) 기전력 E(t) [mV](냉접점 0 °C), (b) 미소 감도 S(t) = dE/dT [µV/K]. E형이 전 구간에서 가장 높고, S·R·B형(백금 계열)은 10 µV/K 안팎에 머문다. B형은 0 °C 부근에서 감도가 거의 0이라 저온에서는 쓸 수 없다. K형은 0 °C 부근에서 40.5 µV/K, 500 °C에서 42.6 µV/K로 거의 평평하다. <span class="fig-src-line">자체 계산 · thermocouple_rtd_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>K/J/T/E/N</b> = 비금속(구리·니켈·철 합금) 계열 — 감도가 크고 값싸다 · <b>S/R/B</b> = 백금 계열 — 고온·정밀, 감도는 10 µV/K 안팎</span></figcaption>
+        </figure>
+        <p>그래서 현장 계산은 세 가지 수를 먼저 본다. <strong>기전력의 크기</strong>(ADC에 얼마나 큰 신호가 들어오나), <strong>감도</strong>(1 µV 오차가 몇 K인가), <strong>곡률</strong>(직선 근사가 몇 K 틀리나). 예를 들어 K형 500 °C에서 감도가 42.6 µV/K이므로 ADC의 1 µV 오프셋은 0.023 °C, 10 µV는 0.23 °C가 된다. 반대로 S형 1000 °C(감도 약 11.5 µV/K)에서 같은 10 µV는 0.87 °C가 된다 — 같은 ADC라도 타입에 따라 온도 오차가 수십 배 달라진다.</p>
+        <h3 id="s2-3">2-3 여덟 타입 — 무엇으로 만들고 어디까지 재나</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-3. 열전대 8종 요약 — 소선 재료·범위·감도·허용차 (NIST ITS-90 · IEC 60584-1)</caption>
+            <thead><tr><th scope="col">타입</th><th scope="col">(+) 소선 / (−) 소선</th><th scope="col">범위 [°C]</th><th scope="col">E(100 °C) [mV]</th><th scope="col">감도 S(100 °C) [µV/K]</th><th scope="col">IEC 1급 허용차</th><th scope="col">특징·주 용도</th></tr></thead>
+            <tbody>
+              <tr><td>K</td><td>크로멜(Ni-Cr) / 알루멜(Ni-Al)</td><td>−270~1372</td><td>4.096</td><td>41.4</td><td>±1.5 °C 또는 0.4 %|t|</td><td>가장 널리 쓰는 범용 — 연소·배기·산업 전반</td></tr>
+              <tr><td>J</td><td>철(Fe) / 콘스탄탄(Cu-Ni)</td><td>−210~1200</td><td>5.269</td><td>54.4</td><td>±1.5 °C 또는 0.4 %|t|</td><td>값싸고 감도 큼, 300 °C 이상에서 산화로 열화</td></tr>
+              <tr><td>T</td><td>구리(Cu) / 콘스탄탄</td><td>−270~400</td><td>4.279</td><td>46.8</td><td>±0.5 °C 또는 0.4 %|t|</td><td>저온·실내·극저온(−200 °C)에서 가장 정밀한 비금속</td></tr>
+              <tr><td>E</td><td>크로멜 / 콘스탄탄</td><td>−270~1000</td><td>6.319</td><td>67.5</td><td>±1.5 °C 또는 0.4 %|t|</td><td>감도 최고(현저), 저온 감도도 큼, 방사선 환경에 취약</td></tr>
+              <tr><td>N</td><td>니크로실(Ni-Cr-Si) / 니실(Ni-Si)</td><td>−270~1300</td><td>2.774</td><td>29.6</td><td>±1.5 °C 또는 0.4 %|t|</td><td>K형의 고온 안정 대체 — 1000 °C 부근 드리프트 작음</td></tr>
+              <tr><td>S</td><td>Pt-10 % Rh / Pt</td><td>−50~1768</td><td>0.646</td><td>7.3</td><td>±1.0 °C (1100 °C까지)</td><td>고온 기준·교정용, 느리고 비쌈</td></tr>
+              <tr><td>R</td><td>Pt-13 % Rh / Pt</td><td>−50~1768</td><td>0.647</td><td>7.5</td><td>±1.0 °C (1100 °C까지)</td><td>S형보다 높은 온도·안정, 항공 엔진·유리</td></tr>
+              <tr><td>B</td><td>Pt-30 % Rh / Pt-6 % Rh</td><td>0~1820</td><td>0.033</td><td>0.9</td><td>(2급) ±0.0025|t|</td><td>1820 °C까지 — 0 °C 부근 출력 ~0, 600 °C 이상에서 사용</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">E(100 °C)와 S(100 °C)는 NIST ITS-90 기준 함수에서 이 장의 스크립트로 계산한 값이다. 허용차는 IEC 60584-1:2013의 1급(더 엄격)이며, 온도에 따라 「고정항(°C)」과 「비례항(%|t|)」 중 큰 값을 쓴다. S·R형은 1급 1100~1600 °C에서 ±[1+0.003(t−1100)] °C다.</p>
+        </figure>
+        <p>소선 재료를 이름만 외우면 외울 이유가 없다. <strong>크로멜</strong>은 니켈-크롬 합금으로 산화에 강하고, <strong>알루멜</strong>은 니켈-알루미늄-규소 합금으로 크로멜과 짝을 이뤄 K형을 이룬다. <strong>콘스탄탄</strong>은 구리-니켈 합금(대략 Cu 55 %·Ni 45 %)으로 온도가 변해도 저항이 거의 변하지 않아 — 그 특성 덕에 표준저항·변형률 게이지에도 쓰이고 — 구리·철·크로멜과 짝을 이뤄 T·J·E형을 만든다. <strong>니크로실/니실</strong>은 K형이 250~650 °C에서 겪는 「단거리 질서(short-range order) 변화」 드리프트(K-효과)를 줄이려고 만든 Ni-Cr-Si / Ni-Si 짝이다.</p>
+        <p>백금 계열(S·R·B)은 감도가 10 µV/K 안팎으로 낮고 값이 비싼 대신 <strong>고온에서 화학적으로 안정</strong>하다. S형(Pt-10 % Rh/Pt)은 오랫동안 고온 온도의 기준이었고, R형은 S형보다 Rh를 조금 더 넣어 더 높은 온도에서 쓴다. B형(Pt-30 % Rh/Pt-6 % Rh)은 0 °C 부근에서 두 소선의 제벡계수가 거의 같아 출력이 0에 가깝다 — 그래서 <strong>냉접점 오차에 둔감</strong>하다는 장점이 있지만, 600 °C 이하에서는 쓸 수 없다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-4. 표준 8종 밖의 고온용 열전대 — C·D형(텅스텐-레늄)과 P형(Platinel)</caption>
+            <thead><tr><th scope="col">타입</th><th scope="col">(+) / (−) 소선</th><th scope="col">공칭 범위 [°C]</th><th scope="col">감도(대표)</th><th scope="col">분위기·특징</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>C</td><td>W-5 % Re / W-26 % Re</td><td>0~2320</td><td>약 14~16 µV/K</td><td>진공·환원·불활성에서 강함, 산화성에서 급격 열화</td><td>초고온 연소·로켓·진공로, 풍부 연소(rich combustion) 측정</td></tr>
+              <tr><td>D</td><td>W-3 % Re / W-25 % Re</td><td>0~2320</td><td>약 14~16 µV/K</td><td>C형과 비슷, 산화 저항이 조금 나음</td><td>초고온·진공로</td></tr>
+              <tr><td>P</td><td>Platinel II (Pd-Pt-Au 합금계)</td><td>0~1300</td><td>약 30~40 µV/K</td><td>S형 대체 상용 합금, 산화 분위기 OK</td><td>가스터빈·산업로 (S형 절약)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">C·D형은 ASTM E230에 공칭값이 있고, 허용차·보상도선은 제조사 표준을 따른다(어느 MDPI 논문도 C형 소선 φ0.5·φ1.0 mm를 풍부 연소 측정에 사용했다 — Energies 18(3) 468, 2025). P형 조성·특성은 제조사 표준에 따른다.</p>
+        </figure>
+        <h3 id="s2-4">2-4 허용차 — 표준은 「얼마나 틀려도 되는가」를 정해 둔다</h3>
+        <p>같은 K형이라도 소선 한 다발(스풀)마다 교정이 조금씩 다르다. 그래서 IEC 60584-1은 <strong>허용차(tolerance)</strong>로 「이 정도까지는 표준 곡선에서 벗어나도 된다」는 상한을 정해 둔다. 허용차는 식 (4)처럼 <strong>고정항 a [°C]</strong>와 <strong>비례항 b·|t|</strong> 가운데 큰 값으로 정하고, 온도에 따라 어느 쪽이 큰지가 바뀐다.</p>
+        <div class="callout">
+          <strong>식 (4) — IEC 60584-1 허용차 — 고정항과 비례항 중 큰 값</strong><br>
+          <img src="assets/img/meas-ch03-eq04.svg" alt="식 (4)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          ΔT<sub>tol</sub>은 허용차 [°C], a는 고정항 [°C], b는 비례항 계수(무차원), |t|는 측정 온도의 절댓값 [°C]다. 예를 들어 K형 1급은 −40~375 °C에서 ±1.5 °C, 375~1000 °C에서 ±0.004·|t| °C다. 500 °C에서는 0.004×500 = <strong>±2.0 °C</strong>, 1000 °C에서는 <strong>±4.0 °C</strong>가 된다. 허용차는 「스풀」의 규격이며, 완성된 루프(소선+보상도선+CJC+계기)의 정확도가 아니라는 점을 기억하자.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-5. IEC 60584-1:2013 허용차 등급 — K·J·T·E·N·S·R·B (기준 접합 0 °C)</caption>
+            <thead><tr><th scope="col">타입</th><th scope="col">1급</th><th scope="col">2급</th><th scope="col">3급</th></tr></thead>
+            <tbody>
+              <tr><td>K</td><td>−40~375 °C ±1.5 °C · 375~1000 °C ±0.4 %|t|</td><td>−40~333 °C ±2.5 °C · 333~1200 °C ±0.75 %|t|</td><td>−200~−167 °C ±1.5 %|t| · −167~40 °C ±2.5 °C</td></tr>
+              <tr><td>J</td><td>−40~375 °C ±1.5 °C · 375~750 °C ±0.4 %|t|</td><td>−40~333 °C ±2.5 °C · 333~750 °C ±0.75 %|t|</td><td>—</td></tr>
+              <tr><td>T</td><td>−40~125 °C ±0.5 °C · 125~350 °C ±0.4 %|t|</td><td>−40~133 °C ±1.0 °C · 133~350 °C ±0.75 %|t|</td><td>−200~−67 °C ±1.5 %|t| · −67~40 °C ±1.0 °C</td></tr>
+              <tr><td>E</td><td>−40~375 °C ±1.5 °C · 375~800 °C ±0.4 %|t|</td><td>−40~333 °C ±2.5 °C · 333~900 °C ±0.75 %|t|</td><td>−200~−167 °C ±1.5 %|t| · −167~40 °C ±2.5 °C</td></tr>
+              <tr><td>N</td><td>−40~375 °C ±1.5 °C · 375~1000 °C ±0.4 %|t|</td><td>−40~333 °C ±2.5 °C · 333~1200 °C ±0.75 %|t|</td><td>−200~−167 °C ±1.5 %|t| · −167~40 °C ±2.5 °C</td></tr>
+              <tr><td>S·R</td><td>0~1100 °C ±1.0 °C · 1100~1600 °C ±[1+0.003(t−1100)] °C</td><td>0~600 °C ±1.5 °C · 600~1600 °C ±0.25 %|t|</td><td>—</td></tr>
+              <tr><td>B</td><td>—</td><td>600~1700 °C ±0.25 %|t|</td><td>600~1700 °C ±4.0 °C 또는 ±0.5 %|t|</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">IEC 60584-1:2013 표를 요약한 것이다. 같은 표준의 ASTM E230은 등급 대신 「Special Limits of Error / Standard Limits of Error」로 나눈다(내용은 거의 대응). 어떤 등급도 「교정」을 대신하지 못한다 — 허용차 안에서 실제 오차는 어디에나 있을 수 있다.</p>
+        </figure>
+        <p>현실적인 감각을 잡아 보자. 500 °C를 K형 1급 소선으로 잴 때 허용차는 ±2.0 °C다. 이는 좋은 RTD(A급: ±(0.15+0.002×500) = ±1.15 °C)보다 크고, 개별 교정을 한 열전대(보통 ±0.3~0.5 °C)보다 훨씬 크다. 그래서 <strong>정밀 시험은 소선 자체 허용차를 불확도 예산의 첫 줄에 두고</strong>(7부 예제 5), 개별 교정으로 그 줄을 줄인다.</p>
+        <h3 id="s2-5">2-5 박막 열전대 — 소선을 얇은 막으로 바꾸면</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f03-tft-principle.png" width="2240" height="1443" loading="lazy" decoding="async" alt="박막 열전대 원리와 NiCr/NiSi 박막 소자 구조·마스크 치수">
+          <figcaption>그림 3-6. 박막 열전대의 원리와 NiCr/NiSi 박막 소자 — 위: 전극 A·B의 뜨거운 끝(T)과 차가운 끝(T₀) 사이 기전력이 표시 계측기로 간다. 아래: 폴리이미드(기판) 위 SiO 절연층, Al₂O₃ 바탕층 위에 NiCr과 NiSi 두 금속 박막을 ㄱ자로 마주 놓아 겹친 구조이고, 맨 오른쪽은 마스크 치수도(그림에 적힌 숫자 1·4·6·8·10). 두 박막이 겹치는 자리가 측정 접합이 된다. <span class="fig-src-line">G. Zhao, X. Li &amp; Z. Liu, <i>Micromachines</i> 16(3) 249 (2025), Fig 1 · doi:10.3390/mi16030249 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Electrode A</b> = 전극 A — NiCr 박막 · <b>Electrode B</b> = 전극 B — NiSi 박막 · <b>Hot end (T)</b> = 뜨거운 끝 — 측정 접합(T) · <b>Cold end (T₀)</b> = 차가운 끝 — 기준 접합(T₀) · <b>Display instrument</b> = 표시 계측기(온도계) · <b>polyimide</b> = 폴리이미드 — 유연 절연 기판 · <b>SiO</b> = 산화규소(SiO) — 절연층 · <b>Al₂O₃</b> = 산화알루미늄(Al₂O₃) — 바탕층 · <b>NiCr</b> = 니크롬(NiCr) 소선 박막 · <b>NiSi</b> = 니실(NiSi) 소선 박막</span></figcaption>
+        </figure>
+        <p>소선을 깎아 0.05 mm까지 가늘게 해도 한계가 있다. 접합이 작으면 빨라지지만 금방 부러지고, 표면에 붙이려면 구멍을 뚫거나 홈을 파야 한다. <strong>박막 열전대(thin-film thermocouple, TFT)</strong>는 이 한계를 뒤집는다 — 스퍼터링(sputtering)이나 스크린 인쇄로 <strong>두께 1 µm 안팎의 금속 막 두 개</strong>를 절연층 위에 직접 입히고, 그 겹침을 접합으로 쓴다. 질량이 소선의 수백~수만 분의 1이므로 <strong>시정수가 ms 이하</strong>로 짧아지고, 표면을 거의 바꾸지 않는다(열적 교란 최소).</p>
+        <p>대가는 재료다. 일반 소선을 µm 두께로 만들면 결정립·조성·응력이 달라져 <strong>제벡계수가 벌크와 달라진다</strong>. 대표적인 백금 계 박막(Pt:Pd)과 세라믹 박막(In₂O₃:ITO, InON:ITON)이 연구·현장에 쓰인다. 그림 3-7은 Pt:Pd 박막 열전대의 제벡계수를 알루미나·멀라이트 기판 위에서 400~900 °C로 잰 결과다. 값이 −8~−14 µV/°C로 <strong>음수</strong>이고 온도가 오를수록 절댓값이 커진다 — 벌크 Pt 소선의 제벡계수(+6~10 µV/K)와 방향·크기가 다르므로, 박막 열전대는 <strong>반드시 자기 자신으로 교정</strong>해야 한다는 것을 보여 준다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f05-tft-seebeck.png" width="2400" height="1870" loading="lazy" decoding="async" alt="Pt:Pd 박막 열전대의 제벡계수 — 알루미나·멀라이트 기판">
+          <figcaption>그림 3-7. 박막 백금:팔라듐(Pt:Pd) 열전대의 제벡계수 — 알루미나 기판(검정)과 멀라이트 기판(빨강) 위에서 400~900 °C로 잰 값. 알루미나 위에서 −8.1→−12.8 µV/°C, 멀라이트 위에서 −8.2→−14.2 µV/°C로 절댓값이 온도와 함께 커진다. 값이 음수라는 것은 전극의 극성(어느 쪽이 +)이 벌크 소선과 반대 방향일 수 있음을 뜻하므로 교정 시 극성·배선을 함께 확인해야 한다. <span class="fig-src-line">I. M. Tougas, M. Amani &amp; O. J. Gregory, <i>Sensors</i> 13(11) 15324 (2013), Fig 6 · doi:10.3390/s131115324 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Seebeck Coefficient</b> = 제벡계수 [µV/°C] (음수) · <b>Temperature</b> = 온도 [°C] · <b>Alumina</b> = 알루미나(Al₂O₃) 기판 · <b>Mullite</b> = 멀라이트(3Al₂O₃·2SiO₂) 기판</span></figcaption>
+        </figure>
+        <p>Tougas 등(2013)은 가스터빈 열부품(1,500 °C까지)용 박막 열전대를 정리하며, 세라믹 박막(In₂O₃:ITO 등)이 금속 박막보다 열기전력을 <strong>한 자릿수 크게</strong> 낼 수 있고, Pt:Pd 박막은 <strong>5~10 µm로 더 두껍게</strong> 입히면 고온에서의 dewetting(막이 방울져 끊기는 현상)과 미세조직 변화를 억제할 수 있다고 보고했다. 스퍼터링한 금속 박막은 <strong>어닐링(annealing)</strong>으로 안정화해야 하며, 어닐링 조건(온도·분위기·시간)이 곧 드리프트를 정한다. Liu 등(2022)의 총설은 NASA가 Pt-13 %Rh/Pt(R형) 박막 열전대로 1100 °C까지 ±0.3 °C 정확도를 얻었다고 소개한다.</p>
+
+        <h2 id="sec3">3. 냉접점 보상(CJC) · 보상도선 · 접지와 잡음</h2>
+        <h3 id="s3-1">3-1 그림 먼저 — 기준 접합은 어디에 있는가</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f06-cjc-terminal.png" width="2400" height="1395" loading="lazy" decoding="async" alt="T형 열전대를 계측기에 연결한 표준 배선 — 나사 단자가 기준 접합">
+          <figcaption>그림 3-8. 계측기(데이터로거)에 T형 열전대를 연결한 표준 배선 — 구리와 콘스탄탄 두 소선은 계기 안의 나사 단자(screw terminal)에서 멈추고, 그 안쪽부터는 구리 도선이 신호를 나른다. 즉 사람이 0 °C 물통이나 등온 블록을 만들지 않는 한 「기준 접합」은 바로 이 단자이며, 계기 안의 기준 접합 센서(reference junction sensor)가 그 온도를 잰다. <span class="fig-src-line">H. Lundström &amp; M. Mattsson, <i>Sensors</i> 21(19) 6577 (2021), Fig 1 · doi:10.3390/s21196577 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>INSTRUMENT / DATA LOGGER</b> = 계측기 / 데이터로거 · <b>Copper</b> = 구리 도선 · <b>Constantan</b> = 콘스탄탄 소선 · <b>Measuring junction</b> = 측정 접합(뜨거운 접합) · <b>Reference junction is here</b> = 기준 접합이 여기(나사 단자)다 · <b>Reference junction sensor</b> = 기준 접합 온도 센서</span></figcaption>
+        </figure>
+        <p>열전대는 절대 온도계가 아니라 <strong>온도차계</strong>다. 계측기가 읽는 전압은 「측정 접합과 기준 접합의 온도차」가 만든 것이므로, 기준 접합의 온도를 모르면 절대 온도도 모른다. 이 기준점을 보정하는 일이 <strong>냉접점 보상(cold junction compensation, CJC)</strong>이며, 온도차 「중간 온도 법칙」으로 식 (2)처럼 적는다.</p>
+        <div class="callout">
+          <strong>식 (2) — 냉접점 보상(CJC) — 중간 온도 법칙</strong><br>
+          <img src="assets/img/meas-ch03-eq02.svg" alt="식 (2)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          E<sub>meas</sub>는 계측기가 읽은 기전력 E(T,T<sub>cj</sub>) [mV], T는 측정 접합 온도, T<sub>cj</sub>는 기준 접합(냉접점) 온도 [°C]다. 기준 접합이 0 °C가 아니면, 0 °C 기준 표(또는 식 3의 기준 함수)를 쓰기 위해 <strong>기준 접합 온도가 0 °C일 때 만들었을 기전력 E(T<sub>cj</sub>,0)을 더한다</strong>. 이 더한 값을 기준 함수의 역함수(식 3)에 넣으면 온도 T가 나온다. 순서를 거꾸로(온도를 먼저 구하고 나중에 T<sub>cj</sub>를 더하는 식으로) 하면 비선형 때문에 수십 mK~수 K가 틀어진다 — 반드시 <strong>전압에서 더한 뒤</strong> 역함수를 씌운다.
+        </div>
+        <p>CJC를 만드는 방법은 두 갈래다. 하나는 <strong>0 °C 기준 접합을 실제로 만드는 것</strong> — 얼음과 물을 섞은 비커에 기준 접합을 담그는 고전적인 방법이다(0.01 °C 부근에서 안정). 다른 하나는 <strong>기준 접합의 온도를 다른 센서로 재서 계산으로 보정하는 것</strong> — 계기 단자 근처의 서미스터·RTD·반도체 센서로 단자 온도를 읽고 식 (2)를 적용한다. 요즘 계측기와 ADC는 대부분 이 두 번째를 내장한다.</p>
+        <p>Lundström과 Mattsson(2021)은 실내 공기 온도(20~30 °C)를 T형 열전대로 잴 때, <strong>오차의 98 %가 계기 내부 CJC</strong>에서 온다고 보였다. 25 °C를 재는데 기준 접합이 20 °C이고 소자 오차가 0.02 K라면, 소자는 거의 완벽한데 <strong>CJC 오차 ±1 K가 그대로 ±1.02 K</strong>가 된다(같은 ±1 K가 300 °C 오븐에서는 전체 오차 2.1 K의 절반쯤이다). 저온 측정일수록 CJC가 전부다. 그래서 그들은 그림 3-9처럼 <strong>외부 기준 접합 상자</strong>를 직접 만들어 썼다 — 알루미늄 블록에 19개 열전대의 기준 접합을 열전도성 접착제로 박고, 정밀 서미스터(PR103J2, ±0.05 K)를 같은 블록에 넣었다. 결과는 기준 온도계 대비 최대 0.05 K 차이였다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f07-ref-junction-box.jpg" width="2000" height="1177" loading="lazy" decoding="async" alt="외부 기준 접합 상자 내부 — 알루미늄 블록과 열전대 소켓 19개, 기준 온도 센서">
+          <figcaption>그림 3-9. 실험실에서 직접 만든 외부 기준 접합 상자 내부 — 뚜껑 안쪽에 미니어처 열전대 소켓 19개가 두 줄로 붙어 있고, 각 소켓의 기준 접합이 상자 바닥의 알루미늄 블록에 열전도성 접착제로 박혀 있다. 기준 온도 센서(정밀 서미스터 PR103J2, ±0.05 K)도 같은 블록에 넣어 기준 접합과 같은 온도가 되게 했다. 상자와 블록은 열적으로 절연돼 있어 주위 온도 변화가 기준 접합에 닿지 않는다. <span class="fig-src-line">H. Lundström &amp; M. Mattsson, <i>Sensors</i> 21(19) 6577 (2021), Fig 4 · doi:10.3390/s21196577 · CC BY 4.0</span></figcaption>
+        </figure>
+        <p>디지털 계기의 CJC는 보통 <strong>나사 단자 바로 옆에 붙인 작은 센서</strong>로 한다. 그림 3-10은 항공 시험실용 스마트 무선 트랜스듀서(Kabala &amp; Weremczuk 2024)에서 열전대를 MAX11410 계측 ADC에 붙인 결선이다. 이 장치는 나사 단자에 PT1000을 붙여 단자 온도(CJC)를 재고, K형 기준 함수로 E(T<sub>cj</sub>,0)을 계산해 읽은 전압에 더하는 방식이다. 그림에서 보듯 열전대는 차동 입력(AI1·AI2) 사이에 들어가고, 기준 전압용 핀(RREF)과 여자 전류 핀(EX+·EX−)은 RTD·브리지 측정용으로 남아 있다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f08-aviation-cjc.png" width="2090" height="1072" loading="lazy" decoding="async" alt="MAX11410 ADC에 열전대를 연결한 결선도(핀 이름 라벨)">
+          <figcaption>그림 3-10. 항공 시험실용 스마트 무선 트랜스듀서에서 열전대를 MAX11410 계측 ADC에 붙인 결선 — 열전대의 두 소선은 아날로그 입력 AI1·AI2 사이에 들어간다(오른쪽 파란 선). 노란 라벨은 12개 핀의 이름과 나사 단자 6개(1:AI1~6:EX−)의 이름이다. 논문 본문에 따르면 나사 단자에 붙인 PT1000으로 단자 온도(CJC)를 재고, K형 기준 함수로 E(T_cj,0)을 계산해 읽은 전압에 더한다. <span class="fig-src-line">T. Kabala &amp; J. Weremczuk, <i>Sensors</i> 24(11) 3585 (2024), Fig 8 · doi:10.3390/s24113585 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>1:AI1</b> = 아날로그 입력 1 (열전대 +) · <b>2:AI2</b> = 아날로그 입력 2 (열전대 −) · <b>3:AI3</b> = 아날로그 입력 3 · <b>4:RREF</b> = 기준저항 단자 · <b>5:EX+</b> = 여자 전류 + (RTD·브리지용) · <b>6:EX−</b> = 여자 전류 − · <b>CLK</b> = 직렬 클럭 · <b>DIO</b> = 디지털 입출력 · <b>GND</b> = 접지 · <b>PWR_IN</b> = 전원 입력 · <b>BATT</b> = 배터리 · <b>LV+</b> = 전원 + · <b>VRIN+</b> = 전압 입력 + · <b>VRIN−</b> = 전압 입력 − · <b>VO2.5+</b> = 2.5 V 출력 · <b>VO+</b> = 출력 + · <b>VOR−</b> = 출력 기준 − · <b>Power supply module or jumper between 4-5</b> = 전원 모듈 또는 4-5번 핀 사이 점퍼</span></figcaption>
+        </figure>
+        <h3 id="s3-2">3-2 보상도선과 연장선 — 구리선으로 이으면 안 되는 까닭</h3>
+        <p>측정 접합에서 계기까지 수 m를 가야 할 때 소선을 그대로 끌고 가면 비싸고 잘 끊어진다. 그렇다고 <strong>구리선</strong>으로 이으면 안 된다 — 구리와 크로멜이 만나는 접속점이 새 열전대가 되어, 그 접속점과 단자 사이의 온도차만큼 없는 전압을 더 만들어 내기 때문이다(중간 금속 법칙은 <strong>양 끝이 같은 온도</strong>일 때만 통한다).</p>
+        <p>그래서 두 가지 도선을 쓴다. <strong>연장선(extension wire)</strong>은 열전대와 <strong>같은 합금</strong>으로 만든 도선이다(K형이면 KX — 크로멜/알루멜). 열전 특성이 같으므로 측정 접합과 같은 온도 범위까지 연장할 수 있다. <strong>보상도선(compensating wire)</strong>은 <strong>값싼 다른 합금</strong>으로, 0~100(또는 200) °C의 좁은 온도 범위에서 열전대와 <strong>같은 기전력을 흉내</strong> 내도록 만든 도선이다. 흉내이므로 한계 온도(보통 100~200 °C)를 넘기면 오차가 커지고, 편차 한계(±µV 또는 ±°C)가 등급으로 정해져 있다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-6. 보상도선과 연장선 — 무엇이 같고 무엇이 다른가</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">연장선 (extension wire)</th><th scope="col">보상도선 (compensating wire)</th></tr></thead>
+            <tbody>
+              <tr><td>원리</td><td>열전대와 같은 합금 — 열전 특성이 본질적으로 같다</td><td>다른(값싼) 합금 — 좁은 온도 범위에서 기전력을 흉내</td></tr>
+              <tr><td>기호(예)</td><td>KX · JX · TX · EX · NX · RX/SX · BX</td><td>KCA · KCB · RCA · RCB · SCA · SCB 등 (IEC 60584-3)</td></tr>
+              <tr><td>사용 가능 온도</td><td>열전대와 같은 범위(0~수백 °C 이상)</td><td>보통 0~100 °C, 일부 200 °C — 그 위에서 오차 급증</td></tr>
+              <tr><td>오차 특성</td><td>편차가 작고 한계 온도가 높다</td><td>한계 온도 부근에서 기전력이 어긋난다(편차 등급 ±µV/±°C)</td></tr>
+              <tr><td>가격</td><td>비싸다(특히 S·R·B형은 백금 합금)</td><td>싸다(구리-니켈 계 합금)</td></tr>
+              <tr><td>쓰는 곳</td><td>시험실·정밀 측정·긴 연장·고온</td><td>산업 현장·계기함까지의 짧은 인입·비용 절감</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">정확한 기호·도체 조성·편차 한계·극성 표시는 IEC 60584-3(보상도선)을 따른다. 어느 것이든 열전대 본선과 같은 타입·같은 극성(P는 P끼리, N는 N끼리)으로 이어야 하며, 보상도선의 두 접속점은 서로 가까운 같은 온도에 두어야 한다.</p>
+        </figure>
+        <p>보상도선에서 자주 나오는 실수는 셋이다. 첫째 <strong>극성 반전</strong> — 크로멜(+)·알루멜(−)을 반대로 이으면 전압이 거꾸로 붙는다. 둘째 <strong>타입 혼용</strong> — K형 계기에 J형 보상도선을 쓰면 오차가 수십 %가 된다. 셋째 <strong>접속점 온도차</strong> — 보상도선과 열전대 본선의 이음점 두 곳이 다른 온도에 있으면, 그 사이에 새 열전 쌍이 생겨 오차가 더해진다. 그래서 이음점은 같은 단자대(등온 블록)에 나란히 둔다.</p>
+        <h3 id="s3-3">3-3 접지·차폐·잡음 — µV 신호를 지키는 배선</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-c02-grounding-shield.png" width="2400" height="1130" loading="lazy" decoding="async" alt="열전대 접지·차폐·꼬임 쌍선 개념도">
+          <figcaption>그림 3-11. 열전대 배선의 잡음 지도 — 접합은 본체·쉬스와 전기적으로 띄우고(비접지 접합), 두 소선은 꼬임 쌍선으로 계기까지 간다. 차폐는 한쪽 끝(계기)에서만 PE에 접지하고, 계기 한 점에서만 접지해 접지 루프를 만들지 않는다. 아래 ①·②가 두 원칙이다. <span class="fig-src-line">자체 계산 · thermocouple_rtd_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>twisted pair</b> = 꼬임 쌍선 — 자기장이 만드는 루프 면적을 지운다 · <b>shield</b> = 차폐 — 정전기장을 막는 금속 차폐 · <b>AMP</b> = 차동 증폭기(계측 증폭기) · <b>ADC</b> = 아날로그-디지털 변환기 · <b>PE</b> = 보호 접지(protective earth)</span></figcaption>
+        </figure>
+        <p>열전대 신호는 작다. K형 500 °C에서 기전력은 20.6 mV, 감도는 42.6 µV/K다. <strong>1 µV가 0.023 °C</strong>이므로, 모터·인버터·용접기·접지 전위차가 만드는 µV~수백 µV의 잡음은 그대로 0.02~수 °C의 온도 오차가 된다. 이 신호를 지키는 원칙은 「접지 루프를 만들지 말고, 공통모드 잡음을 차동으로 지워라」한 줄로 요약된다.</p>
+        <p>첫째, <strong>접합은 띄운다(비접지형)</strong>. 측정 접합을 쉬스·보호관·본체와 전기적으로 분리하면 접지 루프가 생길 자리가 없다. 접지를 꼭 해야 하는 <strong>접지형 접합</strong>이면, 접지는 <strong>계기 한 점</strong>에서만 한다. 둘째, <strong>차폐는 한쪽 끝(계기)에서만</strong> 접지한다. 양쪽을 접지하면 두 접지점의 전위차가 차폐에 전류를 흘려 오히려 큰 잡음을 만든다. 셋째, 두 소선을 <strong>꼬아 쌍선(twisted pair)</strong>으로 꼬면 대전류 도선 주위의 자기장이 만드는 유도 면적이 서로 지워진다. 넷째, 계측기는 <strong>차동 입력</strong>으로 두 소선 사이 전압을 읽고, 공통모드 전압을 CMRR(공통모드 제거비)로 누른다. 다섯째, 디지털 쪽에서는 <strong>50/60 Hz 노치 필터와 저역 통과</strong>(예: SBR-50 풍동의 경우 60 Hz 노치 + 3차 버터워스 75 Hz + 0.1 s 이동평균)로 남은 잡음을 깎는다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-7. 열전대 배선·접지·차폐 점검표 — 현장에서 잡음을 좁히는 순서</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">좋은 방법</th><th scope="col">피할 것</th><th scope="col">까닭</th></tr></thead>
+            <tbody>
+              <tr><td>접합 절연</td><td>비접지(절연형) 접합, 쉬스·보호관은 본체와 분리</td><td>접합과 쉬스를 본체에 그대로 대고 접지</td><td>접지 루프와 열적 분로가 생긴다</td></tr>
+              <tr><td>차폐 접지</td><td>차폐는 계기 한쪽 끝에서만 PE에 접지</td><td>양쪽 다 접지</td><td>접지 전위차가 차폐에 루프 전류를 만든다</td></tr>
+              <tr><td>배선 형태</td><td>두 소선 꼬임 쌍선, 대전류·인버터 도선과 떨어뜨리기</td><td>소선을 대전류 버스 옆에 나란히</td><td>유도 면적·용량 결합이 커진다</td></tr>
+              <tr><td>입력 방식</td><td>차동 입력 + 절연형 증폭기(공통모드 제거)</td><td>단일 입력·비절연</td><td>공통모드 잡음이 신호로 들어온다</td></tr>
+              <tr><td>증폭기 위치</td><td>접합 가까이에 소형 전치 증폭·ADC(디지털로 전송)</td><td>µV 신호를 긴 아날로그 선으로</td><td>긴 선이 안테나가 된다</td></tr>
+              <tr><td>필터</td><td>50/60 Hz 노치 + 저역 통과(시정수보다 짧은 차단)</td><td>필터 없이 원시 신호만</td><td>전원 잡음·앨리어싱</td></tr>
+              <tr><td>보상도선</td><td>같은 타입·같은 극성, 이음점은 한 등온 단자대에</td><td>타입 혼용·극성 반전·접속점 온도차</td><td>없는 열전쌍을 만든다</td></tr>
+              <tr><td>단자 청결</td><td>단자 조이기, 산화·오염 제거, 구리 단자의 온도 같게</td><td>느슨한 나사·부식 단자</td><td>접촉 저항·열기전력 오차</td></tr>
+              <tr><td>CJC 센서</td><td>단자 바로 옆, 등온 블록, ±0.5 K 이하</td><td>단자에서 먼 곳에 센서</td><td>단자–센서 온도차가 그대로 오차</td></tr>
+              <tr><td>접지 위치</td><td>계기 한 점 접지, 절연 전원</td><td>여러 점 접지·비절연 전원</td><td>접지 루프·공통모드 전압</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">각 항목은 3부(이 절)와 9부 체크리스트에서 다시 다룬다.</p>
+        </figure>
+        <p>접지형 접합을 써야 하는 경우(용접으로 쉬스에 붙는 경우 등)에는 접지 루프 전압을 먼저 확인한다. 두 접지점 사이에 50 Hz 전위차가 100 mV 있다면, 반쪽의 전위차 50 mV가 두 소선에 공통으로 얹히고 차동 입력의 CMRR이 100 dB여도 5 µV가 남는다(0.12 °C). 그래서 <strong>접지가 필요한 자리는 절연형(비접지) 열전대로 바꾸기만 해도 잡음이 사라지는</strong> 경우가 많다.</p>
+        <h3 id="s3-4">3-4 CJC를 빼먹으면 얼마나 틀리나 — 계산으로 보기</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-own2-cjc-error.png" width="2400" height="1281" loading="lazy" decoding="async" alt="냉접점 보상을 무시했을 때의 온도 오차 곡선">
+          <figcaption>그림 3-12. 냉접점 보상을 무시했을 때의 오차 — 측정 접합 200 °C, 냉접점 0~60 °C에서 타입별 (읽음 − 참값) [°C]. 거의 −T_cj에 비례한다(예: 25 °C에서 K형 −25.0 °C, J형 −23.0 °C, T형 −18.9 °C, E형 −20.3 °C). 예제 1은 측정 접합 508 °C·냉접점 25 °C·읽은 전압 20.000 mV의 경우로 −23.5 °C다. <span class="fig-src-line">자체 계산 · thermocouple_rtd_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>T_cj</b> = 냉접점(단자) 온도 [°C]</span></figcaption>
+        </figure>
+        <p>계산으로 보면 이렇다. 계측기가 20.000 mV를 읽었고(K형), 단자 온도가 25 °C라면 먼저 기준 함수로 E<sub>K</sub>(25 °C, 0 °C) = 1.0002 mV를 구해 <strong>E(T,0) = 20.000 + 1.0002 = 21.0002 mV</strong>로 만들고, 역함수로 <strong>T = 508.35 °C</strong>를 얻는다. 만약 CJC를 빼먹고 20.000 mV를 그대로 표에 넣으면 <strong>484.88 °C</strong>가 나온다 — <strong>−23.5 °C</strong> 틀린 값이다.</p>
+        <p>일반 규칙은 「보상했을 때의 오차 ≈ (냉접점 센서 오차) + (단자–센서 온도차)」다. CJC 센서가 ±0.5 K이고 열적 기울기가 0.2 K라면, K형 500 °C에서 온도 오차는 약 √(0.29²+0.12²) = 0.31 K가 된다(7부 예제 5의 불확도 예산). 이 값은 ADC 오프셋이나 선형화 잔차보다 큰 경우가 많아서, <strong>교정된 열전대라도 CJC 품질이 최종 정확도를 정한다</strong>.</p>
+
+        <h2 id="sec4">4. RTD — 백금 저항으로 온도를 읽는다</h2>
+        <h3 id="s4-1">4-1 그림 먼저 — Pt100의 저항은 온도의 함수다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-own3-pt100-cvd.png" width="2400" height="1058" loading="lazy" decoding="async" alt="Pt100·Pt1000 캘렌다-반 뒤센 곡선과 감도">
+          <figcaption>그림 3-13. Pt100·Pt1000의 캘렌다–반 뒤센 곡선과 감도 — (a) R(t): Pt100과 Pt1000은 같은 곡선을 10배 크기로 쓴다(0 °C 100/1000 Ω, 100 °C 138.51/1385.1 Ω). (b) 감도 dR/dt [Ω/K]는 0 °C에서 0.391 Ω/K, 100 °C에서 0.379 Ω/K, 500 °C에서 0.333 Ω/K로 온도가 오르면 조금씩 작아진다. 점선은 직선 근사 R₀(1+αt)의 온도 편차로, 600 °C에서 54 °C에 이른다 — 그래서 넓은 범위는 반드시 캘렌다–반 뒤센 식으로 읽는다. <span class="fig-src-line">자체 계산 · thermocouple_rtd_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Pt100</b> = 백금 100 Ω 소자(R₀ = 100 Ω) · <b>Pt1000</b> = 백금 1000 Ω 소자(R₀ = 1000 Ω)</span></figcaption>
+        </figure>
+        <p>백금 저항체는 0 °C에서 저항이 딱 100 Ω(Pt100) 또는 1000 Ω(Pt1000)인 백금 소자다. 온도가 오르면 백금 원자의 열 진동이 전자 흐름을 방해해 저항이 커지고, 그 관계는 0~850 °C에서 <strong>거의 직선</strong>이다. 0 °C 부근의 감도는 Pt100에서 0.391 Ω/K — 저항을 <strong>0.01 Ω</strong>까지 읽으면 0.026 °C, <strong>1 mΩ</strong>까지 읽으면 0.0026 °C를 구별할 수 있다. 이만큼 미세한 저항을 읽는 일이 RTD 계측의 전부다.</p>
+        <div class="callout">
+          <strong>식 (5) — 캘렌다–반 뒤센 식 (IEC 60751)</strong><br>
+          <img src="assets/img/meas-ch03-eq05.svg" alt="식 (5)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          t는 온도 [°C], R<sub>0</sub>은 0 °C 저항(100 Ω 또는 1000 Ω), A = 3.9083×10⁻³ °C⁻¹, B = −5.775×10⁻⁷ °C⁻², C = −4.183×10⁻¹² °C⁻⁴가 IEC 60751의 상수다. 0 °C 이상에서는 C항이 없으므로 2차식이고, 0 °C 아래에서만 C(t−100)t³ 항이 들어간다. 이 식이 「백금은 이런 저항을 가져야 한다」는 <strong>공칭 기준</strong>이며, 실제 소자는 허용차(표 3-9) 안에서 벗어난다. R₀ = 100 Ω을 넣으면 Pt100, 1000 Ω을 넣으면 Pt1000이 된다.
+        </div>
+        <div class="callout">
+          <strong>식 (6) — 온도계수 α와 감도 dR/dt — 저항 오차를 온도 오차로</strong><br>
+          <img src="assets/img/meas-ch03-eq06.svg" alt="식 (6)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          α는 「1 Ω·1 K당 몇 Ω 변하는가」인 공칭 온도계수다. 이 식으로 계산하면 α = (138.5055 − 100)/(100×100) = <strong>3.850×10⁻³ °C⁻¹</strong>(IEC 기종; 미국식은 3.916×10⁻³)이다. 둘째 식은 t = 100 °C에서의 감도로, Pt100이면 100×(3.9083×10⁻³ − 1.155×10⁻⁴) = <strong>0.3793 Ω/K</strong>다. 셋째 식은 저항 오차 ΔR [Ω]을 온도 오차로 바꾸는 식이다 — Pt100 100 °C에서 0.01 Ω은 0.026 °C, 0.1 Ω은 0.26 °C다.
+        </div>
+        <h3 id="s4-2">4-2 재료와 등급 — Pt · Ni · Cu, AA · A · B · C</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-8. RTD 재질 비교 — 백금(Pt)·니켈(Ni)·구리(Cu)</caption>
+            <thead><tr><th scope="col">재질</th><th scope="col">공칭 α [1/K]</th><th scope="col">R₀ (대표)</th><th scope="col">범위 [°C]</th><th scope="col">장점</th><th scope="col">단점</th></tr></thead>
+            <tbody>
+              <tr><td>백금(Pt)</td><td>0.00385 (IEC) / 0.003916 (US)</td><td>100 Ω, 1000 Ω</td><td>−200~600 (소자 850)</td><td>화학 안정·재현성 최고·범위 넓음·교정 기준</td><td>비싸다·고온에서 진동에 약함</td></tr>
+              <tr><td>니켈(Ni)</td><td>약 0.00618</td><td>100 Ω·1000 Ω</td><td>−60~250</td><td>감도가 백금의 약 1.6배 — 낮은 온도 분해능 유리</td><td>범위 좁음·비선형 큼·드리프트</td></tr>
+              <tr><td>구리(Cu)</td><td>약 0.00427</td><td>10 Ω·100 Ω</td><td>−100~260</td><td>값싸고 선형 좋음(±0.1 °C)</td><td>산화·저항 낮아 리드 저항 영향 큼</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">α는 0~100 °C 평균 온도계수다. IEC 60751은 공칭 α = 3.851×10⁻³ °C⁻¹을 기준으로 한다(실제 계산값 3.8505×10⁻³).</p>
+        </figure>
+        <p>계측·시험실에서는 <strong>백금</strong>이 사실상 유일한 선택이고, 그중에서도 Pt100이 주로 쓰인다. Pt1000은 같은 온도에서 저항이 10배라 <strong>리드 저항의 영향이 1/10</strong>이라는 장점이 있다(4-4절). 반대로 Pt1000은 자기발열이 같은 전류에서 10배 크므로, 여자 전류를 0.1~0.3 mA로 줄여야 한다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-9. IEC 60751:2022 허용차 등급 — AA·A·B·C</caption>
+            <thead><tr><th scope="col">등급</th><th scope="col">허용차 공식 [°C]</th><th scope="col">와이어형 유효 범위 [°C]</th><th scope="col">박막형 유효 범위 [°C]</th><th scope="col">100 °C에서 값 [°C]</th><th scope="col">500 °C에서 값 [°C]</th></tr></thead>
+            <tbody>
+              <tr><td>AA</td><td>±(0.10 + 0.0017|t|)</td><td>−50~250</td><td>0~150</td><td>±0.27</td><td>— (범위 밖)</td></tr>
+              <tr><td>A</td><td>±(0.15 + 0.0020|t|)</td><td>−100~450</td><td>−30~300</td><td>±0.35</td><td>(450 °C) ±1.05</td></tr>
+              <tr><td>B</td><td>±(0.30 + 0.0050|t|)</td><td>−196~600</td><td>−50~500</td><td>±0.80</td><td>±2.80</td></tr>
+              <tr><td>C</td><td>±(0.60 + 0.0100|t|)</td><td>−196~600</td><td>−50~600</td><td>±1.60</td><td>±5.60</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">공식은 IEC 60751:2022 Table 2(완성된 온도계)의 것이다. 같은 표준에 「1/3 DIN B」라는 산업 관행 등급이 있는데, 수식은 AA와 같고 유효 범위만 다르다. 등급은 반드시 유효 범위와 함께 적는다 — 범위 밖에서는 등급이 보증되지 않는다.</p>
+        </figure>
+        <p>등급을 계산해 보면 B급이 산업 기본(100 °C에서 ±0.80 °C), A급이 실험실 기본(±0.35 °C), AA급이 정밀(±0.27 °C)이다. 500 °C에서는 A급도 ±(0.15+1.0) = ±1.15 °C, B급은 ±2.80 °C로 벌어진다. <strong>개별 교정</strong>을 하면 이 허용차를 수십 mK급 불확도로 줄일 수 있지만, 드리프트·자기발열·리드 오차는 별도로 관리해야 한다.</p>
+        <h3 id="s4-3">4-3 회로 — 전압 분배에서 4선 비례 측정까지</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f12-rtd-divider.png" width="2400" height="583" loading="lazy" decoding="async" alt="RTD 4선 전압 분배 회로(r1~r4 리드 저항, RTD, 기준저항 RN)">
+          <figcaption>그림 3-14. RTD 저항을 전압 분배로 읽는 회로 — 전원 PS가 가변저항 Rvar와 직렬로 RTD·기준저항 RN에 전류를 보내고, 4선 단자(1·2·3·4)로 RTD 양단 전압 U_RTD와 RN 양단 전압 U_RN을 각각 읽어 그 비로 저항을 구한다. 도선 저항 r1~r4를 그림처럼 나누어 두면, 4선 측정에서 전류가 흐르는 r1·r4의 전압 강하가 전압 측정(1·2번 단자)에 섞이지 않음을 알 수 있다. <span class="fig-src-line">J. Li, H. Pei, O. Kochan, C. Wang &amp; R. Kochan, <i>Sensors</i> 24(24) 7991 (2024), Fig 1 · doi:10.3390/s24247991 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>PS</b> = 전원(power supply) · <b>Rvar</b> = 가변저항 — 전류 조정 · <b>RTD</b> = 백금 측온저항체 · <b>RN</b> = 기준저항 · <b>r1~r4</b> = 도선(리드) 저항 4개 · <b>U_RTD</b> = RTD 양단 전압 · <b>U_RN</b> = 기준저항 양단 전압</span></figcaption>
+        </figure>
+        <p>가장 단순한 RTD 회로는 <strong>전압 분배</strong>다. 기준저항 R<sub>N</sub>과 RTD를 직렬로 두고 전류를 흘려 RTD 양단 전압 V = I·R(T)를 읽는다. 그런데 이 I가 기준저항의 실제 값·전원 변동·온도에 따라 흔들리면 저항이 틀린다. 그래서 그림 3-14처럼 <strong>R<sub>N</sub> 양단 전압도 함께 읽어 비(ratio)로 저항을 구한다</strong> — I가 줄어도 두 전압이 같은 비로 줄어 상쇄된다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f09-rtd-itt.png" width="2400" height="2578" loading="lazy" decoding="async" alt="2선·3선 Pt100 지능형 온도 변환기 회로와 등가회로">
+          <figcaption>그림 3-15. 2선·3선 Pt100을 한 회로로 받는 지능형 온도 변환기(ITT) — (a) 변환기 회로: 기준저항 R, 스위치 P_s·P_0·P_1·P_f로 센서 저항 R_s(3선식 3·4번 단자, 2선식은 보상 루프)와 자동교정용 표준저항 R_st0·R_st1·R_stf를 번갈아 골라 A/D로 읽고 μP가 보정한다. (b) 등가회로: 3선식에는 리드 저항 R_lw가 세 가닥, 2선식에는 두 가닥(2·4번 선로)에 들어가며, 스위치 온저항 R_Ps와 도선 저항 R_12·R_(14)까지 함께 표시해 어느 저항이 측정 전압 V13에 섞이는지 보여 준다. <span class="fig-src-line">W. Miczulski, M. Krajewski, S. Sienkowski, E. Kawecka &amp; A. Perec, <i>Sensors</i> 24(23) 7689 (2024), Fig 1 · doi:10.3390/s24237689 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>3-wire</b> = 3선식 RTD 배선 · <b>2-wire</b> = 2선식 RTD 배선 · <b>compensating loop</b> = 보상 루프 — 2선식의 리드 저항을 상쇄하는 고리 · <b>R</b> = 기준저항 · <b>R_s</b> = 센서 저항(Pt100) · <b>R_st0/R_st1/R_stf</b> = 자동교정용 표준저항 · <b>P_s/P_0/P_1/P_f</b> = 선택 스위치 · <b>A/D</b> = 아날로그-디지털 변환기 · <b>μP</b> = 마이크로프로세서 · <b>V13</b> = 1–3번 단자 사이 측정 전압 · <b>R_lw</b> = 리드(도선) 저항 · <b>R_Ps 등</b> = 스위치 온저항 · <b>T, T′</b> = 센서 온도와 계산된 온도</span></figcaption>
+        </figure>
+        <p>산업용 계측기(ADC)에서는 <strong>여자 전류원 + 비례 측정</strong>이 표준이다. 그림 3-16은 4채널 Pt100 입력을 24비트 Σ-Δ ADC(ADS124S08)에 붙인 회로다. ADC 내부의 전류원이 센서와 기준저항을 직렬로 흘려 기준저항 양단 전압을 ADC 기준 전압으로 쓰면, ADC 코드는 <strong>R<sub>RTD</sub> = R<sub>BIAS</sub> · n/(2²³ · gain)</strong>으로 저항이 된다(논문 식 (5), R<sub>BIAS</sub> 2.2 kΩ, 여자 750 µA). 전류가 변해도 코드가 변하지 않는 비례 측정이다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f10-rtd-4wire.png" width="2400" height="1928" loading="lazy" decoding="async" alt="ADS124S08 기반 4선 RTD 인터페이스 회로도">
+          <figcaption>그림 3-16. 4선 RTD 인터페이스 회로(ADS124S08PBS, 24비트 Σ-Δ ADC) — Pt100 네 개(TEMP-1~4)가 각각 6.98 kΩ(1 %) 저항 두 개와 커패시터로 된 RC 필터를 거쳐 ADC 입력 AIN0~AIN11에 들어간다. 센서마다 4선(1·2·3·4)이 따로 나와 전류 도선과 전압 감지 도선이 분리된다. 회로 아래쪽 R73(4.42 kΩ)과 R72가 기준저항이며, 논문은 차동 필터 차단주파수 f(−3 dB) = 240.84 Hz(0 °C Pt100)를 썼다. <span class="fig-src-line">A. Dolara, A. Cabrera-Tobar, E. Ogliari, S. Leva &amp; L. Hanne, <i>Electronics</i> 13(16) 3104 (2024), Fig A5 · doi:10.3390/electronics13163104 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>TEMP-1~4</b> = Pt100 입력 단자 4개 (1·2·3·4번 핀) · <b>R75~R81</b> = 6.98 kΩ 1 % 직렬 저항 (RC 필터) · <b>C65~C74</b> = 필터 커패시터 (1.7 nF·47 nF) · <b>AIN0~AIN11</b> = ADS124S08 아날로그 입력 · <b>ADS124S08IPBS</b> = 24비트 Σ-Δ ADC (IC10) · <b>AVDD / DVDD / IOVDD</b> = 아날로그·디지털·I/O 전원 · <b>REFP0 / REFN0</b> = 기준 전압 입력 · <b>REFOUT / REFCOM</b> = 기준 전압 출력 / 공통 · <b>START/SYNC</b> = 변환 시작·동기 · <b>RESET</b> = 리셋 · <b>CS</b> = 칩 선택 · <b>SCLK</b> = 직렬 클럭 · <b>DIN / DOUT/DRDY</b> = 데이터 입력 / 데이터 출력·준비 · <b>DRDY</b> = 데이터 준비 · <b>DGND</b> = 디지털 접지</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f11-rtd-3wire.png" width="2400" height="1632" loading="lazy" decoding="async" alt="3선 저항 센서 프런트엔드 두 방식(쌍 다이오드·스위치)과 파형">
+          <figcaption>그림 3-17. 3선 저항 센서의 두 가지 아날로그 프런트엔드 — (a) 쌍 다이오드 D₁·D₂로 전류를 번갈아 흘려 센서 Rx의 두 리드 저항 Rw1·Rw2를 서로 지우는 방식, (b) 스위치 X·Y로 같은 일을 하는 방식, (c) 주요 절점 전압 파형: 구형파 v_in에 대해 v_o1이 V_P·V_N 사이를 오가고, 저역통과 필터 LPF를 거친 v_o2가 그 평균(직류)으로 된다. R_ref는 기준저항, I_ref는 기준 전류다. <span class="fig-src-line">F. Reverter, <i>Sensors</i> 24(2) 422 (2024), Fig 1 · doi:10.3390/s24020422 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>v_in</b> = 입력 구형파(교류 여자) · <b>R_ref</b> = 기준저항 · <b>I_ref</b> = 기준 전류 · <b>D1, D2</b> = 쌍 다이오드 · <b>R_w1, R_w2, R_w3</b> = 3선의 각 리드 저항 · <b>R_x</b> = 센서 저항(Pt100) · <b>A</b> = 센서 단자 · <b>LPF</b> = 저역통과 필터 · <b>v_o1 / v_o2</b> = 필터 전 / 후 출력 · <b>X, Y</b> = 스위치 단자 · <b>V_ref / −V_ref</b> = 입력 전압 레벨 · <b>V_P / V_N</b> = 출력 전압 레벨 · <b>T</b> = 주기</span></figcaption>
+        </figure>
+        <h3 id="s4-4">4-4 2선·3선·4선 — 리드 저항은 어떻게 지우나</h3>
+        <p>RTD의 적은 저항(0.01 Ω이 0.026 °C)을 생각하면, 수 m의 도선 저항(가닥당 0.1~1 Ω)은 그냥 둘 수 없다. 도선 저항이 저항 측정에 어떻게 섞이는지가 배선 방식(2선·3선·4선)을 정한다. 식 (7)이 세 방식을 한 줄로 보여 준다.</p>
+        <div class="callout">
+          <strong>식 (7) — 2선·3선·4선 — 도선 저항이 측정 저항에 들어가는 방식</strong><br>
+          <img src="assets/img/meas-ch03-eq07.svg" alt="식 (7)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          R<sub>L</sub>은 한 가닥의 리드 저항 [Ω], r<sub>1</sub>·r<sub>2</sub>는 3선식의 두 전류 도선 저항이다. <strong>2선식</strong>은 전류가 흐르는 두 가닥의 저항이 그대로 2R<sub>L</sub> 더해진다. <strong>3선식</strong>은 r<sub>1</sub>과 r<sub>2</sub>가 거의 같으면(같은 굵기·같은 길이·같은 온도) 차이 r<sub>1</sub>−r<sub>2</sub>≈0으로 지워진다 — 세 번째 가닥은 전압 측정 전용이다. <strong>4선식(켈빈 연결)</strong>은 전류를 흘리는 두 가닥과 전압을 재는 두 가닥을 완전히 분리해 리드 저항을 0으로 만든다(전압 측정에는 전류가 거의 흐르지 않는다).
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-own4-lead-error.png" width="2400" height="1308" loading="lazy" decoding="async" alt="2선·3선 RTD 리드 저항 오차 곡선">
+          <figcaption>그림 3-18. 도선 저항이 만드는 온도 오차 — 실제 온도 −100~500 °C에서 (읽음 − 참값) [°C]. 2선식 Pt100은 가닥당 리드 저항 0.1 Ω·0.5 Ω·1.0 Ω에서 각각 +0.5~+0.8 °C, +2.6~+3.1 °C, +5.3~+6.2 °C의 오차를 낸다(온도가 오를수록 감도가 작아져 오차가 커진다). Pt1000(같은 0.5 Ω)은 1/10(±0.26~0.31 °C), 3선식 Pt100은 불평형 r₁−r₂ = 0.05 Ω일 때 −0.13 °C다. 예제 3은 100 °C·리드 0.5 Ω의 값들이다. <span class="fig-src-line">자체 계산 · thermocouple_rtd_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>R_L</b> = 가닥당 리드(도선) 저항 [Ω]</span></figcaption>
+        </figure>
+        <p>숫자로 보면 확실하다. Pt100에 0.5 Ω짜리 도선 두 가닥(왕복 1.0 Ω)을 쓰면, 100 °C에서 저항이 138.51 Ω 대신 139.51 Ω으로 읽혀 <strong>+2.64 °C</strong> 틀린다. 같은 도선이라도 Pt1000은 1000 Ω 대비라 <strong>+0.26 °C</strong>로 1/10이다. 3선식에서 두 도선의 저항이 0.05 Ω만 달라도 <strong>−0.13 °C</strong>가 남고, 4선식은 <strong>0 °C</strong>다. 그래서 정밀 실험실은 4선식, 산업 현장은 3선식, 저비용·짧은 배선·저정확도는 2선식을 쓴다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-10. 2선·3선·4선 RTD 배선 비교</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">2선식</th><th scope="col">3선식</th><th scope="col">4선식(켈빈)</th></tr></thead>
+            <tbody>
+              <tr><td>도선 수</td><td>2</td><td>3</td><td>4</td></tr>
+              <tr><td>리드 저항 처리</td><td>2R_L 그대로 더해짐</td><td>r₁−r₂만 남음(같으면 0)</td><td>완전 분리 — 0</td></tr>
+              <tr><td>잔여 오차 예(Pt100 100 °C)</td><td>0.5 Ω/가닥 → +2.64 °C</td><td>불평형 0.05 Ω → −0.13 °C</td><td>0 (전류·전압 분리)</td></tr>
+              <tr><td>회로 복잡도</td><td>가장 단순(전압 분배)</td><td>중간(다이오드·스위치·차동)</td><td>높음(ADC 채널·필터 2쌍)</td></tr>
+              <tr><td>쓰는 곳</td><td>짧은 배선·개략 측정·저가 계기</td><td>산업 현장·계기함~센서 수 m</td><td>정밀 실험실·교정·Pt100 기준</td></tr>
+              <tr><td>주의</td><td>도선 길이·굵기·온도 변화가 그대로 오차</td><td>세 가닥이 같은 굵기·경로·온도여야</td><td>전류 도선과 전압 도선을 섞지 말 것</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">실제 계측기는 4선 전용이고 3선·2선은 점퍼로 바꿔 쓴다(그림 3-16의 ADS124S08 회로가 그 예다).</p>
+        </figure>
+        <p>여기서 빠뜨리면 안 되는 것이 <strong>자기발열(self-heating)</strong>이다. RTD는 저항을 재려면 전류를 흘려야 하고, 그 전류가 저항에서 열 P = I²R을 만든다. 소자 자신이 그 열로 온도가 올라가므로, 읽는 온도는 주위보다 ΔT<sub>sh</sub> = S<sub>sh</sub>·I²R만큼 높다. S<sub>sh</sub>는 <strong>자기발열계수</strong>로 °C/mW 단위이며, 받침·매질(공기·물·금속)에 따라 0.003~0.25 °C/mW까지 다르다.</p>
+        <div class="callout">
+          <strong>식 (8) — RTD 자기발열 — 전류의 제곱에 비례한다</strong><br>
+          <img src="assets/img/meas-ch03-eq08.svg" alt="식 (8)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          ΔT<sub>sh</sub>는 자기발열로 올라간 온도 [°C], S<sub>sh</sub>는 자기발열계수 [°C/mW], P는 소자에 가해진 전력 [mW] = I²R이다. 여기서 I [mA]·R [Ω]로 계산하면 I²R의 단위가 mW가 된다(예: 1 mA² × 138.5 Ω = 0.1385 mW). S<sub>sh</sub> = 0.02 °C/mW인 Pt100(100 °C)을 1 mA로 읽으면 ΔT = 0.0028 °C, 5 mA면 0.069 °C, 10 mA면 0.277 °C다. 자기발열계수는 소자 설계와 열 접촉(공기·물·금속 받침)에 따라 크게 다르다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-own7-self-heating.png" width="2400" height="1281" loading="lazy" decoding="async" alt="Pt100 자기발열 대 측정 전류 곡선">
+          <figcaption>그림 3-19. Pt100 자기발열 ΔT = S·I²R — 100 °C(Pt100, 138.5 Ω)에서 측정 전류 0.1~10 mA, 자기발열계수 0.005·0.02·0.05 °C/mW 세 경우. 1 mA에서는 0.0007~0.007 °C로 무시할 수 있지만, 5 mA에서는 0.017~0.17 °C, 10 mA에서는 0.07~0.69 °C로 커진다. 점선은 0.01 °C와 0.1 °C 선이다. <span class="fig-src-line">자체 계산 · thermocouple_rtd_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>S_sh</b> = 자기발열계수 [°C/mW]</span></figcaption>
+        </figure>
+        <p>Li 등(2024)은 RTD 자기발열 보정을 연구하며, ADC(AD7714)로 읽을 때 자기발열 오차를 0.008 °C로 추정했고, 보정 후 잔차는 5 mA 이하에서 0.0002 °C, 최악(8 mA)에서도 0.001 °C로 줄었다고 보고했다. Otomański 등(2025)은 현장(in situ)에서 자기발열을 평가해 <strong>받침·매질에 맞는 측정 전류를 고르는</strong> 방법을 제시했다. 실무 규칙은 간단하다 — <strong>Pt100은 1 mA 이하, Pt1000은 0.1~0.3 mA 이하</strong>로 읽고, 정밀 측정은 전류를 두 값(예: 1 mA와 0.2 mA)으로 바꿔 ΔT ∝ I² 관계로 외삽해 자기발열을 0으로 만든다.</p>
+        <p>마지막으로 ADC 해상도를 감각으로 잡아 보자. 24비트 Σ-Δ ADC에 기준저항 2.2 kΩ·여자 750 µA를 쓰면 Pt100 100 °C에서 센서 전압은 750 µA × 138.5 Ω = 103.9 mV, 기준저항 전압은 1.65 V다. 2²³ = 8.39×10⁶ 단계로 103.9 mV를 나누면 1단계가 12.4 nV — 저항으로는 <strong>16 µΩ</strong>에 해당한다. 이론 해상도가 아니라 <strong>잡음·드리프트·기준저항 정확도</strong>가 한계라는 점이 중요하다. Miczulski 등(2024)의 계산에서도 표준저항 정확도 0.005 %일 때 0~200 °C의 99 % 신뢰구간 불확도가 수십 mK였고, 0.001 %로 올리면 수 mK로 줄었다(그림 3-36).</p>
+
+        <h2 id="sec5">5. 동적 응답 · 오차 · 초고속 동축·박막 열전대</h2>
+        <h3 id="s5-1">5-1 그림 먼저 — 접합은 열수지로 산다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f14-junction-heat.jpg" width="2000" height="1206" loading="lazy" decoding="async" alt="열전대 접합의 열수지 모식도(대류·복사·전도)">
+          <figcaption>그림 3-20. 열전대 접합(비드)의 열수지 — 접합 온도 T_b는 기체에서 오는 대류(Q_conv)와 복사(Q_radg), 주위(벽)로 나가는 복사(Q_rads), 두 소선을 따라 전도되는 열(Q_cond,1·Q_cond,2)이 균형을 이룬 온도다. 정상 상태에서 이 넷의 합이 0이므로, 어느 한 항이 커지면 T_b는 기체 온도 T_g에서 멀어진다. <span class="fig-src-line">L. Zhang, Y. Lu, Q. Huang, P. Wang &amp; J. Chang, <i>Energies</i> 18(3) 468 (2025), Fig 2 · doi:10.3390/en18030468 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Q_conv</b> = 기체→접합 대류 열 (convection) · <b>Q_radg</b> = 기체·화염 복사(접합이 받는 복사) · <b>Q_rads</b> = 접합이 주위(벽)로 내보내는 복사 · <b>Q_cond,1 / Q_cond,2</b> = 소선 1·2를 따라 전도되는 열 · <b>T_b</b> = 접합(비드) 온도 · <b>T_g</b> = 기체 온도 · <b>T∞</b> = 주위(벽) 온도 · <b>wire 1 / wire 2</b> = 소선 1 / 소선 2</span></figcaption>
+        </figure>
+        <p>열전대가 읽는 것은 기체 온도가 아니라 <strong>접합이 주위와 열수지를 이룬 온도</strong>다. 기체에서 대류로 들어오는 열과 접합이 벽·주위로 내보내는 복사, 소선을 따라 빠져나가는 전도가 균형을 이루는 지점이 접합 온도다. 그래서 오차도 그 항들에서 생긴다 — <strong>동적 지연</strong>(열평형에 이르는 시간), <strong>복사 오차</strong>(벽이 차가우면 낮게, 뜨거우면 높게), <strong>전도 오차</strong>(소선을 따라 열이 빠져나감), <strong>회복 오차</strong>(초음속에서 총온도를 다 회복하지 못함)다.</p>
+        <div class="callout">
+          <strong>식 (9) — 1차계 열응답 — 시정수 τ</strong><br>
+          <img src="assets/img/meas-ch03-eq09.svg" alt="식 (9)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          접합을 질량 ρcV [J/K](밀도 kg/m³ × 비열 J/(kg·K) × 부피 m³)에 대류로 열이 들어오는 1차계로 보는 식이다. h는 대류 열전달계수 [W/(m²·K)], A는 접합 표면적 [m²]다. 구 접합(V = πd³/6, A = πd²)이면 τ = ρc·d/(6h)로 <strong>지름에 비례하고 h에 반비례</strong>한다. 계단 온도 변화 ΔT에 대해 응답은 T(t) − T<sub>0</sub> = ΔT(1 − e<sup>−t/τ</sup>)이고, 63.2 %에 이르는 시간이 τ, 90 %에 이르는 시간 t<sub>90</sub> = 2.2τ다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-own5-step-response.png" width="2400" height="1034" loading="lazy" decoding="async" alt="열전대 계단응답과 시정수 대 지름 곡선">
+          <figcaption>그림 3-21. 열전대의 동적 응답 — (a) 1차계 계단응답: τ = 0.4·1.0·2.5·4.3 s일 때 t_90 = 2.2τ(0.9·2.2·5.5·9.5 s). (b) 구 접합 시정수 τ = ρc·d/(6h) [s]를 지름 0.05~3 mm, h = 100~800 W/(m²·K)에서 그린 것. K형 합금의 ρ = 8,730 kg/m³, c = 448 J/(kg·K)을 썼다. 0.25 mm 비드는 h = 200에서 0.81 s, 1.2 mm 비드는 3.91 s, 3 mm는 9.8 s다. 녹색 띠(10~100 ms)는 박막·동축 열전대 영역이다. <span class="fig-src-line">자체 계산 · thermocouple_rtd_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>τ</b> = 시정수 [s] — 63.2 % 도달 시간</span></figcaption>
+        </figure>
+        <p>시정수를 줄이는 길은 셋이다 — <strong>지름을 줄이거나</strong>(τ ∝ d), <strong>h를 키우거나</strong>(유속·밀도를 높이거나 통기 구멍으로 접합에 기체를 직접 닿게), <strong>질량을 줄이거나</strong>(박막·동축). 숫자로 보자. K형 합금(ρ ≈ 8,730 kg/m³, c ≈ 448 J/(kg·K))으로 만든 1.2 mm 비드가 유속이 있는 공기(h ≈ 200 W/(m²·K))에 놓이면 τ = 8,730×448×0.0012/(6×200) = <strong>3.91 s</strong>, 0.25 mm 비드는 <strong>0.41 s</strong>다. 같은 1.2 mm 비드라도 지름이 작아져 정지 공기처럼 Nu→2(h = 2k/d)가 지배하면 τ ∝ d²로 더 빨리 줄어든다(0.05 mm 비드 27 ms).</p>
+        <p>고온로처럼 <strong>복사가 지배</strong>하면 시정수는 온도에 따라 달라진다. 복사 열전달계수 h<sub>rad</sub> = 4εσT³는 T³로 커지므로, 온도가 오를수록 시정수 τ = ρcV/(h<sub>rad</sub>A)는 <strong>짧아진다</strong>. 그림 3-22는 K형 열전대를 300~700 °C 관상로에 넣어 잰 시정수로, 300 °C에서 102 s였던 것이 700 °C에서 48.8 s로 거의 절반이 되었다. 그래서 「시정수 1 s」라는 사양은 온도·유속·매질을 함께 적지 않으면 의미가 없다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f16-tc-timeconst.png" width="1728" height="1364" loading="lazy" decoding="async" alt="K형 열전대 시정수 대 로 온도 곡선(300~700 °C)">
+          <figcaption>그림 3-22. 고온 관상로에서 잰 K형 열전대의 시정수 — 로 온도 300·350·400·450·500·550·600·650·700 °C에서 각각 101.99·95.1·87.4·80.5·74.0·67.5·60.3·54.8·48.8 s(논문 값). 온도가 오르면 복사 열전달계수가 T³로 커져 시정수가 짧아진다. 빨간 삼각 = 측정값, 파란 선 = 맞춤 곡선. <span class="fig-src-line">Y. Li, Z. Zhang, X. Hao &amp; W. Yin, <i>Applied Sciences</i> 8(12) 2585 (2018), Fig 10 · doi:10.3390/app8122585 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Time constant</b> = 시정수 [s] · <b>Fitting curve</b> = 맞춤 곡선 · <b>Temperature</b> = 로 온도 [°C]</span></figcaption>
+        </figure>
+        <p>RTD도 같은 1차계지만 대개 훨씬 느리다. 그림 3-23은 Pt100을 22 °C에서 150 °C로 옮겼을 때의 응답으로, 깨끗한 센서는 시정수 26 s, 페인트가 묻으면 40 s, 절연 테이프가 감기면 48 s, 에폭시 수지가 굳으면 57 s였다. <strong>오염·코팅만으로 시정수가 2배 이상</strong> 길어진다 — 교정 전 대기 시간을 잡을 때 시정수의 5배(5τ)를 기다려야 하는데, 에폭시가 묻은 센서는 285 s를 기다려야 한다는 뜻이다. 그렇지 않으면 교정값 자체가 온도 기울기만큼 틀어진다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f13-rtd-timeconst.png" width="2400" height="1503" loading="lazy" decoding="async" alt="RTD 시정수 — 깨끗한 센서·페인트·절연 테이프·에폭시 비교">
+          <figcaption>그림 3-23. RTD(Pt100)의 시정수 — 목표 온도 150 °C로 옮긴 뒤의 응답. 깨끗한 센서(빨강)는 63.2 % 도달까지 26 s, 페인트(초록) 40 s, 절연 테이프(isolation, 하늘색) 48 s, 에폭시 수지(검정) 57 s다. 세로 파란 점선이 시정수(63.2 %) 선, 굵은 파란 선이 목표 온도 150 °C다. 표면 오염이 열저항을 더해 시정수를 2배 이상 늘린다. <span class="fig-src-line">M. Klebba, A. Frącz, M. Brodzicki, A. Rzepkowska &amp; M. Wąż, <i>Sensors</i> 24(2) 487 (2024), Fig 5 · doi:10.3390/s24020487 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>clean</b> = 깨끗한 센서 · <b>paint</b> = 페인트가 묻은 센서 · <b>isolation</b> = 절연 테이프를 감은 센서 · <b>epoxy resin</b> = 에폭시 수지가 굳은 센서 · <b>target temperature</b> = 목표 온도(150 °C) · <b>time constat</b> = 시정수 선(63.2 %) — 원문 표기 그대로</span></figcaption>
+        </figure>
+        <p>디지털 필터도 시정수에 더해진다. 계측기의 저역 통과 필터나 이동평균이 시정수 τ<sub>f</sub>를 가지면 전체 응답은 1차계 두 개를 직렬로 건 것과 비슷해져, 상승시간은 <strong>t<sub>90</sub> ≈ √(t<sub>90,TC</sub>² + t<sub>90,f</sub>²)</strong>로 늘어난다. 예를 들어 τ 0.4 s 비드(t<sub>90</sub> 0.88 s)에 0.5 s 이동평균(t<sub>90</sub> 약 1.1 s)을 걸면 t<sub>90</sub>은 1.4 s가 된다. 빠른 현상을 잰다고 필터를 끄면 잡음이, 켜면 응답이 손해다 — 그래서 <strong>필터 시정수는 센서 시정수보다 짧게</strong> 잡는다.</p>
+        <div class="callout">
+          <strong>식 (10) — 특성 시간 — t₉₀·차단주파수·구 주위 열전달계수</strong><br>
+          <img src="assets/img/meas-ch03-eq10.svg" alt="식 (10)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          t<sub>90</sub>은 응답이 90 %에 이르는 시간(1차계는 2.2τ) [s], f<sub>−3 dB</sub>는 응답 이득이 −3 dB로 떨어지는 차단주파수 [Hz], τ는 시정수 [s]다. 오른쪽 두 식은 구 주위 대류 열전달계수 h [W/(m²·K)]를 구하는 <strong>Ranz–Marshall 상관식</strong>이다 — Nu = hd/k (누셀 수), Re = ρUd/μ (레이놀즈 수), Pr = μc<sub>p</sub>/k (프란틀 수), k는 기체 열전도율 [W/(m·K)], d는 비드 지름 [m]다. Re가 작으면 Nu→2가 되어 h ≈ 2k/d(정지 기체의 전도만으로 식는다). 이 식으로 h를 구해 식 (9)에 넣으면 시정수를 먼저 어림할 수 있다.
+        </div>
+        <h3 id="s5-2">5-2 전도 오차와 침입 길이 — 얼마나 깊이 넣어야 하나</h3>
+        <p>열전대를 벽면·배관·로에 꽂을 때 가장 흔한 실수는 <strong>너무 얕게</strong> 넣는 것이다. 접합에서 소선을 따라 열이 빠져나가면(전도), 접합은 기체·벽 온도보다 차가워진다. 이 전도 오차는 침입 길이(immersion length)가 지름의 몇 배인지로 정해진다. 그림 3-24는 침입 길이를 「열전대 지름의 배수」로 잰 상대 오차인데, <strong>2 지름에서 약 10 %, 4 지름에서 약 2 %, 8 지름에서 약 0.1 %, 12 지름에서 약 0.003 %, 16 지름에서 0.0001 %</strong>로 떨어진다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f21-immersion-error.png" width="2400" height="1422" loading="lazy" decoding="async" alt="열전대 침입 길이 대 상대 오차 곡선 (지름 배수)">
+          <figcaption>그림 3-24. 열전대 침입 길이에 따른 상대 오차 — 가로축은 침입 길이(열전대 지름의 배수, 0~16), 세로축은 상대 오차 [%](로그 눈금, 0.0001~100 %). 1 지름이면 20 % 안팎, 2 지름이면 약 10 %, 4 지름이면 약 2 %, 8 지름이면 약 0.1 %로 떨어지며, 16 지름이면 0.0001 %까지 간다. (가로축 영문 표기 lenght는 원문 그대로.) <span class="fig-src-line">F. Rinaldi &amp; B. Najafi, <i>Sensors</i> 13(11) 15633 (2013), Fig 2 · doi:10.3390/s131115633 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Thermocouple immersion lenght</b> = 열전대 침입 길이 [지름 배수] — 원문 표기 · <b>Percentage relative error</b> = 상대 오차 [%] (로그 눈금)</span></figcaption>
+        </figure>
+        <p>그래서 실무 규칙은 <strong>「침입 길이 ≥ 8~10 지름(0.1 % 목표) · 정밀하면 15 지름」</strong>이다. 3 mm 쉬스 열전대라면 24~30 mm, 정밀하면 45 mm를 넣어야 한다. 벽에 구멍을 뚫기 어려우면 <strong>열웰(thermowell)</strong>을 달아 깊이를 확보하거나, 소선을 가늘게 해 전도 단면을 줄이거나, 접합 근처에 열 저항이 큰 세라믹 접착제로 소선을 고정해 소선 쪽 열길이를 끊는다. 반대로 「얕게 넣고 빠르게」는 복사·전도 오차를 둘 다 키운다.</p>
+        <p>또 하나, <strong>소선의 접촉</strong>이다. 그림 3-25처럼 비드에서 조금 떨어진 곳에서 두 소선이 스쳐 닿으면, 그 접촉점이 <strong>또 하나의 접합</strong>이 되어 두 접합이 병렬로 놓인 것과 같아진다. 접촉점 온도가 비드 온도와 다르면 없는 기전력을 더하거나 깎는다(Energies 2025의 C형 열전대 연구가 이 접촉 상태를 따로 다뤘다). 그래서 소선에는 <strong>절연 세라믹 비드(insulator bead)를 끼워 간격을 유지</strong>하고, 비드 주위에서 소선이 꼬이지 않게 정리한다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f27-wire-contact.png" width="1322" height="504" loading="lazy" decoding="async" alt="열전대 소선의 접촉점 — 비드 외의 접합이 오차를 만든다">
+          <figcaption>그림 3-25. 열전대 소선의 접촉점 — 비드에서 떨어진 곳에서 두 소선이 스치면(점선 원, wire contacting point) 그곳이 두 번째 접합이 되어, 접촉점 온도가 비드 온도와 다를 때 기전력 오차를 만든다. 소선에 절연 세라믹 비드를 끼우고 비드 주위를 정리해 피한다. <span class="fig-src-line">L. Zhang, Y. Lu, Q. Huang, P. Wang &amp; J. Chang, <i>Energies</i> 18(3) 468 (2025), Fig 3 · doi:10.3390/en18030468 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>bead</b> = 비드(측정 접합) · <b>Wire 1 / Wire 2</b> = 소선 1 / 소선 2 · <b>Wire contacting point</b> = 소선 접촉점 — 두 번째 접합</span></figcaption>
+        </figure>
+        <h3 id="s5-3">5-3 복사 오차 — 벽이 차가우면 낮게, 뜨거우면 높게</h3>
+        <div class="callout">
+          <strong>식 (11) — 정상 열수지 — 복사 오차와 회복(속도) 오차</strong><br>
+          <img src="assets/img/meas-ch03-eq11.svg" alt="식 (11)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          왼쪽 항이 기체에서 접합으로 오는 대류 열, 오른쪽 첫 항(εσ(T<sub>j</sub>⁴ − T<sub>w</sub>⁴))이 접합이 벽(온도 T<sub>w</sub>, 켈빈)과 주고받는 복사 열, q<sub>cond</sub>/A가 소선 전도 열이다. 전도를 무시하면 <strong>복사–대류 오차 T<sub>g</sub> − T<sub>j</sub> = εσ(T<sub>j</sub>⁴ − T<sub>w</sub>⁴)/h</strong>가 된다. ε은 접합 표면 방사율, σ = 5.67×10⁻⁸ W/(m²·K⁴)는 슈테판–볼츠만 상수다. 오른쪽은 초음속 유동: 정온 T<sub>s</sub> [K], 마하 M, 비열비 γ(공기 1.4), 회복계수 r일 때 접합 온도 T<sub>j</sub>다. 총온도 T<sub>0</sub> = T<sub>s</sub>[1 + (γ−1)/2·M²]와의 차이가 곧 속도 오차다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f15-rad-conv-error.png" width="2400" height="1326" loading="lazy" decoding="async" alt="복사-대류 오차 대 방사율(접합 700~1000 °C, 벽 600 °C)">
+          <figcaption>그림 3-26. 복사–대류 오차 E_cv-rd [°C] 대 접합 방사율 ε — 벽 온도 600 °C, 접합 온도 700~1000 °C의 여섯 경우. ε = 0.4에서 접합 900 °C는 약 50 K, 1000 °C는 약 110 K이고, ε = 1.0에서는 1000 °C가 275 K에 이른다. 방사율을 반으로 줄이면 오차도 거의 반으로 줄고, 온도가 높을수록 · 대류 h가 작을수록 오차가 커진다. <span class="fig-src-line">F. Rinaldi &amp; B. Najafi, <i>Sensors</i> 13(11) 15633 (2013), Fig 3 · doi:10.3390/s131115633 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>E_cv-rd</b> = 복사–대류 오차 [°C] · <b>Thermocouple emissivity ε</b> = 접합 방사율 ε (0.1~1.0) · <b>Ttc = 700 °C ~ 1000</b> = 접합 온도 700~1000 °C (벽 600 °C)</span></figcaption>
+        </figure>
+        <p>복사 오차는 <strong>ε(T<sub>j</sub>⁴ − T<sub>w</sub>⁴)/h</strong>다. T⁴에 비례하므로 온도가 오르면 급격히 커지고, 대류 h가 작으면(저속·저압) 더 커진다. 1000 K 접합이 800 K 벽을 보고 ε = 0.4, h = 250 W/(m²·K)이면 오차는 0.4×5.67×10⁻⁸×(10¹²−4.096×10¹¹)/250 = <strong>53.6 K</strong>다 — 가스를 54 K 높게 읽는다. 같은 조건에서 ε을 0.2로 낮추면 27 K, h를 500으로 올리면 27 K다. Rinaldi와 Najafi(2013)는 닦은 금속 표면의 ε ≤ 0.2가 250 °C 이하에서는 유지되지만 <strong>산화·침적이 생기면 0.8까지 오른다</strong>고 적었다 — 복사 오차는 「처음 상태」가 아니라 「시험 끝 상태」로 계산해야 한다.</p>
+        <p>복사 오차를 줄이는 순서는 ① <strong>방사율 낮추기</strong>(닦은 금속, 얇은 금·백금 도금), ② <strong>h 높이기</strong>(통기 구멍 프로브로 접합에 기체를 직접 닿게), ③ <strong>차폐</strong>(접합 주위를 기체 온도와 같은 복사 차폐로 감싸 벽을 보지 않게), ④ <strong>보정</strong>(벽 온도를 알고 ε·h를 알면 식으로 더한다)다. 산업로에서는 복사 차폐와 통기 흡입을 합친 <strong>흡입 고온계(suction pyrometer)</strong>를 기준으로 쓴다.</p>
+        <h3 id="s5-4">5-4 초음속의 회복계수 r — 총온도를 다 회복하지 못한다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-own6-recovery-radiation.png" width="2400" height="1058" loading="lazy" decoding="async" alt="회복계수에 따른 총온도 오차와 복사-대류 오차 곡선">
+          <figcaption>그림 3-27. 고속·고온 유동에서 열전대가 틀리는 두 길 — (a) 회복계수 r이 1보다 작을 때 총온도 대비 오차 (T_j − T₀)/T₀ [%]. M 4에서 r = 0.68이면 −24 %(T_s 250 K → T₀ 1050 K인데 794 K로 읽음), r = 0.90이면 −7.6 %(970 K), r = 0.98이면 −1.9 %(1046 K). (b) 복사–대류 오차: 접합 1000 K, 벽 800 K, ε 0.05~1.0, h = 100·250·500 W/(m²·K). 예제 4의 점(ε 0.4, h 250)은 +53.6 K다. <span class="fig-src-line">자체 계산 · thermocouple_rtd_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>r</b> = 회복계수(recovery factor) — 총온도 중 실제로 회복한 몫 · <b>M</b> = 마하 수</span></figcaption>
+        </figure>
+        <p>초음속 유동에서 열전대가 읽는 온도는 정온도 아니고 총온도도 아닌 <strong>회복 온도</strong> T<sub>j</sub> = T<sub>s</sub>[1 + r(γ−1)/2·M²]다. 회복계수 r은 1보다 작아서, 정체점에서 공기가 완전히 멈추며 만드는 총온도의 일부만 열로 돌아온다. 대표값은 경계층 이론에서 층류 r ≈ √Pr(공기 0.84), 난류 r ≈ Pr<sup>1/3</sup>(0.89)이고, 보호관 없이 가로 흐름에 놓인 비드는 그보다 낮아 0.68 안팎, 통기 구멍·정체실을 갖춘 프로브는 0.9~0.98이다.</p>
+        <p>숫자로 보자. 정온 250 K·마하 4면 총온도 T₀ = 250×(1+0.2×16) = <strong>1050 K</strong>다. r = 0.68 비드는 794 K(−256 K), r = 0.90 통기 프로브는 970 K(−80 K), r = 0.98 정체실은 1046 K(−4 K)를 읽는다. 같은 유동인데 <strong>프로브 설계만으로 250 K 차이</strong>가 난다. 그래서 초음속 총온도는 회복계수를 따로 교정하거나, 프로브를 정체실·다중 스크린으로 만들어 r을 1에 가깝게 하고, 아예 미교정 자료라면 「정성적」으로만 쓴다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f17-supersonic-probe.png" width="2221" height="1150" loading="lazy" decoding="async" alt="초음속 풍동 열전대 프로브 설계도(통기 구멍·복사 차폐·비드)">
+          <figcaption>그림 3-28. 초음속 풍동(SBR-50)의 열전대 프로브 설계 — 두께 1.2 mm 비드 용접 K형 열전대를 알루미늄 관 안에 넣고, 끝을 관 입구에서 약 4 mm 뒤로 물렸다. 관 벽에는 통기 구멍(vent port)을 내 기체가 접합 주위를 지나가게 해 회복계수를 높였고, 끝 부근 관 안쪽에는 절연 도료를 발라 단락을 막았다. 바깥 관은 복사 차폐를 겸한다. <span class="fig-src-line">P. Andrews, P. Lax, S. Elliott, A. Firsov &amp; S. Leonov, <i>Fluids</i> 7(5) 168 (2022), Fig 4 · doi:10.3390/fluids7050168 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Vent Port</b> = 통기 구멍 — 기체가 접합 주변을 지나가게 함 · <b>Outer Sheath / Radiation Shield</b> = 바깥 쉬스 / 복사 차폐 · <b>Bead Welded Thermocouple Tip</b> = 비드 용접 열전대 끝(측정 접합)</span></figcaption>
+        </figure>
+        <p>SBR-50(Mach 2·4, T₀ 300~775 K, P₀ 1~4 bar, 0.5~2 s)에서 Andrews 등(2022)은 이 프로브로 시험부 온도를 쟀다. 신호는 Teledyne LeCroy 오실로스코프로 0.5 MHz로 받고, 60 Hz 노치 → 3차 버터워스 저역(75 Hz) → 0.1 s 이동평균을 거쳐 매끄럽게 만든 뒤, K형 표의 국소 기울기와 기준 온도를 써서 T = R·V + T<sub>r</sub>의 1차식으로 온도로 바꿨다. 논문은 스스로 「교정되지 않은 자료라 정성적」이라고 밝혔다 — 회복 오차(velocity error) · 전도 오차 · 복사 오차를 다 안고 있다는 뜻이다.</p>
+        <h3 id="s5-5">5-5 동축 열전대와 박막 — µs·ms로 재는 열유속</h3>
+        <p>충격파관·아크 가열 풍동은 시험 시간이 ms~수 초라 보통 열전대로는 늦다. 여기서 쓰는 것이 <strong>동축 열전대(coaxial thermocouple)</strong>다. 그림 3-29처럼 가는 소선 하나를 두꺼운 원통(다른 금속) 중심에 축방향으로 넣고, 그 사이를 얇은 절연층(10 µm 안팎)으로 절연한 뒤 <strong>앞면을 모델 표면과 같은 높이로 연마(flush)</strong>해 접합을 만든다. 앞면이 곧 측정 접합이므로 질량이 극히 작고, 열은 반경 방향으로만 흐른다고 볼 수 있어 <strong>표면 온도의 시간 미분으로 열유속을 바로 계산</strong>할 수 있다(식 12).</p>
+        <div class="callout">
+          <strong>식 (12) — 동축 열전대 열유속 — Cook–Felderman 적분</strong><br>
+          <img src="assets/img/meas-ch03-eq12.svg" alt="식 (12)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          q(t)는 표면 열유속 [W/m²], T(t)는 동축 열전대가 읽은 표면 온도 [K], β = √(ρck)는 <strong>열활동도(thermal effusivity)</strong>(ρ 밀도, c 비열, k 열전도율)로 단위는 W·s<sup>1/2</sup>/(m²·K)다. 1차원 반무한 고체 가정에서 표면 온도 이력을 식 (12)로 적분하면 열유속이 나온다. β는 금속마다 다르고 온도에 따라 변하며, 보통 글리세린 같은 표준액에 순간 침적(sudden immersion)해 열활동도를 교정한다(예: Hai 등 2025 — K형 동축 열전대 β 평균 8,486 W·s<sup>1/2</sup>/(m²·K), 표준 센서 8,900).
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f18-coaxial-tc.png" width="2210" height="898" loading="lazy" decoding="async" alt="동축 표면 열전대 구조(크로멜 원통·콘스탄탄 소선·절연층)">
+          <figcaption>그림 3-29. 동축 표면 열전대의 구조 — 지름 1.0 mm 콘스탄탄 소선을 지름 2.0 mm 크로멜 원통 중심에 축방향으로 넣고, 사이를 약 10 µm 절연층으로 절연한 뒤 앞면(왼쪽 둥근 면)을 연마해 접합을 만든다. E형(크로멜-콘스탄탄) 조합은 두 금속의 열물성이 비슷해 반경 방향 열전도(열적 교란)가 작다. 앞면이 모델 표면과 같은 높이가 되므로 유동을 거의 교란하지 않는다. <span class="fig-src-line">S. Zhang, Q. Wang, J. Li, X. Zhang &amp; H. Chen, <i>Sensors</i> 20(18) 5254 (2020), Fig 1 · doi:10.3390/s20185254 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Chromel</b> = 크로멜 — 바깥 원통(양극) · <b>Constantan</b> = 콘스탄탄 — 중심 소선(음극) · <b>Electrical insulation layer</b> = 전기 절연층 (약 10 µm) · <b>Front surface of the sensor</b> = 센서 앞면(표면 접합) · <b>Connecting leads</b> = 연결 도선</span></figcaption>
+        </figure>
+        <p>Zhang 등(2020)은 이 E형 동축 열전대를 <strong>긴 시험 시간(수 초)의 고엔탈피 유동</strong>에 쓸 때 생기는 편차를 수치로 분석했다. 모델 두께·횡방향 열전도·물성이 온도에 따라 변하는 효과를 넣으면, <strong>푸리에 수 Fo < 0.255에서 열유속 편차 5.5 % 이하, Fo < 0.52에서 10 % 이하</strong>였고, 크로멜의 열활동도를 표면 온도에 따라 변하는 값으로 쓰는 것이 가장 편차가 작았다. 레이저 가열과 아크 풍동 시험으로 확인했다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f19-coaxial-k.jpg" width="2000" height="2555" loading="lazy" decoding="async" alt="K형 동축 열전대 구조·제작 공정(딥코팅·소결·용접·연마)">
+          <figcaption>그림 3-30. K형 동축 열전대(자기 치유형 복합 절연층)의 구조와 제작 — (a) 전체 구조: Ni-10 %Cr 원통 안에 Ni-3 %Si 소선을 넣은 동축형. (b) 분해도: Ni-10 %Cr 관, 절연층, Ni-3 %Si 소선. (c) 규산염 용액. (d) 알루미나 졸+분말+섬유를 10:1:2로 6시간 교반해 알루미나 용액을 만든다. (e) 제작 순서: Ni-3 %Si 소선에 규산염을 딥코팅 → 1100 °C 2분 순간 소결 → 알루미나 용액 코팅 → Ni-10 %Cr 관에 삽입 → 30 °C 2시간·900 °C 30분 소결로 복합 절연층 형성 → 관과 소선 용접 → 연마해 표면 접합 생성. <span class="fig-src-line">Z. Hai, Y. Chen, Z. Su, H. Ji &amp; Y. Zhang, <i>Sensors</i> 25(16) 5210 (2025), Fig 1 · doi:10.3390/s25165210 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Ni-10%Cr</b> = 니켈-10 % 크로뮴 관(양극) · <b>Ni-3%Si</b> = 니켈-3 % 규소 소선(음극) · <b>Insulation</b> = 절연층 · <b>Silicate solution</b> = 규산염 용액 · <b>Alumina sol / powder / fiber powder</b> = 알루미나 졸 / 분말 / 섬유 분말 · <b>Alumina solution</b> = 알루미나 용액 (10:1:2, 6시간 교반) · <b>Dip coating machine</b> = 딥코팅 장치 · <b>Coat with silicate solution</b> = 규산염 용액 코팅 · <b>Flash sintering (1100 °C, 2 min)</b> = 순간 소결(1100 °C, 2분) · <b>Coat with alumina solution</b> = 알루미나 용액 코팅 · <b>Insert</b> = 관 안에 삽입 · <b>Inserted into Ni-10%Cr tube</b> = Ni-10 %Cr 관에 삽입됨 · <b>Formation of the composite electrical insulation layer (30 °C, 2 h)</b> = 복합 전기 절연층 형성(30 °C, 2시간) · <b>Tube furnace sintering (900 °C, 30 min)</b> = 관상로 소결(900 °C, 30분) · <b>Welding of Ni-10%Cr tube and wire</b> = Ni-10 %Cr 관과 소선 용접 · <b>Grinding to generate hot junction</b> = 연마해 측정 접합(뜨거운 접합) 생성</span></figcaption>
+        </figure>
+        <p>Hai 등(2025)의 K형 동축 열전대는 소나무 수지의 자기 치유(self-healing)에서 착상한 복합 절연층을 쓴다. 성능은 <strong>1200 °C에서 절연저항 14.5 kΩ, 200~1200 °C 정확도 1.72 %, 1200 °C 드리프트 0.474 %/h 이하, 이력 0.246 % 이하, 온도 응답시간 1.08 ms</strong>였다. 열유속으로는 <strong>0~41.32 MW/m²</strong>를 정확도 6.511 % 이내로 쟀고, 열유속 응답시간은 7.6 ms였다. 900 °C 화염 70초 충격과 고출력 레이저 열충격 50회를 견뎠다. 동축 열전대는 앞면이 삭아 나가면서도 표면 접합이 계속 새로 드러나므로(자체 삭마) 한 번 쓰고 버리는 충격파 시험에 특히 맞는다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-11. 접합 형태별 응답 — 베어 비드 · 쉬스 · 박막 · 동축 (대표값)</caption>
+            <thead><tr><th scope="col">형태</th><th scope="col">접합 크기</th><th scope="col">시정수(대표)</th><th scope="col">t₉₀</th><th scope="col">온도 범위</th><th scope="col">특징·대표 사례</th></tr></thead>
+            <tbody>
+              <tr><td>베어 비드(얇음)</td><td>0.05~0.25 mm</td><td>0.03~0.8 s</td><td>0.06~1.8 s</td><td>타입에 따름</td><td>빠름·작음, 충격파관·시험부; SBR-50 1.2 mm 비드 τ 4 s</td></tr>
+              <tr><td>베어 비드(굵음)</td><td>0.5~1.2 mm</td><td>1.4~4 s(공기)</td><td>3~9 s</td><td>K형 1372 °C까지</td><td>튼튼, 연소·배기·일반 산업</td></tr>
+              <tr><td>쉬스형(MgO 절연)</td><td>1.5~6 mm</td><td>수~수십 s</td><td>수~수십 s</td><td>K·N·S·R·B</td><td>기계적 강함·교체 쉬움, 열웰과 함께</td></tr>
+              <tr><td>박막(TFT)</td><td>0.5~10 µm</td><td>µs~ms</td><td>µs~ms</td><td>최대 1500 °C(TBC 위)</td><td>표면 비침습; Pt:Pd·ITO·InON:ITON; NASA R형 1100 °C ±0.3 °C</td></tr>
+              <tr><td>동축(coaxial)</td><td>1~2 mm</td><td>~1 ms(온도)</td><td>~2 ms</td><td>1200 °C 이상</td><td>표면 열유속; E형·K형; 열유속 응답 7.6 ms, 0~41 MW/m²</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">베어 비드 시정수는 이 장의 식 (9)(K형 합금 ρ 8,730·c 448, h 200 W/(m²·K))으로 계산한 값이며, 박막·동축은 문헌값이다. 실제 값은 유속·매질·설치에 따라 수 배 달라진다.</p>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-12. 열전대·RTD 오차원 분류 — 물리 · 크기 · 줄이는 법</caption>
+            <thead><tr><th scope="col">오차원</th><th scope="col">물리</th><th scope="col">대표 크기(예)</th><th scope="col">줄이는 법</th><th scope="col">절</th></tr></thead>
+            <tbody>
+              <tr><td>동적 지연</td><td>열평형까지 시간 τ</td><td>1.2 mm 비드 τ 4 s</td><td>얇은 비드·박막·동축, 필터 시정수 줄이기, 5τ 대기</td><td>5-1</td></tr>
+              <tr><td>복사 오차</td><td>εσ(T_j⁴−T_w⁴)/h</td><td>1000 K·벽 800 K·ε 0.4·h 250 → +54 K</td><td>ε 낮추기, h 높이기(통기), 차폐, 보정</td><td>5-3</td></tr>
+              <tr><td>전도 오차</td><td>소선 따라 열이 빠짐</td><td>침입 2 지름에서 ~10 %</td><td>침입 ≥8~10 지름(정밀 15), 가는 소선, 열웰</td><td>5-2</td></tr>
+              <tr><td>회복(속도) 오차</td><td>r < 1, T_j = T_s[1+r(γ−1)/2·M²]</td><td>M 4·r 0.68 → −256 K</td><td>통기·정체실(r→0.95+), r 교정, 보정식</td><td>5-4</td></tr>
+              <tr><td>소선 불균일</td><td>온도 구배 구간의 조성 변화</td><td>수십~수백 µV</td><td>균질 소선, 어닐링, 구배 구간 최소화</td><td>2-1</td></tr>
+              <tr><td>소선 접촉(이중 접합)</td><td>비드 밖 소선 접촉점</td><td>접촉점 온도차만큼</td><td>절연 세라믹 비드, 소선 간격 유지</td><td>5-2</td></tr>
+              <tr><td>자기발열(RTD)</td><td>S_sh·I²R</td><td>Pt100 5 mA → 0.07 °C</td><td>전류 ≤1 mA(Pt100)·≤0.3 mA(Pt1000), 전류 역외삽</td><td>4-4</td></tr>
+              <tr><td>리드 저항</td><td>2R_L (2선)</td><td>0.5 Ω/가닥 → +2.64 °C</td><td>3선(짝)·4선(분리), Pt1000</td><td>4-4</td></tr>
+              <tr><td>냉접점(CJC)</td><td>CJC 센서·열적 기울기</td><td>±0.5 K + 0.2 K</td><td>등온 블록, 외부 기준 접합, 단자 가까이 센서</td><td>3-1</td></tr>
+              <tr><td>잡음·접지</td><td>공통모드·유도·접지 루프</td><td>1 µV ≈ 0.023 K(K형 500 °C)</td><td>비접지 접합, 한 점 접지, 꼬임·차폐, 차동, 필터</td><td>3-3</td></tr>
+              <tr><td>드리프트·열화</td><td>산화·입자·응력 완화</td><td>0.5~수 °C/년(환경에 따라)</td><td>교정 주기 단축, 어닐링, N형·귀금속, 보호관</td><td>7</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">각 항목의 크기는 본문의 가정값으로 계산한 예시다. 현장에서는 어느 항이 지배적인지 먼저 재고(불확도 예산), 그 항부터 줄인다.</p>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-13. 와이어 비드 · 쉬스 · 박막 · 동축 — 무엇을 언제 쓰나</caption>
+            <thead><tr><th scope="col">방식</th><th scope="col">장점</th><th scope="col">한계</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>와이어 비드</td><td>값싸고 작고 빠르며 범위 넓음</td><td>취약·소선 불균일·열적 교란</td><td>시험실 일반 온도, 연소·배기, 풍동</td></tr>
+              <tr><td>쉬스형(MgO)</td><td>튼튼·교체 쉬움·전기 절연</td><td>느림(수~수십 s)·열웰 필요</td><td>산업로·배관·엔진 시험</td></tr>
+              <tr><td>박막(TFT)</td><td>표면 비침습·µs~ms·곡면 가능</td><td>교정 필요·드리프트·리드 접속 어려움</td><td>터빈 블레이드·TBC 표면·초고속 열유속</td></tr>
+              <tr><td>동축(coaxial)</td><td>표면 접합·ms·초고 열유속·자체 삭마</td><td>1회성·β 교정 필요·횡방향 열전도 오차</td><td>충격파관·아크 풍동·폭발·고엔탈피 유동</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">선택 기준: 시험 시간(ms면 동축·박막, s면 베어 비드, 분이면 쉬스), 표면 온도인가 기체 온도인가, 표면을 바꿀 수 있는가.</p>
+        </figure>
+
+        <h2 id="sec6">6. 고온 · 극초음속 장착 — 쉬스 · 단열 · 열웰 · 진동</h2>
+        <h3 id="s6-1">6-1 그림 먼저 — 스크린이 회복계수와 복사 오차를 바꾼다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f20-screen-tc.png" width="2361" height="2510" loading="lazy" decoding="async" alt="항공 엔진용 열전대 세 형상(NST·SST·DST) 치수도">
+          <figcaption>그림 3-31. 항공 엔진용 열전대의 세 가지 형상 — (a) 스크린 없는 형식(NST): 신호선과 열전대 소선이 비드(빨간 점)로 이어지고, 소선 지름 d·비드 지름 D. (b) 단일 스크린 형식(SST): 안쪽 스크린(screen-in)이 비드를 감싸고 길이 L1·L2, 내경 D_in1, 벽 두께 H. (c) 이중 스크린 형식(DST): 안쪽 스크린과 바깥 스크린(screen-out, 길이 L, 내경 D_in2)이 겹친다. 스크린은 복사 차폐와 회복 촉진 역할을 한다. <span class="fig-src-line">Y. Wang, J. Zhao &amp; R. Zhao, <i>Aerospace</i> 10(2) 202 (2023), Fig 2 · doi:10.3390/aerospace10020202 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Signal wire</b> = 신호선(보상도선) · <b>Thermocouple wire</b> = 열전대 소선 · <b>Solder ball</b> = 용접 비드(땜납 구) · <b>d</b> = 열전대 소선 지름 · <b>D</b> = 비드 지름 · <b>D_in1</b> = 안쪽 스크린 내경 · <b>D_in2</b> = 바깥 스크린 내경 · <b>L1</b> = 스크린 끝에서 비드까지 길이 · <b>L2</b> = 스크린 안쪽 비드 위치 길이 · <b>H</b> = 스크린 벽 두께 · <b>L</b> = 스크린 전체 길이 · <b>Screen-in</b> = 안쪽 스크린 · <b>Screen-out</b> = 바깥 스크린</span></figcaption>
+        </figure>
+        <p>항공 엔진의 추력 제어 루프(그림 1)는 배기 온도를 열전대로 읽는다. 이 환경에서는 회복 오차와 복사 오차가 둘 다 크므로, 그림 3-31처럼 <strong>스크린(shield)</strong>으로 비드를 감싼다. 스크린은 ① 벽·날개의 복사로부터 비드를 가리고(복사 차폐), ② 비드 주위 기체의 속도를 죽여 회복계수를 1에 가깝게 하며(정체실 효과), ③ 입자·부식으로부터 비드를 보호한다. 대가는 <strong>느려짐</strong>과 스크린 자체의 열적 교란이다 — 스크린이 길수록(L) 응답은 느려지고, 벽 두께 H·내경 D_in은 유동 저항과 회복에 영향을 준다. Wang 등(2023)은 이 형상 매개변수(스크린 길이·내경·두께·비드 위치)를 전산유체·최적화로 조정해 회복·복사·응답의 균형점을 찾았다.</p>
+        <h3 id="s6-2">6-2 표면에 붙이는 법 — 박막과 관통 리드</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f22-blade-lead.jpg" width="2000" height="1081" loading="lazy" decoding="async" alt="터빈 블레이드 박막 열전대 관통 리드 접속 구조">
+          <figcaption>그림 3-32. 터빈 블레이드 표면 박막 열전대의 관통 리드(through-hole lead) 접속 — 왼쪽: 블레이드 표면의 박막 열전대(가는 띠)가 루트 쪽으로 내려온다. 오른쪽 확대: 표면의 박막 열전대 위를 백금을 섞은 용융 유리와 절연층이 덮고, 알루미나 마이크로튜브·고온 시멘트·알루미나 절연 외피가 리드를 구멍(관통공) 아래로 빼낸다. 1000 °C 열사이클에서도 신호가 안정했다. <span class="fig-src-line">J. Deng, W. Wang, L. Hui, J. Zhang &amp; X. Jin, <i>Sensors</i> 19(5) 1155 (2019), Fig 1 · doi:10.3390/s19051155 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Thin-film thermocouple</b> = 박막 열전대 · <b>Molten glass mixed with platinum</b> = 백금을 섞은 용융 유리(고온 접합 재료) · <b>Insulation</b> = 절연층 · <b>Alumina microtube</b> = 알루미나 마이크로튜브 · <b>High-temperature cement</b> = 고온 시멘트 · <b>Insulation shell of Alumina</b> = 알루미나 절연 외피</span></figcaption>
+        </figure>
+        <p>고온 부품 표면 온도는 표면에 구멍을 뚫고 열전대를 심는 순간 표면이 바뀐다. <strong>박막 열전대(TFT)</strong>는 이 문제를 줄인다 — 두께 µm의 막은 유동과 열전도를 거의 교란하지 않는다. Deng 등(2019)은 터빈 블레이드 표면의 ITO(인듐주석산화물) 박막 열전대 신호를 밖으로 빼내기 위해 <strong>관통공 + 고온 전도성 페이스트 + 알루미나 마이크로튜브</strong> 접속을 만들었다. 1000 °C로 유지하면 박막 열전대 출력은 175 °C의 온도차에서 0.14 mV로 안정됐고, 1000 °C 열사이클을 여러 번 견뎠다.</p>
+        <p>Tougas 등(2013)은 가스터빈 열부품(1,500 °C)용 박막으로 <strong>금속계(Pt:Pd)와 세라믹계(In₂O₃:ITO, InON:ITON)</strong>를 비교했다. 세라믹 박막은 열기전력이 금속 박막보다 한 자릿수 크고, 열팽창이 열차폐코팅(TBC, thermal barrier coating)과 잘 맞아 잘 떨어지지 않는다. 반면 박막은 열응력에 약해 회전 블레이드에서는 떨어지기 쉽고, 막과 모재의 물성 차이가 국부 온도장을 교란한다. 그래서 박막은 <strong>교정(어닐링 후)·리드 접속·보호층</strong>까지 묶어서 설계한다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-14. 고온 표면·기체 온도 장착 방식 비교</caption>
+            <thead><tr><th scope="col">방식</th><th scope="col">원리</th><th scope="col">장점</th><th scope="col">한계</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>쉬스형 열전대(비접지)</td><td>MgO 절연 쉬스, 바깥 금속</td><td>튼튼·절연·교체 쉬움</td><td>느림(수~수십 s), 열웰 필요</td><td>로·배관·엔진 시험부</td></tr>
+              <tr><td>열웰(thermowell)</td><td>끝이 막힌 보호관에 센서 삽입(스프링 밀착)</td><td>압력·부식으로부터 보호, 교체 가능</td><td>열저항·시정수 증가, 파손</td><td>산업 공정·압력 용기</td></tr>
+              <tr><td>세라믹 접착(시멘트)</td><td>접합·소선을 고온 세라믹으로 고정</td><td>표면 접촉 양호·간단</td><td>접착제 두께가 시정수·온도 구배</td><td>내부 벽면·연소실</td></tr>
+              <tr><td>스크린 프로브(NST/SST/DST)</td><td>비드를 스크린으로 감쌈</td><td>복사 차폐·회복계수↑·보호</td><td>느려짐, 형상 최적화 필요</td><td>항공 엔진 배기 온도</td></tr>
+              <tr><td>박막(TFT)</td><td>표면에 µm 박막·절연층·보호층</td><td>비침습·µs~ms·곡면 가능</td><td>교정·드리프트·리드 접속·열응력</td><td>터빈 블레이드·TBC·초고속 표면</td></tr>
+              <tr><td>동축 열전대(flush)</td><td>표면과 같은 높이 연마한 동축 접합</td><td>ms·표면 열유속·자체 삭마</td><td>1회성·β 교정·횡방향 오차</td><td>충격파관·아크·고엔탈피 풍동</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">장착 방식은 「얼마나 빠르게」와 「얼마나 오래」의 맞바꿈이다. 시험 시간이 ms면 동축·박막, 분~시간이면 쉬스·열웰이 맞다.</p>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-15. 고온 열전대·박막 재료의 한계 온도와 분위기</caption>
+            <thead><tr><th scope="col">재료/타입</th><th scope="col">공칭 상한 [°C]</th><th scope="col">분위기</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td>K형</td><td>1372 (연속 1100 안팎)</td><td>산화 OK, 환원 주의</td><td>비금속 기본, 드리프트 있음</td></tr>
+              <tr><td>N형</td><td>1300</td><td>산화 OK</td><td>K형의 고온 안정 대체</td></tr>
+              <tr><td>S형 / R형</td><td>1768</td><td>산화 OK</td><td>백금 계열, 교정·기준용, 감도 ~10 µV/K</td></tr>
+              <tr><td>B형</td><td>1820</td><td>산화 OK</td><td>저온 출력 ~0, 600 °C 이상</td></tr>
+              <tr><td>C형 / D형 (W-Re)</td><td>2320</td><td>진공·환원·불활성(산화 취약)</td><td>초고온 연소·로켓, 풍부 연소 측정</td></tr>
+              <tr><td>Pt:Pd 박막</td><td>~900 (연구)</td><td>산화 OK</td><td>제벡계수 음수·기판 의존, 어닐링 필요</td></tr>
+              <tr><td>In₂O₃:ITO / InON:ITON 박막</td><td>1000~1400</td><td>산화 OK</td><td>세라믹 TFT, TBC와 열팽창 정합, 센서 두께 5~10 µm 권장</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">상한은 문헌·표준의 공칭값이며, 실제 수명은 산화·진동·열사이클에 따른다(Tougas 등 2013; Liu 등 2022; Energies 18(3) 468, 2025).</p>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f25-emissivity.png" width="2400" height="1693" loading="lazy" decoding="async" alt="C형·S형 열전대의 방사율 대 온도 곡선">
+          <figcaption>그림 3-33. C형(텅스텐-레늄)과 S형 열전대의 방사율 ε 대 온도 [K] — C형 0.5 mm(검정 삼각)·1.0 mm(주황 점)는 0.35~0.46 사이에서 온도와 함께 오르내리고 1400 K 이상에서 급히 오르며, S형 0.5 mm(검정 실선)는 0.46에서 0.39로 내려간다. 같은 온도에서도 소선 지름·재질에 따라 ε이 다르므로, 복사 오차를 계산할 때는 <strong>시험한 그 열전대의 ε</strong>을 써야 한다. <span class="fig-src-line">L. Zhang, Y. Lu, Q. Huang, P. Wang &amp; J. Chang, <i>Energies</i> 18(3) 468 (2025), Fig 10 · doi:10.3390/en18030468 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Emissivity</b> = 방사율 ε (0.30~0.48) · <b>Temperature</b> = 온도 [K] (1150~1600 K) · <b>0.5 mm C type</b> = C형 0.5 mm 소선 · <b>1 mm C type</b> = C형 1.0 mm 소선 · <b>0.5 mm S type</b> = S형 0.5 mm 소선</span></figcaption>
+        </figure>
+        <p>극초음속 시험은 고온·고열유속·짧은 시간이라는 세 조건이 겹친다. 여기서 장착 원칙은 이렇게 정리된다. ① <strong>표면 열유속</strong>이면 동축 열전대를 flush로 박아 표면 온도 미분으로 열유속을 얻는다(식 12). ② <strong>표면 온도장</strong>이면 박막 열전대를 절연층 위에 입히고 보호층·리드를 관통공으로 뺀다. ③ <strong>기체 총온도</strong>면 스크린·통기 프로브로 회복계수를 1에 가깝게 하고, 회복·복사 오차를 보정한다. ④ <strong>진동</strong>이 큰 자리(엔진·터빈)에서는 소선을 길게 늘이지 말고 쉬스·열웰·클램프로 고정하며, 박막은 열응력에 약하므로 TBC와 열팽창이 맞는 세라믹계를 고른다. ⑤ <strong>열적 교란</strong>을 피하려고 접합·쉬스·받침의 열전도율이 모재와 비슷하도록 고른다.</p>
+
+        <h2 id="sec7">7. 교정 — ITS-90 고정점 · 드라이웰 · GUM 불확도 예산</h2>
+        <h3 id="s7-1">7-1 그림 먼저 — 온도의 기준은 고정점이다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f26-argon-fp.jpg" width="2000" height="1514" loading="lazy" decoding="async" alt="아르곤 삼중점 측정 장치(극저온 용기·액체질소 탱크·압력 제어·DMM)">
+          <figcaption>그림 3-34. ITS-90 아르곤 삼중점(83.8058 K) 측정 장치 — 가운데가 아르곤 삼중점 셀과 극저온 용기(cryostat), 왼쪽이 액체질소 탱크와 주입관, 오른쪽 선반이 자동 압력 제어 장치·헬륨 게이지 압력 제어기·열전대 온도 측정용 다중화기와 디지털 멀티미터(DMM)다. 아르곤 삼중점은 표준백금저항온도계(SPRT)를 교정하는 가장 낮은 온도의 고정점이며, 같은 장치로 수은 삼중점(234.3156 K)도 실현한다. <span class="fig-src-line">I. Matas, L. Grgec Bermanec, D. Šestan, J. Bojkovski &amp; V. Žužek, <i>Sensors</i> 25(5) 1411 (2025), Fig 1 · doi:10.3390/s25051411 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Triple point of argon cell and cryostat</b> = 아르곤 삼중점 셀과 극저온 용기 · <b>Automatic pressure control system</b> = 자동 압력 제어 장치 · <b>LN₂ tank with filling tube</b> = 액체질소 탱크와 주입관 · <b>Helium gauge pressure controller</b> = 헬륨 게이지 압력 제어기 · <b>Multiplexer and DMM for thermocouple temperature measurement</b> = 열전대 온도 측정용 다중화기와 디지털 멀티미터(DMM)</span></figcaption>
+        </figure>
+        <p>온도의 기준은 「물이 어는 점」이나 「백금의 저항」이 아니라 <strong>고정점(fixed point)</strong>이다. 국제온도눈금 ITS-90은 순물질의 삼중점(고체·액체·기체가 함께 있는 온도)과 응고점(액체가 굳는 온도)을 정의 고정점으로 정하고, 그 사이를 표준백금저항온도계(SPRT)의 저항비 W = R(T)/R(273.16 K)로 이어 준다. 표 3-16가 대표 고정점이다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-16. ITS-90의 정의 고정점 — 열전대·RTD 교정의 기준 온도</caption>
+            <thead><tr><th scope="col">고정점</th><th scope="col">온도 [K]</th><th scope="col">온도 [°C]</th><th scope="col">쓰임</th></tr></thead>
+            <tbody>
+              <tr><td>수소 삼중점</td><td>13.8033</td><td>−259.3467</td><td>SPRT 최저 영역(헬륨·수소 증기압과 함께)</td></tr>
+              <tr><td>네온 삼중점</td><td>24.5561</td><td>−248.5939</td><td>SPRT 저온 영역</td></tr>
+              <tr><td>산소 삼중점</td><td>54.3584</td><td>−218.7916</td><td>SPRT 저온 영역</td></tr>
+              <tr><td>아르곤 삼중점</td><td>83.8058</td><td>−189.3442</td><td>SPRT 최저 고정점(그림 3-34)</td></tr>
+              <tr><td>수은 삼중점</td><td>234.3156</td><td>−38.8344</td><td>SPRT·저온계</td></tr>
+              <tr><td>물 삼중점(TPW)</td><td>273.16</td><td>0.01</td><td>W의 분모 — 모든 SPRT의 기준</td></tr>
+              <tr><td>갈륨 융해점</td><td>302.9146</td><td>29.7646</td><td>상온 영역 기준(체온계·실내 온도계)</td></tr>
+              <tr><td>인듐 응고점</td><td>429.7485</td><td>156.5985</td><td>열전대·RTD 중온 교정</td></tr>
+              <tr><td>주석 응고점</td><td>505.078</td><td>231.928</td><td>열전대·RTD 중온 교정</td></tr>
+              <tr><td>아연 응고점</td><td>692.677</td><td>419.527</td><td>열전대·RTD 교정(K형 1급 허용차 ±2 °C가 여기서 드러난다)</td></tr>
+              <tr><td>알루미늄 응고점</td><td>933.473</td><td>660.323</td><td>K·N·S형 교정</td></tr>
+              <tr><td>은 응고점</td><td>1234.93</td><td>961.78</td><td>S·R·B형 교정 기준</td></tr>
+              <tr><td>구리 응고점</td><td>1357.77</td><td>1084.62</td><td>B형·광학 고온계(960 °C 이상의 기준)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">값은 ITS-90 정의 고정점(Preston-Thomas 1990)의 값이다. 열전대는 이 고정점에 직접 담그기(constant-temperature comparison)보다, SPRT가 있는 수조·관상로에서 비교 교정하는 경우가 많다.</p>
+        </figure>
+        <h3 id="s7-2">7-2 교정의 순서 — 어닐링 · 비교 · 드라이웰</h3>
+        <p>열전대 교정은 「값을 맞추는 일」이 아니라 <strong>기준 온도와 비교해 기전력을 재는 일</strong>이다. 순서는 대개 이렇다. ① <strong>어닐링(annealing)</strong> — 소선의 가공 응력·불균일을 풀어 준다(타입별 온도·시간·분위기; 예: K형 900 °C 부근, 산화 분위기). ② <strong>균질성 확인</strong> — 소선 일부를 균일 온도에서 옮겨 보거나, 온도 구배 구간을 만들어 기전력 변화를 본다(불균일 오차). ③ <strong>비교 교정</strong> — 기준 온도계(SPRT 또는 교정된 표준 열전대)와 시험 열전대를 같은 등온 구역에 넣고 3점 이상에서 기전력을 읽는다. ④ <strong>맞춤</strong> — 기준 함수 + 오프셋, 또는 2~3차 다항식/스플라인으로 적합한다. ⑤ <strong>불확도 예산</strong>(GUM)을 적어 교정서에 남긴다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f23-static-calib.jpg" width="2000" height="867" loading="lazy" decoding="async" alt="동축 열전대 정적 교정 장치(관상로·B형 기준 열전대·얼음물·멀티미터)">
+          <figcaption>그림 3-35. 동축 열전대의 정적 교정 장치 — 관상로(tubular furnace) 안에 시험할 동축 열전대(CT)와 기준 B형 열전대를 나란히 넣고, 보상도선(compensating conductors)으로 빼낸 기준 접합을 얼음-물 혼합물(ice-water mixture, 0 °C)에 담가 0 °C 기준을 만든다. 두 신호는 구리선으로 디지털 멀티미터에 모이고 컴퓨터로 기록한다. 0 °C 기준 접합을 실제로 만드는 고전적인 교정 구성이다. <span class="fig-src-line">Z. Hai, Y. Chen, Z. Su, H. Ji &amp; Y. Zhang, <i>Sensors</i> 25(16) 5210 (2025), Fig 4 · doi:10.3390/s25165210 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>CT</b> = 시험할 동축 열전대(coaxial thermocouple) · <b>B-type thermocouple</b> = B형 기준 열전대 · <b>Copper wires</b> = 구리 도선 · <b>Compensating conductors</b> = 보상도선 · <b>Ice-water mixture</b> = 얼음-물 혼합물(0 °C 기준 접합) · <b>Tubular furnace</b> = 관상로 · <b>Digital multimeter</b> = 디지털 멀티미터 · <b>Computer</b> = 컴퓨터</span></figcaption>
+        </figure>
+        <p>시험실 밖에서는 <strong>드라이웰 교정기(dry-well calibrator)</strong>가 흔하다. 금속 블록에 구멍을 여러 개 뚫어 온도를 고정하는 방식으로, 기준 센서(보통 SPRT 또는 RTD)를 한 구멍에, 시험 센서를 다른 구멍에 넣는다. 편하지만 <strong>구멍마다 온도가 다를 수 있고(축 방향 기울기) 침입 깊이가 부족</strong>하기 쉬워서, 「드라이웰 불확도」를 따로 잡아야 한다. 200 °C 이상에서 RTD를 교정할 때는 앞 절의 <strong>시정수를 5배 이상 기다린 뒤</strong> 읽는다(오염된 RTD는 20~60 s × 5 = 100~300 s).</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-17. 교정 방법 비교 — 고정점 · 비교 · 드라이웰 · 현장</caption>
+            <thead><tr><th scope="col">방법</th><th scope="col">원리</th><th scope="col">대표 불확도</th><th scope="col">장점</th><th scope="col">한계</th></tr></thead>
+            <tbody>
+              <tr><td>고정점 셀(ITS-90)</td><td>순물질의 삼중점·응고점을 실현</td><td>SPRT: mK급</td><td>가장 정확, 국가표준 소급</td><td>비쌈·느림·고정점 개수만큼만</td></tr>
+              <tr><td>비교 교정(수조·관상로)</td><td>SPRT·표준 열전대와 같은 등온 구역에서 비교</td><td>열전대: ±0.3~1 °C(교정 후)</td><td>임의 온도·여러 점·표준</td><td>구역 균일도·기준 소급 필요</td></tr>
+              <tr><td>드라이웰</td><td>금속 블록 구멍에 넣어 온도 고정</td><td>±0.3~2 °C(기종·온도)</td><td>빠름·간편·현장 가능</td><td>구멍 간 편차·침입 깊이·시정수</td></tr>
+              <tr><td>현장(in situ)</td><td>설치한 채로 기준(흡입 고온계·기준 센서)과 비교</td><td>현장 조건에 따라</td><td>설치 상태 그대로·열화 추적</td><td>기준 확보 어려움·접근</td></tr>
+              <tr><td>자동교정 부품</td><td>내장 표준저항으로 스위치 전환(그림 3-15)</td><td>수 mK~수십 mK(저항 정확도에 따름)</td><td>전자부 교정·장기 안정성</td><td>센서 자체·도선은 못 고침</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">열전대 교정은 「센서+보상도선+계기」를 한 루프로 하거나, 각 부분을 따로 교정해 합친다. 어느 경우든 불확도 예산에 경계를 명확히 적는다.</p>
+        </figure>
+        <h3 id="s7-3">7-3 GUM 불확도 예산 — 어디에 힘을 써야 하나</h3>
+        <p>불확도를 계산하는 절차는 GUM(측정불확도 표현 지침)에 정해져 있다. ① 측정 모델 y = f(x<sub>1</sub>, x<sub>2</sub>, …)를 적고, ② 각 입력 x<sub>i</sub>의 표준불확도 u<sub>i</sub>와 감도계수 c<sub>i</sub> = ∂y/∂x<sub>i</sub>를 구하고, ③ 합성표준불확도 u<sub>c</sub>를 제곱합으로 만들고, ④ 확장불확도 U = k·u<sub>c</sub>(보통 k = 2, 약 95 %)를 적는다. 온도 측정에서는 보통 <strong>모든 입력을 °C 단위로 바꿔</strong> 예산표를 만든다.</p>
+        <div class="callout">
+          <strong>식 (13) — GUM — 합성표준불확도와 확장불확도</strong><br>
+          <img src="assets/img/meas-ch03-eq13.svg" alt="식 (13)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          u<sub>c</sub>는 합성표준불확도, u<sub>i</sub>는 입력 x<sub>i</sub>의 표준불확도(표준편차와 같은 단위), c<sub>i</sub>는 감도계수(입력이 결과에 얼마나 영향을 주는지)다. 입력끼리 상관이 있으면 공분산 항 2c<sub>i</sub>c<sub>j</sub>u(x<sub>i</sub>,x<sub>j</sub>)를 더한다. U는 확장불확도로, 보통 k = 2(약 95 % 신뢰수준)를 쓴다. 정규분포 가정이 어려운 성분은 직사각형 분포로 보고 u = a/√3(반폭 a), 삼각형이면 a/√6으로 나눈다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-f24-uncertainty.png" width="2054" height="1376" loading="lazy" decoding="async" alt="표준저항 정확도별 RTD 온도 불확도 구간(0~200 °C)">
+          <figcaption>그림 3-36. RTD 측정의 불확도 구간 — 0~200 °C에서 99 % 신뢰수준의 온도 불확도 상·하한 U_T(°C)를 표준저항 정확도 0.001 %(파랑)·0.002 %(초록)·0.005 %(빨강)별로 그린 것. 0.005 %에서는 ±0.028 °C까지 벌어지고, 0.001 %면 ±0.008 °C 안쪽으로 들어온다. 같은 회로·ADC라도 기준저항의 정확도가 최종 불확도를 정한다는 것을 보여 준다. <span class="fig-src-line">W. Miczulski, M. Krajewski, S. Sienkowski, E. Kawecka &amp; A. Perec, <i>Sensors</i> 24(23) 7689 (2024), Fig 7 · doi:10.3390/s24237689 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>U_T</b> = 온도 확장불확도 구간 [°C] · <b>T</b> = 측정 온도 [°C] · <b>U_T_high, 0.001% / 0.002% / 0.005%</b> = 표준저항 정확도별 상한 불확도 · <b>U_T_low, 0.001% / 0.002% / 0.005%</b> = 표준저항 정확도별 하한 불확도</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-18. GUM 불확도 예산 예 — K형 열전대 500 °C (교정 전 vs 개별 교정 후)</caption>
+            <thead><tr><th scope="col">성분</th><th scope="col">분포·근거</th><th scope="col">u [°C] 교정 전</th><th scope="col">u [°C] 교정 후</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td>소선 허용차(1급 ±2.0 °C)</td><td>직사각형 a/√3</td><td>1.155</td><td>—</td><td>교정 전에는 이 한 줄이 지배</td></tr>
+              <tr><td>개별 교정 불확도 0.3 °C(k=2)</td><td>정규 — 0.3/2</td><td>—</td><td>0.150</td><td>교정서가 주는 U를 k로 나눔</td></tr>
+              <tr><td>CJC 센서 정확도 ±0.5 °C</td><td>직사각형 a/√3</td><td>0.289</td><td>0.289</td><td>단자 옆 반도체·RTD 센서</td></tr>
+              <tr><td>CJC 열적 기울기 0.2 °C</td><td>직사각형 a/√3</td><td>0.115</td><td>0.115</td><td>단자–센서 온도차</td></tr>
+              <tr><td>ADC 전압 오프셋 10 µV</td><td>직사각형 — 10 µV / S(500 °C)</td><td>0.235</td><td>0.235</td><td>S = 42.6 µV/K</td></tr>
+              <tr><td>선형화 잔차 ±0.05 °C</td><td>직사각형 a/√3</td><td>0.029</td><td>0.029</td><td>ITS-90 역함수 오차</td></tr>
+              <tr><td>소선 열화(1년 0.5 °C 가정)</td><td>직사각형 a/√3</td><td>0.289</td><td>0.289</td><td>환경·온도에 따라</td></tr>
+              <tr><td>잡음(100표본 평균) 0.1 °C</td><td>정규 — σ/√n</td><td>0.041</td><td>0.041</td><td>평균으로 줄인 성분</td></tr>
+              <tr><td>합성표준불확도 u_c</td><td>제곱합의 제곱근</td><td>1.25</td><td>0.51</td><td>—</td></tr>
+              <tr><td>확장불확도 U (k=2)</td><td>약 95 %</td><td>2.51</td><td>1.02</td><td>—</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">예제 5의 표다. 교정 전에는 소선 허용차(1.155 °C)가 전체를 지배하지만, 개별 교정(0.15 °C)을 하면 CJC(0.29)·열화(0.29)·ADC(0.24)가 남아 U가 2.5 °C에서 1.0 °C로 줄어든다. 더 줄이려면 CJC 센서·열화·ADC부터 손본다.</p>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch03-own8-gum-budget.png" width="2400" height="1306" loading="lazy" decoding="async" alt="K형 열전대 500 °C GUM 불확도 예산 막대그래프(교정 전·후)">
+          <figcaption>그림 3-37. K형 열전대 500 °C의 불확도 예산 — 왼쪽 빨강(교정 전: 허용차만)과 파랑(개별 교정 후). 교정 전에는 소선 허용차 1.155 °C가 압도하지만, 교정 후에는 CJC 센서 정확도 0.29 °C, 소선 열화 0.29 °C, ADC 오프셋 0.24 °C, CJC 열적 기울기 0.12 °C가 남아 합성 u_c가 1.25 °C → 0.51 °C, 확장불확도 U가 2.51 °C → 1.02 °C로 줄어든다. <span class="fig-src-line">자체 계산 · thermocouple_rtd_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>u_c</b> = 합성표준불확도 [°C] · <b>U</b> = 확장불확도 [°C] (k = 2)</span></figcaption>
+        </figure>
+        <p>이 예산표가 말하는 것은 분명하다. <strong>교정 전에는 소선 허용차가 전부</strong>이고, 개별 교정을 하면 <strong>CJC·열화·ADC가 남는다</strong>. 더 줄이려면 CJC 센서를 ±0.1 K급으로 바꾸거나 외부 등온 블록을 쓰고, 열화를 추적하며(주기적 재교정), ADC 오프셋을 짧은 주기로 영점 측정한다. 그리고 불확도 예산은 <strong>한 번 쓰고 끝나는 표가 아니라, 시험 뒤 「어느 항이 실제로 컸는지」</strong> 기록하는 표다.</p>
+
+        <h2 id="sec8">8. 손계산 예제 — 다섯 문제</h2>
+        <p>아래 다섯 문제는 이 장 부속 스크립트 <span class="u">thermocouple_rtd_calcs.py</span>로 그대로 검산된다(함수 이름을 각 문제 끝에 적었다). 숫자는 NIST ITS-90 기준 함수와 IEC 60751 상수에서 계산한 값이다.</p>
+        <div class="callout"><strong>예제 1 — K형 열전대의 CJC: 20.000 mV, 단자 25 °C는 몇 도인가</strong><br>
+K형 열전대가 계측기에 <strong>20.000 mV</strong>를 보냈고, 나사 단자(냉접점)의 온도는 <strong>25 °C</strong>다. 측정 접합의 온도는 얼마인가. CJC를 빼먹으면 얼마나 틀리는가.<br>
+<strong>풀이</strong> ① 기준 함수로 E<sub>K</sub>(25 °C, 0 °C) = <strong>1.0002 mV</strong>를 구한다. ② 식 (2): E(T,0) = 20.000 + 1.0002 = <strong>21.0002 mV</strong>. ③ 식 (3)의 역함수로 T = <strong>508.35 °C</strong>. ④ CJC를 빼먹고 20.000 mV를 표에 넣으면 484.88 °C — <strong>−23.47 °C</strong> 낮게 읽는다. 오차가 냉접점 온도(25 °C)와 비슷하지만 딱 같지는 않은 것은 감도가 온도에 따라 조금 변하기 때문이다. <span class="u">thermocouple_rtd_calcs.tc_temperature() · cjc_ignored_error() · 그림 3-12</span></div>
+        <div class="callout"><strong>예제 2 — T형과 J형: 200 °C에서 몇 mV, 감도는 몇 µV/K인가</strong><br>
+T형(구리-콘스탄탄)과 J형(철-콘스탄탄) 열전대를 200 °C까지 데웠을 때의 기전력과 평균·미분 감도를 구하라.<br>
+<strong>풀이</strong> NIST 기준 함수로 E<sub>T</sub>(200) = <strong>9.2881 mV</strong>, E<sub>J</sub>(200) = <strong>10.7787 mV</strong>다. 0 °C에서 200 °C까지의 평균 감도는 9.2881/200 = <strong>46.44 µV/K</strong>(T형), 10.7787/200 = <strong>53.89 µV/K</strong>(J형). 100 °C에서의 미분 감도는 T형 46.79, J형 54.36 µV/K이고, K형 41.37, E형 67.52 µV/K다. J형이 T형보다 1.16배 큰 전압을 내지만, 「mV로 읽으면 °C이 크게 틀린다」는 같은 뜻이다 — 200 °C에서 0.1 mV 오차는 T형 2.2 °C, J형 1.9 °C다. <span class="u">thermocouple_rtd_calcs.emf_mV() · seebeck_uV_per_K() · 그림 3-4·3-5</span></div>
+        <div class="callout"><strong>예제 3 — Pt100 2선·3선·4선: 도선 0.5 Ω은 몇 도를 틀리게 하나</strong><br>
+Pt100을 100 °C에서 잴 때, 가닥당 도선 저항이 <strong>0.5 Ω</strong>이다. 2선식·3선식(불평형 0.05 Ω)·4선식의 오차를 구하고, 같은 도선으로 Pt1000을 쓰면 어떻게 되는가.<br>
+<strong>풀이</strong> ① Pt100의 100 °C 저항은 <strong>138.5055 Ω</strong>, 감도 dR/dt = <strong>0.3793 Ω/K</strong>다(식 5·6). ② 2선식: R = 138.5055 + 2×0.5 = 139.5055 Ω → 읽음 온도 102.64 °C, 오차 <strong>+2.64 °C</strong>. ③ 3선식: r₁−r₂ = 0.05 Ω → ΔR = 0.05 Ω → 오차 <strong>−0.13 °C</strong>(0.05/0.3793). ④ 4선식: 전류·전압 분리로 <strong>0 °C</strong>. ⑤ Pt1000(같은 0.5 Ω): 1000 Ω 대비이므로 오차 <strong>+0.264 °C</strong>로 1/10. <span class="u">thermocouple_rtd_calcs.rtd_lead_error_2wire() · rtd_lead_error_3wire() · 그림 3-18</span></div>
+        <div class="callout"><strong>예제 4 — 초음속 총온도: M 4, T_s 250 K를 열전대로 읽으면</strong><br>
+정온 250 K·마하 4(공기, γ = 1.4) 유동의 총온도를 열전대로 잴 때 (a) 회복계수 0.68과 0.90의 온도 오차, (b) 접합 1000 K·벽 800 K·ε 0.4·h 250 W/(m²·K)의 복사 오차를 구하라.<br>
+<strong>풀이</strong> 총온도 T<sub>0</sub> = 250×[1 + 0.2×4²] = <strong>1050 K</strong>. (a) 식 (11) T<sub>j</sub> = 250×[1 + r×0.2×16] = 250×(1+3.2r): r = 0.68 → <strong>794 K(−256 K)</strong>, r = 0.90 → <strong>970 K(−80 K)</strong>. r을 0.98로 올린 정체실 프로브면 1046 K(−4 K). (b) T<sub>g</sub> − T<sub>j</sub> = εσ(T<sub>j</sub>⁴ − T<sub>w</sub>⁴)/h = 0.4×5.67×10⁻⁸×(1000⁴ − 800⁴)/250 = <strong>+53.6 K</strong>. ε을 0.2로 낮추면 26.8 K, h를 500으로 올려도 26.8 K — 방사율을 반으로 줄이는 것과 대류를 2배로 키우는 것이 같은 효과다. <span class="u">thermocouple_rtd_calcs.recovery_error() · radiation_error() · 그림 3-27</span></div>
+        <div class="callout"><strong>예제 5 — GUM 불확도 예산: K형 500 °C의 확장불확도는</strong><br>
+K형 1급 소선으로 500 °C를 잰다. 성분은 — ① 소선 허용차 ±2.0 °C(직사각형), ② CJC 센서 정확도 ±0.5 °C, ③ CJC 열적 기울기 0.2 °C, ④ ADC 전압 오프셋 10 µV, ⑤ 선형화 잔차 ±0.05 °C, ⑥ 소선 열화 0.5 °C/년, ⑦ 잡음 0.1 °C(100표본 평균)이다. 개별 교정(교정 불확도 0.3 °C, k=2)을 하면 어떻게 되는가.<br>
+<strong>풀이</strong> 모든 성분을 °C로 바꾼다. ① 소선 허용차 ±2.0 °C는 직사각형 분포로 보아 u = 2.0/√3 = <strong>1.155</strong> °C. ② CJC 센서 ±0.5 °C → 0.5/√3 = <strong>0.289</strong> °C. ③ 열적 기울기 0.2 °C → 0.2/√3 = <strong>0.115</strong> °C. ④ ADC 오프셋 10 µV는 감도 42.6 µV/K로 나누면 10/42.6 = <strong>0.235 °C</strong>다(직사각형으로 보면 0.235/√3 = 0.135 °C까지 줄지만, 스크립트는 보수적으로 0.235 °C를 그대로 표준불확도로 잡았다). ⑤ 선형화 잔차 ±0.05 °C → 0.05/√3 = <strong>0.029</strong> °C. ⑥ 소선 열화 0.5 °C/년 → 0.5/√3 = <strong>0.289</strong> °C. ⑦ 잡음 0.1 °C(100표본 평균) → 0.1/√6 = <strong>0.041</strong> °C. 합성 u<sub>c</sub> = √(1.155²+0.289²+0.115²+0.235²+0.029²+0.289²+0.041²) = <strong>1.25 °C</strong>, 확장 U = 2u<sub>c</sub> = <strong>2.51 °C</strong>. 개별 교정을 하면 ① 대신 교정 불확도 0.3 °C(k=2)를 k로 나눈 0.15 °C를 넣어 u<sub>c</sub> = <strong>0.51 °C</strong>, U = <strong>1.02 °C</strong>가 된다. 이제 가장 큰 항은 CJC 센서(0.289)와 열화(0.289), ADC(0.235)다 — 다음에 손볼 곳이 예산표에서 바로 보인다. <span class="u">thermocouple_rtd_calcs.gum_budget() · 표 3-18 · 그림 3-37</span></div>
+
+        <h2 id="sec9">9. 현장 설치 체크리스트와 증상표</h2>
+        <div class="callout"><strong>열전대·RTD 시험 전 10분 — 센서 · 배선 · CJC · 교정 · 기록</strong><br>
+<strong>센서</strong> — 타입·범위·허용차 확인(K형 1급 ±1.5 °C/0.4 %), 소선 균질(구배 구간에 이음·불균일 없나), 비드 크기 vs 시정수(τ = ρc·d/6h), 손상·산화·구부림 확인, 어닐링 여부.<br>
+<strong>장착</strong> — 침입 길이 ≥ 8~10 지름(정밀 15), 열웰·세라믹 접착으로 열접촉 확보, 스크린·복사 차폐, 소선 접촉점 없는지(세라믹 비드), 진동 클램프, 동축은 flush 연마.<br>
+<strong>배선</strong> — 보상도선 타입·극성(P/N) 확인, 이음점 한 등온 단자대, 비접지 접합, 차폐 한쪽(계기) 접지, 꼬임 쌍선, 대전류 도선과 분리, RTD는 3선(짝)/4선(분리) 확인.<br>
+<strong>CJC</strong> — 단자 옆 온도 센서 밀착·등온 블록, CJC 오차 ±0.5 K 이하, 얼음물 0 °C 기준이면 얼음·물이 함께 있고 잠김, 단자–센서 온도차 확인.<br>
+<strong>전치·필터</strong> — ADC 입력 범위·게인, 오프셋(0 V 단락) 측정, 50/60 Hz 노치 + 저역 통과 설정, 필터 시정수 ≤ 센서 τ, 절연형 차동 입력, CMRR 맞춤.<br>
+<strong>교정·기록</strong> — 교정 범위(3점 이상)·기준기 소급, 시정수 5배 대기, 불확도 예산(표 3-18), 여자 전류(RTD ≤1 mA), t=0와 시각, 시험 전후 영점, 시정수·배치 사진.</div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 3-19. 증상 → 원인 → 처방 — 열전대·RTD 온도가 이상할 때 좁히는 순서</caption>
+            <thead><tr><th scope="col">증상</th><th scope="col">흔한 원인</th><th scope="col">현장 처방</th></tr></thead>
+            <tbody>
+              <tr><td>온도가 냉접점 온도만큼 낮다(실내에서 −20 °C쯤)</td><td>CJC를 빼먹거나 꺼 둠</td><td>CJC 켜기, CJC 센서 단자 밀착, 외부 기준 접합 사용</td></tr>
+              <tr><td>같은 온도인데 채널마다 다르다</td><td>소선 허용차·보상도선 오차·단자 접촉</td><td>개별 교정, 같은 스풀·같은 보상도선, 단자 조임·청결</td></tr>
+              <tr><td>조금씩 한쪽으로 흐른다</td><td>소선 열화·산화, CJC 기울기 변동</td><td>드리프트 추적·재교정, 보호관, 등온 블록, N형/귀금속</td></tr>
+              <tr><td>온도가 계단처럼 요동친다</td><td>접촉 불량·간헐 단락(소선 접촉)</td><td>세라믹 비드, 절연 확인, 단자 재조임</td></tr>
+              <tr><td>50/60 Hz 잡음·인버터 잡음</td><td>접지 루프·유도·차폐 한쪽 접지 안 됨</td><td>비접지 접합, 한 점 접지, 꼬임·차폐, 노치 필터, 차동 입력</td></tr>
+              <tr><td>값이 주기적으로 흔들린다(유동 켜짐)</td><td>접합에 기체가 간헐적으로 닿는 위치·유동 교란</td><td>프로브 깊이·통기 구멍, 스크린, 접합 위치 조정</td></tr>
+              <tr><td>빠른 변화를 못 따라간다</td><td>시정수 > 현상 시간</td><td>비드 축소(0.25 mm 이하), 박막·동축, 필터 시정수 축소, 역필터</td></tr>
+              <tr><td>가스를 높게/낮게 읽는다</td><td>복사 오차(벽 온도), 회복계수 r<1</td><td>ε 낮추기·차폐·통기(h↑), r 보정, 스크린 프로브</td></tr>
+              <tr><td>벽면 온도가 낮게 나온다</td><td>침입 길이 부족(전도 오차)</td><td>침입 8~10 지름 이상, 열웰, 세라믹 접착</td></tr>
+              <tr><td>RTD가 탭·기준계보다 높다</td><td>자기발열(I²R)</td><td>여자 전류 1 mA 이하(Pt100), 전류 역외삽, 펄스 여자</td></tr>
+              <tr><td>RTD가 온도가 오를수록 더 틀린다</td><td>2선식 리드 저항</td><td>3선·4선, Pt1000, 도선 굵게·짧게</td></tr>
+              <tr><td>RTD 값이 천천히 출렁인다</td><td>시정수 큼·표면 오염·부적절한 대기 시간</td><td>시정수 측정·5τ 대기, 오염 제거, 열접촉 개선</td></tr>
+              <tr><td>교정 후에도 값이 어긋난다</td><td>교정 대기 부족, 교정 범위 밖 외삽</td><td>5τ 대기, 범위 확장·3점 이상 교정, 다항식 차수 확인</td></tr>
+              <tr><td>고온에서 갑자기 이상값</td><td>절연 저하·단락(동축·박막), 열전대 산화</td><td>절연저항 확인, 보호층·절연층, 쉬스형·N형으로 교체</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">각 행의 원인·처방은 2~7부에서 자세히 다룬 내용의 요약이다.</p>
+        </figure>
+
+        <h2 id="sec10">10. 다운로드 — 스크립트 · CSV · A4 PDF</h2>
+        <p>이 장의 자체 계산 그림 8장(그림 3-5·3-12·3-13·3-18·3-19·3-21·3-27·3-37)과 예제 5문항의 숫자는 스크립트 하나로 재현된다. 입력값·가정은 스크립트 머리말에, 결과는 CSV 3종에 담았다. A4 특집 챕터 PDF에는 이 글의 원문 그림 27종·자체 그래프 8종·개념도 2종·표 19종·수식 카드 13장·손계산 5문항·참고문헌 30항목이 모두 들어 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">Python · 계산·교정</span>
+            <span class="dl-card__t">thermocouple_rtd_calcs.py — ITS-90 기준 함수·CJC·캘렌다–반 뒤센·리드 오차·자기발열·시정수·회복·복사·GUM</span>
+            <span class="dl-card__d">emf_mV() · seebeck_uV_per_K() · temp_from_emf() · tc_temperature() · cjc_ignored_error() · tolerance_60584() · rtd_R() · rtd_T() · rtd_lead_error_2wire() · rtd_self_heating() · tau_sphere() · recovery_error() · radiation_error() · coaxial_heat_flux() · gum_budget() · hand_examples() · CSV 3종</span>
+            <span class="dl-card__meta">Python 3 · 표준 라이브러리만 (matplotlib 불필요)</span>
+            <a class="dl-btn" href="assets/downloads/thermocouple_rtd_calcs.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · ITS-90 기전력·제벡계수</span>
+            <span class="dl-card__t">thermocouple_its90_table.csv — 8종 × 10 °C 간격, 1,150행</span>
+            <span class="dl-card__d">Type · T_C · EMF_mV_0C · Seebeck_uV_per_K (K·J·T·E·N·S·R·B, NIST 기준 함수)</span>
+            <span class="dl-card__meta">UTF-8 · 1,151행</span>
+            <a class="dl-btn" href="assets/downloads/thermocouple_its90_table.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · CJC 무시 오차</span>
+            <span class="dl-card__t">thermocouple_cjc_error.csv — 냉접점 0~60 °C × K·J·T·E</span>
+            <span class="dl-card__d">T_cj_C · T_hot_C · err_K/J/T/E_C · EMF_K/J/T/E_mV (측정 접합 200 °C)</span>
+            <span class="dl-card__meta">UTF-8 · 14행</span>
+            <a class="dl-btn" href="assets/downloads/thermocouple_cjc_error.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · Pt100/Pt1000 CVD</span>
+            <span class="dl-card__t">rtd_pt100_cvd.csv — −200~600 °C, 10 °C 간격</span>
+            <span class="dl-card__d">T_C · R_Pt100_ohm · R_Pt1000_ohm · dR_dT_Pt100_ohm_per_K · dev_from_linear_C · err_2wire_0p5ohm_C · err_2wire_Pt1000_0p5ohm_C</span>
+            <span class="dl-card__meta">UTF-8 · 82행</span>
+            <a class="dl-btn" href="assets/downloads/rtd_pt100_cvd.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">A4 PDF · 별책 2 · 03 열전대 · RTD · 특집 챕터</span>
+            <span class="dl-card__t">meas-ch03-thermocouple-rtd-a4.pdf</span>
+            <span class="dl-card__d">원문 그림 27종(CC BY 4.0·3.0) · 자체 계산 8종 · 개념도 2종 · 표 19종 · 수식 카드 13 · 손계산 5문항 · 참고문헌 30항목</span>
+            <span class="dl-card__meta">A4 · 양면 제본 · 표지·판권·차례</span>
+            <a class="dl-btn" href="downloads/meas-ch03-thermocouple-rtd-a4.pdf" download>PDF 내려받기</a>
+          </div>
+        </div>
+
+        <h2 id="sec11">11. 약어 한 줄 풀이 — 이 장에서 쓰는 약어</h2>
+        <div class="callout">
+          <strong>약어 한 줄 풀이 — 열전대·RTD 한 분야의 약어를 새 줄에 하나씩, 넉넉한 풀이로</strong><br>
+          <strong>EMF</strong> — electromotive force · 기전력 — 두 금속의 온도차가 만드는 전압 [mV]<br><strong>TC</strong> — thermocouple · 열전대 — 두 금속 소선을 접합해 온도차를 기전력으로 읽는 센서<br><strong>TFT</strong> — thin-film thermocouple · 박막 열전대 — 절연층 위에 µm 두께로 입힌 열전대<br><strong>RTD</strong> — resistance temperature detector · 측온저항체 — 백금 등 금속의 저항 변화로 온도를 읽는 센서<br><strong>PRT / SPRT</strong> — platinum resistance thermometer / standard PRT · 백금 저항 온도계 / 표준백금저항온도계 — ITS-90을 실현하는 기준기<br><strong>Pt100 / Pt1000</strong> — platinum, R₀ = 100 Ω / 1000 Ω · 0 °C에서 저항이 100 Ω / 1000 Ω인 백금 소자<br><strong>NTC / PTC</strong> — negative / positive temperature coefficient · 부온도계수 / 정온도계수 서미스터 — 온도가 오르면 저항이 줄거나 는다<br><strong>CJC</strong> — cold junction compensation · 냉접점 보상 — 기준 접합(단자) 온도를 재서 기전력에 더하는 일<br><strong>T_cj</strong> — cold junction temperature · 냉접점(기준 접합) 온도 [°C]<br><strong>CVD</strong> — Callendar–Van Dusen equation · 캘렌다–반 뒤센 식 — Pt 저항의 온도 관계식(R₀, A, B, C)<br><strong>α</strong> — temperature coefficient of resistance · 저항 온도계수 — 1 Ω·1 K당 저항 변화 [1/K]. Pt100 공칭 0.00385<br><strong>ITS-90</strong> — International Temperature Scale of 1990 · 1990년 국제온도눈금 — 고정점과 SPRT로 온도를 정의<br><strong>TPW</strong> — triple point of water · 물의 삼중점 — 273.16 K(0.01 °C), 저항비 W의 분모<br><strong>SPRT</strong> — standard platinum resistance thermometer · 표준백금저항온도계 — 고정점 사잇값을 잇는 기준기<br><strong>S</strong> — Seebeck coefficient · 제벡계수(미소 감도) — 1 K당 기전력 [µV/K]<br><strong>r</strong> — recovery factor · 회복계수 — 총온도 중 접합이 실제로 회복한 몫(0.68~0.98)<br><strong>T₀ / T_s / T_j</strong> — total / static / junction temperature · 총온도 / 정온도 / 접합 온도 [K]<br><strong>M</strong> — Mach number · 마하 수 — 유속 ÷ 음속<br><strong>γ</strong> — ratio of specific heats · 비열비 — 공기 1.4<br><strong>Re / Nu / Pr</strong> — Reynolds / Nusselt / Prandtl number · 레이놀즈 수 / 누셀 수 / 프란틀 수 — 대류 열전달 상관식의 무차원 수<br><strong>h</strong> — convective heat transfer coefficient · 대류 열전달계수 [W/(m²·K)]<br><strong>τ</strong> — time constant · 시정수 — 계단 변화에 63.2 %까지 따라가는 시간 [s]<br><strong>t₉₀</strong> — 90 % rise time · 상승시간 — 90 %까지 이르는 시간(1차계는 2.2τ) [s]<br><strong>f₋₃dB</strong> — cut-off frequency (−3 dB) · 차단주파수 — 응답 이득이 −3 dB가 되는 주파수 [Hz]<br><strong>Fo</strong> — Fourier number · 푸리에 수 — Fo = αt/L², 비정상 열전도의 무차원 시간<br><strong>β</strong> — thermal effusivity · 열활동도 β = √(ρck) [W·s^1/2/(m²·K)] — 동축 열전대 열유속 상수<br><strong>q</strong> — heat flux · 열유속 [W/m²]<br><strong>ε</strong> — emissivity · 방사율 — 표면이 내는 복사의 비율(0~1)<br><strong>σ</strong> — Stefan–Boltzmann constant · 슈테판–볼츠만 상수 5.67×10⁻⁸ W/(m²·K⁴)<br><strong>S_sh</strong> — self-heating coefficient · 자기발열계수 [°C/mW] — RTD에 1 mW를 넣었을 때 오르는 온도<br><strong>K / J / T / E / N / S / R / B</strong> — letter-designated thermocouple types · IEC 표준 열전대 8종(소선 조합이 각기 다름)<br><strong>C / D / P</strong> — tungsten-rhenium / Platinel types · 표준 8종 밖의 고온용(텅스텐-레늄 C·D형, Platinel P형)<br><strong>KX / TX / JX / EX / NX</strong> — extension wire · 열전대와 같은 합금의 연장선<br><strong>KCA / RCA / SCA</strong> — compensating wire · 좁은 온도 범위에서 기전력을 흉내 내는 보상도선<br><strong>ADC</strong> — analog-to-digital converter · 아날로그-디지털 변환기<br><strong>Σ-Δ ADC</strong> — sigma-delta ADC · 시그마-델타 ADC — 적분형 고해상도(24비트급) 변환기<br><strong>IDAC</strong> — current digital-to-analog converter · 전류원 DAC — RTD 여자 전류를 만드는 내부 전류원<br><strong>PGA</strong> — programmable gain amplifier · 프로그램 가능 이득 증폭기<br><strong>CMRR</strong> — common-mode rejection ratio · 공통모드 제거비 — 두 입력에 함께 얹힌 잡음을 누르는 비 [dB]<br><strong>GUM</strong> — Guide to the Expression of Uncertainty in Measurement · 측정불확도 표현 지침(JCGM 100:2008)<br><strong>u_c / U</strong> — combined / expanded standard uncertainty · 합성표준불확도 / 확장불확도(U = k·u_c)<br><strong>k</strong> — coverage factor · 포함인자 — 보통 2(약 95 %)<br><strong>IEC</strong> — International Electrotechnical Commission · 국제전기기술위원회 — 60584(열전대)·60751(RTD) 표준<br><strong>NIST</strong> — National Institute of Standards and Technology · 미국 국립표준기술연구소 — ITS-90 열전대 데이터베이스(SRD 60)<br><strong>SBR-50</strong> — Supersonic facility at the University of Notre Dame · 노터데임대 초음속 풍동(Mach 2·4, T₀ 300~775 K)<br><strong>TBC</strong> — thermal barrier coating · 열차폐코팅 — 터빈 블레이드 표면의 세라믹 보호층<br><strong>ITO</strong> — indium tin oxide · 인듐주석산화물 — 세라믹 박막 열전대 재료(In₂O₃:ITO)<br><strong>InON:ITON</strong> — indium oxynitride : indium tin oxynitride · 산질화인듐 계 세라믹 박막 열전대 재료
+        </div>
+
+        <h2 id="sec12">12. 정리 — 열전대는 차이를, RTD는 절대를 잰다</h2>
+        <p>이 장을 관통하는 생각은 하나다. <strong>열전대는 「온도차」를 재고, RTD는 「절대 온도」를 잰다.</strong> 열전대는 두 금속의 제벡계수 차이를 온도차에 대해 적분한 기전력을 내고(식 1), 그 기준점(냉접점)을 반드시 보상해야 하며(식 2), 기전력은 구간별 다항식(식 3)으로만 온도가 된다. RTD는 백금 저항이 온도에 따라 거의 직선으로 커지고(식 5), 그 작은 저항 변화를 리드 저항 없이(식 7) 자기발열 없이(식 8) 읽는 회로가 전부다.</p>
+        <p>두 센서의 오차는 대부분 <strong>센서 밖에서</strong> 생긴다. 열전대는 접합이 기체·벽과 열평형을 이루지 못해(복사·전도·회복·지연), RTD는 도선과 여자 전류가 온도를 바꾼다. 그래서 이 장의 절반은 회로(3·4부)와 유동·장착(5·6부), 그리고 교정·불확도(7부)에 썼다. <strong>허용차 ±2 °C짜리 K형 소선도 개별 교정·좋은 CJC·올바른 장착만 갖추면 ±1 °C 안쪽으로 좁힐 수 있고</strong>, 반대로 아무리 좋은 센서도 CJC를 빼먹거나 차폐를 양쪽 접지하면 수십 도가 틀린다.</p>
+        <p>별책 2 「정밀 계측 총람」의 03으로 열전대·RTD를 떼어 낸 까닭도 그것이다. 01(압력 계측)·02(PSP)가 <strong>압력</strong>을 다뤘다면, 03은 같은 시험부의 <strong>온도</strong>를 다룬다 — 연소실 벽은 열전대로, 정온점은 RTD로, 초고속 표면은 동축·박막 열전대로 잰다. 다음 번호는 <strong>04 IR 열화상 · 고온계</strong>, 그다음으로 <strong>05 열유속 · 박막 센서, 06 핫와이어(CTA/CCA)</strong>가 이어져 2부(온도·열유속·난류)를 이룬다. 이 장의 시정수·복사·회복·불확도 예산 사고방식은 그 모든 측정법에 그대로 이어진다.</p>
+        <div class="callout"><strong>이 장의 핵심 숫자 한 줄 정리</strong><br>
+제벡: ΔE = ∫(S_A−S_B)dT, S = dE/dT (K형 100 °C 41.4 µV/K, E형 67.5 µV/K, S형 7.3 µV/K) · CJC: E(T,0) = E_meas + E(T_cj,0) (25 °C에서 K형 1.0002 mV; 무시하면 −23.5 °C) · 허용차: K형 1급 500 °C ±2.0 °C, T형 1급 100 °C ±0.5 °C · Pt100: R(100) = 138.5055 Ω, dR/dT = 0.391(0 °C)·0.379(100 °C) Ω/K, α = 0.00385 /K · 2선 리드 0.5 Ω → +2.64 °C(Pt100)·+0.26 °C(Pt1000) · 자기발열 ΔT = S_sh·I²R (1 mA 0.0028 °C, 5 mA 0.069 °C) · 시정수 τ = ρc·d/(6h) (1.2 mm 3.9 s, 0.25 mm 0.41 s), t₉₀ = 2.2τ · 복사 오차 εσ(T_j⁴−T_w⁴)/h (1000 K·800 K·ε0.4·h250 → +54 K) · 회복 T_j = T_s[1 + r(γ−1)/2·M²] (M4·r0.68 → −256 K) · 동축 q(t) = β/√π ∫T′/√(t−τ) dτ (β = √ρck) · 불확도 U = k·u_c (K형 500 °C: 교정 전 2.51 °C → 교정 후 1.02 °C).</div>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — 참고문헌 30항목 (원문 그림 출처 20편에서 27종 — MDPI <i>Processes</i>·<i>Sensors</i>·<i>Micromachines</i>·<i>Energies</i>·<i>Aerospace</i>·<i>Fluids</i>·<i>Applied Sciences</i>·<i>Electronics</i> CC BY 4.0 · 2013년 3편 CC BY 3.0 · 문헌값 2편 · 표준·기준 데이터 6항목 · 유료 표준 2항목)</p>
+        <ol class="sources-list">
+          <li>S. Liu, Y. Huang, Y. He, Y. Zhu, Z. Wang, <b>Review of Development and Comparison of Surface Thermometry Methods in Combustion Environments: Principles, Current State of the Art, and Applications</b>, <i>Processes</i> 10(12) 2528 (2022). <a href="https://doi.org/10.3390/pr10122528">doi:10.3390/pr10122528</a> — Fig 1(제벡 효과)·Fig 2(열전대 기본 배치) 2종</li>
+          <li>G. Zhao, X. Li, Z. Liu, <b>Research on Precise Temperature Monitoring and Thermal Management Optimization of Automobile Engines Based on High-Precision Thin-Film Thermocouple Technology</b>, <i>Micromachines</i> 16(3) 249 (2025). <a href="https://doi.org/10.3390/mi16030249">doi:10.3390/mi16030249</a> — Fig 1(박막 열전대 원리·NiCr/NiSi 구조) 1종</li>
+          <li>A. Chen, C. Chen, <b>Evaluation of Piecewise Polynomial Equations for Two Types of Thermocouples</b>, <i>Sensors</i> 13(12) 17084 (2013). <a href="https://doi.org/10.3390/s131217084">doi:10.3390/s131217084</a> — Fig 1(T형·J형 온도–전압 곡선) 1종 (CC BY 3.0)</li>
+          <li>I. M. Tougas, M. Amani, O. J. Gregory, <b>Metallic and Ceramic Thin Film Thermocouples for Gas Turbine Engines</b>, <i>Sensors</i> 13(11) 15324 (2013). <a href="https://doi.org/10.3390/s131115324">doi:10.3390/s131115324</a> — Fig 6(Pt:Pd 박막 제벡계수) 1종 (CC BY 3.0)</li>
+          <li>H. Lundström, M. Mattsson, <b>Modified Thermocouple Sensor and External Reference Junction Enhance Accuracy in Indoor Air Temperature Measurements</b>, <i>Sensors</i> 21(19) 6577 (2021). <a href="https://doi.org/10.3390/s21196577">doi:10.3390/s21196577</a> — Fig 1(나사 단자 기준 접합)·Fig 4(외부 기준 접합 상자) 2종</li>
+          <li>T. Kabala, J. Weremczuk, <b>Smart Wireless Transducer Dedicated for Use in Aviation Laboratories</b>, <i>Sensors</i> 24(11) 3585 (2024). <a href="https://doi.org/10.3390/s24113585">doi:10.3390/s24113585</a> — Fig 8(MAX11410 열전대 결선) 1종</li>
+          <li>W. Miczulski, M. Krajewski, S. Sienkowski, E. Kawecka, A. Perec, <b>Intelligent Transducer for Temperature Measurement with Two-Wire or Three-Wire Platinum RTD</b>, <i>Sensors</i> 24(23) 7689 (2024). <a href="https://doi.org/10.3390/s24237689">doi:10.3390/s24237689</a> — Fig 1(2·3선 ITT 회로·등가회로)·Fig 7(표준저항 정확도별 불확도) 2종</li>
+          <li>A. Dolara, A. Cabrera-Tobar, E. Ogliari, S. Leva, L. Hanne, <b>Design of an Embedded Test Bench for Organic Photovoltaic Module Testing</b>, <i>Electronics</i> 13(16) 3104 (2024). <a href="https://doi.org/10.3390/electronics13163104">doi:10.3390/electronics13163104</a> — Fig A5(4선 RTD 인터페이스 회로) 1종</li>
+          <li>F. Reverter, <b>Two Proposals of a Simple Analog Conditioning Circuit for Remote Resistive Sensors with a Three-Wire Connection</b>, <i>Sensors</i> 24(2) 422 (2024). <a href="https://doi.org/10.3390/s24020422">doi:10.3390/s24020422</a> — Fig 1(3선 프런트엔드·파형) 1종</li>
+          <li>J. Li, H. Pei, O. Kochan, C. Wang, R. Kochan, <b>Method for Correcting Error Due to Self-Heating of Resistance Temperature Detectors Suitable for Metrology in Industry 4.0</b>, <i>Sensors</i> 24(24) 7991 (2024). <a href="https://doi.org/10.3390/s24247991">doi:10.3390/s24247991</a> — Fig 1(RTD 전압 분배 회로) 1종</li>
+          <li>M. Klebba, A. Frącz, M. Brodzicki, A. Rzepkowska, M. Wąż, <b>Time Constant as the Main Component to Optimize the Resistance Temperature Sensors’ Calibration Process</b>, <i>Sensors</i> 24(2) 487 (2024). <a href="https://doi.org/10.3390/s24020487">doi:10.3390/s24020487</a> — Fig 5(RTD 시정수 4종) 1종</li>
+          <li>L. Zhang, Y. Lu, Q. Huang, P. Wang, J. Chang, <b>Investigation of Emissivity and Junction Contacting Status of C-Type Thermocouples Using Rich Hencken Flames</b>, <i>Energies</i> 18(3) 468 (2025). <a href="https://doi.org/10.3390/en18030468">doi:10.3390/en18030468</a> — Fig 2(접합 열수지)·Fig 3(소선 접촉점)·Fig 10(C·S형 방사율) 3종</li>
+          <li>F. Rinaldi, B. Najafi, <b>Temperature Measurement in WTE Boilers Using Suction Pyrometers</b>, <i>Sensors</i> 13(11) 15633 (2013). <a href="https://doi.org/10.3390/s131115633">doi:10.3390/s131115633</a> — Fig 2(침입 길이 대 오차)·Fig 3(복사–대류 오차) 2종 (CC BY 3.0)</li>
+          <li>Y. Li, Z. Zhang, X. Hao, W. Yin, <b>A Measurement System for Time Constant of Thermocouple Sensor Based on High Temperature Furnace</b>, <i>Applied Sciences</i> 8(12) 2585 (2018). <a href="https://doi.org/10.3390/app8122585">doi:10.3390/app8122585</a> — Fig 10(로 온도별 시정수) 1종</li>
+          <li>P. Andrews, P. Lax, S. Elliott, A. Firsov, S. Leonov, <b>Flow Characterization at Heated Air Supersonic Facility SBR-50</b>, <i>Fluids</i> 7(5) 168 (2022). <a href="https://doi.org/10.3390/fluids7050168">doi:10.3390/fluids7050168</a> — Fig 4(초음속 열전대 프로브) 1종</li>
+          <li>S. Zhang, Q. Wang, J. Li, X. Zhang, H. Chen, <b>Coaxial Thermocouples for Heat Transfer Measurements in Long-Duration High Enthalpy Flows</b>, <i>Sensors</i> 20(18) 5254 (2020). <a href="https://doi.org/10.3390/s20185254">doi:10.3390/s20185254</a> — Fig 1(동축 표면 열전대 구조) 1종</li>
+          <li>Z. Hai, Y. Chen, Z. Su, H. Ji, Y. Zhang, <b>Application of the Composite Electrical Insulation Layer with a Self-Healing Function Similar to Pine Trees in K-Type Coaxial Thermocouples</b>, <i>Sensors</i> 25(16) 5210 (2025). <a href="https://doi.org/10.3390/s25165210">doi:10.3390/s25165210</a> — Fig 1(K형 동축 구조·제작)·Fig 4(정적 교정 장치) 2종</li>
+          <li>Y. Wang, J. Zhao, R. Zhao, <b>Shape Parameterization Optimization of Thermocouples Used in Aeroengines</b>, <i>Aerospace</i> 10(2) 202 (2023). <a href="https://doi.org/10.3390/aerospace10020202">doi:10.3390/aerospace10020202</a> — Fig 2(스크린 3형상 NST·SST·DST) 1종</li>
+          <li>J. Deng, W. Wang, L. Hui, J. Zhang, X. Jin, <b>A Through-Hole Lead Connection Method for Thin-Film Thermocouples on Turbine Blades</b>, <i>Sensors</i> 19(5) 1155 (2019). <a href="https://doi.org/10.3390/s19051155">doi:10.3390/s19051155</a> — Fig 1(블레이드 관통 리드 접속) 1종</li>
+          <li>I. Matas, L. Grgec Bermanec, D. Šestan, J. Bojkovski, V. Žužek, <b>Development and Validation of an Argon Triple Point Apparatus with a Novel Automatic Pressure Control System</b>, <i>Sensors</i> 25(5) 1411 (2025). <a href="https://doi.org/10.3390/s25051411">doi:10.3390/s25051411</a> — Fig 1(아르곤 삼중점 장치) 1종</li>
+          <li>P. Otomański, E. Pawłowski, A. Szlachta, <b>In Situ Evaluation of the Self-Heating Effect in Resistance Temperature Sensors</b>, <i>Sensors</i> 25(11) 3374 (2025). <a href="https://doi.org/10.3390/s25113374">doi:10.3390/s25113374</a> — 현장 자기발열 평가와 측정 전류 선택(오픈액세스)</li>
+          <li>S. Augustin, T. Fröhlich, <b>Temperature Dependence of the Dynamic Parameters of Contact Thermometers</b>, <i>Sensors</i> 19(10) 2299 (2019). <a href="https://doi.org/10.3390/s19102299">doi:10.3390/s19102299</a> — 접촉 온도계 시정수의 온도 의존(오픈액세스)</li>
+          <li>NIST, <b>ITS-90 Thermocouple Database (Standard Reference Database 60)</b>; R. L. Powell et al., <b>NIST Monograph 175: Temperature-Electromotive Force Reference Functions and Tables for the Letter-Designated Thermocouple Types Based on the ITS-90</b>, NIST, Gaithersburg (1993). <a href="https://srdata.nist.gov/its90/main/">srdata.nist.gov/its90</a> — 8종 기준 함수 계수(이 장 자체 계산의 입력)</li>
+          <li>H. Preston-Thomas, <b>The International Temperature Scale of 1990 (ITS-90)</b>, <i>Metrologia</i> 27, 3–10 (1990) — ITS-90 정의 고정점과 보간</li>
+          <li><b>IEC 60751:2022</b> — Industrial platinum resistance thermometers and platinum temperature sensors (캘렌다–반 뒤센 계수·허용차 등급)</li>
+          <li><b>IEC 60584-1:2013</b> — Thermocouples — Part 1: EMF specification and tolerances (허용차 등급)</li>
+          <li><b>IEC 60584-3</b> — Thermocouples — Part 3: EMF specification and tolerances of extension and compensating cables (보상도선·연장선)</li>
+          <li><b>JCGM 100:2008 (GUM)</b> — Evaluation of measurement data — Guide to the expression of uncertainty in measurement</li>
+          <li><b>ASTM E230/E230M</b> — Standard Specification and Temperature-Electromotive Force (EMF) Tables for Standardized Thermocouples (유료 표준 · 그림 미수록) — C·D형 등 표준 밖 타입의 공칭값</li>
+          <li><b>ASTM E1751/E1751M</b> — Standard Guide for Temperature Electromotive Force (EMF) Tables for Non-Letter Designated Thermocouple Combinations (유료 표준 · 그림 미수록)</li>
+        </ol>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="meas-ch02-psp.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 2 · 02 PSP (감압 도료) — 구멍 없이 표면 압력장 전체를 찍다</span>
+        </a>
+        <a class="next" href="index.html#sup2m-outline">
+          <span class="k">별책 2 목차</span>
+          <span class="t">별책 2 · 정밀 계측 총람 — 4개 부 · 01~14번 (01 압력 계측 · 02 PSP · 03 열전대·RTD · 12 TDLAS · 14 고체연료 초음파)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
