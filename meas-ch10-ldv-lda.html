@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 2 · 10 LDV · LDA — 레이저 도플러로 한 점의 속도를 재는 법 — 바람과 불의 공학</title>
+<meta name="description" content="별책 2 「정밀 계측 총람」 10 LDV · LDA(레이저 도플러 유속계 · 풍속계) 단독 장 — 무늬 간격 d_f = λ/(2 sin θ/2)와 도플러 주파수 f_D = u/d_f의 등가성 · 브래그 셀(AOM, f_s = 40 MHz)과 방향 모호성 · 가우시안 빔 웨이스트 d_b = 4λfM/(πD_e) · 측정 체적 d_m·ℓ_m·N_f · 전방·후방 산란 · 창 굴절 보정 · 광섬유 프로브 · 추적 입자(스토크스 완화 시간 τ_p = ρ_p d_p²/(18μ) · 응답 A(f) · Mie 산란 · DEHS·TiO₂) · 버스트 신호·페데스탈 제거·밴드패스·BSA FFT·Cramér–Rao · 다성분 LDV(488/514.5 nm) · PDPA(위상차→지름) · L2F · DGV · 속도 편향(Tu²)·체류 시간 가중·데드타임·Lomb–Scargle·slot correlation · 적용 사례(날개 끝 와류 · 초음속 노즐 · NASA 풍동 LDV · 연소기 · 펌프·프로펠러·수차 · 개수로 · 파이프) · 설치·정렬 체크리스트·증상표 · GUM 불확도(교차각·파장·주파수·속도 편향·시딩) · 손계산 5문항 · 원문 그림 39종(MDPI CC BY 4.0 16편 31종 · NASA 공공 영역 8종) + 자체 계산 10종 + 개념도 2종 + 표 16종 + 수식 카드 22 + 스크립트·CSV 4종 + A4 PDF.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/meas-ch10-ldv-lda.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 2 · 10 LDV · LDA — 레이저 도플러로 한 점의 속도를 재는 법">
+<meta property="og:description" content="두 레이저 빔의 간섭무늬와 도플러 주파수로 한 점의 절대 속도를 재는 LDV·LDA 한 분야를 브래그 셀·측정 체적·창 굴절·추적 입자·BSA FFT·PDPA·L2F·DGV·속도 편향·불규칙 스펙트럼·풍동·연소기·회전기계·수조 사례까지 — 원문 그림 39종 · 수식 카드 22 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF.">
+<meta property="og:url" content="https://sangwookjin.github.io/meas-ch10-ldv-lda.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/meas-ch10-f01-nasa-turboprop-ldv.jpg">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:section" content="별책 2 · 정밀 계측 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<style>
+  .fig-src-line { color: var(--ink-muted); }
+  .fig-label-line { color: var(--ink-soft); }
+  .prose code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 2 · 10 LDV · LDA — 레이저 도플러로 한 점의 속도를 재는 법",
+  "description": "두 레이저 빔의 간섭무늬와 도플러 주파수로 한 점의 절대 속도를 재는 LDV·LDA 한 분야를 브래그 셀·측정 체적·창 굴절·추적 입자·BSA FFT·PDPA·L2F·DGV·속도 편향·불규칙 스펙트럼·풍동·연소기·회전기계·수조 사례까지 — 원문 그림 39종 · 수식 카드 22 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "url": "https://sangwookjin.github.io/meas-ch10-ldv-lda.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/meas-ch10-ldv-lda.html",
+  "image": "https://sangwookjin.github.io/assets/img/meas-ch10-f01-nasa-turboprop-ldv.jpg",
+  "articleSection": "별책 2 · 정밀 계측 총람",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "바람과 불의 공학", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2m-outline">별책 2 목차</a>
+      <a href="downloads.html">📥 PDF 내려받기</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <article class="vol1">
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-sup">별책 · 현장 매뉴얼과 수식 사전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#sup2m-outline">별책 2 · 정밀 계측 총람</a>
+        </nav>
+        <p class="eyebrow">별책 2 · 정밀 계측 총람 · 10 (확장편 · 2026-12-31)</p>
+        <span class="chip">별책 2 · 10</span>
+        <h1>LDV · LDA — 레이저 도플러로 <span style="white-space:nowrap">한 점의 속도를 재는 법</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 31. 발행</span>
+          <span>약 65분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">06편의 핫와이어는 열선 냉각으로 한 점의 속도를, 09편의 PIV는 입자 화상 변위로 <strong>속도장 전체</strong>를 쟀다. <strong>LDV · LDA(레이저 도플러 유속계)</strong>는 그 사이 — 두 레이저 빔이 교차하는 <strong>아주 작은 한 점</strong>에서 간섭무늬를 지나는 추적 입자의 산란광 <strong>도플러 주파수</strong>를 읽는다. 무늬가 곧 자이므로 <strong>교정이 필요 없고</strong>, 탐침이 유동에 없으므로 <strong>비침습</strong>이며, kHz로 읽으므로 <strong>시간 분해능이 높다</strong>. 이 장은 무늬 간격 d_f = λ/(2 sin θ/2)와 f_D = u/d_f의 등가성에서 출발해 브래그 셀에 의한 방향 구분, 가우시안 빔 웨이스트와 측정 체적, 전방·후방 산란과 창 굴절, 추적 입자와 버스트 신호·BSA FFT, PDPA·L2F·DGV로의 확장, 속도 편향과 불규칙 샘플링 스펙트럼, 풍동·연소기·회전기계·수조 사례까지 열다섯 부로 정리했다 — 원문 그림 39종(MDPI CC BY 4.0 16편 31종 · NASA 공공 영역 8종)과 자체 계산 10종, 개념도 2종, 표 16종, 수식 카드 22장, 손계산 예제 5문항, 파이썬 스크립트·CSV 4종, A4 PDF.</p>
+      </header>
+
+      <div class="callout">
+        <strong>📄 A4 판 PDF(특집 챕터) 내려받기 — 원문 그림 39종과 수식 카드·손계산 예제로 확장</strong>
+        이 장의 A4 특집 챕터 <a href="downloads/meas-ch10-ldv-lda-a4.pdf" download>meas-ch10-ldv-lda-a4.pdf</a>를 함께 올렸다. PDF에는 이 글과 같은 원문 그림 39종(MDPI CC BY 4.0 16편 31종 · NASA 공공 영역 8종) · 자체 계산 10종 · 개념도 2종 · <strong>수식 카드 22장</strong> · <strong>손계산 예제 5문항</strong> · <strong>설치·정렬·증상표·GUM 불확도 예산</strong> · <strong>참고문헌 30항목</strong>이 모두 들어 있다. 다른 배포 PDF는 <a href="downloads.html">📥 PDF 내려받기</a> 페이지에 모아 두었다.
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-31</strong> — 별책 2 「정밀 계측 총람」에 <strong>10 LDV · LDA 단독 장</strong>을 새로 올렸다(총 편수 261 → 262편). 3부(광학 시각화 · 유속장)의 네 번째 항목으로, 무늬 간격·도플러 주파수 등가성 · 브래그 셀과 방향 모호성 · 가우시안 빔 웨이스트·측정 체적·무늬 수 · 전방·후방 산란·창 굴절·광섬유 프로브 · 추적 입자(스토크스 완화 시간·응답·Mie 산란·시딩) · 버스트 신호·페데스탈·BSA FFT·Cramér–Rao · 다성분 LDV·PDPA·L2F·DGV · 속도 편향·체류 시간 가중·데드타임·Lomb–Scargle·slot correlation · 날개 끝 와류·초음속 노즐·NASA 풍동·연소기·펌프·프로펠러·수차·개수로·파이프 사례 · GUM 불확도·체크리스트·증상표까지 깊게 다뤘다. 기존 01~09와 별책 1, 5편(광학 시각화)은 본문을 그대로 둔다.</p>
+
+      <div class="prose">
+
+        <h2 id="sec1">1. 질문 — 점 측정의 정밀도, LDV·LDA가 답하는 것</h2>
+        <h3 id="s1-1">1-1 그림 먼저 — NASA 루이스 8×6 풍동, 첨단 터보프롭 날개 앞의 LDV (1979)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f01-nasa-turboprop-ldv.jpg" width="1150" height="862" loading="lazy" decoding="async" alt="NASA 루이스 8×6 ft 풍동에서 터보프롭 모델에 푸른 LDV 빔을 비추는 장면">
+          <figcaption>그림 10-1. NASA 루이스 연구센터(지금의 글렌) <strong>8×6 ft 초음속 풍동</strong>에서 연구자 <strong>John S. Sarafini</strong>가 <strong>해밀턴 스탠더드 SR-2 터보프롭</strong> 모델의 유동을 <strong>레이저 도플러 유속계(LDV)</strong>로 재는 순간(1979-08-23). 오른쪽 관측창 너머로 보이는 푸른빛 빔들이 시험부 안에서 교차하고, 그 빛줄기가 여덟 장의 <strong>첨단 터보프롭(ATP)</strong> 날개 앞 유동에 닿는다. NASA 기록은 이 프로그램이 «항공기 연료비를 50 % 줄이려는 항공기 에너지 효율 프로그램의 일부»였다고 적는다. 탐침을 유동 속에 넣지 않고 빛만 날개 앞에 보낸다는 점이 LDV의 출발점이다. <span class="fig-src-line">NASA Lewis Research Center, <i>GRC-1979-C-03423 — Advanced Turboprop Model in the 8- by 6-Foot Supersonic Wind Tunnel: NASA Lewis researcher John S. Sarafini uses a laser doppler velocimeter on a Hamilton Standard SR-2 turboprop model</i> (1979-08-23) · <a href="https://images.nasa.gov/details/GRC-1979-C-03423">images.nasa.gov ID GRC-1979-C-03423</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Advanced Turboprop (ATP)</b> = 첨단 터보프롭 — 1970년대 후반 NASA가 추진한 고속 프로펠러 개념 · <b>Hamilton Standard SR-2</b> = 해밀턴 스탠더드사가 만든 SR-2 터보프롭 시험 모델 · <b>8- by 6-Foot Supersonic Wind Tunnel</b> = 8×6 ft 초음속 풍동 — NASA 루이스(글렌) 연구센터 시험 설비 · <b>laser doppler velocimeter</b> = 레이저 도플러 유속계 — 푸른 빛줄기(레이저 빔)로 유동 속도를 읽는 장치 · <b>researcher</b> = 연구자 — 레이저 안경을 쓰고 관측창 안에서 장치를 조정하는 사람</span></figcaption>
+        </figure>
+        <p>그림 10-1 한 장이 이 장의 절반이다. 오른쪽 둥근 창 안에서 레이저 빛이 나와 시험부를 가로지르고, 왼쪽 날개 앞에서 빛줄기가 한데 모인다. <strong>빔이 교차하는 그 작은 부피</strong>가 LDV가 속도를 읽는 <strong>측정 체적(measurement volume)</strong>이다. 09편 PIV가 «면 전체»를 한 장에 담았다면, LDV는 이 한 점에서 <strong>초당 수천~수만 번</strong> 속도를 읽는다 — 날개 하나하나가 지나가는 주파수, 난류의 작은 소용돌이까지 시간 축으로 잡는다.</p>
+        <p>점 측정기와 나란히 놓고 보자. <strong>피토관</strong>은 압력을 재서 베르누이로 속도를 얻고(01편), <strong>핫와이어</strong>는 가는 열선이 냉각되는 정도로 한 점의 속도와 난류를 잰다(06편). 둘 다 유동 속에 탐침을 넣어야 하고, 핫와이어는 속도-전압 곡선을 <strong>교정</strong>해야 하며, 고온·오염·초음속 충격파 앞에서는 열선이 부러지거나 타 버린다. <strong>PIV</strong>(09편)는 면을 한 번에 보지만 조사 창(32×32 px) 때문에 공간 분해능이 화소 몇 개에 묶이고, 레이저 시트·카메라 동기 때문에 시간 해상도도 kHz 안팎이다. <strong>LDV</strong>는 그 반대쪽 극단이다 — 공간으로는 <strong>수십~수백 µm의 한 점</strong>, 시간으로는 <strong>kHz~수십 kHz</strong>. 그래서 LDV는 PIV·CFD·핫와이어를 검증하는 <strong>기준 자</strong>로 쓰인다.</p>
+        <h3 id="s1-2">1-2 이야기 전에 그림 먼저 — LDV 측정 사슬</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-c01-signal-chain.jpg" width="1700" height="1099" loading="lazy" decoding="async" alt="LDV 측정 사슬 개념도 — 레이저 분할에서 속도 통계까지 여덟 단계">
+          <figcaption>그림 10-2. LDV의 측정 사슬 — 위 줄 ①~④는 <strong>빛과 입자가 버스트 신호를 만드는 과정</strong>, 아래 줄 ⑤~⑧은 <strong>버스트가 속도·통계로 바뀌는 과정</strong>이다. ① 레이저(Ar-ion 488/514.5 nm · Nd:YAG 532 nm)를 빔 분할기로 나누고 한쪽을 <strong>브래그 셀</strong>(f_s = 40 MHz)로 주파수 이동한 뒤, ② 렌즈로 모아 교차각 θ로 교차시켜 간섭무늬와 측정 체적(d_m·l_m·N_f, d_f = λ/(2 sin θ/2))을 만든다. ③ 유동을 따라오는 추적 입자(d_p, ρ_p, τ_p, 스토크스 수 Stk &lt; 0.1)가 무늬를 지나며 ④ 빛을 산란하고, 광검출기(PMT·APD)가 <strong>버스트 신호</strong>를 낸다. ⑤ 페데스탈 제거·대역 통과·트리거로 버스트만 골라, ⑥ FFT(BSA)나 카운터로 피크 주파수 f_D와 SNR을 구하고, ⑦ u = (f_D − f_s)·d_f로 속도(방향 포함)를 얻고, ⑧ 체류 시간 가중·데드타임 보정·스펙트럼으로 평균·RMS·난류 통계를 낸다. 각 상자 아래 ⚠가 그 단계에서 값이 틀어지는 곳이다. <span class="fig-src-line">자체 계산 · ldv_lda_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Bragg cell</b> = 브래그 셀 — 음향광학 변조기로 한 빔의 주파수를 f_s만큼 이동 · <b>fringe spacing</b> = 무늬 간격 d_f — 간섭무늬 사이의 거리 [µm] · <b>measurement volume</b> = 측정 체적 — 두 빔이 겹치는 타원체(수십 µm × 수 mm) · <b>Stokes number</b> = 스토크스 수 — 입자가 유동 요동을 따라가는 능력의 척도 · <b>PMT · APD</b> = 광전자 증배관 · 애벌런치 광다이오드 — 산란광 검출기 · <b>pedestal</b> = 페데스탈 — 버스트의 낮은 주파수 바닥 성분, 고역통과로 제거 · <b>SNR</b> = 신호대잡음비 — 버스트 스펙트럼 피크 대 잡음 바닥 · <b>transit-time weighting</b> = 체류 시간 가중 — 느린 입자를 오래 머문 만큼 무겁게 세는 보정</span></figcaption>
+        </figure>
+        <p>그림 10-2의 ①~④와 ⑤~⑧은 각각 다른 물리와 다른 수학을 쓴다. 앞줄은 <strong>광학·산란</strong>(무늬 간격·가우시안 빔·Mie 산란)이고, 뒷줄은 <strong>신호·통계</strong>(FFT 주파수 추정·속도 편향·불규칙 표본 스펙트럼)다. 이 장의 부 배치도 그 둘을 따라간다 — 2~4부가 앞줄, 5~8부가 뒷줄, 9~10부가 적용 사례다.</p>
+        <h3 id="s1-3">1-3 전형적인 LDV 배치 — 빔 분할에서 광검출기까지</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f02-ldv-arrangement.jpg" width="1300" height="635" loading="lazy" decoding="async" alt="레이저 광원·빔 분할기·평행 빔·렌즈·입자·광검출기로 이루어진 전형적인 LDV 배치도">
+          <figcaption>그림 10-3. <strong>전형적인 LDV(레이저 도플러 유속계) 배치</strong> — <strong>레이저 광원(Laser source)</strong>에서 나온 빛을 <strong>빔 분할기(beam splitter)</strong>로 둘로 나누어 <strong>평행 빔(parallel beams)</strong>으로 만들고, <strong>렌즈(lens)</strong>로 모아 유동 안에서 교차시킨다. 교차점에 <strong>입자(particles)</strong>가 지나가면 빛을 흩뿌리고(<strong>scattered light</strong>), <strong>광검출기(photodetector)</strong>가 그 밝기 변화를 전기 신호로 바꾼다. 이 그림은 레이저·분할기·렌즈·검출기가 한쪽에 모인 <strong>전방 산란(forward scatter)</strong> 배치를 보인다. <span class="fig-src-line">S. Ferrari, R. Rossi, A. Di Bernardino, <i>A Review of Laboratory and Numerical Techniques to Simulate Turbulent Flows</i>, Energies 15(20) 7580 (2022), Fig {f} · <a href="https://doi.org/10.3390/en15207580">doi:10.3390/en15207580</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Laser source</b> = 레이저 광원 — 단색·간섭성 빛(Ar-ion · Nd:YAG · HeNe) · <b>Beam splitter</b> = 빔 분할기 — 한 빔을 진폭·위상이 같은 두 평행 빔으로 나눈다 · <b>Parallel beams</b> = 평행 빔 — 렌즈에 들어가기 전 두 빔의 간격이 교차각을 정한다 · <b>Lens</b> = 초점 렌즈 — 두 빔을 초점에서 교차시켜 측정 체적을 만든다 · <b>Particles</b> = 추적 입자 — 유동을 따라오며 빛을 산란하는 작은 입자 · <b>Scattered light</b> = 산란광 — 입자가 사방으로 흩뿌리는 빛(Mie 산란) · <b>Photodetector</b> = 광검출기 — 산란광의 밝기 변화를 전압(전류)으로 바꾼다 · <b>Flow</b> = 유동 — 입자를 실어 나르는 흐름</span></figcaption>
+        </figure>
+        <h3 id="s1-4">1-4 그림 먼저 — 브래그 셀과 신호 처리까지 한 장에 (LDA 계통도)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f03-lda-schematic.jpg" width="1300" height="880" loading="lazy" decoding="async" alt="브래그 셀·측정 체적·광검출기·신호 처리·시계열·스펙트럼으로 이어지는 LDA 계통도">
+          <figcaption>그림 10-4. <strong>레이저 도플러 유속계(LDA) 계통도</strong> — 레이저 빛이 <strong>브래그 셀(Bragg cell)</strong>에서 두 갈래로 나뉘고(한쪽은 주파수가 f_s만큼 이동), <strong>송신·수신 광학계(transmitting/receiving optics)</strong>를 지나 <strong>측정 체적(measurement volume)</strong>에서 교차한다. 추적 입자가 있는 유동(flow with seeding particles)이 이 무늬를 지나면 산란광이 <strong>광검출기(photo detector)</strong>로 가고, <strong>광섬유(optical fibers)</strong>를 거쳐 <strong>신호 처리(signal processing)</strong>로 들어가 <strong>스펙트럼(spectrum)</strong>과 <strong>시계열(time series)</strong>이 되고, <strong>자료 분석(data analysis)</strong>으로 <strong>평균 속도(mean velocity)</strong>·<strong>난류 강도(turbulence intensity)</strong>가 나온다. 그림 아래에는 무늬 간격·도플러 주파수를 정하는 식과, 한 성분의 속도가 주파수에 어떻게 대응하는지가 함께 적혀 있다. <span class="fig-src-line">C. Tu, Z. Yin, J. Lin, F. Bao, <i>A Review of Experimental Techniques for Measuring Micro- to Nano-Particle-Laden Gas Flows</i>, Applied Sciences 7(2) 120 (2017), Fig {f} · <a href="https://doi.org/10.3390/app7020120">doi:10.3390/app7020120</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Laser</b> = 레이저 — 간섭성 단색광 · <b>Bragg cell</b> = 브래그 셀 — 음향광학 변조기(한 빔 주파수를 f_s 이동) · <b>Transmitting/receiving optics</b> = 송신·수신 광학계 — 빔을 모으고 산란광을 거두는 렌즈·섬유 계통 · <b>Flow with seeding particles</b> = 시딩 입자가 섞인 유동 · <b>Measurement volume</b> = 측정 체적 — 두 빔이 교차하는 간섭무늬 영역 · <b>Photo detector</b> = 광검출기 — 산란광의 세기를 전기 신호로 · <b>Optical fibers</b> = 광섬유 — 레이저·수신 신호를 멀리 나르는 유리 섬유 · <b>Signal processing</b> = 신호 처리 — 버스트 검출·밴드패스·주파수 추정 · <b>Time series</b> = 시계열 — 입자 하나하나의 속도 배열(불규칙 간격) · <b>Spectrum</b> = 스펙트럼 — 버스트 신호의 주파수 분포 · <b>Mean velocity</b> = 평균 속도 — 시간·체류 시간 평균 · <b>Turbulence intensity</b> = 난류 강도 — 속도 요동의 RMS/평균</span></figcaption>
+        </figure>
+        <h3 id="s1-5">1-5 기법 가족 — 1D·2D·3D LDV, PDPA, L2F, DGV, 그리고 PIV·핫와이어</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-c02-method-family.jpg" width="1700" height="1056" loading="lazy" decoding="async" alt="LDV·PDPA·L2F·DGV·PIV·핫와이어를 비교한 기법 가족 개념도">
+          <figcaption>그림 10-5. LDV·LDA 기법 가족 — 맨 위 상자는 «레이저 도플러 — 입자가 지나는 무늬 주파수 f_D를 읽는다»는 공통 원리다. <strong>A. 점 측정(LDV/LDA)</strong>: 1D 2빔 · 2D 4빔(488/514.5 nm) · 3D 6빔 · 광섬유 프로브. <strong>B. 크기·면(확장)</strong>: PDPA/PDI(위상차 → 지름+속도) · L2F(두 초점 통과 시간) · DGV(평면 레이저 시트 + 요오드 흡수 필터). <strong>C. 비교</strong>: PIV(입자 화상 변위, 면) · 핫와이어(열선 냉각, 침습) · 피토(압력 → 베르누이). 아래 표는 각 계열의 빔 수·성분·핵심 식·쓰임을 한 줄씩 정리한다. <span class="fig-src-line">자체 계산 · ldv_lda_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>1D LDV</b> = 1성분 LDV — 빔 2개, 한 방향 속도만 · <b>2D LDV</b> = 2성분 LDV — 빔 4개, 두 색(488/514.5 nm)으로 두 성분 동시 · <b>3D LDV</b> = 3성분 LDV — 빔 6개, 세 색 또는 견출(off-axis) 세 번째 쌍 · <b>PDPA / PDI</b> = 위상 도플러 입자 분석기 — 검출기 간 위상차로 액적 지름까지 · <b>L2F</b> = 레이저 이초점(Laser-2-Focus) — 두 초점 사이 비행시간으로 속도 · <b>DGV</b> = 도플러 전역 유속계 — 평면 레이저 시트와 요오드 흡수 셀로 평면 속도 · <b>PIV</b> = 입자영상 유속계 — 입자 무리의 변위로 면 속도장(09편) · <b>hot-wire</b> = 핫와이어 — 열선 냉각으로 한 점 속도(06편, 침습)</span></figcaption>
+        </figure>
+        <p>이 장의 용어를 먼저 고정하자. <strong>LDV</strong>와 <strong>LDA</strong>는 같은 기기의 두 이름이고, <strong>PDPA</strong>는 LDV의 «위상» 정보를 더 써서 액적 지름까지 재는 사촌이며, <strong>L2F</strong>는 무늬 대신 두 초점을 지나는 <strong>시간</strong>을 읽는 다른 갈래, <strong>DGV</strong>는 점이 아니라 <strong>평면</strong>을 한 번에 읽는 확장이다. PIV(09편)·핫와이어(06편)·피토(01편)는 같은 질문(«이 점의 속도는?»)에 다른 원리로 답하는 이웃들이다.</p>
+
+        <h2 id="sec2">2. 도플러 이동과 간섭무늬 모델 — 두 해석의 등가성</h2>
+        <h3 id="s2-1">2-1 그림 먼저 — NASA 에임스의 간섭무늬 모델 슬라이드 (1989)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f04-nasa-fringe-model.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="두 빔의 간섭무늬와 입자 진행, 산란광, 도플러 주파수를 그린 NASA 간섭무늬 모델 슬라이드">
+          <figcaption>그림 10-6. NASA 에임스 연구센터(육군 항공역학국, McAlister)의 <strong>3차원 레이저 유속계</strong> 연구 자료 중 <strong>「광학 입자 크기 측정을 위한 간섭무늬 모델」</strong> 슬라이드(1989-01-06). <strong>송신 빔(transmitting beam)</strong> 두 개가 교차해 <strong>간섭무늬(interference fringes)</strong>를 만들고, 입자가 <strong>무늬 면에 수직인 속도 성분(velocity component normal to fringe plane)</strong>으로 지나가면 <strong>산란광(scattered light)</strong>의 <strong>도플러 주파수(Doppler frequency)</strong>가 속도에 비례하며, 무늬 간격이 입자 크기와 만나는 지점이 <strong>광학 입자 크기 측정(optical particle sizing)</strong>의 출발점이라는 것을 도식과 식으로 보여 준다. 아래쪽 <strong>모델 가정(model assumptions)</strong>은 빛-입자 상호작용을 Mie 산란 이론·기하광학·수송 이론으로 다룬다고 밝힌다. <span class="fig-src-line">NASA Ames Research Center (Army Aeroflightdynamics Directorate, McAlister), <i>ARC-1989-AC89-0013-5 — Graphics: 3D Laser Velocimeter for Rotor Flow Studies, Fringe Model for Optical Particle Sizing Composite</i> (1989-01-06) · <a href="https://images.nasa.gov/details/ARC-1989-AC89-0013-5">images.nasa.gov ID ARC-1989-AC89-0013-5</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Transmitting beam</b> = 송신 빔 — 렌즈로 모아 교차시키는 두 레이저 빔 · <b>Scattered light</b> = 산란광 — 입자가 흩뿌리는 빛 · <b>Photodetector</b> = 광검출기 — 산란광의 밝기 변화를 전기 신호로 · <b>Interference fringes</b> = 간섭무늬 — 두 빔이 겹치는 곳에 생기는 밝고 어두운 줄 · <b>Particle direction</b> = 입자 진행 방향 — 무늬를 가로지르는 방향 · <b>Velocity component normal to fringe plane</b> = 무늬 면에 수직인 속도 성분 — 도플러 주파수를 정하는 성분 · <b>Doppler frequency is proportional to velocity</b> = 도플러 주파수는 속도에 비례한다 · <b>Fringe spacing</b> = 무늬 간격 — 어두운 줄과 다음 어두운 줄 사이의 거리 · <b>Optical particle sizing</b> = 광학 입자 크기 측정 — 무늬 모델을 확장해 지름까지 읽는 것 · <b>Mie scattering theory</b> = Mie 산란 이론 — 입자 크기가 파장과 비슷할 때의 산란 이론 · <b>Geometrical optics</b> = 기하광학 — 입자가 파장보다 클 때의 빛 경로 · <b>Transport theory</b> = 수송 이론 — 빛 세기의 전달을 다루는 이론</span></figcaption>
+        </figure>
+        <h3 id="s2-2">2-2 간섭무늬 해석 — 무늬 간격 d_f = λ/(2 sin(θ/2))</h3>
+        <p>두 개의 간섭성 빔이 각 θ로 교차하면, 교차 영역에는 밝고 어두운 무늬가 나란히 생긴다. 두 빔의 위상차가 2π만큼 어긋날 때마다 어두운 줄이 하나씩 생기므로, 무늬 간격은 파장을 두 빔의 <strong>수직 성분 차이</strong>로 나눈 값이다. 빔이 축과 반각 θ/2만큼 기울어져 있으므로 빔 방향 성분의 차이는 2 sin(θ/2)이고, 무늬 간격은</p>
+        <div class="callout">
+          <strong>식 (1) — 간섭무늬 간격 — 두 빔의 교차각 θ와 파장 λ가 정한다</strong><br>
+          <img src="assets/img/meas-ch10-eq01.svg" alt="식 (1)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          무늬 간격 d_f는 <strong>두 빔의 교차 전각 θ</strong>와 <strong>파장 λ</strong>만으로 정해진다. 유동이나 입자와는 무관하다 — 그래서 LDV에는 속도 교정이 필요 없다. 예: λ = 532 nm, θ = 10° → d_f = 532/(2 sin 5°) = <strong>3.052 µm</strong>. θ를 키우면 d_f가 작아져 같은 속도에서 더 높은 주파수(더 민감한 자)가 되고, θ를 줄이면 d_f가 커져 더 빠른 속도를 읽을 수 있다.
+        </div>
+        <p>입자가 무늬를 가로질러 지나가면, 그 자리의 빛 세기는 밝음-어두움을 <strong>초당 f_D번</strong> 오간다. 무늬 사이를 지나는 데 걸리는 시간이 d_f/u이므로 주파수는 속도를 무늬 간격으로 나눈 값이다.</p>
+        <div class="callout">
+          <strong>식 (2) — 무늬 모델의 도플러 주파수 — 입자가 무늬를 지나는 빈도</strong><br>
+          <img src="assets/img/meas-ch10-eq02.svg" alt="식 (2)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          무늬 면에 <strong>수직인 속도 성분 u</strong>만 도플러 주파수를 만든다(무늬에 나란한 성분은 밝기를 바꾸지 않는다). 이 식을 λ·θ로 다시 쓰면 f_D = 2u sin(θ/2)/λ다. λ = 532 nm, θ = 10°에서 <strong>u = 1 m/s → f_D = 0.328 MHz</strong>, 100 m/s → 32.8 MHz, 500 m/s → 163.8 MHz다(그림 10-7).
+        </div>
+        <h3 id="s2-3">2-3 도플러 이동 해석 — 같은 결과를 산란으로 본다</h3>
+        <p>같은 현상을 <strong>도플러 이동</strong> 쪽에서 보자. 파수 벡터 k_i(방향 e_i, 크기 2π/λ)인 입사광이 속도 u로 움직이는 입자에 닿아 k_s(방향 e_s) 방향으로 산란되면, 산란광의 주파수는 (k_s − k_i)·u/(2π)만큼 이동한다. LDV는 두 입사 빔(e_i1, e_i2)을 <strong>같은 방향 e_s</strong>으로 받으므로, 두 산란광의 차 주파수는 공통의 e_s 항이 상쇄되어 남는다.</p>
+        <div class="callout">
+          <strong>식 (3) — 벡터 형태의 도플러 이동 — 두 입사 빔의 차가 남는다</strong><br>
+          <img src="assets/img/meas-ch10-eq03.svg" alt="식 (3)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          입사 방향 e_i와 관측 방향 e_s의 차 벡터 크기는 두 빔의 반각 θ/2에 대해 2 sin(θ/2)다. 따라서 f_D = (2 sin(θ/2)/λ)·u로, 식 (2)의 무늬 모델과 <strong>정확히 같다</strong>. 즉 «무늬를 지나는 빈도»와 «두 산란광의 도플러 이동 차»는 같은 식의 두 얼굴이다 — 무늬 모델은 이해하기 쉽고, 벡터 식은 3성분·견출 배치(반각이 다른 세 번째 쌍)에서 일반화하기 쉽다.
+        </div>
+        <div class="callout">
+          <strong>식 (4) — 속도 환산 — 주파수에 무늬 간격을 곱하면 속도[m/s]</strong><br>
+          <img src="assets/img/meas-ch10-eq04.svg" alt="식 (4)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          실무에서는 주파수를 MHz, d_f를 µm로 읽고 <strong>u[m/s] = f_D[MHz] × d_f[µm]</strong>로 계산한다(1 MHz × 1 µm = 1 m/s). 예: d_f = 3.052 µm, f_D = 24.6 MHz → u = 75.1 m/s(예제 1). 이 한 줄이 LDV가 «교정 없는 절대 측정»인 까닭이다 — 교정판으로 얻는 것은 속도가 아니라 <strong>배율·정렬 확인</strong>이다.
+        </div>
+        <h3 id="s2-4">2-4 그림 먼저 — 교차각이 무늬 간격과 도플러 주파수를 정한다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-own1-fringe-angle.jpg" width="1700" height="660" loading="lazy" decoding="async" alt="교차각에 따른 무늬 간격과 도플러 주파수를 그린 자체 계산 그래프">
+          <figcaption>그림 10-7. <strong>무늬 간격과 도플러 주파수</strong>(자체 계산) — (a) 교차각 θ = 1~40°에서 무늬 간격 d_f = λ/(2 sin(θ/2))를 488·514.5·532·633 nm 네 파장으로 그렸다(로그 눈금). θ가 커지면 d_f가 반비례해 줄고, 파장이 길수록 커진다. θ = 10°, 532 nm에서 3.05 µm(점선). (b) 532 nm에서 속도 10·50·100·500 m/s별 도플러 주파수 — θ = 10°에서 1 m/s당 <strong>0.328 MHz</strong>, 100 m/s면 32.8 MHz, 500 m/s면 163.8 MHz다. 신호 처리기 대역(수십~수백 MHz)과 견줘 θ를 고른다. <span class="fig-src-line">자체 계산 · ldv_lda_calcs.py · 자체 계산 · ldv_lda_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>교차각 θ</b> = 두 빔이 만드는 전각(두 빔이 나란하면 0°, 서로 반대면 180°) · <b>d_f</b> = 무늬 간격 [µm] — 주파수에 곱하면 속도가 되는 «자» · <b>f_D</b> = 도플러 주파수 [MHz] — 입자가 무늬를 지나는 빈도</span></figcaption>
+        </figure>
+        <p>교차각 θ는 렌즈 초점거리 f와 렌즈 앞 빔 간격 s로 정해진다 — θ = 2 arctan(s/2f). f = 500 mm에서 θ = 10°가 되려면 s = 2×500×tan 5° = <strong>87.5 mm</strong>다. 같은 θ라도 파장이 다르면 d_f가 다르므로, 2성분 LDA에서 파랑(488 nm)과 초록(514.5 nm)은 각각 자기 색의 무늬 간격으로 환산한다(488 nm 10° → 2.80 µm, 514.5 nm → 2.95 µm, 532 nm → 3.05 µm, 633 nm → 3.63 µm).</p>
+
+        <h2 id="sec3">3. 방향 모호성과 브래그 셀 — 음향광학 변조기로 부호를 살린다</h2>
+        <h3 id="s3-1">3-1 왜 방향을 잃는가 — 밝음-어두움은 «빈도»만 남긴다</h3>
+        <p>광검출기는 빛의 <strong>세기</strong>(진폭의 제곱)만 읽는다. 입자가 무늬를 왼쪽으로 지나가든 오른쪽으로 지나가든, 세기는 같은 주파수로 밝아졌다 어두워진다 — 즉 f_D = |u|/d_f로 <strong>부호를 잃는다</strong>. 1차원 고속 제트처럼 한 방향뿐인 유동에서는 문제가 없지만, <strong>박리 거품·재순환·와류·왕복 진동</strong>처럼 속도가 0을 넘나드는 곳에서는 치명적이다. «−5 m/s»와 «+5 m/s»가 같은 신호로 보이면 평균은 틀리고 난류 강도는 커진다.</p>
+        <p>해법은 한쪽 빔의 주파수를 <strong>f_s만큼 미리 옮겨</strong> 두는 것이다. <strong>브래그 셀(Bragg cell)</strong> 또는 <strong>음향광학 변조기(AOM)</strong>는 수정·유리 안에 수십 MHz의 음향파를 띄우고 빛을 회절시켜, 회절광의 주파수를 정확히 f_s만큼 이동한다(40 MHz가 표준, 80~120 MHz는 고속용). 그러면 무늬는 정지해 있지 않고 <strong>f_s의 빈도로 흐르는</strong> «움직이는 자»가 된다 — 정지 입자도 f_s를 내고, f_s 방향으로 가면 f_D > f_s, 반대로 가면 f_D < f_s다.</p>
+        <div class="callout">
+          <strong>식 (5) — 브래그 이동이 들어간 측정 주파수 — f_s를 기준점으로 부호가 살아난다</strong><br>
+          <img src="assets/img/meas-ch10-eq05.svg" alt="식 (5)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          브래그 셀로 한 빔을 f_s만큼 올리면 측정 주파수는 f_s + u/d_f가 된다(무늬 진행 방향을 +u로). 정지 입자는 f_s에 해당하는 주파수를 내고, <strong>f_D − f_s의 부호</strong>가 곧 속도의 부호다. 예: d_f = 3.052 µm, f_s = 40 MHz에서 f_D = 64.6 MHz → u = (64.6 − 40)×3.052 = 75.1 m/s, f_D = 37.2 MHz → u = <strong>−8.55 m/s</strong>(예제 1).
+        </div>
+        <div class="callout">
+          <strong>식 (6) — 브래그 이동의 측정 범위 — 위로는 (f_max − f_s), 아래로는 −f_s</strong><br>
+          <img src="assets/img/meas-ch10-eq06.svg" alt="식 (6)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          신호 처리기의 상한 주파수를 f_max라 하면 양의 최대 속도는 (f_max − f_s)d_f, 음의 최대 속도는 −f_s·d_f다. d_f = 3.052 µm에서 f_s = 40 MHz면 <strong>영점 이동 u_s = f_s·d_f = 122 m/s</strong> — 역방향 최대 122 m/s, f_max = 120 MHz면 정방향 최대 244 m/s다. f_s = 10 MHz면 영점이 30.5 m/s로 내려가 저속(±30 m/s)을 더 촘촘히 본다.
+        </div>
+        <h3 id="s3-2">3-2 그림 먼저 — f_s = 0이면 부호를 잃고, 이동하면 양·음이 갈린다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-own2-bragg-shift.jpg" width="1700" height="682" loading="lazy" decoding="async" alt="브래그 이동 0·10·40·80 MHz별 측정 주파수 대 속도 직선과 측정 대역">
+          <figcaption>그림 10-8. <strong>브래그 이동에 따른 측정 주파수와 속도</strong>(자체 계산, d_f = 3.052 µm) — 가로축 속도 u(−100~+150 m/s), 세로축 측정 주파수 f_D. 회색 선(f_s = 0)은 u = ±에서 같은 주파수(|u|/d_f)가 되어 <strong>부호를 잃는다</strong>. 파랑(10 MHz)·빨강(40 MHz)·주황(80 MHz)은 선이 f_s만큼 위로 올라가 <strong>u_s = 30.5 · 122 · 244 m/s</strong>가 영점이 된다. 초록 점선은 신호 처리 대역 상한 f_max = 120 MHz로, 40 MHz 이동이면 정방향 244 m/s까지 읽는다. 빨간 점은 예제 1의 f_D = 37.2 MHz → u = −8.55 m/s다. <span class="fig-src-line">자체 계산 · ldv_lda_calcs.py · 자체 계산 · ldv_lda_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>f_s</b> = 브래그 셀 주파수 이동 [MHz] · <b>u_s</b> = 브래그 영점 이동 u_s = f_s·d_f [m/s] — 정지 입자가 내는 주파수에 해당하는 속도 · <b>f_max</b> = 신호 처리기·검출기의 상한 주파수 [MHz]</span></figcaption>
+        </figure>
+        <p>그림 10-8에서 f_s = 40 MHz 선은 u = 0에서 40 MHz, u = −122 m/s에서 0 MHz, u = +150 m/s에서 89 MHz를 지난다. 같은 속도라도 f_s를 키우면 선이 위로 올라가 <strong>양의 범위는 줄고 음의 범위는 는다</strong> — 그래서 f_s는 «역방향 최대 속도 × 1/d_f보다 조금 크게» 고른다. 예: 역방향 50 m/s까지 볼 일이 있으면 u_s = 60 m/s → f_s = 60/3.052 = 19.7 MHz, 보통 40 MHz를 쓴다.</p>
+        <h3 id="s3-3">3-3 그림 먼저 — 3차원 LDV 신호 처리 계통도 (NASA 에임스 · 육군, 1989)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f05-nasa-lv-blockdiagram.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="브래그 셀 세 개와 카운터 프로세서·신호 일치·검출기를 그린 3차원 LDV 계통도">
+          <figcaption>그림 10-9. NASA 에임스(육군 항공역학국, McAlister)가 만든 <strong>3차원 레이저 유속계의 신호 처리 계통도</strong>(1989-01-06). 아래쪽 <strong>브래그 셀(BRAGG CELL)</strong> 세 개가 각각 <strong>40 MHz 구동기(40 MHz DRIVE)</strong>로 움직이고, <strong>혼합 주파수기(TSI MIX FREQ)</strong>에서 <strong>40 MHz ECL</strong>·<strong>40±10 MHz</strong> 신호를 만들어 <strong>에어로 주파수 혼합기(AERO FREQ MIXER)</strong>로 보낸다. 여기서 나온 <strong>혼합 0→25 MHz</strong>·<strong>원신호 0→55 MHz</strong> 신호가 <strong>TSI 카운터 프로세서</strong> 두 대와 <strong>에어로 카운터 프로세서</strong>로 들어가고, <strong>신호 일치(SIGNAL COINCIDENCE)</strong> 블록이 세 성분이 <strong>같은 입자</strong>에서 온 것만 골라 <strong>인터페이스</strong>를 거쳐 <strong>컴퓨터</strong>로 보낸다. 오른쪽의 <strong>망원경 검출기(TELESCOPE DETECTOR)</strong> 세 대는 <strong>전력 레벨 제어(POWER LEVEL CONTROL)</strong>를 받으며, 외부 사건(EXTERNAL EVENT)·필터 제어(FILTER CONTROL) 선이 붙는다. <span class="fig-src-line">NASA Ames Research Center (Army Aeroflightdynamics Directorate, McAlister), <i>ARC-1989-AC89-0013-3 — Graphics: 3D Laser Velocimeter for Rotor Flow Studies, Funding of Army 3D Laser Velocimeter</i> (1989-01-06) · <a href="https://images.nasa.gov/details/ARC-1989-AC89-0013-3">images.nasa.gov ID ARC-1989-AC89-0013-3</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>FUNDING OF ARMY 3D LASER VELOCIMETER</b> = 육군 3차원 레이저 유속계 — 연구비 지원 체계 · <b>COMPUTER · INTERFACE</b> = 컴퓨터 · 인터페이스 — 세 채널 자료를 모으는 장치 · <b>SIGNAL COINCIDENCE</b> = 신호 일치 — 세 성분이 같은 입자에서 왔는지 확인하는 회로 · <b>TSI / AERO COUNTER PROCESSOR</b> = TSI·에어로 카운터 프로세서 — 제로 크로싱으로 버스트 주파수를 세는 처리기 · <b>AERO FREQ MIXER</b> = 주파수 혼합기 — 브래그 이동 신호와 검출 신호를 섞는 장치 · <b>TSI MIX FREQ</b> = 혼합 주파수기 — 40 MHz 구동과 혼합해 기준 주파수를 만든다 · <b>40 MHz DRIVE</b> = 40 MHz 구동기 — 브래그 셀에 넣는 음향 구동 신호 · <b>BRAGG CELL</b> = 브래그 셀 — 빔 주파수를 40 MHz 이동하는 음향광학 소자 · <b>40 MHz ECL</b> = 40 MHz 이미터 결합 논리 — 고속 논리 신호 · <b>MIXED 0→25 MHz · RAW 0→55 MHz · 0→40±15 MHz</b> = 혼합·원신호·차 주파수 대역 — 각 채널의 신호 대역 · <b>TELESCOPE DETECTOR</b> = 망원경 검출기 — 먼 산란광을 모으는 광학 검출기 · <b>POWER LEVEL CONTROL</b> = 전력 레벨 제어 — 검출기 이득·레이저 세기 조절 · <b>SHIFT CONTROL</b> = 이동 제어 — 브래그 이동 주파수를 맞추는 신호 · <b>EXTERNAL EVENT · FILTER CONTROL</b> = 외부 사건 신호 · 필터 제어 — 동기·대역 설정</span></figcaption>
+        </figure>
+        <h3 id="s3-4">3-4 브래그 셀 · 다성분 LDV의 주파수 설계 — 표로 정리</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-1. 브래그 셀 주파수 이동 f_s와 측정 범위 (d_f = 3.052 µm · f_max = 120 MHz)</caption>
+            <thead><tr><th scope="col">f_s [MHz]</th><th scope="col">영점 이동 u_s = f_s·d_f [m/s]</th><th scope="col">음의 최대 (u_min)</th><th scope="col">양의 최대 (f_max 기준)</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>0 (셀 없음)</td><td>0</td><td>0 (부호 상실)</td><td>366 m/s</td><td>한 방향 제트·파이프 — 가장 단순하지만 역류 불가</td></tr>
+              <tr><td>2</td><td>6.1</td><td>−6.1 m/s</td><td>360 m/s</td><td>약한 박리·미세 진동 (2 MHz는 듀얼 브래그 차 주파수로도 가능)</td></tr>
+              <tr><td>5</td><td>15.3</td><td>−15.3 m/s</td><td>351 m/s</td><td>저속 왕복·경계층 바닥 근처</td></tr>
+              <tr><td>10</td><td>30.5</td><td>−30.5 m/s</td><td>336 m/s</td><td>일반 덕트·연소기 재순환</td></tr>
+              <tr><td>40</td><td>122</td><td>−122 m/s</td><td>244 m/s</td><td>표준 — 박리·와류·스월·난류 전반</td></tr>
+              <tr><td>80</td><td>244</td><td>−244 m/s</td><td>366 m/s*</td><td>초음속·고속 제트 (*f_max 200 MHz급 처리기)</td></tr>
+              <tr><td>40·37 (이중 셀)</td><td>3 MHz 차 = 9.2 m/s</td><td>−9.2 m/s</td><td>341 m/s</td><td>차 주파수만 남겨 저속을 촘촘히(예: LDA 툴의 3 MHz 이동)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">f_max는 처리기·검출기 대역에 따라 다르다(TSI BSA·Dantec BSA는 수십~백 수십 MHz). u_s = f_s·d_f. f_s는 «역방향 최대 속도»를 덮도록 고른다.</p>
+        </figure>
+        <p>브래그 셀이 있으면 방향 문제를 넘어 <strong>잡음·드리프트</strong>에도 강해진다. 0 Hz 근처로 접근하는 저속 신호는 DC 드리프트·1/f 잡음·페데스탈과 뒤섞이지만, f_s = 40 MHz로 옮겨 놓으면 40 MHz 언저리의 깨끗한 대역에서 버스트를 골라낼 수 있다. 그것이 06편 핫와이어의 «저속에서 신호가 작아지는» 문제와 LDV가 갈리는 지점이다.</p>
+
+        <h2 id="sec4">4. 측정 체적과 광학계 — 가우시안 빔 · 산란 방식 · 창 굴절 보정</h2>
+        <h3 id="s4-1">4-1 그림 먼저 — 실제 LDA 장치: 광학·섬유·검출기·BSA (Energies 2021)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f06-ldv-setup-bsa.jpg" width="1150" height="751" loading="lazy" decoding="async" alt="광섬유로 이어진 LDV 탐침·BSA·이송 장치·투명관 순환 수로를 그린 실험 장치 그림">
+          <figcaption>그림 10-10. 실제 LDA 실험 장치(Energies 2021) — 번호 1~22의 범례가 그림 캡션에 붙는다. <strong>1 교차 레이저 빔(intercrossing laser beams)</strong>, <strong>2 광학계가 든 유동 탐침(flow explorer with optics system)</strong>, <strong>3 광섬유(optical fiber)</strong>, <strong>4 광전자 증배관으로 가는 신호선(signal wire to photo-multiplier)</strong>, <strong>5 버스트 스펙트럼 분석기(Burst Spectrum Analyzer)</strong>, <strong>6 스테퍼 모터 제어기</strong>, <strong>7~8 x·y·z 이송 기구</strong>, <strong>9 컴퓨터</strong>가 측정 계통이고, 10 펌프·11 토출관·12 상부 탱크·13 입수관·14 직관 이음·15 <strong>투명관(transparent tube)</strong>·16 밸브·17 온도계·18 출수관·19 니들 밸브·20 부자 유량계·21 하부 탱크·22 월류관이 유동 계통이다. <span class="fig-src-line">K. Weremijewicz, A. Gajewski, <i>Measurement Uncertainty Estimation for Laser Doppler Anemometer</i>, Energies 14(13) 3847 (2021), Fig {f} · <a href="https://doi.org/10.3390/en14133847">doi:10.3390/en14133847</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>intercrossing laser beams</b> = 교차 레이저 빔 — 측정 체적을 만드는 두 빔 · <b>flow explorer with optics system</b> = 유동 탐침(광학계 포함) — 빔을 모으고 산란광을 거두는 헤드 · <b>optical fiber</b> = 광섬유 — 레이저를 탐침까지 나르는 섬유 · <b>signal wire to photo-multiplier</b> = 광전자 증배관 신호선 — 산란광 세기를 보내는 선 · <b>Burst Spectrum Analyzer (BSA)</b> = 버스트 스펙트럼 분석기 — 버스트마다 FFT로 주파수를 뽑는 처리기 · <b>stepper motor controller</b> = 스테퍼 모터 제어기 — 탐침 위치를 미세 이송 · <b>transparent tube</b> = 투명관 — 빛이 통과하는 시험관(물·글리세린 유동) · <b>float meter · needle valve</b> = 부자 유량계 · 니들 밸브 — 유량 측정·미세 조절</span></figcaption>
+        </figure>
+        <h3 id="s4-2">4-2 가우시안 빔 — 웨이스트 지름 d_b = 4λfM/(πD_e)</h3>
+        <p>레이저 빔은 평행광이 아니라 <strong>가우시안 빔</strong>이다. 렌즈로 모으면 초점에서 가장 가늘어지고(빔 웨이스트), 그 지름은 파장·초점거리·렌즈에 들어가는 빔 지름이 정한다. 렌즈에 들어가는 빔 지름을 D_e(1/e² 세기 지름), 빔 확대 배율을 M이라 하면 초점의 빔 지름은</p>
+        <div class="callout">
+          <strong>식 (7) — 가우시안 빔 웨이스트 — 초점 빔 지름</strong><br>
+          <img src="assets/img/meas-ch10-eq07.svg" alt="식 (7)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          d_b는 초점에서 1/e² 세기가 되는 지름이다. λ = 532 nm, f = 500 mm, D_e = 1.35 mm, M = 1이면 d_b = 4×(532×10⁻⁶ mm)×500/(π×1.35) = <strong>0.251 mm = 251 µm</strong>. 빔 확대기로 M을 2~3배로 키우면 d_b가 그만큼 작아져 측정 체적이 가늘어지고 무늬 수가 는다. f가 길면 d_b가 커진다(같은 D_e에서 비례).
+        </div>
+        <h3 id="s4-3">4-3 측정 체적 — 지름 d_m, 길이 l_m, 무늬 수 N_f, 부피 V_m</h3>
+        <p>두 빔이 반각 θ/2로 교차하면, 겹치는 영역은 가늘고 긴 <strong>타원체</strong>다. 빔 면에 수직한 지름은 빔 지름을 cos(θ/2)로 나눈 값이고, 빛의 진행축(빔 이등분선) 방향 길이는 sin(θ/2)로 나눈 값이다.</p>
+        <div class="callout">
+          <strong>식 (8) — 측정 체적의 지름과 길이</strong><br>
+          <img src="assets/img/meas-ch10-eq08.svg" alt="식 (8)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          d_m은 겹침 영역의 <strong>가로 지름</strong>(무늬에 나란한 폭), ℓ_m은 <strong>빛 진행축 방향 길이</strong>다. 예제 2(532 nm, θ = 10°, f = 500 mm, D_e = 1.35 mm): d_b = 250.9 µm → d_m = <strong>251.8 µm</strong>, ℓ_m = <strong>2.88 mm</strong>. θ가 작을수록(빔이 나란할수록) 측정 체적이 길쭉해진다 — 길이 방향으로 유동 구배가 있으면 그만큼 공간 평균이 섞인다.
+        </div>
+        <div class="callout">
+          <strong>식 (9) — 무늬 수와 측정 체적 부피</strong><br>
+          <img src="assets/img/meas-ch10-eq09.svg" alt="식 (9)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          입자가 중심을 곧장 지날 때 지나는 <strong>무늬 수 N_f</strong>는 지름을 무늬 간격으로 나눈 값이다. 예제 2에서 d_m = 251.8 µm, d_f = 3.052 µm → N_f = <strong>82.5개</strong>다(권장 10~100개). 부피 V_m은 d_b³에 비례하고 θ가 커질수록 급격히 줄어든다 — 예제 2에서 0.095 mm³다. 무늬 수가 많으면 버스트에 사이클이 많아 주파수 추정이 정밀해지고(식 14), 적으면 잡음에 약하다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f12-snr-fringes.jpg" width="1300" height="1107" loading="lazy" decoding="async" alt="간섭무늬 수에 따른 SNR 변화 곡선 — 20~35개에서 최대">
+          <figcaption>그림 10-11. <strong>무늬 수와 신호대잡음비(SNR)</strong>(Sensors 2023) — 가로축 <strong>간섭무늬 수(the number of interference fringes)</strong>, 세로축 <strong>SNR [dBn]</strong>. 무늬가 6개일 때 17 dBn이던 SNR은 20~35개에서 <strong>~30~32 dBn</strong>으로 최대가 되고, 40개를 넘으면 다시 내려가 80개에서 10 dBn까지 떨어진다. 무늬 수를 무작정 늘리면 SNR이 좋아진다는 직관이 틀린다는 것을 이 한 장이 보여 준다 — 무늬가 너무 촘촘하면 회절·수차·검출기 대역에 눌려 산란광 세기가 약해진다. <span class="fig-src-line">J. Sun, L. Zhang, G. Tu, S. Zhen, Z. Cao, G. Zhang, B. Yu, <i>Laser Velocimetry for the In Situ Sensing of Deep-Sea Hydrothermal Flow Velocity</i>, Sensors 23(20) 8411 (2023), Fig {f} · <a href="https://doi.org/10.3390/s23208411">doi:10.3390/s23208411</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>The number of interference fringes</b> = 간섭무늬 수 — 측정 체적 안에 든 무늬의 개수 · <b>SNR</b> = 신호대잡음비 [dBn] — 버스트 신호 대 잡음의 비</span></figcaption>
+        </figure>
+        <p>그림 10-11의 교훈은 «무늬 수 20~40이 실무의 단맛»이다. 우리 예제의 N_f = 82.5는 f = 500 mm·θ = 10°에서 빔 지름이 작아(웨이스트 251 µm) 나온 값인데, 실제로는 빔 확대 M·입사 빔 지름 D_e·θ를 함께 조절해 N_f 20~50, 지름 100~300 µm를 노린다(그림 10-12의 (b)).</p>
+        <h3 id="s4-4">4-4 그림 먼저 — 빔 웨이스트·측정 체적·무늬 수를 한 장에</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-own3-probe-volume.jpg" width="1700" height="660" loading="lazy" decoding="async" alt="교차각과 빔 지름에 따른 측정 체적 길이·지름·무늬 수 그래프">
+          <figcaption>그림 10-12. <strong>측정 체적의 거동</strong>(자체 계산, 532 nm · f = 500 mm · D = 1.35 mm) — (a) 교차각 θ에 따른 길이 ℓ_m(실선, mm) · 지름 d_m(점선, mm) · 무늬 수 N_f(점선, 오른쪽 축). θ가 10°에서 20°로 커지면 길이가 2.9 mm에서 1.45 mm로 반토막 나고 지름은 거의 그대로(0.25 mm), 무늬 수는 두 배가 된다. (b) 렌즈에 들어가는 빔 지름 D_e에 따른 무늬 수 N_f = 8 f M tan(θ/2)/(π D_e)(θ = 10°, f = 300·500·1000·1600 mm). 노란 띠는 권장 대역(10~100개)이다 — D_e가 작을수록, f가 길수록 무늬 수가 많다. <span class="fig-src-line">자체 계산 · ldv_lda_calcs.py · 자체 계산 · ldv_lda_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>l_m</b> = 측정 체적 길이 [mm] — 빛 진행축 방향 · <b>d_m</b> = 측정 체적 지름 [mm] — 무늬에 나란한 폭 · <b>N_f</b> = 무늬 수 — 입자가 지나는 밝고 어두운 줄의 개수 · <b>D_e</b> = 렌즈 입사 빔 지름 [mm] — 1/e² 세기 지름</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-2. 측정 체적 계산 예 — f(초점거리) · θ(교차각)에 따른 d_b·d_m·ℓ_m·N_f·V_m (532 nm · D_e = 1.35 mm · M = 1)</caption>
+            <thead><tr><th scope="col">f [mm]</th><th scope="col">θ [deg]</th><th scope="col">d_b [µm]</th><th scope="col">d_m [µm]</th><th scope="col">ℓ_m [mm]</th><th scope="col">d_f [µm]</th><th scope="col">N_f</th><th scope="col">V_m [mm³]</th><th scope="col">물속 ℓ_m [mm]</th></tr></thead>
+            <tbody>
+              <tr><td>200</td><td>5</td><td>100.4</td><td>100.4</td><td>2.30</td><td>6.098</td><td>16.5</td><td>0.01214</td><td>3.07</td></tr>
+              <tr><td>200</td><td>10</td><td>100.4</td><td>100.7</td><td>1.15</td><td>3.052</td><td>33.0</td><td>0.00609</td><td>1.53</td></tr>
+              <tr><td>300</td><td>10</td><td>150.5</td><td>151.1</td><td>1.73</td><td>3.052</td><td>49.5</td><td>0.02057</td><td>2.30</td></tr>
+              <tr><td>500</td><td>5</td><td>250.9</td><td>251.1</td><td>5.75</td><td>6.098</td><td>41.2</td><td>0.18972</td><td>7.67</td></tr>
+              <tr><td>500</td><td>10</td><td>250.9</td><td>251.8</td><td>2.88</td><td>3.052</td><td>82.5</td><td>0.09522</td><td>3.84</td></tr>
+              <tr><td>500</td><td>20</td><td>250.9</td><td>254.7</td><td>1.44</td><td>1.532</td><td>166.3</td><td>0.04834</td><td>1.93</td></tr>
+              <tr><td>1000</td><td>10</td><td>501.8</td><td>503.7</td><td>5.76</td><td>3.052</td><td>165.0</td><td>0.76177</td><td>7.67</td></tr>
+              <tr><td>1600</td><td>10</td><td>802.8</td><td>805.9</td><td>9.21</td><td>3.052</td><td>264.0</td><td>3.1202</td><td>12.28</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">ldv_probe_volume.csv(18행)에서 발췌. 물속 ℓ_m은 n_w/n_a = 1.333배(식 10). 무늬 수 10~100의 실무 대역이면 f 200~500 mm, θ 5~10°가 자주 쓰인다.</p>
+        </figure>
+        <h3 id="s4-5">4-5 전방 산란 · 후방 산란 — 빛을 어느 쪽에서 거두는가</h3>
+        <p>입자가 흩뿌리는 빛(Mie 산란)은 <strong>앞쪽(전방)으로 훨씬 강하다</strong>. 파장과 비슷하거나 큰 입자(1~10 µm, x_M = πd/λ = 6~60)는 진행 방향 ±20~30° 안에 빛의 대부분을 쏟는다. 그래서 LDV는 ① <strong>전방 산란(forward scatter)</strong> — 송신 광학계 맞은편에 수신 광학계를 두고 작은 각(0~30°)으로 받는다. 신호가 가장 세고 SNRs가 높지만 <strong>광학 창이 양쪽에</strong> 필요하다. ② <strong>측면 산란(side scatter, 90°)</strong> — 신호가 전방보다 10~100배 약하다. ③ <strong>후방 산란(backscatter)</strong> — 송신과 수신을 같은 쪽(같은 창)에 두고 180° 부근에서 받는다. 창이 한쪽만 있어도 되니 엔진·펌프·연소기·고온 설비에서 필수지만, 같은 레이저 세기로 SNR이 2~3 자릿수 낮아 더 큰 입자·더 강한 레이저·더 긴 버스트 평균이 필요하다(하나의 광섬유 프로브가 송·수신을 겸하는 「후방 산란형」이 표준 모델인 까닭이다).</p>
+        <h3 id="s4-6">4-6 광섬유 프로브 — 미세화·이격·불투명 액체까지</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f08-fo-ldv-sensor.jpg" width="1150" height="904" loading="lazy" decoding="async" alt="광섬유 LDV 센서의 구조와 비스듬 연마·에칭·알루미늄 증착 공정 모식도">
+          <figcaption>그림 10-13. <strong>광섬유 LDV(FO-LDV) 센서의 설계와 제작</strong>(Photonics 2024) — (a) 주유동에 수직으로 꽂는 센서의 모식도. 레이저 다이오드·편광 빔 분할기·반파판·렌즈·광섬유·광검출기·스펙트로미터·PC가 한 섬유에 이어지고, <strong>섬유 끝(optical fibre tip)</strong>이 곧 탐침이다. (b) <strong>비스듬 연마(oblique polishing)</strong>로 섬유 끝을 각지게 깎고, (c) <strong>화학 에칭(chemical etching)</strong>으로 뾰족하게 다듬고, (d) <strong>DC 스퍼터링</strong>으로 끝면에 알루미늄 거울을 입힌다. 유동(v)이 섬유 끝 옆을 지날 때 산란광의 도플러 주파수로 속도를 읽는다 — <strong>불투명한 엔진 오일</strong> 배관 안 유속 분포를 재는 데 쓴다. <span class="fig-src-line">T. Tajikawa, S. Kohri, T. Mouri, T. Fujimi, H. Yamaguchi, K. Ohba, <i>Development of Miniaturised Fibre-Optic Laser Doppler Velocimetry for Opaque Liquid: Measurement of the Velocity Profile in the Engine Oil Flow of a Lubrication System</i>, Photonics 11(9) 892 (2024), Fig {f} · <a href="https://doi.org/10.3390/photonics11090892">doi:10.3390/photonics11090892</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Laser diode</b> = 레이저 다이오드 — 센서 안의 광원 · <b>Polarizing beamsplitter</b> = 편광 빔 분할기 · <b>Half-wave plate</b> = 반파판 — 편광 방향을 돌린다 · <b>Lens</b> = 렌즈 — 섬유·검출기로 빛을 모으거나 결상 · <b>Optical fibre</b> = 광섬유 — 빛을 센서 끝까지 나르는 심 · <b>Photodetector · Spectrometer · PC</b> = 광검출기 · 스펙트로미터 · 컴퓨터 — 신호 검출·분석 · <b>Reflection light as local oscillator</b> = 국부 발진기로 쓰는 반사광 — 자기혼합 간섭용 · <b>Emitting laser</b> = 방출 레이저 — 섬유 끝에서 나가는 빛 · <b>Stiffening tube · Optical fibre tip</b> = 보강관 · 광섬유 끝 — 센서 몸체와 끼워넣는 끝 · <b>Lubricant oil with MoS2</b> = MoS2가 섞인 윤활유 — 측정 대상(불투명 액체) · <b>Rotation stage · 45 degrees</b> = 회전 스테이지 · 45° — 비스듬 연마 각도 · <b>Polishing film · Polishing machine</b> = 연마 필름 · 연마기 — 섬유 끝을 갈아 내는 공정 · <b>Etchant · Teflon conical flask</b> = 에천트 · 테플론 삼각 플라스크 — 화학 에칭 용기 · <b>High-vacuum chamber · Sputter mask · DC power supply</b> = 고진공 챔버 · 스퍼터 마스크 · 직류 전원 — 알루미늄 거울 증착 · <b>Ar · Al · Target (Aluminum)</b> = 아르곤 가스 · 알루미늄 · 타깃 — 스퍼터링 재료</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f09-nasa-fiber-focusing.jpg" width="1300" height="867" loading="lazy" decoding="async" alt="레이저 빔을 단일 모드 광섬유에 초점 맞춰 넣는 NASA 슬라이드">
+          <figcaption>그림 10-14. NASA 에임스(육군 항공역학국)의 <strong>「레이저 빔을 단일 모드 광섬유에 모으는(포커싱)」</strong> 자료(1989-01-06) — 3차원 레이저 유속계의 <strong>광섬유 결합</strong>을 그린 슬라이드다. 렌즈와 광섬유 끝 사이의 거리를 <strong>초점 맞춤 다축 이송(gimbal x·y·z 미세 조정)</strong>으로 맞춰, 가는 <strong>단일 모드 섬유(single-mode fibre)</strong>의 심에 빛을 넣는다. 섬유를 쓰면 레이저·전자장치를 시험부에서 멀리 두어도 되고, 송신 헤드를 손바닥만큼 작게 만들 수 있으며, 섬유의 심이 <strong>공간 필터</strong> 역할을 해 빔 품질이 좋아진다. 오늘날 TSI·Dantec 계열 광섬유 프로브의 원형이다. <span class="fig-src-line">NASA Ames Research Center (Army Aeroflightdynamics Directorate, McAlister), <i>ARC-1989-AC89-0013-6 — Graphics: 3D Laser Velocimeter for Rotor Flow Studies, Focusing of Laser Beam into Single-Mode Fiber Composite</i> (1989-01-06) · <a href="https://images.nasa.gov/details/ARC-1989-AC89-0013-6">images.nasa.gov ID ARC-1989-AC89-0013-6</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Focusing of laser beam into single-mode fiber</b> = 레이저 빔을 단일 모드 광섬유에 모으기 · <b>single-mode fiber</b> = 단일 모드 광섬유 — 심 지름 수 µm, 빔 품질을 깨끗하게 한다 · <b>input beam</b> = 입력 빔 — 렌즈로 들어가는 레이저 빛 · <b>gimbal x·y·z</b> = 짐벌 x·y·z — 섬유 끝 위치를 미세하게 맞추는 장치 · <b>lens · fiber end</b> = 렌즈 · 섬유 끝 — 빛을 섬유 심에 모으는 초점계</span></figcaption>
+        </figure>
+        <h3 id="s4-7">4-7 창 굴절 보정 — 빛이 물·유리·아크릴을 지날 때</h3>
+        <p>수조·파이프·펌프 케이싱 안을 창 너머로 잴 때는 빛이 <strong>공기 → 창(아크릴·유리) → 물(또는 유체)</strong>을 지난다. 경계마다 <strong>스넬의 법칙</strong>으로 빔이 꺾이고, 그 결과 ① 빔이 교차하는 위치가 이동하며, ② 물속 빔 교차각이 작아지고, ③ 초점 거리가 길어진다. ②와 ③이 상쇄되어 <strong>무늬 간격 d_f는 공기와 물에서 정확히 같다</strong> — (λ/n_w)/(2 sin(θ_w/2))에서 sin(θ_w/2) = sin(θ_a/2)/n_w이므로 n_w가 분모와 분자에서 함께 약분된다.</p>
+        <div class="callout">
+          <strong>식 (10) — 창을 지나는 빛의 스넬 법칙과 물속 무늬 간격</strong><br>
+          <img src="assets/img/meas-ch10-eq10.svg" alt="식 (10)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          공기(n_a≈1)→창(n_p≈1.48)→물(n_w=1.333)에서 빔이 꺾이는 정도를 스넬 법칙으로 계산한다. 물속 반각은 θ_w/2 = arcsin[(n_a/n_w) sin(θ_a/2)]이며, 예: θ_a = 10° → 물속 반각 3.75°다. 무늬 간격은 d_f,w = d_f,a 그대로이고, <strong>측정 체적 길이만 ℓ_m,w = (n_w/n_a)ℓ_m,a ≈ 1.333배</strong>로 늘어난다. 창(아크릴)이 끼어도 빛이 나오는 각도는 물·공기 굴절률로만 정해지지만, 창 두께 w만큼 빔이 옆으로 밀려 <strong>교차점 위치가 이동</strong>하므로 그리드 측정 시 보정이 필요하다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f07-window-refraction-rays.jpg" width="1300" height="819" loading="lazy" decoding="async" alt="공기·아크릴 창·물을 지나며 꺾이는 두 레이저 빔의 반각을 그린 기하 그림">
+          <figcaption>그림 10-15. <strong>창·물 경계에서 꺾이는 레이저 빔의 기하</strong>(Energies 2021) — 왼쪽에서 두 빔이 원뿔처럼 모여 공기(n_a = 1.003) → 아크릴 창(n_p = 1.48, 두께 w) → 물(n_w = 1.33)로 들어가 교차한다. 그림에 <strong>물속 반각 θ_w/2, 창 속 반각 θ_p/2, 공기 중 반각 θ_a/2</strong>가 표시되어 있고, 교차점 깊이 y₁, 물속 거리 d_in, 그린 지름 d가 치수선으로 적혀 있다. 물속 반각이 공기보다 작아지지만 파장도 n_w로 짧아져 <strong>무늬 간격은 그대로</strong>라는 식 (10)의 상쇄가 이 그림의 속뜻이다. <span class="fig-src-line">K. Weremijewicz, A. Gajewski, <i>Measurement Uncertainty Estimation for Laser Doppler Anemometer</i>, Energies 14(13) 3847 (2021), Fig {f} · <a href="https://doi.org/10.3390/en14133847">doi:10.3390/en14133847</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>n_w = 1.33</b> = 물의 굴절률 — 약 4/3 · <b>n_p = 1.48</b> = 아크릴(창)의 굴절률 — 1.48~1.49 · <b>n_a = 1.003</b> = 공기의 굴절률 — 사실상 1(논문 표기 기준) · <b>θ_w/2 · θ_p/2 · θ_a/2</b> = 물·창·공기 속 빔 반각 — 스넬 법칙으로 작아진다 · <b>w</b> = 창 두께 [mm] · <b>d_in · y1 · d</b> = 물속 거리 · 교차점 깊이 · 그린 지름 [mm]</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-own10-window-refraction.jpg" width="1700" height="638" loading="lazy" decoding="async" alt="공기와 물속 무늬 간격·측정 체적 길이를 비교한 자체 계산 그래프">
+          <figcaption>그림 10-16. <strong>창 굴절 보정 곡선</strong>(자체 계산, 532 nm) — (a) 공기 중 교차각 θ_a에 따른 무늬 간격: 공기 중 d_f(파랑 실선)와 물속 d_f(Snell, 빨강 점선)가 <strong>정확히 겹친다</strong>(차이 0). λ/n_w와 sin θ_w/2가 함께 n_w로 나뉘어 상쇄되기 때문이다. (b) 렌즈 초점거리 f에 따른 측정 체적 길이 — 공기 중 ℓ_m(파랑)에 비해 물속 ℓ_m(빨강 점선)은 <strong>1.333배</strong>다. 무늬 간격 d_f는 그대로여서 속도 환산은 고치지 않아도 되지만, <strong>공간 분해능(측정 체적 길이)과 이송 위치 보정</strong>은 물속에서 다시 계산해야 한다. <span class="fig-src-line">자체 계산 · ldv_lda_calcs.py · 자체 계산 · ldv_lda_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>d_f</b> = 무늬 간격 [µm] — 물속에서도 공기와 같다 · <b>ℓ_m</b> = 측정 체적 길이 [mm] — 물속에서는 1.333배 · <b>Snell</b> = 스넬 법칙 — 경계에서 빛이 꺾이는 법칙</span></figcaption>
+        </figure>
+        <p>실무에서는 창 통과를 «교정»으로 흡수하기도 한다. 아크릴·유리 통과를 포함한 <strong>기준 속도 장치(회전 원반, 표준 노즐)</strong>로 k_창 = u_측정/u_기준을 직접 잰다. 예제 1의 식 (23) 회귀(그림 10-50)는 v_k = <strong>0.9981 v_w</strong>로 기준과 0.2 % 이내 일치했고 r² = 0.9998이었다. 이 장에서는 창이 없는 투명 수조·관 기준의 식 (10)을 표준으로 하고, 창을 지나는 경우의 추가 오차는 12부 GUM 예산에 항목으로 넣는다.</p>
+        <h3 id="s4-8">4-8 그림 먼저 — 간섭계식·광섬유식 레이저 유속계의 광학 배치</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f10-interferometer-layout.jpg" width="1300" height="807" loading="lazy" decoding="async" alt="Twyman–Green 간섭계식 레이저 유속계의 광학 배치도">
+          <figcaption>그림 10-17. <strong>Twyman–Green 간섭계식 레이저 유속계의 광학 배치</strong>(Sensors 2023) — <strong>레이저(laser)</strong>에서 나온 빛이 <strong>빔 확대기(beam expander)</strong>·<strong>콜리메이터(collimating lens)</strong>를 거쳐 <strong>빔 분할기(BS 50%)</strong>에서 둘로 갈라져 <strong>거울 M1·M2</strong>로 반사된 뒤 <strong>회전 터릴(turntable)</strong>의 창을 통해 <strong>시험부(test section)</strong>로 간다. 여기서 되돌아온 빛은 <strong>PBQ(편광 빔 분할기)</strong>·<strong>1/4 파장판(quarter-wave plate)</strong>·렌즈 L1~L3를 지나 <strong>CCD</strong> 카메라로 결상되고, 일부는 <strong>PD(광다이오드)</strong>로 간다. 무늬 수(interference fringes)와 SNR의 관계(그림 10-11)를 실험으로 확인한 장치다. <span class="fig-src-line">J. Sun, L. Zhang, G. Tu, S. Zhen, Z. Cao, G. Zhang, B. Yu, <i>Laser Velocimetry for the In Situ Sensing of Deep-Sea Hydrothermal Flow Velocity</i>, Sensors 23(20) 8411 (2023), Fig {f} · <a href="https://doi.org/10.3390/s23208411">doi:10.3390/s23208411</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Laser</b> = 레이저 광원 · <b>Beam expander · Collimating lens</b> = 빔 확대기 · 콜리메이터 — 평행하고 굵은 빔으로 · <b>BS (50%)</b> = 50 % 빔 분할기 — 절반은 반사, 절반은 투과 · <b>Reflector M1 · M2</b> = 반사 거울 M1·M2 — 간섭계의 두 팔 · <b>Quarter-wave plate · PBS</b> = 1/4 파장판 · 편광 빔 분할기 · <b>Turntable</b> = 회전 터릴 — 시험부 창의 각도·간격을 조절 · <b>Test section</b> = 시험부 — 입자가 지나는 유동 단면 · <b>CCD · PD · Lens L1~L3</b> = CCD 카메라 · 광다이오드 · 렌즈 L1~L3 — 영상·신호 검출</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f11-nasa-ldv-optics.jpg" width="1150" height="767" loading="lazy" decoding="async" alt="어두운 광학대에서 파랑·초록 레이저 빔이 수로 창으로 모이는 NASA LDV 광학계 사진">
+          <figcaption>그림 10-18. NASA 에임스 <strong>High Reynolds Channel II</strong>의 <strong>레이저 도플러 유속계(LDV)</strong> 광학대(1985-03-12, 사진 Tom Trower) — 어두운 광학대 위로 <strong>파랑과 초록</strong> 레이저 빛줄기가 렌즈·거울을 지나 시험 수로(channel)의 창으로 모인다. 2색(488/514.5 nm) 2성분 LDV의 송신 광학계·광섬유·수신 헤드가 한 상에 놓여 있다. 1980년대 NASA가 <strong>고 레이놀즈 수 수로</strong>의 난류 경계층을 LDV로 재던 시설의 실제 모습이다. <span class="fig-src-line">NASA Ames Research Center (photo: Tom Trower), <i>ARC-1985-AC85-0169-3 — High Reynolds Channel II and Laser Doppler Velocimeter System, N-231</i> (1985-03-12) · <a href="https://images.nasa.gov/details/ARC-1985-AC85-0169-3">images.nasa.gov ID ARC-1985-AC85-0169-3</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>High Reynolds Channel II</b> = 고 레이놀즈 수 수로 II — NASA 에임스의 대형 수로 시험 설비 · <b>Laser Doppler Velocimeter system</b> = 레이저 도플러 유속계 계통 — 파랑·초록 두 색 빔의 2성분 LDV · <b>N-231</b> = NASA 에임스 시험 번호(빌딩·설비 코드) · <b>transmitting optics</b> = 송신 광학계 — 빔을 나누고 모으는 렌즈·거울 · <b>optical table</b> = 광학대 — 진동을 줄인 절연 테이블 · <b>channel window</b> = 수로 창 — 빛이 수로 안 물로 들어가는 창</span></figcaption>
+        </figure>
+
+        <h2 id="sec5">5. 추적 입자와 버스트 신호 — 스토크스 수 · Mie 산란 · 페데스탈</h2>
+        <h3 id="s5-1">5-1 입자는 유동을 따라가야 한다 — 완화 시간 τ_p와 응답 A(f)</h3>
+        <p>LDV가 재는 것은 입자의 속도이고, 우리가 알고 싶은 것은 유동의 속도다. 둘이 같으려면 입자가 유동의 가속도를 <strong>빠짐없이 따라가야</strong> 한다. 작은 구형 입자에 스토크스 항력이 작용할 때, 유동 속도가 계단처럼 변하면 입자 속도는 지수적으로 따라붙는다 — u_p(t)/u = 1 − e^(−t/τ_p). 시간 상수 τ_p가 <strong>완화 시간</strong>이고, 입자 지름의 제곱에 비례한다.</p>
+        <div class="callout">
+          <strong>식 (11) — 스토크스 완화 시간과 스토크스 수</strong><br>
+          <img src="assets/img/meas-ch10-eq11.svg" alt="식 (11)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          τ_p는 입자 밀도 ρ_p와 지름 d_p의 제곱에 비례하고 공기 점성 μ에 반비례한다. 스토크스 수 Stk = τ_p U/L는 «완화 시간 × 유동 속도 ÷ 유동 길이 스케일»로, 입자가 유동 변화를 따라가는지를 가늠하는 무차원 수다(Stk &lt; 0.1이면 잘 따라간다). 예제 3: DEHS(ρ = 912 kg/m³) 1 µm, 공기 μ = 1.81×10⁻⁵ Pa·s → τ_p = 912×(10⁻⁶)²/(18×1.81×10⁻⁵) = <strong>2.80 µs</strong>, U = 50 m/s·L = 10 mm에서 Stk = <strong>0.014</strong>다.
+        </div>
+        <div class="callout">
+          <strong>식 (12) — 입자의 주파수 응답 — 진폭비 A(f) = 1/√(1+(2πfτ_p)²)</strong><br>
+          <img src="assets/img/meas-ch10-eq12.svg" alt="식 (12)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          유동이 주파수 f로 요동하면 입자 진폭은 A(f)배로 줄어든다(1차 저역통과). −3 dB(진폭 1/√2) 지점이 차단 주파수 f_c = 1/(2πτ_p)다. DEHS 1 µm(τ_p = 2.80 µs)면 f_c = <strong>56.9 kHz</strong> — 10 kHz 요동은 A = <strong>0.985</strong>(1.5 % 감쇠), 100 kHz는 A = <strong>0.494</strong>(절반)다. «LDV로 10 kHz 난류까지 본다»면 2πfτ_p ≲ 0.2, 즉 τ_p ≲ 3 µs가 기준이다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f13-oil-particle-response.jpg" width="1300" height="1191" loading="lazy" decoding="async" alt="감속 유동에서 1·5·10 µm 오일 입자의 응답 곡선">
+          <figcaption>그림 10-19. <strong>감속하는 공기 유동에서 오일 입자의 응답 시간</strong>(Applied Sciences 2017) — 입자 지름 10 µm(검정 원)·5 µm(빨강 삼각)·1 µm(검은 사각)의 응답을 시간에 대해 그렸다(세로축 v/v₀, 가로축 시간 [ms]). 지름이 크면 τ_p가 d²로 커져 <strong>유동이 느려져도 입자가 늦게 따라오고</strong>, 1 µm 입자는 거의 곧바로 유동 속도에 붙는다(약 5 ms 안에 정상). LDV 시딩에서 «가능하면 작게, 그러나 빛을 되쏠 만큼은 크게»가 이 그림의 두 축이다. <span class="fig-src-line">C. Tu, Z. Yin, J. Lin, F. Bao, <i>A Review of Experimental Techniques for Measuring Micro- to Nano-Particle-Laden Gas Flows</i>, Applied Sciences 7(2) 120 (2017), Fig {f} · <a href="https://doi.org/10.3390/app7020120">doi:10.3390/app7020120</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Response time</b> = 응답 시간 — 유동 변화에 입자가 따라붙는 데 걸리는 시간 · <b>oil particles</b> = 오일 입자 — DEHS 등 기체 유동 시딩용 액적 · <b>diameter</b> = 지름 — 1·5·10 µm별 곡선 · <b>v/v₀</b> = 속도비 — 초기 속도에 대한 순간 속도 · <b>time [ms]</b> = 시간 [ms]</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-own4-seeding-response.jpg" width="1700" height="660" loading="lazy" decoding="async" alt="재료·지름별 완화 시간과 주파수 응답 곡선">
+          <figcaption>그림 10-20. <strong>추적 입자의 완화 시간과 주파수 응답</strong>(자체 계산, 공기 288 K) — (a) 입자 지름 0.2~10 µm에 대한 τ_p(로그-로그)를 재료 여섯(DEHS 912, 물·글리콜 1000, 중공유리 1100, 폴리스티렌 1050, Al₂O₃ 3950, TiO₂ 4230 kg/m³)으로 그렸다. 기울기 2(d²)이고, DEHS 1 µm가 2.80 µs(점선). TiO₂ 1 µm는 13 µs로 DEHS의 4.6배다. (b) DEHS 0.5·1·2·5 µm의 진폭비 A(f) — 10 kHz(점선)에서는 1 µm까지 거의 1이지만, 100 kHz에서는 1 µm가 0.49, 2 µm는 0.17로 떨어진다. <span class="fig-src-line">자체 계산 · ldv_lda_calcs.py · 자체 계산 · ldv_lda_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>τ_p</b> = 완화 시간 [µs] — ρ_p d_p²/(18μ) · <b>A(f)</b> = 진폭비 — 입자가 유동 요동을 얼마나 따라가는가 · <b>DEHS</b> = 디에틸헥실 세바케이트 — 기체 유동 표준 오일 입자</span></figcaption>
+        </figure>
+        <h3 id="s5-2">5-2 얼마나 큰 입자가 빛을 되쏘는가 — Mie 산란과 시딩 재료</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f14-mie-intensity.jpg" width="1300" height="1263" loading="lazy" decoding="async" alt="Mie 매개변수에 따른 산란 세기 곡선 — 30도 전방과 90도 측면 비교">
+          <figcaption>그림 10-21. <strong>Mie 산란 세기와 Mie 매개변수</strong>(Applied Sciences 2017) — 가로축은 <strong>Mie 매개변수 x_M = π d_p/λ</strong>(= 1 µm 입자에서 532 nm이면 약 5.9), 세로축은 <strong>산란 세기 I(임의단위)</strong>이고, 두 <strong>산란각 φ = 30°(파랑)·90°(빨강)</strong> 곡선을 그렸다. 왼쪽 <strong>Rayleigh 영역</strong>(x_M ≪ 1)은 세기가 x_M⁶으로 급히 늘고, 가운데 <strong>Mie 영역</strong>은 골·마루가 진동하며, 오른쪽 <strong>기하광학 영역</strong>(x_M ≫ 1)은 x_M²에 가깝게 완만해진다. 같은 입자라도 <strong>30° 전방 산란</strong>이 <strong>90° 측면</strong>보다 세기가 훨씬 크다 — 전방 산란 LDV의 이유다. <span class="fig-src-line">C. Tu, Z. Yin, J. Lin, F. Bao, <i>A Review of Experimental Techniques for Measuring Micro- to Nano-Particle-Laden Gas Flows</i>, Applied Sciences 7(2) 120 (2017), Fig {f} · <a href="https://doi.org/10.3390/app7020120">doi:10.3390/app7020120</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Scattering intensity I (a.u.)</b> = 산란 세기 — 입자가 흩뿌리는 빛의 밝기 · <b>Mie parameter x_M</b> = Mie 매개변수 — 입자 둘레/파장 = πd/λ · <b>scattering angle φ = 30° / 90°</b> = 산란각 30°(전방) / 90°(측면) · <b>Rayleigh scattering</b> = 레이블리 산란 — 입자가 파장보다 아주 작을 때(x⁶) · <b>Mie regime</b> = Mie 영역 — 입자 크기가 파장과 비슷할 때 · <b>Geometric optics</b> = 기하광학 영역 — 입자가 파장보다 클 때(x²)</span></figcaption>
+        </figure>
+        <p>이 곡선은 시딩 입자 고르기의 두 번째 축을 준다. ① <strong>따라가는가</strong> — τ_p를 작게 하려면 d_p를 작게, ρ_p를 작게(그림 10-19). ② <strong>빛나는가</strong> — 산란 세기는 입자 지름이 커야 세고(x_M²~x_M⁶), 전방 산란을 쓰면 같은 입자도 훨씬 밝다. 그래서 기체 유동에는 <strong>DEHS·오일(0.5~2 µm, ρ≈912)</strong>, 고온·연소에는 <strong>TiO₂·Al₂O₃(0.2~1 µm, ρ 4000)</strong>, 물·액체에는 <strong>중공유리구·폴리스티렌(5~20 µm)</strong>을 쓴다. 물의 점성(μ ≈ 1.0×10⁻³ Pa·s)이 공기보다 55배 커서 10 µm 유리구도 τ_p ≈ 6 µs로 충분히 따라온다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-3. LDV 시딩 재료 — 밀도 · 완화 시간 · 스토크스 수 · 침강 (공기 288 K, U = 50 m/s, L = 10 mm)</caption>
+            <thead><tr><th scope="col">재료</th><th scope="col">ρ_p [kg/m³]</th><th scope="col">d_p [µm]</th><th scope="col">τ_p [µs]</th><th scope="col">슬립 보정 τ_eff [µs]</th><th scope="col">f_c [kHz]</th><th scope="col">Stk</th><th scope="col">침강 [mm/s]</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>DEHS (오일)</td><td>912</td><td>0.5</td><td>0.70</td><td>0.94</td><td>227</td><td>0.0035</td><td>0.0069</td><td>기체 유동 표준 — 기체 풍동·덕트</td></tr>
+              <tr><td>DEHS (오일)</td><td>912</td><td>1.0</td><td>2.80</td><td>3.28</td><td>56.9</td><td>0.014</td><td>0.027</td><td>기체 난류·경계층·연소기</td></tr>
+              <tr><td>DEHS (오일)</td><td>912</td><td>2.0</td><td>11.2</td><td>12.2</td><td>14.2</td><td>0.056</td><td>0.110</td><td>저속·큰 신호가 필요할 때</td></tr>
+              <tr><td>물·글리콜</td><td>1000</td><td>1.0</td><td>3.07</td><td>3.59</td><td>51.9</td><td>0.015</td><td>0.030</td><td>일반 기체(저가)</td></tr>
+              <tr><td>중공유리구</td><td>1100</td><td>10</td><td>338</td><td>343</td><td>0.47</td><td>1.69</td><td>3.31</td><td>물·액체 시딩(5~50 µm)</td></tr>
+              <tr><td>폴리스티렌</td><td>1050</td><td>10</td><td>322</td><td>328</td><td>0.49</td><td>1.61</td><td>3.16</td><td>액체·형광 micro-PIV</td></tr>
+              <tr><td>Al₂O₃</td><td>3950</td><td>0.5</td><td>3.03</td><td>4.07</td><td>52.5</td><td>0.015</td><td>0.030</td><td>고온·연소·초음속</td></tr>
+              <tr><td>TiO₂</td><td>4230</td><td>0.5</td><td>3.25</td><td>4.36</td><td>49.0</td><td>0.016</td><td>0.032</td><td>연소·화염(빛을 잘 흩뿌림)</td></tr>
+              <tr><td>SiO₂</td><td>2200</td><td>1.0</td><td>6.75</td><td>7.90</td><td>23.6</td><td>0.034</td><td>0.066</td><td>고온 기체</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">ldv_seeding_response.csv(56행: 7재료×8지름)에서 발췌. 슬립 보정 C_c는 Cunnigham(식 04편 3-3)으로 d &lt; 1 µm에서 커진다. 물속 입자는 점성이 55배 커 τ_p가 더 작다.</p>
+        </figure>
+        <p>시딩 양도 «적정»이 있다. 측정 체적에 입자가 <strong>한 번에 하나씩</strong> 지나야 버스트가 서로 겹치지 않는다(겹치면 검증 비율로 걸러 낸다). 너무 적으면 데이터율이 낮아 통계가 느리고, 너무 많으면 겹친 버스트·신호 포화가 는다. 보통 <strong>초당 수백~수천 버스트</strong>가 좋고, 최대 <strong>10~50 kHz</strong>까지 도달한다. 시드 입자는 상류에서 균일하게 넣고, <strong>침강</strong>(큰 입자는 가라앉는다)과 <strong>벽 부착</strong>을 피한다.</p>
+        <h3 id="s5-3">5-3 버스트 신호 — 페데스탈 위에 얹힌 도플러 진동</h3>
+        <p>입자 하나가 측정 체적을 지날 때 광검출기가 내는 신호는 «가우시안 포락선 × (바닥 + 코사인)» 꼴이다. 입자가 빔의 가운데(가장 밝은 곳)를 지날 때 가장 세고, 지나갈 때마다 밝아졌다 어두워진다.</p>
+        <div class="callout">
+          <strong>식 (13) — 버스트 신호의 모형 — 페데스탈 I_p + 도플러 진동 × 가우시안 포락선</strong><br>
+          <img src="assets/img/meas-ch10-eq13.svg" alt="식 (13)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          I_p는 입자가 빛 속을 지나는 동안의 <strong>평균 밝기(페데스탈)</strong>, cos 항이 무늬를 지나며 생기는 <strong>도플러 진동</strong>, 지수 항이 가우시안 빔 밝기를 따른 <strong>포락선</strong>이다. 신호에는 이 셋이 함께 들어 있어, 그대로 FFT하면 낮은 주파수의 페데스탈이 큰 덩어리로 뜨고 도플러 피크가 묻힌다. 그래서 <strong>페데스탈 제거(고역통과) → 대역 통과 → 트리거</strong>의 순서로 버스트만 골라낸다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-own5-burst-signal.jpg" width="1700" height="516" loading="lazy" decoding="async" alt="날 버스트·페데스탈 제거 후 버스트·FFT 피크 스펙트럼 세 패널">
+          <figcaption>그림 10-22. <strong>버스트 신호의 처리 3단</strong>(자체 계산: f_D = 1.000 MHz, f_s = 20 MHz, 무늬 40개, 잡음 3 %, 페데스탈 0.9) — (a) <strong>날 버스트</strong>: 바닥의 페데스탈 위에 진동이 얹혀 있다(진폭이 ±0.5 안팎, 바닥이 +1). (b) <strong>페데스탈·저역 제거 뒤</strong>: 고역통과(이동평균 차감)로 바닥을 걷어내면 진동만 남고, 가우시안 포락선이 뚜렷하다. (c) <strong>FFT 스펙트럼</strong>: 피크가 <strong>f_D = 0.9997 MHz</strong>에 서고 SNR ≈ 51 dB다(참값 1.000 MHz와 0.03 % 차). 페데스탈을 걷어내지 않으면 이 피크가 0 Hz 근처의 큰 덩어리에 묻힌다. <span class="fig-src-line">자체 계산 · ldv_lda_calcs.py · 자체 계산 · ldv_lda_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>pedestal</b> = 페데스탈 — 버스트의 낮은 주파수 바닥 성분 · <b>envelope</b> = 포락선 — 가우시안 빔 밝기를 따르는 버스트의 겉모양 · <b>f_D</b> = 도플러 주파수 — FFT 스펙트럼의 피크 · <b>SNR</b> = 신호대잡음비 — 피크 대 잡음 바닥</span></figcaption>
+        </figure>
+        <h3 id="s5-4">5-4 버스트 하나에서 주파수를 얼마나 정확히 뽑는가 — Cramér–Rao</h3>
+        <div class="callout">
+          <strong>식 (14) — 버스트 주파수 추정의 정밀도 — Cramér–Rao 근사</strong><br>
+          <img src="assets/img/meas-ch10-eq14.svg" alt="식 (14)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          정현파 주파수 추정의 이론적 최소 표준편차(고신호·백색잡음)는 σ_f ≈ (1/(2πT))√(6/SNR)이다. 버스트 길이 T = N_f/f_D가 길수록, SNR이 클수록 정밀하다. N_f = 82, f_D = 24.6 MHz(T = 3.3 µs), SNR = 200(23 dB)이면 σ_f ≈ (1/(2π×3.3×10⁻⁶))×√(6/200) = 48 kHz×0.173 = <strong>8.4 kHz</strong> — f_D의 0.034 %. 여기에 δf/f_D = δu/u이므로 버스트 하나의 속도 정밀도는 <strong>0.03 %(75 m/s에서 0.03 m/s)</strong>다. 다만 실제로는 잡음·겹침·구배가 더해져 0.1~0.5 %를 잡는다.
+        </div>
+        <p>버스트의 길이는 입자가 측정 체적 지름을 지나는 시간 T_b = d_m/u이고, 그 안에 든 사이클 수가 무늬 수 N_f다.</p>
+        <div class="callout">
+          <strong>식 (15) — 버스트 지속 시간과 사이클 수</strong><br>
+          <img src="assets/img/meas-ch10-eq15.svg" alt="식 (15)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          지름 d_m = 252 µm인 측정 체적을 75 m/s 입자가 지나면 T_b = 3.4 µs, N_f = 82개 무늬면 82 사이클이 버스트에 담긴다(f_D = 24.6 MHz). 버스트가 짧으면(<수 µm) 신호 처리기의 게이트·표본 수가 제한되고, 포락선이 짧아 스펙트럼이 넓어진다 — 무늬 수와 측정 체적 크기의 트레이드오프(그림 10-12)가 여기서도 작용한다.
+        </div>
+        <h3 id="s5-5">5-5 지금까지의 숫자 한 장 — 입자·빔·체적·버스트</h3>
+        <p>표 10-3과 예제 1~3의 숫자를 한데 놓으면 LDV 설계의 순서가 보인다. ① 속도 범위 U_max를 정하고 → ② f_D = U_max/d_f ≤ f_max가 되게 d_f(따라서 θ)를 고르고 → ③ 역방향 최대 속도를 덮게 f_s를 고르고 → ④ 따라갈 요동 주파수 f_max,turb로 입자 지름 d_p를 정하고(τ_p ≤ 1/(2π f_max,turb)) → ⑤ 측정 체적 d_m·ℓ_m과 무늬 수 N_f를 정하고 → ⑥ SNR·데이터율·표본 수 N을 정한다. 이 순서가 뒤바뀌면 «측정 체적이 길어서 공간 분해능이 없다»거나 «무늬가 20개도 안 돼 주파수가 흔들린다»는 흔한 실수를 하게 된다.</p>
+
+        <h2 id="sec6">6. 신호 처리와 BSA — 페데스탈 제거 · 밴드패스 · FFT 피크</h2>
+        <h3 id="s6-1">6-1 버스트를 고르는 사슬 — 고역통과 · 대역 통과 · 트리거 · 게이트</h3>
+        <p>광검출기에서 나온 신호는 버스트만 있지 않다. <strong>페데스탈</strong>(입자가 빔을 지나는 동안의 평균 밝기)·<strong>배경광</strong>(창 반사·화염 발광)·<strong>열잡음·양자잡음</strong>·<strong>겹친 버스트</strong>가 섞여 있다. 신호 처리의 첫 일은 «어디에서 버스트가 시작되고 끝나는가»를 찾아 <strong>게이트(gate)</strong>를 씌우는 것이다. 순서는 그림 10-2의 ⑤다: ① <strong>고역통과 필터</strong>(수십 kHz~1 MHz)로 페데스탈을 걷어내고, ② <strong>대역 통과 필터</strong>로 f_s ± u_max/d_f 대역만 남기고(브래그 이동이 있으면 대역이 0 Hz에서 멀어 필터가 쉽다), ③ <strong>포락선 검출</strong>(정류·힐베르트 변환·이동 평균)로 버스트의 겉모양을 얻고, ④ <strong>트리거 문턱</strong>을 넘으면 게이트를 열어 표본을 모으고 문턱 아래로 내려가면 닫는다(슈미트 트리거로 잡음 스파이크를 막는다). ⑤ 게이트 안의 표본 수(보통 256~2048점)와 <strong>검증 조건</strong>(SNR, 피크/2차 피크 비)을 통과한 버스트만 남긴다.</p>
+        <p>버스트 판정의 핵심은 <strong>표본 길이</strong>와 <strong>처리 방식</strong>이다. 버스트가 f_D = 24.6 MHz·N_f = 82개면 82 사이클이 든 3.3 µs이다. 100 MSa/s로 표본하면 330점, 200 MSa/s로 표본하면 660점이다 — 나이퀴스트(2f_max)를 넘기려면 표본율이 f_max의 2배를 넘어야 한다. 표본 수가 적으면 주파수 추정이 흔들리고, 게이트가 버스트보다 길면 잡음이 들어온다.</p>
+        <h3 id="s6-2">6-2 두 가족 — 카운터 프로세서와 FFT(BSA) 프로세서</h3>
+        <p>버스트 주파수를 뽑는 방법은 크게 둘이다. <strong>카운터(counter) 프로세서</strong>는 버스트의 <strong>제로 크로싱(zero crossing)</strong> 사이 시간을 세어 주파수를 얻는다 — 단순·빠르지만 SNR이 낮으면 제로 크로싱이 잡음에 흔들려 실패한다(SNR ≳ 10~15 dB 필요). 1989년 NASA의 3차원 LDV 계통도(그림 10-9)에 나오는 TSI·에어로 카운터 프로세서가 이 세대다. <strong>FFT·BSA 프로세서</strong>는 버스트 표본을 창 함수(한닝 등)로 곱해 FFT하고 <strong>피크 주파수</strong>를 찾으며, 보통 피크를 가우시안으로 맞춰(course-fine) 보간한다. SNR이 0 dB 안팎으로 낮아도 견디고, SNR·검증 비율·버스트 폭 같은 <strong>품질 지표</strong>를 함께 내므로 지금은 BSA(Burst Spectrum Analyzer)가 표준이다(TSI FSA·BSA, Dantec BSA).</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-4. 카운터 프로세서 vs FFT(BSA) 프로세서 — 무엇을 고를까</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">카운터(제로 크로싱)</th><th scope="col">FFT · BSA(버스트 스펙트럼 분석기)</th><th scope="col">설명</th></tr></thead>
+            <tbody>
+              <tr><td>원리</td><td>제로 크로싱 사이 시간을 세어 1/Δt</td><td>표본 구간 FFT → 피크 + 가우시안 보간</td><td>둘 다 버스트 하나에서 f_D를 낸다</td></tr>
+              <tr><td>필요 SNR</td><td>대략 10~15 dB 이상</td><td>0 dB 안팎까지 견딤</td><td>BSA는 잡음 섞인 버스트도 스펙트럼 피크로 찾는다</td></tr>
+              <tr><td>주파수 정밀도</td><td>0.1~0.5 % (SNR·사이클 수에 민감)</td><td>0.05~0.3 % (보간·제로 패딩)</td><td>Cramér–Rao(식 14)가 상한</td></tr>
+              <tr><td>품질 지표</td><td>사이클 수·진폭 정도</td><td>SNR·검증 비율(1차/2차 피크)·버스트 폭</td><td>BSA의 가장 큰 장점 — 불량 버스트를 걸러 낸다</td></tr>
+              <tr><td>표본·메모리</td><td>적음(연속 스트림)</td><td>버스트마다 수백~수천 점 저장 필요</td><td>BSA는 고속 메모리·버퍼가 필요</td></tr>
+              <tr><td>겹친 버스트</td><td>판별이 어렵다</td><td>검증 비율로 걸러 낸다</td><td>격자 간격이 입자 간격보다 커야 한다</td></tr>
+              <tr><td>쓰임</td><td>고농도·고속·단순 고정밀도</td><td>현대 표준 — SNR 낮은 유동·스프레이·연소</td><td>1980년대 TSI 카운터 → 1990년대 이후 BSA</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">실제 장치마다 대역·표본율·게이트가 다르다(예: TSI BSA F80 — 최대 대역 수십~수백 MHz, 표본 512~2048점).</p>
+        </figure>
+        <h3 id="s6-3">6-3 그림 먼저 — 광섬유 LDV의 버스트 스펙트럼 (Photonics 2024)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f15-burst-spectra.jpg" width="1300" height="654" loading="lazy" decoding="async" alt="광섬유 LDV 검증 시험의 버스트 스펙트럼 여섯 패널 — 유동 없음과 거울 곡률별 도플러 피크">
+          <figcaption>그림 10-23. <strong>광섬유 LDV(FO-LDV)의 검증 시험 버스트 스펙트럼</strong>(Photonics 2024) — 가로축 <strong>주파수 f [MHz]</strong>, 세로축 <strong>광전자 증배관 전류 I_PMT [dB·m]</strong>. (a) <strong>유동 없이</strong>(without flow): 페데스탈·저주파 잡음(파란 점선 Noise 표시)만 있고 도플러 피크가 없다. (b)~(f) 회전 환상 수로 유동에서 거울 곡률(MC = 0.3~8.1 mm⁻¹)별 스펙트럼 — 빨간 실선이 <strong>실제 도플러 주파수 f_D</strong>(약 0.95 MHz)이고, 파란 점선은 잡음 피크다. MC = 1.5 mm⁻¹(c)에서 f_D 피크가 잡음 위로 가장 또렷하고, MC가 너무 작거나 크면 피크가 잡음에 묻힌다 — 센서 거울 곡률이 SNR을 정한다. <span class="fig-src-line">T. Tajikawa, S. Kohri, T. Mouri, T. Fujimi, H. Yamaguchi, K. Ohba, <i>Development of Miniaturised Fibre-Optic Laser Doppler Velocimetry for Opaque Liquid: Measurement of the Velocity Profile in the Engine Oil Flow of a Lubrication System</i>, Photonics 11(9) 892 (2024), Fig {f} · <a href="https://doi.org/10.3390/photonics11090892">doi:10.3390/photonics11090892</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Without flow</b> = 유동 없이 — 도플러 피크가 없는 배경 스펙트럼 · <b>f_D</b> = 도플러 주파수 — 빨간 실선, 실제 유속에 해당 · <b>Noise</b> = 잡음 피크 — 파란 점선(전자·광학 잡음) · <b>MC [mm⁻¹]</b> = 거울 곡률 — 섬유 끝 알루미늄 거울의 곡률 · <b>I_PMT [dB·m]</b> = 광전자 증배관 전류 — 로그 눈금 스펙트럼 세기 · <b>f [MHz]</b> = 주파수 [MHz]</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f16-velocity-signals.jpg" width="1300" height="915" loading="lazy" decoding="async" alt="펌프 확산부 한 점에서 네 유량 조건의 LDV 속도 시계열 네 패널">
+          <figcaption>그림 10-24. <strong>펌프 확산부 한 점 I4에서의 LDV 속도 시계열</strong>(Energies 2023) — 세로축 <strong>무차원 속도 v*</strong>, 가로축 <strong>시간 t [ms]</strong>(0~500 ms), 네 패널은 유량 0.6·0.8·1.0·1.2 Φ_N다. 1.0 Φ_N 패널의 붉은 상자·확대도(0~50 ms)처럼, LDV는 «입자가 지나갈 때마다 하나씩» 불규칙 간격의 점을 찍는다. 0.6 Φ_N에서는 진폭이 크고(0.25~0.95) 변동이 성기며, 설계 유량 1.0 Φ_N에서는 평균 0.65 부근에서 촘촘히 진동한다 — 같은 점에서 초당 수천 점을 얻기 때문에 시간에 따른 거동(날개 통과·확산부 와류)을 볼 수 있다. <span class="fig-src-line">N. Zhang, D. Li, J. Jiang, B. Gao, D. Ni, A. A. Alubokin, W. Zhang, <i>Experimental Investigation on Velocity Fluctuation in a Vaned Diffuser Centrifugal Pump Measured by Laser Doppler Anemometry</i>, Energies 16(7) 3223 (2023), Fig {f} · <a href="https://doi.org/10.3390/en16073223">doi:10.3390/en16073223</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>v*</b> = 무차원 속도 — 기준 속도로 나눈 국소 속도 · <b>t(ms)</b> = 시간 [ms] — 0~500 ms · <b>Φ_N</b> = 유량비 — 설계 유량에 대한 유량(0.6·0.8·1.0·1.2) · <b>Point I4</b> = 측정점 I4 — 임펠러 출구·확산부의 한 점</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-5. BSA·신호 처리 설정의 출발점 — 항목과 권장값</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">권장값 · 확인법</th><th scope="col">까닭</th></tr></thead>
+            <tbody>
+              <tr><td>대역 통과</td><td>f_s ± (u_max/d_f) · 0 Hz에서 멀게</td><td>페데스탈·DC 드리프트·1/f 잡음 차단, 브래그 이동이 대역을 옮긴다</td></tr>
+              <tr><td>표본율</td><td>f_max의 2.5~5배 (예: 100~200 MSa/s)</td><td>나이퀴스트 2배 + 여유, 포락선·필터 여유</td></tr>
+              <tr><td>표본 수</td><td>256~2048점(버스트에 사이클 ≥ 8~20)</td><td>버스트 길이 T_b = d_m/u에 맞춤(식 15)</td></tr>
+              <tr><td>창 함수</td><td>한닝(면적 정규화) 또는 사각형 + 제로 패딩</td><td>스펙트럼 누설을 줄이고 피크 보간</td></tr>
+              <tr><td>트리거</td><td>포락선 문턱(상승·하강 분리, 슈미트)</td><td>잡음 스파이크 오검출 방지</td></tr>
+              <tr><td>검증 비율</td><td>1차/2차 피크 ≥ 3~10 (또는 SNR ≥ 3~5 dB)</td><td>겹친 버스트·불량 신호 제거</td></tr>
+              <tr><td>데이터율</td><td>점당 수백~수천 버스트/초, 목표 표본 N</td><td>시간 분해능 ↔ 통계 정밀도 맞바꿈</td></tr>
+              <tr><td>표본 N</td><td>평균·RMS 10⁴, 고차 모멘트 10⁵ 이상</td><td>통계 오차 σ/√N, 고차 모멘트는 분산이 크다</td></tr>
+              <tr><td>데드타임</td><td>τ_d ≲ 1/(10·n) (보정 식 19)</td><td>연속 버스트가 처리 중에 버려지지 않게</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">처리기(TSI FSA/BSA, Dantec BSA, LaVision·TSI Flow Explorer)마다 메뉴 이름이 다르지만 원리는 같다. 데이터율·SNR은 점마다 확인하고 조건을 고른다.</p>
+        </figure>
+
+        <h2 id="sec7">7. 다성분 LDV와 확장 기법 — 2D·3D LDV · PDPA · L2F · DGV</h2>
+        <h3 id="s7-1">7-1 1성분에서 3성분까지 — 색과 빔을 늘리는 법</h3>
+        <p>LDV는 «빔 한 쌍이 한 성분»이다. 두 성분을 동시에 재려면 <strong>빔 네 개(2쌍)</strong>를 한 점에 모으고, 각 쌍에 <strong>다른 파장</strong>을 쓴다 — 아르곤 이온 레이저의 초록(514.5 nm)과 파랑(488 nm)이 표준이다. 수신 광학계는 색 분리 판(이색 거울)으로 두 색을 나눠 검출기 두 개로 보내고, <strong>일치(coinicidence)</strong> 회로로 <strong>같은 입자</strong>에서 나온 두 성분만 짝지어 남긴다(그래야 u와 v의 공분산 ⟨u′v′⟩, 레놀즈 응력이 의미가 있다). 세 성분(3D)은 <strong>빔 여섯 개(3쌍)</strong>가 필요한데, 한 창으로 세 쌍을 모두 보내면 각 쌍이 같은 평면에 있어야 해서 세 번째 성분이 나오지 않는다. 그래서 <strong>세 번째 쌍은 광축 밖(견출, off-axis) 10~30°</strong>로 비스듬히 보내 두 번째 창(또는 같은 창의 다른 각)으로 받는다. 세 쌍이 서로 직교하지 않으면 <strong>변환 행렬</strong>로 측정 성분(u₁, u₂, u₃)을 직교 좌표 (u, v, w)로 돌린다 — 견출 반각이 작으면 면외 성분 w의 오차가 1/sin α로 커진다(PIV의 스테레오 PIV와 같은 산수다).</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-6. 다성분 LDV 구성 — 빔·색·창·정렬</caption>
+            <thead><tr><th scope="col">구성</th><th scope="col">빔(쌍)</th><th scope="col">파장·색</th><th scope="col">필요 창</th><th scope="col">특징 · 주의</th></tr></thead>
+            <tbody>
+              <tr><td>1D LDV</td><td>2빔(1쌍)</td><td>HeNe 633 nm · Nd:YAG 532 nm · 다이오드</td><td>한쪽 창(후방 산란)</td><td>가장 단순. 축 방향 한 성분</td></tr>
+              <tr><td>2D LDV</td><td>4빔(2쌍)</td><td>Ar-ion 488 + 514.5 nm (또는 532 + 561 nm)</td><td>한쪽 창</td><td>두 성분 동시, ⟨u′v′⟩ 가능. 색 분리·일치 회로</td></tr>
+              <tr><td>3D LDV(동축 3색)</td><td>6빔(3쌍)</td><td>Ar-ion 476.5 + 488 + 514.5 nm</td><td>한쪽 창(3색 가능)</td><td>세 성분 동시. 세 색 레이저·3검출기·3처리기 필요</td></tr>
+              <tr><td>3D LDV(견출)</td><td>6빔(3쌍: 2쌍 + 1쌍 견출)</td><td>488/514.5 + 532 nm 등 2색 + 견출</td><td>두 창(또는 넓은 창)</td><td>견출각 10~30° · 변환 행렬 · w 오차 1/sin α</td></tr>
+              <tr><td>광섬유 프로브</td><td>2~6빔</td><td>한 프로브에 송·수신</td><td>후방 산란(한쪽)</td><td>작은 헤드·먼 레이저·이송 용이, SNR은 낮음</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">2D/3D LDV는 «같은 입자»에서 세 성분을 함께 읽어야 한다 — 일치 회로의 시간 창(보통 µs)이 핵심이다. 1989년 NASA 3차원 계통도(그림 10-9)의 SIGNAL COINCIDENCE 블록이 그 역할이다.</p>
+        </figure>
+        <h3 id="s7-2">7-2 위상 도플러(PDPA · PDI) — 위상차로 액적 지름까지 읽는다</h3>
+        <p><strong>PDPA(Phase Doppler Particle Analyzer)</strong>, 곧 <strong>PDI(Phase Doppler Interferometer)</strong>는 LDV의 한 점을 그대로 두고 <strong>수신 검출기를 여러 각도</strong>(보통 3개, 간격 ψ)에 둔다. 액적이 지나갈 때 나오는 산란광은 검출기마다 <strong>같은 도플러 주파수</strong>(속도)를 갖지만, <strong>위상(phase)</strong>이 검출기 위치에 따라 조금씩 어긋난다 — 그 위상차 Δφ가 액적 지름 d_p에 <strong>비례</strong>한다. 즉 <strong>주파수 → 속도, 위상차 → 지름</strong>을 한 버스트에서 동시에 얻는다.</p>
+        <div class="callout">
+          <strong>식 (16) — PDPA 위상차–지름 관계 — 위상차가 지름에 비례한다</strong><br>
+          <img src="assets/img/meas-ch10-eq16.svg" alt="식 (16)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          검출기 i, j 사이의 위상차 Δφ_ij는 액적 지름 d_p에 비례하고, 비례상수 K_ij(deg/µm)는 산란각·빔 교차각·편광·굴절률·굴절/반사 모드로 정해진다. 위상차는 360°(2π) 안에서만 유일하므로 <strong>선형 범위 D_max = 360°/K</strong>가 있다(예: K = 1.5°/µm → D_max = 240 µm). K를 키우면 작은 지름 분해능이 좋아지지만 범위가 줄어든다 — 그림 10-27의 맞바꿈이다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f17-pdpa-optics.jpg" width="1300" height="907" loading="lazy" decoding="async" alt="세 송신 빔 U1 U2 U3과 산란 빔, 각도 θ·ψ·2ψ를 그린 3검출기 PDPA 광학 배치도">
+          <figcaption>그림 10-25. <strong>표준 3검출기 PDPA의 광학 배치</strong>(Applied Sciences 2017) — 왼쪽 보라색 원통 세 개가 <strong>송신 빔 U₁·U₂·U₃</strong>(세 개의 평행 입사 빔)이고, 오른쪽 파란 빔들은 같은 점에서 <strong>다른 방향으로 산란되는 빛</strong>이다. 좌표축 x·y·z에 대해 <strong>입사 빔 간격·각도(θ, ψ, 2ψ)</strong>가 표시되어 있고, 아래 주황 화살표가 유동 방향이다. PDPA는 이 기하(θ, ψ)와 수신계의 <strong>산란각 φ</strong>로 K_ij를 계산한다. 그림 가운데 주황색 구들이 액적(스프레이)이다. <span class="fig-src-line">C. Tu, Z. Yin, J. Lin, F. Bao, <i>A Review of Experimental Techniques for Measuring Micro- to Nano-Particle-Laden Gas Flows</i>, Applied Sciences 7(2) 120 (2017), Fig {f} · <a href="https://doi.org/10.3390/app7020120">doi:10.3390/app7020120</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>U₁ · U₂ · U₃</b> = 입사 빔 세 개 — 세 개의 평행 빔(보통 한 색) · <b>θ</b> = 빔 교차각 — LDV 무늬를 만드는 각 · <b>ψ · 2ψ</b> = 검출기 간격 각 — 수신 검출기 사이의 각 · <b>x · y · z</b> = 좌표축 — 측정 체적 기준 · <b>주황 화살표</b> = 유동 방향 · <b>orange spheres</b> = 액적 — 스프레이 입자(구형 가정)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f18-pdi-geometry.jpg" width="1300" height="925" loading="lazy" decoding="async" alt="광원·측정 체적·수신계의 산란각 φ와 고도각 2ψ, 교차각 2θ를 그린 PDI 기하도">
+          <figcaption>그림 10-26. <strong>고전적 PDI(위상 도플러 간섭계) 기하</strong>(Energies 2020) — 왼쪽 <strong>광원(source)</strong>에서 나온 두 빔이 <strong>교차각 2θ</strong>로 측정 체적(가운데 타원)에서 만나고, 위쪽 굵은 화살표가 <strong>유동 방향(flow direction)</strong>이다. 오른쪽 아래 <strong>수신계(receiver system)</strong>의 세 검출기가 <strong>산란면(scattering plane)</strong> 기준으로 <strong>고도각 2ψ</strong>에 놓여 있고, 입사광–산란 방향 사이의 <strong>산란각 φ</strong>가 크기 감도(K)를 정한다. 스프레이 측정은 보통 <strong>φ ≈ 30° 전방 굴절 모드</strong>(물 액적)를 쓴다. <span class="fig-src-line">M. Figueiredo, G. Marseglia, A. S. Moita, M. R. O. Panão, A. P. C. Ribeiro, C. M. Medaglia, A. L. N. Moreira, <i>Thermofluid Characterization of Nanofluid Spray Cooling Combining Phase Doppler Interferometry with High-Speed Visualization and Time-Resolved IR Thermography</i>, Energies 13(22) 5864 (2020), Fig {f} · <a href="https://doi.org/10.3390/en13225864">doi:10.3390/en13225864</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Source</b> = 광원 — 레이저 송신부 · <b>Flow Direction</b> = 유동 방향 — 측정 체적을 지나는 흐름 · <b>2θ</b> = 빔 교차 전각 — 무늬 간격을 정한다 · <b>2ψ</b> = 검출기 고도각 — 수신 검출기 세 개의 배치 각 · <b>φ</b> = 산란각 — 입사광과 수신 방향이 이루는 각 · <b>Scattering Plane</b> = 산란면 — 입사광과 수신 방향이 이루는 평면 · <b>Receiver System</b> = 수신계 — 세 검출기가 든 광학 머리</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-own8-pdpa-phase.jpg" width="1700" height="638" loading="lazy" decoding="async" alt="위상차 대 지름 직선과 감도에 따른 선형 범위·분해능 그래프">
+          <figcaption>그림 10-27. <strong>PDPA 위상차–지름 곡선과 감도–범위의 맞바꿈</strong>(자체 계산) — (a) 액적 지름 0~240 µm에서 검출기 간 위상차 Δφ = K·d_p. K = 0.5(파랑)·1.0(초록)·1.5(빨강)·2.0(주황) °/µm 네 직선 — 기울기가 감도다. 빨간 점선 Δφ = 360°(2π)를 넘으면 «한 바퀴 돌아» 같은 위상차가 두 지름에 대응(모호)하므로 그 위는 잴 수 없다. (b) 감도 K를 키우면 선형 범위 D_max = 360°/K는 반비례로 줄고, 지름 분해능 δd = δφ/K(δφ = 0.3°·1.0°)는 좋아진다 — 작은 액적은 K가 큰 기하, 굵은 액적은 K가 작은 기하를 쓴다. <span class="fig-src-line">자체 계산 · ldv_lda_calcs.py · 자체 계산 · ldv_lda_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>K</b> = 위상–지름 감도 [°/µm] — 기하·산란각으로 정해진다 · <b>Δφ</b> = 검출기 간 위상차 [deg] — 360°가 한계 · <b>D_max</b> = 선형 범위 — 잴 수 있는 최대 지름 · <b>δd</b> = 지름 분해능 — 위상 오차 ÷ 감도</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f19-pdpa-installed.jpg" width="1150" height="483" loading="lazy" decoding="async" alt="아르곤 이온 레이저·빔 분리기·송신부·수신부·이송 장치가 달린 PDPA 시스템 사진">
+          <figcaption>그림 10-28. <strong>설치된 PDPA 시스템</strong>(Processes 2020) — 사진 위에 <strong>아르곤 이온 레이저(Argon-ion laser)</strong>·<strong>빔 분리기(beam separator)</strong>·<strong>송신부(transmitter)</strong>·<strong>수신부(receiver)</strong>·<strong>이송 장치(traverse)</strong>·<strong>컴퓨터(computer)</strong>·<strong>도플러 신호 처리기(Doppler signal processor)</strong>가 표시되어 있다. 좌우에 마주 선 송신부와 수신부 사이에 스프레이가 지나가고, 이송 장치가 0.1 mm 간격으로 점을 옮겨 가며 분무장 전체를 훑는다. 수신부는 세 검출기를 단 <strong>전방 30° 산란</strong> 배치다. <span class="fig-src-line">J. Wang, C. Xu, G. Zhou, Y. Zhang, <i>Spray Structure and Characteristics of a Pressure-Swirl Dust Suppression Nozzle Using a Phase Doppler Particle Analyze</i>, Processes 8(9) 1127 (2020), Fig {f} · <a href="https://doi.org/10.3390/pr8091127">doi:10.3390/pr8091127</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Argon-ion laser</b> = 아르곤 이온 레이저 — 488/514.5 nm 다색 광원 · <b>Beam separator</b> = 빔 분리기 — 한 레이저에서 여러 평행 빔을 뽑는다 · <b>Transmitter</b> = 송신부 — 렌즈로 빔을 모아 측정 체적을 만든다 · <b>Receiver</b> = 수신부 — 산란광을 세 검출기로 거둔다 · <b>Traverse</b> = 이송 장치 — 3축으로 측정점을 옮긴다 · <b>Computer</b> = 컴퓨터 — 제어·자료 저장 · <b>Doppler signal processor</b> = 도플러 신호 처리기 — 버스트별 주파수·위상 처리</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f20-spray-partition.jpg" width="1300" height="816" loading="lazy" decoding="async" alt="액적 지름과 속도 산점을 다섯 분무 영역으로 나눈 분무 구역도">
+          <figcaption>그림 10-29. <strong>액적 지름–속도 분포로 나눈 분무 영역</strong>(Processes 2020) — 왼쪽 노즐에서 나온 분무의 <strong>내부 유동(internal flow)</strong>과 1차 분열로 생긴 <strong>액적(droplets formed by primary atomization)</strong>이 오른쪽으로 퍼진다. PDPA가 잰 (지름, 속도) 산점을 색으로 칠해(오른쪽 색 막대 0~26 m/s) 분무를 다섯 구역으로 나눈 것이다 — <strong>혼합 영역(mixing region, 18~26 ms)</strong>·<strong>팽창 영역(expansion region, 10~17 ms)</strong>·<strong>안정 영역(stabilization region, 7~10 ms)</strong>·<strong>감쇠 영역(decay region, 3~6 ms)</strong>·<strong>희박 영역(rarefied region, <2 ms)</strong>. <strong>안정 영역</strong>이 액적 지름이 가장 고르고(분진 억제에 가장 좋은 곳) 그 뒤로 큰 액적부터 빨리 느려진다. <span class="fig-src-line">J. Wang, C. Xu, G. Zhou, Y. Zhang, <i>Spray Structure and Characteristics of a Pressure-Swirl Dust Suppression Nozzle Using a Phase Doppler Particle Analyze</i>, Processes 8(9) 1127 (2020), Fig {f} · <a href="https://doi.org/10.3390/pr8091127">doi:10.3390/pr8091127</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Internal flow</b> = 내부 유동 — 노즐 안 액체 흐름 · <b>Droplets formed by primary atomization</b> = 1차 분열로 생긴 액적 · <b>The droplets are aggregated due to high density</b> = 밀도가 높아 액적이 뭉쳐 보이는 곳 · <b>Mixing region 18~26 ms</b> = 혼합 영역 — 노즐 직후 · <b>Expansion region 10~17 ms</b> = 팽창 영역 · <b>Stabilization region 7~10 ms</b> = 안정 영역 — 지름이 가장 고른 곳 · <b>Decay region 3~6 ms</b> = 감쇠 영역 — 큰 액적이 먼저 느려진다 · <b>Rarefied region <2 ms</b> = 희박 영역 — 아주 드문 액적 · <b>26 m/s · 0</b> = 속도 색 막대 — 26 m/s(빨강)~0(보라)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f21-size-velocity-scatter.jpg" width="1300" height="942" loading="lazy" decoding="async" alt="분사 압력 2·3·4·6 MPa에서 PDPA가 잰 지름–속도 산점 네 패널">
+          <figcaption>그림 10-30. <strong>분사 압력에 따른 (지름, 속도) 결합 분포</strong>(Processes 2020) — 네 패널은 분사 압력 2·3·4·6 MPa에서 <strong>축 방향 거리 X = 50 mm</strong>의 PDPA 산점이다. 가로축 <strong>축 방향 속도 V_a [m/s]</strong>, 세로축 <strong>반지름 방향 속도 V_r [m/s]</strong>, 점 색이 <strong>Sauter 평균 지름 SMD [µm]</strong>(0~365 µm 색 막대)다. 압력이 2 MPa에서 6 MPa로 오르면 점 무리가 오른쪽(V_a 10~25 → 20~34 m/s)으로 이동하고, 작은 액적(파랑·초록)이 큰 액적(빨강)보다 빠르게 퍼진다 — PDPA가 «지름과 속도를 함께» 재기에 보이는 구조다. <span class="fig-src-line">J. Wang, C. Xu, G. Zhou, Y. Zhang, <i>Spray Structure and Characteristics of a Pressure-Swirl Dust Suppression Nozzle Using a Phase Doppler Particle Analyze</i>, Processes 8(9) 1127 (2020), Fig {f} · <a href="https://doi.org/10.3390/pr8091127">doi:10.3390/pr8091127</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>V_a [m/s]</b> = 축 방향 속도 [m/s] — 분사축 방향 · <b>V_r [m/s]</b> = 반지름 방향 속도 [m/s] — 축에서 옆으로 · <b>SMD [µm]</b> = Sauter 평균 지름 [µm] — 부피/표면적 비로 정의한 평균 지름 · <b>2 MPa · 3 MPa · 4 MPa · 6 MPa</b> = 분사 압력 조건 · <b>X = 50 mm</b> = 노즐 끝에서 축 방향 50 mm 위치</span></figcaption>
+        </figure>
+        <p>PDPA의 가정은 «액적이 구형이고 광학적으로 균일»하다는 것이다. 변형된 액적·비구형 입자·고농도 분무에서는 위상차가 흔들려 검증에서 떨어진다. PDPA는 <strong>스프레이·연소·분무 냉각·농업용 노즐</strong>의 표준이고, 속도 정밀도 ~0.5~1 %, 지름 정밀도 ~0.5~2 %를 보통이라 한다. 같은 PDPA로 <strong>액적 지름별 속도</strong>를 나눠 보기 때문에 «큰 액적은 느리고 작은 액적은 빠르다» 같은 물리(그림 10-30)를 직접 확인한다.</p>
+        <h3 id="s7-3">7-3 L2F와 DGV — 무늬를 안 쓰거나, 점을 면으로 넓히거나</h3>
+        <p><strong>L2F(Laser-2-Focus)</strong>는 이름 그대로 <strong>초점 두 개</strong>다. 두 빔을 아주 가까운 두 점(간격 Δx, 예: 0.4 mm)에 모아 놓고, 입자가 두 초점을 차례로 지나는 <strong>비행 시간 Δt</strong>를 잰다 — u = Δx/Δt. LDV처럼 무늬·브래그 셀이 필요 없고, 측정 체적이 두 초점뿐이라 <strong>고농도 시딩·고속·작은 창</strong>에 강하다. 대신 두 초점을 잇는 방향 성분만 재고, Δt가 짧아(µs) 고속 계측이 필요하며, <strong>방향 모호성</strong>은 비슷하게 남는다(한 초점을 먼저 지나는 순서로 방향을 안다).</p>
+        <p><strong>DGV(Doppler Global Velocimetry, 평면 도플러 유속계)</strong>는 LDV를 <strong>평면</strong>으로 넓힌 것이다. 레이저 시트로 평면을 비추고, 산란광을 <strong>요오드 증기 흡수 셀</strong>을 통과시켜 두 대의 카메라(참조·흡수)로 찍는다. 도플러 이동이 아주 작은 주파수 변화(수 GHz/1 m·s⁻¹ 수준의 광주파수 이동)라 직접 주파수를 잴 수 없고, 흡수선의 가파른 기울기에서 «세기 변화 → 주파수 이동 → 속도»로 바꾼다. <strong>한 번에 평면 전체</strong>를 읽고 대형 풍동(수 m 시험부)에서도 쓸 수 있지만, 정밀도는 LDV보다 낮다(1~2 m/s). 세 성분은 서로 다른 시선 방향의 카메라 3계통으로 얻는다.</p>
+        <h3 id="s7-4">7-4 한눈 비교 — LDV 계열과 다른 점 측정기</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-7. LDV · PDPA · L2F · DGV · PIV · 핫와이어 · 피토 — 무엇을 어떻게 재는가</caption>
+            <thead><tr><th scope="col">기법</th><th scope="col">원리</th><th scope="col">재는 것</th><th scope="col">공간</th><th scope="col">시간 해상도</th><th scope="col">교정</th><th scope="col">시딩</th><th scope="col">약점</th></tr></thead>
+            <tbody>
+              <tr><td>1D~3D LDV/LDA</td><td>간섭무늬 도플러 주파수</td><td>한 점의 속도 1~3성분, 난류·스펙트럼</td><td>점(100~500 µm)</td><td>높음(kHz~수십 kHz 도달률)</td><td>불필요(무늬가 자)</td><td>필요</td><td>한 점만 — 이송이 필요, 역류엔 브래그 셀</td></tr>
+              <tr><td>PDPA / PDI</td><td>도플러 주파수 + 위상차</td><td>속도 + 액적 지름·수밀도</td><td>점</td><td>높음</td><td>불필요</td><td>필요(액적 자체)</td><td>구형 액적만, 고농도·비구형 한계</td></tr>
+              <tr><td>L2F</td><td>두 초점 비행 시간</td><td>한 점 한 성분 속도</td><td>점(두 초점)</td><td>높음</td><td>Δx·Δt</td><td>필요</td><td>한 성분, 고속 계측 필요</td></tr>
+              <tr><td>DGV / PDV</td><td>레이저 시트 + 요오드 흡수 셀</td><td>평면 1~3성분 속도</td><td>평면(수십 cm~m)</td><td>중간(카메라 프레임)</td><td>흡수선 곡선</td><td>필요</td><td>정밀도 1~2 m/s</td></tr>
+              <tr><td>PIV (09편)</td><td>입자 화상 변위 Δx = u·Δt</td><td>평면 2~3성분 속도장</td><td>평면(창 32 px)</td><td>중간(수 Hz~kHz)</td><td>격자 보정 필요</td><td>필요</td><td>창 평균·피크 록킹, OSF</td></tr>
+              <tr><td>핫와이어 (06편)</td><td>열선 냉각(열 손실)</td><td>한 점 속도·난류</td><td>점(µm~mm)</td><td>매우 높음(100 kHz~MHz)</td><td>속도–전압 곡선</td><td>불필요</td><td>침습·열선 파손·고온 부적합·오염</td></tr>
+              <tr><td>피토관 (01편)</td><td>전압–정압 차 → 베르누이</td><td>한 점 평균 속도</td><td>점(수 mm)</td><td>낮음(마노미터)</td><td>불필요</td><td>불필요</td><td>평균만, 방향 무감, 저속 작음</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">시간 해상도·공간 분해능·교정·시딩은 서로 트레이드오프다. LDV는 «점·정밀·무교정»의 극단, PIV는 «면‑전체·중간»의 극단, 핫와이어는 «침습·초고시간»의 극단이다.</p>
+        </figure>
+
+        <h2 id="sec8">8. 통계 편향과 스펙트럼 — 속도 편향 · 체류 시간 가중 · 불규칙 표본</h2>
+        <h3 id="s8-1">8-1 속도 편향 — 빠른 입자가 더 자주 도달한다</h3>
+        <p>LDV에는 «언제 표본을 얻을 수 있는가»가 유동 속도에 달린 구조적 편향이 있다. 입자가 측정 체적을 지나는 <strong>도달률(flux)</strong>은 그 점의 유량 — 1차원이면 <strong>|u|에 비례</strong>한다. 즉 빠른 입자는 같은 시간 동안 더 자주(더 많이) 측정 체적을 지나가고, 느린 입자는 덜 자주 지나간다. 10,000개의 버스트를 <strong>산술 평균</strong>하면 «속도가 큰 표본에 쏠린» 평균이 나온다. 이것이 <strong>속도 편향(velocity bias)</strong>이고, 1차원 가우시안 난류에서 산술 평균이 얼마나 높게 나오는지는 정확히 계산된다.</p>
+        <div class="callout">
+          <strong>식 (18) — 속도 편향의 해석식 — 산술 평균은 U(1 + Tu²)만큼 높다</strong><br>
+          <img src="assets/img/meas-ch10-eq18.svg" alt="식 (18)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          도달률 ∝ u인 1차원 난류(평균 U, 난류강도 Tu = σ_u/U)에서 산술 표집 평균은 ⟨u²⟩/⟨u⟩ = U(1 + Tu²)다. <strong>Tu = 15 %(U = 20 m/s)이면 평균이 +2.25 %(0.45 m/s) 높고</strong>, Tu = 30 %면 +9 %나 된다(예제 4). 같은 표집의 산술 RMS는 U·Tu·√(1−Tu²)로 조금 낮게 나온다(−1.1 % at Tu = 15 %). 2차원·3차원에서 산술적으로 더하면 편향은 더 복잡해지지만, «빠를수록 자주»라는 원리는 같다.
+        </div>
+        <p>이 편향을 없애는 표준 방법은 <strong>체류 시간 가중(transit-time weighting, τ-가중)</strong>이다. 입자가 측정 체적에 머무른 시간 Δt_i는 속도에 반비례한다(Δt_i ∝ 1/|u_i|). 느린 입자는 오래 머물러 더 긴 신호를 내므로, 버스트의 <strong>지속 시간(또는 버스트 폭)</strong>을 가중치로 쓰면 «입자가 공간에 머무른 시간»으로 평균이 된다 — 즉 <strong>시간 평균</strong>을 되찾는다.</p>
+        <div class="callout">
+          <strong>식 (17) — 체류 시간 가중 평균 — 버스트 지속 시간을 가중치로 쓴다</strong><br>
+          <img src="assets/img/meas-ch10-eq17.svg" alt="식 (17)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          가중치는 보통 버스트의 지속 시간 Δt_i(또는 1/|u_i|)다. 도달률 ∝ u, 가중치 ∝ 1/u이므로 둘의 곱이 상쇄돼 시간 평균 ⟨u⟩가 된다. 예제 4의 몬테카를로(U = 20 m/s, Tu = 15 %, 40,000 버스트): 산술 평균 20.42 m/s(+2.1 %), 체류 시간 가중 <strong>19.97 m/s</strong>(−0.15 %)였다. 레이놀즈 응력 ⟨u′v′⟩처럼 두 성분의 곱도 각 버스트의 가중치로 평균해야 편향이 줄어든다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-own6-velocity-bias.jpg" width="1700" height="660" loading="lazy" decoding="async" alt="난류강도별 속도 편향과 Tu 20%의 도달 분포·가중 평균 비교 그래프">
+          <figcaption>그림 10-31. <strong>속도 편향과 체류 시간 가중</strong>(자체 계산 · 몬테카를로) — (a) 1차원 난류강도 Tu = 2~35 %에서 산술 평균의 편향 +Tu²(빨강)과 산술 RMS 편향 √(1−Tu²)−1(파랑)을 해석식으로, 초록 선은 체류 시간 가중(0)을 보인다. Tu = 15 %에서 평균 +2.25 %, RMS −1.1 %(점선). (b) Tu = 20 %에서 <strong>도달 분포는 ∝ u·p(u)</strong>(하늘색 막대)로 빠른 쪽에 쏠리고, 산술 평균(빨강 실선 1.040U)과 체류 시간 가중 평균(초록 점선 1.000U), 진짜 분포(회색 곡선)가 갈린다. <span class="fig-src-line">자체 계산 · ldv_lda_calcs.py · 자체 계산 · ldv_lda_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Tu</b> = 난류강도 — σ_u / U [%] · <b>속도 편향</b> = 도달률 ∝ |u| 때문에 생기는 평균·RMS의 계통 편향 · <b>TTW</b> = 체류 시간 가중 — 버스트 지속 시간을 가중치로 · <b>도달 분포</b> = 검출기가 실제로 잡은 속도의 분포 ∝ u·p(u)</span></figcaption>
+        </figure>
+        <h3 id="s8-2">8-2 데드타임 — 버스트가 처리되는 동안 오는 버스트는 버려진다</h3>
+        <p>신호 처리기는 버스트 하나를 처리하는 동안 <strong>데드타임(dead time) τ_d</strong> 동안 새 버스트를 받지 못한다. 도달률 n이 높아지면 측정율 m은 m = n/(1 + nτ_d)로 포화된다. 데이터율이 높은 흐름일수록 이 <strong>비마비형(non-paralyzable) 데드타임</strong>이 표본 간격을 늘려, 높은 도달률 구간의 표본이 상대적으로 적어진다 — τ_d가 도달 간격에 견줄 만하면 <strong>시간 가중</strong>에도 보정이 필요하다.</p>
+        <div class="callout">
+          <strong>식 (19) — 데드타임 보정 — 측정율 m에서 참 도달률 n을 되찾는다</strong><br>
+          <img src="assets/img/meas-ch10-eq19.svg" alt="식 (19)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          측정율 m[burst/s]에서 참 도달률 n을 n = m/(1 − m τ_d)로 복원한다. 예: τ_d = 10 µs, m = 50 kHz → n = 50,000/(1 − 0.5) = 100 kHz다. 보정 뒤 도달률·시간 간격 통계에 반영하거나, 데이터율을 mτ_d ≲ 0.1로 낮춰(<50 kHz 수준) 데드타임을 무시한다. τ_d는 처리기 사양·버스트 길이·표본 수로 정해진다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-8. 속도 편향 보정법 — 무엇을·어떻게·언제</caption>
+            <thead><tr><th scope="col">방법</th><th scope="col">가중·처리</th><th scope="col">장점</th><th scope="col">주의</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td>체류 시간 가중(TTW)</td><td>전체 평균을 Σu_i Δt_i / ΣΔt_i로</td><td>단순·정확(1D)·표준</td><td>버스트 시간 계측 필요</td><td>Dantec·TSI BSA 대부분 지원</td></tr>
+              <tr><td>역속도 가중(1/|u|)</td><td>가중치 w_i = 1/|u_i|</td><td>Δt를 못 잴 때 대용</td><td>|u|→0에서 발산</td><td>대체 근사</td></tr>
+              <tr><td>표본 유지(sample-and-hold)</td><td>도달 사이 값을 유지해 균일 시간 격자로</td><td>스펙트럼·상관에 편함</td><td>사전 정밀도↓·잡음↑</td><td>불규칙 표본 대책</td></tr>
+              <tr><td>슬로팅(slotting)</td><td>시간 구간별로 평균해 균일 격자로</td><td>스펙트럼 추정 단순</td><td>구간 폭이 주파수 상한</td><td>slot correlation과 짝</td></tr>
+              <tr><td>체류 시간 가중 상관</td><td>쌍별 곱을 (Δt_i+Δt_j)로 가중</td><td>프로파일·상관 편향 줄임</td><td>계산량</td><td>난류 상관에 권장</td></tr>
+              <tr><td>데드타임 보정</td><td>식 19로 n 복원</td><td>고 데이터율에서 필수</td><td>τ_d 정확히 알아야</td><td>신호 처리기 사양 확인</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">«한 방향»이면 TTW로 충분하지만, 재순환·2D·3D에서는 도달률이 u 하나로 정해지지 않는다 — 이때는 가중·조건부 표집·시간 평균을 함께 쓴다.</p>
+        </figure>
+        <h3 id="s8-3">8-3 스펙트럼 — 표본 간격이 불규칙하면 FFT가 깨진다</h3>
+        <p>LDV 속도는 <strong>입자가 도달할 때마다</strong> 하나씩 찍힌다 — 표본 시각 t_i가 불규칙하고, 도달률이 유동에 따라 변한다. 이 자료에 그대로 균일 격자 FFT를 적용하면 «가장 가까운 표본을 잡아(0차 보간)» 규칙 격자로 바꾸면서 <strong>고주파 잡음·에일리어싱</strong>이 끼고, 도달이 성긴 구간은 존재하지 않는 «0»이 되어 스펙트럼을 망가뜨린다. 그래서 불규칙 표본에는 <strong>표본 유지(sample-and-hold)</strong>·<strong>슬로팅(slot correlation)</strong>·<strong>Lomb–Scargle</strong>·압축 센싱 같은 방법을 쓴다.</p>
+        <div class="callout">
+          <strong>식 (20) — Lomb–Scargle 주기그램 — 불규칙 시각 t_i를 그대로 쓴다</strong><br>
+          <img src="assets/img/meas-ch10-eq20.svg" alt="식 (20)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          Lomb–Scargle은 시간 축을 균일 격자로 바꾸지 않고, 불규칙 시각 t_i에서의 값 x_i를 주파수 ω의 사인·코사인에 직접 사영해 스펙트럼을 추정한다. 위상 기준 τ는 tan(2ωτ) = Σsin(2ωt_i)/Σcos(2ωt_i)로 잡아 사인·코사인을 직교시킨다. 유효 주파수 상한은 평균 표본률의 절반(≈ 1/(2Δt))이며, 도달률의 흔들림(변조)은 스펙트럼에 바닥 잡음으로 남는다.
+        </div>
+        <div class="callout">
+          <strong>식 (21) — slot correlation — 시차 bin 안의 모든 쌍을 평균한다</strong><br>
+          <img src="assets/img/meas-ch10-eq21.svg" alt="식 (21)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          slot correlation은 시차 τ_k 둘레의 좁은 구간(폭 ±Δ) 안에 드는 모든 표본 쌍의 곱을 평균해 자기상관 R(τ)를 직접 추정한다. 균일 격자를 가정하지 않으므로 편향이 적고, R(τ)를 푸리에 변환해 스펙트럼을 얻는다(Wiener–Khinchin). 쌍의 수 N_k가 충분해야(느슨한 Δ·긴 기록) 잡음이 줄고, 시간 분해능은 Δ가 정한다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-own7-irregular-psd.jpg" width="1700" height="571" loading="lazy" decoding="async" alt="불규칙 시각 표본의 시계열·Lomb–Scargle 대 FFT·slot correlation 세 패널">
+          <figcaption>그림 10-32. <strong>불규칙 표본의 스펙트럼 추정</strong>(자체 계산 · 합성 신호) — (a) 도달률 1.5 kHz 포아송 시각에 120·350·700 Hz 세 사인파(진폭 1.0·0.7·0.45) + 잡음을 섞은 불규칙 속도 표본(4,566개). (b) 정규화 스펙트럼 — <strong>Lomb–Scargle(빨강 실선)</strong>이 세 주파수(초록 점선)를 정확히 뾰족하게 찾고, 가장 가까운 표본을 잡아 FFT한 <strong>0차 보간 FFT(회색)</strong>는 피크를 뭉개고 바닥 잡음을 올린다. (c) <strong>slot correlation</strong>으로 얻은 자기상관 R(τ)/R(0) — 세 주파수의 코사인 합(주기 2.9·8.3·1.43 ms)과 진폭 0.88이 그대로 보인다. <span class="fig-src-line">자체 계산 · ldv_lda_calcs.py · 자체 계산 · ldv_lda_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Lomb–Scargle</b> = 불규칙 시각에 직접 사영하는 주기그램 · <b>0차 보간 FFT</b> = 가장 가까운 표본으로 균일 격자를 만든 단순 FFT · <b>slot correlation</b> = 시차 구간의 쌍 평균으로 얻는 자기상관 · <b>R(τ)/R(0)</b> = 정규화 자기상관 — 지연 τ에서의 상관</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f22-velocity-spectra-bpf.jpg" width="1300" height="933" loading="lazy" decoding="async" alt="펌프 확산부 한 점의 네 유량 조건 LDV 속도 스펙트럼 — f_BPF와 harmonics">
+          <figcaption>그림 10-33. <strong>펌프 확산부 한 점 I4의 LDV 속도 스펙트럼</strong>(Energies 2023) — 가로축 <strong>정규화 주파수 f/f_BPF</strong>(날개 통과 주파수로 나눈 주파수, 0~6), 세로축 <strong>진폭 amplitude [m²/s³]</strong>, 네 패널은 0.6·0.8·1.0·1.2 Φ_N. <strong>f_BPF</strong>(= 1)에 큰 피크가 서고, 1.0 Φ_N에서는 <strong>2f_BPF</strong>, 1.2 Φ_N에서는 <strong>3f_BPF</strong>까지 harmonics가 보인다. 0.8 Φ_N에는 저주파의 <strong>f_n</strong>(축소유동·확산부 와류) 피크가 따로 서 있다 — LDV가 «한 점의 속도 시계열»만으로 회전기계의 날개 통과·와류 주파수를 동시에 분리한다. <span class="fig-src-line">N. Zhang, D. Li, J. Jiang, B. Gao, D. Ni, A. A. Alubokin, W. Zhang, <i>Experimental Investigation on Velocity Fluctuation in a Vaned Diffuser Centrifugal Pump Measured by Laser Doppler Anemometry</i>, Energies 16(7) 3223 (2023), Fig {f} · <a href="https://doi.org/10.3390/en16073223">doi:10.3390/en16073223</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>amplitude [m²/s³]</b> = 스펙트럼 진폭 — 속도 요동 파워 밀도 단위 · <b>f/f_BPF</b> = 정규화 주파수 — 날개 통과 주파수 f_BPF로 나눈 값 · <b>f_BPF</b> = 날개 통과 주파수 — 임펠러 날개가 지나가는 빈도 · <b>2f_BPF · 3f_BPF</b> = 날개 통과 2·3배 harmonics · <b>f_n</b> = 저주파 와류 피크 — 0.8 Φ_N에서 뚜렷 · <b>Φ_N</b> = 유량비 — 설계 유량에 대한 유량</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-9. 불규칙 LDV 표본의 스펙트럼 추정법 — 장단점</caption>
+            <thead><tr><th scope="col">방법</th><th scope="col">원리</th><th scope="col">장점</th><th scope="col">단점 · 주의</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>균일 격자 FFT(보간)</td><td>표본 유지·0차 보간 후 FFT</td><td>간단·표준 도구</td><td>보간 잡음·에일리어싱·성긴 구간 0</td><td>데이터율이 높고 균일할 때만</td></tr>
+              <tr><td>표본 유지 + 가중</td><td>각 표본을 다음 도달까지 유지</td><td>연속 신호 근사</td><td>고주파 감쇠·가중 보정 필요</td><td>일반 난류 PSD</td></tr>
+              <tr><td>slot correlation</td><td>시차 bin 쌍 평균 → R(τ) → FFT</td><td>격자 가정 없음·편향 적음</td><td>계산량·Δ로 분해능 제한</td><td>LDA 난류 스펙트럼 표준</td></tr>
+              <tr><td>Lomb–Scargle</td><td>불규칙 시각에 직접 사인·코사인 사영</td><td>격자 불필요·피크 강함</td><td>도달률 변조 바닥·계산량</td><td>성긴·불규칙 표본, 진동수 탐지</td></tr>
+              <tr><td>압축 센싱/재구성</td><td>희소 가정으로 신호 복원</td><td>성긴 표본에서 유리</td><td>가정·튜닝 민감</td><td>연구 단계</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">어느 방법이든 «도달률 자체가 유동에 따라 변한다»는 변조(bias)는 남는다 — 관심 주파수 대역이 도달률의 절반 아래인지 반드시 확인한다.</p>
+        </figure>
+
+        <h2 id="sec9">9. 적용 사례 I — 경계층 · 와류 · 초음속 풍동 · NASA 풍동 LDV</h2>
+        <h3 id="s9-1">9-1 그림 먼저 — 무인기 날개 끝 와류를 LDA로 (Aerospace 2017)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f23-wingtip-lda-setup.jpg" width="1300" height="870" loading="lazy" decoding="async" alt="풍동 시험부 안 무인기 모형과 LDA 탐침·이송 장치 배치 모식도">
+          <figcaption>그림 10-34. <strong>무인기(HCUAV) 모형의 날개 끝 와류 LDA 실험 배치</strong>(Aerospace 2017) — 풍동 시험부 안에 <strong>HCUAV 날개 모형</strong>이 받음각을 받친 채 놓이고, 그 주위를 <strong>LDA 탐침(probe)</strong>이 옆·위에서 비스듬히 겨눈다. 그림에는 모형과 탐침을 받치는 <strong>이송 장치</strong>, <strong>시험부 벽</strong>, <strong>정압·온도 측정점</strong>이 함께 표시되어 있다. 날개 끝 와류는 <strong>수직 단면</strong>을 여러 격자로 훑으며 3성분 속도를 읽는다 — 뒤의 그림 10-35처럼 와류 중심·순환을 되찾는다. <span class="fig-src-line">P. Panagiotou, G. Ioannidis, I. Tzivinikos, K. Yakinthos, <i>Experimental Investigation of the Wake and the Wingtip Vortices of a UAV Model</i>, Aerospace 4(4) 53 (2017), Fig {f} · <a href="https://doi.org/10.3390/aerospace4040053">doi:10.3390/aerospace4040053</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>wind tunnel test section</b> = 풍동 시험부 — 모형을 넣어 유동을 만드는 곳 · <b>HCUAV model</b> = HCUAV 모형 — 그리스 민간 무인기(날개끝 비행기 형상) 축소 모형 · <b>LDA probe</b> = LDA 탐침 — 빛을 모으고 산란광을 거두는 헤드 · <b>traverse</b> = 이송 장치 — 탐침을 격자점으로 옮긴다 · <b>winglet</b> = 윙렛 — 날개 끝에 세운 작은 날개(와류 억제 비교) · <b>measurement plane</b> = 측정 단면 — 날개 끝 뒤의 수직 단면</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f24-wingtip-contours.jpg" width="1278" height="1600" loading="lazy" decoding="async" alt="받음각 5·10·15도에서 날개 끝 와류 단면의 3성분 속도와 와도 등고선">
+          <figcaption>그림 10-35. <strong>날개 끝 와류 단면의 속도·와도장</strong>(Aerospace 2017) — 네 줄은 위에서부터 <strong>축 방향 속도 U/U∞</strong>·<strong>수직 속도 V/U∞</strong>·<strong>옆 방향 속도 W/U∞</strong>·<strong>와도 Ω·c/U∞</strong>이고, 세 열은 받음각 α = 5°·10°·15°(날개 시위 끝 x/c = 1 단면)다. 받음각이 커질수록(min 표기 −0.54 → −0.73 → −0.79) 와류 중심의 수직 속도·와도(최대 18.8 → 21.7)가 강해지고, 축 방향 속도 결손(min 0.72 → 0.59)이 깊어진다. 검은 점선은 날개 끝 위치, 흰 점선은 와류 중심 이동 궤적이다. LDA가 단면을 촘촘히 훑어 만든 3성분 장이다. <span class="fig-src-line">P. Panagiotou, G. Ioannidis, I. Tzivinikos, K. Yakinthos, <i>Experimental Investigation of the Wake and the Wingtip Vortices of a UAV Model</i>, Aerospace 4(4) 53 (2017), Fig {f} · <a href="https://doi.org/10.3390/aerospace4040053">doi:10.3390/aerospace4040053</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>U/U∞</b> = 축 방향 속도비 — 자유류 속도로 나눈 주유동 성분 · <b>V/U∞</b> = 수직 속도비 — 와류의 수직 성분 · <b>W/U∞</b> = 옆 방향 속도비 — 날개 폭 방향 성분 · <b>Ω·c/U∞</b> = 무차원 와도 — 시위 c와 자유류로 정규화한 와도 · <b>x/c = 1</b> = 날개 시위 끝(뒤전) 단면 · <b>α = 5° · 10° · 15°</b> = 받음각 조건 · <b>min · max · |max|</b> = 단면 안 최소·최대·최대 절댓값</span></figcaption>
+        </figure>
+        <p>날개 끝 와류는 <strong>항력·소음·효율</strong>을 좌우한다. PIV로도 같은 단면을 찍을 수 있지만, LDA는 <strong>점마다 3성분을 동시에</strong> 얻고 <strong>와류 중심 주위를 아주 촘촘한 격자</strong>(수 mm 간격)로 훑을 수 있어 순환(circulation)·와류 중심·난류 강도를 정밀하게 계산한다. 와류처럼 속도 구배가 큰 곳에서는 측정 체적 크기(그림 10-12)가 곧 공간 분해능의 한계다.</p>
+        <h3 id="s9-2">9-2 그림 먼저 — 초음속·고아음속 노즐 출구의 LDA (Aerospace 2018)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f25-nozzle-facility.jpg" width="1150" height="991" loading="lazy" decoding="async" alt="고압 노즐 시험 설비의 사진·배치 모식도와 부품 명칭도">
+          <figcaption>그림 10-36. <strong>고압 노즐 시험 설비(High Pressure Nozzle Test Facility)</strong>(Aerospace 2018) — (a) 설비 사진과 배치 모식도, (b) 명명된 부품도. 고압 공기를 <strong>축대칭 수렴 노즐</strong>(LU48·LU60 계열, 출구 지름 D)로 분사하는 장치로, 노즐 안·출구의 <strong>경계층</strong>을 <strong>프로브</strong>와 <strong>LDA</strong>로 각각 잰다. <strong>NPR(노즐 압력비)</strong>를 1.77~2.41로 올리며 <strong>과소팽창(underexpanded)</strong> 제트의 근역(近域) 발달을 본 시험이다. LDA는 프로브가 못 들어가는 노즐 출구 바로 앞·안쪽까지 <strong>광학 창 너머</strong>로 잰다. <span class="fig-src-line">M. T. Trumper, P. Behrouzi, J. J. McGuirk, <i>Influence of Nozzle Exit Conditions on the Near-Field Development of High Subsonic and Underexpanded Axisymmetric Jets</i>, Aerospace 5(2) 35 (2018), Fig {f} · <a href="https://doi.org/10.3390/aerospace5020035">doi:10.3390/aerospace5020035</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>High Pressure Nozzle Test Facility</b> = 고압 노즐 시험 설비 — 고압 공기로 축대칭 제트를 만드는 장치 · <b>NPR (Nozzle Pressure Ratio)</b> = 노즐 압력비 — 정체압 ÷ 배압 · <b>LU48 · LU60 · LU48P · LU60P</b> = 시험 노즐 번호 — 출구 지름 등 형상 구분 · <b>axisymmetric convergent nozzle</b> = 축대칭 수렴 노즐 · <b>probe traverse</b> = 프로브 이송 — 전압·경계층 측정 · <b>LDA</b> = 레이저 도플러 유속계 — 노즐 출구 속도·난류 측정</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f26-clauser-probe-lda.jpg" width="1300" height="1520" loading="lazy" decoding="async" alt="LU60 노즐 입·출구에서 프로브와 LDA 경계층 속도 단면을 비교한 Clauser 플롯">
+          <figcaption>그림 10-37. <strong>LU60 노즐 입·출구의 Clauser 플롯 — 프로브와 LDA 비교</strong>(Aerospace 2018) — 가로축 <strong>u⁺</strong>(마찰 속도로 정규화한 속도), 세로축 <strong>y⁺</strong>(마찰 단위 벽거리, 로그)이고, 왼쪽이 노즐 입구·오른쪽이 출구다. <strong>프로브(전압·피토) 자료</strong>와 <strong>LDA 자료</strong>가 로그 법칙(y⁺ ≈ 30~200, u⁺ ≈ 2.44 ln y⁺ + 5) 위에서 겹친다 — 두 독립 방법이 노즐 경계층 속도 단면에서 <strong>일치</strong>한다는 검증이다. 벽 근처(y⁺ &lt; 10)는 LDA 측정 체적 크기·근접 한계로 점이 드물다. <span class="fig-src-line">M. T. Trumper, P. Behrouzi, J. J. McGuirk, <i>Influence of Nozzle Exit Conditions on the Near-Field Development of High Subsonic and Underexpanded Axisymmetric Jets</i>, Aerospace 5(2) 35 (2018), Fig {f} · <a href="https://doi.org/10.3390/aerospace5020035">doi:10.3390/aerospace5020035</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>u⁺</b> = 무차원 속도 — u/u_τ(마찰 속도) · <b>y⁺</b> = 무차원 벽거리 — y·u_τ/ν(마찰 단위) · <b>Clauser plot</b> = Clauser 플롯 — 로그 법칙 좌표의 속도 단면 · <b>probe data</b> = 프로브 자료 — 전압·피토 측정 · <b>LDA data</b> = LDA 자료 — 레이저 도플러 측정</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f27-nozzle-rms-stress.jpg" width="1300" height="701" loading="lazy" decoding="async" alt="노즐 출구에서 NPR별 LDA 축 방향 난류 강도와 레놀즈 전단 응력 프로파일">
+          <figcaption>그림 10-38. <strong>노즐 출구 LDA 측정 — 축 방향 난류 강도와 레놀즈 전단 응력</strong>(Aerospace 2018) — LU60 노즐 출구에서 NPR = 1.77~2.41 조건의 LDA 자료. (a) <strong>축 방향 난류 강도 u_rms/U_δ</strong> 대 <strong>y/δ_i*</strong>(경계층 바깥 좌표) — 벽에서 멀어질수록 줄고, NPR에 따라 <strong>0.23~0.25까지</strong> 커진다. (b) <strong>−u′v′/U_δ²</strong>(레놀즈 전단 응력) — 벽 근처에서 최대(0.005~0.011)이고 바깥에서 0으로 간다. NPR이 오를수록 압축성의 영향(밀도 변화)으로 레놀즈 응력이 흩어지는 모습이 보인다. <span class="fig-src-line">M. T. Trumper, P. Behrouzi, J. J. McGuirk, <i>Influence of Nozzle Exit Conditions on the Near-Field Development of High Subsonic and Underexpanded Axisymmetric Jets</i>, Aerospace 5(2) 35 (2018), Fig {f} · <a href="https://doi.org/10.3390/aerospace5020035">doi:10.3390/aerospace5020035</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>u_rms/U_δ</b> = 축 방향 난류 강도 — RMS 요동 ÷ 기준 속도 · <b>−u′v′/U_δ²</b> = 레놀즈 전단 응력 — 요동 곱의 평균을 기준 속도²로 나눔 · <b>y/δ_i*</b> = 경계층 바깥 좌표 — 변위 두께로 정규화한 벽거리 · <b>NPR 1.774 ~ 2.413</b> = 노즐 압력비 조건 여덟 개 · <b>LU60</b> = 시험 노즐 — 출구 지름 60 mm급</span></figcaption>
+        </figure>
+        <p>초음속·고속 유동의 LDV에는 두 가지 고유한 어려움이 있다. ① <strong>입자 지연(particle lag)</strong> — 충격파나 급팽창을 지날 때 유동 속도가 계단처럼 변해도 입자는 τ_p만에 따라붙는다. M = 2 정상 충격파 뒤 U₂ ≈ 255 m/s, DEHS 1 µm(τ_eff = 3.28 µs)면 <strong>이완 길이 ξ_p = τ_eff U₂ = 0.84 mm</strong>(예제 3) — 충격파 뒤 첫 1 mm 안쪽 버스트는 «유동보다 느린 입자»를 잰다. ② <strong>속도 편향과 충격파·난류의 상호작용</strong> — 초음속 경계층에서 LDV로 얻은 레놀즈 응력이 낮게 나오는 원인의 하나로 <strong>입자 지연이 고주파 요동을 걸러 내는 것</strong>이 알려져 있다(입자의 1차 저역통과, 식 12). 그래서 초음속 LDV는 작은 입자(0.2~0.5 µm TiO₂·Al₂O₃)·높은 표본 수·충격파 직후 제외가 표준이고, 브래그 이동으로 저속 구간의 방향과 편향을 다룬다.</p>
+        <h3 id="s9-3">9-3 대형 풍동의 LDV — NASA 에임스 40×80×120 ft와 글렌 9×15 (1983·1994)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f28-nasa-longrange-lv.jpg" width="1150" height="919" loading="lazy" decoding="async" alt="NASA 에임스 40×80×120 ft 풍동에 설치된 장거리 레이저 유속계 사진">
+          <figcaption>그림 10-39. NASA 에임스의 <strong>40×80×120 ft 풍동</strong>에 설치된 <strong>장거리 레이저 유속계(Long Range Laser Velocimeter)</strong> 계통(1983-05-18, 사진 Tom Trower). 시험부가 수십 m에 이르면 송신·수신 광학계·레이저를 시험부 밖에 두고 <strong>장거리로 빛을 쏘아</strong> 측정점까지 보내야 한다. 사진에는 대형 구조물 위로 긴 광학 레일·빔 경로·검출 장치가 놓여 있고, 먼 거리에서도 빛을 모으기 위한 큰 직경의 수신 광학계가 보인다. LDV가 «잘 닿지 않는 큰 설비»에서도 쓰이는 까닭은 빛만 보내면 되기 때문이다. <span class="fig-src-line">NASA Ames Research Center (photo: Tom Trower), <i>AC83-0224-5 — Laser Velocimeter (LV) Long Range System: 40×80×120 Foot Wind Tunnel at NASA Ames Research Center</i> (1983-05-18) · <a href="https://images.nasa.gov/details/AC83-0224-5">images.nasa.gov ID AC83-0224-5</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Laser Velocimeter (LV) Long Range System</b> = 장거리 레이저 유속계 — 먼 거리에서 측정점까지 빛을 보내는 계통 · <b>40×80×120 Foot Wind Tunnel</b> = 40×80×120 ft 풍동 — NASA 에임스 대형 저속 풍동(NFAC) · <b>long range optical path</b> = 장거리 광로 — 시험부 밖에서 측정점까지 · <b>receiver optics</b> = 수신 광학계 — 먼 곳의 산란광을 모은다 · <b>traverse structure</b> = 이송 구조물 — 광학계·검출기를 옮긴다</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f29-nasa-stovl-laser.jpg" width="1150" height="923" loading="lazy" decoding="async" alt="NASA 글렌 9×15 풍동에서 파랑·초록 레이저로 STOVL 배기 유동을 재는 장면">
+          <figcaption>그림 10-40. NASA 글렌 <strong>9×15 ft 저속 풍동</strong>에서의 <strong>수직이착륙 단거리이륙(STOVL) 시험</strong> 중 레이저 속도계(1994-01-05, 사진 Quentin Schwinn). 시험부 안 STOVL 모형(해리어급)의 엔진 배기가 지면에서 되튀어 엔진 입구로 다시 들어가는 <strong>고온 가스 재흡입(hot gas ingestion)</strong>을 재는 중이다. NASA 기록은 «파랑과 초록 레이저를 쓰는 이 레이저 유속계 계통이 지면에서 되튀어 오는 엔진 배기(유동)를 잰다»고 적는다. 파랑·초록 두 색 빔이 보이는데, 이는 <strong>2성분 LDV</strong>의 488/514.5 nm(또는 532 nm) 쌍을 뜻한다. <span class="fig-src-line">NASA Glenn Research Center (photo: NASA/GRC/Quentin Schwinn), <i>GRC-1994-C-00158 — STOVL Phase III Hot Gas Ingestion Into Engine Intake Test in the 9×15 Low Speed Wind Tunnel: laser velocimetry system with blue and green lasers</i> (1994-01-05) · <a href="https://images.nasa.gov/details/GRC-1994-C-00158">images.nasa.gov ID GRC-1994-C-00158</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>STOVL</b> = Short Take-Off and Vertical Landing — 수직이착륙 단거리이륙 · <b>Hot Gas Ingestion</b> = 고온 가스 재흡입 — 배기가 지면에 되튀어 엔진 입구로 들어가는 현상 · <b>9×15 Low Speed Wind Tunnel</b> = 9×15 ft 저속 풍동 — NASA 글렌 시험부 · <b>laser velocimetry system</b> = 레이저 유속계 계통 — 파랑·초록 두 색 빔의 2성분 LDV · <b>blue and green lasers</b> = 파랑·초록 레이저 — 2성분 LDV의 두 파장 · <b>ASTOVL model</b> = ASTOVL 모형 — 첨단 수직이착륙 시험 모형</span></figcaption>
+        </figure>
+        <p>대형 풍동 LDV의 교훈은 «빛의 세기·경로 길이»다. 거리가 멀수록 산란광은 1/r²로 약해지고, 큰 수신 광학계·강한 레이저·긴 버스트 평균이 필요하다. 반대로 <strong>후방 산란</strong>으로 한쪽 창만 쓸 수 있으면 장거리 설치가 쉬워진다 — 에임스 1983년 장거리 계통과 글렌 1994년 STOVL 시험이 모두 «창이 한쪽뿐인 대형 설비»에서 LDV를 쓴 사례다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-10. 적용 사례 지도 I — 항공우주 유동</caption>
+            <thead><tr><th scope="col">사례</th><th scope="col">무엇을 쟀나</th><th scope="col">LDV 설정</th><th scope="col">배우는 점</th><th scope="col">그림</th></tr></thead>
+            <tbody>
+              <tr><td>무인기 날개 끝 와류</td><td>3성분 속도·와도·순환</td><td>3성분 LDA, 수직 단면 격자 훑기</td><td>와류 중심·순환 정밀, 받음각 ↑ → 와도 ↑</td><td>10-34·10-35</td></tr>
+              <tr><td>고압 노즐 경계층</td><td>노즐 입·출구 속도 단면, u_rms, −u′v′</td><td>LDA + 프로브 비교, NPR 1.77~2.41</td><td>프로브와 LDA 일치, 압축성 경계층 난류</td><td>10-36~10-38</td></tr>
+              <tr><td>초음속 충격파·경계층</td><td>평균 속도·난류(문헌)</td><td>M 2~4.8 LDV, 주파수 이동, 작은 입자</td><td>입자 지연·이완 길이 0.84 mm(M=2)</td><td>10-19</td></tr>
+              <tr><td>NASA 에임스 대형 풍동</td><td>장거리 측정점 속도</td><td>장거리 LV, 큰 수신 광학계</td><td>r⁻² 감쇠·후방 산란·긴 평균</td><td>10-39</td></tr>
+              <tr><td>STOVL 재흡입</td><td>배기·재순환 속도</td><td>2성분 LDV(파랑·초록), 9×15 LSWT</td><td>고온 가스·비정상 주기 유동</td><td>10-40</td></tr>
+              <tr><td>NASA 수로 경계층</td><td>난류 경계층 속도·난류</td><td>2색 LDV, 수로 창(아크릴)</td><td>창 굴절·물속 측정 체적 4/3</td><td>10-49</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">사례마다 «왜 LDV인가»가 다르다 — 와류·경계층은 정밀 점 통계, 노즐·STOVL은 좁은 창과 고온, 대형 풍동은 장거리다.</p>
+        </figure>
+
+        <h2 id="sec10">10. 적용 사례 II — 연소기 · 회전기계 · 수조 · 파이프</h2>
+        <h3 id="s10-1">10-1 그림 먼저 — 스월 연소기 노즐 출구의 3성분 속도 (Energies 2019)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f30-burner-radial-profiles.jpg" width="1300" height="730" loading="lazy" decoding="async" alt="스월 연소기 노즐 출구에서 반지름 방향으로 잰 세 속도 성분과 RMS 프로파일">
+          <figcaption>그림 10-41. <strong>린 프리믹스 연소기 노즐 출구의 반지름 방향 속도 분포</strong>(Energies 2019) — <strong>흡기(연료+공기) 버너</strong>의 연소실 입구에서 반지름 방향으로 이동(x/R_out = 0.67)하며 LDV로 잰 <strong>축 방향(axial)·반지름 방향(radial)·접선 방향(tangential) 속도 성분</strong>이다(점 = 평균, 오차 막대 = 불확도). 축 방향 속도는 노즐 중앙(r ≈ 0.6)에서 15~16 m/s로 최대이고 벽 쪽에서 줄며, 접선 성분은 스월(선회) 때문에 중심에서 0·바깥에서 최대다. 논문은 <strong>40 MHz 브래그 셀 · BSA P70 처리기 · 점당 100,000 표본 · 체류 시간 가중</strong>으로 측정했고, 시딩은 <strong>0.5~2.5 µm 실리콘 오일</strong>이었다. <span class="fig-src-line">E. Canepa, A. Nilberto, <i>Experimental Flame Front Characterisation in a Lean Premix Burner Operating with Syngas Simplified Model Fuel</i>, Energies 12(12) 2377 (2019), Fig {f} · <a href="https://doi.org/10.3390/en12122377">doi:10.3390/en12122377</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>axial</b> = 축 방향 속도 성분 — 노즐 출구 축 방향 · <b>radial</b> = 반지름 방향 속도 성분 · <b>tangential</b> = 접선 방향 속도 성분 — 스월(선회) 성분 · <b>r [mm]</b> = 반지름 위치 [mm] · <b>rms value</b> = 요동 RMS — 난류 강도·변동의 크기 · <b>x/R_out = 0.67</b> = 축 방향 측정 위치 — 노즐 출구 지름 분율</span></figcaption>
+        </figure>
+        <p>연소기 LDV의 관건은 <strong>시딩</strong>과 <strong>배경광</strong>이다. 시딩(0.5~2.5 µm 실리콘 오일)이 화염에 들어가면 타서 사라지므로, 비반응 등온 유동의 속도장을 먼저 재고(그림 10-41), 반응 유동은 <strong>화염 앞</strong>까지만 재거나 <strong>고온 내열 입자</strong>(TiO₂·Al₂O₃)를 쓴다. 화염 발광은 밴드패스 필터·배경 차감으로 누른다. 스월 유동은 <strong>역류·재순환</strong>이 강해 40 MHz 브래그 셀이 필수이고, 난류 통계(100,000 표본)에는 <strong>체류 시간 가중</strong>이 적용된다 — 7부·8부의 내용이 한 실험에 모두 들어 있다.</p>
+        <h3 id="s10-2">10-2 그림 먼저 — 회전기계: 펌프·프로펠러·수차의 LDV</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f31-pump-lda-setup.jpg" width="1300" height="796" loading="lazy" decoding="async" alt="투명 모델 펌프의 볼류트·임펠러·디퓨저와 Flow Explorer·BSA 처리기 연결도">
+          <figcaption>그림 10-42. <strong>투명 모델 펌프와 LDA 측정 배치</strong>(Energies 2023) — 왼쪽 아래 <strong>모델 펌프(Model pump)</strong>는 <strong>볼류트(volute)</strong>·<strong>임펠러(impeller)</strong>·<strong>디퓨저(diffuser)</strong>·<strong>확산부(diffusion section)</strong>가 든 투명 케이싱이고, <strong>입구(inflow)·출구(outflow)</strong>가 화살표로 표시되었다. 오른쪽 위 <strong>Flow Explorer</strong>(레이저·송신 광학계)가 측정점(measuring point)에 두 빔을 보내고, 산란광은 <strong>LDA BSA 프로세서</strong>로 가고 <strong>컴퓨터</strong>에 기록된다. 투명 케이싱과 <strong>광학 창</strong>으로 임펠러 출구·확산부 안쪽 유동을 <strong>비침습</strong>으로 잰다. <span class="fig-src-line">N. Zhang, D. Li, J. Jiang, B. Gao, D. Ni, A. A. Alubokin, W. Zhang, <i>Experimental Investigation on Velocity Fluctuation in a Vaned Diffuser Centrifugal Pump Measured by Laser Doppler Anemometry</i>, Energies 16(7) 3223 (2023), Fig {f} · <a href="https://doi.org/10.3390/en16073223">doi:10.3390/en16073223</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Volute</b> = 볼류트 — 임펠러를 감싼 나선형 케이싱 · <b>Impeller</b> = 임펠러 — 회전 날개(유동에 에너지를 주는 부분) · <b>Diffuser</b> = 디퓨저 — 유동 방향을 틀고 압력을 회복 · <b>Diffusion section</b> = 확산부 — 출구로 이어지는 확산 통로 · <b>Inflow · Outflow</b> = 입구 · 출구 — 펌프 유동의 들어가고 나가는 곳 · <b>Measuring point</b> = 측정점 — 두 레이저 빔이 교차하는 점 · <b>Flow Explorer</b> = 플로우 익스플로러 — 레이저·송신 광학 헤드 · <b>LDA BSA processor</b> = LDA 버스트 스펙트럼 분석기 — 버스트 주파수 처리기 · <b>Computer</b> = 컴퓨터 — 제어·기록</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f32-propeller-samples.jpg" width="1300" height="799" loading="lazy" decoding="async" alt="프로펠러 회전각에 따른 LDV 표본 수 — 날개 가림과 공동에 의한 이동">
+          <figcaption>그림 10-43. <strong>초공동(super-cavitating) 프로펠러 뒤 LDV 표본 수의 각도 분포</strong>(JMSE 2024) — 가로축 <strong>프로펠러 회전각 θ [°]</strong>(0~360°), 세로축 <strong>정규화 표본 수 S</strong>(평균 1), 세 곡선은 캐비테이션 계수 <strong>σ = 15(비공동)·7.2·1.5</strong>다. <strong>날개가 레이저 빔을 가리는 각도 구간</strong>에서 표본이 0으로 떨어지고(왼쪽 확대: <strong>DROP DUE TO BLADE FACE</strong>, 날개 앞면에 의한 감소), 날개가 지나가면 다시 오르며(<strong>RISE AFTER BLADE BACK</strong>), <strong>공동(cavity)이 생기면 빛이 차단·굴절돼</strong> 표본 분포가 <strong>SHIFT DUE TO CAVITATION</strong>(오른쪽 확대)만큼 옮겨 간다. 회전기계 LDV의 전형적인 «창·날개·공동» 가림 문제다. <span class="fig-src-line">A. Capone, F. Alves Pereira, F. Di Felice, <i>Flow and Cavity Measurements in a Super-Cavitating Propeller</i>, J. Mar. Sci. Eng. 12(2) 243 (2024), Fig {f} · <a href="https://doi.org/10.3390/jmse12020243">doi:10.3390/jmse12020243</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Samples</b> = 정규화 표본 수 — 돌아가는 각도에서 잡힌 LDV 버스트의 상대 수 · <b>θ [°]</b> = 프로펠러 회전각 [deg] · <b>σ = 15 · 7.2 · 1.5</b> = 캐비테이션 계수 — 높을수록 비공동, 낮을수록 강한 공동 · <b>DROP DUE TO BLADE FACE</b> = 날개 앞면 때문에 표본이 떨어진다 · <b>RISE AFTER BLADE BACK</b> = 날개 뒷면이 지나간 뒤 표본이 다시 오른다 · <b>SHIFT DUE TO CAVITATION</b> = 공동 때문에 표본 분포가 옮겨 간다</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f33-drafttube-test-window.jpg" width="1150" height="521" loading="lazy" decoding="async" alt="드래프트 튜브 벽의 LDV 시험 창 사진과 Ø30·Ø60 창 설계도">
+          <figcaption>그림 10-44. <strong>프랜시스 수차 드래프트 튜브의 LDV 시험 창</strong>(Machines 2022) — (a) 드래프트 튜브 벽에 낸 <strong>LDV 시험 창(LDV test window)</strong>을 통해 초록색 레이저 빔이 안으로 들어간다. (b) 창 설계도 — 안쪽 벽 지름 <strong>Ø30</strong>, 바깥 지름 <strong>Ø60</strong>, 두께 10 mm의 아크릴 창이 튜브 안벽·바깥벽 사이에 들어간다. 창을 지나며 빔이 꺾이고 측정 체적 길이가 1.33배가 되지만(식 10), 무늬 간격은 그대로여서 속도 환산은 변하지 않는다. <span class="fig-src-line">L. Ji, L. Xu, Y. Peng, X. Zhao, Z. Li, W. Tang, D. Liu, X. Liu, <i>Experimental and Numerical Simulation Study on the Flow Characteristics of the Draft Tube in Francis Turbine</i>, Machines 10(4) 230 (2022), Fig {f} · <a href="https://doi.org/10.3390/machines10040230">doi:10.3390/machines10040230</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>LDV test window</b> = LDV 시험 창 — 레이저 빛이 들어가는 투명 창 · <b>Ø30 · Ø60</b> = 창 안지름 30 mm · 바깥지름 60 mm · <b>10 · 10</b> = 창 두께 10 mm · 단차 10 mm · <b>The inner wall of the draft pipe</b> = 드래프트 튜브 안벽 · <b>The outer wall of the draft tube</b> = 드래프트 튜브 바깥벽</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f34-pumpturbine-window.jpg" width="1150" height="584" loading="lazy" decoding="async" alt="펌프터빈 드래프트 튜브의 LDV 측정 위치·시험 창 설계·실제 창 사진">
+          <figcaption>그림 10-45. <strong>모델 펌프터빈의 LDV 측정 위치와 시험 창</strong>(Processes 2022) — 왼쪽은 <strong>스파이럴 케이싱(spiral casing)</strong>·<strong>러너(runner)</strong>·<strong>드래프트 튜브(draft tube)</strong>의 단면에 <strong>LDV 축 방향 측정 위치(LDV axial measurement position)</strong>와 <strong>LDV 시험 창 면(LDV test window plane)</strong>을 표시한 그림이다(러너 바깥 지름 D2 = 250 mm). 오른쪽 (a)는 <strong>투명 관측 창(transparent viewing window)</strong>이 든 창 설계, (b)는 실제 <strong>시험 창(test window)</strong> 사진으로 <strong>압력 센서(pressure transducer)</strong>와 창 너머 초록 레이저 빛이 보인다. <span class="fig-src-line">W. Deng, Z. Li, L. Ji, L. Shang, D. Liu, X. Liu, <i>Laser Doppler Velocimetry Test of Flow Characteristics in Draft Tube of Model Pump Turbine</i>, Processes 10(7) 1323 (2022), Fig {f} · <a href="https://doi.org/10.3390/pr10071323">doi:10.3390/pr10071323</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Spiral casing</b> = 스파이럴 케이싱 — 펌프터빈 나선 케이싱 · <b>Runner</b> = 러너 — 회전 날개(수차·펌프 겸용) · <b>Draft tube</b> = 드래프트 튜브 — 러너 뒤 확산·회수 관 · <b>LDV Axial measurement position</b> = LDV 축 방향 측정 위치 · <b>LDV Test Window (Plane)</b> = LDV 시험 창 면 — 레이저가 드나드는 평면 · <b>D2 = 250 mm</b> = 러너(또는 튜브) 바깥 지름 250 mm · <b>Outer surface of tapered tube device (cylindrical surface)</b> = 원뿔형 장치 바깥면(원통면) · <b>Plexiglass straight cone section</b> = 아크릴 직원뿔 구간 · <b>Pressure transducers</b> = 압력 센서 — 창 주위에 단 센서 · <b>Transparent viewing window</b> = 투명 관측 창 · <b>Test window</b> = 시험 창</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f35-pumpturbine-laserpath.jpg" width="1300" height="766" loading="lazy" decoding="async" alt="아크릴 창을 지나는 레이저 광로와 초점 위치, 이송 범위를 그린 그림">
+          <figcaption>그림 10-46. <strong>아크릴 창을 지나는 레이저 광로와 초점 위치 보정</strong>(Processes 2022) — <strong>레이저 탐침(laser probe)</strong>에서 나온 빛이 <strong>시험 창(test window)</strong>과 <strong>뒤쪽 아크릴(plexiglas on the back)</strong>을 지나 <strong>레이저 초점(laser focus point)</strong>에 모인다. <strong>초점 위치</strong>와 <strong>중심점–옆벽 직선(center point–sidewall straight line)</strong>의 관계, 앞뒤 이동 거리 > 200 mm가 표시되어 있다. 굴절 때문에 «이송 좌표»와 «실제 측정점»이 어긋나므로, 창을 지날 때의 광로를 기하로 계산해 초점 위치를 보정한다. <span class="fig-src-line">W. Deng, Z. Li, L. Ji, L. Shang, D. Liu, X. Liu, <i>Laser Doppler Velocimetry Test of Flow Characteristics in Draft Tube of Model Pump Turbine</i>, Processes 10(7) 1323 (2022), Fig {f} · <a href="https://doi.org/10.3390/pr10071323">doi:10.3390/pr10071323</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Laser Probe</b> = 레이저 탐침 — 송신 광학 헤드 · <b>Test Window</b> = 시험 창 — 빛이 들어가는 아크릴 창 · <b>Plexiglas on the back</b> = 뒤쪽 아크릴 — 창 뒤의 아크릴 판 · <b>Laser focus point</b> = 레이저 초점 — 두 빔이 교차하는 측정점 · <b>Center point–sidewall straight line</b> = 중심점–옆벽 직선 — 기준선 · <b>The front and back moving distance is more than 200 mm</b> = 앞뒤 이동 거리 200 mm 이상 — 이송 범위</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f36-lda-pulsation-spectra.jpg" width="1129" height="1600" loading="lazy" decoding="async" alt="마이크로 수력터빈 LDA 속도 요동 스펙트럼 여섯 패널 — f_PVC와 f_runner 피크">
+          <figcaption>그림 10-47. <strong>마이크로 수력터빈의 LDA 속도 요동 스펙트럼</strong>(Applied Sciences 2022) — 가로축 <strong>주파수 f [Hz]</strong>(로그, 0.1~200 Hz), 세로축 <strong>PSD [임의단위]</strong>(로그), 여섯 패널 (a)~(f)은 <strong>접선 성분(왼쪽)·축 방향 성분(오른쪽)</strong>의 속도 요동 스펙트럼을 유량 0.6·1.0·1.8 Q_n에서 본 것이다. 저유량(a·b)에서는 <strong>f_PVC</strong>(선회 와류 심, precessing vortex core) 피크가 ~18 Hz에 서고, 정격·과부하(c~f)에서는 <strong>f_runner</strong>(러너 회전 주파수) 피크가 ~35 Hz에 선다. 같은 점의 LDA 시계열을 불규칙 표본 스펙트럼(8부)으로 처리해 나온 결과다. <span class="fig-src-line">D. Suslov, I. Litvinov, E. Gorelikov, S. Shtork, D. Wood, <i>Laboratory Modeling of an Axial Flow Micro Hydraulic Turbine</i>, Applied Sciences 12(2) 573 (2022), Fig {f} · <a href="https://doi.org/10.3390/app12020573">doi:10.3390/app12020573</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>PSD [a.u.]</b> = 파워 스펙트럼 밀도 — 속도 요동의 주파수별 세기 · <b>f [Hz]</b> = 주파수 [Hz] — 로그 눈금 · <b>f_PVC</b> = 선회 와류 심 주파수 — 저유량에서 생기는 회전하는 와류 · <b>f_runner</b> = 러너 회전 주파수 — 회전수에 따른 주기 · <b>Q = 0.6 Q_n · 1.0 Q_n · 1.8 Q_n</b> = 유량 조건 — 정격 유량의 60 %·100 %·180 %</span></figcaption>
+        </figure>
+        <h3 id="s10-3">10-3 그림 먼저 — 수조·수로·파이프: 물속 LDV (Water 2020 · NASA 1985 · Energies 2021)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f37-openchannel-profiles.jpg" width="1300" height="1360" loading="lazy" decoding="async" alt="개수로 난류의 무차원 속도 단면과 로그 법칙·수정 로그-웨이크 법칙 곡선">
+          <figcaption>그림 10-48. <strong>개수로 난류의 무차원 속도 단면 — 로그 법칙과 수정 로그-웨이크 법칙</strong>(Water 2020) — 가로축 <strong>z⁺</strong>(마찰 단위 벽거리, 로그 1~10⁵), 세로축 <strong>U⁺</strong>(무차원 속도)이고, (a)~(c)는 폭·수심비(종횡비)가 다른 여덟 조건 TA1~TA8의 단면·위치별 LDA 자료다. 실선 <strong>Eq. (1)</strong>은 고전 로그 법칙, 파란 점선 <strong>Eq. (9)</strong>는 자유수면·이차류를 넣은 <strong>수정 로그-웨이크 법칙</strong>으로, LDA 점들이 R² = 0.97~0.99로 곡선 위에 놓인다. LDA가 «벽 근처(z⁺ &lt; 5)부터 수면 근처까지» 한 단면을 정밀하게 채운 까닭에 로그 법칙의 검증·수정이 가능했다. <span class="fig-src-line">D. Demiral, R. M. Boes, I. Albayrak, <i>Effects of Secondary Currents on Turbulence Characteristics of Supercritical Open Channel Flows at Low Aspect Ratios</i>, Water 12(11) 3233 (2020), Fig {f} · <a href="https://doi.org/10.3390/w12113233">doi:10.3390/w12113233</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>z⁺</b> = 무차원 벽거리 — 벽에서의 거리 × 마찰 속도 ÷ 동점성 · <b>U⁺</b> = 무차원 속도 — 속도 ÷ 마찰 속도 · <b>Eq. (1)</b> = 로그 법칙 — 고전 난류 경계층 속도 분포 · <b>Eq. (9)</b> = 수정 로그-웨이크 법칙 — 자유수면·이차류 효과 포함 · <b>R² Eq. (9) = 0.97~0.99</b> = 수정 로그-웨이크 법칙의 결정계수 · <b>TA1 ~ TA8</b> = 시험 조건 — 종횡비·유량 조합</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f38-nasa-channel-probe.jpg" width="1067" height="1600" loading="lazy" decoding="async" alt="NASA 에임스 수로 관측 창 앞에 LDV 탐침을 겨눈 1985년 사진">
+          <figcaption>그림 10-49. NASA 에임스 <strong>High Reynolds Channel II</strong>의 <strong>LDV 탐침이 수로 창에 겨누어진 장면</strong>(1985-03-12, 사진 Tom Trower). 흰색 수로 프레임의 <strong>관측 창</strong> 앞에 광학 탐침이 놓여 있고, 창 너머 물속으로 빛이 들어가 측정 체적을 만든다. 물속에서는 빛의 파장이 1/1.333로 짧아지고 교차각도 1/1.333로 작아져 <strong>무늬 간격은 그대로</strong>(식 10)지만, <strong>측정 체적 길이는 1.333배</strong>(그림 10-16)로 늘어나 공간 분해능이 달라진다. 수로·수조 LDV에서 창의 존재·굴절·물속 체적 크기를 항상 함께 계산해야 하는 이유다. <span class="fig-src-line">NASA Ames Research Center (photo: Tom Trower), <i>ARC-1985-AC85-0169-4 — High Reynolds Channel II and Laser Doppler Velocimeter System, N-231</i> (1985-03-12) · <a href="https://images.nasa.gov/details/ARC-1985-AC85-0169-4">images.nasa.gov ID ARC-1985-AC85-0169-4</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>High Reynolds Channel II</b> = 고 레이놀즈 수 수로 II — NASA 에임스 대형 수로 · <b>Laser Doppler Velocimeter probe</b> = 레이저 도플러 유속계 탐침 — 창 너머 수로로 빛을 보낸다 · <b>channel observation window</b> = 수로 관측 창 — 빛이 물로 들어가는 투명 창 · <b>transverse traverse</b> = 횡방향 이송 — 탐침을 벽·수면 방향으로 옮긴다 · <b>N-231</b> = NASA 에임스 시험 번호</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-f39-ldv-laminar-calibration.jpg" width="1300" height="1245" loading="lazy" decoding="async" alt="기준 속도와 LDA 측정 속도의 회귀 교정 — 기울기 0.9981, r² 0.9998">
+          <figcaption>그림 10-50. <strong>LDA 속도 회귀 교정</strong>(Energies 2021) — 가로축 <strong>기준 속도 v_w [m/s]</strong>(표준·중량 측정으로 정한 값), 세로축 <strong>LDA 측정 속도 v_b [m/s]</strong>, 점이 실험값이고 <strong>회귀선(regression line)</strong>의 기울기는 <strong>v_b = 0.9981 v_w</strong>(r² = 0.9998)였다. 격자·기준 장치 없이도 LDV는 원리상 절대 측정이지만(무늬가 자), 이처럼 <strong>회전 원반·표준 노즐·라미나 프로파일</strong>과 비교해 <strong>+0.2 % 이내</strong> 일치를 확인하는 검증을 한다. 그림에는 원관 라미나 프로파일(포아즈유)과 LDV 측정이 불확도 막대와 함께 겹치는 것도 함께 보고된다(논문 Fig 6). <span class="fig-src-line">K. Weremijewicz, A. Gajewski, <i>Measurement Uncertainty Estimation for Laser Doppler Anemometer</i>, Energies 14(13) 3847 (2021), Fig {f} · <a href="https://doi.org/10.3390/en14133847">doi:10.3390/en14133847</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>v_w [m/s]</b> = 기준 속도 — 표준·중량 측정으로 정한 참값 · <b>v_b [m/s]</b> = LDA 측정 속도 — 도플러 주파수 × 무늬 간격 · <b>v_b = 0.9981 v_w</b> = 회귀 기울기 0.9981 — 0.2 % 이내 일치 · <b>r² = 0.9998</b> = 결정계수 — 직선성 · <b>regression line</b> = 회귀선 · <b>experiment</b> = 실험값</span></figcaption>
+        </figure>
+        <p>수조·파이프 LDV의 실무 포인트는 셋이다. ① <strong>물속 측정 체적</strong> — 무늬 간격은 그대로, 길이는 1.333배(식 10). ② <strong>벽 근처</strong> — 측정 체적이 벽에 걸치면 반사와 평균화로 값이 흔들린다. 벽에서 체적 반지름(≈125 µm) 이상 떨어져야 한다(그림 10-12). ③ <strong>시딩</strong> — 물에는 중공유리구·폴리스티렌(5~20 µm)을 쓰며, 큰 입자는 침강·벽 부착에 주의하고 침강 속도 v_s = (ρ_p − ρ_f)d²g/(18μ)(06편 식)로 확인한다. 그림 10-48의 TA1~TA8 자료는 LDA가 고전 로그 법칙의 수정(자유수면·이차류)을 데이터로 밀어낸 사례다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-11. 적용 사례 지도 II — 연소기·회전기계·수조</caption>
+            <thead><tr><th scope="col">사례</th><th scope="col">무엇을 쟀나</th><th scope="col">LDV 설정·시딩</th><th scope="col">배우는 점</th><th scope="col">그림</th></tr></thead>
+            <tbody>
+              <tr><td>스월 연소기 노즐 출구</td><td>3성분 속도·RMS(등온)</td><td>40 MHz 브래그, BSA P70, 0.5~2.5 µm 실리콘 오일, TTW, 10⁵ 표본</td><td>연소기 LDV = 시딩·배경광·역류</td><td>10-41</td></tr>
+              <tr><td>원심 펌프 확산부</td><td>속도 시계열·BPF 스펙트럼</td><td>투명 모델 펌프·Flow Explorer·BSA</td><td>회전기계 점 통계·날개 통과 harmonics</td><td>10-42·10-33</td></tr>
+              <tr><td>초공동 프로펠러</td><td>회전각별 표본 수·속도</td><td>LDV 헤드 이송, 3축</td><td>날개 가림·공동에 의한 표본 편향</td><td>10-43</td></tr>
+              <tr><td>프랜시스 수차 드래프트 튜브</td><td>축 방향 속도·압력 맥동</td><td>Ø30/Ø60 창, 초록 레이저</td><td>창 너머 물속 측정 체적 4/3</td><td>10-44</td></tr>
+              <tr><td>펌프터빈 드래프트 튜브</td><td>접선·축 방향 속도, 난류 강도</td><td>창 설계·압력 센서·광로 보정</td><td>창 굴절 보정·이송 위치</td><td>10-45·10-46</td></tr>
+              <tr><td>마이크로 수력터빈</td><td>PSD — f_PVC·f_runner</td><td>LDA, 불규칙 스펙트럼</td><td>와류 심·러너 주파수 분리</td><td>10-47</td></tr>
+              <tr><td>개수로 초임계 유동</td><td>U⁺·z⁺ 로그 법칙 단면</td><td>2D LDA, 창 너머 수로</td><td>로그-웨이크 법칙 검증</td><td>10-48</td></tr>
+              <tr><td>원관 라미나 유동</td><td>속도 단면(포아즈유) 비교</td><td>LDA + 기준 회귀</td><td>기울기 0.9981·r² 0.9998 검증</td><td>10-50</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">연소기·회전기계·수조의 공통 열쇠는 «창(굴절)」과 «시딩(지연·침강)», 그리고 «가중(속도 편향)»이다.</p>
+        </figure>
+
+        <h2 id="sec11">11. 현장 설치·정렬·오차 체크리스트 · 증상표</h2>
+        <h3 id="s11-1">11-1 설치 전 — 레이저·광학·시딩·창의 조건</h3>
+        <p>LDV는 «정렬이 절반»이다. 설치 전에 다음을 확인한다. ① <strong>레이저 안전</strong> — 클래스 4(Ar-ion·Nd:YAG)는 차광 커튼·인터록·보안경·빔 덤프가 필수다. ② <strong>레이저·광원</strong> — 파장(488/514.5/532/633 nm), 출력 안정(±3~5 %), 편광 방향이 광학계와 맞을 것. ③ <strong>브래그 셀</strong> — f_s(40 MHz 등) 구동 주파수·출력 안정, 이동 방향이 역류를 덮을 것(식 6). ④ <strong>송신 광학</strong> — 빔 분할기·확대기·렌즈 초점거리로 교차각 θ·측정 체적·무늬 수 N_f를 계산해 둘 것(표 10-2). ⑤ <strong>수신 광학</strong> — 전방/측면/후방 산란 중 어느 배치인가에 따라 검출기·창·석영/아크릴 창의 투과율(532 nm에서 ~92 %/cm) 확인. ⑥ <strong>밴드패스·필터</strong> — 레이저 파장만 통과, 차광·배경광 차단. ⑦ <strong>시딩</strong> — 재료·지름(τ_p &lt; 1/(2π f_max,turb))·발생기·공급관. ⑧ <strong>이송·창</strong> — 3축 이송 정밀도(µm), 창 굴절·물속 측정 체적 1.333배 보정(식 10).</p>
+        <h3 id="s11-2">11-2 정렬 순서와 정렬 후 확인</h3>
+<ol>
+<li><b>레이저·빔 확인</b> — 레이저를 예열하고, 빔 컴퓨터(또는 형광 카드)로 빔의 위치·모드·편광을 확인한다. 빔 덤프·차광을 건다.</li>
+<li><b>빔 분할·브래그 셀</b> — 빔 분할기로 평행 빔 간격 s를 만들고(f·θ로 계산), 브래그 셀의 이동 빔과 비이동 빔 세기를 맞춘다. 이동 주파수 f_s를 주파수계·스펙트럼 분석기로 확인한다.</li>
+<li><b>송신 초점·교차</b> — 렌즈로 두 빔을 시험부의 원하는 점에 모은다. 교차점이 시험부 창의 중심·원하는 높이에 오게 이송을 맞추고, 형광 카드로 두 빔이 <b>정확히 한 점</b>에서 만나는지 본다(겹침이 어긋나면 무늬 대비가 준다).</li>
+<li><b>수신 정렬</b> — 수신 광학계(또는 광섬유 끝)를 산란광 방향(전방 0~30° / 측면 90° / 후방 180°)에 맞추고, 오실로스코프·스펙트럼으로 버스트가 보일 때까지 미세 조정한다. 검출기 이득·전원을 버스트가 포화되지 않게 맞춘다.</li>
+<li><b>대역·필터</b> — 고역통과로 페데스탈을 걷고 대역 통과를 f_s ± u_max/d_f에 맞춘다. 밴드패스(레이저 파장) 필터를 끼운다. 오실로스코프에서 버스트 파형(가우시안 포락선·사이클 수)을 확인한다.</li>
+<li><b>이송·창 보정</b> — 3축 이송의 기준점(창 면·중심점)을 정하고, 창을 지나는 광로(그림 10-46)와 물속 측정 체적(그림 10-16)을 보정한다. 격자·표준 회전 원반으로 속도 환산을 확인한다(그림 10-50).</li>
+<li><b>시딩</b> — 상류에서 시드 입자를 뿌리고, 측정점에서 데이터율(수백~수천 버스트/초)과 시야 균일성을 확인한다. 겹친 버스트가 많으면 시드 농도를 낮춘다.</li>
+<li><b>버스트 설정</b> — 표본 수(256~2048), 표본율(≥2.5 f_max), 트리거 문턱, 검증 비율(≥3~10)을 정하고, SNR·유효 버스트 비율을 확인한다(표 10-5).</li>
+<li><b>«0» 확인</b> — 유동 정지(또는 정지 입자)에서 f_D = f_s(브래그 이동)가 나오는지 본다 — 브래그 이동·대역·부호가 맞다는 증거다.</li>
+<li><b>검증·본 측정</b> — 알려진 속도(표준 노즐·회전 원반·라미나 프로파일)로 ±1 % 안팎 일치를 확인하고, 점 격자를 훑어 평균·RMS·표본 수를 기록한다. 점마다 표본 N과 SNR을 남긴다.</li>
+</ol>
+        <h3 id="s11-3">11-3 체크리스트 — 점검 항목과 합격 기준</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-12. LDV 설치·정렬·측정 체크리스트 — 점검 항목과 합격 기준</caption>
+            <thead><tr><th scope="col">단계</th><th scope="col">점검 항목</th><th scope="col">합격 기준 · 확인법</th></tr></thead>
+            <tbody>
+              <tr><td>1. 레이저 안전</td><td>클래스 4 차광·인터록·보안경·빔 덤프</td><td>출입 통제·인터록 작동 · 보안경 착용</td></tr>
+              <tr><td>2. 광원</td><td>파장·출력 안정(±3~5 %)·편광·모드</td><td>출력계로 확인 · TEM00 빔 모양</td></tr>
+              <tr><td>3. 빔 분할·브래그</td><td>평행 빔 간격 s · f_s(40 MHz 등) · 이동 방향</td><td>s = 2f tan(θ/2) · 스펙트럼으로 f_s 확인 · 역류 범위 덮음(식 6)</td></tr>
+              <tr><td>4. 송신 초점</td><td>두 빔이 한 점에서 교차 · 창·측정점 위치</td><td>형광 카드에서 한 점 · 교차점이 시험부 중심·원하는 높이</td></tr>
+              <tr><td>5. 수신</td><td>산란 배치(전방/측면/후방) · 검출기 이득</td><td>버스트 파형 가우시안 · 포화 0 · SNR ≥ 3~5 dB(≥ 10 dB면 아주 좋음)</td></tr>
+              <tr><td>6. 대역·필터</td><td>고역통과(페데스탈 제거) · 대역 f_s ± u_max/d_f · 밴드패스</td><td>스펙트럼에서 0 Hz 덩어리 없음 · 피크가 대역 안 · 배경광 억제</td></tr>
+              <tr><td>7. 표본·게이트</td><td>표본율 ≥ 2.5 f_max · 표본 수 256~2048 · 트리거·게이트</td><td>한 버스트에 사이클 ≥ 8~20 · 게이트가 버스트를 다 담음</td></tr>
+              <tr><td>8. 검증 비율·데이터율</td><td>1차/2차 피크 ≥ 3~10 · 데이터율·데드타임</td><td>유효 버스트 비율 > 50~70 % · mτ_d ≲ 0.1(식 19)</td></tr>
+              <tr><td>9. 시딩</td><td>재료·지름(τ_p &lt; 1/(2π f_max,turb)) · 농도</td><td>점당 데이터율 수백~수천/s · 겹친 버스트 &lt; 10~20 % · 침강 없음</td></tr>
+              <tr><td>10. 창·이송 보정</td><td>창 굴절(식 10)·물속 체적 1.333배·기준점</td><td>이송 좌표 ↔ 실제 측정점 일치(±0.1 mm) · 물속 ℓ_m 보정</td></tr>
+              <tr><td>11. «0» 확인·검증</td><td>정지 시 f_D = f_s · 표준 속도와 비교</td><td>f_D − f_s = 0 ± δ · 표준과 ±1 % 안팎(그림 10-50은 0.2 %)</td></tr>
+              <tr><td>12. 표본·기록</td><td>점마다 표본 N(평균·RMS 10⁴, 고차 10⁵)·SNR·데이터율</td><td>통계오차 σ/√N 기록 · 표본·TTW·데드타임 보정 적용</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">11부 체크리스트는 09편 PIV 체크리스트(12부)와 짝이다 — PIV 고유 항목이 «시딩 농도·Δt»라면 LDV 고유 항목은 «브래그 이동·수신 정렬·표본 통계»다.</p>
+        </figure>
+        <h3 id="s11-4">11-4 증상표 — 버스트가 안 잡히거나 속도가 이상할 때</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-13. LDV 증상 → 원인 → 대책</caption>
+            <thead><tr><th scope="col">증상</th><th scope="col">가능한 원인</th><th scope="col">대책 · 확인</th></tr></thead>
+            <tbody>
+              <tr><td>버스트가 아예 안 보인다</td><td>시딩 부족 · 빔이 측정점에 없음 · 수신 정렬 어긋남 · 검출기 전원/이득</td><td>시드 증가 · 형광 카드로 교차점 확인 · 수신 미세 조정(오실로스코프) · 이득 확인</td></tr>
+              <tr><td>버스트가 보이지만 주파수가 0 근처다</td><td>브래그 셀 꺼짐 · f_s 대역 미스 · 페데스탈 미제거</td><td>f_s 확인(스펙트럼) · 대역 재설정 · 고역통과</td></tr>
+              <tr><td>데이터율이 너무 낮다</td><td>시딩 농도 낮음 · 측정 체적이 벽에 걸침 · 문턱·검증 비율 과대</td><td>시드↑ · 벽에서 체적 반지름 이상 · 문턱·검증 완화</td></tr>
+              <tr><td>버스트가 자주 겹친다</td><td>시딩 과다 · 측정 체적이 큼</td><td>시드↓ · 창·확대기로 체적↓ · 검증 비율↑</td></tr>
+              <tr><td>SNR이 낮고 피크가 흔들린다</td><td>후방 산란(약함) · 무늬 수 부족 · 레이저 출력↓ · 창 오염</td><td>전방/측면 산란으로 · N_f 20~40(그림 10-11) · 레이저↑ · 창 청소</td></tr>
+              <tr><td>속도가 «정수 배» 또는 ±값으로 뭉친다</td><td>브래그 이동 부호 미확인 · 방향 모호성 · f_s 설정 오류</td><td>«0» 시험(정지 시 f_D = f_s) · u = (f_D − f_s)d_f의 부호 재확인 · f_s를 역류 최대보다 크게</td></tr>
+              <tr><td>평균이 기준보다 2~9 % 높다</td><td>속도 편향(산술 평균)</td><td>체류 시간 가중(식 17) · 데이터율·데드타임 보정 · 그림 10-31</td></tr>
+              <tr><td>난류 강도(RMS)가 이상하게 크다</td><td>방향 모호성(역류 접힘) · 겹친 버스트 · 진동·진동 노이즈</td><td>브래그 이동↑ · 검증 비율↑ · 광학대·배관 진동 차단</td></tr>
+              <tr><td>난류 강도가 이상하게 작다</td><td>입자 지연(큰 입자) · 저역통과 · 표본 부족</td><td>τ_p 작은 입자 · A(f)(식 12) · 표본 N↑</td></tr>
+              <tr><td>속도가 물속에서 1.33배 틀리다</td><td>물속 측정 체적 길이를 공기 값으로 씀 · 창 굴절 무보정</td><td>식 10으로 ℓ_m 보정(무늬 간격은 그대로) · 그림 10-16·10-46</td></tr>
+              <tr><td>충격파·노즐 출구 직후만 이상하다</td><td>입자 지연(ξ_p = τ_eff U₂ ≈ 0.8 mm)</td><td>τ_p 작은 입자(0.2~0.5 µm) · 충격파 직후 1 mm 제외</td></tr>
+              <tr><td>스펙트럼에 없는 고주파가 보인다</td><td>불규칙 표본에 단순 FFT · 보간 잡음</td><td>Lomb–Scargle·slot correlation(식 20·21) · 그림 10-32</td></tr>
+              <tr><td>회전기계에서 표본이 0이 되는 각도가 있다</td><td>날개 가림·공동(그림 10-43)</td><td>창 위치·측정점 조정 · 위상 동기(인코더) · 가림 구간 제외</td></tr>
+              <tr><td>회전각마다 속도가 다르게 나온다</td><td>위상 평균 미적용 · 위상 기준(엔코더) 없음</td><td>러너 엔코더로 위상 평균 · 정수 번 회전 표본</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">증상의 대부분은 «시딩·정렬·브래그 이동·표본 처리» 넷에서 나온다 — 후처리 설정을 바꾸기 전에 오실로스코프에서 날 버스트와 스펙트럼을 먼저 본다.</p>
+        </figure>
+
+        <h2 id="sec12">12. GUM 불확도 — 빔 교차각 · 파장 · 주파수 · 속도 편향 · 시딩</h2>
+        <h3 id="s12-1">12-1 GUM 불확도 전파 — u = f_D·d_f의 각 인자</h3>
+        <p>LDV의 속도 환산은 <strong>u = (f_D − f_s)·d_f</strong>이고, d_f = λ/(2 sin θ/2)다. 따라서 불확도는 주파수 추정(f_D·f_s)·무늬 간격(교차각 θ·파장 λ)·입자 지연·속도 편향·창 굴절·잡음·통계 표본의 상대불확도를 제곱해 더한 합성표준불확도 u_c, 그리고 확장불확도 U = k·u_c로 표현한다(GUM, JCGM 100:2008).</p>
+        <div class="callout">
+          <strong>식 (22) — GUM 합성표준불확도 — 상대불확도의 제곱합</strong><br>
+          <img src="assets/img/meas-ch10-eq22.svg" alt="식 (22)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          u = f_D·d_f의 각 인자 x_i(주파수, 교차각, 파장, 브래그 주파수, 입자 지연, 속도 편향 잔여, 창 굴절, 표본 통계)의 상대불확도 u_i/x_i를 제곱해 더하면 합성표준불확도 u_c가 된다. 확장불확도 U = k·u_c(k = 2, 약 95 %). 무작위(주파수 추정·통계)와 계통(교차각·파장·브래그·입자 지연·창·편향)을 나눠 적는 것이 원칙이며, 계통 항은 표본을 늘려도 줄지 않는다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch10-own9-gum-budget.jpg" width="1700" height="726" loading="lazy" decoding="async" alt="LDV 속도 GUM 불확도 예산 막대그래프 — 통계·편향·교차각 기여">
+          <figcaption>그림 10-51. <strong>LDV 속도의 GUM 불확도 예산</strong>(자체 계산, U = 50 m/s · 예제 5) — 가로축 상대불확도 [%], 괄호는 분산 기여. <strong>난류 통계(표본 N) 0.40 %(44 %)</strong>가 가장 크고, <strong>속도 편향 잔여 0.30 %(25 %)</strong>, <strong>무늬 간격–교차각 θ 0.20 %(11 %)</strong>, <strong>시딩·입자 지연 0.20 %(11 %)</strong>, 주파수 추정 0.10 %, 창 굴절·정렬 0.10 %, 배경 잡음·SNR 0.10 %, 브래그 이동 0.05 %, 파장 0.005 % 순이다. 파랑은 무작위, 빨강은 계통(치우침) 항 — 제곱합의 제곱근으로 <strong>u_c = 0.60 %, 확장불확도 U(k=2) = 1.20 %(50 m/s에서 0.60 m/s)</strong>다. <span class="fig-src-line">자체 계산 · ldv_lda_calcs.py · 자체 계산 · ldv_lda_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>u_c · U(k=2)</b> = 합성표준불확도 · 확장불확도 · <b>교차각 θ</b> = 무늬 간격을 정하는 빔 교차각의 오차 — 계통 · <b>속도 편향 잔여</b> = 체류 시간 가중 뒤 남는 편향 — 계통 · <b>난류 통계 (표본 N)</b> = 표본 수로 정해지는 평균·RMS의 무작위 오차 · <b>시딩·입자 지연</b> = 입자가 유동을 못 따라가는 몫 — 계통 · <b>창 굴절·정렬</b> = 창·이송·정렬 보정의 몫 — 계통 · <b>분산 기여</b> = 각 항의 분산이 전체에서 차지하는 비율 [%]</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-14. LDV 불확도 예산 — 항목 · 전형 크기 · 성격 · 줄이는 법</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">전형 크기</th><th scope="col">성격</th><th scope="col">줄이는 법 · 확인</th></tr></thead>
+            <tbody>
+              <tr><td>주파수 추정 (FFT 피크)</td><td>0.05~0.3 % (버스트별)</td><td>무작위</td><td>무늬 수 N_f 20~100 · SNR↑ · 제로 패딩·가우시안 보간(식 14)</td></tr>
+              <tr><td>무늬 간격 — 교차각 θ</td><td>0.1~0.5 % (0.02~0.1° 오차)</td><td>계통</td><td>θ = 2 arctan(s/2f) 재확인 · 빔 간격 정밀 측정 · 회전 원반 검증</td></tr>
+              <tr><td>무늬 간격 — 파장 λ</td><td>< 0.01 % (레이저 파장 안정)</td><td>계통</td><td>레이저 사양 파장·주파수 안정도 확인</td></tr>
+              <tr><td>브래그 이동 f_s</td><td>0.01~0.1 % (수정 발진기)</td><td>계통</td><td>f_s를 스펙트럼·주파수계로 확인 · «0» 시험</td></tr>
+              <tr><td>속도 편향 잔여</td><td>0.1~1 % (Tu²·가중 오차)</td><td>계통</td><td>체류 시간 가중(식 17) · 데드타임 보정(식 19) · Tu 낮으면 무시</td></tr>
+              <tr><td>난류 통계 (표본 N)</td><td>σ/√N: 0.1~1 % (N = 10³~10⁵)</td><td>무작위</td><td>표본 N↑ (1/√N) · 고차 모멘트는 N 10⁵ 이상</td></tr>
+              <tr><td>시딩·입자 지연</td><td>0.1~1 % (τ_p·2πf)</td><td>계통</td><td>τ_p 작은 입자 · A(f) 확인(식 12) · 충격파 뒤 제외</td></tr>
+              <tr><td>창 굴절·정렬</td><td>0.05~0.5 %</td><td>계통</td><td>스넬 보정(식 10) · 이송·기준점 검증 · 물속 ℓ_m 1.333배</td></tr>
+              <tr><td>배경 잡음·SNR</td><td>0.05~0.3 %</td><td>무작위</td><td>밴드패스 필터 · 차광 · 검출기 이득 · 검증 비율</td></tr>
+              <tr><td>공간 평균·구배</td><td>0.1~0.5 % (측정 체적 0.25 mm)</td><td>계통</td><td>측정 체적↓(확대기·f·θ) · 구배 큰 곳 주의</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">예제 5(식 22·그림 10-51)의 가정값(위 9항목)으로 u_c = 0.60 %, U(k=2) = 1.20 %(50 m/s에서 0.30/0.60 m/s)다. ldv_uncertainty_budget.csv에 같은 값이 있다.</p>
+        </figure>
+        <p>그림 10-51에서 배울 점은 셋이다. ① <strong>무작위 항(통계 0.40 %·주파수 0.10 %)은 표본과 SNR로 줄어든다</strong> — 표본을 10배 늘리면 통계 오차는 1/√10(0.32배)로 줄어든다. ② <strong>계통 항(교차각 0.20 %·편향 잔여 0.30 %·입자 지연 0.20 %·창 0.10 %)은 표본을 늘려도 그대로</strong>이므로 «처음부터» 줄여야 한다 — 교차각은 빔 간격·초점거리로, 편향은 체류 시간 가중으로, 입자 지연은 작은 입자로, 창은 스넬 보정으로. ③ <strong>합성표준불확도만 보고 «±1 %»라고 적지 말고</strong> 무작위·계통을 나눠 «u_c = 0.60 %, 그중 계통계 0.43 %(제곱합)»처럼 적는다. 무작위와 계통을 뭉쳐 적으면 표본을 늘려도 줄지 않는 부분을 오해한다.</p>
+
+        <h2 id="sec13">13. 손계산 예제 — 다섯 문제</h2>
+        <p>다섯 문제 모두 이 장 부속 스크립트 <strong>ldv_lda_calcs.py</strong>의 problem1()~problem5()로 그대로 계산된다. 기준은 공기 288 K·1기압(μ = 1.81×10⁻⁵ Pa·s, ρ = 1.225 kg/m³), DEHS(ρ_p = 912 kg/m³), 레이저 532 nm, 렌즈 f = 500 mm·입사 빔 지름 D_e = 1.35 mm·빔 확대 M = 1이다.</p>
+        <h3 id="s13-1">13-1 문제 1 — 무늬 간격과 브래그 이동: θ = 10°, λ = 532 nm</h3>
+        <p><strong>문제</strong> — ① λ = 532 nm, θ = 10°에서 무늬 간격 d_f를 구하라. ② u = 75.1 m/s일 때 도플러 주파수 f_D는? ③ f_s = 40 MHz 브래그 셀을 쓸 때 측정 주파수는? ④ 측정 주파수가 37.2 MHz면 속도는? ⑤ f_s = 40 MHz가 만드는 속도 영점 이동 u_s는?</p>
+        <p><strong>풀이</strong> — ① d_f = λ/(2 sin(θ/2)) = 532 nm/(2 sin 5°) = 532/0.17431 = <strong>3.052 µm</strong>. ② f_D = u/d_f = 75.1/(3.052×10⁻⁶) = 24.61 MHz → <strong>24.6 MHz</strong>(1 m/s당 0.328 MHz). ③ f_D = f_s + u/d_f = 40 + 24.6 = <strong>64.6 MHz</strong>. ④ u = (37.2 − 40)×3.052 = −2.8×3.052 = <strong>−8.55 m/s</strong> — 부호가 살아 있다. ⑤ u_s = f_s·d_f = 40×3.052 = <strong>122.1 m/s</strong>(음의 최대 122 m/s, f_max = 120 MHz면 양의 최대 (120−40)×3.052 = 244 m/s). <em>확인: f_s = 0이면 f_D = 24.6 MHz가 «+75.1»인지 «−75.1»인지 알 수 없다 — 식 5·6의 이유다.</em></p>
+        <h3 id="s13-2">13-2 문제 2 — 측정 체적: f = 500 mm · D_e = 1.35 mm · θ = 10°</h3>
+        <p><strong>문제</strong> — ① 빔 웨이스트 지름 d_b, ② 측정 체적 지름 d_m과 길이 ℓ_m, ③ 무늬 수 N_f와 부피 V_m, ④ 물속에서의 ℓ_m을 구하라.</p>
+        <p><strong>풀이</strong> — ① d_b = 4λfM/(πD_e) = 4×(532×10⁻⁶ mm)×500/(π×1.35) = 0.2509 mm = <strong>250.9 µm</strong>. ② d_m = d_b/cos 5° = <strong>251.8 µm</strong>, ℓ_m = d_b/sin 5° = 250.9/0.08716 = 2878 µm = <strong>2.88 mm</strong>. ③ N_f = d_m/d_f = 251.8/3.052 = <strong>82.5개</strong>, V_m = π d_b³/(6 cos5° sin5°) = π×(2.509×10⁻⁴)³/(6×0.9962×0.08716) = 9.52×10⁻¹¹ m³ = <strong>0.095 mm³</strong>. ④ 물속 ℓ_m = (n_w/n_a)×2.88 = 1.333×2.88 = <strong>3.84 mm</strong>, 무늬 간격은 3.052 µm 그대로(식 10). <em>확인: N_f = 82개는 권장 10~100의 위쪽 — SNR 최적(20~40개, 그림 10-11)을 노리려면 D_e를 키우거나 f를 줄인다(그림 10-12).</em></p>
+        <h3 id="s13-3">13-3 문제 3 — DEHS 1 µm 입자: 완화 시간·응답·스톡스 수·충격파 이완</h3>
+        <p><strong>문제</strong> — DEHS(ρ = 912 kg/m³) 1 µm 입자에 대해 ① τ_p, ② 슬립 보정 C_c와 유효 완화 시간, ③ 차단 주파수 f_c와 10 kHz·100 kHz 응답 A(f), ④ U = 50 m/s·L = 10 mm에서 Stk, ⑤ 침강 속도 v_s, ⑥ M = 2 정상 충격파(U₂ = 255 m/s) 뒤 이완 길이 ξ_p를 구하라.</p>
+        <p><strong>풀이</strong> — ① τ_p = ρ_p d_p²/(18μ) = 912×(10⁻⁶)²/(18×1.81×10⁻⁵) = 912×10⁻¹²/3.258×10⁻⁴ = <strong>2.80×10⁻⁶ s = 2.80 µs</strong>. ② Kn = 2λ_mfp/d = 2×68/1000 = 0.136 → C_c = 1 + Kn[1.257 + 0.4 exp(−1.1/Kn)] = 1 + 0.136×[1.257 + 0.4×0.00030] = <strong>1.171</strong>, τ_eff = 3.28 µs. ③ f_c = 1/(2πτ_p) = <strong>56.9 kHz</strong>; A(10 kHz) = [1+(2π×10⁴×2.80×10⁻⁶)²]^(−1/2) = [1+0.0310]^(−1/2) = <strong>0.985</strong>; A(100 kHz) = [1+3.10]^(−1/2) = <strong>0.494</strong>. ④ Stk = τ_p U/L = 2.80×10⁻⁶×50/0.010 = <strong>0.014</strong> ≪ 0.1. ⑤ v_s = (912−1.225)×10⁻¹²×9.81/(18×1.81×10⁻⁵) = 2.74×10⁻⁵ m/s = <strong>0.027 mm/s</strong>. ⑥ ξ_p = τ_eff·U₂ = 3.28×10⁻⁶×255 = 8.4×10⁻⁴ m = <strong>0.84 mm</strong> — 충격파 뒤 첫 0.84 mm가 입자 지연 영역이다.</p>
+        <h3 id="s13-4">13-4 문제 4 — 속도 편향: U = 20 m/s, Tu = 15 %, 표본 10,000</h3>
+        <p><strong>문제</strong> — 1차원 난류 U = 20 m/s, Tu = 15 %(σ = 3 m/s)에서 ① 산술 평균의 편향(%), ② 산술 RMS의 편향(%), ③ 몬테카를로(U = 20 m/s·40,000 버스트)의 산술·체류 시간 가중 평균·RMS, ④ 표본 10,000의 평균의 통계 오차를 구하라.</p>
+        <p><strong>풀이</strong> — ① ⟨u⟩_arith = U(1+Tu²) = 20×(1+0.0225) = 20.45 m/s → 편향 <strong>+0.45 m/s(+2.25 %)</strong>. ② RMS_arith = U·Tu·√(1−Tu²) = 3.00×√0.9775 = 2.966 m/s → <strong>−1.1 %</strong>(−0.034 m/s). ③ 몬테카를로: 산술 평균 <strong>20.42 m/s</strong>(이론 20.45와 부합), 체류 시간 가중 <strong>19.97 m/s</strong>(참값 20.0에 −0.15 %); 산술 RMS 2.96 m/s, TTW RMS <strong>2.99 m/s</strong>(참값 3.00). ④ 표준오차 = σ/√N = 3/√10000 = <strong>0.030 m/s(0.15 %)</strong> — 편향(+0.45 m/s)은 통계 오차의 15배로 «표본을 늘려 없앨 수 없는 계통»이다. <em>확장: Tu = 30 %면 산술 평균 편향이 +9 %(1.8 m/s)로 커진다 — 고난류 유동일수록 TTW가 필수다.</em></p>
+        <h3 id="s13-5">13-5 문제 5 — GUM 불확도: U = 50 m/s의 합성·확장 불확도</h3>
+        <p><strong>문제</strong> — U = 50 m/s를 잰다. 상대불확도: 주파수 추정 0.10 %, 교차각 θ 0.20 %, 파장 0.005 %, 브래그 이동 0.05 %, 속도 편향 잔여 0.30 %, 난류 통계(표본 N) 0.40 %, 시딩·입자 지연 0.20 %, 창 굴절·정렬 0.10 %, 배경 잡음·SNR 0.10 %. 합성표준불확도 u_c와 확장불확도 U(k = 2), 절대값을 구하라.</p>
+        <p><strong>풀이</strong> — 제곱합 = 0.10² + 0.20² + 0.005² + 0.05² + 0.30² + 0.40² + 0.20² + 0.10² + 0.10² = 0.0100+0.0400+0.000025+0.0025+0.0900+0.1600+0.0400+0.0100+0.0100 = 0.362525 → u_c = √0.362525 = <strong>0.602 %</strong> → 절대 <strong>0.30 m/s</strong>. U(k = 2) = 2×0.602 = <strong>1.20 %</strong>(<strong>0.60 m/s</strong>). 분산 기여는 난류 통계 44.1 %, 속도 편향 잔여 24.8 %, 교차각 11.0 %, 시딩·입자 지연 11.0 %, 나머지 9 %다. <em>확장: 통계 항을 0.40 %에서 0.20 %로(표본 4배) 줄이면 제곱합 = 0.2025 → u_c = 0.45 %, U = 0.90 %가 된다 — 무작위 항만 줄일 수 있다.</em></p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-15. 손계산 예제 다섯 문제의 답 — 스크립트 결과와 한 줄 요약</caption>
+            <thead><tr><th scope="col">문제</th><th scope="col">쓰는 식</th><th scope="col">핵심 숫자</th><th scope="col">배운 것</th></tr></thead>
+            <tbody>
+              <tr><td>1 · 무늬 간격·브래그</td><td>식 1·2·4·5·6</td><td>d_f = 3.052 µm · f_D = 24.61 MHz · f_meas 64.6 MHz → 75.1 m/s · 37.2 MHz → −8.55 m/s · u_s = 122.1 m/s</td><td>무늬가 자 — 교정 불필요, 부호는 f_s로 산다</td></tr>
+              <tr><td>2 · 측정 체적</td><td>식 7·8·9·10</td><td>d_b = 250.9 µm · d_m = 251.8 µm · ℓ_m = 2.88 mm(물속 3.84) · N_f = 82.5 · V_m = 0.095 mm³</td><td>f·θ·D_e가 체적·무늬 수를 정한다</td></tr>
+              <tr><td>3 · DEHS 1 µm</td><td>식 11·12</td><td>τ_p = 2.80 µs · C_c = 1.171 · τ_eff = 3.28 µs · f_c = 56.9 kHz · A(10 k) = 0.985 · A(100 k) = 0.494 · Stk = 0.014 · v_s = 0.027 mm/s · ξ_p = 0.84 mm</td><td>10 kHz까지 잘 따라가고, 충격파 뒤 0.84 mm는 지연</td></tr>
+              <tr><td>4 · 속도 편향</td><td>식 17·18</td><td>평균 +2.25 %(0.45 m/s) · RMS −1.1 % · MC 산술 20.42 vs TTW 19.97 m/s · 통계오차 0.030 m/s</td><td>편향은 계통 — TTW가 필수, 표본으로 안 줄어든다</td></tr>
+              <tr><td>5 · GUM 불확도</td><td>식 22</td><td>u_c = 0.602 %(0.30 m/s) · U(k=2) = 1.20 %(0.60 m/s) · 난류 통계 44 %·편향 25 %·교차각 11 %·시딩 11 %</td><td>무작위(통계)와 계통(교차각·편향·지연)을 나눠 적는다</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">숫자는 ldv_lda_calcs.py 실행 결과와 일치한다(공기 288 K μ = 1.81×10⁻⁵, DEHS 912 kg/m³, 532 nm, f = 500 mm, D_e = 1.35 mm).</p>
+        </figure>
+
+        <h2 id="sec14">14. Python 재현 스크립트 — ldv_lda_calcs.py와 CSV 4종</h2>
+        <p>이 장의 자체 계산 그림 10종(그림 10-7·10-8·10-12·10-16·10-20·10-22·10-27·10-32·10-33·10-51)과 손계산 예제 5문항, CSV 4종은 모두 스크립트 하나로 재현된다. 의존성은 <strong>numpy 하나</strong>이며(그림을 다시 그릴 때만 matplotlib), 실행하면 현재 폴더에 CSV 4종을 쓰고 예제 정답을 인쇄한다.</p>
+<ul>
+<li><b>무늬·도플러·브래그</b> — fringe_spacing_um(λ, θ) · doppler_hz(u, d_f) · velocity_ms(f_D, d_f) · half_angle_deg(s, f) · separation_mm(θ, f) · bragg_measured_hz · bragg_velocity_ms · bragg_velocity_offset_ms · max_velocity_ms</li>
+<li><b>빔·측정 체적</b> — beam_waist_um(λ, f, D, M) · probe_volume(λ, θ, f, D, M) → d_b·d_m·ℓ_m·N_f·V_m · water_length_mm · refraction_angles · fringe_water_um</li>
+<li><b>입자·신호</b> — relaxation_time · cunningham · stokes_number · settling_velocity_ms · response_amplitude · cutoff_frequency_khz · synthetic_burst · burst_spectrum_peak(FFT 피크·SNR) · crlb_freq_sigma</li>
+<li><b>통계·스펙트럼</b> — velocity_bias_mc · rms_arith_analytic · dead_time_rate · dead_time_corrected · lomb_scargle · slot_correlation · irregular_spectrum_demo · pdpa_phase_deg · pdpa_size_limit_um · gum_budget</li>
+<li><b>예제</b> — problem1()~problem5() · <b>CSV</b> — write_csv_fringe → ldv_fringe_angle.csv(12행) · write_csv_probe → ldv_probe_volume.csv(18행) · write_csv_seeding → ldv_seeding_response.csv(56행) · write_csv_budget → ldv_uncertainty_budget.csv(11행)</li>
+</ul>
+        <div class="callout"><strong>📥 이 장의 부속 파일</strong><br>
+<b>계산 스크립트</b> — <a href="assets/downloads/ldv_lda_calcs.py" download>ldv_lda_calcs.py</a> (numpy 하나로 자체 그림 10종과 예제 5문항, CSV 4종을 재현)<br>
+<b>CSV 4종</b> — <a href="assets/downloads/ldv_fringe_angle.csv" download>ldv_fringe_angle.csv</a>(12행) · <a href="assets/downloads/ldv_probe_volume.csv" download>ldv_probe_volume.csv</a>(18행) · <a href="assets/downloads/ldv_seeding_response.csv" download>ldv_seeding_response.csv</a>(56행) · <a href="assets/downloads/ldv_uncertainty_budget.csv" download>ldv_uncertainty_budget.csv</a>(11행)<br>
+<b>A4 PDF</b> — <a href="downloads/meas-ch10-ldv-lda-a4.pdf" download>meas-ch10-ldv-lda-a4.pdf</a> (원문 그림 39종 · 수식 카드 22 · 손계산 5문항 · 참고문헌 30항목)</div>
+        <div class="callout"><strong>실행 방법</strong><br>
+<code>python3 ldv_lda_calcs.py</code> — 현재 폴더에 CSV 4종 저장 + 예제 5문항 답 인쇄<br>
+<code>python3 ldv_lda_calcs.py /저장/폴더</code> — CSV 저장 위치 지정<br>
+출력 예 (P1~P5): <code>P1 {'d_f_um': 3.052, 'f_D_MHz': 24.61, 'u_from_bragg_ms': 75.1, 'u_neg_ms': -8.55, 'u_offset_ms': 122.08}</code> · <code>P2 {'d_b_um': 250.9, 'd_m_um': 251.8, 'l_m_mm': 2.88, 'N_f': 82.5, 'V_mm3': 0.0952, 'l_m_water_mm': 3.84}</code> · <code>P3 {'tau_us': 2.8, 'Cc': 1.171, 'f_c_kHz': 56.9, 'A_10kHz': 0.985, 'A_100kHz': 0.494, 'xi_mm_M2': 0.84}</code> · <code>P4 {'bias_mean_pct': 2.25, 'rms_bias_pct': -1.1, 'mc_mean_ttw': 19.97, 'stat_err_pct': 0.15}</code> · <code>P5 {'u_c_rel_pct': 0.6, 'U_k2_rel_pct': 1.2, 'U_abs_m_s': 0.6}</code></div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 10-16. 스크립트가 만드는 CSV 4종 — 열 · 행 수 · 어디에 쓰나</caption>
+            <thead><tr><th scope="col">파일</th><th scope="col">열 이름</th><th scope="col">행 수</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>ldv_fringe_angle.csv</td><td>theta_deg · half_angle_deg · d_f_um_488 · d_f_um_514 · d_f_um_532 · d_f_um_633 · fD_per_1ms_MHz · u_per_1MHz_ms</td><td>12</td><td>그림 10-7의 원표 — 교차각 12행의 무늬 간격(4파장)·도플러 주파수·속도 환산(예제 1)</td></tr>
+              <tr><td>ldv_probe_volume.csv</td><td>f_mm · theta_deg · d_b_um · d_m_um · l_m_mm · d_f_um · N_f · V_mm3 · l_m_water_mm</td><td>18</td><td>그림 10-12·표 10-2의 원표 — 초점거리 6종 × 교차각 3종의 측정 체적(예제 2)</td></tr>
+              <tr><td>ldv_seeding_response.csv</td><td>material · rho_p_kg_m3 · d_um · tau_p_us · tau_p_slip_us · f_c_kHz · A_at_10kHz · A_at_100kHz · Stk_U50_L10mm · settling_mm_s</td><td>56</td><td>그림 10-20·표 10-3의 원표 — 재료 7종 × 지름 8종의 완화 시간·주파수 응답·스톡스 수·침강(예제 3)</td></tr>
+              <tr><td>ldv_uncertainty_budget.csv</td><td>term · kind · relative_pct · variance_share_pct · abs_m_s_at_50ms</td><td>11</td><td>그림 10-51·표 10-14의 원표 — GUM 9항목 + 합성 u_c + 확장 U(예제 5)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">CSV는 UTF-8(구분자 쉼표, 첫 줄 머리글)이다. 그림을 다시 그리려면 gen_figures.py(스크립트 함수 호출) · 수식 카드는 fig_eqs.py(matplotlib mathtext)를 쓴다. 공기 μ = 1.81×10⁻⁵ Pa·s, ρ = 1.225 kg/m³, DEHS 912 kg/m³, 532 nm, f = 500 mm, D_e = 1.35 mm로 고정했다.</p>
+        </figure>
+
+        <h2 id="sec15">15. 약어 한 줄 풀이 · 정리</h2>
+        <div class="callout">
+          <strong>약어 한 줄 풀이 — 별책 2 · 10 LDV·LDA의 약어를 새 줄에 하나씩, 넉넉한 풀이로</strong><br>
+          <strong>LDV</strong> — Laser Doppler Velocimetry · 레이저 도플러 유속계 — 간섭무늬를 지나는 입자의 산란광 도플러 주파수로 한 점의 속도를 재는 법<br><strong>LDA</strong> — Laser Doppler Anemometry · 레이저 도플러 풍속계 — LDV와 같은 기기. 계측 쪽에서 더 많이 쓴다<br><strong>AOM</strong> — Acousto-Optic Modulator · 음향광학 변조기 — 수정·유리에 음향파를 띄워 빛의 주파수를 f_s만큼 이동. 브래그 셀이 이 계열<br><strong>Bragg cell</strong> — Bragg Cell · 브래그 셀 — AOM으로 한쪽 빔 주파수를 f_s(보통 40 MHz) 옮겨 방향 모호성을 푼다<br><strong>BSA</strong> — Burst Spectrum Analyzer · 버스트 스펙트럼 분석기 — 버스트마다 FFT로 도플러 주파수·SNR·검증 비율을 뽑는 신호 처리기<br><strong>FFT</strong> — Fast Fourier Transform · 고속 푸리에 변환 — 버스트 표본의 주파수 스펙트럼을 계산(식 14의 피크 추정)<br><strong>PMT</strong> — Photomultiplier Tube · 광전자 증배관 — 아주 약한 산란광을 전자 증폭으로 전류로 바꾸는 검출기<br><strong>APD</strong> — Avalanche Photodiode · 애벌런치 광다이오드 — 눈사태 증폭으로 약한 빛을 재는 반도체 검출기<br><strong>SNR</strong> — Signal-to-Noise Ratio · 신호대잡음비 — 버스트 스펙트럼 피크 대 잡음 바닥. 버스트 검증의 핵심 지표<br><strong>PDPA</strong> — Phase Doppler Particle Analyzer · 위상 도플러 입자 분석기 — 검출기 간 위상차로 액적 지름까지 재는 확장(식 16)<br><strong>PDI</strong> — Phase Doppler Interferometer · 위상 도플러 간섭계 — PDPA의 다른 이름(간섭계라는 원리를 강조)<br><strong>L2F</strong> — Laser-2-Focus · 레이저 이초점 유속계 — 두 초점 사이 비행 시간으로 속도를 잰다(무늬 없음)<br><strong>DGV</strong> — Doppler Global Velocimetry · 도플러 전역 유속계 — 레이저 시트와 요오드 흡수 셀로 평면 속도를 한 번에<br><strong>PDV</strong> — Planar Doppler Velocimetry · 평면 도플러 유속계 — DGV의 다른 이름<br><strong>PIV</strong> — Particle Image Velocimetry · 입자영상 유속계 — 입자 화상 변위로 면 속도장(09편)<br><strong>PTV</strong> — Particle Tracking Velocimetry · 입자 추적 유속계 — 입자 하나하나의 위치를 잇는다(09편)<br><strong>TKE</strong> — Turbulent Kinetic Energy · 난류 운동에너지 — 속도 요동 분산의 합으로 나타낸 난류 에너지<br><strong>RMS</strong> — Root Mean Square · 제곱평균제곱근 — 요동의 크기(난류 강도)·오차를 나타내는 통계<br><strong>Tu</strong> — Turbulence Intensity · 난류강도 — 속도 요동 RMS를 평균 속도로 나눈 값(σ_u/U). 속도 편향의 척도<br><strong>TTW</strong> — Transit-Time Weighting · 체류 시간 가중 — 버스트 지속 시간을 가중치로 써 시간 평균을 되찾는 보정(식 17)<br><strong>GUM</strong> — Guide to the Expression of Uncertainty in Measurement · 측정 불확도 표현 지침(JCGM 100:2008) — 합성·확장 불확도의 국제 규범<br><strong>Ar-ion</strong> — Argon Ion Laser · 아르곤 이온 레이저 — 488.0·514.5 nm(파랑·초록) 2색을 내어 2성분 LDV의 표준 광원<br><strong>Nd:YAG</strong> — Neodymium-doped Yttrium Aluminum Garnet · 네오디뮴 야그 레이저 — 1064 nm를 2배음한 532 nm 초록빛<br><strong>HeNe</strong> — Helium-Neon Laser · 헬륨-네온 레이저 — 632.8 nm 붉은 단색광, 간단한 LDV·정렬용<br><strong>DEHS</strong> — Di-Ethyl-Hexyl Sebacate · 디에틸헥실 세바케이트 — 기체 유동 표준 오일 입자(0.3~2 µm, ρ 912 kg/m³)<br><strong>TiO₂</strong> — Titanium Dioxide · 이산화티타늄 — 연소·고온·초음속 LDV 시딩용 고체 입자(ρ 4230 kg/m³)<br><strong>Al₂O₃</strong> — Aluminium Oxide · 알루미나 — 고온·연소 LDV 시딩용 고체 입자(ρ 3950 kg/m³)<br><strong>SiO₂</strong> — Silicon Dioxide · 실리카 — 고온 기체용 시딩(ρ 2200 kg/m³)<br><strong>PS · HGS</strong> — Polystyrene · Hollow Glass Spheres · 폴리스티렌 · 중공유리구 — 물·액체 LDV/PTV 시딩(5~20 µm)<br><strong>BPF</strong> — Blade Passing Frequency · 날개 통과 주파수 — 회전기계 임펠러 날개가 지나가는 빈도(스펙트럼 피크)<br><strong>PVC</strong> — Precessing Vortex Core · 선회 와류 심 — 스월 유동에서 중심 와이류가 돎, f_PVC 피크로 보인다<br><strong>NPR</strong> — Nozzle Pressure Ratio · 노즐 압력비 — 정체압 ÷ 배압. 과소팽창 제트의 조건<br><strong>FSA</strong> — Fourier Spectrum Analyzer · 푸리에 스펙트럼 분석기 — TSI의 BSA 계열 도플러 신호 처리기(Doppler signal analyzer)<br><strong>Stk</strong> — Stokes Number · 스토크스 수 — τ_p U/L. 입자가 유동을 따라가는 정도(작을수록 잘 따라감)<br><strong>C_c</strong> — Cunningham Slip Correction Factor · 슬립 보정 계수 — 아주 작은 입자에서 점성 항력이 줄어드는 것을 보정(τ_eff = C_c·τ_p)<br><strong>N_f</strong> — Number of Fringes · 무늬 수 — 측정 체적을 입자가 지날 때 지나는 밝은·어두운 줄의 개수<br><strong>d_f</strong> — Fringe Spacing · 무늬 간격 — d_f = λ/(2 sin θ/2). 주파수에 곱하면 속도가 되는 «자»<br><strong>CCD · CMOS</strong> — Charge-Coupled Device · Complementary Metal-Oxide-Semiconductor · 영상 센서 — DGV·간섭계식 유속계·PIV의 카메라<br><strong>GUM u_c · U</strong> — combined / expanded uncertainty · 합성표준불확도 · 확장불확도 — U = k·u_c(k = 2, 약 95 %)
+        </div>
+        <p>이 장을 관통하는 생각은 하나다. <strong>두 레이저 빔이 만든 무늬를 입자가 지나는 빈도가 곧 속도</strong>다 — d_f = λ/(2 sin θ/2), f_D = u/d_f, u = (f_D − f_s)·d_f. 무늬가 «자»이므로 LDV는 교정 없이 절대 속도를 내고, 브래그 셀이 «영점»을 옮겨 부호를 살리며, 가우시안 빔이 «점»의 크기를 정하고, 버스트 스펙트럼이 «주파수»를 뽑고, 체류 시간 가중·불규칙 스펙트럼이 «통계»를 바로 세운다.</p>
+        <p>09편 PIV가 입자의 변위로 <strong>면</strong>을 채웠다면, LDV는 같은 입자의 <strong>도플러 주파수</strong>로 <strong>한 점</strong>을 kHz로 채운다. 06편 핫와이어는 한 점을 «열선 냉각»으로 재고 교정이 필요하며 침습이고, 10편 LDV는 «빛의 무늬»로 재고 교정이 없으며 비침습이다 — 대신 시딩·방향·통계 처리의 수고를 치른다. PDPA는 위상차로 지름까지, L2F는 두 초점으로 고속을, DGV는 평면으로, 다성분 LDV는 세 성분으로 확장이다. NASA 루이스 1979년 터보프롭(그림 10-1)에서부터 에임스 1989년 3차원 계통도(그림 10-9), 스완/펌프터빈·개수로·프로펠러의 오늘 사례(10부)까지 — LDV는 «정밀한 한 점»이 필요한 모든 곳에 서 있다.</p>
+        <p>불확도는 GUM 예산(식 22, 그림 10-51)에서 <strong>난류 통계(0.40 %)·속도 편향 잔여(0.30 %)·교차각(0.20 %)·시딩 지연(0.20 %)</strong>이 차지한다 — 무작위 항은 표본으로, 계통 항은 장치·처리 설계로 줄인다. 예제 1~5의 숫자(3.052 µm·75.1 m/s·−8.55 m/s, d_m 251.8 µm·N_f 82.5, τ_p 2.80 µs·A(10 kHz) 0.985, 편향 +2.25 %, u_c 0.60 %·U 1.20 %)가 이 장의 뼈대를 한 줄씩 받쳐 준다.</p>
+        <p>별책 2 「정밀 계측 총람」의 10으로 LDV·LDA를 놓은 까닭도 그것이다. 07·08의 슐리렌·간섭계가 <strong>밀도장</strong>, 09 PIV가 <strong>속도장 전체</strong>를 보여 주었다면, 10 LDV는 <strong>한 점의 절대 속도와 난류 통계</strong>를 정밀하게 내고, 이어지는 11 PLIF가 <strong>농도·화염장</strong>으로 나아간다.</p>
+        <div class="callout"><strong>이 장의 핵심 숫자 한 줄 정리</strong><br>
+d_f = λ/(2 sin θ/2): 532 nm·10° → 3.052 µm · 1 m/s = 0.328 MHz · f_D = u/d_f = 2u sin(θ/2)/λ · u = (f_D − f_s)·d_f · 브래그 40 MHz → u_s = 122 m/s(±244/−122, f_max 120 MHz) · d_b = 4λfM/(πD_e): 251 µm · d_m = 251.8 µm · ℓ_m = 2.88 mm(물속 3.84) · N_f = 82.5 · V_m = 0.095 mm³ · τ_p = ρ_p d_p²/(18μ): DEHS 1 µm 2.80 µs · C_c 1.171 · f_c 56.9 kHz · A(10 kHz) 0.985 · A(100 kHz) 0.494 · Stk 0.014 · v_s 0.027 mm/s · ξ_p(M=2) 0.84 mm · σ_f ≈ (1/(2πT))√(6/SNR) · 속도 편향 평균 +Tu²(+2.25 % at 15 %) · TTW로 0 · 데드타임 n = m/(1−mτ_d) · u_c = 0.60 %·U(k=2) = 1.20 % · 원문 그림 39종 · 자체 계산 10종 · 개념도 2종 · 표 16종 · 수식 22 · 손계산 5문항 · 자료 30항목</div>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — 참고문헌 30항목 (원문 그림 출처 24항목 — MDPI CC BY 4.0 16편(그림 31종) + NASA 공공 영역 8종(그림 8종) · 문헌값 6항목)</p>
+        <ol class="sources-list">
+          <li>K. Weremijewicz, A. Gajewski, <i>Measurement Uncertainty Estimation for Laser Doppler Anemometer</i>, Energies 14(13) 3847 (2021). <a href="https://doi.org/10.3390/en14133847">doi:10.3390/en14133847</a> — CC BY 4.0 · 그림 10-10, 10-15, 10-50 (Fig 3·4·7)</li>
+          <li>S. Ferrari, R. Rossi, A. Di Bernardino, <i>A Review of Laboratory and Numerical Techniques to Simulate Turbulent Flows</i>, Energies 15(20) 7580 (2022). <a href="https://doi.org/10.3390/en15207580">doi:10.3390/en15207580</a> — CC BY 4.0 · 그림 10-3 (Fig 4)</li>
+          <li>C. Tu, Z. Yin, J. Lin, F. Bao, <i>A Review of Experimental Techniques for Measuring Micro- to Nano-Particle-Laden Gas Flows</i>, Applied Sciences 7(2) 120 (2017). <a href="https://doi.org/10.3390/app7020120">doi:10.3390/app7020120</a> — CC BY 4.0 · 그림 10-4, 10-19, 10-21, 10-25 (Fig 6·2·9·7)</li>
+          <li>T. Tajikawa, S. Kohri, T. Mouri, T. Fujimi, H. Yamaguchi, K. Ohba, <i>Development of Miniaturised Fibre-Optic Laser Doppler Velocimetry for Opaque Liquid: Measurement of the Velocity Profile in the Engine Oil Flow of a Lubrication System</i>, Photonics 11(9) 892 (2024). <a href="https://doi.org/10.3390/photonics11090892">doi:10.3390/photonics11090892</a> — CC BY 4.0 · 그림 10-13, 10-23 (Fig 1·4)</li>
+          <li>J. Wang, C. Xu, G. Zhou, Y. Zhang, <i>Spray Structure and Characteristics of a Pressure-Swirl Dust Suppression Nozzle Using a Phase Doppler Particle Analyze</i>, Processes 8(9) 1127 (2020). <a href="https://doi.org/10.3390/pr8091127">doi:10.3390/pr8091127</a> — CC BY 4.0 · 그림 10-28, 10-29, 10-30 (Fig 3·13·16)</li>
+          <li>D. Suslov, I. Litvinov, E. Gorelikov, S. Shtork, D. Wood, <i>Laboratory Modeling of an Axial Flow Micro Hydraulic Turbine</i>, Applied Sciences 12(2) 573 (2022). <a href="https://doi.org/10.3390/app12020573">doi:10.3390/app12020573</a> — CC BY 4.0 · 그림 10-47 (Fig 9)</li>
+          <li>E. Canepa, A. Nilberto, <i>Experimental Flame Front Characterisation in a Lean Premix Burner Operating with Syngas Simplified Model Fuel</i>, Energies 12(12) 2377 (2019). <a href="https://doi.org/10.3390/en12122377">doi:10.3390/en12122377</a> — CC BY 4.0 · 그림 10-41 (Fig 3)</li>
+          <li>N. Zhang, D. Li, J. Jiang, B. Gao, D. Ni, A. A. Alubokin, W. Zhang, <i>Experimental Investigation on Velocity Fluctuation in a Vaned Diffuser Centrifugal Pump Measured by Laser Doppler Anemometry</i>, Energies 16(7) 3223 (2023). <a href="https://doi.org/10.3390/en16073223">doi:10.3390/en16073223</a> — CC BY 4.0 · 그림 10-24, 10-31, 10-42 (Fig 6·7·3)</li>
+          <li>W. Deng, Z. Li, L. Ji, L. Shang, D. Liu, X. Liu, <i>Laser Doppler Velocimetry Test of Flow Characteristics in Draft Tube of Model Pump Turbine</i>, Processes 10(7) 1323 (2022). <a href="https://doi.org/10.3390/pr10071323">doi:10.3390/pr10071323</a> — CC BY 4.0 · 그림 10-45, 10-46 (Fig 3·5)</li>
+          <li>P. Panagiotou, G. Ioannidis, I. Tzivinikos, K. Yakinthos, <i>Experimental Investigation of the Wake and the Wingtip Vortices of a UAV Model</i>, Aerospace 4(4) 53 (2017). <a href="https://doi.org/10.3390/aerospace4040053">doi:10.3390/aerospace4040053</a> — CC BY 4.0 · 그림 10-34, 10-35 (Fig 3·9)</li>
+          <li>M. T. Trumper, P. Behrouzi, J. J. McGuirk, <i>Influence of Nozzle Exit Conditions on the Near-Field Development of High Subsonic and Underexpanded Axisymmetric Jets</i>, Aerospace 5(2) 35 (2018). <a href="https://doi.org/10.3390/aerospace5020035">doi:10.3390/aerospace5020035</a> — CC BY 4.0 · 그림 10-36, 10-37, 10-38 (Fig 1·10·13)</li>
+          <li>D. Demiral, R. M. Boes, I. Albayrak, <i>Effects of Secondary Currents on Turbulence Characteristics of Supercritical Open Channel Flows at Low Aspect Ratios</i>, Water 12(11) 3233 (2020). <a href="https://doi.org/10.3390/w12113233">doi:10.3390/w12113233</a> — CC BY 4.0 · 그림 10-48 (Fig 5)</li>
+          <li>A. Capone, F. Alves Pereira, F. Di Felice, <i>Flow and Cavity Measurements in a Super-Cavitating Propeller</i>, J. Mar. Sci. Eng. 12(2) 243 (2024). <a href="https://doi.org/10.3390/jmse12020243">doi:10.3390/jmse12020243</a> — CC BY 4.0 · 그림 10-43 (Fig 7)</li>
+          <li>L. Ji, L. Xu, Y. Peng, X. Zhao, Z. Li, W. Tang, D. Liu, X. Liu, <i>Experimental and Numerical Simulation Study on the Flow Characteristics of the Draft Tube in Francis Turbine</i>, Machines 10(4) 230 (2022). <a href="https://doi.org/10.3390/machines10040230">doi:10.3390/machines10040230</a> — CC BY 4.0 · 그림 10-44 (Fig 12)</li>
+          <li>J. Sun, L. Zhang, G. Tu, S. Zhen, Z. Cao, G. Zhang, B. Yu, <i>Laser Velocimetry for the In Situ Sensing of Deep-Sea Hydrothermal Flow Velocity</i>, Sensors 23(20) 8411 (2023). <a href="https://doi.org/10.3390/s23208411">doi:10.3390/s23208411</a> — CC BY 4.0 · 그림 10-11, 10-17 (Fig 3·1)</li>
+          <li>M. Figueiredo, G. Marseglia, A. S. Moita, M. R. O. Panão, A. P. C. Ribeiro, C. M. Medaglia, A. L. N. Moreira, <i>Thermofluid Characterization of Nanofluid Spray Cooling Combining Phase Doppler Interferometry with High-Speed Visualization and Time-Resolved IR Thermography</i>, Energies 13(22) 5864 (2020). <a href="https://doi.org/10.3390/en13225864">doi:10.3390/en13225864</a> — CC BY 4.0 · 그림 10-26 (Fig 3)</li>
+          <li>NASA Lewis Research Center, <i>GRC-1979-C-03423 — Advanced Turboprop Model in the 8- by 6-Foot Supersonic Wind Tunnel: NASA Lewis researcher John S. Sarafini uses a laser doppler velocimeter on a Hamilton Standard SR-2 turboprop model</i> (1979-08-23). <a href="https://images.nasa.gov/details/GRC-1979-C-03423">images.nasa.gov/details/GRC-1979-C-03423</a> — 공공 영역 · 그림 10-1</li>
+          <li>NASA Ames Research Center (Army Aeroflightdynamics Directorate, McAlister), <i>ARC-1989-AC89-0013-5 — Graphics: 3D Laser Velocimeter for Rotor Flow Studies, Fringe Model for Optical Particle Sizing Composite</i> (1989-01-06). <a href="https://images.nasa.gov/details/ARC-1989-AC89-0013-5">images.nasa.gov/details/ARC-1989-AC89-0013-5</a> — 공공 영역 · 그림 10-6</li>
+          <li>NASA Ames Research Center (Army Aeroflightdynamics Directorate, McAlister), <i>ARC-1989-AC89-0013-3 — Graphics: 3D Laser Velocimeter for Rotor Flow Studies, Funding of Army 3D Laser Velocimeter</i> (1989-01-06). <a href="https://images.nasa.gov/details/ARC-1989-AC89-0013-3">images.nasa.gov/details/ARC-1989-AC89-0013-3</a> — 공공 영역 · 그림 10-9</li>
+          <li>NASA Ames Research Center (Army Aeroflightdynamics Directorate, McAlister), <i>ARC-1989-AC89-0013-6 — Graphics: 3D Laser Velocimeter for Rotor Flow Studies, Focusing of Laser Beam into Single-Mode Fiber Composite</i> (1989-01-06). <a href="https://images.nasa.gov/details/ARC-1989-AC89-0013-6">images.nasa.gov/details/ARC-1989-AC89-0013-6</a> — 공공 영역 · 그림 10-14</li>
+          <li>NASA Ames Research Center (photo: Tom Trower), <i>ARC-1985-AC85-0169-3 — High Reynolds Channel II and Laser Doppler Velocimeter System, N-231</i> (1985-03-12). <a href="https://images.nasa.gov/details/ARC-1985-AC85-0169-3">images.nasa.gov/details/ARC-1985-AC85-0169-3</a> — 공공 영역 · 그림 10-18</li>
+          <li>NASA Ames Research Center (photo: Tom Trower), <i>AC83-0224-5 — Laser Velocimeter (LV) Long Range System: 40×80×120 Foot Wind Tunnel at NASA Ames Research Center</i> (1983-05-18). <a href="https://images.nasa.gov/details/AC83-0224-5">images.nasa.gov/details/AC83-0224-5</a> — 공공 영역 · 그림 10-39</li>
+          <li>NASA Glenn Research Center (photo: NASA/GRC/Quentin Schwinn), <i>GRC-1994-C-00158 — STOVL Phase III Hot Gas Ingestion Into Engine Intake Test in the 9×15 Low Speed Wind Tunnel: laser velocimetry system with blue and green lasers</i> (1994-01-05). <a href="https://images.nasa.gov/details/GRC-1994-C-00158">images.nasa.gov/details/GRC-1994-C-00158</a> — 공공 영역 · 그림 10-40</li>
+          <li>NASA Ames Research Center (photo: Tom Trower), <i>ARC-1985-AC85-0169-4 — High Reynolds Channel II and Laser Doppler Velocimeter System, N-231</i> (1985-03-12). <a href="https://images.nasa.gov/details/ARC-1985-AC85-0169-4">images.nasa.gov/details/ARC-1985-AC85-0169-4</a> — 공공 영역 · 그림 10-49</li>
+          <li>H.-E. Albrecht, M. Borys, N. Damaschke, C. Tropea, <i>Laser Doppler and Phase Doppler Measurement Techniques</i>, Springer (2003). <a href="https://doi.org/10.1007/978-3-662-05165-8">doi:10.1007/978-3-662-05165-8</a> — LDV·PDPA의 표준 교과서(무늬 모델·측정 체적·신호 처리, 그림 미수록)</li>
+          <li>C. Tropea, <i>Laser Doppler anemometry: recent developments and future challenges</i>, Measurement Science and Technology 6(6), 605–619 (1995). <a href="https://doi.org/10.1088/0957-0233/6/6/001">doi:10.1088/0957-0233/6/6/001</a> — LDA 광학·신호 처리·응용의 발전 정리(그림 미수록)</li>
+          <li>R. V. Edwards (chair), <i>Report of the Special Panel on Statistical Particle Bias Problems in Laser Anemometry</i>, Journal of Fluids Engineering 109(2), 89–93 (1987). <a href="https://doi.org/10.1115/1.3242646">doi:10.1115/1.3242646</a> — 속도 편향·체류 시간 가중의 고전 정리(식 17·18, 그림 미수록)</li>
+          <li>L. H. Benedict, R. D. Gould, <i>Towards better uncertainty estimates for turbulence statistics</i>, Experiments in Fluids 22(2), 129–136 (1996). <a href="https://doi.org/10.1007/s003480050030">doi:10.1007/s003480050030</a> — 난류 통계의 불확도·표본 수(σ/√N) 정리(그림 미수록)</li>
+          <li>M. S. Reinath, <i>Doppler global velocimeter development for large wind tunnels</i>, Measurement Science and Technology 12(4), 432–441 (2001). <a href="https://doi.org/10.1088/0957-0233/12/4/307">doi:10.1088/0957-0233/12/4/307</a> — DGV(평면 도플러)의 원리·대형 풍동 적용(그림 미수록)</li>
+          <li>J. D. Scargle, <i>Studies in astronomical time series analysis. II. Statistical aspects of spectral analysis of unevenly spaced data</i>, The Astrophysical Journal 263, 835–853 (1982). <a href="https://doi.org/10.1086/160554">doi:10.1086/160554</a> — Lomb–Scargle 주기그램(식 20, 그림 미수록)</li>
+        </ol>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="meas-ch09-piv-ptv.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 2 · 09 PIV · PTV — 입자의 변위로 속도장 전체를 재는 법</span>
+        </a>
+        <a class="next" href="index.html#sup2m-outline">
+          <span class="k">별책 2 목차</span>
+          <span class="t">별책 2 · 정밀 계측 총람 — 4개 부 · 01~14번 (01 압력 계측 · 02 PSP · 03 열전대·RTD · 04 IR 열화상 · 05 열유속 · 06 핫와이어 · 07 슐리렌·섀도우그래프·BOS · 08 광학 간섭계·홀로그래피 · 09 PIV·PTV · 10 LDV·LDA · 12 TDLAS · 14 고체연료 초음파)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
