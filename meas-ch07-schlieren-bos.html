@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 2 · 07 슐리렌 · 섀도우그래프 · BOS — 빛의 꺾임으로 공기의 밀도를 재는 법 — 바람과 불의 공학</title>
+<meta name="description" content="별책 2 「정밀 계측 총람」 07 슐리렌 · 섀도우그래프 · BOS(Schlieren · Shadowgraph · Background-Oriented Schlieren) 단독 장 — 글래드스턴-데일(n − 1 = Kρ)과 굴절각 ε · 섀도우그래프(∂²ρ/∂x²)·슐리렌(∂ρ/∂x)·간섭계(ρ) 비교 · Z형 오목거울 광학계·초점거리·비점수차·코마·칼날에지 방향과 절단율 · 컬러/레이보우 필터·집속 슐리렌(SAFS) · 고속 촬영(플래시·LED·레이저 펄스, 노광 시간과 모션 블러, 프레임레이트) · BOS 원리·상호상관·감도·배경 패턴 설계 · 3D 토모그래픽 BOS·다각도 슐리렌·플렌옵틱 BOS · 정량화(보정 렌즈·아벨 역변환·푸아송 적분) · 극초음속·충격파 사례(NASA 1948~2006)·AirBOS T-38·ASPS·화염·제트 소음·마이크로 노즐 · 설치·정렬 체크리스트 · 원문 그림 47종(CC BY 4.0 15편 · NASA 공공 영역 10종) + 자체 계산 8종 + 개념도 2종 + 표 18종 + 수식 카드 14 + 손계산 5문항 + 스크립트·CSV 4종 + A4 PDF.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/meas-ch07-schlieren-bos.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 2 · 07 슐리렌 · 섀도우그래프 · BOS — 빛의 꺾임으로 공기의 밀도를 재는 법">
+<meta property="og:description" content="슐리렌 한 분야를 글래드스턴-데일에서 BOS·TBOS·아벨·푸아송 적분·AirBOS T-38까지 — 원문 그림 47종 · 수식 카드 14 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF.">
+<meta property="og:url" content="https://sangwookjin.github.io/meas-ch07-schlieren-bos.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/meas-ch07-f40-airbos-rgb-two.jpg">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:section" content="별책 2 · 정밀 계측 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<style>
+  .fig-src-line { color: var(--ink-muted); }
+  .fig-label-line { color: var(--ink-soft); }
+  .prose code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 2 · 07 슐리렌 · 섀도우그래프 · BOS — 빛의 꺾임으로 공기의 밀도를 재는 법",
+  "description": "슐리렌 한 분야를 글래드스턴-데일에서 BOS·TBOS·아벨·푸아송 적분·AirBOS T-38까지 — 원문 그림 47종 · 수식 카드 14 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "url": "https://sangwookjin.github.io/meas-ch07-schlieren-bos.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/meas-ch07-schlieren-bos.html",
+  "image": "https://sangwookjin.github.io/assets/img/meas-ch07-f40-airbos-rgb-two.jpg",
+  "articleSection": "별책 2 · 정밀 계측 총람",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "바람과 불의 공학", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2m-outline">별책 2 목차</a>
+      <a href="downloads.html">📥 PDF 내려받기</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <article class="vol1">
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-sup">별책 · 현장 매뉴얼과 수식 사전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#sup2m-outline">별책 2 · 정밀 계측 총람</a>
+        </nav>
+        <p class="eyebrow">별책 2 · 정밀 계측 총람 · 07 (확장편 · 2026-12-31)</p>
+        <span class="chip">별책 2 · 07</span>
+        <h1>슐리렌 · 섀도우그래프 · BOS — 빛의 꺾임으로 <span style="white-space:nowrap">공기의 밀도를 재는 법</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 31. 발행</span>
+          <span>약 60분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">압력·온도·열유속·핫와이어(별책 2 01~06)가 <strong>손을 대는</strong> 계측이었다면, <strong>슐리렌(Schlieren)</strong>은 손을 대지 않고 <strong>공기 자신의 밀도장</strong>을 사진으로 꺼낸다. 압축된 공기는 굴절률이 100만분의 몇 커져(공기 n − 1 = 2.77×10⁻⁴) 빛을 아주 조금 꺾고, 그 꺾임을 초점의 칼날로 밝기로 바꾸면 초음속 풍동의 충격파가 흰 선으로 그려진다 — 글래드스턴-데일 n − 1 = Kρ에서 시작해 섀도우그래프·슐리렌·간섭계의 차이, Z형 오목거울 광학계와 비점수차·코마, 칼날에지 방향과 절단율, 컬러·레이보우·집속 슐리렌(SAFS), 고속 촬영의 노광과 모션 블러, 배경 무늬 하나로 하늘의 T-38을 찍는 <strong>BOS(배경 지향 슐리렌)</strong>, 3D 토모그래픽 BOS와 플렌옵틱 BOS, 아벨 역변환·푸아송 적분, NASA 1948~2024년 사진과 화염·제트 소음 사례까지 열다섯 부로 정리했다 — 원문 그림 47종(CC BY 4.0 15편 · NASA 공공 영역 10종)과 자체 계산 8종, 개념도 2종, 표 18종, 수식 카드 14장, 손계산 예제 5문항, 파이썬 스크립트·CSV 4종, A4 PDF.</p>
+      </header>
+
+      <div class="callout">
+        <strong>📄 A4 판 PDF(특집 챕터) 내려받기 — 원문 그림 47종과 수식 카드·손계산 예제로 확장</strong>
+        이 장의 A4 특집 챕터 <a href="downloads/meas-ch07-schlieren-bos-a4.pdf" download>meas-ch07-schlieren-bos-a4.pdf</a>를 함께 올렸다. PDF에는 이 글과 같은 원문 그림 47종(CC BY 4.0 15편 · NASA 공공 영역 10종) · 자체 계산 8종 · 개념도 2종 · <strong>수식 카드 14장</strong> · <strong>손계산 예제 5문항</strong> · <strong>설치·정렬 체크리스트·증상표</strong> · <strong>참고문헌 30항목</strong>이 모두 들어 있다. 다른 배포 PDF는 <a href="downloads.html">📥 PDF 내려받기</a> 페이지에 모아 두었다.
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-31</strong> — 별책 2 「정밀 계측 총람」에 <strong>07 슐리렌 · 섀도우그래프 · BOS 단독 장</strong>을 새로 올렸다(총 편수 258 → 259편). 3부(광학 시각화 · 유속장)의 첫 항목으로, 글래드스턴-데일(n − 1 = Kρ)과 굴절각 · 섀도우그래프·슐리렌·간섭계 비교 · Z형 광학계·비점수차·코마·칼날에지 방향과 절단율 · 컬러/레이보우 필터·집속 슐리렌(SAFS) · 고속 촬영(노광 시간·모션 블러·프레임레이트) · BOS 원리·상호상관·감도·배경 패턴 설계 · 3D 토모그래픽 BOS·다각도 슐리렌·플렌옵틱 BOS · 정량화(보정 렌즈·아벨 역변환·푸아송 적분) · NASA 1948~2024년 충격파 사진과 AirBOS T-38·화염·제트 소음·미세 노즐 · 설치·정렬 체크리스트까지 깊게 다뤘다. 기존 01~06과 별책 1, 5편(광학 시각화)은 본문을 그대로 둔다.</p>
+
+      <div class="prose">
+
+        <h2 id="sec1">1. 질문 — 보이지 않는 공기를 어떻게 사진에 담는가</h2>
+        <h3 id="s1-1">1-1 그림 먼저 — 실제 슐리렌 사진 한 장 (F-14D 모형, NASA 1986)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f01-nasa-f14d-schlieren.jpg" width="1150" height="767" loading="lazy" decoding="async" alt="NASA 에임스 9×7 ft 풍동의 F-14D 모형 컬러 슐리렌 사진(1986)">
+          <figcaption>그림 7-1. NASA 에임스 9×7 ft 풍동에서 찍은 F-14D 모형의 <strong>컬러 슐리렌 사진</strong> — 둥근 원은 오목거울의 구경이 만드는 시야이고, 비행기 실루엣을 감싸며 깃털처럼 뻗은 밝은 띠가 <strong>충격파와 팽창팬</strong>이다. 같은 종류의 띠가 기수 앞과 날개 위·뒤에서 갈라지고 꺾이며 보인다. 색은 칼날 대신 넣은 <strong>컬러 필터</strong>가 빛의 꺾임 방향과 크기를 색으로 바꿔 놓은 것이다. 공기도 아니고 연기도 아닌 <strong>투명한 공기</strong>가 이렇게 보이는 까닭은 한 가지뿐이다 — 공기의 밀도가 빛을 조금 꺾고, 그 꺾임이 밝기(또는 색)로 바뀐 것. <span class="fig-src-line">NASA Ames Research Center, <i>ARC-1986-AC86-0439-16 — W.T. system F-14D model Schlieren test-041 in 9×7 ft w.t.</i> (1986-06-12) · <a href="https://images.nasa.gov/details/ARC-1986-AC86-0439-16">images.nasa.gov ID ARC-1986-AC86-0439-16</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>W.T. (wind tunnel)</b> = 풍동 (9×7 ft) · <b>F-14D</b> = F-14D 전투기 모형 · <b>Schlieren</b> = 슐리렌 — 밀도 기울기를 빛의 꺾임으로 보는 방법</span></figcaption>
+        </figure>
+        <p>그림 7-1 한 장이 이 장의 절반이다. <strong>투명한 공기는 보이지 않지만, 공기의 「무게」(밀도)가 바뀐 곳은 보인다.</strong> 비행기 날개 위에서 공기가 압축되면 밀도가 올라가고, 밀도가 올라가면 굴절률이 조금 커져서 빛이 그쪽으로 휜다. 그 휜 빛을 초점 뒤의 칼날(또는 컬러 필터)로 반쯤 가리면, <strong>휜 방향의 빛은 더 통과하고 반대는 덜 통과</strong>해 화면에 밝고 어두운 띠(또는 색)가 생긴다. 카메라는 이 밝기 무늬를 찍을 뿐인데, 우리 눈에는 충격파·경계층·제트가 그려진다.</p>
+        <p>이 장에서 다루는 세 가지 눈을 먼저 이름으로 구분해 두자. ① <strong>섀도우그래프</strong>는 칼날 없이 빛을 스크린에 비춰 「굽음」을 본다 — 밀도의 두 번째 미분(∂²ρ/∂x²). ② <strong>슐리렌</strong>은 초점의 칼날로 「기울기」를 본다 — 밀도의 첫 번째 미분(∂ρ/∂x). ③ <strong>간섭계</strong>는 빛의 위상 변화를 무늬로 세므로 「밀도 자체」를 본다(ρ). 여기에 ④ <strong>BOS</strong>가 있다 — 거대한 거울도 칼날도 없이, <strong>배경 무늬(스페클·모래·도시)</strong>가 빛의 꺾임에 따라 몇 화소 움직인 것을 상호상관으로 읽어 똑같이 ∂ρ/∂x를 정량으로 얻는다. 2018년 NASA가 하늘을 나는 T-38 두 대의 충격파를 찍은 것이 이 방법이다(11부).</p>
+        <h3 id="s1-2">1-2 이야기 전에 그림 먼저 — 밀도구배 광학 신호 사슬</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-c01-signal-chain.jpg" width="1700" height="1078" loading="lazy" decoding="async" alt="밀도구배 광학 계측의 신호 사슬 개념도(유동장→기울기→굴절률→굴절각→광학계→절단→밝기→재구성)">
+          <figcaption>그림 7-2. 밀도구배 광학 계측의 신호 사슬 — 위 줄 ①~④는 <strong>유동이 빛을 바꾸는 과정</strong>, 아래 줄 ⑤~⑧은 <strong>장치가 그 빛을 영상과 숫자로 바꾸는 과정</strong>이다. ① 유동장의 밀도 ρ·온도 T·압력 p가 ② 공간 기울기 ∂ρ/∂x(충격파면은 1 mm 사이에 Δρ 0.5 kg/m³가 바뀌는 급한 경사)를 만들고, ③ 글래드스턴-데일 n = 1 + Kρ로 굴절률 차이(Δn ~ 10⁻⁶…10⁻⁴)가 되며, ④ 빛이 시험부 두께 L을 지나는 동안 굴절각 ε = (K L/n)·∂ρ/∂x [µrad~mrad]만큼 휜다. ⑤ Z형 거울이 만든 평행광·초점거리 f·구경 D가 이 빛을 받고, ⑥ 칼날·컬러 필터·격자가 꺾임을 밝기나 색으로 바꾸며, ⑦ ΔI/I = fε/a가 카메라 노광 t_exp 동안 쌓이고, ⑧ 카메라와 재구성(상호상관·적분·아벨·푸아송·TBOS)이 밀도장을 되찾는다. 각 상자 아래 붉은 글(⚠)이 그 단계에서 값이 틀어지는 곳이다. <span class="fig-src-line">자체 계산 · schlieren_bos_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ρ</b> = 밀도 [kg/m³] · <b>∂ρ/∂x</b> = x 방향 밀도 기울기 [kg/m⁴] · <b>n = 1 + Kρ</b> = 글래드스턴-데일 — 굴절률 n과 밀도 ρ의 직선 관계 · <b>K</b> = 글래드스턴-데일 상수, 공기 2.26×10⁻⁴ m³/kg · <b>ε</b> = 굴절각 [rad] — 빛이 휜 각 · <b>L</b> = 빛이 시험부를 지나는 두께 [m] · <b>f</b> = 오목거울(또는 렌즈)의 초점거리 [m] · <b>a</b> = 광원 슬릿 상의 폭 [m] · <b>ΔI/I</b> = 상대 밝기 변화 = 대비 · <b>t_exp</b> = 노광 시간 [s] · <b>TBOS</b> = 토모그래픽 BOS — 여러 방향의 변위로 3D 밀도장을 되찾는 방법 · <b>f/#</b> = F 수 = 초점거리 ÷ 구경</span></figcaption>
+        </figure>
+        <p>이 사슬에서 <strong>어렵고 돈이 드는 것은 칼날이 아니라 「어떤 꺾임을 어떤 밝기로 바꿨는지 정확히 아는 일」</strong>이다. 같은 사진에서 충격파의 위치는 누구나 읽지만, 그 충격파의 밀도비를 3 % 안쪽으로 말하려면 — 글래드스턴-데일 상수 K, 빛이 지나는 두께 L, 초점거리 f, 슬릿 폭 a, 노광 시간 t_exp, 팽창·수축 한계(포화)를 하나씩 알아야 한다. 2~9부가 전부 그 이야기이고, 12부에 체크리스트로 모은다.</p>
+        <div class="callout"><strong>이 장의 다섯 질문</strong><br>
+① 공기는 빛을 왜, 얼마나 꺾는가 — 글래드스턴-데일 n − 1 = Kρ와 굴절각 ε은 얼마인가(2부) · ② 섀도우그래프·슐리렌·간섭계는 같은 밀도장에서 무엇을 서로 다르게 보는가(3부) · ③ Z형 오목거울 광학계는 어떻게 세우고, 초점거리·비점수차·코마·칼날 방향은 감도를 어떻게 바꾸는가(4~5부) · ④ 1 µs도 긴 순간에 무슨 빛(플래시·LED·레이저 펄스)과 카메라로 노광해야 충격파가 흔들리지 않는가(6부) · ⑤ 거울도 칼날도 없이 배경 무늬만으로 밀도장을 재는 BOS·3D 단층 촬영·아벨·푸아송 적분은 어떻게 동작하는가(7~9부)</div>
+        <h3 id="s1-3">1-3 먼저 용어부터 — 이 장에서 되풀이되는 여덟 단어</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-1. 밀도구배 광학 계측의 기본 용어 — 영어 · 우리말 · 뜻 · 단위</caption>
+            <thead><tr><th scope="col">용어(영어)</th><th scope="col">우리말 풀이</th><th scope="col">뜻 · 왜 중요한가</th><th scope="col">단위 · 전형값</th></tr></thead>
+            <tbody>
+              <tr><td>density ρ</td><td>밀도</td><td>단위 부피의 공기 질량. 이상기체 ρ = p/(RT) — 온도·압력이 바뀌면 밀도가 바뀐다.</td><td>kg/m³ · 해면 1.225</td></tr>
+              <tr><td>refractive index n</td><td>굴절률</td><td>빛이 그 매질에서 느려지는 비 n = c₀/c. 공기는 1에 아주 가깝다(1.000277).</td><td>무차원 · n − 1 ~ 10⁻⁴</td></tr>
+              <tr><td>Gladstone–Dale K</td><td>글래드스턴-데일 상수</td><td>n − 1 = Kρ의 비례상수. 기체마다 다르고 파장에 따라 조금 변한다.</td><td>m³/kg · 공기 2.26×10⁻⁴</td></tr>
+              <tr><td>deflection angle ε</td><td>굴절각(빛이 휜 각)</td><td>빛이 밀도 기울기 층을 지나며 방향이 바뀐 각. 슐리렌·BOS가 재는 양.</td><td>rad · 보통 1~100 µrad</td></tr>
+              <tr><td>knife edge</td><td>칼날(에지)</td><td>초점에 놓아 빛의 절반을 가리는 날. 꺾임을 밝기로 바꾸는 변환기.</td><td>—</td></tr>
+              <tr><td>cutoff (fraction)</td><td>절단율</td><td>칼날이 광원 상을 가리는 비율. 50 %에서 영점이 회색이고 양쪽 부호가 대칭이다.</td><td>% · 보통 50 %</td></tr>
+              <tr><td>depth of field</td><td>심도(초점 깊이)</td><td>집속 슐리렌에서 또렷이 보이는 시험부 두께. 얇을수록 한 단면만 잡는다.</td><td>mm · ±0.3~±4 mm</td></tr>
+              <tr><td>displacement Δy</td><td>변위(화소 이동)</td><td>BOS에서 배경 무늬가 꺾임 때문에 이동한 양. 상호상관으로 0.01~1 px까지 읽는다.</td><td>px · 0.01~1 px</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">용어는 첫 등장 때 우리말로 풀고, 영어 원문을 괄호에 병기한다. 단위는 SI와 실무 단위(µrad, px)를 함께 쓴다.</p>
+        </figure>
+
+        <h2 id="sec2">2. 빛은 왜 꺾이는가 — 글래드스턴-데일 n − 1 = Kρ와 굴절각</h2>
+        <h3 id="s2-1">2-1 그림 먼저 — 마하 10 목표 주변의 밀도와 굴절률 (20 km)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f02-mach10-density-n.jpg" width="1200" height="387" loading="lazy" decoding="async" alt="고도 20 km 마하 10 목표 주변의 밀도 분포(a)와 굴절률 분포(b)">
+          <figcaption>그림 7-3. 고도 20 km·마하 10으로 나는 목표 주변 <strong>교란 유동장</strong>의 계산 결과 — (a) 밀도 ρ [kg/m³](0.000~0.680)와 (b) 굴절률 n(1.0000195~1.0001560). 두 그림이 <strong>완전히 같은 모양</strong>인 것이 글래드스턴-데일 관계다: n − 1 = Kρ에서 K = 2.26×10⁻⁴ m³/kg이므로 0.68 kg/m³ × 2.26×10⁻⁴ = 1.54×10⁻⁴ — 오른쪽 눈금의 최댓값 1.56×10⁻⁴과 맞는다. 목표 앞의 뱃머리 충격파와 뒤따르는 팽창·재압축 물결이 밀도 띠로 보이고, 그 띠가 그대로 굴절률 띠가 된다. 이 굴절률 띠가 빛을 꺾어 배경(사막·바다·도시)을 흐리게 만들 수 있다는 것이 이 논문의 주제다(원격 BOS, 9부). <span class="fig-src-line">N. Chang, S. Guo, C. Zhang, Y. Wang, F. Tang, <i>Imaging Characteristics of Disturbance Flow Field Surrounding a Hypersonic Target</i>, Applied Sciences 13(15) 8827 (2023), Fig 2 · <a href="https://doi.org/10.3390/app13158827">doi:10.3390/app13158827</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ρ (kg/m³)</b> = 밀도 ρ — 색 띠 0.000~0.680 kg/m³ · <b>n</b> = 굴절률 n — 1.0000195~1.0001560 (즉 n − 1 = 1.95×10⁻⁵~1.56×10⁻⁴) · <b>x, y</b> = 목표 중심에서의 거리 [m] · 흐름은 왼쪽에서 오른쪽 · <b>Mach number = 10 Ma</b> = 마하 10 · 고도 20 km</span></figcaption>
+        </figure>
+        <p>그림 7-3이 이 장의 출발점이다. 왼쪽은 공기 밀도, 오른쪽은 빛의 굴절률인데 <strong>두 그림은 구별할 수 없다</strong>. 상온·1기압 공기에서 n − 1 = 0.000277인데, 이 논문의 고도 20 km에서는 밀도가 해면의 1/14 남짓이라 n − 1 = 2×10⁻⁵~1.6×10⁻⁴밖에 되지 않는다. 그래도 <strong>마하 10 목표 앞뒤의 밀도 변화는 굴절률 변화로 그대로 이어지고</strong>, 먼 곳에서 찍은 배경 영상의 흐림·이동으로 유동장의 모양을 읽을 수 있다.</p>
+        <h3 id="s2-2">2-2 글래드스턴-데일 관계 — n − 1 = Kρ</h3>
+        <div class="callout">
+          <strong>식 (1) — 글래드스턴-데일(Gladstone–Dale) 관계 — 굴절률과 밀도는 비례한다</strong><br>
+          <img src="assets/img/meas-ch07-eq01.svg" alt="식 (1)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          기체의 굴절률에서 1을 뺀 값(n − 1)은 분자 하나하나의 분극률(빛의 전기장에 전자가 얼마나 흔들리는가)에 비례한다. 밀도가 두 배면 단위 부피 안의 분자도 두 배이므로 n − 1도 두 배 — 그래서 1기압 안팎의 기체에서는 <strong>정확히 직선</strong>이다. K를 「굴절률 비증(比增)」 또는 글래드스턴-데일 상수라 부른다. 공기는 K = 2.26×10⁻⁴ m³/kg(0.226 cm³/g, 파장 589 nm, 15 °C·1기압).
+        </div>
+        <p>K는 <strong>기체마다 다르다</strong>(표 7-2). 분극률이 큰 분자(CO₂, H₂)일수록 K가 크지만, 밀도 ρ도 분자량에 따라 달라서 「같은 압력·온도에서 n − 1이 얼마인가」는 두 효과가 섞인다. 실무에서는 <strong>표준 상태(0 °C, 1기압)의 n − 1을 ρ로 나눈 값</strong>을 K로 쓴다. 그리고 K는 <strong>파장에 따라 조금씩</strong> 변한다(분산): 공기는 589 nm에서 0.226, 633 nm(He–Ne)에서 약 0.225, 694 nm에서 약 0.224 cm³/g. 3 % 정확도가 필요한 정량화에서는 레이저 파장에 맞춘 K를 써야 한다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-2. 글래드스턴-데일 상수 K — 기체별 (0 °C · 1기압 · 589 nm 기준)</caption>
+            <thead><tr><th scope="col">기체</th><th scope="col">K [cm³/g]</th><th scope="col">K [m³/kg]</th><th scope="col">0 °C·1기압 n − 1</th><th scope="col">메모</th></tr></thead>
+            <tbody>
+              <tr><td>공기 (air)</td><td>0.226</td><td>2.26×10⁻⁴</td><td>2.93×10⁻⁴</td><td>질소 78 %·산소 21 %의 가중 평균. 이 장의 기준값</td></tr>
+              <tr><td>질소 (N₂)</td><td>0.238</td><td>2.38×10⁻⁴</td><td>2.97×10⁻⁴</td><td>공기와 거의 같다 — 공기를 질소로 바꿔도 슐리렌은 거의 동일</td></tr>
+              <tr><td>산소 (O₂)</td><td>0.191</td><td>1.91×10⁻⁴</td><td>2.72×10⁻⁴</td><td>상자성 분자 — 살짝 작다</td></tr>
+              <tr><td>이산화탄소 (CO₂)</td><td>0.230</td><td>2.30×10⁻⁴</td><td>4.52×10⁻⁴</td><td>분자량이 커서 같은 압력에서 밀도가 크다 → n − 1은 공기의 1.5배</td></tr>
+              <tr><td>아르곤 (Ar)</td><td>0.158</td><td>1.58×10⁻⁴</td><td>2.81×10⁻⁴</td><td>단원자 분자</td></tr>
+              <tr><td>헬륨 (He)</td><td>≈0.20</td><td>2.0×10⁻⁴</td><td>3.5×10⁻⁵</td><td>같은 압력에서 n − 1이 공기의 1/8 — 헬륨 제트는 슐리렌에 아주 약하게 보인다</td></tr>
+              <tr><td>수소 (H₂)</td><td>≈1.47</td><td>1.47×10⁻³</td><td>1.32×10⁻⁴</td><td>분극률이 커서 K가 크지만 밀도가 작아 n − 1은 공기의 절반</td></tr>
+              <tr><td>물 · 액체</td><td>—</td><td>—</td><td>—</td><td>액체는 밀도가 1000배 커서 n − 1 ≈ 0.3~0.5 (관계가 더 이상 직선이 아니다 — Lorentz–Lorenz를 쓴다)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">공기·N₂·O₂·CO₂·Ar 값은 표준 상태에서 (n − 1)/ρ 로 계산하고, 대기 N₂·O₂는 빛을 산란하는 입자/물방울이 있어도 슐리렌 밝기는 거의 밀도만 본다. 출처: Settles 2001, Table 1.1의 공기 K = 0.226 cm³/g를 기준으로 하여 n − 1 표에서 환산. 파장이 바뀌면 K가 1 % 안팎 변한다.</p>
+        </figure>
+        <h3 id="s2-3">2-3 굴절각 — 빛은 두께 L을 지나는 동안 얼마나 휘는가</h3>
+        <div class="callout">
+          <strong>식 (2) — 굴절각 — 밀도 기울기를 두께 L만큼 적분한 것</strong><br>
+          <img src="assets/img/meas-ch07-eq02.svg" alt="식 (2)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          빛은 시험부(두께 L)를 지나는 작은 구간 dz마다 그곳의 굴절률 기울기 ∂n/∂x만큼 휜다. 총 꺾임은 그 휜 것을 경로 전체에 대해 더한 것(적분)이다. 2차원 유동(빛을 따라가도 밀도가 같고, 빛이 지나는 두께 L이 전부 같은 유동)이면 적분이 곱셈이 되어 <strong>ε_x = (K L / n) ∂ρ/∂x</strong>가 된다. 이것이 슐리렌이 「∂ρ/∂x의 2차원 투영」을 재는 이유다.
+        </div>
+        <p>숫자로 체감해 보자. 공기 두께 L = 0.30 m, 밀도 기울기 ∂ρ/∂x = 1 kg/m⁴(1 m를 가면서 밀도가 1 kg/m³ 바뀐다는 것 — 충격파 치고는 아주 완만한 경사다)이면 ε = 2.26×10⁻⁴ × 0.30 × 1 = 6.8×10⁻⁵ rad = <strong>68 µrad</strong>다. 1 m 떨어진 스크린에서 68 µm, 사람 머리카락 한 올 두께도 안 된다. 그런데도 슐리렌으로 충격파가 선명하게 보이는 이유는 두 가지다: ① 나쁜 충격파의 경사는 이보다 100~1000배 급하다(1 mm에 0.5 kg/m³ → ∂ρ/∂x = 500 kg/m⁴ → ε ≈ 34 mrad), ② 우리 눈은 <strong>1 % 이하의 밝기 차이</strong>도 배경 대비로 읽는다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-own1-gladstone-dale.jpg" width="1700" height="669" loading="lazy" decoding="async" alt="글래드스턴-데일 직선과 굴절각의 계산 그래프">
+          <figcaption>그림 7-4. (a) 공기의 글래드스턴-데일 직선 n − 1 = Kρ (K = 2.26×10⁻⁴ m³/kg)과 1기압에서의 온도별 상태점(250~1000 K). 온도가 올라가면 밀도가 내려가 왼쪽 아래로 내려간다 — 288 K(해면)의 n − 1 = 2.77×10⁻⁴, 1000 K 연소 기체면 0.8×10⁻⁴까지 떨어진다. (b) 2차원 유동에서 밀도 기울기 ∂ρ/∂x가 만드는 굴절각 ε〔µrad〕 — 빛이 지나는 두께 L = 0.1·0.3·1.0 m. ∂ρ/∂x = 1 kg/m⁴, L = 0.3 m이면 ε = 68 µrad(점선 화살표). 충격파처럼 기울기가 100~500 kg/m⁴인 곳에서는 L = 0.3 m만으로도 ε = 7~34 mrad — 칼날 대비가 곧바로 포화된다. <span class="fig-src-line">자체 계산 · schlieren_bos_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>n − 1</b> = 굴절률에서 1을 뺀 값 · <b>ρ</b> = 밀도 [kg/m³] · <b>∂ρ/∂x</b> = x 방향 밀도 기울기 [kg/m⁴] · <b>L</b> = 빛이 지나는 유동의 두께 [m] · <b>ε</b> = 굴절각 [µrad]</span></figcaption>
+        </figure>
+        <h3 id="s2-4">2-4 밀도는 어떻게 바뀌는가 — 가열·충격파·제트의 세 가지 경로</h3>
+        <p>슐리렌이 보는 것은 n이 아니라 그 <strong>기울기</strong>이므로, 현장에서는 「이 유동의 밀도가 얼마나, 얼마나 좁은 곳에서 바뀌는가」를 먼저 어림해야 한다. 공기는 이상기체 ρ = p/(RT)를 따르므로 세 가지 경로가 있다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-3. 밀도 변화의 크기 — 어림잡기용 기준표 (상온 288 K, 1기압 ρ = 1.225 kg/m³)</caption>
+            <thead><tr><th scope="col">현상</th><th scope="col">밀도 변화</th><th scope="col">ρ₂ [kg/m³]</th><th scope="col">n − 1 (ρ₂ 기준)</th><th scope="col">1 cm 폭의 ∂ρ/∂x [kg/m⁴]</th><th scope="col">L = 0.3 m의 ε [µrad]</th></tr></thead>
+            <tbody>
+              <tr><td>공기를 10 K 가열 (정압)</td><td>−3.3 %</td><td>1.184 (−0.040)</td><td>2.68×10⁻⁴</td><td>4.0</td><td>270</td></tr>
+              <tr><td>공기를 100 K 가열</td><td>−25.8 %</td><td>0.909 (−0.316)</td><td>2.05×10⁻⁴</td><td>31.6</td><td>2,140</td></tr>
+              <tr><td>촛불 (≈1,000 K)</td><td>−71 %</td><td>0.352</td><td>7.9×10⁻⁵</td><td>87</td><td>5,900</td></tr>
+              <tr><td>마하 1.5 수직충격파</td><td>×2.46</td><td>3.01 (+1.79)</td><td>6.8×10⁻⁴</td><td>목격 폭 0.5 mm: 3,600</td><td>포화</td></tr>
+              <tr><td>마하 2 수직충격파</td><td>×2.67</td><td>3.27 (+2.04)</td><td>7.4×10⁻⁴</td><td>폭 0.5 mm: 4,100</td><td>포화</td></tr>
+              <tr><td>마하 3 수직충격파</td><td>×3.86</td><td>4.73 (+3.50)</td><td>1.07×10⁻³</td><td>폭 0.5 mm: 7,000</td><td>포화</td></tr>
+              <tr><td>마하 5 수직충격파</td><td>×5.00</td><td>6.13 (+4.90)</td><td>1.39×10⁻³</td><td>폭 0.5 mm: 9,800</td><td>포화</td></tr>
+              <tr><td>20 km·마하 10 목표 앞 (그림 7-3)</td><td>0 → 0.68</td><td>0.68</td><td>1.54×10⁻⁴</td><td>−(그림 참조)</td><td>−(원격 BOS)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">수직충격파 밀도비는 ρ₂/ρ₁ = (γ+1)M²/[(γ−1)M²+2](γ = 1.4)로 계산(schlieren_bos_calcs.py). 「폭 0.5 mm」는 충격파의 실제 두께(수 μ m)를 카메라 한 화소가 뭉갠 값으로 볼 때의 기울기다. 1 cm 폭 열기둥은 아주 완만한 경우이고, 실제 제트·화염면은 그보다 10~100배 급하다.</p>
+        </figure>
+        <p>표에서 두 가지를 읽는다. 첫째, <strong>충격파는 폭이 너무 좁아 언제나 포화한다</strong>(ε이 수십 mrad → 대비 수백 배). 그래서 슐리렌에서 충격파는 검정/흰색 절벽으로 보이고, 그 밝기로 충격파의 강도(Δρ)를 읽는 경우는 거의 없다 — 대신 <strong>충격파의 위치와 각도</strong>를 읽어 마하수를 역산한다(10부). 둘째, <strong>열기둥·화염·제트 경계층은 완만해서</strong> 대비가 1~100 % 사이에 들어와 밝기로 정량화가 가능하다 — 컬러 슐리렌(5부)과 아벨 역변환(9부)이 이 영역을 노린다.</p>
+        <div class="callout">
+          <strong>식 (5) — 충격파 — 밀도 도약과 마하수의 관계(정상·경사 충격파)</strong><br>
+          <img src="assets/img/meas-ch07-eq05.svg" alt="식 (5)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          수직 충격파(β = 90°)의 밀도비는 M²만으로 정해진다 — 마하 1.5에서 2.46, 2에서 2.67, 3에서 3.86, 5에서 5.0(상한은 (γ+1)/(γ−1) = 6). 경사 충격파(각도 β)는 파면에 수직인 마하 성분 M·sinβ를 M 자리에 넣는다. 약한 충격파·팽창팬의 경계(마하선)는 μ = arcsin(1/M) — 마하 3에서 19.47°, 마하 5에서 11.54°. 그래서 슐리렌 사진에서 충격파의 각도 β를 재면 θ–β–M 관계(3부 예제 3)로 유동의 마하수를 되돌릴 수 있다 — 충격파의 밝기는 포화되어 못 쓰지만 각도는 정확히 읽힌다.
+        </div>
+
+        <h2 id="sec3">3. 세 가지 눈 — 섀도우그래프(∂²ρ/∂x²) · 슐리렌(∂ρ/∂x) · 간섭계(ρ)</h2>
+        <h3 id="s3-1">3-1 그림 먼저 — 같은 초음속 제트를 슐리렌과 섀도우그래프로</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f03-jet-schlieren-shadowgraph.jpg" width="1150" height="804" loading="lazy" decoding="async" alt="10·12·15 bar 초음속 제트의 슐리렌/섀도우그래프 비교">
+          <figcaption>그림 7-5. 수렴-발산 노즐에서 대기로 분사되는 고도로 팽창한(underexpanded) 초음속 공기 제트를 공급 압력 10 bar (a), 12 bar (b), 15 bar (c)에서 찍은 <strong>슐리렌·섀도우그래프</strong>. 노즐에서 나온 제트가 주기적으로 수축·팽창하며 만드는 <strong>충격 셀(충격 다이아몬드, 마하 디스크)</strong>와 전단층 불안정, 충격파-충격파 간섭이 보인다. (a)는 Z형 두 거울 배치, (b)·(c)는 단일 거울 배치로 찍어 초점 위치 차이에 따른 선명도 차이를 보여 준다. 압력이 오를수록 충격 셀이 촘촘해지고 제트가 더 넓게 퍼진다. <span class="fig-src-line">E. G. Prisăcariu, R. A. Roșu, V. Drăgan, <i>Fringes, Flows, and Fractures—A Schlieren Study of Fluid and Optical Discontinuities</i>, Fluids 10(9) 243 (2025), Fig 23 · <a href="https://doi.org/10.3390/fluids10090243">doi:10.3390/fluids10090243</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>shock cell / shock diamond</b> = 충격 셀(충격 다이아몬드) — 수축·팽창이 반복되는 마름모 모양 · <b>Mach disk</b> = 마하 디스크 — 셀 안의 수직 충격파 · <b>shear layer</b> = 전단층 — 제트 경계의 밀도 경사 층 · <b>Z-type configuration</b> = Z형 배치 — 거울 두 매 · <b>single-mirror</b> = 단일 거울 배치</span></figcaption>
+        </figure>
+        <p>그림 7-5는 이 부(3부)의 질문을 한 장에 담고 있다. 같은 제트, 같은 순간인데 (a)와 (b)·(c)는 <strong>광학 배치만 다르다</strong>. Z형(두 거울)은 꺾임 경로를 접어 한쪽 거울의 코마를 다른 거울로 상쇄할 수 있어 화질이 고르고, 단일 거울형은 공간을 덜 쓰고 비점수차가 적지만 코마가 남는다(4부). 그리고 흥미롭게도 이 논문은 같은 제트를 <strong>슐리렌과 섀도우그래프 두 방법으로</strong> 나란히 실었다 — 슐리렌은 충격파의 <strong>기울기</strong>를, 섀도우그래프는 <strong>굽음</strong>을 보이며, 두 그림이 비슷해 보여도 가장자리와 충격파 뒤의 밝기 부호가 다르다.</p>
+        <h3 id="s3-2">3-2  그림 먼저 — 충격파-와류 상호작용의 접촉 섀도우그래프</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f04-contact-shadowgraph-shock.jpg" width="1150" height="267" loading="lazy" decoding="async" alt="M=1.33 충격파-와류 상호작용의 접촉 섀도우그래프 세 장면">
+          <figcaption>그림 7-6. 충격파가 모서리를 돌아 회절하며 와류와 부딪히는 <strong>접촉 섀도우그래프(contact shadowgraph)</strong>, 충격파 마하수 M = 1.33. 왼쪽부터 지연 시간 δt = 20 µs, 52 µs, 22 µs의 세 장면 — 모서리에서 생긴 <strong>와류(vortex)</strong>가 둥근 고리처럼 말리고, 그 안으로 <strong>회절 충격파(diffracted shock)</strong>가 지나가며 다시 부딪혀 반사·굴절하는 파면이 또렷한 검은 선으로 보인다. 필름에 충격파 발광을 직접 받는 접촉 방식이라 렌즈 없이도 파면이 아주 날카롭다 — 섀도우그래프가 <strong>충격관(shock tube)</strong>의 표준 도구인 이유다. <span class="fig-src-line">B. W. Skews, <i>Experiments in Shock-Vortex Interactions</i>, Fluids 6(9) 303 (2021), Fig 7 · <a href="https://doi.org/10.3390/fluids6090303">doi:10.3390/fluids6090303</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>contact shadowgraph</b> = 접촉 섀도우그래프 — 필름을 시험부 가까이 두고 그림자를 직접 받는 방식 · <b>δt</b> = 충격파 발생 뒤 지연 시간 [µs] · <b>M = 1.33</b> = 충격파 마하수 1.33 · <b>diffracted shock</b> = 회절 충격파 — 모서리를 돌아 휘어 나간 충격파 · <b>vortex</b> = 와류 — 회전하는 공기 덩어리</span></figcaption>
+        </figure>
+        <p>섀도우그래프의 원리는 슐리렌보다 <strong>오래되고 더 단순하다</strong>. 평행광을 시험부에 통과시켜 뒤의 스크린(또는 필름)에 비추면, 밀도 기울기가 있는 곳에서 빛이 휘어 스크린 위 <strong>밝기가 미분의 미분</strong>만큼 바뀐다. 칼날도, 렌즈도, 초점도 필요 없다. 대신 빛의 꺾임이 <strong>스크린까지의 거리</strong>만큼 <strong>공간 이동</strong>으로 바뀌는 것을 보므로 밝기 변화가 밀도의 <strong>두 번째 미분</strong>(∂²ρ/∂x²)에 비례한다.</p>
+        <h3 id="s3-3">3-3 같은 밀도장, 서로 다른 미분 — 계산으로 나란히 놓기</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-own2-three-eyes.jpg" width="1700" height="955" loading="lazy" decoding="async" alt="같은 밀도면에 대한 간섭계·슐리렌·섀도우그래프 응답 비교 그래프">
+          <figcaption>그림 7-7. 한 충격파면(1.2 → 1.8 kg/m³로 1.2 mm 폭에 걸쳐 급히 올라가는 tanh 프로파일)을 네 가지 눈으로 본 계산 결과 — (a) 간섭계: 밀도 ρ 자체(연속 회색), (b) 슐리렌: 기울기 ∂ρ/∂x(한쪽으로만 뾰족한 밝기 — 충격파 한 장이 밝거나 어두운 <strong>선 한 줄</strong>), (c) 섀도우그래프: 굽음 ∂²ρ/∂x²(위아래로 갈라지는 <strong>검정·흰색 짝</strong> — 충격파 앞뒤에 밝기가 반대로 쌍을 이룬다), (d) 셋을 정규화해 겹치면 슐리렌은 봉우리 하나, 섀도우그래프는 영점을 사이에 둔 양·음 쌍이고, 간섭계는 계단이다. <span class="fig-src-line">자체 계산 · schlieren_bos_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ρ</b> = 밀도 (간섭계가 보는 것) · <b>∂ρ/∂x</b> = 밀도 기울기 (슐리렌이 보는 것) · <b>∂²ρ/∂x²</b> = 밀도 굽음 (섀도우그래프가 보는 것) · <b>x</b> = 화면 위 위치 [mm]</span></figcaption>
+        </figure>
+        <p>그림 7-7에서 세 기법의 차이가 한눈에 보인다. <strong>슐리렌은 ∂ρ/∂x</strong>이므로 밀도가 <strong>올라가는 곳</strong>과 <strong>내려가는 곳</strong>이 서로 반대의 밝기(검정 대 흰색)가 된다 — 그래서 하나의 충격파가 한쪽은 검고 다른 쪽은 희게 보이거나, 칼날 방향을 돌리면 아예 사라진다. <strong>섀도우그래프는 ∂²ρ/∂x²</strong>이므로 밀도 계단의 앞모서리와 뒷모서리가 <strong>반대 부호의 쌍</strong>으로 보인다 — 충격파가 「검정-흰색」 두 줄로 갈라져 보이고, 계단 안쪽은 다시 회색이 된다. <strong>간섭계</strong>만이 밀도 자체를 계단(프린지 이동)으로 보여 준다.</p>
+        <div class="callout">
+          <strong>식 (3) — 섀도우그래프 — 밀도의 두 번째 미분이 밝기가 된다</strong><br>
+          <img src="assets/img/meas-ch07-eq03.svg" alt="식 (3)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          빛이 밀도 기울기 ∂ρ/∂x인 곳을 지나면 각 ε = (K L/n)∂ρ/∂x만큼 꺾여, 시험부에서 스크린까지 거리 Z를 가는 동안 화면 위에서 Z·ε만큼 옆으로 밀린다. 밀리지 않은 빛과 밀린 빛의 밝기 차이는 그 <strong>이동의 공간 변화율</strong> — 즉 ε의 x 미분 → ρ의 두 번째 미분이다. 그래서 충격파처럼 한 번 꺾였다가 곧바로 멈추는 곳에서는 앞뒤에 반대 부호의 밝기 쌍이 생긴다. 초점을 맞추지 않고 스크린(필름)을 시험부 뒤에 그냥 두면 되는 가장 값싼 방법이다.
+        </div>
+        <p>식 (3)에서 <strong>Z를 늘리면 대비가 커진다</strong> — 그래서 섀도우그래프는 시험부 뒤로 스크린을 최대한 멀리 두거나, 접촉식(그림 7-6)으로 필름을 시험부 바로 뒤에 붙인다. 그러나 Z를 키우면 그림자가 커지고 해상도가 떨어지는 맞바꿈이 생긴다. 또 ∂²ρ/∂x²는 <strong>부호가 바뀌는 곳마다 검정과 흰색이 교대</strong>하므로, 충격파처럼 아주 얇은 곳은 강하게 보이지만 완만한 열기둥은 거의 안 보일 수 있다.</p>
+        <h3 id="s3-4">3-4 세 가지 눈(그리고 BOS) 한눈 비교</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-4. 섀도우그래프 · 슐리렌 · 간섭계 · BOS — 무엇을 재고, 무엇이 필요하며, 어디에 약한가</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">섀도우그래프</th><th scope="col">슐리렌</th><th scope="col">간섭계</th><th scope="col">BOS (배경 지향 슐리렌)</th></tr></thead>
+            <tbody>
+              <tr><td>보는 양 (2D)</td><td>∫∂²ρ/∂x² dz (굽음)</td><td>∫∂ρ/∂x dz (기울기)</td><td>∫ρ dz (밀도·위상)</td><td>∫∂ρ/∂x dz (변위로)</td></tr>
+              <tr><td>밝기·신호</td><td>ΔI/I ∝ ∂²ρ/∂x²</td><td>ΔI/I = f ε / a</td><td>프린지 이동 ΔN = (L/λ)Δn</td><td>Δy = f ε (1 − Z_D/Z_B)</td></tr>
+              <tr><td>광학계</td><td>평행광 + 스크린(또는 필름) — 가장 단순</td><td>평행광 + 초점의 칼날/필터</td><td>두 갈래 빛의 간섭 (마하-젠더·홀로그래픽)</td><td>배경 무늬 + 카메라 + 렌즈 — 거울 불필요</td></tr>
+              <tr><td>민감도 (주문)</td><td>중간 — Z로 조절</td><td>높음 — f/a로 조절 (µrad) 0.01~0.1 % 대비</td><td>매우 높음 — λ/100 위상 (n − 1 ~ 10⁻⁶)</td><td>중간 — 0.01~0.1 px ≈ 1~10 µrad</td></tr>
+              <tr><td>정량화 난점</td><td>부호 교대·회절·Z 의존 — 정량은 어렵다</td><td>포화(충격파)·적분 경로·절단율 영점</td><td>진동·온도 드리프트에 극도로 민감, 광량 적음</td><td>배경 무늬 품질·초점 흐림·알고리즘 잡음</td></tr>
+              <tr><td>시야·크기</td><td>거의 제한 없음 (평행광 구경)</td><td>거울 구경 D (보통 100~300 mm)</td><td>구경 제한, 정밀 광학대 필요</td><td>카메라 화각·배경 거리만큼 — 수 m~수 km</td></tr>
+              <tr><td>대표 용도</td><td>충격관·탄도 범위·충격파·폭발</td><td>풍동 표준 — 충격파·경계층·제트·화염</td><td>열전달·확산·농도장 정밀 측정</td><td>실외·대형·비침습 — AirBOS·레이저 절단·UAV</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">간섭계의 위상 민감도와 슐리렌 대비의 등가 환산: Δn = 10⁻⁶, L = 0.1 m, λ = 633 nm → 프린지 이동 0.16개. 슐리렌 같은 조건(∂ρ/∂x ~ 0.05 kg/m⁴, L = 0.3 m) → ε = 3.4 µrad. BOS의 0.1 px가 10 µrad인 설계는 9부 예제 4.</p>
+        </figure>
+        <p>표 7-4를 한 문장으로 줄이면: <strong>섀도우그래프는 가장 값싸고 충격파에 강하며, 슐리렌은 감도와 정량 조건이 균형 잡혀 있고, 간섭계는 가장 정밀하지만 가장 까다로우며, BOS는 광학계 없이 현장(하늘까지)을 잰다.</strong> 어느 하나가 다른 것을 대신하지 않는다 — 그래서 현장에서는 흔히 <strong>슐리렌으로 전체를 보고, 간섭계(또는 보정 렌즈·BOS)로 한 단면을 정밀 측정</strong>하며 서로를 검증한다.</p>
+
+        <h2 id="sec4">4. Z형 슐리렌 광학계 — 거울 · 초점거리 · 비점수차 · 코마 · 칼날에지</h2>
+        <h3 id="s4-1">4-1 그림 먼저 — Z형 배치의 부품 7가지</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f05-ztype-schematic.jpg" width="1300" height="723" loading="lazy" decoding="async" alt="Z형 슐리렌 광학계 모식도(점광원·포물면 거울 2매·시험부·칼날·카메라)">
+          <figcaption>그림 7-8. <strong>Z형(Z-type) 슐리렌</strong> 광학계의 모식도 — (1) 점광원(작은 구멍), (2) 첫 번째 포물면 거울, (3)·(4) 시험 영역(실험부), (5) 두 번째 포물면 거울, (6) 칼날에지, (7) 카메라 렌즈와 고속 카메라. 광원(1)이 거울(2)의 초점에서 EFL(유효초점거리)만큼 떨어져 있고, 거울(2)이 빛을 평행하게 만들어(초록선) 시험 영역(3·4)을 통과시킨 뒤, 거울(5)이 다시 초점으로 모아 칼날(6)에 상을 맺고 그 뒤를 카메라(7)가 찍는다. 두 거울은 빛을 「Z」자 모양으로 접어 놓았고, 축외각 α로 기울어져 있다(그림의 13° 표시). <span class="fig-src-line">E. G. Prisăcariu, R. A. Roșu, V. Drăgan, <i>Fringes, Flows, and Fractures—A Schlieren Study of Fluid and Optical Discontinuities</i>, Fluids 10(9) 243 (2025), Fig 1 · <a href="https://doi.org/10.3390/fluids10090243">doi:10.3390/fluids10090243</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Point-like light source</b> = 점광원 — 핀홀·슬릿을 지난 작은 빛 · <b>first / second parabolic mirror</b> = 첫·두 번째 포물면 거울(오목거울) · <b>experimental area / test area</b> = 시험 영역 — 유동이 들어가는 곳 · <b>knife-edge</b> = 칼날에지 — 초점에 놓여 빛의 일부를 가린다 · <b>camera lens and high-speed camera</b> = 카메라 렌즈와 고속 카메라 · <b>EFL</b> = 유효초점거리 — 평행광이 초점에 모이는 거리 · <b>α</b> = 축외각 — 거울이 광축에서 벗어난 각</span></figcaption>
+        </figure>
+        <p>그림 7-8이 슐리렌 장치의 기본 골격이다. 부품은 일곱 가지뿐이다: <strong>광원 → 첫 거울 → 시험부 → 둘째 거울 → 칼날 → 렌즈 → 카메라</strong>. 이 가운데 빛을 「평행하게 만드는 것」이 첫 번째 거울의 일(초점에 있는 점광원을 평행광으로)이고, 「다시 모아서 칼날에 상을 맺는 것」이 두 번째 거울의 일이다. 시험부에 유동이 없으면 칼날 뒤로 들어오는 빛의 브릿지(bridge)는 둥근 광원 상 한가운데에 칼날 끝이 걸쳐 있다. 유동이 생기면 각 점에서 꺾인 빛이 <strong>광원 상을 좌우로 밀어</strong>, 칼날이 그것을 더 통과시키거나 덜 통과시킨다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f06-ztype-color-setup.jpg" width="1300" height="727" loading="lazy" decoding="async" alt="진공 챔버의 Z형 컬러 슐리렌 장치 모식도(부품 번호 1~11)">
+          <figcaption>그림 7-9. 진공 챔버에 달린 <strong>Z형 컬러 슐리렌</strong> 장치의 실제 배치 — 1 Ls-W1 광원, 2 양볼록 렌즈(집광), 3 사각 조리개(광원 상을 만든다), 4 첫 포물면 거울, 5 챔버 바깥 벽에 되비친 빨간 광선, 6 원형 유리창(광학 창), 7 진공 챔버, 8 조사 대상 배기 제트(노즐), 9 두 번째 포물면 거울, 10 컬러 필터 보정 기구(칼날 대신 컬러 필터), 11 고속 카메라. 거울 4·9는 각각 EFL 거리에 놓이고, 거울과 광축이 이루는 축외각 α로 빛을 접는다. 렌즈 초점거리 f_lens와 2·f_lens 거리의 조리개가 광원을 정립·확대해 거울 초점(칼날 자리)에 작은 광원 상을 만든다. <span class="fig-src-line">E.-G. Prisăcariu, T. Prisecaru, <i>Quantitative Color Schlieren for an H2–O2 Exhaust Jet Developing in Air</i>, Fluids 9(1) 19 (2024), Fig 1 · <a href="https://doi.org/10.3390/fluids9010019">doi:10.3390/fluids9010019</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Ls-W1 light source</b> = 광원(할로겐 램프 Ls-W1) · <b>biconvex lens</b> = 양볼록 렌즈 — 빛을 모은다 · <b>square diaphragm</b> = 사각 조리개 — 광원 상(슬릿) 역할 · <b>parabolic mirror</b> = 포물면 거울(4·9) · <b>rays reflected back</b> = 챔버 외벽에 되비친 광선(빨간선) — 난반사 차단 필요 · <b>circular glass windows</b> = 원형 유리창 — 시험부 광학 창 · <b>vacuum chamber assembly</b> = 진공 챔버 조립체 · <b>investigated exhaust jet</b> = 조사 대상 배기 제트 · <b>color filter calibration mechanism</b> = 컬러 필터(및 보정) 기구 — 칼날 자리 · <b>high-speed camera</b> = 고속 카메라 · <b>EFL</b> = 유효초점거리 · <b>2·f_lens, f_lens</b> = 집광 렌즈 초점거리의 2배·1배 거리 · <b>α</b> = 영상면의 축외각</span></figcaption>
+        </figure>
+        <p>그림 7-9는 조금 더 완전한 실제 배치다. 그림 7-8에는 없던 <strong>집광 렌즈(2)와 조리개(3)</strong>가 보인다 — 조리개가 작은 구멍(슬릿) 역할을 해 거울의 초점에 「점광원 상」을 만들고, 이것이 있어야 칼날이 빛을 절반만 가릴 때 <strong>밝고 어둠의 해상도</strong>가 생긴다. 또 하나 눈여겨볼 것은 5번 「챔버 벽에 되비친 광선」이다 — 거울과 챔버 벽의 반사광이 카메라로 들어오면 배경이 뿌옇게 되어 대비가 죽는다. 실제 장치의 절반은 이 <strong>잡광 차단</strong>에 쓰인다.</p>
+        <h3 id="s4-2">4-2 부품마다 무엇을 하고, 무엇이 틀리면 어떻게 되나</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-5. Z형 슐리렌 시스템의 구성 요소 — 역할 · 고를 때의 기준 · 틀렸을 때의 증상</caption>
+            <thead><tr><th scope="col">부품</th><th scope="col">역할</th><th scope="col">고를 때의 기준</th><th scope="col">틀렸을 때의 증상</th></tr></thead>
+            <tbody>
+              <tr><td>광원 + 조리개(슬릿)</td><td>작은 「점광원 상」을 만든다. 그 폭 a가 감도 f/a를 정한다</td><td>충분히 밝고, 가능한 작은 슬릿(0.1~0.5 mm). 짧은 펄스(플래시·LED·레이저)</td><td>슬릿이 넓으면 대비↓(f/a↓); 좁으면 빛 부족·회절 무늬</td></tr>
+              <tr><td>집광 렌즈(콘덴서)</td><td>광원 빛을 모아 거울이 채우도록 만든다</td><td>개구수·통과 대역, 열 방지(적외선 필터)</td><td>조명이 고르지 않고 가장자리가 어둡다(비네팅)</td></tr>
+              <tr><td>첫 포물면 거울</td><td>점광원을 평행광으로 — 시험부를 균일하게 비춘다</td><td>초점거리 f(1~3 m), 구경 D(0.1~0.3 m), 표면 정밀도 λ/4~λ/8, f/# ≥ 8</td><td>구경 밖 시야가 잘림; 짧은 f는 코마↑·감도↓</td></tr>
+              <tr><td>시험부 · 창(window)</td><td>유동이 들어가는 곳. 창은 평면·평행해야 왜곡이 없다</td><td>창 두께 균일, 광축에 직각, 반사 방지(AR) 코팅</td><td>창이 기울면 코마·비점수차 추가; 반사광은 잡광</td></tr>
+              <tr><td>둘째 포물면 거울</td><td>평행광을 초점에 모아 칼날에 광원 상을 만든다</td><td>첫 거울과 같은 f·같은 D·같은 축외각(대칭 Z)</td><td>두 거울이 비대칭이면 코마가 칼날면에서 상쇄되지 않는다</td></tr>
+              <tr><td>칼날에지 · 컬러 필터</td><td>광원 상의 일부를 가려 꺾임을 밝기·색으로 바꾼다</td><td>미세 이송 스테이지(µm 단위), 절단율 50 %, 방향 0°/90°</td><td>절단율이 치우치면 양쪽 부호가 비대칭·한쪽 포화</td></tr>
+              <tr><td>영상 렌즈 + 카메라</td><td>시험부(또는 칼날면)의 상을 센서에 맺는다</td><td>f/#가 거울보다 커야(밝기) — 단, 초점은 시험부에</td><td>초점이 칼날면에 맞으면 시험부가 흐려진다</td></tr>
+              <tr><td>차광·진동 차단</td><td>잡광·건물 진동·열기류를 막는다</td><td>암막·배플, 광학대·방진, 시험부 주위의 열기 배기</td><td>밝기 띠가 흔들리고 충격파가 「물결」친다</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">실무에서 가장 흔한 실패 두 가지는 ① 칼날이 광원 상의 초점에서 벗어난 것(대비가 부족하고 밝기 얼룩이 생긴다), ② 거울을 축외각으로 크게 기울인 것(코마와 비점수차로 가장자리가 뭉개진다)이다.</p>
+        </figure>
+        <p>표 7-5의 마지막 줄(<strong>진동·잡광</strong>)은 장비 사양보다 사람 손이 더 자주 틀리는 곳이다. 슐리렌은 「빛의 꺾임」을 보므로 공기 중의 <strong>열기류(사람 체온·에어컨 바람·램프 열)</strong>가 시험부 광로에 들어오면 진짜 유동 위에 가짜 띠가 겹친다. 시험부 광로를 덮개·배풀로 막고, 시험부 근처의 램프·모터·발열체를 치우는 것이 광학 정렬만큼 중요하다(12부 체크리스트).</p>
+        <h3 id="s4-3">4-3 초점거리와 구경 — 감도와 시야의 맞바꿈</h3>
+        <p>거울의 <strong>초점거리 f</strong>는 감도를 정하는 가장 중요한 숫자다. 같은 꺾임 ε이 초점면에서 <strong>f·ε</strong>만큼의 광원 상 이동을 만들므로, f가 길수록(칼날면에서 더 많이 이동) 같은 미세 꺾임이 더 큰 밝기 변화를 만든다. 반면 시야(field of view)는 거울의 <strong>구경 D</strong>가 정한다 — 평행광이 지나는 원통의 지름이 D이므로 시험부 단면은 D 안에 들어와야 한다. 즉 <strong>f는 감도, D는 시야</strong>다.</p>
+        <p>또 하나의 숫자는 <strong>f/# = f/D</strong>(F 수)다. 축외각 θ로 쓰는 포물면 거울은 θ가 클수록(짧은 f/#) 코마·비점수차가 급격히 커지므로, 품질 좋은 슐리렌은 보통 <strong>f/8~f/16</strong>을 쓴다. 예를 들어 D = 200 mm, f = 1.5 m이면 f/7.5로 약간 어둡고, D = 150 mm, f = 2.0 m면 f/13.3으로 깨끗하다. 대신 f = 2 m 거울 두 매는 광로 길이가 4 m 이상 필요하다 — 실험실 크기와 맞바꿈이 생긴다. 그래서 큰 풍동에서는 그림 7-9처럼 <strong>평면 접이 거울(folding mirror)</strong>로 빛을 접어 공간을 아낀다.</p>
+        <h3 id="s4-4">4-4 수차 — 비점수차(astigmatism)와 코마(coma)</h3>
+        <div class="callout">
+          <strong>식 (6) — 축외 포물면 거울의 두 수차 — 비점수차와 코마</strong><br>
+          <img src="assets/img/meas-ch07-eq06.svg" alt="식 (6)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          포물면 거울은 광축 위에서만 완벽한 거울이다. 빛을 θ만큼 비스듬히(축외) 받으면 수평·수직 방향의 초점거리가 달라진다(비점수차): 접선(tangential) 초점 f_t = f cosθ, 구심(sagittal) 초점 f_s = f/cosθ, 그 차이는 Δf ≈ f θ². 또 축외 점광원이 혜성 꼬리처럼 번지는 코마(coma)가 생기며 그 흐림 지름은 3 θ D²/(16 f)다. 둘 다 θ와 D²에 급히 커지므로 <strong>축외각을 작게, f/#를 크게</strong> 하는 것이 슐리렌 거울의 기본 처방이다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-own4-aberration.jpg" width="1700" height="666" loading="lazy" decoding="async" alt="비점수차와 코마의 축외각·구경 의존 계산 그래프">
+          <figcaption>그림 7-10. (a) <strong>비점수차</strong> — 초점거리 f = 1.0·1.5·2.0 m의 구면(포물면) 거울을 축외각 θ로 쓸 때 접선-구심 초점 분리 Δf [mm]. θ = 10°에서 f = 1.5 m면 Δf ≈ 46 mm, θ = 20°면 190 mm. 작은 θ로 쓰면 Δf가 θ²로 줄어든다. (b) <strong>코마</strong> — f = 1.5 m 거울에서 구경 D = 100·150·200 mm일 때 축외각 θ에 따른 코마 흐림 지름 [mm]. D = 200 mm·θ = 10°면 0.17 mm로, 화소 크기의 30배가 넘어 점광원이 혜성처럼 번진다. 그래서 실용 슐리렌은 θ를 5~15°로, f/#를 8~16으로 잡는다. <span class="fig-src-line">자체 계산 · schlieren_bos_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Δf</b> = 접선–구심 초점 분리 [mm] · <b>θ</b> = 축외각 [°] · <b>d_coma</b> = 코마 흐림 지름 [mm] · <b>D</b> = 거울 구경 [mm] · <b>f</b> = 초점거리 [m]</span></figcaption>
+        </figure>
+        <p>그림 7-10이 말하는 것을 실무로 옮기면 이렇다. ① <strong>코마는 칼날면에서 상쇄된다</strong> — 두 포물면 거울을 같은 초점거리·같은 축외각으로 대칭 Z자로 놓으면 첫 거울이 만든 코마를 둘째 거울이 반대 부호로 되돌린다(이것이 Z형이 표준이 된 가장 큰 이유다). ② <strong>비점수차는 상쇄되지 않는다</strong> — 접선 초점과 구심 초점이 축외각만큼 떨어져 있으므로, <strong>수직 칼날은 접선 초점면에, 수평 칼날은 구심 초점면에</strong> 놓아야 한다. ③ 그래서 한 번에 <strong>수평·수직 두 방향의 기울기를 같은 선명도로</strong> 보기는 어렵다 — 한 방향을 선명하게 잡으면 다른 방향은 어느 정도 흐려진다.</p>
+        <div class="callout"><b>비점수차와 칼날 방향 — 초점면을 맞추는 규칙</b><br>
+포물면 거울을 축외각 θ로 쓰면 접선 초점면(tangential focus)과 구심 초점면(sagittal focus)이 Δf ≈ fθ²만큼 떨어져 있다. <strong>수직 칼날(수평 기울기 ∂ρ/∂x를 봄)은 접선 초점면</strong>에, <strong>수평 칼날(수직 기울기 ∂ρ/∂y를 봄)은 구심 초점면</strong>에 칼날과 광원 슬릿을 놓는다. 두 방향을 동시에 보려면 두 개의 서로 다른 초점 위치를 함께 쓸 수 없으므로, 대부분은 한 방향(수평 기울기)만 잡고 수직 방향은 포기한다 — 또는 컬러 필터로 약간 흐린 상태를 감수한다.</div>
+        <h3 id="s4-5">4-5 칼날에지 방향과 절단율 — 감도·부호·포화를 정하는 세 손잡이</h3>
+        <p>칼날은 단지 「빛을 가리는 막대」가 아니라 <strong>빛의 꺾임을 밝기로 바꾸는 변환기</strong>다. 칼날에 관련된 세 가지 손잡이가 있다: <strong>방향</strong>, <strong>절단율</strong>, <strong>칼날면의 초점</strong>.</p>
+        <p>① <strong>방향</strong>: 칼날 모서리가 세로로 서 있으면 화면의 <strong>가로 방향 밀도 기울기(∂ρ/∂x)</strong>에 민감하고, 수평이면 <strong>세로 방향(∂ρ/∂y)</strong>에 민감하다. 45°로 돌리면 대각선 방향의 합을 본다. 그래서 「위로 뜨는 열기둥」은 칼날을 세로로 두면 좌우 대비가 잘 보이지만, 수평으로 두면 위아래 기울기만 보여 종종 거의 사라진다(그림 7-12의 촛불이 그 예다). ② <strong>절단율(s/w)</strong>: 광원 상의 폭 w 가운데 칼날이 가리는 비율 s. <strong>50 %</strong>에서 유동이 없을 때 화면이 중간 회색이고, 빛이 한쪽으로 꺾이면 밝아지고 반대로 꺾이면 어두워진다 — 양쪽 부호가 대칭이다. 60~80 %로 더 가리면 한쪽(어두워지는 쪽)은 빨리 검게 포화되고 반대쪽은 더 밝게 보인다 — 미세한 밝아짐을 강조할 때 쓴다. ③ <strong>초점</strong>: 칼날은 반드시 둘째 거울의 초점(광원 상이 가장 작게 맺히는 곳)에 있어야 한다. 초점을 벗어나면 상이 퍼져 절단이 완만해지고 대비가 준다.</p>
+        <div class="callout">
+          <strong>식 (4) — 슐리렌 대비 — 굴절각이 밝기 변화로 바뀌는 식</strong><br>
+          <img src="assets/img/meas-ch07-eq04.svg" alt="식 (4)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          슬릿(광원 상의 폭)을 a, 초점거리 f라고 하면, 굴절각 ε이 초점면의 광원 상을 f·ε만큼 옮기고, 그것이 광원 상 폭 a에 대한 비만큼 밝기를 바꾼다 — ΔI/I₀ = fε/a. 여기에 ε = (K L/n)∂ρ/∂x를 넣으면 왼쪽 식이 된다. 비례상수 <strong>S = f/a</strong>가 감도 [rad⁻¹]다: f = 1.5 m, a = 0.5 mm면 S = 3,000 rad⁻¹(1 rad 굴절각이 대비 3,000배 → 1 µrad이 0.3 % 대비). 같은 식을 뒤집으면 밝기 변화에서 굴절각을 읽을 수 있다.
+        </div>
+        <div class="callout">
+          <strong>식 (7) — 포화 한계와 최소 검출 굴절각 — 동적 범위의 두 끝</strong><br>
+          <img src="assets/img/meas-ch07-eq07.svg" alt="식 (7)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          절단율 50 %에서 대비가 +100 %(하얗게) 또는 −100 %(검게)에 닿는 굴절각이 ±a/(2f)다 — 그보다 큰 꺾임은 밝기가 더 변하지 않아 <strong>포화</strong>한다(충격파가 늘 그렇다). 반대로 잡음이 1 % 수준인 카메라가 겨우 읽는 굴절각은 ε_min ≈ 0.01·a/f. 그 비는 ε_max/ε_min ≈ 50배로, 슐리렌의 「동적 범위」는 약 50배(약 두 자릿수, 34 dB)다. f = 1.5 m·a = 0.5 mm면 +167 µrad와 3.3 µrad — 이 범위 밖은 각각 포화(위)와 잡음(아래)이다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-own3-schlieren-sensitivity.jpg" width="1700" height="666" loading="lazy" decoding="async" alt="칼날 대비의 포화 곡선과 최소 검출 굴절각 계산 그래프">
+          <figcaption>그림 7-11. (a) <strong>칼날 대비</strong> ΔI/I₀ = f·ε/a를 굴절각 ε(0~250 µrad)에 대해 그린 것 — 초점거리 f = 1.0·1.5·2.0 m, 슬릿 폭 a = 0.5 mm. 직선으로 오르다가 ±100 %에서 포화한다: f = 1.5 m는 ε = 167 µrad(±a/2f)에서, f = 2.0 m는 125 µrad에서 포화한다. 기울기가 곧 감도 S = f/a다. (b) <strong>1 % 대비 최소 굴절각</strong> ε_min = 0.01·a/f [µrad]와 초점거리 f(0.5~4 m) — 슬릿이 좁을수록(a = 0.2 mm), 초점거리가 길수록 작은 굴절각을 본다. f = 1.5 m·a = 0.5 mm면 ε_min = 3.3 µrad(점) — 예제 2의 답이다. 「감도를 올리려면 f를 늘리고 a를 줄여라」, 그러나 a를 줄이면 빛이 부족하고 f를 늘리면 장치가 길어진다. <span class="fig-src-line">자체 계산 · schlieren_bos_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ΔI/I₀</b> = 상대 밝기 변화(대비) · <b>ε [µrad]</b> = 굴절각 [µrad] · <b>ε_min</b> = 1 % 대비를 만드는 최소 굴절각 [µrad] · <b>f [m]</b> = 오목거울 초점거리 [m] · <b>a [mm]</b> = 광원 슬릿 폭 [mm]</span></figcaption>
+        </figure>
+        <p>그림 7-11이 4부의 결론을 한 장에 담고 있다. ① <strong>대비는 굴절각에 직선 비례</strong>하다가 ±100 %에서 평평해진다 — 평평해진 곳(포화)에서는 밝기가 같은 검정·흰색이 되어 <strong>얼마나 강한지 알 수 없다</strong>(충격파가 늘 그렇다, 표 7-3). ② 같은 f라도 슬릿 a를 반으로 줄이면 감도가 두 배(ε_min이 반)가 되지만 통과하는 빛이 반으로 줄어 노광을 두 배 늘려야 한다. ③ f를 두 배로 늘리면 감도 두 배 — 대신 거울 두 매의 거리가 두 배(광로 4 m → 8 m)가 된다. 「감도 · 광량 · 공간」의 세 모서리 중 둘을 고르고 하나를 내주는 것이 슐리렌 설계다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-6. 칼날 절단율과 영점 — 밝기·대비·동적 범위</caption>
+            <thead><tr><th scope="col">절단율 (가리는 비)</th><th scope="col">유동 없을 때 밝기</th><th scope="col">밝아지는 최대 꺾임</th><th scope="col">어두워지는 최대 꺾임</th><th scope="col">특징 · 쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>0 % (칼날 없음)</td><td>가득 (포화)</td><td>—</td><td>—</td><td>섀도우그래프와 같다 — 무늬가 공간 이동으로만 보인다</td></tr>
+              <tr><td>25 %</td><td>75 %</td><td>ε = +0.25 a/f</td><td>ε = −0.75 a/f</td><td>밝은 쪽 강조. 밝은 배경에서 미세 유동을 찾을 때</td></tr>
+              <tr><td>50 % (표준)</td><td>50 % (중간 회색)</td><td>ε = +0.5 a/f</td><td>ε = −0.5 a/f</td><td>양쪽 부호 대칭·최대 동적 범위 — 정량·일반 용도</td></tr>
+              <tr><td>75 %</td><td>25 %</td><td>ε = +0.75 a/f</td><td>ε = −0.25 a/f</td><td>어두운 쪽 강조 — 약한 팽창(밝아짐)을 살릴 때</td></tr>
+              <tr><td>100 % (완전 차단)</td><td>0</td><td>ε = +a/f</td><td>—</td><td>어두운 배경 — 발광(화염·플라스마)이 섞일 때</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">절단율 s/w에서 양쪽 부호의 포화 한계는 각각 +(1 − s/w)·(a/f), −(s/w)·(a/f)다. 50 %에서 ±a/(2f)로 대칭이며, 이 값이 식 (7)의 ε_max다. 절단율을 바꾸면 영점(회색)이 이동하므로 같은 컬러·같은 명암으로 보이던 유동이 다르게 보일 수 있다.</p>
+        </figure>
+
+        <h2 id="sec5">5. 칼날 · 컬러 슐리렌 · 집속 슐리렌 — 한 방향에서 한 단면으로</h2>
+        <h3 id="s5-1">5-1 그림 먼저 — 칼날 슐리렌의 촛불 열기둥</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f07-knife-candle-flame.jpg" width="1150" height="1171" loading="lazy" decoding="async" alt="칼날에지 슐리렌으로 찍은 대두 촛불의 열기둥">
+          <figcaption>그림 7-12. 전통적인 <strong>칼날에지 절단</strong>으로 찍은 대두(soy wax) 촛불의 슐리렌 사진 — 촛불 위로 뜨거운 기체가 부력 대류로 <strong>세로 기둥</strong>을 만들며 솟는다. 칼날이 세로 방향 기울기에 민감하므로 좌우(가로 방향) 기울기를 밝고 어두운 띠로 찍는데, 위로 올라가는 〈∂ρ/∂x〉 방향 기울기가 뚜렷해진다. 불꽃 근처는 매끄러운 층류 핵이고 위로 갈수록 주위 공기를 끌어들이며 작은 난류 구조가 생긴다. 정지 공기, 에어컨 없음, 상온 ≈ 25 °C에서 촬영. <span class="fig-src-line">E. G. Prisăcariu, R. A. Roșu, V. Drăgan, <i>Fringes, Flows, and Fractures—A Schlieren Study of Fluid and Optical Discontinuities</i>, Fluids 10(9) 243 (2025), Fig 9 · <a href="https://doi.org/10.3390/fluids10090243">doi:10.3390/fluids10090243</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>knife-edge cutoff</b> = 칼날에지 절단 — 전통적 방식 · <b>thermal plume</b> = 열기둥 — 뜨거운 기체가 솟는 기둥 · <b>buoyant convection</b> = 부력 대류 — 데워진 공기가 떠오르는 흐름 · <b>laminar core</b> = 층류 핵 — 불꽃 바로 위 매끄러운 부분</span></figcaption>
+        </figure>
+        <p>그림 7-12는 「칼날 방향」의 실제를 보여 준다. 같은 촛불을 컬러 슐리렌으로 찍으면(이 논문의 Fig 8) 불꽃 주위가 고리 모양 색 띠로 보이지만, 칼날로 찍으면 <strong>가로 방향 기울기</strong>가 강조되어 세로로 솟는 기둥이 고대비로 드러난다. 즉 <strong>칼날은 「어느 방향의 기울기를 보겠다」는 선택</strong>이고, 그 방향을 바꾸면 같은 유동이 전혀 다른 그림이 된다. 촛불 열기둥처럼 축대칭(원형)인 대상은 좌우 어느 쪽이든 대칭으로 보이지만, 비행기 날개 위의 경사 충격파처럼 비대칭인 대상은 칼날 방향이 곧 「보이느냐 마느냐」다.</p>
+        <h3 id="s5-2">5-2 컬러·레이보우 슐리렌 — 꺾임의 크기와 방향을 색으로</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f08-rainbow-schlieren-jet.jpg" width="1150" height="1127" loading="lazy" decoding="async" alt="레이보우 컬러 슐리렌으로 찍은 NPR 2.40 초음속 제트 두 개(주황=팽창, 파랑=압축)">
+          <figcaption>그림 7-13. 무지개(레이보우) 컬러 필터를 칼날 대신 쓴 슐리렌 사진 — NPR = 2.40에서 초음속으로 팽창한 제트 두 개를 나란히(왼쪽 LU48P, 오른쪽 LU48 노즐). <strong>주황 = 팽창</strong>, <strong>파랑 = 압축</strong>, <strong>초록 = 꺾임 없음(중성 배경)</strong>. 세로 흰 눈금이 노즐 출구에서 잰 무차원 거리 X/D(0.5~2.5)이고, 각 셀마다 팽창(주황 셰브런)과 압축(파랑)이 교대하는 <strong>충격 다이아몬드</strong>가 색으로 보인다. 노즐 끝 조건이 다른 두 노즐의 셀 길이와 모양 차이를 바로 비교할 수 있다. <span class="fig-src-line">M. T. Trumper, P. Behrouzi, J. J. McGuirk, <i>Influence of Nozzle Exit Conditions on the Near-Field Development of High Subsonic and Underexpanded Axisymmetric Jets</i>, Aerospace 5(2) 35 (2018), Fig 20 · <a href="https://doi.org/10.3390/aerospace5020035">doi:10.3390/aerospace5020035</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>NPR = 2.40</b> = 노즐 압력비 2.40 (정체압 ÷ 대기압) · <b>LU48P / LU48</b> = 노즐 이름(연장관 유무가 다른 두 수렴 노즐) · <b>X/D</b> = 노즐 출구 지름으로 나눈 축 방향 거리 · <b>orange</b> = 주황 — 팽창(밀도 내려감) · <b>blue</b> = 파랑 — 압축(밀도 올라감) · <b>green</b> = 초록 — 꺾임 없는 중성 배경</span></figcaption>
+        </figure>
+        <p>그림 7-13은 「컬러 슐리렌」이 무엇을 해 주는지 잘 보여 준다. 흑백 슐리렌에서는 충격 다이아몬드가 밝고 어두운 띠이지만 어느 쪽이 압축이고 어느 쪽이 팽창인지 한눈에 알기 어렵다. <strong>컬러 필터</strong>는 광원 상의 여러 위치에 다른 색을 배치해 두고, 꺾임이 광원 상을 이동시키면 <strong>색이 바뀌게</strong> 만든다. 레이보우(무지개) 필터는 광원 상의 한 방향으로 빨강→노랑→초록→파랑을 이어 놓아, 꺾임의 <strong>크기와 방향</strong>이 색상(hue)으로 바로 읽히게 한다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f09-color-filter-decompose.jpg" width="1150" height="281" loading="lazy" decoding="async" alt="컬러 필터의 R·G·B 채널 분해와 합성 결과">
+          <figcaption>그림 7-14. 컬러 필터의 분해와 조합 — <strong>Red channel</strong>(빨강 성분)·<strong>Green channel</strong>(초록 성분)·<strong>Blue channel</strong>(파랑 성분)을 따로 인쇄한 필름을 겹치고, <strong>Transparent film tint</strong>(투명 필름 색조)를 더하면 <strong>Resulted positive film projection</strong>(결과 양화 필름 투영) — 왼쪽 초록에서 오른쪽 자주색으로 가는 연속 그라디언트 필터가 된다. 카메라와 인쇄의 색 채널을 거치면서 원하는 색 변화(빨강→초록→파랑)를 얻도록 각 채널의 밝기 분포를 설계한 것이다. <span class="fig-src-line">E.-G. Prisăcariu, T. Prisecaru, <i>Quantitative Color Schlieren for an H2–O2 Exhaust Jet Developing in Air</i>, Fluids 9(1) 19 (2024), Fig 2 · <a href="https://doi.org/10.3390/fluids9010019">doi:10.3390/fluids9010019</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Red channel / Green channel / Blue channel</b> = 빨강·초록·파랑 채널 — 색 필터를 이루는 세 성분 · <b>Transparent film tint</b> = 투명 필름 색조 — 채널을 합칠 때 더하는 색 · <b>Resulted positive film projection</b> = 완성된 양화 필름 투영 — 최종 컬러 필터</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f10-color-calibration-curves.jpg" width="1200" height="551" loading="lazy" decoding="async" alt="컬러 슐리렌 보정 곡선(세 화소의 R/G 대 B/R 고리)">
+          <figcaption>그림 7-15. 컬러 슐리렌의 <strong>보정 곡선</strong> — 서로 이웃한 화소 세 개(Pixel 1 [320, 294], Pixel 2 [321, 295], Pixel 3 [322, 296])에 대해, 보정판의 각 구멍을 지날 때의 <strong>R/G</strong>(세로축 0.75~1.1)와 <strong>B/R</strong>(가로축 1.5~1.8) 색 비를 이은 닫힌 고리. 색 비가 꺾임(위치)에 따라 한 바퀴 도는 것이 컬러 슐리렌의 원리이며, 이 고리를 미리 재 두면 영상의 색 비에서 <strong>굴절각을 거꾸로 읽는다</strong>. 세 화소의 고리가 거의 겹치는 것이 보정의 재현성을 보여 준다. <span class="fig-src-line">E.-G. Prisăcariu, T. Prisecaru, <i>Quantitative Color Schlieren for an H2–O2 Exhaust Jet Developing in Air</i>, Fluids 9(1) 19 (2024), Fig 7 · <a href="https://doi.org/10.3390/fluids9010019">doi:10.3390/fluids9010019</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>R/G</b> = 빨강÷초록 색 비 · <b>B/R</b> = 파랑÷빨강 색 비 · <b>Pixel 1 [320, 294]</b> = 화소 (320, 294) 위치의 보정 곡선</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-7. 컬러 슐리렌 필터의 방식 — 무엇을 색으로 바꾸는가</caption>
+            <thead><tr><th scope="col">방식</th><th scope="col">필터 모양</th><th scope="col">읽는 것</th><th scope="col">장점</th><th scope="col">한계</th></tr></thead>
+            <tbody>
+              <tr><td>2색(반반) 필터</td><td>광원 상을 두 색(예: 빨강/초록)으로 반 가름</td><td>꺾임의 <strong>부호(방향)</strong>만 — 압축=빨강, 팽창=초록</td><td>가장 간단, 충격파·팽창의 방향이 한눈에</td><td>크기는 모른다 — 색이 두 가지만</td></tr>
+              <tr><td>3색·삼각 필터</td><td>빨강·초록·파랑 세 구역을 삼각/삼각형으로</td><td>방향 + 대략적 크기</td><td>압축·팽창·중성의 3구분</td><td>색 공간이 좁아 크기 정량은 거침</td></tr>
+              <tr><td>레이보우(무지개)·그라디언트 필터</td><td>한 방향으로 연속 색 그라디언트</td><td>꺾임의 <strong>크기와 방향</strong>을 색상으로</td><td>정량 가능 — 보정 곡선으로 ε을 읽는다(그림 7-14·7-15)</td><td>3D 유동·색 포화·카메라 색 보정 오차에 민감(정확도 75 % 수준)</td></tr>
+              <tr><td>격자(grid) 필터</td><td>주기적 격자 무늬</td><td>큰 꺾임도 겹치지 않게(위상 펼침)</td><td>동적 범위 넓다</td><td>해석(위상 풀기)이 복잡</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">Prisăcariu·Prisecaru(2024)는 H₂–O₂ 배기 제트에 보정 컬러 슐리렌을 적용해 2D 유동에서는 97~98 % 정확도를 얻었지만 3D 유동에서는 75 % 수준으로 떨어졌다고 보고했다. 컬러 슐리렌은 「보기에 좋은」 그림이 아니라 「색 비를 보정 곡선으로 읽는 정량 기법」이며, 그 조건(2D·보정·조명 균일)을 지킬 때만 정량이다.</p>
+        </figure>
+        <h3 id="s5-3">5-3 집속 슐리렌 — 시험부의 얇은 한 단면만 잡기</h3>
+        <p>보통 슐리렌은 평행광이 지나는 <strong>두께 L 전체</strong>에서 일어난 꺾임을 한 장에 겹쳐 찍는다. 풍동 시험부 창의 얼룩, 창 근처의 경계층, 옆에서 들어오는 열기둥까지 모두 배경에 겹친다. <strong>집속 슐리렌(focusing schlieren)</strong>은 이 문제를 「광학적 단면 선택」으로 푼다 — <strong>여러 개의 가는 슬릿 광원(source grid)과 그 「네거티브」인 절단 격자(cutoff grid)</strong>를 짝지어 두고, <strong>초점이 맞는 평면</strong>에서만 슬릿과 절단 격자가 1:1로 정렬되게 한다. 초점면 밖의 밀도 기울기는 격자에서 어긋나 흐려지므로 사라진다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f11-focusing-principle.jpg" width="1300" height="532" loading="lazy" decoding="async" alt="집속 슐리렌 원리 모식도(광원 격자·초점면·절단 격자·영상면)">
+          <figcaption>그림 7-16. 집속 슐리렌의 원리 — 격자(Source grid) 위의 <strong>가느다란 슬릿 광원 하나(Single slit light source on source grid)</strong>에서 나온 빛이 <strong>초점면(Plane of focus)</strong>의 밀도 기울기에 의해 <strong>굴절각 ε</strong>만큼 휜 뒤, <strong>슐리렌 렌즈</strong>를 지나 <strong>절단 격자(Cutoff grid, 광원 격자의 네거티브)</strong>에 맺히고 <strong>영상면(Image plane, 조절 가능)</strong>에 상을 만든다. 초점면이 광원 격자와 절단 격자의 공액면이 되도록 L·l·L′·l′ 거리를 맞춘다. 초점면 위의 꺾임만 슬릿↔절단 격자의 어긋남을 만들어 밝기를 바꾸고, 초점면 밖의 꺾임은 여러 슬릿에서 서로 어긋나 흐려진다 — 이것이 「얇은 단면만 보는」 원리다. <span class="fig-src-line">M. Passmann, S. aus der Wiesche, F. Joos, <i>Focusing Schlieren Visualization of Transonic Turbine Tip-Leakage Flows</i>, Int. J. Turbomach. Propuls. Power 5(1) 1 (2020), Fig 1 · <a href="https://doi.org/10.3390/ijtpp5010001">doi:10.3390/ijtpp5010001</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Source grid</b> = 광원 격자 — 가는 슬릿들의 배열 · <b>Single slit light source on source grid</b> = 광원 격자 위의 가는 슬릿 하나 · <b>Plane of focus</b> = 초점면 — 또렷이 보이는 단면 · <b>Deflection angle ε</b> = 굴절각 ε — 그 단면에서 빛이 휜 각 · <b>Schlieren lens</b> = 슐리렌 렌즈 — 초점을 맺는 렌즈 · <b>Cutoff grid (negative of source grid)</b> = 절단 격자 — 광원 격자의 네거티브(반대 무늬) · <b>Image plane (adjustable)</b> = 영상면 — 조절 가능한 카메라 면 · <b>L, l, L′, l′</b> = 광원–초점면–렌즈–영상면 사이의 거리</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f12-focusing-layout-data.jpg" width="1300" height="488" loading="lazy" decoding="async" alt="집속 슐리렌 시스템 배치와 부품 사양(프레넬 렌즈·광원 격자·슐리렌 렌즈·절단 격자)">
+          <figcaption>그림 7-17. 실제 집속 슐리렌 시스템의 배치와 주요 부품 사양 — <strong>Extended light source</strong>(LED 배열 70 W), <strong>Fresnel lens</strong>(d = 317 mm, F = 213 mm)로 빛을 모아 <strong>Source grid</strong>에 비추고, 그 격자가 <strong>Test section</strong>의 초점면(Plane of focus)을 지나 <strong>Schlieren lens</strong>(F = 85 mm, f/1.4)로 <strong>Cutoff grid</strong>에 맺히고, <strong>Image plane</strong>(Fresnel lens d = 264 mm, F = 317 mm) 뒤의 <strong>High speed camera</strong>가 찍는다. 이 장치의 심도는 또렷한 부분 ±0.3 mm, 흐린 부분 ±3.9 mm — 시험부 76 mm 폭 안에서 「한 단면」만 잡는다. <span class="fig-src-line">M. Passmann, S. aus der Wiesche, F. Joos, <i>Focusing Schlieren Visualization of Transonic Turbine Tip-Leakage Flows</i>, Int. J. Turbomach. Propuls. Power 5(1) 1 (2020), Fig 2 · <a href="https://doi.org/10.3390/ijtpp5010001">doi:10.3390/ijtpp5010001</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Extended light source (LED array, 70 W)</b> = 면광원 — LED 배열 70 W · <b>Fresnel lens</b> = 프레넬 렌즈 — 빛을 고르게 모으는 렌즈 · <b>Source grid</b> = 광원 격자(슬릿 배열) · <b>Test section / Plane of focus</b> = 시험부 / 초점면 · <b>Schlieren lens</b> = 슐리렌 렌즈(F = 85 mm, f/1.4) · <b>Cutoff grid</b> = 절단 격자 · <b>Image plane</b> = 영상면 · <b>High speed camera</b> = 고속 카메라</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f13-safs-schematic.jpg" width="1300" height="480" loading="lazy" decoding="async" alt="자기정렬 집속 슐리렌(SAFS) 광학계 모식도(빨강=첫 통과, 초록=둘째 통과)">
+          <figcaption>그림 7-18. <strong>자기정렬 집속 슐리렌(SAFS, self-aligned focusing schlieren)</strong>의 모식도 — 빨간 선은 첫 번째 통과(first-pass), 초록 선은 두 번째 통과(second-pass) 빛이다. LED(16 mm 집광 렌즈)가 <strong>Object Plane #1</strong>의 1 c/mm <strong>Ronchi ruling</strong>(격자)을 비추고, <strong>Polarizing Beamsplitter Cube</strong>와 <strong>Polarizing 필터</strong>가 빛을 한 광축 안에서 왕복시킨다(자기정렬 — 두 격자를 손으로 맞출 필요가 없다). <strong>f = 300 mm Plano-Convex Lens</strong>와 <strong>Field Lenses(Nikon 300 mm f/2.8)</strong>가 광원 격자를 <strong>Object Plane #3</strong>에, 반사되어 돌아온 빛을 <strong>Image Plane #1·#2</strong>와 <strong>Relay Lens(Zeiss 85 mm f/1.4)</strong>·<strong>Camera Sensor</strong>에 맺는다. 0.25° 글래스 Rochon 프리즘과 λ/4 파장판이 편광을 돌린다. 전체 길이는 1.2 m, 시험부 76.2 mm에서 초점면 밖은 흐려진다. <span class="fig-src-line">P. A. Lax, S. B. Leonov, <i>Application of High-Speed Self-Aligned Focusing Schlieren System for Supersonic Flow Velocimetry</i>, Aerospace 11(8) 603 (2024), Fig 1 · <a href="https://doi.org/10.3390/aerospace11080603">doi:10.3390/aerospace11080603</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Reflective Diffuser</b> = 반사형 확산판 · <b>λ/4 Wave Film</b> = λ/4 파장판 — 편광을 돌린다 · <b>Plane Mirror</b> = 평면 거울 · <b>Window</b> = 시험부 창 · <b>Field Lenses (Nikon 300 mm f/2.8)</b> = 필드 렌즈 — 시야를 넓히는 렌즈 · <b>15 deg FWHM Holographic Diffuser</b> = 15° 반값전폭 홀로그래픽 확산판 · <b>Object Plane #3</b> = 물체면 3 — 광원 격자의 상이 맺히는 곳 · <b>0.25 deg Glass/Quartz Rochon Prism</b> = 0.25° 로숑 프리즘 — 편광 분리 · <b>1 c/mm Ronchi Ruling</b> = 1선/mm 론치 격자 — 슬릿 배열 · <b>Image Plane #1 / #2</b> = 영상면 1·2 · <b>Object Plane #2</b> = 물체면 2 · <b>Polarizing Beamsplitter Cube</b> = 편광 빔스플리터 큐브 · <b>Linear Polarizers</b> = 선형 편광 필터 · <b>f = 300 mm Plano-Convex Lens</b> = f = 300 mm 평볼록 렌즈 · <b>Relay Lens Zeiss 85 mm f/1.4</b> = 릴레이 렌즈(Zeiss 85 mm f/1.4) · <b>f = 16 mm Condenser Lens</b> = f = 16 mm 집광 렌즈 · <b>LED</b> = 발광다이오드 광원 · <b>Camera Sensor</b> = 카메라 센서 · <b>Image Plane #3</b> = 영상면 3</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f14-safs-single-pulse.jpg" width="1150" height="937" loading="lazy" decoding="async" alt="SAFS 단일 펄스 슐리렌 영상 4장(박리·뱃머리 충격파·전단층·경계층 표지)">
+          <figcaption>그림 7-19. SAFS로 찍은 <strong>단일 펄스</strong> 자기정렬 집속 슐리렌 영상 네 장 — (a) 원통에 초점을 맞춘 가공 없는 원영상, (b) 같은 면의 정규화 영상, (c) 근단 창 경계층에서 5 mm 떨어진 면에 초점, (d) 원단 창 경계층에서 5 mm 떨어진 면에 초점. (b)에 <strong>박리 충격파(Separation Shock)</strong>·<strong>뱃머리 충격파(Bow Shock)</strong>·<strong>전단층(Shear Layer)</strong>·<strong>경사 충격파(Oblique Shock)</strong>·<strong>난류 경계층(Turbulent Boundary Layer)</strong>이 모두 이름 붙어 있고, (c)·(d)는 창 앞뒤의 <strong>반사 뱃머리 충격파 자국(Footprint of Reflected Bow Shock)</strong>만 다른 깊이에서 선명해진다. 초점면을 5 mm 옮기면 보이는 구조가 바뀐다 — 집속 슐리렌이 「깊이 방향의 단층 촬영」을 한다는 뜻이다. (b)의 눈금 막대 1 cm. <span class="fig-src-line">P. A. Lax, S. B. Leonov, <i>Application of High-Speed Self-Aligned Focusing Schlieren System for Supersonic Flow Velocimetry</i>, Aerospace 11(8) 603 (2024), Fig 6 · <a href="https://doi.org/10.3390/aerospace11080603">doi:10.3390/aerospace11080603</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Separation Shock</b> = 박리 충격파 — 경계층이 떨어지며 생긴 충격파 · <b>Bow Shock</b> = 뱃머리 충격파 · <b>Shear Layer</b> = 전단층 · <b>Oblique Shock</b> = 경사 충격파 · <b>Turbulent Boundary Layer</b> = 난류 경계층 · <b>Footprint of Reflected Bow Shock</b> = 반사 뱃머리 충격파의 자국 · <b>1 cm</b> = 눈금 막대 1 cm</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-8. 보통 슐리렌 vs 격자형 집속 슐리렌 vs 자기정렬 집속 슐리렌(SAFS)</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">보통 Z형 슐리렌</th><th scope="col">격자형 집속 슐리렌(Weinstein)</th><th scope="col">자기정렬 집속 슐리렌(SAFS)</th></tr></thead>
+            <tbody>
+              <tr><td>보는 두께</td><td>빛이 지나는 L 전체(수십 cm~m)</td><td>초점면 ±수 mm (심도 조절 가능)</td><td>초점면 ±수 mm — 창·창 경계층 등 면외 구조를 흐린다</td></tr>
+              <tr><td>광원 · 절단</td><td>점광원(슬릿) + 칼날에지 1장</td><td>슬릿 격자 + 같은 모양의 절단 격자</td><td>Ronchi 격자 1장을 편광 빔스플리터로 왕복 — 「자기정렬」</td></tr>
+              <tr><td>정렬 난이도</td><td>보통 (칼날을 µm 단위로)</td><td>어렵다 — 두 격자를 수 µm 정밀도로 겹쳐야 한다</td><td>쉽다 — 한 광축 안에서 자동으로 겹친다</td></tr>
+              <tr><td>크기</td><td>f = 1~3 m 거울 두 매 (광로 4~6 m)</td><td>렌즈·격자 조합 — 접을 수 있다</td><td>1.2 m 길이 한 광축 — 차량·풍동에 싣기 좋다</td></tr>
+              <tr><td>속도</td><td>플래시·Q스위치 레이저로 ns 단위 순간 포착 가능</td><td>광량이 적어 고속은 어렵다</td><td>500 kHz(2 µs 간격)·200 ns 펄스까지 보고 (그림 7-22)</td></tr>
+              <tr><td>주 용도</td><td>풍동 전체 유동, 충격파·제트</td><td>터빈 블레이드·날개 끝 누설 와류(그림 7-16~7-17)</td><td>초음속 경계층·창면 제거·대형 풍동의 좁은 관심면</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">집속 슐리렌의 심도는 격자 주기·렌즈 초점거리·개구수로 조절한다. Passmann 등(2020)의 장치는 또렷한 심도 ±0.3 mm, 흐린 심도 ±3.9 mm였고, Lax·Leonov(2024)의 SAFS는 76.2 mm 시험부에서 경계층 깊이의 미세 구조를 500 kHz로 찍었다.</p>
+        </figure>
+        <p>그림 7-19(6부에서 다룰 SAFS 영상)을 미리 보면, SAFS는 <strong>초점면을 5 mm 옮기는 것만으로 창 표면의 반사 충격파 자국(가짜 신호)을 지우고</strong> 유동 단면만 남긴다. 창(유리)의 얼룩·반사·경계층은 보통 슐리렌에서 가장 골치 아픈 「가짜 띠」인데, 집속 슐리렌은 그 가짜 띠가 초점면 밖에 있으므로 흐려져 사라진다. 대가는 광량이다 — 슬릿 격자가 빛을 수백 조각으로 나누므로, 일반 슐리렌보다 100~1000배의 빛이 필요해 LED·레이저 조명과 고감도 카메라가 필수다.</p>
+
+        <h2 id="sec6">6. 고속 촬영 — 플래시 · LED · 레이저 펄스, 노광 시간과 프레임레이트</h2>
+        <h3 id="s6-1">6-1 그림 먼저 — 같은 제트를 5 ms · 2 µs · 5 ns로 찍으면</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f15-exposure-5ms-2us-5ns.jpg" width="1116" height="1600" loading="lazy" decoding="async" alt="같은 초음속 제트를 5 ms·2 µs·5 ns 노광으로 찍은 슐리렌 비교(시간 평균 vs 순간)">
+          <figcaption>그림 7-20. 마하 1.0·노즐 압력비 2.64의 초음속 팽창 제트 첫 구간을 <strong>노광 시간만 바꿔</strong> 찍은 세 장 — (a) 5 ms·수평 칼날: 긴 노광 동안 제트가 평균되어 <strong>정상(時間平均) 충격 구조</strong>(마하 디스크·배럴 충격파·반사 충격파)가 또렷하다. (b) 2 µs·수평 칼날: 순간의 유동 — 전단층에 생긴 <strong>흐름 방향 와류(streamwise vortices)</strong>와 세로로 늘어선 밝고 어두운 띠가 보인다. (c) 레이저 나이프(laser-knife)·노광 5 ns: 같은 순간을 훨씬 짧게 끊어 <strong>가장 날카로운 난류 구조</strong>가 드러난다. 같은 제트, 같은 칼날인데 노광만 바꿨더니 「무엇이 보이는가」가 달라진다. <span class="fig-src-line">V. Zapryagaev, N. Kiselev, D. Gubanov, <i>Shock-Wave Structure of Supersonic Jet Flows</i>, Aerospace 5(2) 60 (2018), Fig 11 · <a href="https://doi.org/10.3390/aerospace5020060">doi:10.3390/aerospace5020060</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>exposure time 5 ms</b> = 노광 시간 5 ms — 시간 평균 · <b>exposure time 2 µs, horizontal knife</b> = 노광 2 µs, 수평 칼날 — 순간 포착 · <b>laser-knife visualization, exposure time 5 ns</b> = 레이저 나이프 조명, 노광 5 ns — 단일 펄스 · <b>Ma = 1.0, np = 2.64</b> = 제트 마하 1.0 · 노즐 압력비 2.64</span></figcaption>
+        </figure>
+        <p>그림 7-20는 고속 촬영의 핵심을 한 장에 보여 준다. 5 ms 노광은 사람 눈이 보는 「정상 유동」이고, 2 µs는 그 안에서 흔들리는 대형 구조를, 5 ns는 <strong>가장 잔혹한 난류의 순간</strong>을 잡는다. 초음속 유동의 속도는 500~1,000 m/s이므로 <strong>1 µs 동안에도 0.5~1 mm를 간다</strong> — 노광이 1 ms면 화면이 그냥 뭉개진다. 그래서 고속 슐리렌의 첫 질문은 「얼마나 밝은가」가 아니라 <strong>「노광을 얼마나 짧게 끊을 수 있는가」</strong>다.</p>
+        <h3 id="s6-2">6-2 노광 시간과 모션 블러 — 한 화소 안에 유동을 붙잡는 조건</h3>
+        <div class="callout">
+          <strong>식 (8) — 모션 블러 한계와 프레임레이트 조건</strong><br>
+          <img src="assets/img/meas-ch07-eq08.svg" alt="식 (8)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          유동이 속도 V로 지나가고 화면 배율이 M_img(화소 당 실제 길이 = p/M_img = s [m/px])면, 노광 t_exp 동안 상이 b = V·t_exp/s = M_img·V·t_exp/p만큼 번진다. 이 <strong>블러 b를 1 화소 이하</strong>로 두려면 t_exp ≤ s/V. 예: V = 1,021 m/s(마하 3), s = 0.10 mm/px → t_exp ≤ 98 ns. 또 순간 유동을 「연속 프레임」으로 이어 보려면 샘플링 f_s가 신호 주파수의 2배 이상(나이퀴스트)이어야 한다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-own5-exposure.jpg" width="1700" height="677" loading="lazy" decoding="async" alt="노광 시간에 따른 모션 블러와 최대 노광 시간 계산 그래프">
+          <figcaption>그림 7-21. (a) 노광 시간 t_exp(1 ns~1 ms, 로그)에 따른 <strong>모션 블러</strong>[px] — 마하수 0.5·1·2·3·5(288 K, 화소 당 실제 길이 0.10 mm/px). 점선은 1 px 한계 — 마하 3은 98 ns, 마하 5는 59 ns에서 이 선을 넘는다. (b) 1 px 블러를 허용하는 <strong>최대 노광 시간</strong> t_exp,max [ns]와 마하수(288 K, 화소 당 실제 길이 0.05·0.10·0.20·0.50 mm/px). 같은 마하수라도 화소 당 실제 길이가 크면(망원·저배율) 노광이 길어도 된다 — 배율과 노광의 맞바꿈이다. <span class="fig-src-line">자체 계산 · schlieren_bos_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>t_exp</b> = 노광 시간 [ns] · <b>blur [px]</b> = 모션 블러 [화소] · <b>t_max</b> = 1 px 블러 노광 한계 [ns] · <b>Mach</b> = 마하수 · <b>s [mm/px]</b> = 화소 하나가 보는 실제 길이 [mm/px]</span></figcaption>
+        </figure>
+        <p>그림 7-21에서 실무 규칙 세 가지가 나온다. ① <strong>노광은 빛 펄스로 정한다</strong> — 요즘 고속 카메라의 전자 셔터는 보통 100 ns~1 µs가 한계이므로, 그보다 짧은 노광은 <strong>광원 펄스 폭</strong>(플래시·LED 펄스·레이저)으로 만들어야 한다. 그림 7-20(c)의 5 ns도 레이저 펄스가 만든 것이다. ② <strong>배율을 낮추면 노광이 길어져도 된다</strong> — 같은 마하 3에서 0.05 mm/px면 49 ns, 0.50 mm/px면 490 ns. 멀리서 전체를 찍을 때(현장 BOS·사진)는 1 µs 노광도 충분하다. ③ <strong>프레임레이트는 노광과 별개</strong>다 — 노광 200 ns로 끊더라도 프레임 간격이 2 µs(500 kHz)면 다음 프레임까지 기다리는 동안 유동은 2 mm를 간다. 프레임 간의 이동을 「연결」하려면 유동 속도에 맞춰 프레임레이트를 정해야 한다.</p>
+        <h3 id="s6-3">6-3 광원 — 무엇으로 그 짧은 순간을 밝히는가</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-9. 슐리렌·BOS용 광원 비교 — 펄스 폭(노광) · 밝기 · 스펙트럼 · 한계</caption>
+            <thead><tr><th scope="col">광원</th><th scope="col">펄스 폭 · 노광</th><th scope="col">밝기 · 광량</th><th scope="col">스펙트럼</th><th scope="col">장점</th><th scope="col">한계 · 주 용도</th></tr></thead>
+            <tbody>
+              <tr><td>텅스텐-할로겐 램프</td><td>연속 (기계 셔터로 수 ms)</td><td>보통</td><td>연속 (3,000 K, 풍부한 적외선)</td><td>값싸고 안정, 색 필터·정렬에 편하다</td><td>열이 많고 노광은 ms — 정상 유동·정렬용</td></tr>
+              <tr><td>크세논 플래시 램프</td><td>µs~ms (단발·저속 반복)</td><td>매우 밝음 (kJ급)</td><td>백색 연속 + 선 스펙트럼</td><td>한 번에 수 J~kJ — 큰 시험부·먼 거리</td><td>펄스 폭 µs 한계, 반복률 낮음 — 충격관·발사체</td></tr>
+              <tr><td>스파크 방전(스파크 갭)</td><td>≈20 ns~1 µs</td><td>극히 밝은 점광원</td><td>기체에 따라 (공기·N₂·Ar)</td><td>값싸게 ns 단위 — 점광원 그 자체</td><td>전극 소모·EMI·경로 재현 어려움 — 탄도 범위·충격관(고전)</td></tr>
+              <tr><td>고출력 LED (배열)</td><td>연속 또는 0.1~10 µs 펄스</td><td>중간 (70 W급 배열)</td><td>좁은 대역 (청·녹·백)</td><td>값싸고 오래 간다 — 고속 카메라 동조 쉬움</td><td>짧은 펄스에서 광량 급감 — 실험실 고속 슐리렌의 표준</td></tr>
+              <tr><td>펄스 레이저 (Q-switch Nd:YAG 532 nm 등)</td><td>5~10 ns (단발)</td><td>매우 밝음 (mJ~J)</td><td>단색 (간섭성)</td><td>5 ns로 1,000 m/s 유동도 5 결로 끊는다</td><td>스페클(간섭 무늬)·안전 — 확산판·배광 필요; 「레이저 나이프」 법(그림 7-20c)</td></tr>
+              <tr><td>연속 레이저 + 전자 셔터 / EO 셔터</td><td>ns~µs (셔터로 자른다)</td><td>높음</td><td>단색</td><td>연속 조명으로 정렬하고 순간은 셔터로</td><td>셔터 비용·개구율 손실 — PIV·BOS의 연속 레이저 조명</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">고속 슐리렌은 보통 「LED 펄스(1~10 µs) + 고속 카메라」 또는 「Q-switch 레이저(5~10 ns) 단발 + CCD/CMOS」의 두 갈래로 짠다. 밝기(B)와 노광(t)은 카메라가 받는 빛의 양 B·t — 노광을 100배 줄이면 광량을 100배 늘려야 같은 밝기가 나온다.</p>
+        </figure>
+        <h3 id="s6-4">6-4 카메라와 프레임레이트 — 500 kHz로 마하 2를 찍는다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f16-safs-m2-500khz.jpg" width="1200" height="537" loading="lazy" decoding="async" alt="500 kHz SAFS로 찍은 마하 2 유동의 중심선·경계층 영상과 밝기 프로파일">
+          <figcaption>그림 7-22. SAFS로 500 kHz(2 µs 간격)·200 ns 펄스로 찍은 <strong>마하 2 유동</strong>의 가공 없는 영상 — (a) 중심선(center line) 초점, (b) 경계층(boundary layer) 초점, (c) 경계층 영상의 <strong>밝기 프로파일</strong>(가로 0~512 화소, 세로 8-bit 세기 50~180). 유동은 왼쪽에서 오른쪽으로 흐르고, (a)에는 충격파(SW), (b)에는 경계층의 약한 <strong>파동(W)</strong>이 보인다. 초점면을 중심선에서 경계층으로 옮기면 보이는 안개가 바뀐다 — 500 kHz로 연속 촬영한 프레임들로 「슐리렌 영상 유속계(schlieren image velocimetry)」도 한다. <span class="fig-src-line">P. A. Lax, S. B. Leonov, <i>Application of High-Speed Self-Aligned Focusing Schlieren System for Supersonic Flow Velocimetry</i>, Aerospace 11(8) 603 (2024), Fig 9 · <a href="https://doi.org/10.3390/aerospace11080603">doi:10.3390/aerospace11080603</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>center line</b> = 중심선 — 시험부 가운데 초점면 · <b>boundary layer</b> = 경계층 — 벽 근처 초점면 · <b>Image intensity, 8 bit</b> = 영상 밝기 (8비트) · <b>x, pixels</b> = 가로 화소 위치 · <b>SW</b> = 충격파(shock wave) · <b>W</b> = 약한 밀도 파동(wave)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f17-hs-bos-37kfps.jpg" width="1150" height="570" loading="lazy" decoding="async" alt="레이저 절단기 커프를 배경으로 37,000 fps로 찍은 가스 제트 BOS 영상">
+          <figcaption>그림 7-23. 레이저 절단기의 <strong>전통적 배치</strong>에서 고속 BOS로 찍은 가스 제트 — (a) 이미 잘려 나간 <strong>커프(절단 홈)의 요철 줄무늬</strong>를 배경 무늬로 쓰고, (b) 그 뒤로 제트를 <strong>37,000 fps·노광 0.5 µs</strong>로 찍은 BOS 영상. 노즐 바로 아래의 <strong>충격 다이아몬드</strong>가 선명하고, 같은 커프 배경을 쓰면 절단 기계를 뜯지 않고도 제트를 볼 수 있다. BOS는 고속 카메라 + 짧은 조명만 있으면 되므로 이런 「현장・산업 장비」에 잘 맞는다. <span class="fig-src-line">S. Burger, K. Schwarzkopf, F. Klämpfl, M. Schmidt, <i>Shedding Light on Gas-Dynamic Effects in Laser Beam Fusion Cutting: The Potential of Background-Oriented Schlieren Imaging (BOS)</i>, Sensors 23(2) 729 (2023), Fig 10 · <a href="https://doi.org/10.3390/s23020729">doi:10.3390/s23020729</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>cutting kerf</b> = 커프 — 레이저로 잘려 나간 홈 · <b>background image</b> = 배경 영상 — 커프 줄무늬 · <b>gas jet</b> = 가스 제트 · <b>shock diamonds</b> = 충격 다이아몬드 · <b>frame rate 37,000 fps</b> = 프레임레이트 37,000 fps · <b>illumination time 0.5 µs</b> = 조명 시간 0.5 µs</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-10. 고속 촬영 카메라의 네 갈래 — 프레임레이트 · 노광 · 기억 방식</caption>
+            <thead><tr><th scope="col">유형</th><th scope="col">프레임레이트</th><th scope="col">최소 노광</th><th scope="col">해상도 · 기록</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>산업용 CMOS (연속 스트리밍)</td><td>0.05~1 kfps</td><td>전자 셔터 ~1 µs</td><td>1~5 Mpx · USB/10GbE 스트리밍</td><td>정상 유동·저속·BOS(수백 fps로 충분)</td></tr>
+              <tr><td>고속 카메라 (내장 RAM 버스트)</td><td>1~10 kfps 전해상도, 100~200 kfps 축소, 최대 1 Mfps</td><td>100 ns~1 µs (셔터)</td><td>0.5~4 Mpx · 내장 RAM 수 GB → 수십~수만 프레임</td><td>풍동 슐리렌·충격관·화염·제트 — 이 장의 그림 7-20(b)·7-22·7-23</td></tr>
+              <tr><td>버스트 분할 센서 (ISIS·Kirana 등)</td><td>1~10 Mfps</td><td>수십 ns</td><td>축소 해상도 · 100~200프레임 고정</td><td>충격파 회절·폭발 — 수 ns 간격</td></tr>
+              <tr><td>단발(펌프-프로브) 촬영</td><td>1프레임/발사</td><td>광원 펄스폭 그대로 (5~100 ns)</td><td>고해상도 CCD/필름 · 정지 영상</td><td>정렬·복사강도 정밀 측정·탄도 범위(그림 7-48)·레이저 스파크</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">프레임레이트와 해상도를 올리면 데이터양이 급증한다 — 예: 1 Mpx × 12 bit × 500 kHz = 750 GB/s, 37,000 fps면 55 GB/s. 그래서 고속 카메라는 보통 「내장 RAM에 수십~수백 프레임을 버스트로 담고 나와 읽는」 방식을 쓴다. 노광 0.5 µs·37,000 fps(그림 7-23)도 짧은 버스트다.</p>
+        </figure>
+
+        <h2 id="sec7">7. BOS(배경 지향 슐리렌) — 거울도 칼날도 없이 밀도장을 잰다</h2>
+        <h3 id="s7-1">7-1 그림 먼저 — BOS의 원리: 배경의 「가상 변위」가 화면에서 몇 화소로 보인다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f18-bos-principle.jpg" width="1300" height="466" loading="lazy" decoding="async" alt="BOS 원리 모식도(광원·배경 스크린·슐리렌 대상·렌즈·영상면과 가상 변위 Δy′·검출 변위 Δy)">
+          <figcaption>그림 7-24. BOS(background-oriented schlieren)의 원리와 배치 — 왼쪽의 <strong>Light Source</strong>(광원)가 <strong>Background Screen (Structured Background Pattern)</strong>(배경 스크린 — 무늬 있는 배경)을 비추고, 그 무늬가 <strong>Schlieren Object</strong>(밀도 기울기가 있는 유동)를 지나 <strong>Camera Lens</strong>·<strong>Image Plane</strong>(센서)에 맺힌다. 유동이 없으면 배경의 한 점이 기준 위치에 오지만, 굴절각 ε만큼 빛이 휘면 배경 위에서 <strong>(Virtual) Displacement (Pixel shift) Δy′</strong>만큼 「가상으로 밀린」 무늬가 <strong>Detected Displacement (Pixel shift) Δy</strong>만큼 화면에서 이동해 보인다. 그림의 기하: 렌즈에서 대상까지 Z_D = 65 mm, 렌즈에서 배경까지 Z_B = 480 mm, 렌즈에서 상면까지 Z_L ≈ f = 60 mm. A는 배경–대상 사이 거리, B는 대상–렌즈 거리다. <span class="fig-src-line">H. Takahashi, <i>Practical Approach for Absolute Density Field Measurement Using Background-Oriented Schlieren</i>, Aerospace 5(4) 129 (2018), Fig 3 · <a href="https://doi.org/10.3390/aerospace5040129">doi:10.3390/aerospace5040129</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Light Source</b> = 광원 · <b>Background Screen (Structured Background Pattern)</b> = 배경 스크린 — 무늬 있는 배경(점 패턴) · <b>(Virtual) Displacement (Pixel shift) Δy′</b> = 배경 위 가상 변위 Δy′ — 빛이 휜 양만큼 배경 무늬가 밀린 것 · <b>Deflection Angle ε</b> = 굴절각 ε — 유동에서 빛이 휜 각 · <b>Schlieren Object</b> = 슐리렌 대상 — 밀도 기울기가 있는 유동 · <b>Camera Lens</b> = 카메라 렌즈 · <b>Image Plane / Camera</b> = 영상면(센서) / 카메라 · <b>Detected Displacement (Pixel shift) Δy</b> = 검출 변위 Δy — 화면에서 실제로 읽는 화소 이동 · <b>Z_D = 65 mm</b> = 렌즈에서 대상까지 거리 65 mm · <b>Z_B = 480 mm</b> = 렌즈에서 배경까지 거리 480 mm · <b>Z_L ≈ f = 60 mm</b> = 렌즈에서 영상면까지 거리(≈초점거리) 60 mm · <b>A / B</b> = 배경–대상 거리 A / 대상–렌즈 거리 B</span></figcaption>
+        </figure>
+        <p>그림 7-24이 BOS의 전부다. <strong>칼날도, 오목거울도, 초점도 없다</strong> — 무늬 있는 배경(스페클·모래·도시·커프 흔적)을 두고 그 앞을 지나는 유동을 <strong>배경 초점에 맞춘 카메라</strong>로 찍는다. 유동이 빛을 ε만큼 꺾으면, 카메라는 배경 무늬가 <strong>Δy만큼 밀린 것</strong>을 본다. 두 장(유동 없음 I_ref, 유동 있음 I)의 배경 무늬를 겹쳐 어긋난 양을 찾으면(상호상관) <strong>그곳의 굴절각 ε</strong>이 나오고, 2차원이면 바로 적분해 밀도를 얻는다.</p>
+        <p>BOS가 슐리렌보다 <strong>현장에 강한</strong> 이유는 세 가지다. ① <strong>거울·렌즈 구경의 제한이 없다</strong> — 시야는 카메라 화각과 배경 크기가 정하므로 수 m~수 km까지 넓힐 수 있다(AirBOS: 하늘의 T-38을 지상 배경 위로). ② <strong>광학계 정렬이 쉽다</strong> — 카메라 한 대와 배경이면 되고, 대형 광학 창·거울을 시험부 주위에 세울 필요가 없다. ③ <strong>기존 장비를 그대로 쓴다</strong> — 레이저 절단기의 커프(그림 7-30~7-31), 시험부의 스페클 판, 항공사진의 지표면. 대가는 <strong>감도와 해상도</strong>다 — BOS는 0.01~0.5 px의 작은 이동을 읽어야 하므로 충격파 같은 급격한 기울기에는 강하지만, 간섭계·집속 슐리렌 수준의 미세 정밀도에는 못 미친다.</p>
+        <h3 id="s7-2">7-2 BOS 측정 사슬 — 배경에서 밀도장까지 여덟 단계</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-c02-bos-chain.jpg" width="1700" height="1078" loading="lazy" decoding="async" alt="BOS 측정 사슬 개념도(배경→기준/변형 영상→상호상관→변위→굴절각→역변환→밀도장)">
+          <figcaption>그림 7-25. BOS 측정 사슬 — ① 배경 패턴(스페클·격자·체커보드·자연 배경·개운 흔적) → ② 기준 영상 I_ref(유동 없음, 배경에 초점) → ③ 변형 영상 I(유동 있음, 빛이 꺾여 무늬가 Δy만큼 이동) → ④ 상호상관(창 65×65 px, C(Δx,Δy) 최대점, 아픽셀 가우시안 피팅) → ⑤ 변위장 Δx(x,y)·Δy(x,y)[px] → ⑥ 굴절각 ε = Δy·p/[f(1 − Z_D/Z_B)] → ⑦ 적분·역변환(2D: x 적분 / 3D: 푸아송·아벨 / 다시점: TBOS) → ⑧ 밀도장 ρ(x,y)·충격파·제트. 각 단계 아래 ⚠가 그 단계에서 흔한 오차원이다. <span class="fig-src-line">자체 계산 · schlieren_bos_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>I_ref</b> = 기준 영상 — 유동 없는 배경 · <b>I</b> = 변형 영상 — 유동이 있는 배경 · <b>Δx, Δy</b> = 화소 변위 [px] · <b>ε</b> = 굴절각 [rad] · <b>Z_D / Z_B</b> = 렌즈–대상 / 렌즈–배경 거리 [m] · <b>p</b> = 화소 피치 [m] · <b>f</b> = 렌즈 초점거리 [m] · <b>TBOS</b> = 토모그래픽 BOS — 여러 시점의 변위로 3D 재구성</span></figcaption>
+        </figure>
+        <p>사슬에서 <strong>가장 조용히 틀리는 단계</strong>는 ③과 ④다. ③ 변형 영상에서 배경이 <strong>초점에서 벗어나 흐리면</strong> 상호상관 피크가 넓어지고 변위가 과소평가된다 — 그래서 BOS 카메라는 가능하면 <strong>배경에 초점</strong>을 맞추고, 초점을 유동에 맞추면 배경 흐림을 보정해야 한다. ④ 상호상관은 <strong>창 크기</strong>로 공간 분해능이 정해진다: 창 65 px이면 그 창 안의 평균 변위만 읽는다. 창을 너무 작게 하면 잡음·피크 잠김(peak locking), 너무 크게 하면 충격파 옆의 급한 변화가 뭉개진다.</p>
+        <h3 id="s7-3">7-3 감도 — Δy[px] = f·ε·(1 − Z_D/Z_B)/p</h3>
+        <div class="callout">
+          <strong>식 (9) — BOS 변위와 굴절각 — 기하가 감도를 정한다</strong><br>
+          <img src="assets/img/meas-ch07-eq09.svg" alt="식 (9)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          대상에서 ε만큼 휜 빛은 배경까지 거리 (Z_B − Z_D)를 지나는 동안 배경 위에서 Δy′ = ε·(Z_B − Z_D)만큼 밀린 곳을 본다. 렌즈(초점 f, 배경에 초점, 배율 f/Z_B)가 이것을 화면에 맺으면 Δy = (f/Z_B)·Δy′ = f·ε·(1 − Z_D/Z_B)다. 즉 <strong>초점거리 f에 비례</strong>, <strong>대상과 배경의 거리 (Z_B − Z_D)가 클수록</strong> (Z_D/Z_B가 작을수록) 커진다. 화소 이동 Δy_px = Δy/p로 바꾸면 <strong>최소 검출 굴절각</strong>은 ε_min = Δy_px,min·p/[f(1 − Z_D/Z_B)] — 상호상관으로 0.1 px을 읽는다고 하면 ε_min ≈ 0.1·p/[f(1 − Z_D/Z_B)]다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-own6-bos-sensitivity.jpg" width="1700" height="669" loading="lazy" decoding="async" alt="BOS 화소 이동 감도와 최소 검출 굴절각 계산 그래프">
+          <figcaption>그림 7-26. (a) <strong>화소 이동 감도</strong> — 유동이 1 µrad 꺾일 때 화면의 변위 [px](화소 피치 p = 5.5 µm)를 렌즈 초점거리 f = 35~200 mm에 대해 세 기하(배경이 대상보다 3 m·3 m·1 m 뒤: Z_D/Z_B = 1.5/4.5, 1.0/4.0, 2.0/3.0 m)로 그린 것. f가 길수록, 배경이 멀수록 감도가 오른다 — f = 85 mm·Z_D/Z_B = 1.5/4.5 m에서 0.0103 px/µrad(점). (b) <strong>0.1 px 변위에 해당하는 최소 굴절각</strong> ε_min [µrad](왼쪽 축)과 그것이 뜻하는 밀도 기울기 ∂ρ/∂x [kg/m⁴](오른쪽 축, L = 0.30 m). 화소 피치 3.45·5.5·6.5 µm. f = 85 mm·p = 5.5 µm에서 ε_min = 9.7 µrad ↔ ∂ρ/∂x = 0.143 kg/m⁴ — 완만한 열기둥은 겨우 보이고, 충격파(수백~수천 kg/m⁴)는 선명하다. <span class="fig-src-line">자체 계산 · schlieren_bos_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>px/µrad</b> = 화소 이동 [px ÷ µrad] · <b>ε_min</b> = 0.1 px 변위의 굴절각 [µrad] · <b>∂ρ/∂x</b> = 밀도 기울기 [kg/m⁴] · <b>f [mm]</b> = 렌즈 초점거리 [mm] · <b>p [µm]</b> = 화소 피치 [µm]</span></figcaption>
+        </figure>
+        <p>그림 7-26에서 BOS 설계의 세 손잡이가 보인다. ① <strong>초점거리 f</strong> — 긴 렌즈(200 mm)는 85 mm보다 감도가 2.4배 높지만 시야(화각)가 좁다. ② <strong>배경 거리 (Z_B − Z_D)</strong> — 배경을 대상 뒤로 멀리 두는 것이 가장 값싼 감도 향상이다(대상 바로 뒤에 배경을 두면 Z_D ≈ Z_B → 감도 0). ③ <strong>화소 피치 p</strong> — 같은 렌즈라도 3.45 µm 센서가 6.5 µm보다 1.9배 민감하다(대신 같은 화각에서 화소 수가 많아야 하거나 시야가 좁아진다). 여기에 <strong>상호상관의 아픽셀 정밀도</strong>(0.01~0.1 px)와 <strong>프레임 평균</strong>(수십 장 평균으로 잡음 ↓)이 더해진다.</p>
+        <h3 id="s7-4">7-4 상호상관 — 두 배경 무늬가 얼마나 밀렸는지 찾는 법</h3>
+        <div class="callout">
+          <strong>식 (10) — 정규화 상호상관(normalized cross-correlation) — 두 창 무늬의 닮음을 최대화</strong><br>
+          <img src="assets/img/meas-ch07-eq10.svg" alt="식 (10)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          기준 영상 I₁의 한 창(예: 65×65 px)을 변형 영상 I₂에서 Δx·Δy만큼 옮겨 가며 「닮음」을 잰다 — 평균을 빼고 표준편차로 나눈 정규화 상관계수 C는 −1~1이고, 두 무늬가 가장 잘 겹치는 곳에서 1에 가까운 <strong>봉우리(peak)</strong>가 생긴다. 봉우리 주변 3~5점을 가우시안 또는 포물면으로 아픽셀(sub-pixel) 피팅하면 0.01~0.05 px까지 읽는다. FFT로 상관을 계산하면 창 하나에 수 µs~ms. PIV(입자영상유속계)와 BOS는 같은 알고리즘을 쓴다 — 다른 것은 「입자」가 아니라 「배경 무늬」라는 점뿐이다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f23-speckle-background.jpg" width="1150" height="926" loading="lazy" decoding="async" alt="BOS용으로 설계한 스페클(반점) 배경 무늬">
+          <figcaption>그림 7-27. BOS용으로 <strong>설계한 스페클(반점) 배경</strong> — 흑백 반점을 랜덤하지만 균일하게 뿌린 무늬(여기서는 1~2 px 크기의 점과 구멍). 상호상관이 <strong>날카로운 봉우리</strong>를 만들려면 ① 무늬가 충분히 「무작위」여야 하고(주기적 격자·체커보드면 여러 개의 가짜 봉우리가 생긴다), ② 무늬의 크기가 상관 창(65 px)보다 작아야 하며, ③ 대비(흑백 차이)가 충분해야 한다. 이 스페클 판은 「약한 유동(드론 프로펠러 후류·촛불)」에서 0.01 px 수준의 이동을 읽기 위해 설계된 것이다. <span class="fig-src-line">X. Liu, T. Guo, P. Zhang, Z. Jia, X. Tong, <i>Extraction of a Weak Flow Field for a Multi-Rotor Unmanned Aerial Vehicle (UAV) Using High-Speed Background-Oriented Schlieren (BOS) Technology</i>, Sensors 22(1) 43 (2022), Fig 3 · <a href="https://doi.org/10.3390/s22010043">doi:10.3390/s22010043</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>speckle background</b> = 스페클 배경 — 무작위 흑백 반점 무늬 · <b>designed speckle</b> = 설계된 반점 — 1~2 px 점과 구멍</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f24-bos-correlation-peak.jpg" width="1200" height="626" loading="lazy" decoding="async" alt="65×65 화소 창의 평균 정규화 상관 함수 3차원 그래프(중앙 봉우리)">
+          <figcaption>그림 7-28. 65×65 화소 창 하나의 <strong>평균 정규화 상관 함수</strong> — 가로·세로 축은 U·V 변위(화소, −70~+70)이고 세로축은 상관계수(0~1). 중앙에 <strong>아주 뾰족한 봉우리(상관계수 ≈1)</strong>가 서고 주변은 물결처럼 잔잔하다. 이 봉우리의 위치가 그 창의 변위(Δx, Δy)이고, 봉우리가 좁을수록(= 무늬가 가늘수록) 변위를 더 정밀하게 읽는다. 봉우리가 넓어지거나 낮아지면 무늬가 흐려졌거나(초점 흐림·노광 중 이동) 대비가 낮다는 뜻이다. <span class="fig-src-line">X. Liu, T. Guo, P. Zhang, Z. Jia, X. Tong, <i>Extraction of a Weak Flow Field for a Multi-Rotor Unmanned Aerial Vehicle (UAV) Using High-Speed Background-Oriented Schlieren (BOS) Technology</i>, Sensors 22(1) 43 (2022), Fig 4 · <a href="https://doi.org/10.3390/s22010043">doi:10.3390/s22010043</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Correlation Coefficient</b> = 상관계수 (0~1) · <b>U Displacement (pixels)</b> = U 방향 변위 [px] · <b>V Displacement (pixels)</b> = V 방향 변위 [px]</span></figcaption>
+        </figure>
+        <p>그림 7-27~7-28에서 상호상관의 조건이 보인다. <strong>스페클 배경</strong>(그림 7-27)처럼 무작위 무늬는 봉우리가 하나뿐이라 피크 찾기가 쉽고, 창 크기 65×65 px이면 공간 분해능도 그만큼 둔해진다(화면 1 px = 현장 22 µm라면 65 px ≈ 1.4 mm 창). 이 논문은 상관을 <strong>주파수 영역에서</strong> 계산하고, 서브픽셀은 <strong>가우시안 2·3점 피팅</strong>으로, 약한 유동은 시간축으로 <strong>기준선 중첩(time-series baseline stacking)</strong>으로 잡음을 줄였다. 충격파(BOS)는 봉우리가 놀랄 만큼 날카롭지만, 드론 후류처럼 약한 유동은 수십~수백 프레임을 평균해야 봉우리가 떠오른다.</p>
+        <h3 id="s7-5">7-5 처리 단계와 배경 설계 — 커프 줄무늬 하나로 제트를 본다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f20-bos-processing-steps.jpg" width="1300" height="909" loading="lazy" decoding="async" alt="BOS 영상 처리 단계(기준 영상과 변형 영상의 차로 BOS 영상을 만든다)">
+          <figcaption>그림 7-29. BOS 영상 처리 두 단계 — ① 전처리(정합·밝기 보정 — 선택): <strong>I_ref</strong>(배경 기준 영상, 유동 없음)과 <strong>I</strong>(배경 앞을 유동이 지나는 동안의 영상)를 정확히 겹치고 밝기를 맞춘다. ② 차(差) 〈I − I_ref〉의 절댓값에 계수 k를 곱해 <strong>I_BOS</strong>(BOS 영상)를 만든다 — I_BOS = k·|I(x,y) − I_ref(x,y)|. 이 차 영상은 빛이 꺾인 곳만 밝게 보여 주는 <strong>질적(정성) 표시</strong>다. 정량 변위가 필요하면 그림 7-28의 상호상관을 따로 돌린다. 각 영상의 눈금 막대 1 mm. <span class="fig-src-line">S. Burger, K. Schwarzkopf, F. Klämpfl, M. Schmidt, <i>Shedding Light on Gas-Dynamic Effects in Laser Beam Fusion Cutting: The Potential of Background-Oriented Schlieren Imaging (BOS)</i>, Sensors 23(2) 729 (2023), Fig 3 · <a href="https://doi.org/10.3390/s23020729">doi:10.3390/s23020729</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>I_ref: background reference image</b> = I_ref — 배경 기준 영상(유동 없음) · <b>I: image of the gas jet in front of the background</b> = I — 배경 앞에 가스 제트가 있을 때의 영상 · <b>I_BOS = k·abs(I(x,y) − I_ref(x,y))</b> = I_BOS — 두 영상의 차(절댓값)로 만든 BOS 영상 · <b>1 mm</b> = 눈금 막대 1 mm</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f21-bos-setup-cutting.jpg" width="1300" height="885" loading="lazy" decoding="async" alt="레이저 절단 노즐·커프 배경·조명 레이저·카메라 배치 3차원 모식도">
+          <figcaption>그림 7-30. 레이저 절단 노즐의 가스 제트를 BOS로 보는 배치 — <strong>노즐(nozzle)</strong>에서 아래로 <strong>가스 제트(gas jet)</strong>가 나와 <strong>금속 시료(metal sample)</strong>를 관통해 <strong>커프(cutting kerf)</strong>를 만들고, 그 커프 단면의 <strong>요철 줄무늬(striation)</strong>가 그대로 BOS의 <strong>배경 패턴</strong> 역할을 한다. 옆의 <strong>조명 레이저(illumination laser)</strong>가 커프를 비추고 <strong>카메라(camera)</strong>가 커프를 배경으로 제트를 찍는다. 별도의 배경판을 두지 않아도 「이미 있는 표면」이 무늬 있는 배경이 된다. <span class="fig-src-line">S. Burger, K. Schwarzkopf, F. Klämpfl, M. Schmidt, <i>Shedding Light on Gas-Dynamic Effects in Laser Beam Fusion Cutting: The Potential of Background-Oriented Schlieren Imaging (BOS)</i>, Sensors 23(2) 729 (2023), Fig 4 · <a href="https://doi.org/10.3390/s23020729">doi:10.3390/s23020729</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>nozzle</b> = 절단 노즐 · <b>gas jet</b> = 가스 제트 — 관찰 대상 · <b>metal sample</b> = 금속 시료 · <b>cutting kerf</b> = 커프 — 절단 홈 · <b>camera</b> = 카메라 · <b>illumination laser</b> = 조명 레이저 · <b>picture</b> = 커프 줄무늬 사진 — 배경 패턴</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f22-bos-kerf-background.jpg" width="1150" height="396" loading="lazy" decoding="async" alt="커프 줄무늬 배경과 노즐 지름 1.0·1.2·1.8 mm의 BOS 영상(충격 다이아몬드)">
+          <figcaption>그림 7-31. <strong>커프 줄무늬 배경</strong>으로 찍은 가스 제트 — 왼쪽은 배경 원영상(노즐과 커프의 요철 줄무늬), 오른쪽 셋은 노즐 지름 d = 1.0·1.2·1.8 mm로 바꿔 가며 <strong>조명 시간 1 µs</strong>로 찍은 BOS 영상. 커프의 세로 줄무늬가 배경 무늬 노릇을 하므로 제트의 <strong>충격 다이아몬드(shock diamonds)</strong>가 「배경 앞을 지나는 밀도 띠」로 드러난다. 노즐 입구가 넓을수록 충격 다이아몬드의 간격과 폭이 커진다 — 배경판 없이, 절단기 위에서 바로 잰 것이다. <span class="fig-src-line">S. Burger, K. Schwarzkopf, F. Klämpfl, M. Schmidt, <i>Shedding Light on Gas-Dynamic Effects in Laser Beam Fusion Cutting: The Potential of Background-Oriented Schlieren Imaging (BOS)</i>, Sensors 23(2) 729 (2023), Fig 6 · <a href="https://doi.org/10.3390/s23020729">doi:10.3390/s23020729</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>background image</b> = 배경 영상 — 커프 줄무늬 · <b>BOS images</b> = BOS 영상 — 배경 앞 제트 · <b>nozzle</b> = 노즐 · <b>shock diamonds</b> = 충격 다이아몬드 · <b>gas jet</b> = 가스 제트 · <b>d = 1.0 / 1.2 / 1.8 mm</b> = 노즐 지름 1.0·1.2·1.8 mm · <b>1 µs</b> = 조명(노광) 시간 1 µs</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-11. BOS 배경 패턴의 종류 — 무엇을 배경으로 쓸 수 있나</caption>
+            <thead><tr><th scope="col">배경</th><th scope="col">무늬</th><th scope="col">장점</th><th scope="col">한계 · 고려</th><th scope="col">사례</th></tr></thead>
+            <tbody>
+              <tr><td>설계 스페클(반점)</td><td>무작위 흑백 점(1~2 px)</td><td>봉우리 하나 — 가장 깨끗한 상관</td><td>제작·조명 필요, 대면적은 인쇄 한계</td><td>그림 7-27(약한 유동·드론 후류)</td></tr>
+              <tr><td>격자 · 체커보드</td><td>주기적 줄·격자</td><td>제작 쉬움, 변위가 크면 위상 펼침 가능</td><td>주기 때문에 상관에 가짜 봉우리 — 창 크기를 주기보다 작게</td><td>실험실 BOS·시범</td></tr>
+              <tr><td>점 패턴 인쇄판</td><td>랜덤·등간격 점(105×149 µm 간격)</td><td>A4 한 장으로 시험부 전체</td><td>인쇄 해상도·조명 균일도</td><td>그림 7-24(Takahashi 2018: 2000×2000 px, 105×149 µm)</td></tr>
+              <tr><td>개운 흔적(커프)</td><td>절단 홈의 세로 요철 줄무늬</td><td>추가 장치 0 — 절단기 그대로</td><td>무늬 주기·대비가 고르지 않음(기계마다 다름)</td><td>그림 7-30~7-31(레이저 절단 제트)</td></tr>
+              <tr><td>자연 배경(사막·도시)</td><td>지표의 잡초·자갈·건물 창</td><td>수 km 거리 — 하늘의 비행기</td><td>배경 밝기·초점·대기 흔들림, 태양각</td><td>그림 7-50~7-52(AirBOS T-38)</td></tr>
+              <tr><td>시험부의 스페클·창 얼룩</td><td>기존 창 표면의 미세 흠</td><td>별도 배경 없음</td><td>창 자체가 밀도 기울기를 만들면 가짜 신호</td><td>실험실 예비 시험</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">좋은 BOS 배경의 세 조건: ① 상관 창(예: 65 px)보다 잘게 무작위일 것, ② 대비가 충분할 것(흑백 차 100 이상), ③ 렌즈가 배경에 초점을 맞출 수 있을 것. 자연 배경을 쓰면 배경까지 거리가 수 km로 멀어져 (1 − Z_D/Z_B) ≈ 1 — 감도는 최고인데, 대기 흔들림과 배경 초점이 새 과제가 된다.</p>
+        </figure>
+        <h3 id="s7-6">7-6 실험실 BOS 사례 — 마하 2 시험부에서 변위장까지</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f25-bos-facility.jpg" width="1200" height="456" loading="lazy" decoding="async" alt="BOS 실험 풍동 시설 모식도와 마하 2.0 노즐 출구 마하수 분포">
+          <figcaption>그림 7-32. Takahashi(2018)의 BOS 실험 장치와 유동 — (a) 풍동 시설 모식도: <strong>Test Chamber</strong>(시험 챔버, 약 10 kPa — 진공), <strong>Aerospike Test Model</strong>(선형 에어로스파이크 모델), <strong>Diffuser</strong>(디퓨저), <strong>Ejector &amp; Silencer</strong>(이젝터·소음기), 마하 2.0 <strong>facility nozzle</strong>·마하 3.5 <strong>cell nozzles</strong>(약 2.0·3.0 kg/s), <strong>Air Reservoir</strong>(약 20 MPa), <strong>GN2 Cylinders</strong>. (b) 마하 2.0 노즐 출구 중심면의 <strong>마하수 분포</strong> — 거리 0~50 mm, 벽면 근처 경계층(점선)이 보이고 노즐 밖은 마하 2.0으로 평평하다. BOS는 이 시험 챔버의 창 밖에서 배경판(점 패턴)을 보고 찍는다. <span class="fig-src-line">H. Takahashi, <i>Practical Approach for Absolute Density Field Measurement Using Background-Oriented Schlieren</i>, Aerospace 5(4) 129 (2018), Fig 1 · <a href="https://doi.org/10.3390/aerospace5040129">doi:10.3390/aerospace5040129</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Test Chamber (~10 kPa)</b> = 시험 챔버(약 10 kPa 진공) · <b>Aerospike Test Model</b> = 에어로스파이크 시험 모델 · <b>Diffuser</b> = 디퓨저 · <b>Ejector & Silencer</b> = 이젝터·소음기 · <b>Air Reservoir (~20 MPa)</b> = 공기 저장고(약 20 MPa) · <b>GN2 Cylinders</b> = 질소 실린더 · <b>facility nozzle (M 2.0)</b> = 시설 노즐(마하 2.0) · <b>cell nozzles (for M = 3.5)</b> = 셀 노즐(마하 3.5) · <b>Mach Number</b> = 마하수 · <b>Distance from top wall, mm</b> = 윗벽에서 거리 [mm] · <b>Boundary Layer</b> = 경계층</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f19-bos-displacement-field.jpg" width="1200" height="338" loading="lazy" decoding="async" alt="BOS로 얻은 x 방향·y 방향 변위장(마하 2 외부 유동과 마하 3.5 셀 제트)">
+          <figcaption>그림 7-33. BOS로 얻은 <strong>변위장</strong> — (a) x 방향 변위 Δx, (b) y 방향 변위 Δy. 가로축 x = 0~180 mm(직선 구간 Straight section → 스파이크 구간 Spike section), 세로축 y = 0~60 mm. 왼쪽 검은 화살표가 바깥 유동 <strong>Ma = 2.0</strong>(위)과 셀 제트 <strong>Mr = 3.5</strong>(아래)이고, 흐름은 왼쪽에서 오른쪽이다. 아래 회색 눈금이 「화소 이동(pixel displacement)」의 크기 — (a) 8~12, (b) 8~16 눈금으로, 변위가 <strong>y 방향에서 훨씬 크다</strong>(외부 유동과 제트의 상호작용이 밀도를 세로로 많이 바꾼다). 이 변위장이 굴절각 → 밀도장(그림 7-38)의 원자료다. <span class="fig-src-line">H. Takahashi, <i>Practical Approach for Absolute Density Field Measurement Using Background-Oriented Schlieren</i>, Aerospace 5(4) 129 (2018), Fig 6 · <a href="https://doi.org/10.3390/aerospace5040129">doi:10.3390/aerospace5040129</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Ma = 2.0</b> = 바깥 유동 마하 2.0 · <b>Mr = 3.5</b> = 셀 제트 마하 3.5 · <b>Straight section</b> = 직선 구간 · <b>Spike section</b> = 스파이크 구간 · <b>x, mm / y, mm</b> = 가로·세로 위치 [mm] · <b>pixel displacement</b> = 화소 이동 크기(색 막대 눈금)</span></figcaption>
+        </figure>
+        <p>그림 7-32~7-33가 BOS의 「중간 산출물」을 보여 준다. 최종 목표가 밀도장(그림 7-38)이지만, 그 전에 <strong>변위장 Δx(x,y)·Δy(x,y)</strong>이 나온다. δx와 δy 중 <strong>어느 방향이 큰가</strong>가 곧 「어느 방향의 밀도 기울기가 큰가」다 — 이 사례에서는 y 방향 변위가 8~16 눈금으로 x 방향(8~12)보다 커서, 셀 제트와 외부 유동의 <strong>수직 방향 압축·팽창</strong>이 지배적임을 바로 읽는다. 여기서 얻은 변위장을 ε = Δy·p/[f(1 − Z_D/Z_B)]로 굴절각으로 바꾸고, 식 (11)의 푸아송 방정식에 넣으면 밀도장이 된다(9부).</p>
+
+        <h2 id="sec8">8. 3D 토모그래픽 BOS · 다각도 슐리렌 · 플렌옵틱 BOS</h2>
+        <h3 id="s8-1">8-1 그림 먼저 — 여러 카메라가 제트를 둘러싼다 (TBOS 배치)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f26-tbos-setup.jpg" width="1300" height="728" loading="lazy" decoding="async" alt="토모그래픽 BOS(TBOS) 배치 모식도(초음속 제트·배경판·여러 카메라 배열)">
+          <figcaption>그림 7-34. <strong>토모그래픽 BOS(TBOS, tomographic BOS)</strong> 배치 — 가운데 <strong>초음속 제트(Supersonic jet)</strong>가 노즐(Nozzle)에서 위로 서 있고, 그 뒤·옆에 <strong>배경판(Background plate)</strong>이 있고, 제트를 중심으로 <strong>여러 대의 카메라 배열(Camera array)</strong>이 원호를 그리며 각도 α 범위에서 동시에 본다. 노즐에서 배경판까지 <strong>DCB</strong>, 노즐에서 카메라까지 <strong>DCO</strong>다. 카메라마다 <strong>다른 방향의 투영 변위장</strong>을 얻으면, 그것들을 모아 단층 촬영(토모그래피) 알고리즘으로 3D 밀도장을 재구성한다 — 2D BOS 한 대로는 「시선 방향으로 적분된 기울기」밖에 못 얻지만, 다시점이면 3차원을 되찾는다. <span class="fig-src-line">T. Jia, J. Li, J. Wu, Y. Xiong, <i>Tomographic Background-Oriented Schlieren for Axisymmetric and Weakly Non-Axisymmetric Supersonic Jets</i>, Symmetry 16(5) 596 (2024), Fig 3 · <a href="https://doi.org/10.3390/sym16050596">doi:10.3390/sym16050596</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Background plate</b> = 배경판 — 무늬 배경 · <b>Supersonic jet</b> = 초음속 제트 — 재구성 대상 · <b>Camera array</b> = 카메라 배열 — 여러 각도의 시점 · <b>Nozzle</b> = 노즐 · <b>DCB</b> = 노즐–배경판 거리 · <b>DCO</b> = 노즐–카메라 거리 · <b>α</b> = 시점(카메라)의 각도 범위 · <b>X, Y, Z</b> = 좌표축</span></figcaption>
+        </figure>
+        <p>그림 7-34은 「3D로 가는 길」이다. 초음속 제트는 축대칭에 가깝지만 노즐이 기울어(bevel)지면 대칭이 깨진다 — 이 논문은 <strong>축대칭과 약하게 비축대칭인 제트</strong>를 다시점 TBOS로 재구성하고, 고전 알고리즘(FDK·SART·SIRT·CGLS)을 비교했다. 결론은 「시점 수가 적으면(<strong>view sparsity</strong>) 비축대칭 제트에서 재구성 품질이 떨어진다」, 그리고 「<strong>visual hull</strong>(실루엣 경계) 정보를 더하면 개선된다」는 것. 다시점 TBOS는 카메라를 몇 대 놓느냐가 곧 품질이다.</p>
+        <h3 id="s8-2">8-2 토모그래픽 역문제 — 투영에서 단면으로 (SART·SIRT·CGLS)</h3>
+        <div class="callout">
+          <strong>식 (13) — TBOS의 이산 역문제와 SART 갱신식</strong><br>
+          <img src="assets/img/meas-ch07-eq13.svg" alt="식 (13)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          3D 공간을 격자(예: 2 mm 간격)로 쪼개 밀도 ρⱼ를 모르는 값으로 두면, 각 카메라의 각 화소가 재는 변위 bᵢ는 「빛이 지나가는 격자점들의 가중합」이 된다 — Σⱼ aᵢⱼρⱼ = bᵢ(가중치 aᵢⱼ는 시선 길이). 이것을 모든 시점·화소에 대해 모으면 거대한 선형 방정식 Aρ = b가 된다. <strong>SART</strong>(동시 대수 재구성)는 한 방정식씩 돌아가며 오차를 그 행에 비례해 나눠 주는 반복식(오른쪽)으로 푼다. SIRT는 모든 방정식을 동시에, CGLS는 켤레기울기 최소제곱으로 푼다. 시점이 적으면 A가 「줄지 않은」 문제가 되어 잡음·누락이 그대로 재구성에 남는다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f27-tbos-reconstruction.jpg" width="1200" height="985" loading="lazy" decoding="async" alt="CFD와 FDK·SART·SIRT·CGLS의 TBOS 재구성 비교(3D·xy 단면·yz 단면)">
+          <figcaption>그림 7-35. CFD 정답과 <strong>네 가지 TBOS 알고리즘(FDK·SART·SIRT·CGLS)</strong>의 재구성 비교 (행 = CFD, FDK, SART, SIRT, CGLS) — 왼쪽 열: ∇n의 3D 공간 분포(직육면체 안), 가운데 열: z = 2.5 mm의 x–y 단면, 오른쪽 열: x = 0의 y–z 단면. 색은 |Δn|(Min 최소~Max 최대). CFD의 충격 셀(마름모) 구조가 CGLS·SIRT에서 가장 또렷하고 FDK는 흐리다. ①·② 표시는 원문의 단면 프로파일을 뽑은 위치다. <span class="fig-src-line">T. Jia, J. Li, J. Wu, Y. Xiong, <i>Tomographic Background-Oriented Schlieren for Axisymmetric and Weakly Non-Axisymmetric Supersonic Jets</i>, Symmetry 16(5) 596 (2024), Fig 5 · <a href="https://doi.org/10.3390/sym16050596">doi:10.3390/sym16050596</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>CFD</b> = 전산유체역학 정답 · <b>FDK / SART / SIRT / CGLS</b> = 네 가지 단층 재구성 알고리즘 · <b>xy-slice at z = 2.5 mm</b> = z = 2.5 mm의 가로 단면 · <b>yz-slice at x = 0 mm</b> = x = 0의 세로 단면 · <b>|Δn|</b> = 굴절률 변화량의 크기(Min~Max)</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-12. TBOS 재구성 알고리즘과 고전 아벨 역변환 비교</caption>
+            <thead><tr><th scope="col">방법</th><th scope="col">가정</th><th scope="col">필요한 시점</th><th scope="col">계산 · 잡음</th><th scope="col">이 장의 사례</th></tr></thead>
+            <tbody>
+              <tr><td>아벨 역변환</td><td>축대칭(원통 대칭) 1차원 분포</td><td>1시점 (한 장)</td><td>가장 빠름 · 잡음 증폭(1/√)</td><td>9부 · 그림 7-41(합성 제트)</td></tr>
+              <tr><td>FDK (Feldkamp–Davis–Kress)</td><td>원형 궤도 투영 — 3D 필터 역투영</td><td>수십~수백 시점</td><td>빠름 · 시점 적으면 별·흐림</td><td>그림 7-35 첫 행 — 가장 흐리다</td></tr>
+              <tr><td>SART / SIRT (대수·반복)</td><td>격자 위 선형계 Aρ = b</td><td>수 개~수십 시점</td><td>느림 · 비음수·경계 조건 넣기 쉽다</td><td>그림 7-35 — SIRT가 또렷</td></tr>
+              <tr><td>CGLS (켤레기울기 최소제곱)</td><td>Aρ = b의 최소제곱</td><td>수 개~수십 시점</td><td>중간 속도 · 최소제곱해</td><td>그림 7-35 — 가장 좋은 재구성</td></tr>
+              <tr><td>visual hull 보강 + CGLS</td><td>실루엣 경계(visual hull)에 사전 정보</td><td>적은 시점에서도</td><td>외곽선을 먼저 잡고 내부를 CGLS</td><td>약한 비축대칭 제트의 개선</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">TBOS의 공간 분해능은 격자 간격(이 논문 2 mm)과 시점 수가 정한다. 「시점 수가 적다(view sparsity)」는 것이 축대칭이 깨진 유동에서 재구성 품질을 떨어뜨리는 가장 큰 원인이었고, visual hull을 넣으면 개선됐다.</p>
+        </figure>
+        <h3 id="s8-3">8-3 다각도 슐리렌과 플렌옵틱 BOS — 한 대의 카메라로 3D를 보려는 시도</h3>
+        <p>TBOS 이전에도 3D를 보려는 시도는 있었다. <strong>다각도(3방향) 슐리렌</strong>은 같은 시험부를 60°씩 세 방향에서 거울 세 쌍으로 동시에 찍어, 세 방향 기울기를 조합해 「축대칭이 아닌」 유동의 대략적 3D 구조를 얻는다 — 거울 여섯 매와 창 세 개가 필요하고 정렬이 어렵다. <strong>플렌옵틱 BOS(plenoptic BOS)</strong>는 <strong>한 대의 플렌옵틱 카메라</strong>(메인 렌즈 뒤에 마이크로렌즈 배열(MLA)을 둔 카메라)로 빛의 <strong>방향 정보</strong>(4D 광장, light field)을 한 번에 찍어, 초점을 나중에 다시 맞추거나(refocusing) 여러 시점을 뽑아 3D를 재구성한다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f28-plenoptic-bos-principle.jpg" width="1300" height="858" loading="lazy" decoding="async" alt="플렌옵틱 BOS 원리도(BOS 기하와 4D 광장·마이크로렌즈 배열)">
+          <figcaption>그림 7-36. 플렌옵틱 BOS의 원리 — (a) BOS 기하: <strong>Background</strong>(배경)의 한 점이 <strong>Inhomogeneous Density Field</strong>(불균일 밀도장)에서 굴절각 ε_y만큼 휘어 <strong>Main Lens</strong>를 지나 <strong>Image Sensor</strong>에 Δy′로 맺힌다. 거리 Z_d(배경–대상), Z_a(대상–렌즈), Z_r(렌즈–센서). (b) 왼쪽: 4D 광장 모델 L(u,v,s,t) — 공간 (s,t)과 방향 (u,v)의 네 변수로 빛을 기록. 오른쪽: 플렌옵틱 카메라의 결상 — <strong>Point Source of light</strong>가 <strong>Focal Plane</strong>·<strong>Main Lens</strong>를 지나 <strong>MLA</strong>(마이크로렌즈 배열)에 부딪혀 <strong>Image Sensor</strong>의 여러 화소에 방향별로 기록된다. 이 방향 정보로 시점을 나중에 고를 수 있다. <span class="fig-src-line">Y. Liu, F. Xing, L. Su, H. Tan, D. Wang, <i>A Mini-Review of Recent Developments in Plenoptic Background-Oriented Schlieren Technology for Flow Dynamics Measurement</i>, Aerospace 11(4) 303 (2024), Fig 1 · <a href="https://doi.org/10.3390/aerospace11040303">doi:10.3390/aerospace11040303</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Background</b> = 배경 · <b>Inhomogeneous Density Field</b> = 불균일 밀도장 — 굴절이 일어나는 곳 · <b>Main Lens</b> = 메인 렌즈 · <b>Image Sensor</b> = 이미지 센서 · <b>Δy, Δy′</b> = 변위 — 배경 쪽 Δy, 센서 쪽 Δy′ · <b>ε_y</b> = 굴절각 ε_y · <b>Z_d, Z_a, Z_r</b> = 배경–대상, 대상–렌즈, 렌즈–센서 거리 · <b>4D light-field model L(u,v,s,t)</b> = 4차원 광장 모델 L(u,v,s,t) — 공간 2 + 방향 2 · <b>MLA</b> = 마이크로렌즈 배열 · <b>Point Source of light</b> = 점광원 · <b>Focal Plane</b> = 초점면</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f29-plenoptic-bos-tomo.jpg" width="1200" height="1331" loading="lazy" decoding="async" alt="토모그래픽 플렌옵틱 BOS 재구성(카메라 배치와 시점 수에 따른 오차)">
+          <figcaption>그림 7-37. <strong>토모그래픽 플렌옵틱 BOS</strong> — (a) 실험 배치 위에 겹쳐 그린 네 대 카메라의 재구성(각 카메라가 서로 다른 방향에서 본다), (b) 카메라 배치별 재구성(단일 카메라 / cameras 1·2 / cameras 0,1,2), (c) 카메라마다 쓰는 <strong>시점(perspective view) 수</strong>를 늘려 갈 때 원통 중심선을 따른 Δn 프로파일(왼쪽)과 116시점 재구성과의 차이 |Δn₁₁₆ − Δn|(오른쪽) — 시점 수 1 → 7 → 30 → 61 → 116으로 늘면 오차가 급격히 줄어든다. 플렌옵틱 카메라는 한 대로 수십~수백 시점을 만들 수 있어 「시점 부족」을 메운다. <span class="fig-src-line">Y. Liu, F. Xing, L. Su, H. Tan, D. Wang, <i>A Mini-Review of Recent Developments in Plenoptic Background-Oriented Schlieren Technology for Flow Dynamics Measurement</i>, Aerospace 11(4) 303 (2024), Fig 4 · <a href="https://doi.org/10.3390/aerospace11040303">doi:10.3390/aerospace11040303</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Experimental setup</b> = 실험 배치 · <b>Single Camera</b> = 카메라 한 대 · <b>Cameras 1 and 2</b> = 카메라 1·2 · <b>Cameras 0, 1, and 2</b> = 카메라 0·1·2 · <b>Δn</b> = 굴절률 변화량 · <b>Number of views per camera</b> = 카메라당 시점 수 · <b>Absolute Difference in Δn</b> = Δn의 절대 차이 · <b>×10⁻⁵</b> = ×10⁻⁵ 눈금</span></figcaption>
+        </figure>
+        <p>그림 7-36~7-37은 「3D BOS의 미래」를 보여 준다. 플렌옵틱 카메라는 <strong>한 번 찍어 수십~수백 개의 시점</strong>을 만들어 TBOS의 최대 약점(시점 부족)을 해결한다. 대가는 해상도다 — 마이크로렌즈 배열이 센서를 수백 조각으로 나누므로 한 시점의 화소 수가 급감한다. 그래서 「플렌옵틱 = 1회 촬영 3D」, 「다시점 TBOS = 카메라 여러 대, 고해상도」는 서로 다른 맞바꿈이며, 응용(폭발처럼 한 번뿐이냐, 정상 제트처럼 반복되느냐)에 따라 고른다.</p>
+
+        <h2 id="sec9">9. 정량화 — 보정 렌즈 · 아벨 역변환 · 푸아송 적분</h2>
+        <h3 id="s9-1">9-1 그림 먼저 — BOS로 밀도장을 되찾다 (푸아송, 벽면 밀도와 비교)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f30-bos-density-poisson.jpg" width="1200" height="364" loading="lazy" decoding="async" alt="BOS 변위장으로 푸아송 방정식을 풀어 얻은 밀도장과 벽면 밀도 분포 비교">
+          <figcaption>그림 7-38. BOS 변위장으로 푸아송 방정식을 풀어 얻은 <strong>밀도장</strong> — (a) NPR = 35.0·외부 유동 없는 조건의 밀도장(흐름 왼쪽→오른쪽, 아래 검은 곡선이 스파이크 벽면), (b) 벽면을 따라 x = 0~180 mm의 <strong>밀도 분포</strong>: 파랑 <strong>BOS</strong> 결과와 빨강 <strong>등엔트로피 가정(Isentropic Assumption)</strong> — 벽면 압력을 등엔트로피 관계로 밀도로 바꾼 경계 조건. 둘이 15 % 이내로 겹치는 것이 「BOS 밀도가 절대값으로 맞다」는 검증이다(논문 요지: 벽면 분포 오차 10 % 이내). 푸아송 방정식의 미지 계수는 이 벽면 밀도와 모델을 비교해 정했다. <span class="fig-src-line">H. Takahashi, <i>Practical Approach for Absolute Density Field Measurement Using Background-Oriented Schlieren</i>, Aerospace 5(4) 129 (2018), Fig 14 · <a href="https://doi.org/10.3390/aerospace5040129">doi:10.3390/aerospace5040129</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>BOS</b> = BOS로 푸아송 방정식을 풀어 얻은 밀도 · <b>Isentropic Assumption</b> = 등엔트로피 가정(벽면 압력 → 밀도) · <b>Density</b> = 밀도 [kg/m³] · <b>x, mm</b> = 벽면을 따른 거리 [mm] · <b>y, mm</b> = 벽에서 수직 거리 [mm] · <b>NPR 35.0</b> = 노즐 압력비 35.0</span></figcaption>
+        </figure>
+        <p>그림 7-38이 9부의 목표점이다 — <strong>변위 Δy [px] → 굴절각 ε [rad] → 밀도 ρ [kg/m³]</strong>. 2D 유동이면 ε을 한 번 적분하면 끝(9-3), 축대칭이면 아벨 역변환(9-4), 일반 3D·2D 비축대칭이면 푸아송 방정식(9-5)이나 TBOS(8부)를 쓴다. 어느 길이든 <strong>보정(캘리브레이션)</strong>이 첫 단추다.</p>
+        <h3 id="s9-2">9-2 보정 — 굴절각을 「아는 값」으로 맞추는 세 가지 방법</h3>
+        <p><strong>(a) 보정 렌즈(calibration lens) 법.</strong> 시험부 한가운데에 초점거리 f_c가 아주 긴 약한 렌즈(예: f_c = 10 m, 또는 두꺼운 평면 볼록 유리)를 넣으면, 광축에서 r만큼 떨어진 빛은 정확히 <strong>ε_cal = r/f_c</strong>만큼 꺾인다(식 14 왼쪽). 그때 화면에서 변위가 얼마나 생기는지 재면 「화소 이동 → 굴절각」의 <strong>비례계수</strong>를 직접 보정한다 — 기하 계산(f·(1−Z_D/Z_B)/p)이 틀렸거나 초점이 어긋났어도 이 방법은 실제 장치의 값을 잰다. r을 몇 점 바꿔 가며 직선 맞춤을 하면 비선형도 확인된다.</p>
+        <p><strong>(b) 컬러 필터 보정판.</strong> 컬러 슐리렌에서는 보정판에 구멍을 줄지어 뚫고(그림 7-14), 각 구멍을 통과하는 빛의 「가짜 굴절각」을 알 수 있게 해 두었다. 각 구멍마다 <strong>R/G·B/R 색 비</strong>를 재어 닫힌 고리(그림 7-15)를 만들면, 실제 유동 영상의 색 비에서 굴절각을 <strong>거꾸로</strong> 읽을 수 있다. 같은 화소 위치마다 곡선이 조금씩 다르므로 화소별(또는 영역별) 보정이 필요하다.</p>
+        <p><strong>(c) 압력 · 등엔트로피 경계 조건(BOS).</strong> Takahashi(2018)는 BOS에서 「미지 계수」를 없애기 위해 <strong>벽면 압력 분포</strong>를 재어 등엔트로피 관계로 벽면 밀도를 계산하고(그림 7-38b의 빨강 곡선), 그것을 푸아송 방정식의 <strong>디리클레 경계 조건</strong>으로 넣었다. 푸아송 방정식에는 ∇²ρ = (n/K L)(∂ε_x/∂x + ∂ε_y/∂y)의 양변에 <strong>미지의 비례계수</strong>(= 실제 감도)가 들어가는데, 이 계수를 벽면 밀도와의 비교로 맞춘 것이다. 「아는 밀도 한 점」이 있으면 BOS의 기하 오차를 <strong>현장에서</strong> 흡수할 수 있다.</p>
+        <h3 id="s9-3">9-3 2D 적분 — 미세 노즐의 충격 셀을 상대 밀도로</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f31-micro-nozzle-schlieren.jpg" width="1150" height="1578" loading="lazy" decoding="async" alt="미세 노즐 7종의 NPR 4.1~9.5 슐리렌 원본 영상(충격 셀)">
+          <figcaption>그림 7-39. 수렴-발산 <strong>미세 노즐</strong> 7종(면적비 A/A* = 1, 1.83, 1.96, 2.98, 3.06, 5.52, 6.17)에서 노즐 압력비 NPR = 4.1~9.5의 <strong>원본 슐리렌 영상</strong> — 각 패널에서 흐름은 아래에서 위로(Y/D 축), 가로는 노즐 반지름 방향(X/D, 노즐 출구 지름 D로 정규화). 노즐 출구에서 나온 제트가 <strong>충격 셀</strong>을 만들며 셀 간격이 NPR이 오를수록 짧아지고, 면적비가 큰 노즐일수록 셀이 길고 뚜렷하다. 7개 노즐 × 6개 NPR의 42장을 정리한 것이다. <span class="fig-src-line">R. J. Mendoza-Anchondo, C. Alvarez-Herrera, J. G. Murillo-Ramírez, <i>Visualization and Parameters Determination of Supersonic Flows in Convergent-Divergent Micro-Nozzles Using Schlieren Z-Type Technique and Fluid Mechanics</i>, Fluids 10(2) 40 (2025), Fig 4 · <a href="https://doi.org/10.3390/fluids10020040">doi:10.3390/fluids10020040</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>NPR</b> = 노즐 압력비 (정체압 ÷ 대기압) · <b>A/A*</b> = 노즐 면적비(출구 면적 ÷ 목 면적) · <b>X/D, Y/D</b> = 노즐 출구 지름으로 나눈 가로·세로 위치</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f32-micro-nozzle-density.jpg" width="1165" height="1600" loading="lazy" decoding="async" alt="미세 노즐 7종의 처리·적분된 상대 밀도 분포(색 지도)">
+          <figcaption>그림 7-40. 같은 42장을 <strong>처리·적분</strong>해 얻은 <strong>상대 밀도 분포</strong> — 원본 슐리렌 영상에서 유동 없는 영상을 빼고(배경 제거), 행(row)을 따라 적분해 상대 밀도를 얻은 뒤 색으로 표시했다(파랑 = 낮음 → 빨강 = 높음). 충격 셀 안의 압축(빨강)·팽창(파랑)이 색으로 또렷해지고, 셀 간격 L_s가 NPR·면적비에 따라 어떻게 변하는지(원문 Fig 7)를 정량으로 읽을 수 있다. 이 논문의 핵심 결과: <strong>추력은 충격 셀 간격에 선형으로 비례</strong>한다. <span class="fig-src-line">R. J. Mendoza-Anchondo, C. Alvarez-Herrera, J. G. Murillo-Ramírez, <i>Visualization and Parameters Determination of Supersonic Flows in Convergent-Divergent Micro-Nozzles Using Schlieren Z-Type Technique and Fluid Mechanics</i>, Fluids 10(2) 40 (2025), Fig 6 · <a href="https://doi.org/10.3390/fluids10020040">doi:10.3390/fluids10020040</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>relative density</b> = 상대 밀도 — 색 눈금(파랑 낮음 → 빨강 높음) · <b>NPR</b> = 노즐 압력비 · <b>A/A*</b> = 노즐 면적비 · <b>X/D, Y/D</b> = 정규화 가로·세로 위치</span></figcaption>
+        </figure>
+        <p>그림 7-39~7-40가 <strong>2D 적분</strong>의 예를 보여 준다. 흐름이 2차원(또는 적분 방향으로 균일)이라고 볼 수 있으면 슐리렌 대비에서 바로 굴절각 ε(x,y) → ∂ρ/∂x가 나오고, x 방향으로 한 번 적분하면 상대 밀도 ρ(x,y) − ρ_ref를 얻는다 — 절대값이 아니라 <strong>기준선(주위 공기)에 대한 상대값</strong>이다. 미세 노즐(출구 지름 수 mm)처럼 작은 대상에서 충격 셀 간격과 셀 수를 세어 「추력과의 선형 관계」를 찾는 것이 이런 적분의 전형적인 쓸모다.</p>
+        <h3 id="s9-4">9-4 아벨 역변환 — 축대칭 제트를 한 장으로 3D로</h3>
+        <div class="callout">
+          <strong>식 (12) — 아벨 역변환 — 한 방향 투영에서 축대칭 단면을 되찾는다</strong><br>
+          <img src="assets/img/meas-ch07-eq12.svg" alt="식 (12)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          축대칭(원통 대칭) 유동을 옆에서 보면, 화면 위 한 점 x에서 읽는 굴절각 ε(x)은 빛이 지나는 코드(현)를 따라 밀도 기울기를 적분한 것이다. 반지름 r의 동심원 고리 하나하나의 기여를 풀어 내는 것이 <strong>아벨 역변환</strong>이다 — 화면의 ε(x) 분포에서 x = r 바깥 전체를 √(x² − r²)로 나눈 가중 적분을 하면 그 반지름의 Δn(r)이 나온다. x < r인 곳은 그 고리를 지나지 않으므로 적분 범위가 r~∞다. 이 변환은 <strong>미분(기울기)을 다시 적분</strong>하는 노름이라 잡음을 증폭한다 — 그래서 ε(x)를 매끄럽게 다듬거나, 여러 각도에서 찍어 평균하거나, 정규화(Tikhonov)로 풀어야 한다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-own7-abel.jpg" width="1700" height="611" loading="lazy" decoding="async" alt="아벨 역변환 검증 그래프(참값 Δn·투영 굴절각 ε·복원 오차)">
+          <figcaption>그림 7-41. 아벨 역변환의 검증(자체 계산) — (a) 합성 축대칭 가열 제트 Δn(r) = −5×10⁻⁵·exp[−(r/6 mm)²](파랑 실선)와 <strong>아벨 복원</strong>(빨강 점선): 거의 겹친다(중심 오차 −0.6 %). (b) 그 제트의 <strong>투영 굴절각</strong> ε(x) = 2x∫(dn/dr)/√(r²−x²)dr — 화면 위 충돌 거리 x = 4 mm 부근에서 최대 ≈ 77 µrad, x → 0에서는 0(중심 코드는 대칭이라 굴절이 상쇄된다). (c) 복원 오차(중심 Δn 기준 %) — 중심 −0.6 %, r ≈ 7 mm에서 +0.03 %로 작다. 실제 데이터에서는 이 오차가 잡음 때문에 훨씬 커진다. <span class="fig-src-line">자체 계산 · schlieren_bos_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Δn(r)</b> = 반지름 r에서의 굴절률 변화 · <b>ε(x)</b> = 충돌 거리 x에서의 투영 굴절각 [µrad] · <b>r [mm], x [mm]</b> = 반지름·충돌 거리 [mm]</span></figcaption>
+        </figure>
+        <p>그림 7-41이 아벨 역변환의 「잘 되는 예」다. 합성 가우시안 제트의 참 Δn(r)을 <strong>순방향</strong>으로 투영해 굴절각 ε(x)을 만들고(가운데), 그 ε만으로 <strong>역변환</strong>해 Δn(r)을 되찾았다(왼쪽) — 잡음이 없는 데이터에서는 1 % 이내로 맞는다. 실제 아벨의 어려움은 셋이다: ① <strong>축대칭 가정</strong>(제트가 축대칭에서 벗어나면 안 맞는다 — 8부 TBOS가 이걸 푼다), ② <strong>잡음 증폭</strong>(바깥부터 「양파 껍질 벗기기」로 풀면 안쪽 오차가 누적), ③ <strong>적분 상한</strong>(x → 무한인데 실제는 유한 창 — 끝값 처리가 결과를 흔든다).</p>
+        <h3 id="s9-5">9-5 푸아송 적분 — 3D·비축대칭에도 통하는 일반해</h3>
+        <div class="callout">
+          <strong>식 (11) — 푸아송 방정식 — 변위장의 발산에서 밀도장을 푼다</strong><br>
+          <img src="assets/img/meas-ch07-eq11.svg" alt="식 (11)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          2차원 평면(x,y)에서 시선 방향(z)으로 두께 L을 지나는 빛이 재는 것은 ∂ρ/∂x와 ∂ρ/∂y(= 각각 ε_x, ε_y)다. 여기서 ε_x = (K L/n)∂ρ/∂x, ε_y = (K L/n)∂ρ/∂y이므로 양변에 x·y 방향으로 미분을 더해(발산) ∂ε_x/∂x + ∂ε_y/∂y = (K L/n)∇²ρ가 된다 — 이것이 <strong>밀도 ρ에 대한 푸아송 방정식</strong>이다. 우변은 측정한 변위장(굴절각장)의 발산, 좌변은 미지의 밀도장의 라플라시안. 경계 조건(벽면 밀도·바깥 밀도)을 주면 ρ(x,y)가 유일하게 정해진다. 아벨이 「축대칭 1차원」이라면 푸아송은 <strong>2D 임의 형상</strong>을 다룬다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-own8-poisson.jpg" width="1700" height="601" loading="lazy" decoding="async" alt="푸아송 적분 검증 그래프(참 밀도장·복원 밀도장·단면 비교)">
+          <figcaption>그림 7-42. 푸아송 적분의 검증(자체 계산) — 합성 2D 밀도장(가우시안 덩어리 둘 + 충격파 능선 하나, 단위 g/m³)을 (a) 참값으로 두고, 그것의 기울기에서 만든 굴절각장을 식 (11)에 넣어 FFT로 푸싱하면 (b) <strong>복원 Δρ</strong>가 나온다(가운데). (c) y = 0 단면 비교 — 참값(파랑)과 복원(빨강 점선)이 봉우리 47 g/m³까지 거의 겹친다(최대 오차 2.6 %). 실제 BOS 데이터에서는 변위 잡음이 미분(발산)에서 증폭되므로, 미분 전에 국소 평활화(예: 3×3 가우시안)를 하고 경계 조건을 제대로 주어야 한다. <span class="fig-src-line">자체 계산 · schlieren_bos_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Δρ [g/m³]</b> = 밀도 변화 [g/m³] · <b>x [mm], y [mm]</b> = 가로·세로 위치 [mm] · <b>x [mm] (y = 0 단면)</b> = y = 0 선을 따른 단면</span></figcaption>
+        </figure>
+        <p>그림 7-42의 복원이 잘 되는 이유는 <strong>주기 경계의 FFT 해</strong>를 썼기 때문이다. Fourier 공간에서는 ∇²가 곱셈(−k²)이 되므로 ρ̂ = −(n/K L)(i k_x ε̂_x + i k_y ε̂_y)/(k_x² + k_y²)로 한 번에 풀린다. 문제는 <strong>k → 0</strong>(낮은 파수)에서 1/k²가 폭발하는 것이다 — 변위장의 성긴 오차가 그대로 엄청난 밀도 오차가 된다. 실무 처방: ① 고역 통과 필터로 아주 낮은 파수를 잘라 낸다, ② 경계 조건(벽면 밀도 등)을 정확히 준다, ③ 미분 전에 평활화한다, ④ 여러 장(프레임·시점)을 평균한다.</p>
+        <h3 id="s9-6">9-6 불확도 — GUM 예산과 원격(극초음속) BOS의 굴절각장</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f33-hypersonic-deflection.jpg" width="1200" height="378" loading="lazy" decoding="async" alt="극초음속 목표 주변의 x 방향 굴절각 분포(비행 조건별 6패널)">
+          <figcaption>그림 7-43. 극초음속(마하 10·고도 20 km) 목표 주변 <strong>x 방향 굴절각 분포</strong> ε_x (a)~(f) — 비행 조건(고도·마하수)을 바꿔 가며 계산한 것. 가로 x = 2~12, 세로 y = −2~2 범위에서 뱃머리 충격파와 뒤따르는 물결이 굴절각 띠(±10⁻⁵ rad 눈금)로 보이고, 조건이 심할수록 띠가 진해지고 퍼진다. 원격 BOS는 이 굴절각이 배경 영상의 <strong>흐림·이동</strong>(Δy)으로 나타나는 것을 먼 거리(수백 km 상공의 센서)에서 읽으려는 시도다. <span class="fig-src-line">N. Chang, S. Guo, C. Zhang, Y. Wang, F. Tang, <i>Imaging Characteristics of Disturbance Flow Field Surrounding a Hypersonic Target</i>, Applied Sciences 13(15) 8827 (2023), Fig 8 · <a href="https://doi.org/10.3390/app13158827">doi:10.3390/app13158827</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ε_x</b> = x 방향 굴절각 (색 눈금 ±10⁻⁵ rad) · <b>x, y</b> = 목표 중심 거리 [m] · <b>(a)–(f)</b> = 서로 다른 비행 조건(고도·마하수)</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (14) — 보정 렌즈의 굴절각과 GUM 합성 불확도</strong><br>
+          <img src="assets/img/meas-ch07-eq14.svg" alt="식 (14)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          왼쪽: 초점거리 f_c인 약한 보정 렌즈를 시험부에 넣으면 광축에서 r만큼 떨어진 빛이 ε_cal = r/f_c만큼 꺾인다 — 「아는 굴절각」을 만들어 화소 이동·대비를 직접 보정한다. 오른쪽: 정량 결과 ∂ρ/∂x = ε·n/(K L)의 <strong>합성 상대 불확도</strong>는 각 입력의 상대 불확도가 <strong>제곱합(루트 제곱 합)</strong>으로 합쳐진다(GUM). 어느 항이 지배적인지(보통 u_ε/ε) 보면 어디를 개선해야 할지 정해진다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-13. 굴절각 → 밀도 기울기 불확도 예산 (GUM, L = 0.30 m · ε = 50 µrad 예)</caption>
+            <thead><tr><th scope="col">입력량</th><th scope="col">기호</th><th scope="col">값</th><th scope="col">표준불확도 u</th><th scope="col">상대불확도 u/x</th><th scope="col">기여 (상대분산 %)</th><th scope="col">줄이는 법</th></tr></thead>
+            <tbody>
+              <tr><td>굴절각</td><td>ε</td><td>50 µrad</td><td>2.0 µrad (0.04 px×5.5 µm×보정)</td><td>4.0 %</td><td>80 %</td><td>프레임 평균·배경 대비·아픽셀 피팅·보정 렌즈</td></tr>
+              <tr><td>시험부 두께</td><td>L</td><td>0.30 m</td><td>0.003 m</td><td>1.0 %</td><td>5 %</td><td>창 간격 실측·평면 창</td></tr>
+              <tr><td>글래드스턴-데일 상수</td><td>K</td><td>2.26×10⁻⁴</td><td>1.4×10⁻⁶ (파장·온도)</td><td>0.6 %</td><td>2 %</td><td>레이저 파장에 맞는 K 표 사용</td></tr>
+              <tr><td>화소 피치</td><td>p</td><td>5.5 µm</td><td>0.01 µm</td><td>0.2 %</td><td><1 %</td><td>센서 사양서 — 거의 무시 가능</td></tr>
+              <tr><td>기하 (1 − Z_D/Z_B)</td><td>G</td><td>0.667</td><td>0.003 (거리 줄자 1 mm)</td><td>0.45 %</td><td>1 %</td><td>광학대 위 거리 표시·보정 렌즈로 흡수</td></tr>
+              <tr><td>온도·습도(필요시)</td><td>T</td><td>300 K</td><td>2 K</td><td>0.7 % (ρ 환산)</td><td>2 %</td><td>시험부 온도 센서</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">합성 상대불확도 u_c/(∂ρ/∂x) = √(4.0² + 1.0² + 0.6² + 0.2² + 0.45² + 0.7²) % ≈ 4.3 % — 굴절각 항(ε)이 압도적이므로 「평균을 늘리고 보정을 잘하는 것」이 가장 큰 개선책이다. BOS에서는 여기에 상호상관 오차(0.02~0.1 px)와 초점 흐림이 더해진다.</p>
+        </figure>
+
+        <h2 id="sec10">10. 적용 I — 극초음속 · 충격파: NASA 슐리렌 70년</h2>
+        <h3 id="s10-1">10-1 1948 — 후퇴각이 충격파를 바꾼다 (마하 1.2)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f34-naca-1948-sweepback.jpg" width="1150" height="767" loading="lazy" decoding="async" alt="NACA 1948 마하 1.2 직선 날개와 후퇴 날개의 충격파 비교 섀도우그래프">
+          <figcaption>그림 7-44. NACA(현 NASA 에임스) 1948년 사진 — <strong>「EFFECT OF SWEEPBACK ON SHOCK WAVES, M = 1.2」</strong>(후퇴각이 충격파에 미치는 영향, 마하 1.2). 왼쪽 원: <strong>직선 날개(straight wing)</strong>, 오른쪽 원: <strong>후퇴 날개(sweptback)</strong> 모형의 섀도우그래프를 합성한 것. 직선 날개는 날개 앞전에 강한 수직 충격파가 날개 전체 폭으로 서지만, 후퇴 날개는 앞전에 대해 비스듬한 충격파가 날개를 따라 뻗어 <strong>날개 앞전에 수직인 마하 성분</strong>이 작아진다 — 충격파가 약해지고 뒤로 젖혀진다. 이것이 1950년대 제트기·초음속기의 후퇴 날개가 탄생한 물리적 이유이며, 사진 한 장이 그것을 보여 준다. <span class="fig-src-line">NACA / NASA Ames, <i>ARC-1948-A-13146-8 — Effect of sweepback on shock waves, M = 1.2 (composite of shadowgraph samples on sweptback and straight wings)</i> (1948-07-29) · <a href="https://images.nasa.gov/details/ARC-1948-A-13146-8">images.nasa.gov ID ARC-1948-A-13146-8</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>EFFECT OF SWEEPBACK ON SHOCK WAVES</b> = 후퇴각이 충격파에 미치는 영향 · <b>M = 1.2</b> = 마하 1.2 · <b>NACA A-13146-8</b> = NACA 사진 번호 · <b>straight wing (left)</b> = 직선 날개(왼쪽) · <b>sweptback wing (right)</b> = 후퇴 날개(오른쪽)</span></figcaption>
+        </figure>
+        <p>그림 7-44은 이 장의 가장 오래된 사진이다. 1948년 마하 1.2에서 찍은 <strong>섀도우그래프</strong> 두 장을 한 판에 합성했다. 직선 날개(왼쪽)에는 앞전을 가로지른 <strong>강한 수직 충격파</strong>가 날개 전체 폭으로 섰고, 후퇴 날개(오른쪽)에는 앞전에 비스듬한 <strong>경사 충격파</strong>가 날개를 따라 늘어섰다. 오른쪽은 앞전에 수직한 마하 성분이 M·cosΛ 만큼 줄어들어(Λ = 후퇴각) 충격파가 약해진 것이다. <strong>충격파의 각도를 읽는 것</strong>이 곧 마하수와 날개 설계를 읽는 일이라는 것을 이 한 장이 말한다.</p>
+        <h3 id="s10-2">10-2 1960 — 4×4 ft 초음속 풍동의 원뿔 모형 (평면도)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f35-lrc-1960-schlieren.jpg" width="1150" height="1032" loading="lazy" decoding="async" alt="NASA 랭글리 4×4 ft 초음속 풍동 1960년 슐리렌 사진(원뿔 모형 평면도, 마하 1.09)">
+          <figcaption>그림 7-45. NASA 랭글리 4×4 ft 초음속 풍동, 1960년 5월의 슐리렌 사진 — <strong>(a) PLAN VIEW</strong>(평면도)로 본 원뿔-원통 모형, <strong>M = 1.09</strong>(사진 아래 손글씨 메모). 모형 머리에서 <strong>뱃머리 충격파(bow shock)</strong>가 V자로 뻗고, 뒤쪽 지지대(스트링)와 모형 몸체 뒤의 팽창·재압축 물결이 보인다. 둥근 원은 슐리렌 거울의 구경이며, 화면의 세로·가로 직선은 창·모형의 기준선이다. <span class="fig-src-line">NASA Langley Research Center, <i>LRC-1960-B701_P-02449 — Schlieren photograph of the model in the 4 × 4 Foot Supersonic Pressure Tunnel</i> (1960-05-26) · <a href="https://images.nasa.gov/details/LRC-1960-B701_P-02449">images.nasa.gov ID LRC-1960-B701_P-02449</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>PLAN VIEW</b> = 평면도 — 위에서 본 모형 · <b>M = 1.09</b> = 마하 1.09 · <b>L-60-2449</b> = 사진 번호 (= LRC-1960-B701_P-02449) · <b>bow shock</b> = 뱃머리 충격파 — 모형 앞에 서는 충격파</span></figcaption>
+        </figure>
+        <p>그림 7-45는 1960년대 풍동 슐리렌의 전형적인 모습니다. 4×4 ft(1.2 m × 1.2 m) 초음속 풍동의 시험부를 옆에서 찍은 <strong>평면도</strong>이고, 마하 1.09의 원뿔-원통 모형 앞에는 <strong>뱃머리 충격파</strong>가 V자로 서 있다. 초음속 풍동에서는 <strong>창 너머로는 아무것도 안 보이지만</strong>, 슐리렌 사진 한 장이면 충격파의 각도·거리(standoff)를 mm 단위로 잴 수 있다 — 「실험자가 눈으로 유동을 본다」는 것이 풍동 개발을 가능하게 한 이유다.</p>
+        <h3 id="s10-3">10-3 1963 · 1971 — X-20 Dyna-Soar과 우주왕복선 궤도왕 (컬러 슐리렌)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f36-x20-color-schlieren.jpg" width="1150" height="1083" loading="lazy" decoding="async" alt="NASA 1963년 X-20 다이나-소어 모형의 컬러 슐리렌 사진">
+          <figcaption>그림 7-46. 1963년 에임스의 <strong>컬러 슐리렌</strong> 사진 — <strong>X-20 Dyna-Soar</strong>(다이나-소어, Titan III 부스터 위) 모형이 마하 영역의 초음속 유동을 지난다. 원형 시야 안에서 뾰족한 델타 모형의 머리에서 <strong>뱃머리 충격파</strong>가 넓게 뻗고, 날개 위·뒤의 <strong>팽창 팬</strong>과 뒤쪽 <strong>재압축·분리</strong>가 빨강(압축)·파랑(팽창)·노랑·자주(중간) 색 띠로 번진다. 컬러 슐리렌은 꺾임의 방향(압축·팽창)을 색으로 바로 구분해 준다. <span class="fig-src-line">NASA Ames Research Center (photo: Art Melliar), <i>ARC-1963-AC-30351-4 — X-20 Dyna Soar on Titan III booster: Schlieren</i> (1963-01-31) · <a href="https://images.nasa.gov/details/ARC-1963-AC-30351-4">images.nasa.gov ID ARC-1963-AC-30351-4</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>X-20 Dyna-Soar on Titan III booster</b> = 타이탄 III 부스터 위의 X-20 다이나-소어 · <b>Schlieren</b> = 슐리렌 — 밀도 기울기의 컬러 영상 · <b>bow shock</b> = 뱃머리 충격파 · <b>expansion fan</b> = 팽창 팬</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f37-shuttle-m095.jpg" width="1120" height="1070" loading="lazy" decoding="async" alt="NASA 1971년 우주왕복선 직선 날개 모형의 마하 0.95 컬러 슐리렌 사진">
+          <figcaption>그림 7-47. 1971년 에임스의 컬러 슐리렌 — <strong>우주왕복선 궤도왕(스트레이트 윙, North American Rockwell)</strong> 모형, 마하 약 <strong>0.95</strong>(천음속). 모형 주위로 <strong>동심원 모양의 밝고 어두운 물결</strong>이 퍼지는데, 천음속에서는 날개 앞전의 충격파가 아니라 <strong>음속면(sonic surface)을 넘어서는 압축파</strong>가 먼저 생긴다. 필름 가장자리(왼쪽의 구멍)와 「M = .95」 표기가 원본 필름의 흔적이다. <span class="fig-src-line">NASA Ames Research Center, <i>ARC-1971-AC71-4075 — MSC Space Shuttle Stability and Control Characteristics: Schlieren of North American Rockwell straight-wing orbiter, Mach ≈ 0.95</i> (1971-08) · <a href="https://images.nasa.gov/details/ARC-1971-AC71-4075">images.nasa.gov ID ARC-1971-AC71-4075</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>X = .95 (M ≈ 0.95)</b> = 마하 약 0.95 — 천음속 · <b>space shuttle orbiter (straight wing)</b> = 우주왕복선 궤도왕 직선 날개 모형 · <b>colour schlieren</b> = 컬러 슐리렌</span></figcaption>
+        </figure>
+        <p>그림 7-46~7-47은 같은 에임스 풍동에서 8년 간격으로 찍은 <strong>컬러 슐리렌</strong>이다. 1963년 X-20은 초음속(뱃머리 충격파가 뚜렷한 V자)이고, 1971년 우주왕복선 모형은 마하 0.95의 <strong>천음속</strong>이다 — 초음속처럼 또렷한 V자 충격파 대신 <strong>동심원의 물결(압축파)</strong>이 모형 주위에 퍼진다. 마하 1을 넘나드는 순간에 유동이 어떻게 바뀌는지, 컬러 슐리렌은 색의 방향(빨강=압축, 파랑=팽창)으로 그것을 보여 준다.</p>
+        <h3 id="s10-4">10-4 2006 — 극초음속 자유비행 범위의 섀도우그래프 (CEV 캡슐)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f38-cev-shadowgraph.jpg" width="1150" height="1155" loading="lazy" decoding="async" alt="NASA 2006년 CEV 캡슐 탄도 범위 시험의 섀도우그래프 스캔">
+          <figcaption>그림 7-48. 2006년 에임스 <strong>극초음속 자유비행 시설(Hypervelocity Free-Flight Facility, HFF)</strong>의 <strong>탄도 범위 섀도우그래프</strong> — 승무원 탈출체(CEV, Crew Escape Vehicle) 캡슐 모형이 발사관을 빠져나와 비행하는 순간을 8×10 인치 필름에 직접 받아 찍은 것(스캔본, 손글씨 「SC-23/3」). 캡슐 앞의 <strong>뱃머리 충격파</strong>가 활 모양으로 서고, 뒤따르는 <strong>와류·후류</strong>가 먼 꼬리처럼 이어진다. 화면의 가는 직선들은 필름 위 기준선(격자)이다. <span class="fig-src-line">NASA Ames Research Center (photo: Kyle Cavallaro), <i>ARC-2006-ACD06-0177-23 — CEV capsule ballistic range test, Hypervelocity Free-Flight Facility, shadowgraph scan of 8 × 10 film</i> (2006-09-05) · <a href="https://images.nasa.gov/details/ARC-2006-ACD06-0177-23">images.nasa.gov ID ARC-2006-ACD06-0177-23</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>CEV capsule</b> = 승무원 탈출체 캡슐 모형 · <b>ballistic range shadowgraph</b> = 탄도 범위 섀도우그래프 — 필름에 그림자를 직접 받음 · <b>bow shock</b> = 뱃머리 충격파 · <b>wake</b> = 후류 · <b>SC-23/3</b> = 시험 번호 표기 · <b>8×10 film</b> = 8×10 인치 필름</span></figcaption>
+        </figure>
+        <p>그림 7-48은 슐리렌과 다른 갈래 — <strong>탄도 범위(ballistic range)의 섀도우그래프</strong>다. 총포·발사관에서 마하 수~수십으로 쏜 모형을 짧은 스파크(수십 ns)로 비추어 <strong>필름을 시험부 바로 뒤에</strong> 두고 그림자를 직접 받는다. 렌즈도 거울도 없이 뱃머리 충격파·와류·후류가 날카롭게 찍히므로, 극초음속 자유비행의 안정성·항력 연구의 표준이다. 8×10 인치 필름 스캔본에 남은 손글씨(SC-23/3)와 기준선이 그 시대의 방식을 보여 준다.</p>
+        <h3 id="s10-5">10-5 충격파-와류 상호작용 — 컬러 슐리렌으로 45~70 µs를 세다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f39-shock-vortex-color.jpg" width="1150" height="576" loading="lazy" decoding="async" alt="M=1.33 충격파-와류 상호작용의 컬러 슐리렌 연속 사진(45~70 µs)">
+          <figcaption>그림 7-49. 충격파가 모서리를 돌아 회절하며 <strong>와류와 부딪히는 과정</strong>의 컬러 슐리렌 연속 사진(M = 1.33, 동기 지연 시간 δt = 40 µs) — 각 패널의 숫자는 <strong>충격파가 모서리에 닿은 뒤의 시간</strong>(45, 50, 55, 60, 65, 70 µs). 왼쪽 검은 쐐기(모서리)에서 회절된 충격파가 둥글게 말린 <strong>와류 고리</strong>를 지나며 휘고, 와류 안쪽의 밀도 기울기가 색 고리(빨강·파랑·초록)로 보인다. 5 µs 간격으로 찍으면 충격파가 와류를 통과하며 생기는 반사·굴절·재압축이 <strong>시간의 함수로</strong> 추적된다 — 슐리렌이 「정지 사진」이 아니라 「영화」가 되는 순간이다. <span class="fig-src-line">B. W. Skews, <i>Experiments in Shock-Vortex Interactions</i>, Fluids 6(9) 303 (2021), Fig 9 · <a href="https://doi.org/10.3390/fluids6090303">doi:10.3390/fluids6090303</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>δt = 40 µs</b> = 동기 지연 시간 40 µs · <b>45 … 70 (µs)</b> = 충격파가 모서리에 닿은 뒤의 시간 [µs] · <b>M = 1.33</b> = 충격파 마하수 1.33 · <b>colour schlieren</b> = 컬러 슐리렌 · <b>vortex</b> = 와류 — 회전하는 공기 고리</span></figcaption>
+        </figure>
+        <p>그림 7-49은 <strong>시간 해상도</strong>가 주는 힘을 보여 준다. 충격파가 모서리를 돌아 와류와 부딪히는 과정을 5 µs 간격의 컬러 슐리렌으로 찍으면, 회절 충격파가 와류 안을 지나며 「어느 쪽이 압축이고 어느 쪽이 팽창인지」가 색으로 구분되어 흐른다. 섀도우그래프(그림 7-6)와 나란히 보면 — 같은 사건을 섀도우그래프는 <strong>굽음</strong>으로(날카롭지만 부호 교대), 컬러 슐리렌은 <strong>기울기와 방향</strong>으로(색으로 부호를 구분) 보여 준다는 것을 알 수 있다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-14. NASA 슐리렌 · BOS 연표 — 1948~2024 (이 장의 원문 사진)</caption>
+            <thead><tr><th scope="col">연도</th><th scope="col">기관 · 시설</th><th scope="col">대상</th><th scope="col">방법</th><th scope="col">기록 ID</th></tr></thead>
+            <tbody>
+              <tr><td>1948</td><td>NACA 에임스</td><td>직선·후퇴 날개 모형, M 1.2</td><td>섀도우그래프 합성</td><td>ARC-1948-A-13146-8</td></tr>
+              <tr><td>1960</td><td>NASA 랭글리, 4×4 ft 초음속 풍동</td><td>원뿔-원통 모형, M 1.09 (평면도)</td><td>슐리렌</td><td>LRC-1960-B701_P-02449</td></tr>
+              <tr><td>1963</td><td>NASA 에임스</td><td>X-20 Dyna-Soar (Titan III)</td><td>컬러 슐리렌</td><td>ARC-1963-AC-30351-4</td></tr>
+              <tr><td>1971</td><td>NASA 에임스</td><td>우주왕복선 직선 날개, M ≈ 0.95</td><td>컬러 슐리렌</td><td>ARC-1971-AC71-4075</td></tr>
+              <tr><td>1986</td><td>NASA 에임스, 9×7 ft 풍동</td><td>F-14D 모형(풍동 시험 041)</td><td>컬러 슐리렌</td><td>ARC-1986-AC86-0439-16 (그림 7-1)</td></tr>
+              <tr><td>2006</td><td>NASA 에임스, HFF 탄도 범위</td><td>CEV 캡슐 모형</td><td>섀도우그래프(8×10 필름)</td><td>ARC-2006-ACD06-0177-23</td></tr>
+              <tr><td>2018</td><td>NASA 에임스, 에드워즈 인근 Black Mountain 초음속 회랑</td><td>T-38 두 대, M 1.01·1.02</td><td><strong>AirBOS</strong>(공중 BOS)</td><td>3종 (그림 7-50~7-52)</td></tr>
+              <tr><td>2024</td><td>NASA 암스트롱, F-15 동승</td><td>X-59 Quesst 지원 — 공중 슐리렌 장비</td><td>ASPS(공중 슐리렌 촬영계)</td><td>AFRC2024-0201-02 (그림 7-53)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">70년 사이에 바뀐 것은 기법의 이름만이 아니다 — 섀도우그래프(1948) → 풍동 슐리렌(1960)·컬러 슐리렌(1963~1986) → 탄도 범위 섀도우그래프(2006) → 공중 BOS(2018) → 공중 슐리렌 장비(2024)로, 「시험부 안」에서 「하늘」로 시험 무대가 넓어졌다.</p>
+        </figure>
+
+        <h2 id="sec11">11. 적용 II — 하늘의 BOS, 화염, 제트 소음 · 미세 노즐</h2>
+        <h3 id="s11-1">11-1 그림 먼저 — AirBOS: 마하 1.01의 T-38 두 대, 충격파가 부딪치며 반사된다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f40-airbos-rgb-two.jpg" width="1150" height="1035" loading="lazy" decoding="async" alt="NASA AirBOS4: 마하 1.01로 나는 T-38 두 대의 충격파 상호작용을 RGB 등고선으로 합성한 BOS 영상">
+          <figcaption>그림 7-50. <strong>AirBOS4</strong>(NASA 에임스, 2018년 12월) — 에드워즈 공군기지 근처 <strong>Black Mountain 초음속 회랑</strong> 상공을 마하 1.01로 비행하는 <strong>T-38 두 대</strong>의 BOS 결과를 <strong>색 등고선(RGB)</strong>과 항공기 도려내기 합성으로 그린 것. 위·아래 T-38의 기수·날개·꼬리에서 <strong>뱃머리 충격파</strong>와 <strong>날개·꼬리 충격파</strong>가 푸른색·노란색 띠로 뻗고, 앞서가는 항공기의 <strong>배기 플룸</strong>과 뒤따르는 항공기의 충격파가 만나는 곳에서 <strong>충격파 반사</strong>가 꺾여 보인다. NASA는 「초음속으로 나는 실제 크기 항공기 두 대 사이의 충격파 상호작용을 슐리렌으로 보여 준 첫 영상」이라고 밝혔다. 카메라가 아니라 <strong>지상 배경(사막)</strong>이 기준이었고, 찍은 사람은 J. T. Heineck, BOS 자료 처리는 Neal Smith다. <span class="fig-src-line">NASA Ames Research Center (photographer J. T. Heineck, BOS data processed by Neal Smith), <i>AirBOS4 — composite image of Background Oriented Schlieren (BOS) data (contour) with cut-out images of the T-38s during a Mach 1.01 pass</i> (2018-12-18) · <a href="https://images.nasa.gov/details/ACD21-0016-002_F4_P3_RGB_planedrop_cleaned">ID ACD21-0016-002_F4_P3_RGB_planedrop_cleaned</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>AirBOS4</b> = AirBOS 4차 시험 — 공중 BOS · <b>T-38</b> = T-38 탤론 초음속 훈련기 · <b>Mach 1.01 pass</b> = 마하 1.01 통과 · <b>shock wave</b> = 충격파 — 밀도가 갑자기 올라가는 면 · <b>exhaust plume</b> = 배기 플룸 — 엔진 배기가스 · <b>BOS contour</b> = BOS 등고선 — 변위·밀도 기울기의 색 지도</span></figcaption>
+        </figure>
+        <p>그림 7-50가 이 장의 하이라이트다. 2018년 12월, NASA 에임스는 에드워즈 근처 사막 위를 <strong>마하 1.01로 나는 T-38 두 대</strong>를 공중에서 BOS로 찍었다. 거울도 칼날도 시험부도 없이, <strong>땅의 잡초·자갈(자연 배경)</strong>을 배경 삼아 하늘의 항공기를 찍은 것이다. 카메라는 위에서 내려다보고, 항공기는 그 아래를 수평으로 가르는데, 항공기 주변 공기의 밀도 기울기가 <strong>수 km 아래 지표의 무늬를 몇 화소 밀어</strong> 놓는다. 그 밀림을 상호상관으로 읽어 <strong>변위장 → 굴절각 → 색 등고선</strong>으로 그린 것이 이 그림이다. 앞 항공기의 배기 플룸과 뒤 항공기의 충격파가 만나는 곳에서 <strong>충격파가 반사</strong>되어 진행 방향이 꺾이는 것이 보인다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f41-airbos-knife-gray.jpg" width="1150" height="719" loading="lazy" decoding="async" alt="NASA AirBOS4 흑백(칼날 스타일) BOS 영상: 마하 1.02 T-38의 충격파와 배기 플룸 반사">
+          <figcaption>그림 7-51. AirBOS4의 <strong>흑백(칼날에지 스타일)</strong> 합성 — 마하 1.02로 지나간 T-38 한 대. BOS 변위장을 칼날 슐리렌처럼 한 방향 기울기의 밝기로 그린 것으로, 기수에서 <strong>뱃머리 충격파</strong>, 날개·동체 뒤로 <strong>다중 충격파</strong>가 흰 띠로 겹겹이 뻗는다. 뒤따르는 항공기의 충격파가 앞 항공기의 <strong>배기 플룸</strong>과 부딪쳐 <strong>충격파 반사</strong>가 생기는 것이 보인다(설명: NASA). 같은 BOS 자료를 <strong>어떤 표현(칼날·컬러·RGB)</strong>으로 그리느냐에 따라 「방향을 강조한 그림」(흑백)과 「크기를 색으로 나타낸 그림」(그림 7-50)이 된다. <span class="fig-src-line">NASA Ames Research Center (J. T. Heineck; processed by Neal Smith), <i>AirBOS4 — BOS data of the T-38 during a Mach 1.02 pass (knife-edge style)</i> (2018-12-12) · <a href="https://images.nasa.gov/details/AD21-0016-001_F3_P3_knife_plane_drop_v">ID AD21-0016-001_F3_P3_knife_plane_drop_v</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>AirBOS4</b> = AirBOS 4차 시험 · <b>Mach 1.02 pass</b> = 마하 1.02 통과 · <b>shock wave</b> = 충격파 · <b>exhaust plume</b> = 배기 플룸 · <b>shockwave reflection</b> = 충격파 반사 · <b>knife-edge style</b> = 칼날에지 스타일 — 한 방향 기울기의 밝기로 그린 표현</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f42-airbos-knife-red.jpg" width="1150" height="1533" loading="lazy" decoding="async" alt="NASA AirBOS4 빨강 표현: 마하 1.01 T-38의 뱃머리·날개 충격파와 배기 플룸">
+          <figcaption>그림 7-52. AirBOS4의 <strong>빨강(knife red)</strong> 표현 — 마하 1.01 T-38 한 대를 주황-노랑-빨강 색조로 그린 합성. 앞선 두 그림과 같은 시험의 다른 표현(색 지도)으로, 기수에서 뻗은 <strong>뱃머리 충격파</strong>와 <strong>날개·꼬리 충격파</strong>, 꼬리 뒤로 길게 뻗는 <strong>배기 플룸</strong>의 밀도 기울기가 주황색 띠로 강조되어 있다. 같은 자료를 「방향」과 「크기」 어느 쪽으로 칠하느냐가 슐리렌 그림의 성격을 바꾼다는 것을 세 그림(7-50~7-52)이 보여 준다. <span class="fig-src-line">NASA Ames Research Center (J. T. Heineck; processed by Neal Smith), <i>AirBOS4 — red knife-edge style composite of BOS data, T-38 during a Mach 1.01 pass</i> (2018-12-11) · <a href="https://images.nasa.gov/details/ACD21-0016-001_F3_P3_Knife_red_planedrop_12Hprint">ID ACD21-0016-001_F3_P3_Knife_red_planedrop_12Hprint</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>AirBOS4</b> = AirBOS 4차 시험 · <b>Mach 1.01 pass</b> = 마하 1.01 통과 · <b>T-38</b> = T-38 초음속 훈련기 · <b>bow shock</b> = 뱃머리 충격파 · <b>exhaust plume</b> = 배기 플룸</span></figcaption>
+        </figure>
+        <p>그림 7-51~7-52은 같은 AirBOS 자료의 다른 「칠하기」다. 흑백(칼날 스타일)은 <strong>한 방향 기울기</strong>를 밝기로, 빨강·RGB 등고선은 <strong>변위의 크기(밀도 기울기)</strong>를 색으로 보여 준다. 카메라의 원자료는 「두 장의 배경 사진」뿐이지만, 그 변위장을 어떻게 그리느냐에 따라 — 충격파의 방향(칼날)이 보이기도, 충격파의 강도(등고선)가 보이기도 한다. 3부에서 「슐리렌과 섀도우그래프는 미분 차수만 다르다」고 했듯, <strong>BOS에서도 「어떤 미분·어떤 방향으로 그리느냐」가 그림을 바꾼다</strong>.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f43-asps-f15-cockpit.jpg" width="1150" height="862" loading="lazy" decoding="async" alt="NASA F-15 기내에서 사진가가 공중 슐리렌 촬영 시스템(ASPS)을 창밖으로 향하는 사진(2024)">
+          <figcaption>그림 7-53. <strong>ASPS(공중 슐리렌 촬영 시스템, Airborne Schlieren Photography System)</strong> — 2024년 8월 NASA 암스트롱 비행연구센터의 F-15 기내에서 사진가 Carla Thomas가 ASPS를 창밖으로 향하고 있는 모습. NASA는 X-59 여객기(Quesst 임무)의 첫 비행을 앞두고 쌍발 F-15 비행에서 여러 장비를 검증했고, ASPS도 그중 하나다. 「공중에서 슐리렌으로 공기 밀도 변화를 보여 충격파를 드러내는」 장비 — 2018년 AirBOS의 BOS 방식과 나란히 <strong>하늘에서의 슐리렌</strong>을 겨냥한다. <span class="fig-src-line">NASA Armstrong Flight Research Center (photographer Carla Thomas), <i>NASA Photographer Uses Schlieren Photography System — the Airborne Schlieren Photography System (ASPS) aimed out the window in flight</i> (2024-08-26) · <a href="https://images.nasa.gov/details/AFRC2024-0201-02">images.nasa.gov ID AFRC2024-0201-02</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Airborne Schlieren Photography System (ASPS)</b> = 공중 슐리렌 촬영 시스템 — F-15 창밖으로 향한 장비 · <b>F-15</b> = NASA F-15 (쌍발 연구기) · <b>Quesst mission</b> = NASA Quesst 임무 — X-59 초음속 여객기 · <b>AFRC</b> = NASA 암스트롱 비행연구센터</span></figcaption>
+        </figure>
+        <p>그림 7-53는 2024년의 장면이다. NASA는 <strong>Quesst 임무</strong> — 초음속 여객기 X-59의 「소닉 붐을 줄이는」 비행을 검증하기 위해, F-15에 타고 창밖으로 <strong>ASPS(공중 슐리렌 촬영 시스템)</strong>을 향한다. 2018년의 AirBOS가 지상 배경을 쓰는 BOS였다면, ASPS는 하늘에서 <strong>슐리렌 광학계</strong> 그대로 다른 항공기의 충격파를 찍으려는 것이다. 「꺾임을 보려면 거울·칼날이 필요하다」는 규칙과 「거울 없이 배경만으로도 된다」는 BOS 규칙이 둘 다 하늘에서 시험되고 있다.</p>
+        <h3 id="s11-2">11-2 화염과 열 — BOS로 온도장을 재다 (촛불 299~450 K · 토치 299~1,293 K)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f44-plasma-bos-thermal.jpg" width="1200" height="565" loading="lazy" decoding="async" alt="BOS로 얻은 촛불(299~450 K)과 토치(299~1,293 K)의 온도장">
+          <figcaption>그림 7-54. BOS로 얻은 <strong>온도장</strong> — (a) <strong>촛불(burning candle)</strong>의 자연 대류 온도장(색 눈금 299~450 K), (b) <strong>토치(blow torch)</strong>의 뜨거운 제트 온도장(299~1,293 K). 가로 x/L₀·세로 y/L₀는 플룸 길이 L₀로 정규화한 좌표. BOS가 잰 것은 밀도(굴절각→밀도)인데, 이상기체 관계 Δρ/ρ = −ΔT/T로 <strong>온도로 환산</strong>한 것이다 — 촛불은 150 K 상승, 토치는 1,000 K 가까운 상승이 보인다. 열 화상 카메라가 「표면 온도」를 보는 것과 달리, BOS는 <strong>공기 자체의 2차원 온도장</strong>을 보여 준다. <span class="fig-src-line">M. Moreira, F. Rodrigues, S. Cândido, G. Santos, J. Páscoa, <i>Development of a Background-Oriented Schlieren (BOS) System for Thermal Characterization of Flow Induced by Plasma Actuators</i>, Energies 16(1) 540 (2023), Fig 3 · <a href="https://doi.org/10.3390/en16010540">doi:10.3390/en16010540</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>T [K]</b> = 온도 [K] · <b>x/L₀, y/L₀</b> = 플룸 길이로 정규화한 가로·세로 좌표 · <b>burning candle</b> = 타는 촛불 — 299~450 K · <b>blow torch</b> = 토치 — 299~1,293 K</span></figcaption>
+        </figure>
+        <p>그림 7-54은 BOS의 또 다른 얼굴 — <strong>온도장 측정</strong>이다. BOS가 직접 재는 것은 밀도 기울기이지만, 밀도를 적분해 얻으면 공기의 온도 T = p/(Rρ)를 알 수 있다. 그래서 「공기 자체의 2D 온도장」을 촬영할 수 있다 — 촛불의 부력 대류(299→450 K)와 토치의 뜨거운 제트(299→1,293 K)가 그 예다. 화염 연소생성물·매연이 많은 곳은 물질의 K가 공기와 달라 오차가 생기므로, 보통 <strong>불꽃 바깥의 가열 공기(플룸)</strong>에서 가장 믿을 만하다.</p>
+        <h3 id="s11-3">11-3 제트 — 충격 구조, 셰브런, 그리고 제트 소음의 스펙트럼</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f45-jet-schlieren-structure.jpg" width="1150" height="421" loading="lazy" decoding="async" alt="노즐 압력비 5.0 초음속 팽창 제트의 슐리렌 사진과 흐름 방향 와류 모식도">
+          <figcaption>그림 7-55. 수렴 노즐에서 나온 <strong>초음속 팽창 제트</strong>(노즐 압력비 Npr = 5.0)의 슐리렌 사진(a)과 <strong>제트 혼합층의 흐름 방향 와류 구조</strong>를 그린 모식도(b) — 1 <strong>노즐(nozzle)</strong>, 2 <strong>마하 디스크(Mach disk)</strong>(제트 안의 수직 충격파), 3·4 <strong>배럴·반사 충격파(barrel and reflected shocks)</strong>(마하 디스크 가장자리에서 반사되어 나오는 경사 충격파), 5 <strong>혼합층(mixing layer)</strong>, 6 <strong>흐름 방향 와류(streamwise vortices)</strong>. (a)의 사진에서 밝은 뱃머리 같은 곡선이 마하 디스크·배럴 충격파이고, 그 뒤로 전단층이 말려 들어가는 대각선 무늬가 보인다. <span class="fig-src-line">V. Zapryagaev, N. Kiselev, D. Gubanov, <i>Shock-Wave Structure of Supersonic Jet Flows</i>, Aerospace 5(2) 60 (2018), Fig 2 · <a href="https://doi.org/10.3390/aerospace5020060">doi:10.3390/aerospace5020060</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>nozzle</b> = 노즐 · <b>Mach disk</b> = 마하 디스크 — 제트 안의 수직 충격파 · <b>barrel shock</b> = 배럴 충격파 — 마하 디스크 앞의 원통형 충격파 · <b>reflected shock</b> = 반사 충격파 — 마하 디스크 가장자리에서 반사 · <b>mixing layer</b> = 혼합층 — 제트와 주위 공기가 섞이는 층 · <b>streamwise vortices</b> = 흐름 방향 와류 — 흐름을 따라 늘어진 소용돌이 · <b>Npr = 5.0</b> = 노즐 압력비 5.0</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f46-jet-chevron-schlieren.jpg" width="1150" height="369" loading="lazy" decoding="async" alt="셰브런 없는 노즐과 6개 셰브런 노즐의 초음속 제트 슐리렌 비교">
+          <figcaption>그림 7-56. 제트 <strong>혼합층 제어</strong>의 고전적 실험 — 왼쪽: <strong>와류 발생기 없는 노즐</strong>에서 나온 초음속 제트, 오른쪽: <strong>노즐 출구에 6개 셰브런(chevron, V자 노치)</strong>을 단 제트. 셰브런이 제트의 전단층에 흐름 방향 와류를 일부러 만들어 <strong>혼합을 촉진</strong>하므로, 셰브런이 있는 오른쪽은 제트가 더 빨리 퍼지고 충격 셀이 더 빨리 흐려진다. 제트 소음(특히 충격 셀 소음)을 줄이는 대표적 방법이며, 슐리렌으로 그 효과를 눈으로 확인한다. <span class="fig-src-line">V. Zapryagaev, N. Kiselev, D. Gubanov, <i>Shock-Wave Structure of Supersonic Jet Flows</i>, Aerospace 5(2) 60 (2018), Fig 6 · <a href="https://doi.org/10.3390/aerospace5020060">doi:10.3390/aerospace5020060</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>without vortex generator</b> = 와류 발생기 없음 — 기준 제트(왼쪽) · <b>six chevrons</b> = 6개 셰브런 — 노즐 출구의 V자 노치(오른쪽) · <b>mixing layer</b> = 혼합층</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch07-f47-jet-noise-spectrum.jpg" width="1200" height="570" loading="lazy" decoding="async" alt="제트 소음 스펙트럼(a)과 원방향 지향성(b)에 대한 셰브런·미세 제트의 영향">
+          <figcaption>그림 7-57. 제트 소음에 대한 미세 제트·셰브런의 영향 — (a) α = 30°·r/Ra = 80의 <strong>원방 음향 스펙트럼</strong>(세로 L [dB] 84~120, 아래 가로 주파수 f 0~10 kHz, 위 가로 f 5~103 kHz의 확대 축). 1 <strong>기준 제트(clear jet)</strong>, 2 <strong>6개 셰브런</strong>, 3 <strong>6개 미세 제트(Nprj = 9)</strong>, 4 <strong>6개 미세 제트(Nprj = 4)</strong>. (b) <strong>원방향 소음 분포(지향성)</strong> — 각도 α = −10~70°, 반지름 방향 L [dB] 120~140. 기준 제트(1)는 α ≈ 50~70°(하류 방향)에서 소음이 크고, 셰브런(2)과 미세 제트(3·4)는 그 봉우리를 크게 낮춘다 — 슐리렌으로 본 충격 셀·혼합층 변화가 소음으로 확인되는 것이다. <span class="fig-src-line">V. Zapryagaev, N. Kiselev, D. Gubanov, <i>Shock-Wave Structure of Supersonic Jet Flows</i>, Aerospace 5(2) 60 (2018), Fig 8 · <a href="https://doi.org/10.3390/aerospace5020060">doi:10.3390/aerospace5020060</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>L, dB</b> = 음압 준위 [dB] · <b>f, kHz</b> = 주파수 [kHz] · <b>α, deg</b> = 방사 각도 [°] · <b>1: "clear" jet</b> = 1 — 기준(미제어) 제트 · <b>2: six chevrons</b> = 2 — 6개 셰브런 · <b>3: six microjets Nprj = 9</b> = 3 — 6개 미세 제트(압력비 9) · <b>4: six microjets Nprj = 4</b> = 4 — 6개 미세 제트(압력비 4)</span></figcaption>
+        </figure>
+        <p>그림 7-55~7-57은 <strong>제트 소음</strong>까지 이어진다. 초음속 팽창 제트는 마하 디스크와 배럴 충격파(그림 7-55)를 만들고, 이 충격 셀을 전단층의 큰 와류가 지나가며 <strong>충격 셀 소음(broadband shock noise)</strong>을 낸다. 슐리렌으로 충격 셀이 또렷해지는 것(= 강한 압축·팽창)은 곧 그 소음원이 크다는 뜻이고, 셰브런(그림 7-56)이나 미세 제트는 <strong>혼합층을 일부러 흐트러뜨려</strong> 충격 셀을 빨리 무디게 한다. 그림 7-57의 스펙트럼에서 기준 제트(1)의 뾰족한 봉우리(100 kHz 근처)가 셰브런(2)과 미세 제트(3·4)에서 낮아지고, 지향성 그래프의 하류 봉우리도 함께 낮아지는 것을 볼 수 있다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-15. 적용 사례 요약 — 유동 · 기법 · 무엇을 얻었나</caption>
+            <thead><tr><th scope="col">사례</th><th scope="col">유동 / 대상</th><th scope="col">기법</th><th scope="col">핵심 결과</th><th scope="col">그림</th></tr></thead>
+            <tbody>
+              <tr><td>AirBOS4 (NASA, 2018)</td><td>마하 1.01~1.02 T-38 두 대, 실제 비행</td><td>공중 BOS (자연 배경)</td><td>실제 항공기 두 대 충격파 상호작용 첫 영상 · 충격파 반사</td><td>7-50~7-52</td></tr>
+              <tr><td>ASPS (NASA, 2024)</td><td>F-15에서 X-59 Quesst 지원</td><td>공중 슐리렌 촬영계</td><td>하늘에서의 슐리렌 장비 검증</td><td>7-53</td></tr>
+              <tr><td>Takahashi (2018)</td><td>마하 2 외부 유동 + 마하 3.5 셀 제트 (에어로스파이크)</td><td>BOS + 푸아송</td><td>절대 밀도장 — 벽면 오차 10 % 이내</td><td>7-24, 7-32~7-33, 7-38</td></tr>
+              <tr><td>TBOS (2024)</td><td>축대칭·약 비축대칭 초음속 제트</td><td>다시점 토모그래픽 BOS</td><td>FDK·SART·SIRT·CGLS 비교 — CGLS+visual hull이 최선</td><td>7-34~7-35</td></tr>
+              <tr><td>Plenoptic BOS (2024)</td><td>원통 주위 밀도장</td><td>플렌옵틱 BOS (1대)</td><td>시점 수 1→116으로 늘며 오차 급감</td><td>7-36~7-37</td></tr>
+              <tr><td>컬러 슐리렌 (2024)</td><td>H₂–O₂ 배기 제트</td><td>보정 컬러 슐리렌</td><td>2D 97~98 % / 3D 75 % 정확도</td><td>7-13~7-15</td></tr>
+              <tr><td>집속 슐리렌 (2020)</td><td>천음속 터빈 블레이드 끝 누설 와류</td><td>격자형 집속 슐리렌</td><td>심도 ±0.3 mm — 한 단면의 와류·충격계</td><td>7-16~7-17</td></tr>
+              <tr><td>SAFS (2024)</td><td>마하 2 경계층·레이저 스파크</td><td>자기정렬 집속 슐리렌 500 kHz</td><td>200 ns 펄스로 2 µs 간격 영상 — 슐리렌 영상 유속계</td><td>7-18~7-19, 7-22</td></tr>
+              <tr><td>레이저 절단 BOS (2023)</td><td>커프를 배경으로 한 절단 가스 제트</td><td>고속 BOS (37,000 fps)</td><td>커프 줄무늬가 배경 — 충격 다이아몬드 관찰</td><td>7-23, 7-29~7-31</td></tr>
+              <tr><td>미세 노즐 슐리렌 (2025)</td><td>면적비 7종 × NPR 6종의 미세 초음속 노즐</td><td>Z형 슐리렌 + 적분</td><td>충격 셀 간격 ∝ 추력 (선형)</td><td>7-39~7-40</td></tr>
+              <tr><td>초음속 제트 소음 (2018)</td><td>노즐 압력비 5.0 제트, 셰브런·미세 제트</td><td>슐리렌 + 마이크</td><td>충격 셀·혼합층 제어 → 소음 봉우리 감소</td><td>7-55~7-57</td></tr>
+              <tr><td>화염·열 (2023)</td><td>촛불·토치 플룸</td><td>BOS 온도장</td><td>299~450 K · 299~1,293 K 2차원 온도장</td><td>7-54</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">이 장의 원문 그림은 모두 「유료 0장」 — MDPI CC BY 4.0 논문 15편과 NASA 공공 영역 사진 10종에서 원본 그대로 가져왔다. 각 그림의 DOI·문서번호는 그림 바로 아래에 있다.</p>
+        </figure>
+
+        <h2 id="sec12">12. 현장 설치·정렬·진동·열유동 외란 체크리스트 · 증상표 · 다운로드</h2>
+        <div class="callout"><strong>슐리렌·BOS 측정 전 10분 — 목적 · 광학계 · 정렬 · 외란 · 기록</strong><br>
+<strong>목적</strong> — 정성(보이게 하기)인가, 정량(∂ρ/∂x·ρ·T)인가. 2D인가, 축대칭인가, 3D인가. 기법을 먼저 정한다: 섀도우그래프(값싸다) / 슐리렌(표준) / 간섭계(정밀) / BOS(현장·대형) / 집속 슐리렌(한 단면).<br>
+<strong>감도 계산</strong> — 예상 최대 ∂ρ/∂x와 최소 ∂ρ/∂x를 표 7-3으로 어림하고, ε = K L ∂ρ/∂x/n을 계산해 <strong>포화하지 않는 f·a</strong>(식 4, 7)를 고른다. ε_min = 0.01a/f가 원하는 최소 기울기보다 작아야 한다.<br>
+<strong>광학계</strong> — 거울 초점거리 f(감도)와 구경 D(시야), f/# ≥ 8(코마·비점수차), 두 거울 같은 f·같은 축외각(대칭 Z), 창은 평면·평행·AR 코팅, 시험부 두께 L 실측.<br>
+<strong>정렬 순서</strong> — ① 광원·조리개를 첫 거울 초점에, ② 평행광 확인(먼 곳 스크린의 광원 상을 반으로 나눠 보기), ③ 시험부 통과, ④ 둘째 거울로 칼날면에 초점, ⑤ 칼날을 초점면에 두고 <strong>절단율 50 %</strong>(유동 없을 때 중간 회색), ⑥ 칼날 방향을 기울기 방향에 맞춤(수직=∂ρ/∂x), ⑦ 카메라를 시험부에 초점.<br>
+<strong>외란 차단</strong> — 시험부 광로에 사람 체온·에어컨·램프 열기류가 들어가지 않게 덮개·배풀, 거울·카메라의 진동 차단(광학대·방진·촬영 중 이동 금지), 잡광 차단(암막·챔버 벽 반사), 레이저 사용 시 확산판·안전경계.<br>
+<strong>기록</strong> — 유동 없는 기준 영상(I_ref) 먼저, 보정 렌즈(또는 보정판) 영상, 절단율·f·a·L·Z_D·Z_B·노광·프레임레이트·화소 피치, 시험부 온도·습도, 원자료(압축하지 말 것 — 16 bit/RAW).</div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-16. 증상 → 원인 → 처방 — 슐리렌·BOS 화면이 이상할 때 좁히는 순서</caption>
+            <thead><tr><th scope="col">증상</th><th scope="col">흔한 원인</th><th scope="col">현장 처방</th></tr></thead>
+            <tbody>
+              <tr><td>화면이 전체적으로 어둡거나 얼룩진다</td><td>칼날이 광원 상의 초점에서 벗어남 · 광원 구멍 정렬 틀림</td><td>칼날면에서 광원 상을 확인(작게 맺히는 지점), 조리개·거울 정렬 재확인</td></tr>
+              <tr><td>유동이 있어도 아무것도 안 보인다</td><td>칼날 방향이 기울기와 나란함 · 절단율 0 %(칼날이 빛을 안 가림)</td><td>칼날을 90° 돌리거나 절단율 50 %로 — 유동 없을 때 중간 회색인지 확인</td></tr>
+              <tr><td>충격파가 검게/흰색으로 「납작」하다</td><td>포화 — ε이 ±a/(2f) 초과</td><td>슬릿 a를 넓히거나 f를 줄인다(또는 절단율·노광 조정), 위치·각도로 정량화</td></tr>
+              <tr><td>화면에 물결치는 가짜 띠</td><td>광로의 열기류(에어컨·체온·램프·모터)</td><td>덮개·배풀, 램프 열 차단, 사람 위치 고정, 유동 발생 전 기준영상 촬영</td></tr>
+              <tr><td>가장자리가 번지고 뭉개진다</td><td>코마·비점수차 — 축외각 과대, 두 거울 비대칭, 짧은 f/#</td><td>축외각 줄임, 두 거울 대칭 Z, f/# ≥ 8, 칼날을 접선/구심 초점면에</td></tr>
+              <tr><td>상 전체가 흔들린다</td><td>건물·솜풍기 진동, 케이블 장력</td><td>광학대 고정·방진, 배관과 광학대 분리, 노광 단축</td></tr>
+              <tr><td>배경이 뿌옇다(대비 낮음)</td><td>잡광·플레어(챔버 벽 반사, 창 반사), 렌즈 오염</td><td>암막·배플, 창 청소, 광원 측 편광·차광 필터</td></tr>
+              <tr><td>충격파 가장자리에 색 번짐</td><td>렌즈의 색수차(아크로마트이면 넓은 색 필터에서)</td><td>거울(반사) 광학계 사용, 좁은 대역 광원</td></tr>
+              <tr><td>유동이 번진다(모션 블러)</td><td>노광 > 화소 당 실제 길이 ÷ 속도</td><td>노광 ↓(LED 펄스·레이저 5 ns), 배율 ↓, 식 (8)로 한계 계산</td></tr>
+              <tr><td>BOS 상관 봉우리가 낮다 / 잠긴다</td><td>배경이 너무 굵거나 주기적 · 흐림(초점 벗어남) · 대비 부족</td><td>무작위 스페클(창보다 잘게), 배경에 초점, 조명 균일, 아픽셀 피팅</td></tr>
+              <tr><td>BOS 변위장이 한쪽으로 쏠린다</td><td>기준영상과 변형영상 사이 카메라 이동·밝기 드리프트</td><td>영상 정합(전역 이동 보정), 조명 안정, 기준영상 재촬영</td></tr>
+              <tr><td>BOS 밀도장이 얼룩덜룩하다</td><td>푸아송 적분의 낮은 파수 증폭(1/k²), 경계 조건 부실</td><td>변위장 평활화, 경계 조건(벽면 압력·등엔트로피) 넣기, 프레임 평균</td></tr>
+              <tr><td>컬러 슐리렌이 회색으로만 나온다</td><td>화이트밸런스·색 채널 포화, 필터가 초점면 밖</td><td>색 채널 클리핑 확인, 필터를 초점면에, 보정판으로 색 비 곡선 재확인</td></tr>
+              <tr><td>레이저 조명에서 얼룩(스페클)</td><td>간섭성 — 확산판 없이 조명</td><td>회전 확산판·홀로그래픽 확산판, 또는 LED로 교체</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">이상하면 순서대로: ① 유동 없이 기준영상(균일한 회색·무늬가 또렷한가) → ② 보정 렌즈(아는 굴절각이 화소·대비로 어떻게 나타나는가) → ③ 포화·방향(칼날·노광) → ④ 외란(열기류·진동)을 점검한다.</p>
+        </figure>
+        <h3 id="s12-1">12-1 다운로드 — 스크립트 · CSV 4종 · A4 PDF</h3>
+        <p>이 장의 자체 계산 그림 8장(그림 7-4·7-7·7-10·7-11·7-21·7-26·7-41·7-42 + 개념도 7-2·7-25)과 예제 5문항의 숫자는 스크립트 하나로 재현된다. 입력값·가정은 스크립트 머리말에, 결과는 CSV 4종에 담았다. A4 특집 챕터 PDF에는 이 글의 원문 그림 47종·자체 그래프 8종·개념도 2종·표 18종·수식 카드 14장·손계산 5문항·참고문헌 30항목이 모두 들어 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">Python · 계산·보정</span>
+            <span class="dl-card__t">schlieren_bos_calcs.py — 글래드스턴-데일·굴절각·충격파·칼날 대비·수차·BOS 감도·아벨·푸아송·노광 한계·예제 5문항</span>
+            <span class="dl-card__d">air_density() · n_air() · deflection_angle() · shock_density_ratio() · beta_deg_from_theta() · knife_contrast() · astigmatism() · coma_blur() · bos_displacement() · bos_eps_from_shift() · abel_forward() · abel_invert() · poisson_recover() · exposure_blur() · problem1~5() · CSV 4종</span>
+            <span class="dl-card__meta">Python 3 · numpy만 (matplotlib 불필요)</span>
+            <a class="dl-btn" href="assets/downloads/schlieren_bos_calcs.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 칼날 대비표</span>
+            <span class="dl-card__t">sb_schlieren_contrast.csv — 초점거리 5종 × 슬릿 폭 3종 × 굴절각 7점의 대비 ΔI/I₀와 포화 굴절각</span>
+            <span class="dl-card__d">f_m · slit_mm · eps_urad · dI_over_I · eps_sat_urad</span>
+            <span class="dl-card__meta">UTF-8 · 106행</span>
+            <a class="dl-btn" href="assets/downloads/sb_schlieren_contrast.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · BOS 설계표</span>
+            <span class="dl-card__t">sb_bos_design.csv — 렌즈 초점거리 5종 × 화소 피치 3종 × 기하 3종의 화소 이동 감도·0.1 px의 굴절각·밀도 기울기</span>
+            <span class="dl-card__d">f_mm · pitch_um · Z_D_m · Z_B_m · px_per_urad · eps_urad_at_0p1px · drho_dx_kg_m4_at_0p1px_L0p30m</span>
+            <span class="dl-card__meta">UTF-8 · 46행</span>
+            <a class="dl-btn" href="assets/downloads/sb_bos_design.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 아벨 역변환</span>
+            <span class="dl-card__t">sb_abel_reconstruction.csv — 합성 축대칭 가열 제트(r 0~30 mm, 61점)의 참 Δn · 투영 굴절각 ε · 아벨 복원 Δn · 오차</span>
+            <span class="dl-card__d">r_mm · dn_true · eps_urad_at_impact_x · dn_abel_recovered · err_pct_of_peak</span>
+            <span class="dl-card__meta">UTF-8 · 62행</span>
+            <a class="dl-btn" href="assets/downloads/sb_abel_reconstruction.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 노광 한계표</span>
+            <span class="dl-card__t">sb_exposure_limits.csv — 마하수 6종 × 화소 당 실제 길이 4종의 1 px 블러 노광 한계 [ns]와 100 ns·1 µs 블러</span>
+            <span class="dl-card__d">Mach · V_m_s · scale_mm_per_px · t_exp_1px_ns · blur_100ns_px · blur_1us_px</span>
+            <span class="dl-card__meta">UTF-8 · 25행</span>
+            <a class="dl-btn" href="assets/downloads/sb_exposure_limits.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">A4 PDF · 별책 2 · 07 슐리렌 · 섀도우그래프 · BOS · 특집 챕터</span>
+            <span class="dl-card__t">meas-ch07-schlieren-bos-a4.pdf</span>
+            <span class="dl-card__d">원문 그림 47종(CC BY 4.0 15편 · NASA 공공 영역 10종) · 자체 계산 8종 · 개념도 2종 · 표 18종 · 수식 카드 14 · 손계산 5문항 · 참고문헌 30항목</span>
+            <span class="dl-card__meta">A4 · 양면 제본 · 표지·판권·차례</span>
+            <a class="dl-btn" href="downloads/meas-ch07-schlieren-bos-a4.pdf" download>PDF 내려받기</a>
+          </div>
+        </div>
+
+        <h2 id="sec13">13. 손계산 예제 — 다섯 문제</h2>
+        <p>다음 다섯 문제는 이 장의 식 (1)~(14)를 각각 한 번씩 써 보는 연습이다. 모든 숫자는 부속 스크립트의 <strong>problem1~5()</strong>가 그대로 다시 계산해 주므로, 손으로 푼 답과 대조할 수 있다. 공기는 288.15 K·101,325 Pa(ρ = 1.225 kg/m³) 기준이고, K = 2.26×10⁻⁴ m³/kg이다.</p>
+        <h3 id="s13-1">13-1 문제 1 — 10 K 뜨거운 공기 덩어리는 슐리렌에 몇 %로 보이나</h3>
+        <p><strong>문제.</strong> 300 K·1기압 공기 속에 310 K로 데워진 공기 덩어리가 있고, 그 온도가 폭 2 cm에 걸쳐 바뀐다. 빛이 지나는 두께 L = 0.30 m, 초점거리 f = 1.5 m 거울, 슬릿 폭 a = 0.5 mm(절단율 50 %)인 슐리렌으로 보면 대비 ΔI/I₀는 얼마인가?</p>
+        <p><strong>풀이.</strong> ① 이상기체로 밀도: ρ(300 K) = 101325/(287.05×300) = 1.1766 kg/m³, ρ(310 K) = 1.1387 kg/m³ → Δρ = −0.0379 kg/m³(−3.2 %). ② 글래드스턴-데일(식 1): Δn = K·Δρ = 2.26×10⁻⁴ × (−0.0379) = <strong>−8.57×10⁻⁶</strong>. ③ 폭 2 cm에 걸친 밀도 기울기: |∂ρ/∂x| = 0.0379/0.02 = 1.90 kg/m⁴. ④ 굴절각(식 2): ε = K L ∂ρ/∂x/n = 2.26×10⁻⁴ × 0.30 × 1.90 = <strong>1.29×10⁻⁴ rad = 129 µrad</strong>. ⑤ 칼날 대비(식 4): ΔI/I₀ = f·ε/a = 1.5 × 1.29×10⁻⁴ / 0.5×10⁻³ = <strong>0.386 (38.6 %)</strong>.</p>
+        <p><strong>답.</strong> ε = 129 µrad, 대비 38.6 % — 손이 가까이 있는 덩어리도 슐리렌에서 「확실히 보이는」 밝기 차이(1 %도 보임)를 만든다. 단, 포화 한계 ±a/(2f) = ±167 µrad에 꽤 가깝다 — 온도 차가 13 K를 넘으면 반대 방향이 포화해 모양이 「납작」해진다.</p>
+        <h3 id="s13-2">13-2 문제 2 — 이 장치의 감도 S와 최소 검출 굴절각은 얼마인가</h3>
+        <p><strong>문제.</strong> 초점거리 f = 1.5 m, 슬릿 폭 a = 0.5 mm인 Z형 슐리렌(절단율 50 %)에서 ① 감도 S = f/a [rad⁻¹], ② 대비가 ±100 %에 닿는 포화 굴절각, ③ 카메라 잡음이 1 %(0.01)일 때 읽을 수 있는 최소 굴절각과 그때의 최소 밀도 기울기(L = 0.30 m)를 구하라.</p>
+        <p><strong>풀이.</strong> ① S = f/a = 1.5/0.0005 = <strong>3,000 rad⁻¹</strong> — 1 µrad의 굴절이 0.3 % 대비를 만든다. ② 절단율 50 %에서 양쪽 부호가 같은 거리로 포화하므로 ε_sat = a/(2f) = 0.0005/3 = <strong>±167 µrad</strong>(±a/f = ±333 µrad는 한쪽 끝에서 다른 끝까지의 전 범위). ③ 1 % 대비의 굴절각(식 7): ε_min = 0.01·a/f = 0.01 × 0.0005/1.5 = 3.33×10⁻⁶ rad = <strong>3.33 µrad</strong>. 그것이 뜻하는 밀도 기울기: ∂ρ/∂x = ε_min/(K L) = 3.33×10⁻⁶/(2.26×10⁻⁴×0.30) = <strong>0.049 kg/m⁴</strong>.</p>
+        <p><strong>답.</strong> S = 3,000 rad⁻¹, 포화 ±167 µrad, 최소 검출 3.3 µrad ↔ ∂ρ/∂x = 0.049 kg/m⁴. 참고로 이 값은 표 7-3의 「100 K 가열(31.6 kg/m⁴)」보다 600배 작다 — 1 % 대비면 1 K 남짓의 온도 차이도 겨우 보인다는 뜻이다.</p>
+        <h3 id="s13-3">13-3 문제 3 — 마하 3·쐐기 15°의 충격파는 슐리렌에 어떻게 보이나(그리고 왜 충격파로 밀도를 못 재나)</h3>
+        <p><strong>문제.</strong> 마하 3의 공기 유동(288.15 K)에 15° 쐐기를 놓았다. ① 마하각 μ, ② 경사 충격파각 β, ③ 충격파 뒤 밀도비 ρ₂/ρ₁과 Δρ, ④ 그 밀도 도약이 0.5 mm 폭에 일어난다고 볼 때의 ε과 칼날 대비(f = 1.5 m, a = 0.5 mm)를 구하라.</p>
+        <p><strong>풀이.</strong> ① μ = arcsin(1/M) = arcsin(1/3) = <strong>19.47°</strong>. ② θ–β–M 관계로 풀면 θ = 15°에서 β = <strong>32.24°</strong>. ③ 파면 수직 마하 성분 Mn = M sinβ = 3 × 0.5334 = 1.600 → ρ₂/ρ₁ = (γ+1)Mn²/[(γ−1)Mn² + 2] = 2.4×2.56/(0.4×2.56 + 2) = <strong>2.03</strong>. ρ₁ = 1.225 kg/m³ → Δρ = 1.225 × 1.032 = 1.265 kg/m³. ④ 폭 0.5 mm면 ∂ρ/∂x = 1.265/0.0005 = 2,530 kg/m⁴ → ε = 2.26×10⁻⁴ × 0.30 × 2,530 = <strong>0.1715 rad = 171 mrad</strong>(= 171,000 µrad), 대비 = 1.5×0.1715/0.0005 = <strong>514 (51,400 %)</strong> — 포화 한계(167 µrad)의 1,000배를 넘는다.</p>
+        <p><strong>답.</strong> μ = 19.5°, β = 32.2°, ρ₂/ρ₁ = 2.03. 충격파의 대비는 계산상 500배를 넘어 <strong>완전 포화</strong>(검정·흰색 절벽)한다. 그래서 충격파의 밝기로 밀도를 읽는 것은 불가능하다 — 대신 화면에서 <strong>충격파의 각도 β를 재어</strong> θ–β–M 관계로 마하수를 역산한다(또는 약한 충격파가 아닌 경우 μ = arcsin(1/M)의 마하선·팽창팬 경계로 M을 읽는다).</p>
+        <h3 id="s13-4">13-4 문제 4 — BOS 설계: 0.1 px 변위가 뜻하는 굴절각과 밀도 기울기</h3>
+        <p><strong>문제.</strong> 렌즈 초점거리 f = 85 mm, 화소 피치 p = 5.5 µm, 렌즈에서 대상까지 Z_D = 1.5 m, 렌즈에서 배경까지 Z_B = 4.5 m인 BOS에서 ① 굴절각 1 µrad이 만드는 화소 이동, ② 0.1 px 변위에 해당하는 굴절각, ③ 그때의 ∂ρ/∂x(L = 0.30 m), ④ 10 µrad인 충격파 뒤 기울기가 만드는 화소 이동을 구하라.</p>
+        <p><strong>풀이.</strong> ① 식 (9): Δy = f ε (1 − Z_D/Z_B)/p = 0.085 × (1×10⁻⁶) × (1 − 1.5/4.5)/5.5×10⁻⁶ = <strong>0.0103 px/µrad</strong>(인자 1 − Z_D/Z_B = 0.6667). ② 0.1 px이 되는 ε = 0.1 / 0.0103 = <strong>9.7 µrad</strong>. ③ ∂ρ/∂x = ε/(K L) = 9.7×10⁻⁶/(2.26×10⁻⁴ × 0.30) = <strong>0.143 kg/m⁴</strong>. ④ 10 µrad → Δy = 0.0103 × 10 = <strong>0.103 px</strong>.</p>
+        <p><strong>답.</strong> 0.0103 px/µrad, 최소 검출 9.7 µrad(∂ρ/∂x = 0.143 kg/m⁴), 10 µrad → 0.103 px. 「0.1 px을 읽는다」는 가정으로도 BOS는 슐리렌보다 약 3배 둔하다(슐리렌 3.3 µrad vs BOS 9.7 µrad). f를 200 mm로 올리면 4.1 µrad으로 좋아지고, 배경을 더 멀리 두면(1 − Z_D/Z_B → 1) 7.3 µrad이 된다.</p>
+        <h3 id="s13-5">13-5 문제 5 — 마하 3 유동을 1 화소 안에 붙잡으려면 노광은 몇 ns인가</h3>
+        <p><strong>문제.</strong> 288.15 K의 마하 3 유동(속도 V = 3a)을 화소 당 실제 길이 s = 0.10 mm/px로 찍는다. ① 유동 속도, ② 모션 블러 1 px 이하의 최대 노광 시간, ③ 500 kHz 고속 카메라(프레임 간격 2 µs)로 찍을 때 프레임 사이에 유동이 가는 거리, ④ 노광 100 ns일 때의 블러를 구하라.</p>
+        <p><strong>풀이.</strong> ① a = √(γRT) = √(1.4×287.05×288.15) = 340.3 m/s → V = 3 × 340.3 = <strong>1,021 m/s</strong>. ② 식 (8): t_exp ≤ s/V = 0.10×10⁻³/1021 = <strong>9.8×10⁻⁸ s = 98 ns</strong>. ③ 프레임 간격 2 µs 동안 유동은 1021 × 2×10⁻⁶ = <strong>2.04 mm</strong>(= 20 화소)를 간다 — 「연속 영화」를 보려면 프레임 간 이동을 「이어 붙이는」 알고리즘이 필요하다. ④ t = 100 ns → b = 1021 × 1×10⁻⁷/0.10×10⁻³ = <strong>1.02 px</strong>.</p>
+        <p><strong>답.</strong> V = 1,021 m/s, t_exp ≤ 98 ns, 프레임 간 이동 2 mm(20 px), 100 ns 노광의 블러 1.02 px. 결론: 카메라 전자 셔터(보통 ~1 µs)만으로는 부족하므로 <strong>펄스 LED(0.1~1 µs)</strong>나 <strong>Q스위치 레이저(5~10 ns)</strong>로 노광을 정해야 한다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-17. 손계산 예제 5문항 — 정답 요약 (스크립트 problem1~5()와 동일)</caption>
+            <thead><tr><th scope="col">문제</th><th scope="col">쓴 식</th><th scope="col">핵심 답</th><th scope="col">메모</th></tr></thead>
+            <tbody>
+              <tr><td>1 · 10 K 뜨거운 공기</td><td>식 1, 2, 4</td><td>Δn = −8.57×10⁻⁶ · ε = 129 µrad · 대비 38.6 %</td><td>포화 한계 ±167 µrad에 가깝다</td></tr>
+              <tr><td>2 · Z형 장치의 감도</td><td>식 4, 7</td><td>S = 3,000 rad⁻¹ · ε_sat = ±167 µrad · ε_min = 3.33 µrad ↔ 0.049 kg/m⁴</td><td>1 % 대비 = 1 K 남짓의 온도차</td></tr>
+              <tr><td>3 · 마하 3·쐐기 15°</td><td>식 5</td><td>μ = 19.47° · β = 32.24° · ρ₂/ρ₁ = 2.03 · ε = 171 mrad(대비 514, 포화)</td><td>충격파는 각도로만 마하수를 읽는다</td></tr>
+              <tr><td>4 · BOS 설계</td><td>식 9</td><td>0.0103 px/µrad · ε_min = 9.7 µrad ↔ 0.143 kg/m⁴ · 10 µrad → 0.103 px</td><td>f 200 mm면 4.1 µrad</td></tr>
+              <tr><td>5 · 노광 한계</td><td>식 8</td><td>V = 1,021 m/s · t_exp ≤ 98 ns · 프레임 간 2.04 mm · 100 ns 블러 1.02 px</td><td>펄스 LED·Q스위치 레이저 필수</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">숫자는 스크립트 실행 결과와 일치한다. 공기 물성은 R = 287.05 J/(kg·K), γ = 1.4, T = 288.15 K, p = 101,325 Pa, K = 2.26×10⁻⁴ m³/kg.</p>
+        </figure>
+
+        <h2 id="sec14">14. Python 재현 스크립트 — schlieren_bos_calcs.py와 CSV 4종</h2>
+        <p>이 장의 자체 계산 그림 8종(그림 7-4·7-7·7-10·7-11·7-21·7-26·7-41·7-42)과 손계산 예제 5문항, CSV 4종은 모두 스크립트 하나로 재현된다. 의존성은 <strong>numpy 하나</strong>이며(그림을 다시 그릴 때만 matplotlib), 실행하면 현재 폴더에 CSV 4종을 쓰고 예제 정답을 인쇄한다.</p>
+<ul>
+<li><b>물성·관계식</b> — air_density(T, p) · air_sound_speed(T) · n_air(ρ) · delta_n(Δρ) · deflection_angle(∂ρ/∂x, L) · deflection_from_density_rise(Δρ, 폭, L)</li>
+<li><b>충격파</b> — normal_shock_ratio(M) · shock_density_ratio(M, β) · theta_deg_from_beta(M, β) · beta_deg_from_theta(M, θ) · mach_angle_deg(M)</li>
+<li><b>칼날·수차</b> — knife_contrast(ε, f, a) · knife_sensitivity(f, a) · eps_saturation(f, a) · astigmatism(f, θ) · coma_blur(D, f, θ)</li>
+<li><b>BOS</b> — bos_displacement(f, ε, Z_D, Z_B) · bos_eps_from_shift(Δy, f, Z_D, Z_B) · bos_px_per_urad(f, p, Z_D, Z_B) · bos_eps_for_px(px, f, p, Z_D, Z_B)</li>
+<li><b>역변환</b> — abel_forward(Δn, r) · abel_invert(ε, x) (cosh 치환 적분) · poisson_recover(εx, εy, dx) (FFT 푸아송)</li>
+<li><b>노광</b> — exposure_blur(V, t_exp, s) · t_exp_limit(V, s, px)</li>
+<li><b>예제</b> — problem1()~problem5(): 위 13부의 다섯 문제를 그대로 계산해 dict로 돌려준다</li>
+<li><b>CSV</b> — write_csv_schlieren / write_csv_bos / write_csv_abel / write_csv_exposure → sb_schlieren_contrast.csv(105행) · sb_bos_design.csv(45행) · sb_abel_reconstruction.csv(61행) · sb_exposure_limits.csv(24행)</li>
+</ul>
+        <div class="callout"><strong>실행 방법</strong><br>
+<code>python3 schlieren_bos_calcs.py</code> — 현재 폴더에 CSV 4종 저장 + 예제 5문항 답 인쇄<br>
+<code>python3 schlieren_bos_calcs.py /저장/폴더</code> — CSV 저장 위치 지정<br>
+출력 예 (P1~P5): <code>P1 {'eps_urad': 128.67, 'contrast': 0.386, ...}</code> · <code>P2 {'S': 3000.0, 'eps_min_urad': 3.333, 'drhodx_min': 0.0492}</code> · <code>P3 {'beta': 32.2404, 'ratio': 2.0324, 'eps_urad': 171501.8}</code> · <code>P4 {'px_per_urad': 0.0103, 'eps_01px_urad': 9.7059, 'drhodx': 0.14315}</code> · <code>P5 {'V': 1020.877, 't_lim_ns': 97.955, 'blur_at_100ns_px': 1.021}</code></div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 7-18. 스크립트가 만드는 CSV 4종 — 열 · 행 수 · 어디에 쓰나</caption>
+            <thead><tr><th scope="col">파일</th><th scope="col">열 이름</th><th scope="col">행 수</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>sb_schlieren_contrast.csv</td><td>f_m · slit_mm · eps_urad · dI_over_I · eps_sat_urad</td><td>105</td><td>그림 7-4(b)·7-11의 원표 — 주어진 거울·슬릿에서 대비와 포화를 확인(예제 2)</td></tr>
+              <tr><td>sb_bos_design.csv</td><td>f_mm · pitch_um · Z_D_m · Z_B_m · px_per_urad · eps_urad_at_0p1px · drho_dx_kg_m4_at_0p1px_L0p30m</td><td>45</td><td>그림 7-26의 원표 — BOS 렌즈·화소·기하 조합의 감도 설계(예제 4)</td></tr>
+              <tr><td>sb_abel_reconstruction.csv</td><td>r_mm · dn_true · eps_urad_at_impact_x · dn_abel_recovered · err_pct_of_peak</td><td>61</td><td>그림 7-41의 원표 — 아벨 역변환의 참값·투영·복원·오차</td></tr>
+              <tr><td>sb_exposure_limits.csv</td><td>Mach · V_m_s · scale_mm_per_px · t_exp_1px_ns · blur_100ns_px · blur_1us_px</td><td>24</td><td>그림 7-21의 원표 — 마하수와 화소 척도에 따른 노광 한계(예제 5)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">CSV는 UTF-8(구분자 쉼표, 첫 줄 머리글)이다. 그림을 다시 그리려면 gen_figures.py(스크립트의 함수를 호출) · 수식 카드는 fig_eqs.py(matplotlib mathtext)를 쓴다. 공기 물성은 R = 287.05, γ = 1.4, T = 288.15 K, p = 101,325 Pa, K = 2.26×10⁻⁴ m³/kg으로 고정해 두었다.</p>
+        </figure>
+
+        <h2 id="sec15">15. 약어 한 줄 풀이 · 정리</h2>
+        <div class="callout">
+          <strong>약어 한 줄 풀이 — 별책 2 · 07 슐리렌·섀도우그래프·BOS의 약어를 새 줄에 하나씩, 넉넉한 풀이로</strong><br>
+          <strong>BOS</strong> — Background-Oriented Schlieren · 배경 지향 슐리렌 — 거울·칼날 없이 무늬 배경의 변위(상호상관)로 밀도 기울기를 재는 방법<br><strong>TBOS</strong> — Tomographic Background-Oriented Schlieren · 토모그래픽 BOS — 여러 시점의 변위로 3D 밀도장을 단층 재구성하는 방법<br><strong>SAFS</strong> — Self-Aligned Focusing Schlieren · 자기정렬 집속 슐리렌 — 광원 격자와 절단 격자를 한 광축 안에서 스스로 맞추는 집속 슐리렌<br><strong>GD</strong> — Gladstone–Dale · 글래드스턴-데일 — n − 1 = Kρ, 굴절률과 밀도의 비례 관계(상수 K)<br><strong>MLA</strong> — Microlens Array · 마이크로렌즈 배열 — 플렌옵틱 카메라에서 빛의 방향을 나누어 기록하는 렌즈 격자<br><strong>MQD</strong> — Minimum Quadric Differences · 최소 이차 차이 — 두 배경 무늬의 차이를 최소화해 변위를 찾는 상호상관 계열 알고리즘<br><strong>PIV</strong> — Particle Image Velocimetry · 입자영상유속계 — 입자(또는 배경 무늬)의 이동을 상호상관으로 읽어 속도장을 얻는 방법(BOS와 같은 알고리즘)<br><strong>LDA · LDV</strong> — Laser Doppler Anemometry / Velocimetry · 레이저 도플러 유속계 — 산란광의 도플러 주파수로 한 점의 속도를 재는 방법<br><strong>CFD</strong> — Computational Fluid Dynamics · 전산유체역학 — 수치 격자로 유동을 푸는 계산; 슐리렌·TBOS 결과의 정답(검증)으로 쓴다<br><strong>FFT</strong> — Fast Fourier Transform · 고속 푸리에 변환 — 상호상관과 푸아송 적분을 빠르게 계산하는 알고리즘<br><strong>FDK</strong> — Feldkamp–Davis–Kress · 원형 궤도 투영용 3D 필터 역투영 단층 재구성 알고리즘<br><strong>SART</strong> — Simultaneous Algebraic Reconstruction Technique · 동시 대수 재구성 기법 — 한 방정식씩 오차를 나누는 반복 토모그래피 알고리즘<br><strong>SIRT</strong> — Simultaneous Iterative Reconstruction Technique · 동시 반복 재구성 기법 — 모든 방정식을 함께 갱신하는 반복 토모그래피 알고리즘<br><strong>CGLS</strong> — Conjugate Gradient Least Squares · 켤레기울기 최소제곱 — Aρ = b의 최소제곱해를 반복으로 푸는 방법<br><strong>FOV</strong> — Field of View · 시야 — 한 번에 보이는 영역(거울 구경 또는 카메라 화각·배경 크기가 정한다)<br><strong>DOF</strong> — Depth of Field · 심도(초점 깊이) — 집속 슐리렌에서 또렷이 보이는 시험부 두께<br><strong>f/#</strong> — f-number · F 수 — 초점거리 ÷ 구경; 축외 코마·비점수차의 크기를 정한다(보통 ≥ 8)<br><strong>FWHM</strong> — Full Width at Half Maximum · 반값 전폭 — 봉우리의 높이 절반에서 잰 폭(광원 펄스·확산판 각도 등)<br><strong>LED</strong> — Light-Emitting Diode · 발광다이오드 — 고속 슐리렌의 대표 광원(펄스 폭 0.1~10 µs)<br><strong>CMOS</strong> — Complementary Metal-Oxide-Semiconductor · 상보형 금속산화막 반도체 — 고속 카메라 센서의 주종<br><strong>fps</strong> — frames per second · 초당 프레임 — 37,000 fps는 초당 3만 7천 장<br><strong>SNR</strong> — Signal-to-Noise Ratio · 신호대잡음비 — 대비·노광·프레임 평균으로 올린다<br><strong>ROI</strong> — Region of Interest · 관심 영역 — 재구성·상관 계산을 좁혀 속도를 높이는 부분 영역<br><strong>GUM</strong> — Guide to the Expression of Uncertainty in Measurement · 측정 불확도 표현 지침(JCGM 100:2008) — 합성표준불확도·확장불확도의 국제 규범<br><strong>NPR</strong> — Nozzle Pressure Ratio · 노즐 압력비 — 정체 압력 ÷ 주위(대기) 압력<br><strong>ISA</strong> — International Standard Atmosphere · 국제표준대기 — 해면 288.15 K·101,325 Pa(ρ = 1.225 kg/m³)의 기준<br><strong>ASPS</strong> — Airborne Schlieren Photography System · 공중 슐리렌 촬영 시스템 — NASA 암스트롱이 F-15에서 시험한 공중 슐리렌 장비(2024)<br><strong>HFF</strong> — Hypervelocity Free-Flight Facility · 극초음속 자유비행 시설 — NASA 에임스의 탄도 범위(그림 7-48)<br><strong>NACA</strong> — National Advisory Committee for Aeronautics · 미국 항공자문위원회 — NASA의 전신(1915~1958)<br><strong>NASA</strong> — National Aeronautics and Space Administration · 미국 항공우주국 — 1958년 NACA를 계승한 기관<br><strong>T-38</strong> — Northrop T-38 Talon · 미 공군 초음속 훈련기 — AirBOS 시험(2018)의 대상 항공기
+        </div>
+        <p>이 장을 관통하는 생각은 하나다. <strong>빛은 밀도가 바뀌는 곳에서 꺾이고, 그 꺾임을 읽으면 공기의 밀도장을 볼 수 있다.</strong> 공기의 굴절률은 n − 1 = Kρ(식 1)로 밀도에 정비례하므로, 밀도 기울기 ∂ρ/∂x가 있는 곳에서 빛은 ε = (K L/n)∂ρ/∂x(식 2)만큼 휜다 — 그 크기는 µrad 단위다. 슐리렌은 이 꺾임을 초점의 칼날로 밝기로 바꾸고(식 4), 섀도우그래프는 굽음(∂²ρ/∂x²)을 그림자로 보고(식 3), 간섭계는 위상으로 밀도 자체를 세며, BOS는 배경 무늬의 화소 이동으로 같은 꺾임을 읽는다(식 9).</p>
+        <p>이 장의 절반은 <strong>「장치와 조건」</strong>을 다뤘다. Z형 포물면 거울 두 매의 초점거리 f가 감도를, 구경 D가 시야를 정하며, 축외각 θ로 쓰면 비점수차 Δf ≈ fθ²와 코마 3θD²/(16f)가 생긴다(식 6) — 두 거울을 대칭 Z로 놓아 코마를 상쇄하고, 수직 칼날은 접선 초점면에 놓는다. 절단율 50 %에서 양쪽 부호가 대칭이고 ε_max = ±a/(2f)(식 7). 집속 슐리렌은 광원 격자와 절단 격자로 <strong>한 단면</strong>만 잡아 창·경계층의 가짜 띠를 지우고(그림 7-18~7-19), SAFS는 그 정렬을 한 광축 안에서 스스로 맞춘다. 고속 촬영은 <strong>노광 = 빛 펄스</strong> — 마하 3·0.1 mm/px이면 t_exp ≤ 98 ns(식 8, 예제 5)이고, 500 kHz·200 ns SAFS(그림 7-22)와 37,000 fps·0.5 µs BOS(그림 7-23)가 그 실제다.</p>
+        <p>정량으로 가는 길은 <strong>보정 → 굴절각 → 밀도</strong>다. 보정 렌즈(ε_cal = r/f_c, 식 14)나 벽면 압력·등엔트로피 경계 조건으로 비례계수를 맞추고, 2D는 적분(그림 7-39~7-40), 축대칭은 아벨 역변환(식 12, 그림 7-41), 일반 2D는 푸아송 방정식(식 11, 그림 7-42), 3D는 다시점 TBOS(식 13, 그림 7-34~7-35)나 플렌옵틱 BOS(그림 7-36~7-37)를 쓴다. 불확도 예산(표 7-13)에서 굴절각 항이 보통 80 %를 차지하므로, 「평균을 늘리고 보정을 잘하는 것」이 가장 큰 개선책이다.</p>
+        <p>별책 2 「정밀 계측 총람」의 07로 슐리렌·섀도우그래프·BOS를 떼어 낸 까닭도 그것이다. 01(압력)·02(PSP)·03(열전대·RTD)·04(IR 열화상)·05(열유속)·06(핫와이어)이 <strong>점·표면</strong>을 쟀다면, 07은 <strong>공간 전체(2D·3D)의 밀도장</strong>을 한 장의 사진으로 잰다 — 손을 대지 않고, 흐름을 흐트러뜨리지 않고, 충격파·화염·제트 소리까지. 1948년 NACA의 섀도우그래프(그림 7-44)에서 2018년 AirBOS T-38(그림 7-50)과 2024년 ASPS(그림 7-53)까지, 이 장의 사진 70년이 그 여정이다. 3부(광학 시각화·유속장)의 첫 항목으로 07을 놓았고, 이어지는 08 BOS·3D 단층 촬영·09 PIV·10 LDV·11 PLIF가 이 사고방식을 속도장·농도장으로 넓힌다.</p>
+        <div class="callout"><strong>이 장의 핵심 숫자 한 줄 정리</strong><br>
+글래드스턴-데일 n − 1 = Kρ, 공기 K = 2.26×10⁻⁴ m³/kg(0.226 cm³/g, 589 nm) · 해면 288 K n − 1 = 2.77×10⁻⁴ · ε = K L ∂ρ/∂x/n: ∂ρ/∂x 1 kg/m⁴·L 0.3 m → 68 µrad · 섀도우그래프 ΔI/I = ZLK∂²ρ/∂x²/n · 슐리렌 ΔI/I = KLf∂ρ/∂x/(na), S = f/a(1.5 m·0.5 mm → 3,000 rad⁻¹), ε_sat = ±a/(2f) = ±167 µrad, ε_min(1 %) = 3.3 µrad · 비점수차 Δf ≈ fθ², 코마 3θD²/(16f) · 노광 b = M_img V t_exp ≤ p(마하 3·0.1 mm/px → 98 ns) · BOS Δy = fε(1 − Z_D/Z_B) (f 85 mm·p 5.5 µm·1.5/4.5 m → 0.0103 px/µrad, 0.1 px ↔ 9.7 µrad ↔ 0.143 kg/m⁴) · 아벨 Δn(r) = −(1/π)∫ε(x)dx/√(x²−r²) · 푸아송 ∇²ρ = (n/KL)(∂ε_x/∂x + ∂ε_y/∂y) · 충격파 마하 3 수직: ρ₂/ρ₁ = 3.86 · 마하 3 쐐기 15°: β = 32.24°, ρ₂/ρ₁ = 2.03 · 원문 그림 47종 · 자체 계산 8종 · 개념도 2종 · 표 18종 · 수식 14 · 손계산 5문항 · 자료 30항목</div>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — 참고문헌 30항목 (원문 그림 출처 25항목 — MDPI CC BY 4.0 15편(그림 36종) + NASA 공공 영역 사진 10종(그림 11종) · 문헌값 4항목 · 유료 도서 1항목 — 그림 미수록)</p>
+        <ol class="sources-list">
+          <li>H. Takahashi, <i>Practical Approach for Absolute Density Field Measurement Using Background-Oriented Schlieren</i>, Aerospace 5(4) 129 (2018). <a href="https://doi.org/10.3390/aerospace5040129">doi:10.3390/aerospace5040129</a> — CC BY 4.0 · 그림 7-24, 7-32~7-33, 7-38 (Fig 1·3·6·14)</li>
+          <li>T. Jia, J. Li, J. Wu, Y. Xiong, <i>Tomographic Background-Oriented Schlieren for Axisymmetric and Weakly Non-Axisymmetric Supersonic Jets</i>, Symmetry 16(5) 596 (2024). <a href="https://doi.org/10.3390/sym16050596">doi:10.3390/sym16050596</a> — CC BY 4.0 · 그림 7-34~7-35 (Fig 3·5)</li>
+          <li>P. A. Lax, S. B. Leonov, <i>Application of High-Speed Self-Aligned Focusing Schlieren System for Supersonic Flow Velocimetry</i>, Aerospace 11(8) 603 (2024). <a href="https://doi.org/10.3390/aerospace11080603">doi:10.3390/aerospace11080603</a> — CC BY 4.0 · 그림 7-18~7-19, 7-21 (Fig 1·6·9)</li>
+          <li>M. Passmann, S. aus der Wiesche, F. Joos, <i>Focusing Schlieren Visualization of Transonic Turbine Tip-Leakage Flows</i>, Int. J. Turbomach. Propuls. Power 5(1) 1 (2020). <a href="https://doi.org/10.3390/ijtpp5010001">doi:10.3390/ijtpp5010001</a> — CC BY 4.0 · 그림 7-16~7-17 (Fig 1·2)</li>
+          <li>E.-G. Prisăcariu, T. Prisecaru, <i>Quantitative Color Schlieren for an H2–O2 Exhaust Jet Developing in Air</i>, Fluids 9(1) 19 (2024). <a href="https://doi.org/10.3390/fluids9010019">doi:10.3390/fluids9010019</a> — CC BY 4.0 · 그림 7-9, 7-14~7-15 (Fig 1·2·7)</li>
+          <li>E. G. Prisăcariu, R. A. Roșu, V. Drăgan, <i>Fringes, Flows, and Fractures—A Schlieren Study of Fluid and Optical Discontinuities</i>, Fluids 10(9) 243 (2025). <a href="https://doi.org/10.3390/fluids10090243">doi:10.3390/fluids10090243</a> — CC BY 4.0 · 그림 7-5, 7-8, 7-12 (Fig 1·9·23)</li>
+          <li>S. Burger, K. Schwarzkopf, F. Klämpfl, M. Schmidt, <i>Shedding Light on Gas-Dynamic Effects in Laser Beam Fusion Cutting: The Potential of Background-Oriented Schlieren Imaging (BOS)</i>, Sensors 23(2) 729 (2023). <a href="https://doi.org/10.3390/s23020729">doi:10.3390/s23020729</a> — CC BY 4.0 · 그림 7-23, 7-29~7-31 (Fig 3·4·6·10)</li>
+          <li>X. Liu, T. Guo, P. Zhang, Z. Jia, X. Tong, <i>Extraction of a Weak Flow Field for a Multi-Rotor Unmanned Aerial Vehicle (UAV) Using High-Speed Background-Oriented Schlieren (BOS) Technology</i>, Sensors 22(1) 43 (2022). <a href="https://doi.org/10.3390/s22010043">doi:10.3390/s22010043</a> — CC BY 4.0 · 그림 7-27~7-28 (Fig 3·4)</li>
+          <li>Y. Liu, F. Xing, L. Su, H. Tan, D. Wang, <i>A Mini-Review of Recent Developments in Plenoptic Background-Oriented Schlieren Technology for Flow Dynamics Measurement</i>, Aerospace 11(4) 303 (2024). <a href="https://doi.org/10.3390/aerospace11040303">doi:10.3390/aerospace11040303</a> — CC BY 4.0 · 그림 7-36~7-37 (Fig 1·4)</li>
+          <li>B. W. Skews, <i>Experiments in Shock-Vortex Interactions</i>, Fluids 6(9) 303 (2021). <a href="https://doi.org/10.3390/fluids6090303">doi:10.3390/fluids6090303</a> — CC BY 4.0 · 그림 7-6, 7-49 (Fig 7·9)</li>
+          <li>V. Zapryagaev, N. Kiselev, D. Gubanov, <i>Shock-Wave Structure of Supersonic Jet Flows</i>, Aerospace 5(2) 60 (2018). <a href="https://doi.org/10.3390/aerospace5020060">doi:10.3390/aerospace5020060</a> — CC BY 4.0 · 그림 7-20, 7-55~7-57 (Fig 2·6·8·11)</li>
+          <li>M. T. Trumper, P. Behrouzi, J. J. McGuirk, <i>Influence of Nozzle Exit Conditions on the Near-Field Development of High Subsonic and Underexpanded Axisymmetric Jets</i>, Aerospace 5(2) 35 (2018). <a href="https://doi.org/10.3390/aerospace5020035">doi:10.3390/aerospace5020035</a> — CC BY 4.0 · 그림 7-13 (Fig 20)</li>
+          <li>R. J. Mendoza-Anchondo, C. Alvarez-Herrera, J. G. Murillo-Ramírez, <i>Visualization and Parameters Determination of Supersonic Flows in Convergent-Divergent Micro-Nozzles Using Schlieren Z-Type Technique and Fluid Mechanics</i>, Fluids 10(2) 40 (2025). <a href="https://doi.org/10.3390/fluids10020040">doi:10.3390/fluids10020040</a> — CC BY 4.0 · 그림 7-39~7-40 (Fig 4·6)</li>
+          <li>N. Chang, S. Guo, C. Zhang, Y. Wang, F. Tang, <i>Imaging Characteristics of Disturbance Flow Field Surrounding a Hypersonic Target</i>, Applied Sciences 13(15) 8827 (2023). <a href="https://doi.org/10.3390/app13158827">doi:10.3390/app13158827</a> — CC BY 4.0 · 그림 7-3, 7-43 (Fig 2·8)</li>
+          <li>M. Moreira, F. Rodrigues, S. Cândido, G. Santos, J. Páscoa, <i>Development of a Background-Oriented Schlieren (BOS) System for Thermal Characterization of Flow Induced by Plasma Actuators</i>, Energies 16(1) 540 (2023). <a href="https://doi.org/10.3390/en16010540">doi:10.3390/en16010540</a> — CC BY 4.0 · 그림 7-54 (Fig 3)</li>
+          <li>NASA Ames Research Center, <i>ARC-1986-AC86-0439-16 — W.T. system F-14D model Schlieren test-041 in 9×7 ft w.t.</i> (1986-06-12). <a href="https://images.nasa.gov/details/ARC-1986-AC86-0439-16">images.nasa.gov/details/ARC-1986-AC86-0439-16</a> — 공공 영역 · 그림 7-1</li>
+          <li>NASA Ames Research Center (photo: Art Melliar), <i>ARC-1963-AC-30351-4 — X-20 Dyna Soar on Titan III booster: Schlieren</i> (1963-01-31). <a href="https://images.nasa.gov/details/ARC-1963-AC-30351-4">images.nasa.gov/details/ARC-1963-AC-30351-4</a> — 공공 영역 · 그림 7-46</li>
+          <li>NASA Ames Research Center, <i>ARC-1971-AC71-4075 — MSC Space Shuttle Stability and Control Characteristics: Schlieren of North American Rockwell straight-wing orbiter, Mach ≈ 0.95</i> (1971-08). <a href="https://images.nasa.gov/details/ARC-1971-AC71-4075">images.nasa.gov/details/ARC-1971-AC71-4075</a> — 공공 영역 · 그림 7-47</li>
+          <li>NACA / NASA Ames, <i>ARC-1948-A-13146-8 — Effect of sweepback on shock waves, M = 1.2 (composite of shadowgraph samples on sweptback and straight wings)</i> (1948-07-29). <a href="https://images.nasa.gov/details/ARC-1948-A-13146-8">images.nasa.gov/details/ARC-1948-A-13146-8</a> — 공공 영역 · 그림 7-44</li>
+          <li>NASA Langley Research Center, <i>LRC-1960-B701_P-02449 — Schlieren photograph of the model in the 4 × 4 Foot Supersonic Pressure Tunnel</i> (1960-05-26). <a href="https://images.nasa.gov/details/LRC-1960-B701_P-02449">images.nasa.gov/details/LRC-1960-B701_P-02449</a> — 공공 영역 · 그림 7-45</li>
+          <li>NASA Ames Research Center (photo: Kyle Cavallaro), <i>ARC-2006-ACD06-0177-23 — CEV capsule ballistic range test, Hypervelocity Free-Flight Facility, shadowgraph scan of 8 × 10 film</i> (2006-09-05). <a href="https://images.nasa.gov/details/ARC-2006-ACD06-0177-23">images.nasa.gov/details/ARC-2006-ACD06-0177-23</a> — 공공 영역 · 그림 7-48</li>
+          <li>NASA Ames Research Center (photographer J. T. Heineck; BOS data processed by Neal Smith), <i>AirBOS4 — composite image of Background Oriented Schlieren (BOS) data (contour) with cut-out images of the T-38s during a Mach 1.01 pass</i> (2018-12-18). <a href="https://images.nasa.gov/details/ACD21-0016-002_F4_P3_RGB_planedrop_cleaned">images.nasa.gov/details/ACD21-0016-002_F4_P3_RGB_planedrop_cleaned</a> — 공공 영역 · 그림 7-50</li>
+          <li>NASA Ames Research Center (J. T. Heineck; processed by Neal Smith), <i>AirBOS4 — BOS data of the T-38 during a Mach 1.02 pass (knife-edge style)</i> (2018-12-12). <a href="https://images.nasa.gov/details/AD21-0016-001_F3_P3_knife_plane_drop_v">images.nasa.gov/details/AD21-0016-001_F3_P3_knife_plane_drop_v</a> — 공공 영역 · 그림 7-51</li>
+          <li>NASA Ames Research Center (J. T. Heineck; processed by Neal Smith), <i>AirBOS4 — red knife-edge style composite of BOS data, T-38 during a Mach 1.01 pass</i> (2018-12-11). <a href="https://images.nasa.gov/details/ACD21-0016-001_F3_P3_Knife_red_planedrop_12Hprint">images.nasa.gov/details/ACD21-0016-001_F3_P3_Knife_red_planedrop_12Hprint</a> — 공공 영역 · 그림 7-52</li>
+          <li>NASA Armstrong Flight Research Center (photographer Carla Thomas), <i>NASA Photographer Uses Schlieren Photography System — the Airborne Schlieren Photography System (ASPS) aimed out the window in flight</i> (2024-08-26). <a href="https://images.nasa.gov/details/AFRC2024-0201-02">images.nasa.gov/details/AFRC2024-0201-02</a> — 공공 영역 · 그림 7-53</li>
+          <li>G. S. Settles, M. J. Hargather, <i>A review of recent developments in schlieren and shadowgraph techniques</i>, Measurement Science and Technology 28, 042001 (2017). <a href="https://doi.org/10.1088/1361-6501/aa5748">doi:10.1088/1361-6501/aa5748</a> — 슐리렌·섀도우그래프·BOS 최신 동향 리뷰(그림 미수록)</li>
+          <li>M. Raffel, <i>Background-oriented schlieren (BOS) techniques</i>, Experiments in Fluids 56, 60 (2015). <a href="https://doi.org/10.1007/s00348-015-1927-5">doi:10.1007/s00348-015-1927-5</a> — BOS 원리·감도·응용 리뷰(식 9 유도 배경)</li>
+          <li>L. Venkatakrishnan, G. E. A. Meier, <i>Density measurements using the Background Oriented Schlieren technique</i>, Experiments in Fluids 37, 237–247 (2004). <a href="https://doi.org/10.1007/s00348-004-0807-1">doi:10.1007/s00348-004-0807-1</a> — BOS 밀도 정량화의 고전(푸아송 적분)</li>
+          <li>L. M. Weinstein, <i>Large-field high-brightness focusing schlieren system</i>, AIAA Journal 31(7), 1250–1255 (1993). <a href="https://doi.org/10.2514/3.11759">doi:10.2514/3.11759</a> — 격자형 집속 슐리렌의 원형(그림 7-16의 바탕)</li>
+          <li>G. S. Settles, <i>Schlieren and Shadowgraph Techniques: Visualizing Phenomena in Transparent Media</i>, Springer, Berlin (2001). ISBN 978-3-642-07440-0 — 교과서(유료, 그림 미수록) · 공기 K = 0.226 cm³/g 등 이 장의 기준값</li>
+        </ol>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="meas-ch06-hot-wire.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 2 · 06 핫와이어 — 열선·열막으로 흐름의 속도와 난류를 재는 법</span>
+        </a>
+        <a class="next" href="index.html#sup2m-outline">
+          <span class="k">별책 2 목차</span>
+          <span class="t">별책 2 · 정밀 계측 총람 — 4개 부 · 01~14번 (01 압력 계측 · 02 PSP · 03 열전대·RTD · 04 IR 열화상 · 05 열유속 · 06 핫와이어 · 07 슐리렌·섀도우그래프·BOS · 12 TDLAS · 14 고체연료 초음파)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
