@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 2 · 05 열유속 — 가든·슈미트-보엘터·박막·동축 게이지로 흐름의 열을 재는 법 — 바람과 불의 공학</title>
+<meta name="description" content="별책 2 「정밀 계측 총람」 05 열유속(Heat Flux) 단독 장 — 푸리에 열전도·반무한 고체·열활동도 β·듀아멜·Cook–Felderman · 슬러그·박막 스킨 열량계 · 가든 게이지(원형 호일·시정수·수냉) · 슈미트-보엘터 게이지(열전퇴) · 박막 저항 온도계(TFT/TFG)·박막 열전퇴 · 동축 열전대 · ALTP · TSP·IR 기반 열유속 역산 · 방사 vs 대류 분리·윈도우·방사율 코팅 · 플러시 실장·냉각 오차(열섬·측면 전도) · 교정(NIST VTBB·ESR 추적성)·GUM 불확도 예산 · 극초음속·충격파 풍동·연소기 적용 · 원문 그림 41종(CC BY 4.0·3.0 · NASA·NIST 공공 영역) + 자체 계산 8종 + 개념도 2종 + 표 17종 + 수식 카드 13 + 손계산 5문항 + 스크립트·CSV 3종 + A4 PDF.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/meas-ch05-heat-flux.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 2 · 05 열유속 — 가든·슈미트-보엘터·박막·동축 게이지로 흐름의 열을 재는 법">
+<meta property="og:description" content="열유속 한 분야를 푸리에 열전도에서 GUM 불확도까지 — 원문 그림 41종 · 수식 카드 13 · 손계산 5문항 · 스크립트·CSV 3종 · A4 PDF.">
+<meta property="og:url" content="https://sangwookjin.github.io/meas-ch05-heat-flux.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/meas-ch05-f01-aerothermo-instruments.png">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:section" content="별책 2 · 정밀 계측 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<style>
+  .fig-src-line { color: var(--ink-muted); }
+  .fig-label-line { color: var(--ink-soft); }
+  .prose code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 2 · 05 열유속 — 가든·슈미트-보엘터·박막·동축 게이지로 흐름의 열을 재는 법",
+  "description": "열유속 한 분야를 푸리에 열전도에서 GUM 불확도까지 — 원문 그림 41종 · 수식 카드 13 · 손계산 5문항 · 스크립트·CSV 3종 · A4 PDF.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "url": "https://sangwookjin.github.io/meas-ch05-heat-flux.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/meas-ch05-heat-flux.html",
+  "image": "https://sangwookjin.github.io/assets/img/meas-ch05-f01-aerothermo-instruments.png",
+  "articleSection": "별책 2 · 정밀 계측 총람",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "바람과 불의 공학", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2m-outline">별책 2 목차</a>
+      <a href="downloads.html">📥 PDF 내려받기</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <article class="vol1">
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-sup">별책 · 현장 매뉴얼과 수식 사전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#sup2m-outline">별책 2 · 정밀 계측 총람</a>
+        </nav>
+        <p class="eyebrow">별책 2 · 정밀 계측 총람 · 05 (확장편 · 2026-12-31)</p>
+        <span class="chip">별책 2 · 05</span>
+        <h1>열유속 — 가든·슈미트-보엘터·박막·동축 게이지로 <span style="white-space:nowrap">흐름의 열을 재는 법</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 31. 발행</span>
+          <span>약 55분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">온도는 표면이 얼마나 뜨거운가를 말하고, <strong>열유속(heat flux)</strong>은 그 표면을 지나 단위 면적이 단위 시간에 나르는 <strong>열의 양 [W/m²]</strong>을 말한다. 온도계를 아무리 잘 맞춰도 「얼마나 빨리 데워지는가」는 따로 재야 하고, 그 값을 재는 도구가 열유속 게이지다. 별책 2 「정밀 계측 총람」의 05로, 반무한 고체의 1차원 열전도라는 한 이론 위에 선 여덟 가족의 게이지 — 가든(원형 호일), 슈미트-보엘터(열전퇴), 슬러그·박막 스킨 열량계, 박막 저항 온도계(TFT/TFG), 박막 열전퇴, 동축 열전대, ALTP, TSP·IR — 를 <strong>하나의 측정법</strong>으로 묶어 푸리에 법칙에서 GUM 불확도까지 열다섯 부로 정리했다 — 원문 그림 41종(CC BY 4.0·3.0 · NASA·NIST 공공 영역)과 자체 계산 8종, 개념도 2종, 수식 카드 13장, 손계산 예제 5문항, 파이썬 스크립트·CSV 3종, A4 PDF.</p>
+      </header>
+
+      <div class="callout">
+        <strong>📄 A4 판 PDF(특집 챕터) 내려받기 — 원문 그림 41종과 수식 카드·손계산 예제로 확장</strong>
+        이 장의 A4 특집 챕터 <a href="downloads/meas-ch05-heat-flux-a4.pdf" download>meas-ch05-heat-flux-a4.pdf</a>를 함께 올렸다. PDF에는 이 글과 같은 원문 그림 41종(CC BY 4.0·3.0 · NASA·NIST 공공 영역) · 자체 계산 8종 · 개념도 2종 · <strong>수식 카드 13장</strong> · <strong>손계산 예제 5문항</strong> · <strong>현장 설치 체크리스트·증상표</strong> · <strong>참고문헌 30항목</strong>이 모두 들어 있다. 다른 배포 PDF는 <a href="downloads.html">📥 PDF 내려받기</a> 페이지에 모아 두었다.
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-31</strong> — 별책 2 「정밀 계측 총람」에 <strong>05 열유속 단독 장</strong>을 새로 올렸다(총 편수 256 → 257편). 2부(온도·열유속·난류)의 세 번째 항목으로, 푸리에 열전도·반무한 고체·열활동도 β · 듀아멜·Cook–Felderman 열유속 역산 · 슬러그·박막 스킨 열량계 · 가든 게이지(원형 호일·시정수·수냉) · 슈미트-보엘터 게이지(열전퇴) · 박막 저항 온도계(TFT/TFG)·박막 열전퇴 · 동축 열전대·ALTP · TSP·IR 열유속 역산 · 방사 vs 대류 분리 · 플러시 실장·냉각 오차 · NIST VTBB·ESR 추적성 교정·GUM 불확도 · 극초음속·충격파 풍동·연소기 적용까지 깊게 다뤘다. 기존 01~04와 별책 1은 본문을 그대로 둔다.</p>
+
+      <div class="prose">
+
+        <h2 id="sec1">1. 질문 — 열유속은 어떻게 재는가</h2>
+        <h3 id="s1-1">1-1 이야기 전에 그림 먼저 — 열유속의 신호 사슬</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-c01-signal-chain.jpg" width="1900" height="844" loading="lazy" decoding="async" alt="열유속의 신호 사슬 개념도(열 환경→표면→게이지→신호→기록→환산→교정·불확도)">
+          <figcaption>그림 5-1. 열유속의 신호 사슬 — ① 열 환경(대류 h(T_r−T_w), 복사 εσ(T_w⁴−T_sur⁴), 전도·촉매 재결합) → ② 표면(흡수율 α·방사율 ε, 온도 T_w, 거칠기, 창 투과 τ) → ③ 게이지(가든·슈미트-보엘터·박막·동축·열량계·TSP·IR) → ④ 신호(µV~mV, 증폭·필터·접지) → ⑤ 기록(ADC·샘플링 fs·대역폭·트리거) → ⑥ 환산(q = V/S, 듀아멜 적분, ρcL dT/dt) → ⑦ 교정과 불확도(흑체·레이저·전도 벤치, NIST 추적성, GUM U). 아래 붉은 상자가 단계마다 실제로 열유속이 틀어지는 곳이다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>q_conv</b> = 대류 열유속 — 유동이 표면에 주는 열 [W/m²] · <b>q_rad</b> = 복사 열유속 — 표면이 주고받는 복사 [W/m²] · <b>T_r</b> = 회복 온도 — 단열벽이 흐름에서 회복하는 온도 [K] · <b>T_w</b> = 벽면(표면) 온도 [K] · <b>T_sur</b> = 주변(반사·배경) 온도 [K] · <b>τ</b> = 창·대기 투과율(0~1) · <b>ε</b> = 방사율(0~1) · <b>α</b> = 흡수율 — 열평형에서 방사율과 같다 · <b>S</b> = 감도(sensitivity) — 열유속 1 W/m²당 전압 [V/(W/m²)] · <b>ADC</b> = 아날로그-디지털 변환기 · <b>fs</b> = 샘플링 주파수 [Hz] · <b>NIST</b> = 미국 국립표준기술연구소 — 열유속 교정의 국가 기준 · <b>GUM</b> = 측정불확도 표현 지침(Guide to the Expression of Uncertainty in Measurement)</span></figcaption>
+        </figure>
+        <p>열유속 게이지는 <strong>흐름·복사가 표면에 나르는 열을 전압(V)이나 온도 이력(T(t))으로 바꾸는 변환기</strong>다. 가든과 슈미트-보엘터는 열이 게이지 안에서 만든 <strong>온도차</strong>를 열전대로 읽어 mV로 내고, 박막·동축 열전대는 <strong>표면 온도가 오르는 이력</strong>을 남기며, 우리는 그 이력에 반무한 열전도 해(듀아멜 적분)를 씌워 열유속으로 되돌린다. 슬러그 열량계는 <strong>온도 상승률 dT/dt</strong>를 곧바로 q″ = ρcL·dT/dt로 바꾼다. 어느 쪽이든 <strong>「게이지가 낸 신호 × 교정 감도」</strong>가 열유속이고, 그 감도가 흑체·레이저·전도 기준에 얼마나 단단히 묶여 있느냐가 불확도를 정한다.</p>
+        <h3 id="s1-2">1-2 그림 먼저 — 아폴로의 열 계측기 네 가지 (1960년대 NASA 도면)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f01-aerothermo-instruments.jpg" width="1300" height="780" loading="lazy" decoding="async" alt="아폴로 열·압력 계측기 네 가지 도면(압력 변환기·복사계·수냉 열량계·비점근 열량계)">
+          <figcaption>그림 5-2. 아폴로 시험 비행체의 열·압력 계측기 네 가지(1972년 NASA 기술노트) — 왼쪽 위 <strong>압력 변환기</strong>(pressure transducer: 압력 포트·열 싱크·단열재), 가운데 위 <strong>복사계</strong>(radiometer: 석영 창 뒤의 열전퇴), 아래 왼쪽 <strong>수냉 열량계</strong>(water calorimeter: 열 싱크·단열재·홀더 슬리브·폭발물질), 오른쪽 <strong>비점근 열량계</strong>(asymptotic calorimeter: 구리 열싱크에 콘스탄탄 호일을 용접한 원형 호일 게이지 — 오늘의 가든 게이지와 같은 구조)이다. 이 한 장이 열유속 게이지 세대의 출발점이다. <span class="fig-src-line">D. B. Lee, <i>Apollo Experience Report — Aerothermodynamics Evaluation</i>, NASA TN D-6843 (1972), Fig 4 · NASA NTRS 19720018273 · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Pressure transducer</b> = 압력 변환기 · <b>View port</b> = 관측 창 · <b>Radiometer</b> = 복사계 — 석영 창 뒤의 열전퇴(thermopile) · <b>Optically ground and polished quartz window</b> = 광학 연마 석영 창 — 복사만 통과시킨다 · <b>Water calorimeter</b> = 수냉 열량계 · <b>Heat sink (graphite)</b> = 열 싱크(흑연) · <b>Insulator material</b> = 단열재 · <b>Holder sleeve (ablator)</b> = 홀더 슬리브(삭마재) · <b>Ablator material</b> = 삭마재 · <b>Substructure</b> = 하부 구조 · <b>Asymptotic calorimeter</b> = 비점근 열량계 — 원형 호일형(가든형) · <b>Constantan foil</b> = 콘스탄탄 호일(가열면) · <b>Copper sink</b> = 구리 열싱크(냉접점) · <b>Copper leads</b> = 구리 리드선(중심 전극) · <b>Signal out</b> = 신호 출력</span></figcaption>
+        </figure>
+        <p>그림 5-2는 1972년 NASA 기술노트(NASA TN D-6843)의 Fig 4다. 아폴로 사령선 열방호 시험의 비행 데이터가 모두 <strong>이 네 가지 계측기</strong>에서 나왔다는 것을 한 장으로 보여 준다 — 복사만 보는 <strong>복사계</strong>(석영 창 + 열전퇴), 총열유속을 보는 <strong>비점근 열량계</strong>(원형 호일 + 구리 열싱크 = 가든형), 오래 데우는 <strong>수냉 열량계</strong>, 그리고 기준 압력. <strong>50년이 지난 오늘의 상용 게이지도 구조는 이 도면과 크게 다르지 않다</strong> — 바뀐 것은 재료(콘스탄탄·구리 → Pt–Rh 박막·ALTP), 교정(흑체로 → NIST 추적 교정·레이저 펄스), 그리고 불확도 예산이다.</p>
+        <h3 id="s1-3">1-3 이 장의 다섯 질문</h3>
+        <div class="callout"><strong>이 장의 다섯 질문</strong><br>
+① 열유속은 온도와 어떻게 다른가 — 푸리에 열전도·반무한 고체·열활동도 β = √(ρck)는 무엇을 말하는가(2부) · ② 온도 이력에서 열유속을 되돌리는 듀아멜 적분·Cook–Felderman과 열량계(슬러그·박막 스킨)는 어떻게 다른가(3부) · ③ 가든(원형 호일)·슈미트-보엘터(열전퇴) 게이지는 무엇으로 감도와 시정수를 정하고, 왜 물로 식히는가(4~5부) · ④ 박막 저항 온도계(TFT/TFG)·박막 열전퇴·동축 열전대·ALTP·TSP는 어디까지 빠르고, 무엇이 느리게 만드는가(6~8부) · ⑤ 방사와 대류를 어떻게 나누고, 플러시 실장·냉각 오차·교정·GUM 불확도를 어떻게 다루는가(9~10부), 그리고 극초음속·충격파 풍동·연소기에서 실제로 어떻게 쓰이는가(11부)</div>
+        <h3 id="s1-4">1-4 열유속 측정법 아홉 가지 — 무엇으로 무엇을 재나</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-1. 열유속 측정법 아홉 가지 비교 — 원리 · 출력 · 시정수 · 범위 · 강점/약점</caption>
+            <thead><tr><th scope="col">측정법</th><th scope="col">원리</th><th scope="col">출력</th><th scope="col">시정수</th><th scope="col">대표 범위</th><th scope="col">강점 · 약점 · 주 용도</th></tr></thead>
+            <tbody>
+              <tr><td>가든 (원형 호일)</td><td>호일 중심–가장자리 온도차(방사 방향 열전도)</td><td>mV</td><td>5~250 ms</td><td>0.04~2.5 MW/m² (물냉각)</td><td>강점: 큰 열유속·튼튼 / 약점: 냉각·코팅 한계 400 °C · 충격파·아크·태양로·화재</td></tr>
+              <tr><td>슈미트-보엘터 (열전퇴)</td><td>열저항층 양단 온도차(축 방향 열전도)</td><td>mV</td><td>50~500 ms</td><td>0~110 kW/m² (설계), 교정 0~50 kW/m²</td><td>강점: 직선·표준 기준기 / 약점: 물냉각 필요, 200 °C 한계 · 복사 교정·화재 시험</td></tr>
+              <tr><td>슬러그 열량계</td><td>금속 블록 온도 상승률 dT/dt</td><td>온도 이력 → dT/dt</td><td>수 초</td><td>2.5~100 MW/m² (레이저 25~1000 W/cm²)</td><td>강점: 단순·값싸다 / 약점: 냉각 시간 길고 열손실 보정 · 아크·플라스마·충격관</td></tr>
+              <tr><td>박막 스킨 (thin skin)</td><td>얇은 판의 온도 상승률 dT/dt</td><td>온도 이력(열전대·IR)</td><td>ms~s</td><td>저~중 열유속</td><td>강점: 2D(IR과 결합) / 약점: 열손실·복사 보정 · 풍동 천이·풍동 열전달</td></tr>
+              <tr><td>TFT / TFG (박막 저항)</td><td>기판 위 µm 박막 저항의 ΔT(t) → 듀아멜</td><td>ΔR → ΔT 이력</td><td>µs~ms</td><td>0.1~100 kW/m²</td><td>강점: 매우 빠름·작다 / 약점: 제작·내구성, 기판 열물성 · 충격파 풍동·터빈</td></tr>
+              <tr><td>박막 열전퇴 (TFHFS)</td><td>열저항층 위 열전퇴의 온도차</td><td>mV</td><td>0.5~3 s (대역폭 ~3 kHz)</td><td>0~3 MW/m² (펄스 30 MW/m²)</td><td>강점: 직접 전압·내열 880 °C / 약점: 두껍고 느림 · 엔진·연소기 벽</td></tr>
+              <tr><td>동축 열전대</td><td>중심 소선–외부 쉬스 접합의 ΔT(t) → 듀아멜</td><td>mV → 온도 이력</td><td>10 µs~ms</td><td>0.01~10 MW/m²</td><td>강점: 빠르고 튼튼, 점 측정 / 약점: 1D 가정·측면 전도 · 충격파·아크 풍동</td></tr>
+              <tr><td>ALTP (원자층 열전퇴)</td><td>박막의 횡방향 제벡 효과(전이 온도 구배)</td><td>mV</td><td>~10 µs</td><td>0.01~0.5 MW/m² (폭발장)</td><td>강점: 초고속·작다 / 약점: 유속에 민감(최대 71 % 오차) · 폭발장·천이·SBLI</td></tr>
+              <tr><td>TSP · IR (간접)</td><td>표면 온도장(TSP 형광/IR 복사) → 듀아멜</td><td>영상(2D)</td><td>100 µs~ms</td><td>0.1~100 kW/m²</td><td>강점: 2D 전면·비접촉 / 약점: ε·창·기판 역산 · 풍동 천이·열유속 지도</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">시정수·범위는 대표값이며 센서 크기·재질·냉각·교정 조건에 따라 달라진다. TSP·IR은 센서가 아니라 표면 온도를 찍어 열유속을 역산하는 간접법이다.</p>
+        </figure>
+        <h3 id="s1-5">1-5 이 장을 읽는 법 — 원문 그림·자체 계산·표기</h3>
+        <p>이 장의 실제 형상·장치·측정 사례는 <strong>오픈액세스 논문과 공공 영역 보고서의 원문 그림 41종</strong>을 재작도 없이 그대로 실었다(오픈액세스 논문 9편 — MDPI <i>Sensors</i>·<i>Micromachines</i>·<i>Coatings</i>·<i>Applied Sciences</i>·<i>Electronics</i>, SolarPACES 회의록 1편; 2014년 논문 1편은 CC BY 3.0, 나머지는 CC BY 4.0. 미국 정부 저작물 2종 — NASA TN D-6843, NIST SP 250-65). 그림마다 저자·연도·문헌번호·DOI·Figure 번호·라이선스를 밝히고, 그림 속 영어 라벨을 1:1로 한글로 풀었다.</p>
+        <p>자체 제작 그림은 <strong>계산 그래프 8종</strong>(반무한 계단 응답 · 듀아멜 역산과 잡음 · 가든 설계 상충 · 슬러그 열손실 · 주기 열유속 감쇠 · 방사/대류 몫 · GUM 예산 · 흑체 교정 열유속)과 <strong>개념도 2종</strong>(신호 사슬 · 플러시 실장)뿐이며, 계산 그래프는 모두 이 장 부속 스크립트 <span class="u">heat_flux_calcs.py</span>로 재현된다. 물리 상수는 2019 SI 정의값에서 계산한 σ = 5.670374419×10⁻⁸ W/(m²·K⁴)를 썼고, 불확도는 GUM(JCGM 100:2008), 교정은 NIST SP 250-65(2004)를 따랐다.</p>
+        <p>이 장은 04 IR 열화상에서 「열유속 역산」으로 미뤄 둔 식(듀아멜 적분)을 이어받아, <strong>열유속 자체를 재는 도구</strong>로 확장한다. 04가 「온도를 빛으로 찍는 법」이었다면, 05는 「흐름이 나른 열을 직접 세는 법」이다.</p>
+
+        <h2 id="sec2">2. 푸리에 열전도와 반무한 고체 — 에푸시비티 β</h2>
+        <h3 id="s2-1">2-1 그림 먼저 — 박막 저항 온도계의 모형: 반무한 판</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f02-thin-film-sensor.jpg" width="1048" height="973" loading="lazy" decoding="async" alt="박막 저항 온도계의 반무한 고체 모형 그림(유동·열유속 q·표면 온도)">
+          <figcaption>그림 5-3. 박막 센서(thin film sensor)의 모형 — 두꺼운 판(반무한 고체) 표면에 매우 얇은 저항 온도계(플래티넘 박막 등)를 붙였다. 유동이 표면에 열유속 q를 주면 표면 온도 T_w가 오르고, 그 이력 dT/dt를 반무한 열전도 해로 되돌리면 q가 나온다. 박막은 열용량과 열저항이 판에 비해 무시할 만큼 작아야 하고, 판은 열이 닿는 깊이(침투 깊이 δ = √(αt))보다 두꺼워야 한다. <span class="fig-src-line">G. M. Carlomagno, L. De Luca, G. Cardone &amp; T. Astarita, <i>Sensors</i> 14(11) 21065 (2014), Fig 6 · doi:10.3390/s141121065 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Flow</b> = 유동 — 열을 표면에 나르는 흐름 · <b>q</b> = 표면에 들어오는 열유속 [W/m²] · <b>T_w</b> = 벽면(표면) 온도 · <b>x</b> = 표면에서 안쪽으로 들어가는 깊이 좌표 · <b>thin film</b> = 표면에 붙인 얇은 저항 온도계(열용량 무시)</span></figcaption>
+        </figure>
+        <p>열유속을 재는 모든 접촉 게이지는 <strong>1차원 푸리에 열전도</strong>에서 출발한다. 표면에 열유속 q″가 들어오면 그 열은 표면 바로 아래부터 차례로 데우며 안쪽으로 퍼진다 — 이때 <strong>얼마나 빨리, 얼마나 깊이</strong> 퍼지는지를 정하는 재료 성질이 열확산계수 α와 열활동도 β다.</p>
+        <div class="callout">
+          <strong>식 (1) — 푸리에 법칙 · 열확산계수 · 열활동도</strong><br>
+          <img src="assets/img/meas-ch05-eq01.svg" alt="식 (1)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          첫째 식이 1차원 <strong>푸리에 법칙</strong> — 열유속 q″ [W/m²]는 열전도율 k [W/(m·K)]에 온도 기울기를 곱한 값이고, 열은 온도가 높은 쪽에서 낮은 쪽으로 흐른다(음의 부호). 둘째 식 <strong>열확산계수</strong> α [m²/s] = k/(ρc)는 열이 퍼지는 속도다. 셋째 식 <strong>열활동도</strong>(thermal effusivity) β [W·s<sup>½</sup>/(m²·K)] = √(ρck)는 <strong>표면이 열을 받아들여 온도가 오르는 데 대한 저항</strong>이다 — 같은 열유속을 받아도 β가 큰 구리·알루미늄은 천천히, β가 작은 석영·폴리이미드는 빠르게 뜨거워진다. β는 「접촉 순간 두 물체 중 어느 쪽이 얼마나 뜨거워지는가」를 정하는 값이기도 하다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-2. 대표 재료의 열물성 — k · ρ · c · α · β (상온 문헌값)</caption>
+            <thead><tr><th scope="col">재료</th><th scope="col">k [W/(m·K)]</th><th scope="col">ρ [kg/m³]</th><th scope="col">c [J/(kg·K)]</th><th scope="col">α [m²/s]</th><th scope="col">β = √(ρck) [W·s<sup>½</sup>/(m²·K)]</th></tr></thead>
+            <tbody>
+              <tr><td>스테인리스 304</td><td>16.2</td><td>7,900</td><td>500</td><td>4.10×10⁻⁶</td><td>7,999</td></tr>
+              <tr><td>알루미늄 6061</td><td>167</td><td>2,700</td><td>896</td><td>6.90×10⁻⁵</td><td>20,100</td></tr>
+              <tr><td>구리 (OFHC)</td><td>398</td><td>8,960</td><td>385</td><td>1.15×10⁻⁴</td><td>37,053</td></tr>
+              <tr><td>티타늄 Ti-6Al-4V</td><td>6.7</td><td>4,430</td><td>560</td><td>2.70×10⁻⁶</td><td>4,077</td></tr>
+              <tr><td>콘스탄탄 (Cu–Ni)</td><td>21.17</td><td>8,920</td><td>393.1</td><td>6.04×10⁻⁶</td><td>8,616</td></tr>
+              <tr><td>크로멜 (Ni–Cr)</td><td>19.25</td><td>8,730</td><td>447.5</td><td>4.93×10⁻⁶</td><td>8,672</td></tr>
+              <tr><td>석영 (용융 SiO₂)</td><td>1.38</td><td>2,200</td><td>740</td><td>8.48×10⁻⁷</td><td>1,499</td></tr>
+              <tr><td>보로실리케이트 유리</td><td>1.14</td><td>2,230</td><td>830</td><td>6.16×10⁻⁷</td><td>1,453</td></tr>
+              <tr><td>마코르 (Macor)</td><td>1.46</td><td>2,520</td><td>1,000</td><td>5.79×10⁻⁷</td><td>1,918</td></tr>
+              <tr><td>폴리이미드 (Kapton)</td><td>0.12</td><td>1,420</td><td>1,090</td><td>7.75×10⁻⁸</td><td>431</td></tr>
+              <tr><td>물 (20 °C)</td><td>0.60</td><td>998</td><td>4,182</td><td>1.44×10⁻⁷</td><td>1,584</td></tr>
+              <tr><td>공기 (300 K)</td><td>0.0262</td><td>1.177</td><td>1,006</td><td>2.21×10⁻⁵</td><td>5.6</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">콘스탄탄·크로멜 값은 Zhang et al.(2020) Table 1. α·β는 이 표의 k·ρ·c에서 계산했다. β가 100배 넘게 차 나므로, 「어떤 기판 위에 게이지를 얹었는가」가 신호 크기와 시간 분해를 좌우한다(heat_flux_calcs.py · hf_material_properties.csv).</p>
+        </figure>
+        <div class="callout">
+          <strong>식 (2) — 반무한 고체의 계단 열유속 응답</strong><br>
+          <img src="assets/img/meas-ch05-eq02.svg" alt="식 (2)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          처음에 T₀로 균일하던 <strong>반무한 고체</strong>(두께가 침투 깊이보다 훨씬 큰 고체) 표면에 t = 0부터 <strong>일정한 열유속 q″</strong>가 들어올 때, 표면 온도 상승 ΔT<sub>s</sub>(t) [K]은 시간의 제곱근 √t에 비례해 오른다. 깊이에 따라 온도가 퍼지는 단면이 √(αt)로 넓어지므로 같은 열을 받아도 표면은 √t처럼 천천히 오르는 것이다. 마지막 식은 이 관계를 뒤집어 <strong>한 순간의 ΔT와 t에서 q″를 되돌리는 식</strong>이다 — 박막·동축 열전대 게이지가 「ΔT(t) → q″」로 가는 가장 단순한 길이다. 이 식은 ΔT가 √t 모양일 때(즉 q″가 일정할 때) 정확하고, q″가 변하면 다음의 듀아멜 적분(식 3)을 써야 한다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-own1-semi-infinite-step.jpg" width="1900" height="950" loading="lazy" decoding="async" alt="재료 5종의 반무한 고체 계단 열유속 표면 온도 상승 곡선(로그-로그)">
+          <figcaption>그림 5-4. 반무한 고체의 계단 열유속 응답(자체 계산, 식 2) — 열유속 q″ = 1 MW/m²가 갑자기 들어올 때 표면 온도 상승 ΔT(t) [K], 시간 0.1~100 ms(로그 눈금). 1 ms에서 석영(β 1,499) 23.8 K, 폴리이미드(β 431) 82.8 K, 스테인리스(β 7,999) 4.46 K, 알루미늄(20,100) 1.77 K, 구리(37,053) 0.96 K이다. 같은 열을 받아도 β가 2배면 온도 상승은 절반, 10 ms면 1 ms의 √10 = 3.16배다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>β</b> = 열활동도 √(ρck) — 클수록 천천히 뜨거워진다 · <b>ΔT</b> = 표면 온도 상승 [K]</span></figcaption>
+        </figure>
+        <h3 id="s2-2">2-2 반무한 가정은 언제까지 맞나 — 푸리에 수(Fo)</h3>
+        <p>반무한 고체 가정은 <strong>열이 게이지 두께 끝까지 닿기 전</strong>까지만 맞다. 그 한계를 숫자로 정하는 것이 <strong>푸리에 수 Fo = αt/L²</strong>(L: 판 또는 센서 두께)다. Fo가 작을수록 침투 깊이 √(αt)가 두께보다 작아 「반무한」과 같고, Fo가 1에 가까워지면 뒤쪽 경계(단열·항온·열싱크)가 느껴져 1차원 반무한 해가 어긋난다. 그림 5-5는 긴 시간 열전달 측정용 동축 열전대를 수치 해석한 논문의 계산으로, Fo < 0.255까지 편차 5.5 % 이내, Fo < 0.520까지 10 % 이내, Fo < 1/16까지 1 % 이내다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f03-coaxial-fo-limit.jpg" width="1250" height="988" loading="lazy" decoding="async" alt="푸리에 수에 따른 계산 열유속 편차(q/q0) 그래프, Fo 1/16·0.255·0.520·0.736·0.948">
+          <figcaption>그림 5-5. 반무한 1차원 해의 편차 — 푸리에 수 Fo = αt/l²의 함수로 그린 계산 열유속 q/q₀. Fo = 1/16에서 1 %, 0.255에서 5.5 %, 0.520에서 10 %, 0.736에서 20 %, 0.948에서 30 % 낮게 나온다(회색 음영 = Fo < 1/16의 반무한 구간). 이 논문은 크로멜의 온도 의존 열활동도 β(T)를 쓰면 편차가 가장 작아짐도 보였다(그림 5-5의 세로축은 q/q₀, 가로축은 Fo). <span class="fig-src-line">S. Zhang, Q. Wang, J. Li, X. Zhang &amp; H. Chen, <i>Sensors</i> 20(18) 5254 (2020), Fig 2 · doi:10.3390/s20185254 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Fo = αt/l²</b> = 푸리에 수 — 열확산 시간 αt를 두께 l의 제곱으로 나눈 무차원 시간 · <b>q/q₀</b> = 계산 열유속 ÷ 실제 열유속 — 1.0이면 반무한 해가 맞다 · <b>semi-infinite</b> = 반무한 구간(Fo < 1/16)</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-3. 반무한 가정이 유효한 시간 — Fo = 0.255(편차 5.5 %)까지의 t<sub>max</sub> = 0.255 L²/α</caption>
+            <thead><tr><th scope="col">재료 (α [m²/s])</th><th scope="col">L = 1 mm</th><th scope="col">L = 5 mm</th><th scope="col">L = 10 mm</th><th scope="col">L = 20 mm</th></tr></thead>
+            <tbody>
+              <tr><td>석영 (8.48×10⁻⁷)</td><td>0.30 s</td><td>7.52 s</td><td>30.1 s</td><td>120 s</td></tr>
+              <tr><td>보로실리케이트 유리 (6.16×10⁻⁷)</td><td>0.41 s</td><td>10.4 s</td><td>41.4 s</td><td>166 s</td></tr>
+              <tr><td>폴리이미드 (7.75×10⁻⁸)</td><td>3.29 s</td><td>82.3 s</td><td>329 s</td><td>1,316 s</td></tr>
+              <tr><td>스테인리스 304 (4.10×10⁻⁶)</td><td>0.062 s</td><td>1.55 s</td><td>6.22 s</td><td>24.9 s</td></tr>
+              <tr><td>크로멜 (4.93×10⁻⁶)</td><td>0.052 s</td><td>1.29 s</td><td>5.17 s</td><td>20.7 s</td></tr>
+              <tr><td>알루미늄 6061 (6.90×10⁻⁵)</td><td>0.0037 s</td><td>0.092 s</td><td>0.37 s</td><td>1.48 s</td></tr>
+              <tr><td>구리 (1.15×10⁻⁴)</td><td>0.0022 s</td><td>0.055 s</td><td>0.22 s</td><td>0.89 s</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">t_max = 0.255·L²/α. 석영처럼 α가 작은 기판은 두께 10 mm면 30 s(20 mm면 120 s)까지 반무한 해가 유효하고, 구리처럼 α가 큰 재료는 1 mm에서 2 ms가 지나면 뒤쪽 경계가 느껴진다. 박막 게이지의 기판은 α가 작은 석영·유리가 유리하고, 금속 모형은 두께를 두껍게 하거나 Fo 한계를 넘기 전에 측정을 끝내야 한다.</p>
+        </figure>
+
+        <h2 id="sec3">3. 열량계 역산 — 슬러그 · 박막 스킨 · 듀아멜(Cook–Felderman)</h2>
+        <h3 id="s3-1">3-1 그림 먼저 — 구리 열량계의 표면 온도 분포</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f04-slug-temp-profiles.jpg" width="1250" height="857" loading="lazy" decoding="async" alt="구리 열량계의 표면 온도 분포(0.1~3.0 s, 깊이 0~10 mm)">
+          <figcaption>그림 5-6. 아크 풍동의 구리 열량계(copper calorimeter) 단면 온도 분포 — 두께 방향 x = 0~10 mm의 표면 온도[K]를 가열 후 0.1·1.0·2.0·3.0 s에 대해 그렸다. 앞면(x ≈ 3 mm의 시험면)은 3 s에 800 K 가까이 오르지만 뒤쪽(x = 7~10 mm)은 0.1 s에 330~430 K 그대로다 — 3 s 동안 열은 앞면 근처 1~2 mm에만 머문다. 즉 구리 블록 전체가 균일하지 않고, 뒤쪽 온도는 「표면 열유속의 적분」이 아니라 「얼마나 많은 열이 블록을 데웠나」를 본다. <span class="fig-src-line">S. Zhang et al., <i>Sensors</i> 20(18) 5254 (2020), Fig 18 · doi:10.3390/s20185254 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Surface temperature</b> = 표면 온도 [K] · <b>x</b> = 표면에서 뒤쪽까지의 거리 [mm] · <b>t = 0.1 s / 1.0 s / 2.0 s / 3.0 s</b> = 가열 후 시간 · <b>Test model</b> = 시험 모형(스테인리스 판) · <b>free copper</b> = 구리 열량계(열을 받는 구리 블록) · <b>Thermocouple</b> = 열전대(뒤쪽 온도 측정) · <b>Insulation sleeve</b> = 단열 슬리브 · <b>Oxygen</b> = 산소가 흐르는 쪽(앞면)</span></figcaption>
+        </figure>
+        <p>그림 5-6은 아크 풍동에서 스테인리스 판에 심은 구리 열량계의 내부 온도 분포다. 열은 앞면에만 들어오므로 앞면은 빠르게 뜨겁고 뒤쪽은 그대로다. <strong>열량계의 아이디어</strong>는 「들어온 열 = 물체가 데워진 열」이라는 에너지 보존이다 — <strong>슬러그 열량계</strong>는 금속 블록 하나가 데워지는 속도 dT/dt를 재고, <strong>박막 스킨</strong>은 두께 L이 아주 얇아 두께 방향 온도가 균일한 판의 dT/dt를 잰다. 열이 들어온 양 전부가 판의 열용량(ρcL)에 쌓이므로, 푸리에 수 Fo = αt/L² ≫ 1(열적으로 얇음)일 때 식 (3)이 성립한다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f05-coaxial-vs-calorimeter.jpg" width="1250" height="954" loading="lazy" decoding="async" alt="동축 열전대와 구리 열량계가 낸 열유속 비교 그래프(아크 풍동)">
+          <figcaption>그림 5-7. 같은 위치에서 동축 열전대 C2(빨강 실선)와 구리 열량계 3(파랑 점선)이 낸 열유속 — 아크 풍동, 1~6 s. 동축 열전대는 약 0.9~1.0 MW/m²의 매끈한 값을 내지만, 구리 열량계는 0.95~1.05 MW/m²에서 흔들리며 6 s에 0으로 떨어진다(가열이 끝난 뒤 열이 식는 구간을 보정으로 나눈 결과). 열량계는 「블록이 데워진 만큼」을 적분하므로 기준은 되지만, 응답은 느리고 열손실·온도 분포 보정이 따라붙는다. <span class="fig-src-line">S. Zhang et al., <i>Sensors</i> 20(18) 5254 (2020), Fig 17 · doi:10.3390/s20185254 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Heat flux</b> = 열유속 [MW/m²] · <b>Time</b> = 시간 [s] · <b>Thermocouple C2</b> = 동축 열전대 C2 · <b>Calorimeter 3</b> = 구리 열량계 3번(같은 위치)</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (3) — 열량계의 기본식 — 슬러그와 박막 스킨</strong><br>
+          <img src="assets/img/meas-ch05-eq05.svg" alt="식 (3)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          두께 L [m]인 판(또는 블록)이 열유속 q″ [W/m²]를 받아 온도가 dT/dt [K/s]로 오를 때, 단위 면적당 열용량 ρcL [J/(m²·K)]에 쌓이는 열이 곧 들어온 열이다. <strong>슬러그 열량계</strong>는 두꺼운 금속 블록이 전체가 균일하게 오르는 구간(Fo = αt/L² ≳ 1)을 쓰고, <strong>박막 스킨</strong>은 두께 L이 0.1~0.5 mm로 얇아 처음부터 두께 방향 온도가 균일(Bi = hL/k ≪ 0.1)한 판을 쓴다. 슬러그는 측정 후 열이 식기를 기다려야 하고(그림 5-7의 6 s 이후), 박막 스킨은 dT/dt가 작아 잡음에 약하다. 둘 다 <strong>뒤·옆면 열손실</strong>을 보정해야 한다(그림 5-8).
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-own4-slug-loss.jpg" width="1900" height="950" loading="lazy" decoding="async" alt="슬러그 열량계의 열손실에 따른 겉보기 열유속 감소 곡선">
+          <figcaption>그림 5-8. 슬러그 열량계의 열손실 오차(자체 계산) — 구리 슬러그(두께 L = 10 mm, ρcL = 3.45×10⁶ J/(m²·K))에 참 열유속 100 kW/m²가 들어오고, 뒤·옆면 열손실 계수 h_L = 0·50·150·300 W/(m²·K)일 때 dT/dt로 환산한 「보이는」 열유속. 열손실이 있으면 q_app = q(1 − e^{−t/τ})의 기울기처럼 τ = ρcL/h_L로 줄어든다 — 60 s에서 h_L = 150이면 77 kW/m²(−23 %), 300이면 59 kW/m²(−41 %)다. 그래서 슬러그는 <strong>가열 초기 기울기</strong>로 외삽하거나 열손실 보정을 따로 한다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>h_L</b> = 열손실 계수 — 슬러그에서 빠져나가는 열 [W/(m²·K)] · <b>τ = ρcL/h_L</b> = 열손실 시정수 [s]</span></figcaption>
+        </figure>
+        <h3 id="s3-2">3-2 듀아멜 적분과 Cook–Felderman 이산식 — 온도 이력에서 열유속으로</h3>
+        <p>박막 저항 온도계(TFT)·동축 열전대·TSP·IR은 모두 <strong>표면 온도 이력 T(t)</strong>를 남긴다. 열유속이 시간에 따라 변하면 식 (2)의 √t 관계는 쓸 수 없고, <strong>지금까지의 온도 변화가 모두 지금 표면 온도에 영향을 준다</strong>는 기억(상첨함수)을 더한 <strong>듀아멜 적분</strong>이 필요하다. 이 식이 1차원 반무한 열전도에서 T(t)와 q″(t)를 잇는 정확한 관계다.</p>
+        <div class="callout">
+          <strong>식 (4) — 듀아멜 적분 — 표면 온도 이력에서 열유속으로</strong><br>
+          <img src="assets/img/meas-ch05-eq03.svg" alt="식 (4)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          t초 동안의 온도 변화율 dT/dτ를, 지금 시각 t와의 간격 (t−τ)의 제곱근으로 나눠 0부터 t까지 적분한 값에 β/√π를 곱한다. <strong>최근의 온도 변화는 큰 가중치(1/√(t−τ) 큼)를, 오래된 변화는 작은 가중치를 받는다</strong>. q″가 일정하면 dT/dτ ∝ 1/√τ이므로 적분이 상수 π가 되어 식 (2)로 돌아간다. 이 적분은 「적분 방정식」이라 측정 잡음이 1/√(t−τ) 가중치로 증폭된다 — 그래서 실무에서는 이산식과 평활을 함께 쓴다(그림 5-9).
+        </div>
+        <div class="callout">
+          <strong>식 (5) — Cook–Felderman 이산식 — 표본 온도에서 열유속</strong><br>
+          <img src="assets/img/meas-ch05-eq04.svg" alt="식 (5)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          듀아멜 적분을 <strong>표본 사이를 직선으로 이은 온도 T(t)</strong>로 해석 적분한 것이 Cook–Felderman 식이다(1962년). n번째 표본의 열유속 q″<sub>n</sub>은 지금까지의 모든 온도 차 (T<sub>i</sub>−T<sub>i−1</sub>)를 √(t<sub>n</sub>−t<sub>i−1</sub>) + √(t<sub>n</sub>−t<sub>i</sub>)로 나눈 합에 2β/√π를 곱한 값이다. 시간 간격 t<sub>i</sub>−t<sub>i−1</sub>이 일정하지 않아도(비균일 샘플링) 그대로 쓸 수 있고, Δt가 일정하면 분모는 Δt에 비례한다. <strong>한 표본의 잡음은 뒤의 모든 q″<sub>n</sub>에 누적</strong>되므로, 샘플링 주파수·해상도·평활 창을 함께 정해야 한다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-own2-duhamel-inversion.jpg" width="1900" height="950" loading="lazy" decoding="async" alt="듀아멜 적분으로 온도 이력에서 열유속을 역산한 그래프(원시·평활 비교)">
+          <figcaption>그림 5-9. Cook–Felderman 역산과 잡음(자체 계산, 식 5) — 스테인리스 304(β 7,999) 표면에 1 ms부터 2 ms 걸쳐 500 kW/m²로 오르고 6 ms까지 유지된 뒤 τ = 2 ms로 식는 열유속을 가정하고, 반무한 해로 합성한 표면 온도(20 kHz 표본)에 가우스 잡음 0.05 K를 더했다. 원시 역산(빨강)은 ±79 kW/m²의 잡음을 보이지만, 5점 이동평균(파랑)을 거치면 ±18 kW/m²로 줄어 참 열유속(검정)을 따라간다 — 대신 상승·하강 모서리가 약 0.5 ms 늦어진다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>q″</b> = 열유속 [kW/m²] · <b>Cook–Felderman</b> = 이산 역산식 (식 5) · <b>Tᵢ</b> = i번째 표본 표면 온도</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-4. 열량계 역산 세 가지 — 슬러그 · 박막 스킨 · 반무한(듀아멜)</caption>
+            <thead><tr><th scope="col">방식</th><th scope="col">무엇을 재나</th><th scope="col">가정</th><th scope="col">유효 조건</th><th scope="col">장점 · 약점 · 주 용도</th></tr></thead>
+            <tbody>
+              <tr><td>슬러그 열량계</td><td>금속 블록의 온도 상승률 dT/dt</td><td>블록 전체가 균일(집중 열용량)</td><td>Fo = αt/L² ≳ 1, 열손실 보정</td><td>강점: 단순·값싸다·아크·플라스마·레이저 / 약점: 응답 수 초, 식는 시간</td></tr>
+              <tr><td>박막 스킨</td><td>얇은 판(0.1~0.5 mm)의 dT/dt</td><td>두께 방향 온도 균일(열적으로 얇음)</td><td>Bi = hL/k ≪ 0.1, Fo = αt/L² ≫ 1</td><td>강점: IR로 2D / 약점: dT/dt 작아 잡음·열손실 · 풍동 천이·열전달</td></tr>
+              <tr><td>반무한(듀아멜)</td><td>표면 온도 이력 T(t)</td><td>1차원 반무한 열전도</td><td>Fo = αt/L² < 0.255, β(T) 보정</td><td>강점: µs~ms의 빠른 응답·다양한 센서 / 약점: 잡음 증폭 · TFT·동축·TSP·IR</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">같은 온도 이력도 어느 모델로 푸느냐에 따라 다른 열유속이 나온다 — 센서 두께 L과 측정 시간 t로 Fo를 먼저 계산해 모델을 고른다.</p>
+        </figure>
+        <div class="callout"><strong>열량계·듀아멜 3줄 요약</strong><br>
+① <strong>두께 L과 시간 t로 Fo = αt/L²를 먼저 계산</strong>한다. Fo < 0.25면 반무한(듀아멜), Fo > 1이면 열량계(슬러그·스킨). ② <strong>열유속이 변하면 듀아멜/Cook–Felderman</strong>(식 4·5), 일정하면 식 (2)의 √t. ③ <strong>잡음은 1/√(t−τ)로 증폭</strong>되므로 표본 간격·해상도·평활을 함께 정하고, 열량계는 <strong>가열 초기 기울기 + 열손실 보정</strong>으로 읽는다.</div>
+
+        <h2 id="sec4">4. 가든 게이지 — 원형 호일 · 시정수 · 수냉</h2>
+        <h3 id="s4-1">4-1 그림 먼저 — 가든 게이지의 원형 호일 단면</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f06-gardon-layout.jpg" width="1300" height="564" loading="lazy" decoding="async" alt="가든 게이지(원형 호일 게이지)의 단면과 치수 표시(2R·t·2a·L)">
+          <figcaption>그림 5-10. 원형 호일 게이지(가든 게이지)의 단면 — 두께 t의 <strong>호일</strong>(콘스탄탄, 빨강)이 지름 2R의 <strong>챔버</strong> 위에 걸쳐 있고, 호일 가장자리는 구리 몸체(열싱크)에 용접돼 <strong>냉접점</strong>을 이룬다. 중심에는 굵기 2a의 <strong>구리 리드선</strong>이 용접돼 <strong>열접점</strong>을 이루고, 챔버 깊이 L의 공간이 호일 뒤에 있다. 복사를 받은 호일 중심이 가장 뜨겁고 가장자리가 차가워, 방사 방향 온도차(중심−가장자리)가 열전압으로 나온다. 검은 코팅(흡수율 ↑)이 호일 위에 덮인다. <span class="fig-src-line">L. P. McLaughlin, H. F. Laubscher, J. Nguyen, L. Banh &amp; J. Konings, <i>SolarPACES Conf. Proc.</i> 2 (2023/2024), Fig 1 · doi:10.52825/solarpaces.v2i.892 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>t foil thickness</b> = 호일 두께 t [m] · <b>2R chamber diameter</b> = 챔버 지름 2R [m] — 호일의 자유 지름 · <b>2a wire diameter</b> = 중심 구리 리드선 지름 2a [m] · <b>L chamber depth</b> = 챔버 깊이 L [m]</span></figcaption>
+        </figure>
+        <p>가든 게이지(Gardon gauge, circular foil gauge)의 원리는 1950년대 Gardon이 정리한 방사 방향 열전도다. 호일 위에 균일한 열유속 q″가 들어오면, 열은 호일 두께 t를 지나 <strong>반지름 방향으로</strong> 흘러 가장자리 열싱크로 빠진다. 반지름 r에서 들어온 열(q″·πr²)이 둘레 2πr·t의 단면을 지나므로 k·(2πrt)·dT/dr = −q″·πr²에서 dT/dr = −q″r/(2kt)이고, 이를 0~R로 적분하면 <strong>중심 온도 상승이 q″R²/(4kt)</strong>다. 호일과 구리 몸체는 구리–콘스탄탄 열전대를 이루므로, 중심과 가장자리의 온도차가 곧 <strong>열유속에 비례하는 전압</strong>이 된다.</p>
+        <div class="callout">
+          <strong>식 (6) — 가든 게이지 — 중심 온도차 · 감도 · 시정수</strong><br>
+          <img src="assets/img/meas-ch05-eq06.svg" alt="식 (6)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          첫째 식이 <strong>중심 온도 상승</strong> ΔT<sub>c</sub> [K] — 호일 반지름 R [m]의 제곱에 비례하고 두께 t [m]·열전도율 k [W/(m·K)]에 반비례한다(가장자리 온도는 열싱크 온도). 둘째 식이 출력 전압 V [V] = 제벡계수 S [V/K] × ΔT<sub>c</sub> — 구리–콘스탄탄의 S는 상온에서 약 41 µV/K다. 셋째 식이 <strong>시정수</strong> τ [s] = R²/(α<sub>plane</sub> j₀₁²) — 원판 가장자리 온도를 고정한 원의 첫 번째 방사 고유값 j₀₁ = 2.4048이므로 계수는 1/j₀₁² = 0.1729다. <strong>τ는 R²과 ρc/k(호일 재료의 α 역수)만의 함수이고 두께 t에는 무관</strong>하다 — 두께를 키우면 감도는 떨어지지만 응답은 그대로다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-own3-gardon-tradeoff.jpg" width="1900" height="857" loading="lazy" decoding="async" alt="가든 게이지의 시정수·중심 온도 상승 대 챔버 지름 그래프(두 패널)">
+          <figcaption>그림 5-11. 가든 게이지의 설계 상충(자체 계산, 식 6) — 콘스탄탄 호일(ρc/k = 1.66×10⁵ s/m²). (a) 시정수 τ는 챔버 지름 2R의 제곱에 비례한다 — 2R = 2 mm에서 29 ms, 5 mm에서 179 ms(호일 두께 10·25·50 µm 모두 같은 곡선). 그림 5-13의 실측 가든 게이지 상승 시간 154 ms는 2R ≈ 4.6 mm에 해당한다. (b) 중심 온도 상승 ΔT_c는 1 MW/m²에서 R²/t에 비례한다 — 2R = 2 mm·25 µm면 472 K로 호일·코팅 한계(약 400 K)를 넘지만, 같은 지름에서 두께 50 µm면 236 K로 내려간다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>2R</b> = 챔버 지름 — 호일이 자유로이 걸린 지름 [mm] · <b>t</b> = 호일 두께 [µm] · <b>ΔT_c</b> = 중심 온도 상승 [K] · <b>τ</b> = 시정수 [ms]</span></figcaption>
+        </figure>
+        <p>이 상충이 가든 게이지 설계의 전부다. <strong>감도를 올리려면 R을 키우거나 t를 줄이면 되지만, R을 키우면 시정수가 R²로 길어지고 t를 줄이면 같은 열유속에서 호일이 더 뜨거워진다.</strong> 호일 중심은 코팅이 타 버리는 400 °C(약 673 K)를 넘길 수 없다 — SolarPACES 2024 논문은 이 한계 때문에 250 W/cm²(2.5 MW/m²)용 프로토타입의 챔버 지름을 줄이고 호일을 두껍게 만들어 <strong>호일 온도를 낮추는 설계</strong>를 썼다. 표 5-5는 식 (6)으로 계산한 설계표다.</p>
+        <h3 id="s4-2">4-2 실제 가든 게이지 — 250 W/cm² 수냉 프로토타입과 현장 장착</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f07-gardon-field-photo.jpg" width="1250" height="669" loading="lazy" decoding="async" alt="폭발 시험 전·중·후의 ALTP와 가든 게이지 사진">
+          <figcaption>그림 5-12. 실제 가든 게이지와 초고속 ALTP 센서 — 왼쪽은 시험 전 두 센서(위: ALTP, 아래: 구리 몸체의 원형 호일 가든 게이지, 진한 검정 코팅면), 가운데는 폭발 시험장에 세워진 센서 마운트(빨간 상자: 시험 중), 오른쪽은 시험 후의 센서 모습이다. 가든 게이지는 구리 원통 몸체 안에 호일을 걸고 냉각·리드선을 뒤로 뺀 전형적인 모습이고, 시험 후 코팅면이 그을음으로 검게 바뀐 것을 볼 수 있다. <span class="fig-src-line">Z. Li, G. Wang, J. Yin, H. Xue &amp; J. Guo, <i>Electronics</i> 12(17) 3582 (2023), Fig 11 · doi:10.3390/electronics12173582 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Before the experiment</b> = 시험 전 · <b>Site of experiment</b> = 시험 현장 · <b>After the experiment</b> = 시험 후 · <b>ALTP</b> = 원자층 열전퇴 센서(초고속) · <b>Gardon</b> = 가든 게이지(원형 호일)</span></figcaption>
+        </figure>
+        <p>상용 가든 게이지는 <strong>수냉 재킷</strong>을 달고 나온다. SolarPACES 2024(샌디아 국립연구소·Hukseflux 공동)의 프로토타입은 250 W/cm²(2.5 MW/m²) 정격, 응답 <250 ms, 1,000회 이상 사이클, 불확도 <5 %를 목표로 했고, 냉각수 유량 1.1 L/min으로 열을 뺐다. 시험 후 코팅이 400 °C에 닿으면 측정 오차가 커졌다 — <strong>열유속 값 자체보다 호일 코팅 온도가 정격을 정한다</strong>는 것이 이 연구의 결론이다. 상용 Hukseflux GG01-1000은 1,000 kW/m²(100 W/cm²) 정격, 100 W/cm² 이하에서 사이클 수명 >1,000회다. NIST SP 250-65의 기준 슈미트-보엘터 센서도 <strong>물냉각 없이 몸체 온도가 200 °C를 넘지 못한다</strong>.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f08-gardon-response.jpg" width="1250" height="1033" loading="lazy" decoding="async" alt="폭발장에서 가든 게이지가 기록한 열유속 신호(원시·필터·확대 상자)">
+          <figcaption>그림 5-13. 폭발장 4 m에서 가든 게이지가 기록한 열유속 신호(Electronics 2023, Fig 15) — 원시 데이터(검정, 0.080~0.100 V)와 필터 신호(빨강)는 약 0.092 V의 바탕값에 잡음이 얹혀 있고, 확대 상자에 따로 그린 파형(V 0.971 mV, 가열면 485 kW/m²)은 상승 시간 153.9 ms, 하강 시간 261.4 ms다. 같은 폭발에서 ALTP(그림 5-49)는 16 µs 만에 첫 파(복사)를 잡았지만, 가든 게이지는 응답이 느려 <strong>두 파(복사 → 대류)를 분리하지 못하고 100 ms 규모의 하나의 봉우리</strong>로만 보았다. <span class="fig-src-line">Z. Li et al., <i>Electronics</i> 12(17) 3582 (2023), Fig 15 · doi:10.3390/electronics12173582 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Raw data of Gardon gauge</b> = 가든 게이지 원시 데이터 · <b>Filtered signal of Gardon gauge</b> = 가든 게이지 필터 신호 · <b>Voltage</b> = 전압 [V] · <b>Time</b> = 시간 [s] · <b>T_r</b> = 상승 시간(rise time) 153.9 ms · <b>T_d</b> = 하강 시간(decay time) 261.4 ms · <b>485 kW/m²</b> = 확대 상자에 적힌 시험 열유속</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-5. 가든 게이지 설계표 — 식 (6)으로 계산한 2R · t · ΔT_c · τ · 감도 · 한계 열유속 (콘스탄탄 호일, S = 41 µV/K, hf_gardon_design.csv)</caption>
+            <thead><tr><th scope="col">2R [mm]</th><th scope="col">t [µm]</th><th scope="col">ΔT_c @1 MW/m² [K]</th><th scope="col">τ [ms]</th><th scope="col">감도 [mV/(kW/m²)]</th><th scope="col">ΔT 400 K까지의 q [kW/m²]</th></tr></thead>
+            <tbody>
+              <tr><td>1.0</td><td>10</td><td>295</td><td>7.2</td><td>0.0121</td><td>1,016</td></tr>
+              <tr><td>1.0</td><td>25</td><td>118</td><td>7.2</td><td>0.0048</td><td>2,540</td></tr>
+              <tr><td>2.0</td><td>10</td><td>1,181</td><td>28.6</td><td>0.0484</td><td>254</td></tr>
+              <tr><td>2.0</td><td>25</td><td>472</td><td>28.6</td><td>0.0194</td><td>635</td></tr>
+              <tr><td>2.0</td><td>50</td><td>236</td><td>28.6</td><td>0.0097</td><td>1,270</td></tr>
+              <tr><td>3.0</td><td>25</td><td>1,063</td><td>64.4</td><td>0.0436</td><td>282</td></tr>
+              <tr><td>5.0</td><td>25</td><td>2,952</td><td>179.0</td><td>0.121</td><td>102</td></tr>
+              <tr><td>5.0</td><td>50</td><td>1,476</td><td>179.0</td><td>0.0605</td><td>203</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">ΔT_c = qR²/(4kt), τ = 0.1729 ρcR²/k, 감도 = S·R²/(4kt). 2R이 2배면 τ는 4배, 감도는 4배, 같은 온도 한계에서 견디는 열유속은 1/4이 된다. 그림 5-13에서 잰 상승 시간 154 ms는 2R ≈ 4.6 mm(τ ≈ 154 ms)에 해당한다.</p>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-6. 가든 게이지 vs 슈미트-보엘터 게이지 — 무엇이 다르고 언제 어느 것을 고르나</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">가든 게이지 (원형 호일)</th><th scope="col">슈미트-보엘터 게이지 (열전퇴)</th></tr></thead>
+            <tbody>
+              <tr><td>열의 흐름</td><td>방사 방향 — 호일 중심에서 가장자리로</td><td>축 방향 — 앞면에서 열저항층을 지나 뒤쪽 열싱크로</td></tr>
+              <tr><td>온도 분포</td><td>포물선 (중심 최고, 가장자리 냉접점)</td><td>센서면에 걸쳐 균일</td></tr>
+              <tr><td>감도 결정</td><td>R²/(4kt) × S — R과 t로 설계</td><td>N·S·L/k_eff — 열전퇴 쌍 수 N과 열저항층 두께 L</td></tr>
+              <tr><td>응답 시정수</td><td>R²에 비례 (5~250 ms)</td><td>열저항층·열전퇴의 열용량 (50~500 ms)</td></tr>
+              <tr><td>측정 범위</td><td>큰 열유속 — 0.04~2.5 MW/m²(250 W/cm² 프로토타입), 물냉각</td><td>중간 열유속 — 0~110 kW/m²(설계), NIST 교정 0~50 kW/m²</td></tr>
+              <tr><td>냉각</td><td>수냉 재킷 필수(연속 사용), 코팅 400 °C 한계</td><td>물냉각 시 연속 사용, 비냉각 시 몸체 200 °C 한계</td></tr>
+              <tr><td>강점</td><td>큰 열유속·튼튼·값싸다</td><td>직선성·균일면·교정 기준기(전달 표준)</td></tr>
+              <tr><td>약점</td><td>방사 방향 열전도 → 국소 열유속을 놓침, 코팅·용접 열화</td><td>느리고 취약, 큰 열유속에서 포화</td></tr>
+              <tr><td>주 용도</td><td>충격파·아크 풍동 선단, 태양로, 화재, 폭발</td><td>복사 교정 기준, 화재·태양로·재료 시험, 산업 열유속계</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">둘 다 열전대로 온도차를 읽는 「총열유속」 게이지지만, 열이 흐르는 방향(방사 vs 축)이 감도·응답·내열의 모든 차이를 만든다(그림 5-6·5-9·5-10).</p>
+        </figure>
+        <div class="callout"><strong>가든 게이지 4줄 요약</strong><br>
+① <strong>R²/t가 감도</strong>, <strong>R²/α가 시정수</strong> — 챔버 지름 2R로 둘을 함께 정한다(식 6, 그림 5-11). ② 호일 중심 온도가 <strong>코팅 한계 400 °C</strong>를 넘지 않게 t·R을 고르고 <strong>물로 식힌다</strong>. ③ 감도는 구리–콘스탄탄 제벡계수 S ≈ 41 µV/K로 mV/(kW/m²) 단위의 값이 된다. ④ 빠른 변동(µs~ms)에는 못 쓰므로 <strong>박막·동축·ALTP</strong>(6~7부)로 넘어간다.</div>
+
+        <h2 id="sec5">5. 슈미트-보엘터 게이지 — 열전퇴 · 냉각</h2>
+        <h3 id="s5-1">5-1 그림 먼저 — NIST 기준 슈미트-보엘터 센서의 단면</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f09-sb-schematic.jpg" width="1111" height="775" loading="lazy" decoding="async" alt="슈미트-보엘터 열유속 센서의 단면 모식도(검정 코팅·웨이퍼·열싱크·구리 리드)">
+          <figcaption>그림 5-14. 슈미트-보엘터(Schmidt-Boelter) 열유속 센서의 모식도 — 위에서 들어온 열유속(Heat flux, 빨강 화살표)이 <strong>검은 코팅(Black paint)</strong>에 흡수되고, <strong>웨이퍼(Wafer)</strong>와 그 아래 <strong>열저항층</strong>을 지나 <strong>구리 열싱크(Copper heat sink)</strong>로 간다. 웨이퍼 밑면에 붙인 <strong>열전퇴</strong>(여러 쌍의 열전대)가 앞뒤 온도차를 mV로 읽는다. 위쪽 작은 곡선이 <strong>온도 분포</strong> — 센서면에 걸쳐 균일하고, 열저항층 안에서만 선형으로 떨어진다. <strong>구리 리드선(Copper leads)</strong>이 뒤로 빠진다. <span class="fig-src-line">B. K. Tsai, C. E. Gibson, A. V. Murthy, E. A. Early &amp; D. P. DeWitt, <i>NIST Special Publication 250-65: Heat-Flux Sensor Calibration</i> (2004), Fig 4 · NIST Measurement Services · 공공 영역 (NIST · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Heat flux</b> = 입사 열유속 · <b>Black paint</b> = 고흡수율 검정 코팅(열을 흡수해 웨이퍼에 전달) · <b>Wafer</b> = 웨이퍼 — 열저항층 위의 판 · <b>Heat sink</b> = 열싱크(구리 몸체) · <b>Temperature distribution</b> = 깊이 방향 온도 분포 · <b>Copper leads</b> = 구리 리드선(신호 출력)</span></figcaption>
+        </figure>
+        <p>슈미트-보엘터 게이지(thermopile heat flux gauge)는 가든과 반대로 <strong>열이 축 방향(앞면 → 뒤쪽 열싱크)</strong>으로 흐르게 만든다. 앞면의 검은 코팅이 흡수한 열이 열저항층을 지나므로, 그 양단의 온도차 ΔT는 열유속에 비례한다. 작은 온도차를 크게 읽으려고 열전대를 <strong>수십 쌍 직렬(N쌍)</strong>로 쌓은 <strong>열전퇴(thermopile)</strong>를 쓴다. 열이 한 방향으로만 흐르므로 센서면 온도는 균일하고, 열전퇴가 낸 전압은 <strong>열유속에 직선 비례</strong>한다 — 이 직선성이 슈미트-보엘터가 <strong>전달 표준(transfer standard)</strong>으로 쓰이는 이유다.</p>
+        <div class="callout">
+          <strong>식 (7) — 슈미트-보엘터 — 열저항층의 온도차와 열전퇴 감도</strong><br>
+          <img src="assets/img/meas-ch05-eq07.svg" alt="식 (7)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          열저항층 두께 L [m], 유효 열전도율 k_eff [W/(m·K)]이면 열유속 q″ [W/m²]는 온도차 ΔT [K]에 비례한다(q″ = k_eff·ΔT/L). 열전대를 N쌍 직렬로 쌓으면 전압은 V = N·S·ΔT (S: 제벡계수 [V/K])다. 둘을 합치면 <strong>감도 S_g = N·S·L/k_eff [V/(W/m²)]</strong> — 감도를 키우려면 <strong>쌍 수 N을 늘리거나 열저항층을 두껍게(L↑) 또는 열전도율을 낮게(k_eff↓)</strong> 만든다. 대신 열저항을 키우면 열용량·시정수가 커지고, 열유속이 클 때 앞면 온도가 오른다. NIST 기준 센서(그림 5-15)는 0.1189 mV/(kW/m²)의 감도를 보였다.
+        </div>
+        <h3 id="s5-2">5-2 교정 결과와 기준 센서 — 직선성이 곧 감도다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f10-sb-calibration.jpg" width="1250" height="980" loading="lazy" decoding="async" alt="NIST 기준 슈미트-보엘터 센서의 열유속-출력 교정 직선 그래프">
+          <figcaption>그림 5-15. NIST 기준 슈미트-보엘터 센서의 교정 결과 — 흑체 캐비티(VTBB)에서 거리 12.5 mm(●▲▼■ 등)와 62.5 mm(■)로 0~50 kW/m²를 쬐어 센서 출력[mV]을 잰 그래프. 모든 점이 <strong>원점을 지나는 한 직선</strong>(기울기 = 감도 0.1189 mV/(kW/m²)) 위에 있고, 6회 교정(1996~1997년)의 감도 편차는 ±0.7 %였다. 안쪽 작은 그림이 흑체 −x− 센서 배치다. <span class="fig-src-line">B. K. Tsai et al., <i>NIST SP 250-65</i> (2004), Fig 5 · NIST Measurement Services · 공공 영역 (NIST · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Sensor output</b> = 센서 출력 [mV] · <b>Heat flux</b> = 입사 열유속 [kW/m²] · <b>X = 12.5 mm / 62.5 mm</b> = 흑체 개구에서 센서까지 거리와 교정 날짜 · <b>Blackbody</b> = 흑체 캐비티 · <b>Sensor</b> = 열유속 센서 · <b>x</b> = 거리</span></figcaption>
+        </figure>
+        <p>그림 5-15는 NIST SP 250-65가 기준 센서로 쓴 Medtherm 12-10-0.35-75-20841J의 교정 결과다. 6회에 걸친 교정에서 감도가 0.1181~0.1197 mV/(kW/m²), 평균 ±0.7 % 안에 들어왔다 — <strong>같은 센서를 여러 날·여러 거리에서 쬐어도 같은 직선</strong>이 나와야 전달 표준으로 신뢰할 수 있다. NIST는 이 센서로 다른 게이지의 감도를 옮겨 준다(그림 5-37의 추적성 사슬). 표 5-7은 이 기준 센서의 사양이다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-7. NIST 기준 슈미트-보엘터 센서 사양 (NIST SP 250-65 Table 2 · Table 3)</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">값</th><th scope="col">항목</th><th scope="col">값</th></tr></thead>
+            <tbody>
+              <tr><td>형식</td><td>슈미트-보엘터 (열전퇴)</td><td>제조사 · 모델</td><td>Medtherm Corp. 12-10-0.35-75-20841J (S/N #94761)</td></tr>
+              <tr><td>설계 열유속</td><td>110 kW/m²</td><td>몸체 지름 · 길이</td><td>5 mm · 9 mm</td></tr>
+              <tr><td>열전대</td><td>차폐 구리선</td><td>냉각</td><td>비냉각 (몸체 200 °C 한계)</td></tr>
+              <tr><td>감도 (교정)</td><td>0.1181~0.1197 mV/(kW/m²), 평균 0.1189</td><td>교정 거리</td><td>흑체 개구에서 12.5 mm · 62.5 mm</td></tr>
+              <tr><td>교정 열유속 범위</td><td>0~50 kW/m²</td><td>6회 교정 편차</td><td>평균 ±0.7 %</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">NIST SP 250-65의 VTBB(그림 5-38)에서 흑체 온도·거리로 열유속을 바꿔 가며 교정했다. "0.35" "75" 같은 모델 번호는 열저항층 두께·온도 한계 등을 뜻하는 제조사 표기다.</p>
+        </figure>
+
+        <h2 id="sec6">6. 박막 저항 온도계(TFT/TFG)와 박막 열전퇴</h2>
+        <h3 id="s6-1">6-1 그림 먼저 — Pt/Pt–Rh13 박막 열전퇴형 열유속 센서의 구조</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f11-tfhfs-structure.jpg" width="1300" height="665" loading="lazy" decoding="async" alt="박막 열전퇴형 열유속 센서의 단면 구조와 열전퇴 줄무늬 그림">
+          <figcaption>그림 5-16. 박막 열유속 센서(TFHFS)의 구조 — 왼쪽 단면: 기판(substrate) 위에 <strong>세라믹 열절연층(ceramic thermal insulator)</strong>이 있고, 그 윗면에 <strong>열접점(hot node)</strong>·<strong>냉접점(cold node)</strong>이 번갈아 놓인 <strong>열전퇴(thermopile)</strong>가 깔린다. 윗면에 열유속(Heat flux, 빨강 화살표)이 들어오면 절연층 위/아래의 온도차 T₁ − T₂가 생기고, 그 차이를 열전퇴가 전압으로 읽는다. 오른쪽은 위에서 본 직렬 연결된 Pt–PtRh13 열전퇴 줄무늬다. <span class="fig-src-line">Z. Li, J. Yin, G. Wang, H. Liang &amp; C. Zhang, <i>Sensors</i> 22(14) 5294 (2022), Fig 1 · doi:10.3390/s22145294 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Heat Flux</b> = 입사 열유속 · <b>Hot node</b> = 열접점 — 위쪽(뜨거운 쪽) · <b>Cold node</b> = 냉접점 — 아래쪽(차가운 쪽) · <b>Ceramic Thermal Insulator</b> = 세라믹 열절연층 — 열저항을 준다 · <b>Substrate</b> = 기판 · <b>Thermopile</b> = 열전퇴 — 직렬 열전대 · <b>T₁</b> = 열접점 온도 · <b>T₂</b> = 냉접점 온도 · <b>X</b> = 절연층 두께 · <b>T₁ − T₂</b> = 열전퇴가 읽는 온도차</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f12-tfhfs-photo.jpg" width="1079" height="1101" loading="lazy" decoding="async" alt="박막 열유속 센서(TFHFS) 실물 사진(기판 위 열전퇴와 리드선)">
+          <figcaption>그림 5-17. 박막 열유속 센서의 실물(그림 5-16과 같은 논문) — 직사각 기판 위에 구불구불한 Pt–PtRh13 열전퇴 줄무늬가 여러 줄 새겨져 있고, 끝의 납땜 패드 두 곳에 리드선이 붙어 있다. 72쌍의 열전대가 직렬로 이어져, 3 MW/m²의 열유속에서도 견디도록 0.3 µm 두께 Pt·PtRh13 박막을 리소그래피로 새겼다. 센서는 두께 수 mm의 얇은 판이라 표면에 붙이거나 벽면에 심는다. <span class="fig-src-line">Z. Li et al., <i>Sensors</i> 22(14) 5294 (2022), Fig 5 · doi:10.3390/s22145294 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Pt/PtRh13 thermopile</b> = 백금–백금로듐13 열전퇴 줄무늬 · <b>bond pads</b> = 납땜 패드(리드선 연결)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f13-tfhfs-step-response.jpg" width="1250" height="997" loading="lazy" decoding="async" alt="박막 열유속 센서의 계단 응답 곡선(95 % 도달 0.978 s)">
+          <figcaption>그림 5-18. 박막 열유속 센서의 계단 응답 — 레이저(광검출기 Photodetector, 빨강)를 0.4 s 부근에 켜자 센서 출력(검정)이 95 % 지점 ΔA = 0.1849 V까지 오르는 데 <strong>T_r = 0.978 s</strong>가 걸렸다. 응답이 1초 가까이 되는 까닭은 센서의 열용량(세라믹 절연층 + 기판)이 크기 때문이다 — 박막 열전퇴는 「빠른」 게 아니라 「내열·직선·값싼」 쪽에 강점이 있다. <span class="fig-src-line">Z. Li et al., <i>Sensors</i> 22(14) 5294 (2022), Fig 9 · doi:10.3390/s22145294 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Output voltage of TFHFs</b> = 박막 열유속 센서 출력 전압 [V] · <b>Time</b> = 시간 [s] · <b>step response of Photodetector</b> = 광검출기(레이저 펄스) 계단 응답 · <b>ΔA = 0.1947 V</b> = 전체 전압 변화 · <b>T_r = 0.978 s</b> = 95 % 도달 시간</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f14-tfhfs-freq-response.jpg" width="1250" height="1075" loading="lazy" decoding="async" alt="박막 열유속 센서의 진폭-주파수 응답 곡선(3 kHz 대역폭)">
+          <figcaption>그림 5-19. 박막 열유속 센서의 주파수 응답 — 구형파 여기(기본 주파수 100 Hz·200 Hz)로 100~3,100 Hz를 쓸어 잰 이득 |H(0)|/|H(f)|. 1 kHz까지 거의 1.0(감쇠 없음)이고, 3,000 Hz에서 0.7384, 3,100 Hz에서 0.6957로 −3 dB(0.707) 대역폭이 <strong>약 3 kHz</strong>다. 응답 시간이 0.98 s인 열전퇴형 센서도 「변동」 성분은 kHz까지 읽는다는 것을 보여 준다 — 시정수(95 %)와 대역폭은 다른 지표다. <span class="fig-src-line">Z. Li et al., <i>Sensors</i> 22(14) 5294 (2022), Fig 15 · doi:10.3390/s22145294 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>|H(0)|/|H(f)|</b> = 정규화 이득 — 1이면 감쇠 없음 · <b>Frequency</b> = 주파수 [Hz] · <b>Fundamental frequency 100 Hz / 200 Hz</b> = 여기 구형파의 기본 주파수 · <b>0.7384 / 0.6957</b> = 3,000 Hz · 3,100 Hz에서의 이득</span></figcaption>
+        </figure>
+        <h3 id="s6-2">6-2 박막 열전퇴의 또 다른 형태 — NiCr–NiSi와 Cu–콘스탄탄</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f15-coatings-principle.jpg" width="1300" height="1884" loading="lazy" decoding="async" alt="박막 열유속 센서의 단면·동작 원리 그림(보호층·전극·열절연층·기판)">
+          <figcaption>그림 5-20. 박막 열유속 센서의 단면과 동작 원리(별도 논문) — (a) 위에서 <strong>보호층(protective layer)</strong>, <strong>열접점·냉접점 전극(hot/cold electrode)</strong>, <strong>열절연층(thermal insulator layer)</strong>, <strong>세라믹 기판</strong>. (b) 3차원 원리도: 환형으로 30쌍의 NiCr–NiSi 열전퇴를 깔고, 앞면의 열유속 Q가 만든 온도차 T₁−T₂를 열전퇴가 전압 ΔV로 바꾼다. 이 논문의 센서는 감도 0.06 mV/(kW/m²), 응답 시간 475 ms다. <span class="fig-src-line">Y. Cui, H. Liu, H. Wang, S. Guo, E. Mingfeng, W. Ding &amp; J. Yin, <i>Coatings</i> 12(11) 1670 (2022), Fig 1 · doi:10.3390/coatings12111670 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>protective layer</b> = 보호층 · <b>hot electrode / cold electrode</b> = 열전극 / 냉전극 · <b>thermal insulator layer</b> = 열절연층 · <b>ceramic substrate</b> = 세라믹 기판 · <b>T₁ − T₂</b> = 열접점·냉접점 온도차 · <b>Q / heat flux</b> = 열유속 · <b>thin film heat flux sensor output potential</b> = 박막 열유속 센서 출력 전위 ΔV · <b>annular arrangement</b> = 환형(고리 모양) 배열</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f16-dual-thermopile-structure.jpg" width="1300" height="778" loading="lazy" decoding="async" alt="이중 박막 열전퇴 열유속 센서의 3차원 구조와 단면 그림(Al2O3/SiO2·Cu/콘스탄탄)">
+          <figcaption>그림 5-21. 이중(double-type) 박막 열전퇴 열유속 센서의 구조 — (a) 3차원 앞면: Al₂O₃(갈색)와 SiO₂(초록) 열저항층이 번갈아 깔리고 그 위를 Cu(검정)·콘스탄탄(연두) 열전퇴가 지난다. (b) 뒤집어 본 3차원 구조, (c) 단면: 세라믹 기판 위에 200쌍 Cu–콘스탄탄 열전대를 직렬로 쌓고 열저항층(5 µm)을 올렸다. 양면 모두 쓸 수 있어 수명을 두 배로 늘릴 수 있는 설계다. <span class="fig-src-line">H. Chen, T. Liu, N. Feng, Y. Shi, Z. Zhou &amp; B. Dai, <i>Micromachines</i> 14(7) 1458 (2023), Fig 2 · doi:10.3390/mi14071458 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Al₂O₃</b> = 산화알루미늄 — 열전도가 큰 열저항층 · <b>SiO₂</b> = 이산화규소 — 열전도가 작은 열저항층 · <b>Copper</b> = 구리 — 열전대 양극 · <b>Kang Copper (Constantan)</b> = 콘스탄탄 — 구리-니켈 합금 음극 · <b>q</b> = 열유속 · <b>h₁</b> = 열저항층 두께(5 µm) · <b>h₂</b> = 열전퇴 두께(1 µm) · <b>L</b> = 열저항층 길이 · <b>a, b</b> = Al₂O₃·SiO₂ 폭 · <b>c</b> = 열전대 길이</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f17-dual-thermopile-photo.jpg" width="1250" height="580" loading="lazy" decoding="async" alt="이중 박막 열전퇴 센서 실물 사진과 현미경 사진">
+          <figcaption>그림 5-22. 이중 박막 열전퇴 센서의 실물 — (a) 장갑 낀 손에 든 기판 위의 센서(가운데 어두운 정사각형), (b) 광학 현미경으로 본 200쌍 Cu–콘스탄탄 열전퇴 줄무늬. 열전퇴가 촘촘히 번갈아 이어져 있어 5 µm 열저항층의 작은 온도차도 수 mV로 키운다. <span class="fig-src-line">H. Chen et al., <i>Micromachines</i> 14(7) 1458 (2023), Fig 8 · doi:10.3390/mi14071458 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a)</b> = 센서 실물(기판 위 정사각형) · <b>(b)</b> = 열전퇴 줄무늬의 광학 현미경 사진</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f18-tfhfs-laser-system.jpg" width="1250" height="582" loading="lazy" decoding="async" alt="박막 열유속 센서의 레이저 복사 동적 시험 장치 사진">
+          <figcaption>그림 5-23. 박막 열유속 센서의 레이저 복사 동적 시험 장치(그림 5-16의 논문) — 레이저(Laser) → 성형 렌즈(shaping lens) → 센서(TFHFS·Photodetector) → 오실로스코프(Oscilloscope)·데이터 취득·함수 발생기·복사 온도계(Radiation thermometer). 레이저 빔을 균일하게 만들어 센서에 쏘고, 광검출기로 「빛이 들어온 시각」을 동시에 재 계단·구형파·펄스 응답을 잰다. <span class="fig-src-line">Z. Li et al., <i>Sensors</i> 22(14) 5294 (2022), Fig 8 · doi:10.3390/s22145294 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Laser</b> = 레이저 · <b>shaping lens</b> = 빔 성형 렌즈 · <b>TFHFS</b> = 박막 열유속 센서 · <b>Photodetector</b> = 광검출기 — 빛의 도착 시각 · <b>Oscilloscope</b> = 오실로스코프 · <b>Function Generator</b> = 함수 발생기 · <b>Radiation Thermometer</b> = 복사 온도계 · <b>Data acquisition system</b> = 데이터 취득 장치</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-8. 박막 열유속 센서 다섯 가지 비교 — 전극 재료 · 쌍 수 · 감도 · 동작 온도 · 측정 범위 (Li 2022 Table 1 + 본 장 2편)</caption>
+            <thead><tr><th scope="col">연구 · 센서</th><th scope="col">전극 재료</th><th scope="col">쌍 수</th><th scope="col">감도 [mV/(W/m²)]</th><th scope="col">동작 온도 [°C]</th><th scope="col">범위 [kW/m²]</th></tr></thead>
+            <tbody>
+              <tr><td>베이징공대</td><td>Cu/Ni</td><td>9</td><td>1.01×10⁻⁵</td><td>—</td><td>0.7</td></tr>
+              <tr><td>샤먼대</td><td>ITO/In₂O₃</td><td>40</td><td>6.1×10⁻⁵</td><td>888</td><td>236.4</td></tr>
+              <tr><td>화중과기대</td><td>W-5Re/W-26Re</td><td>12</td><td>3.8×10⁻⁶</td><td>1,000</td><td>1,000</td></tr>
+              <tr><td>웨스턴미시간대</td><td>Pt/PtRh10</td><td>40</td><td>1.2×10⁻⁷</td><td>800</td><td>324</td></tr>
+              <tr><td>Li 2022 (그림 5-16~5-19)</td><td>Pt/PtRh13</td><td>72</td><td>2.0×10⁻⁵</td><td>880</td><td>3,000</td></tr>
+              <tr><td>Cui 2022 (Coatings)</td><td>NiCr/NiSi</td><td>30</td><td>6.0×10⁻⁵ (0.06 mV/(kW/m²))</td><td>—</td><td>—</td></tr>
+              <tr><td>Chen 2023 (Micromachines)</td><td>Cu/콘스탄탄</td><td>200</td><td>2.65×10⁻⁵ (0.0265 mV/(kW/m²))</td><td>—</td><td>0~160</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">감도 단위에 주의 — 논문 표는 mV/(W/m²)다. 0.06 mV/(kW/m²) = 6×10⁻⁵ mV/(W/m²). 쌍 수가 많을수록 감도가 크고, 열저항층·박막 재료가 동작 온도와 범위를 정한다(Cui 2022 Table 5는 응답 시간 475 ms를, Zhang 등은 5~10 s를 보고했다).</p>
+        </figure>
+        <div class="callout"><strong>박막 열전퇴 — 「빠름」보다 「내열·직선·2D」의 도구</strong><br>
+① 박막 열전퇴(TFHFS·NiCr–NiSi·Cu–콘스탄탄)는 <strong>수십~200쌍 열전대를 직렬로 쌓아</strong> mV를 직접 낸다. ② 감도는 <strong>쌍 수 N · 열저항층 두께 L</strong>로 키우고, 대신 <strong>응답은 0.5~3 s</strong>로 느려진다(그림 5-18·5-19). ③ 880~1,000 °C의 엔진·연소기 벽, 3 MW/m²(펄스 30 MW/m²)까지 견딘다. ④ µs~ms의 빠른 변동은 다음 7부의 <strong>TFT(박막 저항)·동축 열전대·ALTP</strong>로 넘어간다.</div>
+
+        <h2 id="sec7">7. 동축 열전대와 ALTP — 초고속 접촉 게이지</h2>
+        <h3 id="s7-1">7-1 그림 먼저 — 동축 열전대의 구조</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f19-coaxial-tc-schematic.jpg" width="1300" height="546" loading="lazy" decoding="async" alt="동축 열전대의 단면 구조(크로멜 원통·콘스탄탄 소선·절연층·앞면 접합)">
+          <figcaption>그림 5-24. 동축(coaxial) 표면 접합 열전대의 구조 — 지름 2 mm의 <strong>크로멜(Chrome l)</strong> 원통 안에 지름 1 mm의 <strong>콘스탄탄(Constantan)</strong> 소선을 동축으로 넣고, 사이를 약 10 µm의 <strong>전기 절연층(electrical insulation layer)</strong>으로 채운다. 앞면(센서 표면)을 연마해 두 금속이 동심원으로 맞닿게 하면 그 접점이 <strong>열접점</strong>이 된다(E형 열전대). 접합 면적이 수십 µm 두께의 얇은 원환(annulus)이라 열용량이 작아 응답이 수 µs~ms다. 뒤쪽으로 두 금속을 빼 <strong>연결 리드(connecting leads)</strong>로 신호를 낸다. <span class="fig-src-line">S. Zhang, Q. Wang, J. Li, X. Zhang &amp; H. Chen, <i>Sensors</i> 20(18) 5254 (2020), Fig 1 · doi:10.3390/s20185254 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Chromel</b> = 크로멜 — 외부 원통(양극) · <b>Constantan</b> = 콘스탄탄 — 중심 소선(음극) · <b>Electrical insulation layer</b> = 전기 절연층(약 10 µm) · <b>Front surface of the sensor</b> = 센서 앞면(연마한 접합면) · <b>Connecting leads</b> = 연결 리드선</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f20-coaxial-tc-photo.jpg" width="1250" height="482" loading="lazy" decoding="async" alt="동축 열전대 실물 사진 두 장(Type-E 센서와 NS-3 압력 센서)">
+          <figcaption>그림 5-25. 동축 열전대와 압력 센서의 실물 — (왼쪽) 리드선이 달린 Type-E 동축 열전대(옆의 동전으로 크기를 보였다), (오른쪽) 나사산으로 시험 모형에 플러시 장착하는 NS-3 압력 센서. 동축 열전대는 직경 1~3 mm의 작은 원통이라 모형 표면에 구멍을 뚫어 밀어 넣고 표면과 같은 높이로 연마한다. <span class="fig-src-line">J. Yu, J. Li, Q. Wang, X. Zhang &amp; S. Zhang, <i>Applied Sciences</i> 12(6) 2845 (2022), Fig 5 · doi:10.3390/app12062845 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Type-E coaxial thermocouple heat flux sensor</b> = E형(크로멜–콘스탄탄) 동축 열전대 열유속 센서 · <b>NS-3 pressure sensor</b> = NS-3 압력 센서 · <b>Type-E coaxial thermocouple</b> = E형(크로멜–콘스탄탄) 동축 열전대(왼쪽)</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (8) — 동축 열전대 — 푸리에 수 한계와 β(T) 보정</strong><br>
+          <img src="assets/img/meas-ch05-eq08.svg" alt="식 (8)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          동축 열전대는 센서 자체가 「반무한 고체」가 아니라 <strong>두 재료(크로멜·콘스탄탄)가 동심원으로 맞닿은 복합체</strong>다. 긴 시간 측정에서 2차원 수치해석(Zhang 2020)은 센서 두께 l에 대한 푸리에 수 Fo = αt/l²가 <strong>0.255 이하에서 열유속 편차 5.5 % 이하, 0.520 이하에서 10 % 이하</strong>임을 보였다. 또 온도가 오르면 열활동도 β(T)가 커지므로(그림 5-5 계열의 계산), <strong>상온 β 대신 온도에 따른 크로멜 β(T)를 써야</strong> 편차가 가장 작아졌다. 열유속 환산은 식 (2)와 같은 q″ = β(T)ΔT√π/(2√t)이고, 시간에 따라 변하면 듀아멜/Cook–Felderman(식 3·4)을 쓴다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f21-coaxial-tc-model.jpg" width="1300" height="736" loading="lazy" decoding="async" alt="동축 열전대의 2차원 축대칭 수치 모델 단면(콘스탄탄·크로멜·스테인리스)">
+          <figcaption>그림 5-26. 동축 열전대의 2차원 축대칭 수치 모델 — 왼쪽부터 지름 d/4의 <strong>콘스탄탄(i = 1)</strong>, d/2의 <strong>크로멜(i = 2)</strong>, 그리고 주위의 <strong>스테인리스 시험 모형(i = 3)</strong>. 왼쪽 축(axis of symmetry)이 중심이고, 앞면에 열유속 q₀가 들어오며 뒤·옆은 단열(adiabatic boundary)이다. <strong>접합(junction)</strong>은 두 금속이 앞면에서 만나는 원환이다. 이 모델로 측면 전도·유한 두께·온도 의존 물성의 영향을 하나씩 떼어 냈다. <span class="fig-src-line">S. Zhang et al., <i>Sensors</i> 20(18) 5254 (2020), Fig 4 · doi:10.3390/s20185254 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Constantan (i = 1)</b> = 콘스탄탄 — 중심 소선 · <b>Chromel (i = 2)</b> = 크로멜 — 외부 원통 · <b>Model: Stainless steel (i = 3)</b> = 시험 모형(스테인리스) · <b>Junction</b> = 앞면 접합(열접점) · <b>Axis of symmetry</b> = 대칭축 · <b>q₀</b> = 입사 열유속 · <b>Adiabatic boundary</b> = 단열 경계 · <b>l</b> = 센서 길이 · <b>d/4 · d/2</b> = 소선·원통 지름의 1/2</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f22-coaxial-tc-lateral.jpg" width="1250" height="968" loading="lazy" decoding="async" alt="동축 열전대의 측면 전도에 따른 계산 열유속 편차 그래프(l/d와 Fo)">
+          <figcaption>그림 5-27. 동축 열전대의 측면 전도(lateral conduction) 효과 — 센서 길이 대 지름 비 l/d = 1·2.5·5·10·100과 단일 재료(single material)에 대해 푸리에 수 Fo의 함수로 그린 계산 열유속 q/q₀. l/d가 짧을수록, Fo가 커질수록 계산 열유속이 실제보다 커진다(Fo = 0.255에서 5.5 %, 0.520에서 10 % 선). 두 금속의 열물성이 달라 접합 부근에서 열이 옆으로 새기 때문이다 — 그래서 <strong>센서를 길게(l/d ≥ 10) 만들고, Fo 한계 안에서만 1차원 해를 쓴다</strong>. <span class="fig-src-line">S. Zhang et al., <i>Sensors</i> 20(18) 5254 (2020), Fig 7 · doi:10.3390/s20185254 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>q/q₀</b> = 계산 열유속 ÷ 실제 열유속 · <b>l/d</b> = 센서 길이 ÷ 지름 · <b>Fo = αt/l²</b> = 푸리에 수 · <b>Single material</b> = 단일 재료(비교 기준) · <b>10.8 % / 5.5 %</b> = 편차 기준선</span></figcaption>
+        </figure>
+        <h3 id="s7-2">7-2 ALTP — 원자층 열전퇴: 10 µs의 응답</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f23-altp-schematic.jpg" width="1300" height="528" loading="lazy" decoding="async" alt="ALTP와 박막 열전퇴(TFHF)의 원리 비교 그림">
+          <figcaption>그림 5-28. 초고속 열유속 센서 두 가지의 원리 — (a) <strong>ALTP</strong>(atomic layer thermopile): 기판 위에 YBCO 등 이방성 박막을 원자층 두께로 쌓아, 두께 방향 온도 구배가 <strong>박막 면내 방향(y축) 전압</strong>을 만드는 <strong>횡방향 제벡 효과</strong>(transverse Seebeck effect)를 쓴다. (b) 비교용 <strong>TFHF</strong>(박막 열전퇴): 세라믹 열절연층 위 열전퇴가 온도차 T₁−T₂를 읽는다. ALTP는 열용량이 원자층이라 응답이 <strong>10 µs</strong>까지 빠르다. <span class="fig-src-line">Z. Li, G. Wang, J. Yin, H. Xue &amp; J. Guo, <i>Electronics</i> 12(17) 3582 (2023), Fig 1 · doi:10.3390/electronics12173582 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Heat Flux</b> = 입사 열유속 · <b>YBCO film</b> = YBCO(고온초전도체) 박막 — 이방성 열전 재료 · <b>Sapphire</b> = 사파이어 기판 · <b>Hot side / Cold side</b> = 뜨거운 면 / 차가운 면 · <b>U (y)</b> = 면내 방향 출력 전압 · <b>a, b, c</b> = 결정축 · <b>Thermal Insulator Layer</b> = 열절연층 · <b>Substrate</b> = 기판 · <b>T₁ − T₂</b> = 열접점·냉접점 온도차 · <b>Q = S·(T₁ − T₂)/X</b> = 열유속 [W/m²]</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f24-altp-impulse.jpg" width="1250" height="481" loading="lazy" decoding="async" alt="ALTP와 박막 열전퇴(TFHF)의 펄스 레이저 충격 응답 비교 그래프">
+          <figcaption>그림 5-29. 펄스 레이저에 대한 충격 응답 — (a) <strong>ALTP</strong>: 400 µs 창에서 레이저 펄스 폭 50·100·150·200·300 µs에 대해 출력 전압이 펄스 모양을 그대로 따라가고, 상승·하강이 10 µs 수준이다. (b) <strong>TFHF</strong>: 20 ms 창에서 출력 전압이 펄스 폭 5·10·20 ms의 펄스에도 수 ms 늦게 오르고, 0.5·1·2 ms의 짧은 펄스에는 거의 반응하지 못한다. 같은 펄스에도 ALTP가 1,000배 가까이 빠르다. <span class="fig-src-line">Z. Li et al., <i>Electronics</i> 12(17) 3582 (2023), Fig 4 · doi:10.3390/electronics12173582 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Output voltage</b> = 출력 전압 [V] · <b>Time</b> = 시간 [µs 또는 ms] · <b>Laser pulse width</b> = 레이저 펄스 폭 · <b>(a) ALTP — 400 µs 창</b> = ALTP의 순간 응답 · <b>(b) TFHF — 20 ms 창</b> = 박막 열전퇴의 느린 응답</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-9. 초고속 접촉 게이지 비교 — 동축 열전대 · TFT/TFG · ALTP · 박막 열전퇴</caption>
+            <thead><tr><th scope="col">센서</th><th scope="col">감지 요소</th><th scope="col">응답</th><th scope="col">측정량</th><th scope="col">열유속 환산</th><th scope="col">강점 · 약점 · 주 용도</th></tr></thead>
+            <tbody>
+              <tr><td>동축 열전대</td><td>크로멜–콘스탄탄 동심원 접합 (Ø 1~3 mm)</td><td>10 µs~ms</td><td>표면 온도 T(t)</td><td>βΔT√π/(2√t) · 듀아멜 (Fo<0.255)</td><td>강점: 누구나 제작·튼튼·점 측정 / 약점: 측면 전도, β(T) · 충격파·아크 풍동</td></tr>
+              <tr><td>TFT / TFG (박막 저항)</td><td>석영 위 Pt 박막 저항 (µm)</td><td>µs~ms</td><td>ΔR → ΔT(t)</td><td>듀아멜, β(석영)</td><td>강점: 가장 빠른 온도계·작다 / 약점: 제작·내구성 · 충격파 풍동·터빈</td></tr>
+              <tr><td>ALTP</td><td>YBCO 등 이방성 박막의 횡 제벡 효과</td><td>~10 µs</td><td>전압(열유속에 비례)</td><td>감도 mV/(kW/m²) 직접</td><td>강점: 초고속·선형 / 약점: 유속 민감(71 % 오차) · 폭발장·천이·SBLI</td></tr>
+              <tr><td>박막 열전퇴 (TFHFS)</td><td>열저항층 위 N쌍 열전퇴</td><td>0.5~3 s (대역폭 ~3 kHz)</td><td>전압</td><td>감도 직접</td><td>강점: 내열 880 °C·직선·큰 범위 / 약점: 느림 · 엔진·연소기 벽</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">「빠른 것」과 「잘 견디는 것」은 다르다. 충격파 풍동의 ms 창에는 동축 열전대·TFT·ALTP, 수 초 이상 연소기에는 박막 열전퇴·가든·슈미트-보엘터가 맞는다.</p>
+        </figure>
+
+        <h2 id="sec8">8. 열감응도료(TSP)와 IR 기반 열유속 역산</h2>
+        <h3 id="s8-1">8-1 그림 먼저 — TSP 측정의 원리</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f25-tsp-principle.jpg" width="1300" height="784" loading="lazy" decoding="async" alt="TSP(온도감응 도료)의 원리 그림(여기광·형광·염료분자·바인더·모형)">
+          <figcaption>그림 5-30. 온도감응 도료(TSP) 측정의 원리 — <strong>폴리머 바인더(polymer binder)</strong> 속에 <strong>루테늄 등 형광 염료 분자(dye molecule)</strong>를 박아 모형 표면에 바른다. <strong>여기광(excitation light, 청색 LED)</strong>을 쏘면 염료가 <strong>형광(luminescence, 빨강)</strong>을 내는데, 온도가 오르면 열담금질로 형광 세기가 줄어든다. <strong>광검출기(photo detector·카메라)</strong>로 그 밝기 변화를 찍으면 표면 온도장을 2차원으로 얻는다. <span class="fig-src-line">T. Ikami, K. Fujita &amp; H. Nagai, <i>Sensors</i> 22(3) 901 (2022), Fig 1 · doi:10.3390/s22030901 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>excitation light</b> = 여기광 — 청색 LED · <b>photo detector</b> = 광검출기(카메라) · <b>luminescence</b> = 형광 — 온도가 오르면 세기가 준다 · <b>polymer binder</b> = 폴리머 바인더 · <b>dye molecule</b> = 형광 염료 분자(Ru(phen) 등) · <b>TSP</b> = 온도감응 도료 층 · <b>Model</b> = 모형(기판)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f26-tsp-calibration.jpg" width="1250" height="562" loading="lazy" decoding="async" alt="TSP 교정 장치 개략도와 챔버 사진(청색 LED·CCD 카메라·온도·압력 제어)">
+          <figcaption>그림 5-31. TSP의 교정 장치 — (a) 개략도: 청색 LED(blue LED) → 광섬유 → 챔버 안 시험편(TSP) → CCD 카메라, 온도 제어기(temperature controller)와 압력 제어기(pressure controller), 컴퓨터. (b) 챔버 안에 시험편을 넣은 모습. TSP의 형광 세기는 온도뿐 아니라 <strong>압력·산소 농도</strong>에도 민감하므로, 챔버에서 온도·압력을 함께 바꿔 가며 교정 곡선 I(T)를 만든다. <span class="fig-src-line">T. Ikami, K. Fujita &amp; H. Nagai, <i>Sensors</i> 22(3) 901 (2022), Fig 3 · doi:10.3390/s22030901 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>blue LED</b> = 청색 여기 LED · <b>optical fiber / optical filter</b> = 광섬유 / 광학 필터 · <b>CCD camera</b> = CCD 카메라 · <b>TSP</b> = 온도감응 도료 시험편 · <b>temperature controller / pressure controller</b> = 온도·압력 제어기 · <b>thermocouple (test piece)</b> = 시험편 온도 기준 열전대 · <b>PC</b> = 컴퓨터</span></figcaption>
+        </figure>
+        <p>TSP는 열유속을 직접 재는 센서가 아니라 <strong>표면 온도장을 2차원으로 찍는 광학 온도계</strong>다. 열유속은 IR 열화상(04부)과 같은 길로 나온다 — 화면의 온도 이력 T(x,y,t)를 <strong>반무한 열전도(듀아멜 적분)</strong>에 넣어 q″(x,y,t)로 역산한다. 차이는 <strong>무엇이 온도 이력을 만드느냐</strong>다: IR은 표면이 스스로 내는 복사를, TSP는 여기광에 대한 형광 세기를 본다. 형광은 <strong>자체 발광</strong>이라 복사율·창·주변 반사의 영향이 적고, 카메라를 kHz로 돌릴 수 있어 <strong>µs~ms의 열유속 변동</strong>을 2차원으로 잡는다. 대신 <strong>도료를 발라야 하고, 온도 범위가 좁고(−20~100 °C), 도료 아래 기판의 열물성으로 역산</strong>해야 한다.</p>
+        <div class="callout">
+          <strong>식 (9) — 주기 열유속에 대한 표면 온도 진폭 — ΔT = q/(β√ω)</strong><br>
+          <img src="assets/img/meas-ch05-eq09.svg" alt="식 (9)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          표면에 사인 모양 열유속 q(t) = q<sub>amp</sub> sin(ωt)가 들어올 때 반무한 고체 표면 온도는 같은 주파수의 사인파로 진폭 <strong>ΔT<sub>amp</sub> = q<sub>amp</sub>/(β√(2πf))</strong>이고 위상은 <strong>45° 늦다</strong>(φ = −45°). 진폭이 √f에 반비례하므로 <strong>주파수가 100배 오르면 온도 진폭은 10배 작아진다</strong>. 그림 5-32처럼 100 kHz면 100 kW/m²의 변동도 스테인리스에서 15.8 mK — 어떤 온도계로도 읽기 어렵다. 그래서 고주파 열유속 변동은 「온도를 재서 역산」하는 대신 <strong>열유속 게이지(ALTP·TFT·동축)로 직접</strong> 읽는다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-own5-harmonic-attenuation.jpg" width="1900" height="950" loading="lazy" decoding="async" alt="주파수에 따른 표면 온도 진폭 곡선(재료 3종, 1/√f 감쇠)">
+          <figcaption>그림 5-32. 주기 열유속의 표면 온도 진폭(자체 계산, 식 9) — 사인 진폭 q_amp = 100 kW/m², 주파수 1 Hz~1 MHz. 1 kHz에서 스테인리스(β 7,999) 0.16 K, 석영(1,499) 0.84 K, 폴리이미드(431) 2.93 K이고, 100 kHz면 각각 15.8 mK·84 mK·293 mK다. 세로 점선은 박막 열전퇴의 −3 dB 대역폭(약 3 kHz, 그림 5-19)과 ALTP의 10 µs(100 kHz) 응답이다. TSP·IR로 열유속을 역산할 때 어느 주파수까지 믿을지는 <strong>도료·기판의 β와 카메라 잡음</strong>이 정한다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>q_amp</b> = 열유속 사인 진폭 [W/m²] · <b>f</b> = 열유속 변동 주파수 [Hz] · <b>β</b> = 기판·표면의 열활동도</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (10) — TSP 온도감도와 기판 역산</strong><br>
+          <img src="assets/img/meas-ch05-eq10.svg" alt="식 (10)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          첫째 식이 TSP의 <strong>강도–온도 교정</strong> — 기준 온도 T<sub>ref</sub>에서의 형광 세기 I(T<sub>ref</sub>)에 대해 온도가 오르면 세기가 a [1/K]의 기울기로 준다(루테늄 착체는 a ≈ −0.01~−0.05/K, 도료에 따라 다르다). 그림 5-31처럼 압력·산소의 영향을 함께 교정해야 한다. 둘째 식이 <strong>온도 이력 → 열유속</strong> — 04부의 듀아멜 적분(식 4)과 같은 식이지만, 여기서 β<sub>sub</sub>는 도료가 아니라 <strong>도료 아래 기판(또는 단열층)의 열활동도</strong>다. 도료 두께(1~5 µm)가 기판에 비해 얇으면 무시할 수 있지만, 두꺼우면 다층 열전도(도료+기판)로 풀어야 한다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-10. 2차원 열유속 지도 비교 — TSP · IR 열화상 · 박막 스킨 · 점 센서(동축·ALTP)</caption>
+            <thead><tr><th scope="col">방법</th><th scope="col">차원</th><th scope="col">온도/열유속 범위</th><th scope="col">시간 분해</th><th scope="col">열유속 역산</th><th scope="col">강점 · 약점 · 주 용도</th></tr></thead>
+            <tbody>
+              <tr><td>TSP (형광 도료)</td><td>2D</td><td>−20~100 °C</td><td>~µs (수십 kHz)</td><td>듀아멜, β_도료기판</td><td>강점: 자체 발광·복사율 무관·고속 2D / 약점: 도료·압력 의존·좁은 온도 범위 · 충격파 풍동 천이·열유속 지도</td></tr>
+              <tr><td>IR 열화상</td><td>2D</td><td>−40~1500 °C</td><td>30~200 Hz (고속 1~40 kHz)</td><td>듀아멜 + ε·T_refl·창 보정</td><td>강점: 비접촉·넓은 온도 / 약점: ε·반사·창 가열 · 풍동 표면 온도·열유속</td></tr>
+              <tr><td>박막 스킨 (IR 결합)</td><td>2D</td><td>상온~600 °C</td><td>ms~s</td><td>q″ = ρcL dT/dt</td><td>강점: 얇은 판·단순 / 약점: 열손실·박막 한계 · 풍동 천이</td></tr>
+              <tr><td>점 센서 (동축·ALTP·TFT)</td><td>0D</td><td>0.01~10 MW/m²</td><td>10 µs~ms</td><td>식 (2)·듀아멜 또는 직접 전압</td><td>강점: 빠르고 정확·ε 무관 / 약점: 한 점 · 풍동·충격파·폭발장</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">2D 지도(TSP·IR)로 넓게 깔고, 점 센서(동축·ALTP)로 몇 점을 교차 확인하는 조합이 충격파 풍동의 표준이다.</p>
+        </figure>
+
+        <h2 id="sec9">9. 방사 vs 대류, 플러시 실장과 냉각 오차</h2>
+        <h3 id="s9-1">9-1 그림 먼저 — 열수지: 들어온 열은 어디로 가나</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f27-heat-balance-foil.jpg" width="1300" height="827" loading="lazy" decoding="async" alt="가열 박막의 열수지 그림(대류 q_c·복사 q_r·가열 q_j·전도 q_k)">
+          <figcaption>그림 5-33. 가열 박막(heated thin foil)의 열수지 — (a) 뒤면이 단열(adiabatic back surface)이면 전기 가열 q_j가 유동에 주는 대류 q_c와 복사 q_r 및 측면 손실로 나뉜다. (b) 뒤면이 비단열(diabatic → back loss 있음)이면 뒤로 새는 열 q_k가 더해진다. 열유속 게이지가 내는 숫자는 <strong>이 수지표의 한 항 또는 합</strong>이므로, 「복사만」 「대류만」 「둘 다」 중 무엇을 재는지 먼저 정해야 한다. <span class="fig-src-line">G. M. Carlomagno, L. De Luca, G. Cardone &amp; T. Astarita, <i>Sensors</i> 14(11) 21065 (2014), Fig 1 · doi:10.3390/s141121065 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Flow</b> = 유동 · <b>q_c</b> = 대류 열유속 — 유동이 표면에 주는 열 · <b>q_r</b> = 복사 열유속 — 표면이 주변과 주고받는 복사 · <b>q_j</b> = 전기 가열(줄 열) — 가열 박막에서 넣는 열 · <b>q_k</b> = 뒤·측면 전도 손실 · <b>(a) adiabatic back</b> = 뒤면 단열 · <b>(b) diabatic back</b> = 뒤면 비단열</span></figcaption>
+        </figure>
+        <p>표면에 들어오는 열은 <strong>대류 q<sub>conv</sub> = h(T<sub>r</sub> − T<sub>w</sub>)</strong>와 <strong>복사 q<sub>rad</sub> = εσ(T<sub>sur</sub>⁴ − T<sub>w</sub>⁴)</strong>(들어오는 방향)의 합이고, 표면이 내보내는 열은 복사 εσ(T<sub>w</sub>⁴ − T<sub>sur</sub>⁴)와 벽 안쪽으로의 전도다. <strong>총열유속 게이지</strong>(가든·슈미트-보엘터·열량계)는 이 합을, <strong>복사계</strong>(석영 창 뒤 열전퇴)는 복사 몫만, <strong>박막 스킨·TSP·IR</strong>은 표면의 순 열유속(들어온 − 나간)을 잰다.</p>
+        <div class="callout">
+          <strong>식 (11) — 표면 열유속의 두 몫 — 대류와 복사, 그리고 창</strong><br>
+          <img src="assets/img/meas-ch05-eq11.svg" alt="식 (11)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          실제 표면이 유동과 주고받는 총 열유속 [W/m²]이다(벽이 주변보다 뜨거우면 복사 항은 음수가 되어 냉각이 된다). <strong>복사계</strong>로 잴 때는 석영·사파이어 창을 지나오므로 <strong>창 투과율 τ<sub>win</sub>을 복사 몫에만</strong> 곱한다 — 대류는 창을 지나지 못한다(창이 차단). 이 구분이 중요하다: <strong>같은 게이지라도 복사 교정(흑체)과 대류 환경(풍동)에서 감도가 다를 수 있다</strong> — Sandia 보고서와 Huber(2022) 모두 슈미트-보엘터·가든의 대류 감도가 복사 감도와 다르다(약 12 % 낮음)고 보고했다. 총열유속 게이지를 쓸 때는 <strong>복사와 대류의 비</strong>를 함께 적어야 한다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-own6-rad-conv-split.jpg" width="1900" height="950" loading="lazy" decoding="async" alt="벽면 온도에 따른 대류·복사 열유속 곡선과 합계(ε 0.85·0.20)">
+          <figcaption>그림 5-34. 방사와 대류 몫의 분리(자체 계산, 식 11) — 유동 회복 온도 T_r = 1200 K, 대류 계수 h = 200 W/(m²·K), 주변 T_sur = 300 K일 때 벽면 온도 T_w를 300~1200 K로 바꿔 가며 그린 대류 q_conv, 복사 q_rad(ε 0.85·0.20), 그리고 합계(ε 0.85). T_w가 낮을수록 대류가(300 K에서 180 kW/m²), 높을수록 복사가(1200 K에서 100 kW/m²) 지배하며, ε 0.85에서는 <strong>T_w ≈ 980 K</strong>에서 두 몫이 같아진다. 닦은 금속(ε 0.20)은 복사가 4분의 1로 줄어 합계가 거의 대류만 된다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>T_w</b> = 벽면 온도 [K] · <b>T_r</b> = 유동 회복 온도 [K] · <b>T_sur</b> = 주변·배경 온도 [K] · <b>ε</b> = 표면 방사율</span></figcaption>
+        </figure>
+        <h3 id="s9-2">9-2 무엇을 재는 게이지인가 — 총열유속 · 복사 · 대류 · 순열유속</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-11. 측정 대상별 게이지와 필요한 보정 — 총열유속 · 복사 · 대류 · 순열유속</caption>
+            <thead><tr><th scope="col">무엇을 재나</th><th scope="col">대표 게이지 · 방법</th><th scope="col">바탕 원리</th><th scope="col">반드시 보정할 것</th></tr></thead>
+            <tbody>
+              <tr><td>총열유속 (대류 + 복사)</td><td>가든 · 슈미트-보엘터 · 열량계 · 박막 열전퇴</td><td>흡수면이 받은 모든 열</td><td>코팅 흡수율(흑체 교정과 같은지), 대류/복사 감도 비, 냉각 온도</td></tr>
+              <tr><td>복사 열유속만</td><td>석영·사파이어 창 뒤 열전퇴(복사계), TSP·IR(표면 온도 → 복사)</td><td>창을 지난 복사</td><td>창 투과율 τ_win·창 가열 복사, 배경·반사(T_sur), ε</td></tr>
+              <tr><td>대류 열유속만</td><td>박막 스킨·TFT(TSP·IR 결합), 회복 온도 T_r와 열전달계수 h</td><td>표면 온도 이력 → 듀아멜, q = h(T_r − T_w)</td><td>T_r(회복계수 r), β(T), 기판 두께(Fo), 창·ε이면 열유속 보정</td></tr>
+              <tr><td>순열유속 (들어온 − 나간)</td><td>박막 스킨·TSP·IR·열량계</td><td>표면이 실제로 쌓은 열</td><td>뒤·옆 열손실, 복사 손실(표면이 내는 복사), 열전도 보정</td></tr>
+              <tr><td>국소 순간 열유속</td><td>동축 열전대 · TFT · ALTP</td><td>ΔT(t) 또는 직접 전압</td><td>β(T), Fo 한계, 측면 전도, 유속 민감도(ALTP)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">같은 「열유속」이라도 다섯 가지 다른 양이다. 논문·시험 보고서에는 반드시 「무엇을 잰 값인가(총·복사·대류·순)」를 함께 적는다.</p>
+        </figure>
+        <h3 id="s9-3">9-3 그림 먼저 — 플러시 실장이 틀어지는 네 가지</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-c02-flush-mounting.jpg" width="1900" height="1031" loading="lazy" decoding="async" alt="플러시 실장과 리세스·돌출·틈·열섬 오차 개념도(네 패널)">
+          <figcaption>그림 5-35. 플러시(flush) 실장과 오차의 네 가지 — (a) <strong>정상</strong>: 게이지 윗면이 주변 벽면과 같은 평면이면 열 경계층이 그대로 지나간다(오차 0의 기준). (b) <strong>리세스(recess)</strong>: 게이지가 벽면보다 h만큼 들어가면 단차 뒤에 캐비티 와동이 생겨 국소 열전달이 줄고 q를 10~40 % 낮게 읽는다(단차 h/δ* < 0.1, 되도록 0). (c) <strong>돌출(protrusion)</strong>: 게이지가 솟으면 앞에 박리 거품·충격이 생겨 열유속을 수십 % 키우고 천이를 앞당긴다(k/δ* < 0.1~0.2). (d) <strong>틈·열섬</strong>: 게이지 옆 0.05~0.1 mm 틈으로 가스가 들어가 측면을 가열하고, 게이지와 주변의 열물성 차이는 표면 온도 분포를 왜곡한다(열섬 hot spot·열우물 cold spot → 측면 전도). <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>flush</b> = 게이지 윗면 = 주변 벽면(플러시) · <b>recess</b> = 리세스 — 게이지가 벽면보다 들어감 · <b>protrusion</b> = 돌출 — 게이지가 벽면보다 솟음 · <b>δ*</b> = 경계층 변위 두께 — 단차를 재는 잣대 · <b>hot spot</b> = 열섬 — 게이지가 주변보다 뜨거운 곳 · <b>lateral conduction</b> = 측면 전도 — 게이지 옆으로 새는 열</span></figcaption>
+        </figure>
+        <p>실장 오차는 게이지 자체의 정확도(±2~6 %)보다 큰 경우가 많다. <strong>리세스 깊이 h</strong>는 경계층 변위 두께 δ*에 견주어 h/δ* < 0.1로 두라고 권한다 — δ*가 1 mm면 단차는 0.1 mm 이하다. <strong>돌출 높이 k</strong>도 k/δ* < 0.1~0.2가 안전하다. <strong>틈</strong>은 0.05 mm만 벌어져도 고온 가스가 들어가 게이지 옆면을 가열하고, 열전대 리드선이 틈을 지나면 열이 새 나간다. 가장 좋은 처방은 <strong>게이지를 모형과 같은 재료·같은 두께의 플러그에 심어 표면과 함께 연마</strong>하는 것이다(그림 5-24의 동축 열전대가 그렇게 쓰인다).</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f28-dual-thermopile-temp.jpg" width="1250" height="875" loading="lazy" decoding="async" alt="이중 박막 열전퇴 단면의 온도 분포 그래프(길이 방향 온도와 3D 온도장)">
+          <figcaption>그림 5-36. 이중 박막 열전퇴 단면의 온도 분포(50 kW/m²) — (a) 열전퇴 층의 길이 방향 온도 분포(0~8,000 µm): 열전퇴가 있는 구간에서 온도가 T₁(뜨거운 쪽)과 T₂(차가운 쪽) 사이로 내려앉아 열전퇴가 온도차를 만든다. (b) 열전퇴 층의 3차원 온도 분포, (c) 반대쪽 열저항층의 길이 방향 온도 분포, (d) 반대쪽 3차원 온도 분포. 이처럼 게이지 안에서도 온도는 균일하지 않다 — 게이지가 주변 벽과 다른 열저항·열용량을 가지면 표면 온도가 국소적으로 휘고(열섬), 그 휨이 측면 전도를 낳는다. <span class="fig-src-line">H. Chen et al., <i>Micromachines</i> 14(7) 1458 (2023), Fig 3 · doi:10.3390/mi14071458 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Temperature [K]</b> = 온도 [K] · <b>Length [µm]</b> = 길이 방향 위치 [µm] · <b>50 kW/m²</b> = 적용 열유속 · <b>(a) thermopile side</b> = 열전퇴 쪽 단면 · <b>(c) opposite side</b> = 반대쪽 열저항층 · <b>(b), (d)</b> = 3차원 온도 분포</span></figcaption>
+        </figure>
+        <h3 id="s9-4">9-4 냉각 오차 — 물로 식히면 게이지가 「열우물」이 된다</h3>
+        <p>가든·슈미트-보엘터·고열유속 게이지는 <strong>물냉각</strong>을 한다. 냉각은 게이지 몸체 온도를 낮춰 코팅·용접을 지켜 주지만, 게이지 표면이 주변 벽보다 차가워지면 <strong>주변에서 게이지 쪽으로 열이 옆으로 흘러</strong> 들어와 열유속을 실제보다 크게 읽는다(열우물, cold spot). SolarPACES 2024의 가든 게이지 프로토타입은 냉각수 1.1 L/min으로 열을 뺐고, NIST 기준 슈미트-보엘터는 <strong>비냉각으로 몸체 200 °C가 한계</strong>다. 처방은 ① 냉각수 온도를 일정하게(공급 온도 ±0.5 °C) ② 게이지 주위에 같은 재료의 <strong>열가드 링</strong>을 둘러 온도 구배를 완화 ③ 냉각량을 줄여 「필요한 만큼만」 식히기 ④ 냉각 유무·유량을 기록하는 것이다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-12. 실장·냉각 오차 요약 — 증상 · 원인 · 크기 · 처방</caption>
+            <thead><tr><th scope="col">오차원</th><th scope="col">무엇이 일어나나</th><th scope="col">대략적 크기</th><th scope="col">처방</th></tr></thead>
+            <tbody>
+              <tr><td>리세스 (단차 h)</td><td>단차 뒤 캐비티 와동 → 국소 열전달 감소</td><td>q 10~40 % 낮게</td><td>h/δ* < 0.1, 플러시 연마</td></tr>
+              <tr><td>돌출 (높이 k)</td><td>박리·충격·천이 촉진 → 열유속 증가</td><td>수십 % 높게</td><td>k/δ* < 0.1~0.2, 다듬고 연마</td></tr>
+              <tr><td>틈 (gap 0.05~0.1 mm)</td><td>가스 침입·측면 가열·리드선 열손실</td><td>수 % ~ 수십 %</td><td>틈을 세라믹으로 메우고 실링</td></tr>
+              <tr><td>열섬 / 열우물</td><td>게이지–주변 열물성 차 → 측면 전도</td><td>수 % ~ 수십 %</td><td>같은 재질 플러그, 주위 열가드</td></tr>
+              <tr><td>물냉각</td><td>게이지가 주변보다 차가워 열이 옆에서 들어옴</td><td>수 % ~ 수십 %</td><td>냉각수 온도 일정·열가드·유량 기록</td></tr>
+              <tr><td>리드선 전도</td><td>금속 리드선이 열을 빼앗음</td><td>≤ 1~5 %</td><td>가는 선·열저항 높은 선·같은 면에 밀착</td></tr>
+              <tr><td>코팅 열화</td><td>400 °C 넘으면 흡수율·방사율 변화</td><td>수 % ~ 수십 %</td><td>코팅 온도 한계·냉각·교정 주기</td></tr>
+              <tr><td>유동 교란</td><td>게이지 앞 유동·경계층 두께 변화</td><td>수 %</td><td>작은 게이지, 시험부 대표 위치, 교차 확인</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">크기는 유동·게이지 크기·단차 비에 따라 달라지는 대략적 범위다. 실장 후에는 반드시 열전대·기준 게이지로 교차 확인한다.</p>
+        </figure>
+        <div class="callout"><strong>실장·방사 vs 대류 4줄 요약</strong><br>
+① 게이지가 내는 값이 <strong>총열유속인지 복사·대류·순열유속인지</strong> 먼저 적는다(표 5-11). ② <strong>플러시·틈 없음·열가드</strong>가 게이지 정확도보다 크다(그림 5-35). ③ <strong>냉각은 열우물</strong>을 만든다 — 냉각수 온도·유량을 일정하게 기록. ④ 총열유속 게이지는 <strong>복사/대류 감도 차</strong>를 알고 쓴다.</div>
+
+        <h2 id="sec10">10. 교정과 GUM 불확도 — 복사·전도 벤치 · NIST 추적성</h2>
+        <h3 id="s10-1">10-1 그림 먼저 — NIST의 추적성 사슬</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f29-nist-traceability.jpg" width="1300" height="758" loading="lazy" decoding="async" alt="NIST 열유속 교정 추적성 사슬 그림(HACR→QED→ESR→VTBB→열유속 센서)">
+          <figcaption>그림 5-37. 열유속 센서 교정의 추적성 사슬(NIST SP 250-65 Fig 1) — 왼쪽이 <strong>검출기(Detectors)</strong>, 오른쪽이 <strong>복사원(Sources)</strong>. 맨 위 <strong>고정밀 극저온 복사계(HACR)</strong> → 1차 트랩 검출기 → <strong>양자 효율 검출기(QED)</strong>(저전력 레이저로 교정) → <strong>전기 대체 복사계(ESR)</strong>(고전력 레이저로 교정) → 마지막으로 <strong>가변온도 흑체(VTBB)</strong>를 통해 <strong>열유속 센서(가든·슈미트-보엘터)</strong>로 감도가 옮겨진다. 빨간 화살표가 실제 열유속 교정이 내려오는 길이다. <span class="fig-src-line">B. K. Tsai et al., <i>NIST SP 250-65</i> (2004), Fig 1 · NIST Measurement Services · 공공 영역 (NIST · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Detectors</b> = 검출기(기준기) · <b>Sources</b> = 복사원 · <b>HACR</b> = 고정밀 극저온 복사계 · <b>Primary Trap Detectors</b> = 1차 트랩 검출기 · <b>QED</b> = 양자 효율 검출기 · <b>ESR</b> = 전기 대체 복사계 · <b>Heat-Flux Sensors (Gardon, Schmidt-Boelter)</b> = 열유속 센서(가든·슈미트-보엘터) · <b>Variable-Temperature Blackbody</b> = 가변온도 흑체(VTBB) · <b>High-Power / Low-Power Lasers</b> = 고전력·저전력 레이저 · <b>Spectral Calibration Facility</b> = 분광 교정 장치</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f30-nist-vtbb.jpg" width="1300" height="672" loading="lazy" decoding="async" alt="NIST 가변온도 흑체(VTBB) 개략도(흑연관·수냉 단면·광학 고온계·ESR·센서)">
+          <figcaption>그림 5-38. 가변온도 흑체(VTBB)의 개략도 — <strong>흑연관 캐비티(Graphite tube cavity)</strong>를 큰 전류로 직접 가열해 흑체를 만든다. 가열 구간(Heated section)은 길이 28.2 cm, 개구 지름 25 mm, 안에 0.3 cm 두께 격벽이 있고, 양 끝은 <strong>수냉 단면(Water-cooled end caps)</strong>·<strong>비냉각 연장관(Extension)</strong>이 붙는다. <strong>광학 고온계(Optical pyrometer)</strong>로 온도를 읽어 PID가 ±0.1 K로 잡는다. 아르곤 퍼지, 최대 2973 K, 센서 위치 1.25 cm에서 최대 열유속 약 50 kW/m²(62.5 mm에서 약 10 kW/m²)다. <span class="fig-src-line">B. K. Tsai et al., <i>NIST SP 250-65</i> (2004), Fig 2 · NIST Measurement Services · 공공 영역 (NIST · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Graphite tube cavity · Heated section</b> = 흑연관 캐비티 · 가열 구간 · <b>Water-cooled end caps</b> = 수냉 단면 · <b>Extension (not cooled)</b> = 비냉각 연장관 · <b>Optical pyrometer</b> = 광학 고온계(온도 측정) · <b>ESR</b> = 전기 대체 복사계(전달 표준) · <b>Heat-flux sensor</b> = 교정할 열유속 센서 · <b>Aperture: 25 mm dia.</b> = 개구 지름 25 mm · <b>Purge gas: Argon</b> = 퍼지 가스: 아르곤 · <b>Temperature: up to 2973 K</b> = 온도: 최대 2973 K · <b>Heat-flux sensor: 50 kW/m²</b> = 센서 위치 열유속: 약 50 kW/m²</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f31-nist-esr.jpg" width="1300" height="422" loading="lazy" decoding="async" alt="NIST 전달 표준 전기 대체 복사계(ESR) 단면 그림(냉각수·개구·캐비티)">
+          <figcaption>그림 5-39. 전달 표준인 전기 대체 복사계(ESR, Kendall MK-IV)의 단면 — <strong>냉각수(Cooling water)</strong>로 식힌 몸체 안에 <strong>캐비티(Cavity)</strong>가 있고, <strong>개구(Aperture)</strong>로 들어온 복사가 검은 캐비티 벽에서 여러 번 반사되며 거의 전부 흡수된다. 복사가 캐비티를 데운 온도 상승과 <strong>똑같은 온도 상승을 내는 전기 가열 전력</strong>을 재면, 복사 전력을 전기 표준으로 잴 수 있다. 범위 0.04~42 kW/m², 정확도 ±0.5 %, 시정수 6 s(1/e)다. <span class="fig-src-line">B. K. Tsai et al., <i>NIST SP 250-65</i> (2004), Fig 3 · NIST Measurement Services · 공공 영역 (NIST · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Cooling water</b> = 냉각수 · <b>Aperture</b> = 개구(1 cm²) · <b>Cavity</b> = 검은 캐비티 — 복사를 흡수해 열로 바꾼다</span></figcaption>
+        </figure>
+        <p>NIST SP 250-65의 전달 교정은 <strong>「ESR로 흑체의 복사를 먼저 재고(기준), 그 흑체 앞에 시험 센서를 같은 위치에 놓아 같은 열유속을 쬐어 감도를 얻는」</strong> 방식이다. 흑체 온도의 절대 정확도는 교정식에 들어가지 않는다(복사 전력은 ESR이 재므로). ESR의 불확도(0.6 %), 정렬(0.40 %), 신호 출력(0.20 %×2), 반복성·퍼지(0.70 %)를 제곱합하면 <strong>합성 1.05 %, 확장 U = 2.1 %(k = 2)</strong>다. 표 5-13은 같은 목적의 다른 교정 벤치들을 비교한 것이다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-13. 열유속 게이지 교정 벤치 비교 — 무엇으로 어떤 열유속을, 어떤 불확도로</caption>
+            <thead><tr><th scope="col">벤치</th><th scope="col">열원 · 원리</th><th scope="col">열유속 범위</th><th scope="col">시간 특성</th><th scope="col">불확도(보고값)</th><th scope="col">특징 · 용도</th></tr></thead>
+            <tbody>
+              <tr><td>흑체 캐비티 (VTBB · NIST)</td><td>흑연관 흑체(최대 2973 K) + ESR 전달</td><td>10~50 kW/m²</td><td>정상 · 수십 초~분</td><td>U = 2.1 % (k=2)</td><td>1차·전달 표준, 슈미트-보엘터·가든의 기준</td></tr>
+              <tr><td>흑체로 간이 교정</td><td>전기 가열 흑체 (적외선 램프·캐비티)</td><td>0~50 kW/m² (소형)</td><td>정상</td><td>±3~5 %</td><td>현장·공장 교정, 박막 열전퇴(그림 5-42)</td></tr>
+              <tr><td>태양로 (Solar furnace · NSTTF)</td><td>집광 태양광(16 kWt, 5 cm 스폿)</td><td>50~2,500 kW/m² (최대 6,000)</td><td>정상 · 수 초 노출</td><td><5 % (목표)</td><td>가든 게이지 고열유속 교정·내구 시험(SolarPACES 2024)</td></tr>
+              <tr><td>레이저 (CO₂ 10.6 µm)</td><td>균일화 레이저 빔 + 기준 전력계</td><td>0.5~12 W/cm² (5~120 kW/m²)</td><td>정상 · 펄스 가능</td><td>약 14 % (Huber 2022)</td><td>ALTP·박막·동축의 감도 비교</td></tr>
+              <tr><td>제논·적외선 램프</td><td>쿼츠 IR 램프 + 셔터</td><td>0~160 kW/m²</td><td>과도(수 초)</td><td>상대 비교</td><td>박막 열전퇴 감도·선형성(그림 5-51)</td></tr>
+              <tr><td>레이저 펄스 (동적)</td><td>펄스 레이저(5 ms, 30 MW/m²)</td><td>수~수십 MW/m²</td><td>µs~ms</td><td>동적 감도</td><td>박막·ALTP·동축의 응답 시간·대역폭(그림 5-50)</td></tr>
+              <tr><td>전도 벤치</td><td>가열판·냉판 사이의 시편(열류계)</td><td>0.01~10 kW/m²</td><td>정상</td><td>±2~5 %</td><td>저열유속·산업용 열류계, ASTM C518 계열</td></tr>
+              <tr><td>충격관 (동적 교정)</td><td>반사 충격파(아르곤 등)</td><td>0.1~10 MW/m², ms</td><td>µs~ms</td><td>±5~10 %</td><td>동축 열전대의 동적 교정(식 8의 Fo 검증)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">교정 벤치의 선택은 「무슨 열유속·무슨 시간 척도·무슨 매체(복사/대류/전도)」에 달려 있다. 복사로 교정한 감도를 대류에 그대로 옮길 수 있는지는 게이지에 따라 다르다(9부).</p>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f32-gardon-calibration.jpg" width="1250" height="527" loading="lazy" decoding="async" alt="가든 게이지의 복사 교정 직선과 잔차 그래프">
+          <figcaption>그림 5-40. 가든 게이지의 복사 교정 결과(SolarPACES 2024) — (a) 태양로에서 측정한 게이지 응답[mV]과 열유속[W/cm²]이 원점을 지나는 직선(빨강 Fit) 위에 놓인다: 50 W/cm²에서 약 1.4 mV, 275 W/cm²에서 약 6.3 mV — 감도 약 0.023 mV/(W/cm²) = 0.0023 mV/(kW/m²). (b) 잔차(Residual)는 −0.04~+0.03 W/cm² 이내로, 250 W/cm²까지 비직선성이 작다. 이 논문은 20 %·50 %·110 % 정격에서 12회 노출로 교정하고 잔차·반복성·드리프트를 합쳐 불확도를 냈다. <span class="fig-src-line">L. P. McLaughlin et al., <i>SolarPACES Conf. Proc.</i> 2 (2023/2024), Fig 3 · doi:10.52825/solarpaces.v2i.892 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Flux [W/cm²]</b> = 열유속 [W/cm²] — 1 W/cm² = 10 kW/m² · <b>Gauge Response [mV]</b> = 게이지 응답 [mV] · <b>Residual</b> = 잔차(측정 − 맞춤) [W/cm²] · <b>Measured / Fit</b> = 측정값 / 맞춤 직선</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f33-coatings-calibration-setup.jpg" width="1250" height="385" loading="lazy" decoding="async" alt="박막 열유속 센서의 정적 감도 교정 장치 개략도와 실험실 사진">
+          <figcaption>그림 5-41. 박막 열유속 센서의 정적 감도 교정 장치(Coatings 2022) — (a) 개략도: 고온로(high temperature furnace) 안의 표준 열유속계(standard heat flux sensor)와 시험할 박막 센서를 나란히 두고, 냉각 수로(YDS-100 water cooling device)를 연결하며, 전원·전압계·디지털 멀티미터로 신호를 읽는다. (b) 실험실 모습: 고온로(바깥 상자)와 옆의 적외선 복사 열원, 디지털 멀티미터가 놓여 있다. 감도 0.06 mV/(kW/m²), 응답 시간 475 ms를 이 장치로 쟀다. <span class="fig-src-line">Y. Cui et al., <i>Coatings</i> 12(11) 1670 (2022), Fig 11 · doi:10.3390/coatings12111670 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>high temperature furnace</b> = 고온로(흑체로) · <b>standard heat flux sensor</b> = 표준 열유속계 (기준) · <b>test heat flux sensor</b> = 시험할 박막 열유속 센서 · <b>water-cooling device</b> = 냉각수 장치 · <b>adjustable DC stabilized power supply</b> = 가변 직류 전원 · <b>digital multimeter</b> = 디지털 멀티미터 · <b>amplifier</b> = 증폭기</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f34-dual-thermopile-calibration.jpg" width="1250" height="1018" loading="lazy" decoding="async" alt="이중 박막 열전퇴 센서의 열유속-출력 전압 교정 직선 그래프">
+          <figcaption>그림 5-42. 이중 박막 열전퇴 열유속 센서의 정적 교정 결과(IR 램프) — 열유속 20~150 kW/m²에서 출력 전압 0.13~3.58 mV가 직선 y = 0.02648x − 0.39676 (R² = 0.99919)을 따른다. 기울기 <strong>0.02648 mV/(kW/m²)</strong>가 이 센서의 감도다. 절편 −0.40 kW/m²는 영점 오프셋(냉접점·열기전력 차)이므로, 사용할 때는 0점을 빼고 쓴다. <span class="fig-src-line">H. Chen et al., <i>Micromachines</i> 14(7) 1458 (2023), Fig 10 · doi:10.3390/mi14071458 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Output Voltage [mV]</b> = 출력 전압 [mV] · <b>Heat Flux [kW/m²]</b> = 열유속 [kW/m²] · <b>R² = 0.99919</b> = 결정계수 — 직선성</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (12) — 흑체 캐비티 교정 — 열유속과 감도</strong><br>
+          <img src="assets/img/meas-ch05-eq13.svg" alt="식 (12)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          흑체 캐비티(온도 T<sub>bb</sub> [K])가 시편(온도 T₀)에 주는 복사 열유속 [W/m²]이다. <strong>형상계수 F</strong>(0~1)가 개구·거리·각도를 모두 담는다 — 개구의 반지름 b와 거리 h, 센서 지름 d가 F를 정한다(F는 h가 작아질수록 커진다). ε<sub>bb</sub>는 흑체 캐비티의 방사율(0.99 안팎)이다. 감도 S [V/(W/m²)]는 열유속을 바꾸며 잰 점 (q″<sub>cal</sub>, V)의 직선 기울기이고, V₀는 영점(셔터를 닫은 어두운 신호)이다. <strong>「흑체 온도를 안다」보다 「ESR 기준으로 그 위치의 열유속을 안다」</strong>가 NIST 전달 교정의 핵심이다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-own8-blackbody-calibration.jpg" width="1900" height="950" loading="lazy" decoding="async" alt="흑체 온도에 따른 교정 열유속 곡선(형상계수 3종)">
+          <figcaption>그림 5-43. 흑체 캐비티 교정 열유속(자체 계산, 식 12) — 흑체 온도 400~3200 K에서 형상계수 F = 1(밀착)·0.05(개구에서 수 cm)·0.011(NIST VTBB 1.25 cm 위치)의 복사 열유속 [kW/m²](로그). NIST VTBB는 2973 K·F 0.011에서 약 50 kW/m²이고, F = 1로 꽉 막으면 1500 K만으로도 280 kW/m²가 나온다. 가든 게이지의 250 W/cm²(2,500 kW/m²)는 밀착 흑체로도 2500 K 부근이 필요해, 태양로·레이저 같은 집광원이 쓰이는 이유가 여기 있다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>T_bb</b> = 흑체 캐비티 온도 [K] · <b>F</b> = 형상계수 — 개구·거리·각도의 몫 · <b>ε_bb</b> = 흑체 방사율 0.99</span></figcaption>
+        </figure>
+        <h3 id="s10-2">10-2 GUM 불확도 예산 — NIST 2.1 %, 상용 가든 6.4 %</h3>
+        <div class="callout">
+          <strong>식 (13) — GUM 불확도 전파 법칙</strong><br>
+          <img src="assets/img/meas-ch05-eq12.svg" alt="식 (13)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          측정 방정식 q″ = f(x₁, x₂, …)에서 입력 x<sub>i</sub>의 표준불확도 u<sub>i</sub>가 결과 q″에 미치는 몫을 <strong>민감계수</strong> c<sub>i</sub> = ∂q″/∂x<sub>i</sub>로 곱해 제곱합한 것이 합성표준불확도 u<sub>c</sub>다. 확장불확도 U = k·u<sub>c</sub>는 보통 k = 2(약 95 %)로 적는다. 열유속 측정에서는 보통 <strong>상대 불확도[%]</strong>로 쓴다 — 감도 S·교정·선형성·정렬·방사율·반복성·취득 장비. 이 장의 예제 5(그림 5-44)는 가든 게이지 교정의 여섯 성분을 제곱합해 u<sub>c</sub> = 3.22 %, U = 6.43 %를 얻는다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-own7-gum-budget.jpg" width="1900" height="930" loading="lazy" decoding="async" alt="가든 게이지 교정의 GUM 불확도 예산 막대그래프(6개 성분과 u_c·U)">
+          <figcaption>그림 5-44. 가든 게이지 복사 교정의 GUM 불확도 예산(자체 계산 · Li 2023 Electronics Table 1) — 상대 표준불확도[%]: 흑체 도료(방사율) 2.105(B형), 선형 맞춤 편차 1.853(A형), 가든 게이지 교정(제조사 감도) 1.5(A형), 위치 정렬 0.4(B형), 복사원 불균일·시간 안정도 0.25(B형), 취득 장비 0.001(A형). 제곱합하면 <strong>u_c = 3.22 %, 확장불확도 U = k·u_c = 6.43 %(k = 2)</strong>다. 참고로 NIST VTBB 전달 교정의 U는 약 2.1 %(k = 2, 그림 5-38 계열의 표 5)다 — 기준기와 상용 교정의 차이는 3배다. <span class="fig-src-line">자체 계산 · heat_flux_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>u_i</b> = 성분별 상대 표준불확도 [%] · <b>A형</b> = 통계적으로 평가(반복 측정) · <b>B형</b> = 다른 정보로 평가(교정서·문헌) · <b>u_c / U</b> = 합성표준불확도 / 확장불확도</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-14. GUM 불확도 예산 — 가든 게이지 복사 교정 (Li 2023 Table 1)과 NIST VTBB 전달 교정 (NIST SP 250-65 Table 5, 10~50 kW/m²)</caption>
+            <thead><tr><th scope="col">성분</th><th scope="col">가든 게이지 교정 (Li 2023)</th><th scope="col">구분</th><th scope="col">NIST VTBB 전달 교정</th><th scope="col">구분</th></tr></thead>
+            <tbody>
+              <tr><td>교정 기준기(ESR·제조사 감도)</td><td>1.50 % (제조사 감도)</td><td>A</td><td>0.60 % (ESR 이전 교정)</td><td>B</td></tr>
+              <tr><td>선형 맞춤 편차</td><td>1.853 %</td><td>A</td><td>—</td><td>—</td></tr>
+              <tr><td>흑체 도료(방사율)</td><td>2.105 %</td><td>B</td><td>< 0.001 % (흑체 방사율)</td><td>B</td></tr>
+              <tr><td>복사원 불균일·시간 안정도</td><td>0.25 %</td><td>B</td><td>0.01 % (흑체 온도)</td><td>B</td></tr>
+              <tr><td>위치 정렬</td><td>0.40 %</td><td>B</td><td>0.40 % (거리) · 0.06 % (각도)</td><td>B</td></tr>
+              <tr><td>조리개 크기·신호 출력</td><td>—</td><td>—</td><td>0.05 % · 0.20 %×2</td><td>B·A</td></tr>
+              <tr><td>취득 장비</td><td>0.001 %</td><td>A</td><td>—</td><td>—</td></tr>
+              <tr><td>반복성·퍼지 등</td><td>—</td><td>—</td><td>0.70 %</td><td>A</td></tr>
+              <tr><td>합성표준불확도 u_c</td><td>3.22 %</td><td>—</td><td>1.05 %</td><td>—</td></tr>
+              <tr><td>확장불확도 U (k = 2)</td><td>6.43 %</td><td>—</td><td>2.1 %</td><td>—</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">두 예산 모두 「방사율(도료)·교정·정렬」이 큰 몫이다. NIST 예산은 항목 수가 많지만 각각이 작아 u_c 1.05 %로 낮다 — 추적성 있는 ESR과 잘 정의된 흑체·정렬 절차의 힘이다. 자기 측정의 불확도 예산을 쓸 때는 이 표를 틀로 삼아 자기 시험의 성분을 채운다.</p>
+        </figure>
+
+        <h2 id="sec11">11. 극초음속 · 충격파 풍동 · 연소기 적용</h2>
+        <h3 id="s11-1">11-1 그림 먼저 — 고엔탈피 충격파 풍동과 동축 열전대</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f35-shock-tunnel.jpg" width="1300" height="991" loading="lazy" decoding="async" alt="고엔탈피 충격파 풍동 개략도와 x-t 파형 선도(격막·노즐·진공 탱크)">
+          <figcaption>그림 5-45. 고엔탈피 충격파 풍동의 개략도 — 왼쪽부터 <strong>감쇠 구간(damping section)</strong>, <strong>구동관(driving tube)</strong>, <strong>주 격막(main diaphragm)</strong>, <strong>피구동관(driven tube)</strong>, <strong>보조 격막(second diaphragm)</strong>, <strong>노즐(nozzle)</strong>, <strong>진공 탱크(vacuum tank)</strong>. 위쪽 x–t 선도는 격막 파열 뒤 생기는 <strong>팽창파·접촉면·반사 충격파·노즐 시동 충격파</strong>가 지나가는 순간(수 ms)을 보여 준다. 이 시험부의 구 모델 표면에 동축 열전대를 심어 열유속을 쟀다. <span class="fig-src-line">J. Yu, J. Li, Q. Wang, X. Zhang &amp; S. Zhang, <i>Applied Sciences</i> 12(6) 2845 (2022), Fig 3 · doi:10.3390/app12062845 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Damping section</b> = 감쇠 구간 · <b>Driving tube</b> = 구동관 · <b>Driven tube</b> = 피구동관 · <b>Nozzle</b> = 노즐 · <b>Vacuum tank</b> = 진공 탱크 · <b>Main diaphragm / Second diaphragm</b> = 주 격막 / 보조 격막 · <b>Rarefaction wave</b> = 팽창파 · <b>Contact surface</b> = 접촉면 · <b>Reflected shock wave</b> = 반사 충격파 · <b>Incident shock wave</b> = 입사 충격파 · <b>Detonation wave</b> = 폭굉파 · <b>Nozzle starting shock</b> = 노즐 시동 충격파 · <b>Delay time</b> = 지연 시간 · <b>t, x</b> = 시간·거리 · <b>Igniter</b> = 점화기</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f36-shock-tunnel-heatflux.jpg" width="1250" height="851" loading="lazy" decoding="async" alt="충격파 풍동 구 모델 열유속 시계열(실험 3회 vs CFD)">
+          <figcaption>그림 5-46. 충격파 풍동 구 모델 표면의 열유속 — 실험 3회(Exp. No.1~3) × 구 모델 3개(Sphere No.1~3)의 동축 열전대 측정과 CFD 계산(빨강)을 시간 6.0~9.0 ms에 대해 그렸다. 6.5 ms 무렵 노즐 시동 충격파가 지나며 열유속이 <strong>순간적으로 4.5 MW/m²까지 솟구친 뒤</strong> 6.7 ms부터 1.0~1.5 MW/m²로 자리 잡는다. CFD(빨강)도 같은 봉우리와 정상값을 따라간다 — 이 논문은 동축 열전대 측정 오차를 8 % 이내로 보고했다. <span class="fig-src-line">J. Yu et al., <i>Applied Sciences</i> 12(6) 2845 (2022), Fig 6a · doi:10.3390/app12062845 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Heat Flux [MW/m²]</b> = 열유속 [MW/m²] · <b>t [ms]</b> = 시간 [ms] · <b>CFD</b> = 전산유체 역산 결과 · <b>Exp. No. / Sphere No.</b> = 실험 번호 / 구 모델 번호</span></figcaption>
+        </figure>
+        <p>충격파 풍동·반사 충격관의 시험 시간은 <strong>1~10 ms</strong>다. 이 창 안에서 ① 시동 충격파가 지나갈 때의 <strong>수 MW/m² 봉우리</strong> ② 그 뒤 <strong>정상 열유속</strong>을 모두 읽어야 한다. 그래서 <strong>동축 열전대</strong>(10 µs~ms)와 <strong>TFT·ALTP</strong>가 쓰이고, 1 ms 미만이면 <strong>샘플링 100 kHz~1 MHz</strong>로 온도 이력을 잡아 Cook–Felderman(식 5)으로 역산한다. 식 (8)의 Fo 한계(Fo < 0.255)를 넘지 않게 센서 길이 l과 측정 시간 t를 고르고, <strong>β(T)</strong>를 쓴다.</p>
+        <h3 id="s11-2">11-2 아크 풍동 — 1.2 MW/m², 5초</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f37-arc-tunnel.jpg" width="1250" height="971" loading="lazy" decoding="async" alt="아크 풍동 개략도와 판 모형의 센서 배치 사진·도면">
+          <figcaption>그림 5-47. 아크 풍동(arc tunnel) 장치와 시험 모형 — (a) 장치 개략도: <strong>아크 챔버(Arc chamber)</strong> 안에 아르곤·공기를 넣고 전극 사이에 아크를 태워 고엔탈피 가스를 만들고, <strong>노즐(Nozzle)</strong>을 지나 진공 시험실(test cabin)의 모형에 뿜는다. 챔버 벽은 <strong>수냉(High-pressure cooling water)</strong>. (b) 왼쪽: 시험실 안의 판 모형(100 × 100 mm, 두께 10 mm 스테인리스), 오른쪽: 구리 열량계 1~6번과 동축 열전대 C1~C3의 위치. 시험 시간 3~5 s, 표면 열유속 약 1~1.2 MW/m²다. <span class="fig-src-line">S. Zhang et al., <i>Sensors</i> 20(18) 5254 (2020), Fig 15 · doi:10.3390/s20185254 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Arc chamber</b> = 아크 챔버 · <b>Cathode / Anode</b> = 음극 / 양극 · <b>High-pressure cooling water</b> = 고압 냉각수 · <b>Nozzle</b> = 노즐 · <b>Test cabin</b> = 시험실(진공) · <b>Model</b> = 시험 모형(판) · <b>Copper calorimeter</b> = 구리 열량계 1~6번(파랑) · <b>Coaxial thermocouple C1~C3</b> = 동축 열전대 C1~C3(빨강)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f38-arc-tunnel-results.jpg" width="1250" height="514" loading="lazy" decoding="async" alt="아크 풍동에서 동축 열전대 3개의 표면 온도와 열유속 시계열">
+          <figcaption>그림 5-48. 아크 풍동 시험 결과(5초) — (a) 동축 열전대 C1~C3의 표면 온도: 1 s에 300 K에서 440 K로 뛰고 5 s에 480~540 K까지 오른다. (b) 그 온도 이력에서 계산한 열유속은 1 s에 0.85~0.95 MW/m²로 올라 5 s까지 거의 일정하게 유지되다가(1.0~1.2 MW/m²) 시험이 끝나자 0으로 떨어진다. 5초라는 긴 가열에서도 동축 열전대가 안정적인 까닭은 <strong>크로멜의 온도 의존 β(T)</strong>를 쓴 덕이다(식 8). <span class="fig-src-line">S. Zhang et al., <i>Sensors</i> 20(18) 5254 (2020), Fig 16 · doi:10.3390/s20185254 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Surface temperature</b> = 표면 온도 [K] · <b>Heat flux</b> = 열유속 [MW/m²] · <b>Time</b> = 시간 [s] · <b>Thermocouple C1/C2/C3</b> = 동축 열전대 C1·C2·C3</span></figcaption>
+        </figure>
+        <h3 id="s11-3">11-3 폭발장·단발 레이저 — 30 MW/m², 10 µs</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f39-altp-explosion.jpg" width="1250" height="1023" loading="lazy" decoding="async" alt="폭발장에서 ALTP가 기록한 열유속 파형(첫째 파 16 µs, 둘째 파 26 ms 뒤)">
+          <figcaption>그림 5-49. 폭발장 4 m에서 ALTP가 잡은 열유속 파형(Electronics 2023, Fig 14) — 0 s에 폭발이 일어나자 <strong>16 µs</strong> 만에 첫 파(wave 1, 202 kW/m², 이 논문의 반밀폐 시험)가 솟고, 0.026 s 부근에 <strong>둘째 파(wave 2)</strong>가 136 kW/m²로 온다. 두 파 사이 간격 t₁ = 0.026 s. 논문은 첫 파를 <strong>복사</strong>(빛이므로 16 µs 만에 도달), 둘째 파를 <strong>대류</strong>(충격파에 밀린 고온 가스)로 해석했다. 같은 폭발을 가든 게이지(그림 5-13)로 재면 154 ms 상승 시간 때문에 이 두 파가 하나로 뭉친다 — <strong>응답 시간이 물리 현상을 가르는 예다</strong>. <span class="fig-src-line">Z. Li et al., <i>Electronics</i> 12(17) 3582 (2023), Fig 14 · doi:10.3390/electronics12173582 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Heat Flux [kW/m²]</b> = 열유속 [kW/m²] · <b>Time [s]</b> = 시간 [s] · <b>wave 1</b> = 첫째 파 — 복사(상승 시간 16 µs) · <b>wave 2</b> = 둘째 파 — 대류(26 ms 뒤) · <b>rise time: 16 µs</b> = 상승 시간 16 µs · <b>t₁ = 0.026 s</b> = 두 파 사이 간격</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f40-tfhfs-30mw-pulse.jpg" width="1250" height="832" loading="lazy" decoding="async" alt="30 MW/m² 레이저 펄스에 대한 박막 열유속 센서의 응답 곡선(온도·열유속·레이저 신호)">
+          <figcaption>그림 5-50. 30 MW/m² 레이저 펄스에 대한 박막 열유속 센서의 응답(그림 5-16의 논문, Fig 12) — 펄스 폭 5 ms, 열유속 30 MW/m². 레이저 신호(보라, 점선)가 5 ms인데, 표면 온도(빨강)는 880.85 °C까지 오르고(상승 4.8 ms, 하강 13.5 ms), 열유속(검정)은 상승 5 ms·하강 8 ms다. 3 MW/m²까지 오래 견디는 센서가 10배의 단발 펄스에 어떻게 버티는지 보여 주는 시험이다. <span class="fig-src-line">Z. Li et al., <i>Sensors</i> 22(14) 5294 (2022), Fig 12 · doi:10.3390/s22145294 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Heat flux</b> = 열유속(센서 출력 환산) · <b>Surface temperature</b> = 표면 온도 [°C] · <b>Laser signal</b> = 레이저 펄스 신호 [V] · <b>pulse width: 5 ms</b> = 펄스 폭 5 ms · <b>heat flux density: 30 MW/m²</b> = 열유속 밀도 30 MW/m² · <b>peak temperature: 880.85 °C</b> = 최고 온도 880.85 °C · <b>rise time 4.8 ms / fall time 13.5 ms</b> = 상승·하강 시간</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch05-f41-ir-lamp-test.jpg" width="1250" height="546" loading="lazy" decoding="async" alt="적외선 램프 시험 장치 사진과 센서 출력의 시간 응답 곡선">
+          <figcaption>그림 5-51. 적외선 램프(쿼츠 IR 램프) 복사 시험 — (a) 시험 장치: 위에서 쿼츠 램프가 평판 센서를 내려 비추고(빨간 불빛), 아래에 데이터 기록 장치·컴퓨터가 있다. (b) 램프를 켜자(약 28 s) 센서 출력이 0.013 mV로 올랐다가(응답 시간 약 2 s) 끄자(약 85 s) 0으로 돌아가고(회복 시간 약 3 s) 한다. 이중 박막 열전퇴 센서(그림 5-21)의 동적 응답 시험이다. <span class="fig-src-line">H. Chen et al., <i>Micromachines</i> 14(7) 1458 (2023), Fig 9 · doi:10.3390/mi14071458 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Output Voltage (mV)</b> = 출력 전압 [mV] · <b>Time (s)</b> = 시간 [s] · <b>IR lamp</b> = 적외선 램프(쿼츠) · <b>(a) 시험 장치</b> = 램프·센서·기록 장치</span></figcaption>
+        </figure>
+        <h3 id="s11-4">11-4 연소기·터빈·엔진 — 오래 견디고 직선인 센서</h3>
+        <p>연소기 라이너·터빈 블레이드·엔진 배기처럼 <strong>수 초 이상, 800~1,000 °C, 1~3 MW/m²</strong>가 이어지는 곳에서는 응답이 1초쯤 느려도 <strong>견디고 직선인</strong> 센서가 필요하다. 박막 열전퇴(Pt/PtRh13 72쌍, 880 °C·3 MW/m², 그림 5-16~5-19), 이중 열전퇴(Al₂O₃/SiO₂ 200쌍), NiCr–NiSi 열전퇴(30쌍)가 그 자리를 채운다. 유동이 매우 빠른 터빈 블레이드 회전·천이의 µs 변동에는 <strong>TFT(박막 저항)</strong>와 <strong>ALTP</strong>, 2차원 지도에는 <strong>TSP·IR</strong>이 쓰인다. 연소기 벽에서 열유속을 읽을 때는 ① 검은 코팅·열접점이 그을음으로 흡수율이 변하지 않게 ② <strong>냉각(재생 냉각 통로)</strong>과 게이지의 열저항이 서로 영향을 주지 않게 ③ 연료·산화제의 촉매 재결합(원자 재결합)이 표면 열유속을 키우지 않게(금속 표면의 촉매율) 확인한다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-15. 적용 사례별 센서 · 열유속 · 시간 — 충격파 풍동 · 아크 풍동 · 폭발장 · 레이저 · 연소기</caption>
+            <thead><tr><th scope="col">적용</th><th scope="col">대표 문헌</th><th scope="col">센서</th><th scope="col">열유속 · 시간</th><th scope="col">핵심 교훈</th></tr></thead>
+            <tbody>
+              <tr><td>고엔탈피 충격파 풍동 (구 모델)</td><td>Yu 2022, Appl. Sci.</td><td>E형 동축 열전대 (Ø 1~3 mm) + NS-3 압력</td><td>봉우리 ~4.5 MW/m², 정상 1~1.5 MW/m², 1~3 ms</td><td>시동 충격파 봉우리와 정상을 같은 신호로 — 100 kHz 샘플링, 오차 <8 %</td></tr>
+              <tr><td>아크 풍동 (판 모형)</td><td>Zhang 2020, Sensors</td><td>동축 열전대 C1~C3 + 구리 열량계 1~6</td><td>1.0~1.2 MW/m², 5 s</td><td>긴 가열에는 β(T)를 쓰고 Fo < 0.255 유지 — 열량계는 느리고 흔들린다</td></tr>
+              <tr><td>폭발장 (4 m, 반밀폐·개방)</td><td>Li 2023, Electronics</td><td>ALTP + 가든 게이지</td><td>ALTP 202 kW/m²(반밀폐)·526 kW/m²(개방), 첫 파 16 µs·둘째 파 26 ms</td><td>ALTP는 복사·대류 두 파를 분리, 가든은 154 ms로 뭉친다</td></tr>
+              <tr><td>단발 레이저 (5 ms)</td><td>Li 2022, Sensors</td><td>Pt/PtRh13 박막 열전퇴 (72쌍)</td><td>30 MW/m², 5 ms 펄스 · 최고 880.85 °C</td><td>3 MW/m² 정격 센서가 10배 펄스를 버틴다 — 상승 4.8 ms</td></tr>
+              <tr><td>적외선 램프 (정적)</td><td>Chen 2023, Micromachines</td><td>이중 박막 열전퇴 (Cu/콘스탄탄 200쌍)</td><td>20~150 kW/m², 수 초</td><td>감도 0.0265 mV/(kW/m²), 응답 2 s·회복 3 s, R² 0.999</td></tr>
+              <tr><td>연소기·터빈·엔진 벽</td><td>Coatings 2022 · TSP/IR 문헌</td><td>박막 열전퇴 880~1,000 °C · TFT · ALTP · TSP</td><td>0.1~3 MW/m², 수 초~계속</td><td>견딤·직선·2D의 분업 — 촉매 재결합·코팅 열화·냉각 간섭을 적는다</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">시험 시간(ms·s)과 열유속 크기(MW/m²)가 센서를 고른다: ms에는 동축·TFT·ALTP, s에는 박막 열전퇴·가든, 2D에는 TSP·IR.</p>
+        </figure>
+        <div class="callout"><strong>현장 적용 6줄 — 극초음속·풍동·연소기</strong><br>
+① <strong>시험 시간을 먼저 본다</strong> — 1~10 ms면 동축·TFT·ALTP, 1~5 s면 동축(β(T))·박막 열전퇴, 계속이면 물냉각 가든·열전퇴. ② <strong>샘플링</strong> 100 kHz~1 MHz, 스트리밍·트리거를 풍동 밸브와 같은 시계에 묶는다. ③ <strong>Fo = αt/l² < 0.255</strong>와 β(T)를 쓴다(식 8). ④ <strong>플러시·틈 없음</strong>, 측면 전도·열섬을 줄인다(9부). ⑤ <strong>총열유속/복사/대류</strong> 중 무엇을 재는지, 복사 교정 감도를 대류에 옮길 수 있는지 적는다. ⑥ <strong>코팅 열화·냉각 온도</strong>를 시험 전후 기록하고, 기준 게이지로 교차 확인한다.</div>
+
+        <h2 id="sec12">12. 손계산 예제 — 다섯 문제</h2>
+        <p>아래 다섯 문제는 이 장 부속 스크립트 <span class="u">heat_flux_calcs.py</span>로 그대로 검산된다(함수 이름을 각 문제 끝에 적었다). 물리 상수는 σ = 5.6704×10⁻⁸ W/(m²·K⁴)를 썼고, 재료 물성은 표 5-2의 값을 쓴다.</p>
+        <div class="callout"><strong>예제 1 — 반무한 고체: 스테인리스 304 (β = 7,999)에 q″ = 500 kW/m²</strong><br>
+500 kW/m²의 계단 열유속이 스테인리스 304(β = 7,999 W·s<sup>½</sup>/(m²·K)) 표면에 들어올 때, (a) 0.5 ms·1 ms·10 ms의 표면 온도 상승, (b) 같은 1 ms에서 석영(β = 1,499)이면 얼마인가, (c) 두께 10 mm 판에서 10 ms는 반무한 가정 안인가.<br>
+<strong>풀이</strong> (a) 식 (2): ΔT = 2q″√t/(β√π). 0.5 ms면 2×5×10⁵×0.02236/(7999×1.772) = <strong>1.58 K</strong>, 1 ms면 <strong>2.23 K</strong>, 10 ms면 <strong>7.05 K</strong>다(√10 = 3.16배). (b) 석영은 β가 5.33배 작으므로 ΔT = 2.23×5.33 = <strong>11.9 K</strong> — 같은 열을 받아도 5.3배 뜨겁다. (c) Fo = αt/L² = 4.10×10⁻⁶×0.01/0.01² = 4.1×10⁻⁴ ≪ 0.255 → 충분히 반무한이다. <span class="u">heat_flux_calcs.hand_examples()['ex1'] · semi_inf_dT() · 그림 5-4</span></div>
+        <div class="callout"><strong>예제 2 — 가든 게이지 설계: R = 1 mm, t = 25 µm, 콘스탄탄 호일 (S = 41 µV/K)</strong><br>
+(a) 500 kW/m²와 1 MW/m²에서 호일 중심 온도 상승 ΔT<sub>c</sub>, (b) 시정수 τ, (c) 감도 [mV/(kW/m²)]와 500 kW/m² 출력 전압, (d) 중심 온도를 300 K 이하로 유지하려면 1 MW/m²에서 호일 두께 t는 얼마 이상이어야 하나.<br>
+<strong>풀이</strong> (a) 식 (6) ΔT<sub>c</sub> = qR²/(4kt), k = 21.17 W/(m·K): 500 kW/m²면 5×10⁵×10⁻⁶/(4×21.17×25×10⁻⁶) = 0.5/2.117×10⁻³ = <strong>236 K</strong>, 1 MW/m²면 <strong>472 K</strong>(코팅 한계 400 K를 넘는다). (b) τ = 0.1729 ρcR²/k = 0.1729×3.506×10⁶×1×10⁻⁶/21.17 = <strong>28.6 ms</strong>. 같은 호일로 R = 2.5 mm(2R = 5 mm)면 τ = <strong>179 ms</strong> — 그림 5-13 실측 154 ms 부근이다. (c) 감도 = S·R²/(4kt) = 41×10⁻⁶×10⁻⁶/(4×21.17×25×10⁻⁶) = 1.94×10⁻⁸ V/(W/m²) = <strong>0.0194 mV/(kW/m²)</strong>, 500 kW/m²면 <strong>9.68 mV</strong>. (d) t = qR²/(4kΔT) = 10⁶×10⁻⁶/(4×21.17×300) = 3.94×10⁻⁵ m = <strong>39.4 µm</strong> 이상. <span class="u">heat_flux_calcs.hand_examples()['ex2'] · gardon_dT_center() · gardon_tau() · 그림 5-11 · 표 5-5</span></div>
+        <div class="callout"><strong>예제 3 — 열량계: 박막 스킨(스테인리스 0.2 mm)과 구리 슬러그(10 mm)</strong><br>
+(a) 두께 0.2 mm 스테인리스 박막이 1 s 동안 50 K 올랐다면 열유속은? Fo는? (b) 두께 10 mm 구리 슬러그가 2.5 K/s로 오른다면 열유속은? 10 s 뒤 온도 상승은?<br>
+<strong>풀이</strong> (a) 식 (3): q″ = ρcL·dT/dt = 7,900×500×0.2×10⁻³×50 = <strong>39.5 kW/m²</strong>. Fo = αt/L² = 4.10×10⁻⁶×1/(0.2×10⁻³)² = <strong>101 ≫ 1</strong> → 열적으로 얇은 박막 스킨 가정이 맞다. 되돌려 확인: ΔT = q″t/(ρcL) = 39.5×10³/(790) = 50 K ✓. (b) 구리(ρc = 8,960×385 = 3.45×10⁶): q″ = 3.45×10⁶×0.01×2.5 = <strong>86.2 kW/m²</strong>. 10 s 뒤 ΔT = q″t/(ρcL) = 86.2×10³×10/3.45×10⁴ = <strong>25 K</strong>(열손실 0일 때). 기판 두께 L이 2배면 Fo는 1/4, 같은 dT/dt는 열용량 2배 → q″ 2배. <span class="u">heat_flux_calcs.hand_examples()['ex3'] · slug_heat_flux() · 그림 5-6 · 5-8</span></div>
+        <div class="callout"><strong>예제 4 — 동축 열전대(크로멜 β = 8,672): 충격파 풍동 1 MW/m²</strong><br>
+1 MW/m² 계단 열유속에서 (a) 1 ms·50 ms의 표면 온도 상승, (b) 1 ms에 4.115 K가 읽혔다면 식 (2)로 되돌린 열유속, (c) 센서 두께 l = 1 mm일 때 1 ms·50 ms·100 ms의 Fo와 1차원 해의 편차, (d) 온도가 1,000 K/s로 오를 때 1 ms의 열유속(식 4 검산).<br>
+<strong>풀이</strong> (a) 지름 1 mm 소선 크로멜 β = 8,672: 1 ms면 2×10⁶×0.03162/(8672×1.772) = <strong>4.11 K</strong>, 50 ms면 ×√50 = <strong>29.1 K</strong>. (b) q″ = βΔT√π/(2√t) = 8,672×4.115×1.772/(2×0.03162) = <strong>1.000 MW/m²</strong>. (c) α = 4.93×10⁻⁶: Fo(1 ms) = 4.93×10⁻⁶×0.001/10⁻⁶ = <strong>0.0049</strong> → 1 %. Fo(50 ms) = <strong>0.246</strong> → 5 % 이내(한계 0.255), Fo(100 ms) = <strong>0.493</strong> → 약 10 %(한계 0.520). 100 ms 넘으면 1차원 해가 10 % 이상 어긋난다. (d) T가 1,000 K/s로 오르면 dT/dτ = 1,000 K/s, 듀아멜(식 4)로 q″ = 2βs√t/√π = 2×8,672×1,000×0.03162/1.772 = <strong>0.309 MW/m²</strong> — Cook–Felderman 식 (5)로 10 µs 표본을 더해도 <strong>0.3094 MW/m²</strong>로 같다. <span class="u">heat_flux_calcs.hand_examples()['ex4'] · semi_inf_dT() · semi_inf_flux() · cook_felderman() · 그림 5-5 · 5-27</span></div>
+        <div class="callout"><strong>예제 5 — GUM 불확도 예산: 가든 게이지 복사 교정 (Li 2023 Table 1)</strong><br>
+성분은 — ① 가든 게이지 교정(제조사 감도) 1.5 %(A), ② 선형 맞춤 편차 1.853 %(A), ③ 복사원 불균일·시간 안정도 0.25 %(B), ④ 위치 정렬 0.4 %(B), ⑤ 흑체 도료(방사율) 2.105 %(B), ⑥ 취득 장비 0.001 %(A). 상대 합성표준불확도 u<sub>c</sub>와 확장불확도 U(k = 2)를 구하고, 가장 큰 성분을 말하라.<br>
+<strong>풀이</strong> 식 (13): u<sub>c</sub>² = 1.5² + 1.853² + 0.25² + 0.4² + 2.105² + 0.001² = 2.25 + 3.434 + 0.0625 + 0.16 + 4.431 + 0 = 10.337 → u<sub>c</sub> = <strong>3.22 %</strong>, U = 2×3.22 = <strong>6.43 %</strong>. 가장 큰 몫은 <strong>흑체 도료(방사율) 2.105 %</strong>와 <strong>선형 맞춤 편차 1.853 %</strong>이고, 다음이 제조사 감도 1.5 %다. 참고로 NIST VTBB 전달 교정의 U는 2.1 %(k = 2)다 — 같은 가든 게이지라도 「누가·무엇으로 교정했나」가 불확도를 3배 바꾼다. <span class="u">heat_flux_calcs.gum_budget() · hand_examples()['ex5'] · 그림 5-44 · 표 5-14</span></div>
+
+        <h2 id="sec13">13. 현장 설치 체크리스트 · 증상표 · 다운로드</h2>
+        <div class="callout"><strong>열유속 측정 전 10분 — 무엇을 재나 · 센서 · 실장 · 신호 · 교정 · 기록</strong><br>
+<strong>무엇을 재나</strong> — 총열유속(대류+복사)·복사만·대류만·순열유속 중 무엇인가. 복사/대류 비, 유동 회복온도 T_r, 주변 T_sur, 표면 온도 T_w 범위를 적는다.<br>
+<strong>센서 선택</strong> — 시험 시간(ms/s), 열유속 크기(MW/m²), 온도(°C), 2D/점, 내열·내구성으로 고른다(표 5-1·5-15). Fo = αt/L² < 0.255, β(T) 사용.<br>
+<strong>실장</strong> — 플러시(단차 h/δ* < 0.1), 돌출 k/δ* < 0.1~0.2, 틈 0.05 mm 이하 실링, 같은 재질 플러그·열가드, 리드선 가늘게·같은 면에 밀착.<br>
+<strong>냉각</strong> — 냉각수 온도·유량(예: 1.1 L/min) 일정·기록, 몸체 온도 한계(비냉각 200 °C), 코팅 400 °C 한계 확인.<br>
+<strong>신호</strong> — 전원·접지 한 점, 케이블 차폐, 증폭기 대역폭, ADC 범위(포화 확인), 샘플링 fs ≥ 2×대역(충격파 100 kHz~1 MHz).<br>
+<strong>교정</strong> — 감도 S [mV/(kW/m²)], 영점 V₀, 추적성(NIST·흑체·레이저), 복사→대류 감도 차 확인, GUM 불확도 예산(U). 시험 전후 영점·드리프트.<br>
+<strong>기록</strong> — 시험 조건, 센서 번호·교정일·감도, 실장 위치·단차, β·L·Fo, 샘플링, 불확도, 원시 파일을 함께 남긴다.</div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 5-16. 증상 → 원인 → 처방 — 열유속이 이상할 때 좁히는 순서</caption>
+            <thead><tr><th scope="col">증상</th><th scope="col">흔한 원인</th><th scope="col">현장 처방</th></tr></thead>
+            <tbody>
+              <tr><td>열유속이 문헌·기준보다 10~40 % 낮다</td><td>리세스(단차)·캐비티 와동, 틀린 흡수율</td><td>플러시 연마, 단면 확인, 코팅·흡수율 교정</td></tr>
+              <tr><td>열유속이 수십 % 높다</td><td>돌출·박리·충격, 냉각 열우물</td><td>돌출 없애기, 냉각수 온도·유량 조정, 열가드</td></tr>
+              <tr><td>가든 게이지 신호가 점점 커진다</td><td>코팅 변화(400 °C 초과)·용접 열화</td><td>냉각 강화, 코팅 온도 확인, 재교정</td></tr>
+              <tr><td>박막·동축 신호가 시험 후반에 어긋난다</td><td>Fo 한계 초과·측면 전도·β(T) 미보정</td><td>Fo < 0.255, l/d ≥ 10, 온도 의존 β(T)</td></tr>
+              <tr><td>온도 이력 역산이 잡음으로 뒤덮인다</td><td>듀아멜 잡음 증폭·샘플링 부족</td><td>fs↑, 해상도↑, 평활, Cook–Felderman 재계산</td></tr>
+              <tr><td>두 개의 파동이 하나로 뭉친다</td><td>응답 시간(가든 154 ms) > 파동 간격</td><td>ALTP·동축·TFT(10 µs~ms)로 교체</td></tr>
+              <tr><td>슈미트-보엘터가 대류에서 낮게 나온다</td><td>복사 교정 감도를 대류에 그대로 적용</td><td>대류 감도 교정·보정(약 12 % 차), 대류/복사 비 기록</td></tr>
+              <tr><td>열량계 값이 시간에 따라 떨어진다</td><td>열손실(뒤·옆면), 온도 분포 보정 없음</td><td>가열 초기 기울기, 열손실 계수 보정, 보정 곡선</td></tr>
+              <tr><td>시험마다 값이 다르다</td><td>교정·영점·실장·냉각이 매번 다름</td><td>센서 교정 파일 고정, 영점 전후 기록, 같은 플러그</td></tr>
+              <tr><td>채널 간 값이 다르다</td><td>위치·단차·리드선·코팅 차이</td><td>열전대 교차 확인, 상호 비교, 대표값·분산 기록</td></tr>
+              <tr><td>TSP·IR 열유속이 2D에서 음수/이상값</td><td>도료 두께·기판 β 오류, 압력·온도 교정 오류</td><td>다층 역산, 압력 보정, 기준 열전대와 비교</td></tr>
+              <tr><td>전원 인가 직후 0으로 돌아간다</td><td>포화·과부하·전원/접지 문제</td><td>범위 확대·감도 낮은 센서, 배선 점검</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">각 행의 원인·처방은 2~11부에서 다룬 내용의 요약이다. 낮게 나오는 경향은 리세스·유동 교란, 높게 나오는 경향은 돌출·열우물·촉매 재결합에서 먼저 의심한다.</p>
+        </figure>
+        <h3 id="s13-1">13-1 다운로드 — 스크립트 · CSV · A4 PDF</h3>
+        <p>이 장의 자체 계산 그림 8장(그림 5-4·5-8·5-9·5-11·5-32·5-34·5-43·5-44)과 예제 5문항의 숫자는 스크립트 하나로 재현된다. 입력값·가정은 스크립트 머리말에, 결과는 CSV 3종에 담았다. A4 특집 챕터 PDF에는 이 글의 원문 그림 41종·자체 그래프 8종·개념도 2종·표 16종·수식 카드 13장·손계산 5문항·참고문헌 30항목이 모두 들어 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">Python · 계산·교정</span>
+            <span class="dl-card__t">heat_flux_calcs.py — 푸리에·반무한·듀아멜·Cook–Felderman·가든·슈미트-보엘터·열량계·주기 응답·방사/대류·GUM</span>
+            <span class="dl-card__d">effusivity() · semi_inf_dT() · duhamel_integral() · cook_felderman() · forward_temp() · slug_heat_flux() · gardon_dT_center() · gardon_tau() · gardon_sensitivity() · sb_sensitivity() · harmonic_dT_amp() · q_conv() · q_rad() · blackbody_flux() · gum_budget() · hand_examples() · CSV 3종</span>
+            <span class="dl-card__meta">Python 3 · 표준 라이브러리만 (matplotlib 불필요)</span>
+            <a class="dl-btn" href="assets/downloads/heat_flux_calcs.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 재료 열물성</span>
+            <span class="dl-card__t">hf_material_properties.csv — 재료 12종의 k · ρ · c · α · β</span>
+            <span class="dl-card__d">material · k_W_per_mK · rho_kg_per_m3 · c_J_per_kgK · alpha_m2_per_s · effusivity_beta</span>
+            <span class="dl-card__meta">UTF-8 · 13행</span>
+            <a class="dl-btn" href="assets/downloads/hf_material_properties.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 반무한 계단 응답</span>
+            <span class="dl-card__t">hf_semi_infinite_step.csv — 재료 5종 × t 9점, q″ = 1 MW/m²에서 ΔT(t)</span>
+            <span class="dl-card__d">material · t_s · dT_K_at_1MW_per_m2</span>
+            <span class="dl-card__meta">UTF-8 · 46행</span>
+            <a class="dl-btn" href="assets/downloads/hf_semi_infinite_step.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 가든 게이지 설계</span>
+            <span class="dl-card__t">hf_gardon_design.csv — 2R 4종 × 호일 두께 3종의 ΔT_c · τ · 감도 · 한계 열유속</span>
+            <span class="dl-card__d">chamber_diameter_2R_mm · foil_thickness_um · dT_center_K_at_1MW_per_m2 · time_constant_tau_ms · sensitivity_mV_per_kW_per_m2 · q_at_dT400K_kW_per_m2</span>
+            <span class="dl-card__meta">UTF-8 · 13행</span>
+            <a class="dl-btn" href="assets/downloads/hf_gardon_design.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">A4 PDF · 별책 2 · 05 열유속 · 특집 챕터</span>
+            <span class="dl-card__t">meas-ch05-heat-flux-a4.pdf</span>
+            <span class="dl-card__d">원문 그림 41종(CC BY 4.0·3.0 · NASA·NIST 공공 영역) · 자체 계산 8종 · 개념도 2종 · 표 16종 · 수식 카드 13 · 손계산 5문항 · 참고문헌 30항목</span>
+            <span class="dl-card__meta">A4 · 양면 제본 · 표지·판권·차례</span>
+            <a class="dl-btn" href="downloads/meas-ch05-heat-flux-a4.pdf" download>PDF 내려받기</a>
+          </div>
+        </div>
+
+        <h2 id="sec14">14. 약어 한 줄 풀이 — 이 장에서 쓰는 약어</h2>
+        <div class="callout">
+          <strong>약어 한 줄 풀이 — 열유속 한 분야의 약어를 새 줄에 하나씩, 넉넉한 풀이로</strong><br>
+          <strong>q″ (q-double-prime)</strong> — heat flux (heat flux density) · 열유속 — 단위 면적이 단위 시간에 나르는 열 [W/m²]<br><strong>h</strong> — convective heat transfer coefficient · 대류 열전달계수 — 유동이 표면에 열을 주는 능력 [W/(m²·K)]<br><strong>T_w</strong> — wall temperature · 벽면(표면) 온도 [K]<br><strong>T_r</strong> — recovery temperature · 회복 온도 — 단열벽이 흐름에서 회복하는 온도 T_r = T∞[1 + r(γ−1)/2·M²]<br><strong>T_aw</strong> — adiabatic wall temperature · 단열벽 온도 — 열전달이 0일 때의 표면 온도(보통 T_r와 같다)<br><strong>T_sur</strong> — surroundings temperature · 주변(배경·반사원) 온도 [K] — 복사 열유속의 기준<br><strong>T_0 / T_bb</strong> — stagnation / blackbody temperature · 정체 온도 / 흑체 캐비티 온도 [K]<br><strong>T_ref</strong> — reference temperature · 기준 온도 — TSP·센서 교정의 기준점<br><strong>ΔT</strong> — temperature difference / rise · 온도차 또는 온도 상승 [K]<br><strong>ε</strong> — emissivity · 방사율 — 흑체 대비 표면 복사 비율(0~1)<br><strong>α (absorptivity)</strong> — absorptivity · 흡수율 — 열평형에서 방사율과 같다(키르히호프 법칙)<br><strong>σ</strong> — Stefan–Boltzmann constant · 스테판–볼츠만 상수 5.670374419×10⁻⁸ W/(m²·K⁴)<br><strong>k</strong> — thermal conductivity · 열전도율 [W/(m·K)]<br><strong>ρ</strong> — density · 밀도 [kg/m³]<br><strong>c</strong> — specific heat capacity · 비열 [J/(kg·K)]<br><strong>α (diffusivity)</strong> — thermal diffusivity · 열확산계수 α = k/(ρc) [m²/s] — 열이 퍼지는 속도<br><strong>β</strong> — thermal effusivity · 열활동도 β = √(ρck) [W·s^½/(m²·K)] — 표면이 얼마나 천천히 뜨거워지는가<br><strong>ρcL</strong> — areal heat capacity · 단위 면적당 열용량 [J/(m²·K)] — 열량계(슬러그·스킨)의 계수<br><strong>Fo</strong> — Fourier number · 푸리에 수 = αt/L² — 반무한·열량계 가정의 유효 범위를 정한다<br><strong>Bi</strong> — Biot number · 비오 수 = hL/k — 판 안팎 온도 균일도를 정한다<br><strong>τ (tau)</strong> — time constant · 시정수 [s] — 가든 게이지는 R²/(α j₀₁²), 열손실 슬러그는 ρcL/h_L<br><strong>j₀₁</strong> — first zero of Bessel J₀ · 베셀 함수 J₀의 첫 영점 2.4048 — 가든 게이지 방사 방향 첫 모드<br><strong>S (sensitivity)</strong> — sensitivity / responsivity · 감도 — 열유속 1 W/m²당 전압 [V/(W/m²)] 또는 mV/(kW/m²)<br><strong>S (Seebeck)</strong> — Seebeck coefficient · 제벡 계수 [µV/K] — 구리–콘스탄탄 ~41 µV/K, 크로멜–콘스탄탄(E형) ~68 µV/K<br><strong>N</strong> — number of thermocouple pairs · 열전퇴의 열전대 쌍 수 — 감도에 비례<br><strong>R, 2R</strong> — foil radius / chamber diameter · 가든 게이지 호일 반지름, 챔버 지름 [m]<br><strong>t (foil)</strong> — foil thickness · 가든 게이지 호일 두께 [m] — 감도에 반비례, 시정수와는 무관<br><strong>V</strong> — output voltage · 센서 출력 전압 [V] 또는 [mV]<br><strong>L</strong> — thickness / length · 판·열저항층·센서의 두께 또는 길이 [m]<br><strong>k_eff</strong> — effective thermal conductivity · 열저항층의 유효 열전도율 [W/(m·K)]<br><strong>Gardon gauge</strong> — circular-foil heat flux gauge · 가든 게이지 — 원형 호일 중심·가장자리 온도차를 읽는 방사 방향 게이지<br><strong>Schmidt-Boelter</strong> — thermopile heat flux gauge · 슈미트-보엘터 게이지 — 축 방향 열전퇴형, 교정 전달 표준<br><strong>slug calorimeter</strong> — slug (bulk) calorimeter · 슬러그 열량계 — 금속 블록의 온도 상승률 dT/dt로 열유속을 낸다<br><strong>thin skin</strong> — thin-skin (wall) calorimeter · 박막 스킨 — 얇은 판의 dT/dt로 열유속을 내는 열량계<br><strong>thermopile</strong> — thermopile · 열전퇴 — 열전대를 직렬로 쌓아 온도차를 mV로 키운 소자<br><strong>TFT / TFG</strong> — thin-film thermometer / gauge · 박막 저항 온도계 / 박막 게이지 — 기판 위 µm 박막 저항의 ΔT(t)를 읽는다<br><strong>TFHFS</strong> — thin-film heat flux sensor · 박막 열유속 센서 — 세라믹 열절연층 위 열전퇴형 (Pt/PtRh13 등)<br><strong>RTD</strong> — resistance temperature detector · 저항 온도계 — 백금(Pt100·Pt1000) 등, 박막 TFT의 바탕 원리<br><strong>coaxial TC</strong> — coaxial surface-junction thermocouple · 동축 열전대 — 중심 소선과 외부 쉬스가 동심원으로 맞닿은 표면 접합 열전대<br><strong>ALTP</strong> — atomic layer thermopile · 원자층 열전퇴 — 이방성 박막의 횡방향 제벡 효과, 응답 ~10 µs<br><strong>YBCO</strong> — yttrium barium copper oxide · YBCO — ALTP에 쓰는 고온초전도체 이방성 박막<br><strong>TSP</strong> — temperature-sensitive paint · 온도감응 도료 — 형광(루테늄 착체) 세기로 표면 온도장을 찍는다<br><strong>IR</strong> — infrared · 적외선 — 04부의 적외선 열화상으로 온도장을 찍어 열유속을 역산<br><strong>Ru(phen)</strong> — ruthenium(II) tris-phenanthroline · 루테늄 착체 형광 염료 — 온도가 오르면 형광이 준다<br><strong>CCD / LED</strong> — charge-coupled device / light-emitting diode · 전하결합소자 카메라 / 발광다이오드(여기광·조명)<br><strong>NIST</strong> — National Institute of Standards and Technology · 미국 국립표준기술연구소 — 열유속 교정의 국가 기준<br><strong>VTBB</strong> — variable-temperature blackbody · 가변온도 흑체 — 흑연관 캐비티(25 mm 개구, 최대 2973 K, ~50 kW/m²)<br><strong>ESR</strong> — electrical substitution radiometer · 전기 대체 복사계 — NIST의 전달 표준(Kendall MK-IV, 0.04~42 kW/m², ±0.5 %)<br><strong>QED / HACR</strong> — quantum efficient detector / high-accuracy cryogenic radiometer · 양자 효율 검출기 / 고정밀 극저온 복사계 — NIST 추적성 사슬의 최상단<br><strong>F</strong> — view (configuration) factor · 형상계수(0~1) — 흑체 개구가 시편에 보이는 입체각 비율<br><strong>DAQ / ADC</strong> — data acquisition / analog-to-digital converter · 데이터 취득 장치 / 아날로그-디지털 변환기<br><strong>fs</strong> — sampling frequency · 샘플링 주파수 [Hz] — 나이퀴스트 2×대역 이상<br><strong>GUM</strong> — Guide to the Expression of Uncertainty in Measurement · 측정불확도 표현 지침(JCGM 100:2008)<br><strong>u_c / U / k</strong> — combined / expanded uncertainty / coverage factor · 합성표준불확도 / 확장불확도 / 포함인자(보통 k = 2, 약 95 %)<br><strong>Type A / B</strong> — Type A / Type B evaluation · A형(통계)·B형(다른 정보) 표준불확도 평가<br><strong>LPM</strong> — liters per minute · 분당 리터 — 가든 게이지 냉각수 유량(예: 1.1 L/min)<br><strong>SBLI</strong> — shock wave–boundary layer interaction · 충격파–경계층 간섭 — ALTP로 고주파 열유속 변동을 잰다<br><strong>TC</strong> — thermocouple · 열전대 — 두 금속 접합의 제벡 전압으로 온도를 잰다<br><strong>ISO 14934 · ASTM E511</strong> — heat flux meter calibration standards · 열유속계 교정 표준 — ISO 14934-3(2차 교정)·ASTM E511(원형 호일 게이지)
+        </div>
+
+        <h2 id="sec15">15. 정리 — 열유속은 「흐름이 나른 열」을 게이지의 온도차나 온도 이력으로 바꾸는 일이다</h2>
+        <p>이 장을 관통하는 생각은 하나다. <strong>열유속 게이지는 열을 재는 것이 아니라, 열이 게이지 안에 만든 온도차(가든·슈미트-보엘터·박막 열전퇴·ALTP) 또는 온도 이력(TFT·동축·TSP·IR·열량계)을 읽는다.</strong> 그 신호를 열유속으로 되돌리는 식은 모두 <strong>1차원 반무한 열전도</strong>(푸리에 법칙·듀아멜 적분) 위에 서 있고, 그 가정이 언제까지 맞는지는 <strong>푸리에 수 Fo = αt/L²</strong>가 정한다(그림 5-5, 식 8).</p>
+        <p>그래서 이 장의 절반은 <strong>게이지가 아니라 실장·열환경·교정</strong>을 다뤘다. 가든 게이지는 R²/t가 감도·R²/α가 시정수였고(식 6), 슈미트-보엘터는 N·S·L/k<sub>eff</sub>가 감도였다(식 7). 박막·동축·ALTP는 응답을 µs~ms로 줄이는 대신 열물성 β(T)·측면 전도·Fo 한계를 따라왔고, 슬러그·박막 스킨은 온도 상승률 dT/dt를 열용량 ρcL로 나눈 값이었다(식 3). 방사와 대류는 다른 몫이었고(식 11), 플러시 실장·냉각은 게이지 정확도보다 큰 오차를 만들었다(그림 5-35). 마지막으로 NIST의 추적성 사슬(그림 5-37)과 GUM 예산이 「그 숫자가 얼마나 믿을 만한가」를 정했다 — NIST 전달 교정 U = 2.1 %, 상용 가든 교정 U = 6.43 %(예제 5).</p>
+        <p>별책 2 「정밀 계측 총람」의 05로 열유속을 떼어 낸 까닭도 그것이다. 01(압력)·02(PSP)·03(열전대·RTD)·04(IR 열화상)가 각각 <strong>압력·압력장·온도·온도장</strong>을 쟀다면, 05는 <strong>「그 온도가 얼마나 빨리 오르는가」</strong> — 즉 흐름이 나른 열의 양 — 을 잰다. 04에서 미뤄 둔 열유속 역산(식 4)이 이 장의 3부에서 출발점이 되었고, 다음 번호 <strong>06 핫와이어(CTA/CCA)</strong>가 이어져 2부(온도·열유속·난류)를 마무리한다. 이 장의 반무한·듀아멜·GUM은 06의 열선 응답 시간 보정으로 그대로 이어진다.</p>
+        <div class="callout"><strong>이 장의 핵심 숫자 한 줄 정리</strong><br>
+β = √(ρck) [W·s<sup>½</sup>/(m²·K)] — 스테인리스 7,999 · 구리 37,053 · 석영 1,499 · 폴리이미드 431 · 반무한 ΔT = 2q″√t/(β√π): 1 MW/m²·1 ms에서 스테인리스 4.46 K · 석영 23.8 K · 듀아멜 q″ = (β/√π)∫(dT/dτ)/√(t−τ)dτ, Cook–Felderman q″<sub>n</sub> = (2β/√π)ΣΔT/(√(t<sub>n</sub>−t<sub>i−1</sub>)+√(t<sub>n</sub>−t<sub>i</sub>)) · 20 kHz·0.05 K 잡음에서 원시 역산 ±79 kW/m² → 5점 평균 ±18 kW/m² · Fo < 0.255 → 편차 5.5 % · 열량계 q″ = ρcL·dT/dt (스테인리스 0.2 mm·50 K/s → 39.5 kW/m² · 구리 10 mm·2.5 K/s → 86.2 kW/m²) · 슬러그 열손실 h<sub>L</sub> 150 → 60 s에 −23 % · 가든 ΔT<sub>c</sub> = q″R²/(4kt), τ = 0.1729 ρcR²/k (R 1 mm·25 µm → 472 K@1 MW/m², 28.6 ms; 2R 5 mm → 179 ms) · 감도 0.0194 mV/(kW/m²) · 슈미트-보엘터 NIST 기준 0.1189 mV/(kW/m²), 6회 편차 ±0.7 % · 박막 열전퇴 72쌍 Pt/PtRh13 2.0×10⁻⁵ mV/(W/m²) · 880 °C · 3 MW/m² · 응답 0.978 s · 대역폭 ~3 kHz · 30 MW/m² 펄스 최고 880.85 °C · Cu/콘스탄탄 200쌍 0.0265 mV/(kW/m²) · R² 0.999 · 동축 열전대 l/d ≥ 10 · Fo<0.255 · ALTP 10 µs · 16 µs 복사 파 · 26 ms 대류 파 · 가든 154 ms · NIST VTBB 2973 K·F 0.011 → 50 kW/m² · ESR 0.04~42 kW/m² ±0.5 % · U: NIST 2.1 % vs 가든 6.43 % · 흑체 q″ = Fεσ(T<sub>bb</sub>⁴−T₀⁴) · GUM u<sub>c</sub> = 3.22 % → U = 6.43 % (k=2).</div>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — 참고문헌 30항목 (원문 그림 출처 11항목 — NASA TN D-6843 · NIST SP 250-65 공공 영역 2종 + 오픈액세스 9편 41종, CC BY 4.0 8편 · CC BY 3.0 1편 · 문헌값 6항목 · 표준·기준 5항목 · 유료 5항목)</p>
+        <ol class="sources-list">
+          <li>D. B. Lee, <b>Apollo Experience Report — Aerothermodynamics Evaluation</b>, NASA Technical Note TN D-6843 (1972). NASA NTRS 19720013937 — Fig 4(아폴로 열·압력 계측기 4종) 1종 (미국 정부 저작물 · 공공 영역)</li>
+          <li>B. K. Tsai, C. E. Gibson, A. V. Murthy, E. A. Early, D. P. DeWitt, <b>NIST Measurement Services: Heat-Flux Sensor Calibration</b>, NIST Special Publication 250-65 (2004). <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=841805">tsapps.nist.gov</a> — Fig 1(추적성)·Fig 2(VTBB)·Fig 3(Kendall ESR)·Fig 4(슈미트-보엘터)·Fig 5(교정 결과) 5종 (NIST · 공공 영역)</li>
+          <li>G. M. Carlomagno, L. De Luca, G. Cardone, T. Astarita, <b>Heat Flux Sensors for Infrared Thermography in Convective Heat Transfer</b>, <i>Sensors</i> 14(11) 21065 (2014). <a href="https://doi.org/10.3390/s141121065">doi:10.3390/s141121065</a> — Fig 1(가열 박막 열수지)·Fig 6(박막 센서 모형) 2종 (CC BY 3.0)</li>
+          <li>S. Zhang, Q. Wang, J. Li, X. Zhang, H. Chen, <b>Coaxial Thermocouples for Heat Transfer Measurements in Long-Duration High Enthalpy Flows</b>, <i>Sensors</i> 20(18) 5254 (2020). <a href="https://doi.org/10.3390/s20185254">doi:10.3390/s20185254</a> — Fig 1(동축 열전대)·Fig 2(Fo 한계)·Fig 4(2D 모델)·Fig 7(측면 전도)·Fig 15(아크 풍동)·Fig 16(온도·열유속)·Fig 17(동축 vs 열량계)·Fig 18(구리 열량계 온도 분포) 8종 (CC BY 4.0)</li>
+          <li>Z. Li, J. Yin, G. Wang, H. Liang, C. Zhang, <b>Dynamic Calibration of a Thin-Film Heat-Flux Sensor in Time and Frequency Domains</b>, <i>Sensors</i> 22(14) 5294 (2022). <a href="https://doi.org/10.3390/s22145294">doi:10.3390/s22145294</a> — Fig 1(구조)·Fig 5(실물)·Fig 8(레이저 시험 장치)·Fig 9(계단 응답)·Fig 12(30 MW/m² 펄스 응답)·Fig 15(주파수 응답) 6종 (CC BY 4.0)</li>
+          <li>H. Chen, T. Liu, N. Feng, Y. Shi, Z. Zhou, B. Dai, <b>Structural Design of Dual-Type Thin-Film Thermopiles and Their Heat Flow Sensitivity Performance</b>, <i>Micromachines</i> 14(7) 1458 (2023). <a href="https://doi.org/10.3390/mi14071458">doi:10.3390/mi14071458</a> — Fig 2(구조)·Fig 3(온도 분포)·Fig 8(실물·현미경)·Fig 9(IR 램프 시험)·Fig 10(정적 교정) 5종 (CC BY 4.0)</li>
+          <li>Y. Cui, H. Liu, H. Wang, S. Guo, E. Mingfeng, W. Ding, J. Yin, <b>Design and Fabrication of a Thermopile-Based Thin Film Heat Flux Sensor, Using a Lead–Substrate Integration Method</b>, <i>Coatings</i> 12(11) 1670 (2022). <a href="https://doi.org/10.3390/coatings12111670">doi:10.3390/coatings12111670</a> — Fig 1(단면·원리)·Fig 11(교정 장치) 2종 (CC BY 4.0)</li>
+          <li>J. Yu, J. Li, Q. Wang, X. Zhang, S. Zhang, <b>Numerical and Experimental Study on the Duration of Nozzle Starting of the Reflected High-Enthalpy Shock Tunnel</b>, <i>Applied Sciences</i> 12(6) 2845 (2022). <a href="https://doi.org/10.3390/app12062845">doi:10.3390/app12062845</a> — Fig 3(충격파 풍동)·Fig 5(E형 동축 열전대)·Fig 6a(CFD vs 실험 열유속) 3종 (CC BY 4.0)</li>
+          <li>Z. Li, G. Wang, J. Yin, H. Xue, J. Guo, <b>Development and Performance Analysis of an Atomic Layer Thermopile Sensor for Composite Heat Flux Testing in an Explosive Environment</b>, <i>Electronics</i> 12(17) 3582 (2023). <a href="https://doi.org/10.3390/electronics12173582">doi:10.3390/electronics12173582</a> — Fig 1(ALTP 원리)·Fig 4(충격 응답)·Fig 11(현장 장착)·Fig 14(ALTP 폭발 파형)·Fig 15(가든 폭발 파형) 5종 (CC BY 4.0)</li>
+          <li>T. Ikami, K. Fujita, H. Nagai, <b>Influence of Formulations on Characteristics of Ruthenium-Based Temperature-Sensitive Paints</b>, <i>Sensors</i> 22(3) 901 (2022). <a href="https://doi.org/10.3390/s22030901">doi:10.3390/s22030901</a> — Fig 1(TSP 원리)·Fig 3(교정 장치) 2종 (CC BY 4.0)</li>
+          <li>L. P. McLaughlin, H. F. Laubscher, J. Nguyen, L. Banh, J. Konings, <b>Development of Readily Available &amp; Robust High Heat Flux Gardon Gauges</b>, <i>SolarPACES Conf. Proc.</i> 2 (2023/2024). <a href="https://doi.org/10.52825/solarpaces.v2i.892">doi:10.52825/solarpaces.v2i.892</a> — Fig 1(가든 게이지 단면)·Fig 3(교정 곡선·잔차) 2종 (CC BY 4.0)</li>
+          <li>A. V. Murthy, B. K. Tsai, R. D. Saunders, <b>Radiative Calibration of Heat-Flux Sensors at NIST: Facilities and Techniques</b>, <i>J. Res. Natl. Inst. Stand. Technol.</i> 105(2) 259–271 (2000). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4872686/">PMC4872686</a> — VTBB·ESR·SPBB와 가든·슈미트-보엘터 비교</li>
+          <li>A. V. Murthy, B. K. Tsai, R. D. Saunders, <b>Comparative Calibration of Heat Flux Sensors in Two Blackbody Facilities</b>, <i>J. Res. NIST</i> 104(5) 487–493 (1999). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4878864/">PMC4878864</a> — 슈미트-보엘터 3개·가든 1개의 흑체로 비교</li>
+          <li>T. E. Nakos, <b>Description of Heat Flux Measurement Methods Used in Hydrocarbon and Propellant Fuel Fires at Sandia</b>, Sandia Report (2010). <a href="https://doi.org/10.2172/1005030">doi:10.2172/1005030</a> — 대류와 복사 감도가 다르다(슈미트-보엘터 대류 감도 약 12 % 낮음)</li>
+          <li>Z. Li, G. Wang, J. Yin, H. Xue, J. Guo, <b>Development and Performance Analysis of an Atomic Layer Thermopile Sensor…</b>, <i>Electronics</i> 12(17) 3582 (2023) — Table 1(ALTP 교정 불확도 6.43 %), 유속 민감도 71 % 오차(그림 수록)</li>
+          <li>H. Chen, Y. Wang, Z. Yi, B. Dai, B. Tang, <b>High-Sensitivity and -Stability Thin-Film Heat Flux Sensor Based on Transverse Thermoelectric Effect</b>, <i>Coatings</i> 13(9) 1610 (2023). <a href="https://doi.org/10.3390/coatings13091610">doi:10.3390/coatings13091610</a> — YBCO 횡 제벡 박막 센서(오픈액세스)</li>
+          <li>K. Huber, T. Rödiger, L. Bhatnagar, G. Paniagua, <b>Atomic Layer Thermopiles: Comprehensive static calibration, comparison and application in subsonic and supersonic flows</b>, <i>Int. J. Thermal Sciences</i> 183, 107881 (2022). <a href="https://doi.org/10.1016/j.ijthermalsci.2022.107881">doi:10.1016/j.ijthermalsci.2022.107881</a> — 복사/대류 감도 이전의 한계(유료·요약 인용)</li>
+          <li>J. M. Menezes, S. Bhat, <b>A coaxial thermocouple for shock tunnel applications</b>, <i>Rev. Sci. Instrum.</i> 81, 105110 (2010). <a href="https://doi.org/10.1063/1.3494605">doi:10.1063/1.3494605</a> — 마하 8 충격파 풍동, 응답 ~5 µs(유료·요약 인용)</li>
+          <li>D. E. Smith, J. V. Bubb, O. Popp, T. E. Diller, S. J. Hevey, <b>A Comparison of Radiation Versus Convection Calibration of Thin-Film Heat Flux Gauges</b>, ASME IMECE (1999). <a href="https://doi.org/10.1115/imece1999-1106">doi:10.1115/imece1999-1106</a> — 복사·대류 교정 감도가 ±11 % 안에서 일치(유료·요약 인용)</li>
+          <li>L. P. McLaughlin et al., <b>Flux Sensor Development and Calibration for Concentrating Solar Power Research and Commercial Heat Flux Measurement Applications</b>, Sandia/OSTI (2023). <a href="https://osti.gov/biblio/2004738">osti.gov/biblio/2004738</a> — 고열유속 가든 게이지 요구사항(>5,000 kW/m², 응답 <500 ms, U<5 %)</li>
+          <li><b>JCGM 100:2008 (GUM)</b> — Evaluation of measurement data — Guide to the expression of uncertainty in measurement. <a href="https://www.bipm.org/en/committees/jc/jcgm/publications">bipm.org</a> — 합성표준불확도·확장불확도(식 13)</li>
+          <li><b>B. K. Tsai et al., NIST SP 250-65 (2004)</b> — Heat-Flux Sensor Calibration — VTBB 전달 교정 절차, Table 5 불확도 예산(U = 2.1 %, k = 2). <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=841805">tsapps.nist.gov</a></li>
+          <li><b>NIST Special Publication 1031</b> — Round Robin Study of Total Heat Flux Gauge Calibration at Fire Laboratories (NIST · 공공 영역). <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication1031.pdf">nvlpubs.nist.gov</a></li>
+          <li><b>ISO 14934-3:2012</b> — Fire tests — Calibration and use of heat flux meters — Part 3: Secondary calibration method (유료 표준 · 그림 미수록)</li>
+          <li><b>ASTM E511-07(2015)</b> — Standard Test Method for Measuring Heat Flux Using a Copper, Constantan Circular Foil, Heat-Flux Transducer (유료 표준 · 그림 미수록)</li>
+          <li>R. Gardon, <b>An Instrument for the Direct Measurement of Intense Thermal Radiation</b>, <i>Rev. Sci. Instrum.</i> 24, 366 (1953). <a href="https://doi.org/10.1063/1.1770712">doi:10.1063/1.1770712</a> — 원형 호일 게이지의 원논문(유료 · 요약 인용)</li>
+          <li>P. R. N. Childs, J. R. Greenwood, C. A. Long, <b>Heat flux measurement techniques</b>, <i>Proc. IMechE Part C</i> 213, 655–677 (1999). <a href="https://doi.org/10.1177/095440629921300702">doi:10.1177/095440629921300702</a> — 열유속 측정법 분류와 선택 지침(유료 · 요약 인용)</li>
+          <li>T. E. Diller, <b>Heat Flux Measurement</b>, in <i>Mechanical Engineers&apos; Handbook</i>, 4th ed. (2015). <a href="https://doi.org/10.1002/9781118985960.meh407">doi:10.1002/9781118985960.meh407</a> — 게이지 분류·교정·오차(유료 · 요약 인용)</li>
+          <li>T. Alam, R. Kumar, <b>A review on thin film fast response heat transfer gauges</b>, <i>Rev. Sci. Instrum.</i> 92, 031301 (2021). <a href="https://doi.org/10.1063/5.0015932">doi:10.1063/5.0015932</a> — 박막 급속 응답 게이지 총론(유료 · 요약 인용)</li>
+          <li>T. J. Whalen, S. J. Laurence, E. C. Marineau, H. Ozawa, <b>A Green&apos;s function approach to heat-flux estimation from temperature-sensitive paint measurements</b>, <i>Meas. Sci. Technol.</i> 32, 114006 (2021). <a href="https://doi.org/10.1088/1361-6501/ac16ee">doi:10.1088/1361-6501/ac16ee</a> — TSP 다층 Green 함수 열유속 역산(유료 · 요약 인용)</li>
+        </ol>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="meas-ch04-ir-thermography.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 2 · 04 IR 열화상 — 적외선 열화상 · 고온계로 온도를 찍는 법</span>
+        </a>
+        <a class="next" href="index.html#sup2m-outline">
+          <span class="k">별책 2 목차</span>
+          <span class="t">별책 2 · 정밀 계측 총람 — 4개 부 · 01~14번 (01 압력 계측 · 02 PSP · 03 열전대·RTD · 04 IR 열화상 · 05 열유속 · 12 TDLAS · 14 고체연료 초음파)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
