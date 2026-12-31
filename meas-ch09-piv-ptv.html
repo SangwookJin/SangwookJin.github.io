@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 2 · 09 PIV · PTV — 입자의 변위로 속도장 전체를 재는 법 — 바람과 불의 공학</title>
+<meta name="description" content="별책 2 「정밀 계측 총람」 09 PIV · PTV(입자영상 · 입자추적 유속계) 단독 장 — PIV 한 줄 원리 u = Δx/(MΔt)와 측정 사슬 · 추적 입자 물리(스토크스 완화 시간 τ_p = ρ_p d_p²/(18μ) · 스토크스 수 Stk &lt; 0.1 · 슬립 보정 C_c · 침강 · Mie 산란 · DEHS·TiO₂·유리구) · 레이저 시트와 광학계(이중 펄스 Nd:YAG 532 nm · 원통 렌즈 시트 · 동기화 · Δt 설계 2~8 px · 입자 영상 직경 2~3 px) · 영상 기록(이중 프레임·프레임 스트래들링 · sCMOS·고속 CMOS · 피크 록킹 · 조사 창·겹침) · PIV 상호상관(조사 창 · FFT · 다중 패스 · 창 변형 · 3점 가우시안 서브픽셀 · 보편 이상치 검정) · PTV와 라그랑주 추적(최근접 이웃 · 예측-보정 · Shake-The-Box 4D-PTV) · 확장 기법(스테레오 PIV Scheimpflug · 토모그래픽 PIV MART · micro-PIV 브라운 운동 · TR-PIV kHz) · 압력장 역산(운동량 방정식 · 물질 가속도 · 푸아송 · Taylor 가정) · 적용 사례(날개 후류·박리 · 초음속 제트·충격파 셀 · 잠수함 SUBOFF · 프로펠러 끝 와류 · 충돌 제트 · 화염 · 미세 채널 · NASA 풍동 PIV) · 설치·정렬·시딩 체크리스트·증상표 · GUM 불확도(피크 록킹·시차·τ_p·상관 통계) · 손계산 5문항 · 원문 그림 44종(MDPI CC BY 4.0 21편 40종 · NASA 공공 영역 4종) + 자체 계산 10종 + 개념도 2종 + 표 16종 + 수식 카드 21 + 스크립트·CSV 4종 + A4 PDF.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/meas-ch09-piv-ptv.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 2 · 09 PIV · PTV — 입자의 변위로 속도장 전체를 재는 법">
+<meta property="og:description" content="입자의 변위 Δx = u·Δt에서 속도장 전체를 재는 PIV·PTV 한 분야를 추적 입자·레이저 시트·피크 록킹·상호상관·창 변형·Shake-The-Box·스테레오·토모·micro·TR-PIV·압력 역산·사례까지 — 원문 그림 44종 · 수식 카드 21 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF.">
+<meta property="og:url" content="https://sangwookjin.github.io/meas-ch09-piv-ptv.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/meas-ch09-f01-nasa-piv-airfoil.jpg">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:section" content="별책 2 · 정밀 계측 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<style>
+  .fig-src-line { color: var(--ink-muted); }
+  .fig-label-line { color: var(--ink-soft); }
+  .prose code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 2 · 09 PIV · PTV — 입자의 변위로 속도장 전체를 재는 법",
+  "description": "입자의 변위 Δx = u·Δt에서 속도장 전체를 재는 PIV·PTV 한 분야를 추적 입자·레이저 시트·피크 록킹·상호상관·창 변형·Shake-The-Box·스테레오·토모·micro·TR-PIV·압력 역산·사례까지 — 원문 그림 44종 · 수식 카드 21 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "url": "https://sangwookjin.github.io/meas-ch09-piv-ptv.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/meas-ch09-piv-ptv.html",
+  "image": "https://sangwookjin.github.io/assets/img/meas-ch09-f01-nasa-piv-airfoil.jpg",
+  "articleSection": "별책 2 · 정밀 계측 총람",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "바람과 불의 공학", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2m-outline">별책 2 목차</a>
+      <a href="downloads.html">📥 PDF 내려받기</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <article class="vol1">
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-sup">별책 · 현장 매뉴얼과 수식 사전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#sup2m-outline">별책 2 · 정밀 계측 총람</a>
+        </nav>
+        <p class="eyebrow">별책 2 · 정밀 계측 총람 · 09 (확장편 · 2026-12-31)</p>
+        <span class="chip">별책 2 · 09</span>
+        <h1>PIV · PTV — 입자의 변위로 <span style="white-space:nowrap">속도장 전체를 재는 법</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 31. 발행</span>
+          <span>약 60분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">06편의 핫와이어는 한 점의 속도를, 07·08편의 슐리렌·간섭계는 빛의 꺾임과 위상으로 <strong>밀도장</strong>을 쟀다. <strong>PIV(입자영상 유속계)</strong>는 한 화면의 <strong>속도장 전체</strong>를 한 번에 찍는다 — 유동에 아주 작은 추적 입자를 뿌리고, 얇은 레이저 시트로 비추고, 아주 짧은 간격 Δt로 두 장을 찍으면 입자의 화소 변위 Δx가 속도 u = Δx/(MΔt)가 된다. 이 장은 추적 입자 물리(스토크스 수 Stk &lt; 0.1, 완화 시간 τ_p = ρ_p d_p²/(18μ), Mie 산란)에서 출발해 <strong>이중 펄스 Nd:YAG(532 nm)와 원통 렌즈 시트</strong>, 동기화와 Δt 설계(변위 2~8 px), 입자 영상 직경 2~3 px와 <strong>피크 록킹</strong>, 조사 창과 FFT 상호상관·다중 패스·<strong>창 변형</strong>·3점 가우시안·이상치 검정, <strong>PTV와 Shake-The-Box</strong>, <strong>스테레오·토모·micro·시간분해 PIV</strong>, 속도장에서 압력을 되찾는 <strong>푸아송 역산</strong>, 날개·충격파·제트·화염·미세유체·NASA 풍동 사례까지 열다섯 부로 정리했다 — 원문 그림 44종(MDPI CC BY 4.0 21편 40종 · NASA 공공 영역 4종)과 자체 계산 10종, 개념도 2종, 표 16종, 수식 카드 21장, 손계산 예제 5문항, 파이썬 스크립트·CSV 4종, A4 PDF.</p>
+      </header>
+
+      <div class="callout">
+        <strong>📄 A4 판 PDF(특집 챕터) 내려받기 — 원문 그림 44종과 수식 카드·손계산 예제로 확장</strong>
+        이 장의 A4 특집 챕터 <a href="downloads/meas-ch09-piv-ptv-a4.pdf" download>meas-ch09-piv-ptv-a4.pdf</a>를 함께 올렸다. PDF에는 이 글과 같은 원문 그림 44종(MDPI CC BY 4.0 21편 40종 · NASA 공공 영역 4종) · 자체 계산 10종 · 개념도 2종 · <strong>수식 카드 21장</strong> · <strong>손계산 예제 5문항</strong> · <strong>설치·정렬·시딩 체크리스트·증상표·GUM 불확도 예산</strong> · <strong>참고문헌 30항목</strong>이 모두 들어 있다. 다른 배포 PDF는 <a href="downloads.html">📥 PDF 내려받기</a> 페이지에 모아 두었다.
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-31</strong> — 별책 2 「정밀 계측 총람」에 <strong>09 PIV · PTV 단독 장</strong>을 새로 올렸다(총 편수 260 → 261편). 3부(광학 시각화 · 유속장)의 세 번째 항목으로, PIV 한 줄 원리(u = Δx/(MΔt)) · 추적 입자 물리(스토크스 완화 시간·스토크스 수·슬립 보정·침강·Mie 산란) · 레이저 시트와 이중 펄스 Nd:YAG·동기화·Δt 설계 · 입자 영상 직경 2~3 px와 피크 록킹 · 조사 창·FFT 상호상관·다중 패스·창 변형·3점 가우시안·보편 이상치 검정 · PTV와 Shake-The-Box · 스테레오·토모그래픽·micro·시간분해 PIV · 압력장 역산(운동량 방정식·물질 가속도·푸아송) · 날개 후류·초음속 제트·잠수함·프로펠러·충돌 제트·화염·미세 채널·NASA 풍동 사례 · GUM 불확도·체크리스트·증상표까지 깊게 다뤘다. 기존 01~08과 별책 1, 5편(광학 시각화)은 본문을 그대로 둔다.</p>
+
+      <div class="prose">
+
+        <h2 id="sec1">1. 질문 — 점 측정에서 2D·3D 속도장 전체로</h2>
+        <h3 id="s1-1">1-1 그림 먼저 — NASA 글렌 결빙풍동, 피칭 에어포일 위의 PIV (2015)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f01-nasa-piv-airfoil.jpg" width="1150" height="862" loading="lazy" decoding="async" alt="NASA 글렌 결빙풍동에서 피칭 에어포일 윗면에 초록 레이저 시트를 비추는 PIV 장면">
+          <figcaption>그림 9-1. NASA 글렌 연구센터 <strong>결빙풍동(Icing Research Tunnel)</strong>에서 <strong>피칭(pitching) 에어포일 윗면</strong>의 PIV를 찍는 순간 — 초록색 레이저 시트 면이 날개 윗면을 가로지르고, 그 위로 흩뿌려진 <strong>추적 입자(미스트)</strong>가 시트를 지나며 빛난다. NASA는 이 사진을 이렇게 적는다 — 「PIV는 풍동에서 널리 쓰는 레이저 기반 유속 측정법이며, 이 실험은 <strong>동적 실속(dynamic stall)</strong>을 억제해 회전익 항공기의 속도·효율·기동성을 높이는 연구의 일부」다. 날개가 움직이는 중에도 짧은 펄스로 입자를 멈춰 찍으면, 그 순간 <strong>날개 주위 속도장 전체</strong>가 한 장에 담긴다 — 점 측정기(피토·핫와이어)로는 할 수 없는 일이다. 필름 시트 가장자리의 고운 입자 구름이 「유동이 지금 어디로 얼마나 빠르게 가는가」를 품고 있다. <span class="fig-src-line">NASA Glenn Research Center, <i>GRC-2015-C-03761 — Particle-image Velocimetry (PIV): PIV performed on the upper surface of a pitching airfoil in the NASA Glenn Icing Research Tunnel</i> (2015-05-12) · <a href="https://images.nasa.gov/details/GRC-2015-C-03761">images.nasa.gov ID GRC-2015-C-03761</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>PIV</b> = 입자영상 유속계 — 입자의 변위로 속도장을 재는 법 · <b>pitching airfoil</b> = 피칭 에어포일 — 받음각이 시간에 따라 변하는 날개 단면 · <b>icing research tunnel</b> = 결빙 풍동 — 얼음·미스트 조건을 만드는 풍동 · <b>dynamic stall</b> = 동적 실속 — 날개가 급히 받음각을 키울 때 박리가 늦게 일어났다가 급히 붙는 현상 · <b>laser sheet</b> = 레이저 시트 — 얇게 펴진 초록색 빛의 면(532 nm)</span></figcaption>
+        </figure>
+        <p>그림 9-1 한 장이 이 장의 절반이다. 날개 윗면을 가로지르는 초록색 평면이 <strong>레이저 시트</strong>이고, 그 속을 지나는 밝은 점 하나하나가 <strong>추적 입자</strong>다. 입자는 유동을 그대로 따라가고(작고 가벼워야 한다), 빛을 받으면 카메라 쪽으로 빛을 되쏜다(Mie 산란). 카메라가 아주 짧은 간격 Δt를 두고 두 장을 찍으면, 같은 입자가 장마다 조금씩 옮겨 간 자리가 <strong>변위 Δx</strong>이고, 그 자리의 속도는 u = Δx/(MΔt)다.</p>
+        <p>점 측정과 무엇이 다른가를 먼저 짚어 두자. <strong>피토관</strong>은 압력을 재서 베르누이로 속도를 얻는다(01편). <strong>핫와이어</strong>는 가는 열선이 냉각되는 정도로 한 점의 속도와 난류를 재고(06편), <strong>LDV/LDA</strong>는 레이저 두 빔의 간섭 무늬를 입자가 지나는 도플러 주파수로 한 점의 속도를 잰다(10편). 셋 다 <strong>한 점</strong>이고, 탐침을 움직여 점을 이어야 한다. PIV는 <strong>한 화면(수십~수천 개의 점)을 한 번에</strong> 재고, 시간 분해 PIV는 그것을 초당 수천~수만 장 반복한다. 대가는 셋이다 — ① 탐침이 없으니 <strong>시딩(입자 뿌리기)</strong>이 필요하고, ② 화상 처리(상호상관·서브픽셀·검증)가 계산의 절반이며, ③ 입자가 유동을 못 따라가거나(스토크스 수) 화소가 부족하면(피크 록킹) 계통 오차가 생긴다.</p>
+        <p>이 장에서 다루는 것을 한 문장씩으로 먼저 구분해 두자. ① <strong>2D2C PIV</strong>는 카메라 하나·평면 시트로 평면의 두 성분(u, v)을 잰다 — 가장 흔하다. ② <strong>2D3C 스테레오 PIV</strong>는 두 카메라를 각도 α로 벌려 평면의 세 성분(u, v, w)을 잰다(7부). ③ <strong>3D3C 토모그래픽 PIV</strong>는 체적을 비추고 4대 이상의 카메라로 3차원 속도장을 재구성한다(MART). ④ <strong>PTV·Shake-The-Box</strong>는 평균 창이 아니라 <strong>입자 하나하나의 궤적</strong>을 잇는다(6부). ⑤ <strong>micro-PIV·TR-PIV</strong>는 현미경 아래(µm)와 시간 축(kHz)으로 확장한다(7부).</p>
+        <h3 id="s1-2">1-2 이야기 전에 그림 먼저 — PIV 측정 사슬</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-c01-signal-chain.jpg" width="1700" height="1078" loading="lazy" decoding="async" alt="PIV 측정 사슬 개념도(유동장→입자→레이저 시트→화상 쌍→상호상관→서브픽셀→속도장→파생)">
+          <figcaption>그림 9-2. PIV의 측정 사슬 — 위 줄 ①~④는 <strong>유동이 입자의 변위로 바뀌는 과정</strong>, 아래 줄 ⑤~⑧은 <strong>화상 쌍이 속도장·압력으로 바뀌는 과정</strong>이다. ① 유동장의 속도 u·v·w가 ② 추적 입자(d_p, ρ_p, τ_p, 스토크스 수 Stk)를 움직이고, ③ 레이저 시트(이중 펄스 Nd:YAG, 532 nm, 간격 Δt)가 그 입자를 ④ 화상 쌍(입자 영상 직경 2~3 px, 변위 2~8 px)으로 찍는다. ⑤ 조사 창(IA 32×32 px, 50 % 겹침) 안 입자 무리의 FFT 상호상관 R(s)에서 피크를 찾고, ⑥ 3점 가우시안 서브픽셀과 이상치 제거·상관 통계 불확도로 다듬어, ⑦ u = Δx/(MΔt)의 속도장을 얻고, ⑧ 압력·와도·TKE·POD/DMD·3D 재구성으로 넓힌다. 각 상자 아래 붉은 글(⚠)이 그 단계에서 값이 틀어지는 곳이다. <span class="fig-src-line">자체 계산 · piv_ptv_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>u, v, w</b> = 속도의 세 성분 [m/s] · <b>Δx = u·Δt</b> = 입자 변위 = 속도 × 시간 간격 · <b>d_p, ρ_p, τ_p</b> = 입자 지름·밀도·완화 시간 · <b>Stk</b> = 스토크스 수 — 입자가 유동을 따라가는지 재는 수 · <b>Nd:YAG</b> = 네오디뮴 야그 레이저 — 532 nm 이중 펄스 · <b>Δt</b> = 두 레이저 펄스의 간격 [µs] · <b>d_pi</b> = 입자 영상 직경 [px] — 2~3 px가 최적 · <b>IA</b> = 조사 창(interrogation area) [px] · <b>FFT</b> = 고속 푸리에 변환 — 상호상관을 계산 · <b>R(s)</b> = 상호상관 함수 — 변위에서 피크 · <b>M</b> = 배율 — 화소당 길이 [m/px] · <b>TKE</b> = 난류 운동에너지 — 속도 요동의 분산 · <b>POD / DMD</b> = 고유 직교 분해 · 동적 모드 분해 — 유동 구조 분해</span></figcaption>
+        </figure>
+        <p>이 사슬에서 <strong>어렵고 돈이 드는 것은 카메라가 아니라 「입자가 유동을 그대로 따라갔는지, 화소가 그 변위를 정확히 담았는지」</strong>다. 같은 PIV 화상에서 평균 속도장은 누구나 얻지만, 난류 강도를 5 % 안쪽으로 말하려면 — 입자의 완화 시간 τ_p와 유동의 가속도(입자 지연), 입자 영상 직경(피크 록킹), 변위 크기(무작위 오차), 배율과 시차(보정), 그리고 조사 창 크기(공간 평균)를 하나씩 확인해야 한다. 2~5부와 11~12부가 전부 그 이야기다.</p>
+        <div class="callout"><strong>이 장의 다섯 질문</strong><br>
+① PIV는 입자의 변위에서 어떻게 속도가 되고, 입자는 무엇을 써야 유동을 따라가는가 — u = Δx/(MΔt), 스토크스 수 Stk &lt; 0.1(1~2부) · ② 레이저 시트와 이중 펄스·동기화는 어떻게 세우고 Δt는 어떻게 정하는가 — 변위 2~8 px(3부) · ③ 화상 기록에서 입자 영상 직경 2~3 px와 피크 록킹은 왜 중요한가(4부) · ④ 상호상관·다중 패스·창 변형·서브픽셀·이상치 제거는 어떻게 하며, PTV·Shake-The-Box는 무엇이 다른가(5~6부) · ⑤ 스테레오·토모·마이크로·시간분해 PIV와 PIV 압력 역산은 무엇을 어떤 가정으로 얻는가(7~8부)</div>
+        <h3 id="s1-3">1-3 먼저 용어부터 — 이 장에서 되풀이되는 여덟 단어</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-1. PIV·PTV 계측의 기본 용어 — 영어 · 우리말 · 뜻 · 전형값</caption>
+            <thead><tr><th scope="col">용어(영어)</th><th scope="col">우리말 풀이</th><th scope="col">뜻 · 왜 중요한가</th><th scope="col">단위 · 전형값</th></tr></thead>
+            <tbody>
+              <tr><td>seeding</td><td>시딩(입자 뿌리기)</td><td>유동에 추적 입자를 균일하게 뿌리는 일. 입자의 크기·밀도·농도가 측정의 절반을 정한다.</td><td>— · 기체 DEHS 0.3~1 µm · 액체 PS 1~5 µm</td></tr>
+              <tr><td>tracer particle</td><td>추적 입자</td><td>유동을 따라가며 빛을 되쏘는 작은 입자. 작으면 잘 따라가고 크면 빛을 많이 쏜다(맞바꿈).</td><td>d_p · 0.3~50 µm</td></tr>
+              <tr><td>Δt (pulse separation)</td><td>펄스 간격</td><td>두 화상 사이의 시간. 변위 Δx = M·u·Δt가 2~8 px가 되게 정한다.</td><td>µs · 1~1000 µs</td></tr>
+              <tr><td>interrogation area (IA)</td><td>조사 창</td><td>상호상관을 하는 작은 창(보통 32×32 px). 창 안 입자 무리의 평균 변위를 얻는다.</td><td>px · 16~64 px · 50 % 겹침</td></tr>
+              <tr><td>cross-correlation</td><td>상호상관</td><td>창 A와 창 B를 겹쳐 밀어 보며 가장 잘 맞는 이동량(피크)을 찾는 계산. FFT로 빠르게 한다.</td><td>— · R(s) 피크</td></tr>
+              <tr><td>sub-pixel</td><td>서브픽셀(화소 아래)</td><td>피크 주위 세 점을 곡선(가우시안)으로 맞춰 화소의 1/10 수준까지 변위를 읽는 것.</td><td>px · 0.01~0.05 px 정밀도</td></tr>
+              <tr><td>particle image diameter</td><td>입자 영상 직경 d_pi</td><td>카메라 화면에 맺힌 입자 점의 크기. 2~3 px가 최적 — 더 작으면 피크 록킹, 크면 흐려진다.</td><td>px · 2~3 px</td></tr>
+              <tr><td>peak locking</td><td>피크 록킹</td><td>변위가 정수 화소에 달라붙는 계통 편향. 입자 영상이 1 px보다 작을 때 심하다.</td><td>px · d_pi ≥ 2 px이면 &lt; 0.02 px</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">용어는 첫 등장 때 우리말로 풀고 영어 원문을 괄호에 병기한다. 단위는 SI와 실무 단위(px, µs, µm)를 함께 쓴다.</p>
+        </figure>
+        <h3 id="s1-4">1-4 한 줄 원리 — Δx = M·u·Δt, 그리고 배율·시간의 곱</h3>
+        <div class="callout">
+          <strong>식 (1) — PIV의 기본식 — 입자의 변위가 속도가 된다</strong><br>
+          <img src="assets/img/meas-ch09-eq01.svg" alt="식 (1)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          화소 변위 Δx[px]를 배율 M[px/m]으로 나누면 실제 변위[m]가 되고, 그것을 두 화상 사이의 시간 Δt[s]로 나누면 속도 u[m/s]가 된다. 배율은 보정판(격자)으로 정하는 <strong>화소당 길이</strong>다 — 시야 100 mm를 1024 px로 찍으면 M = 10.24 px/mm(1 px = 97.7 µm)이고, Δt = 20 µs에 Δx = 4 px면 u = 4×97.7 µm/20 µs = 19.5 m/s다. 이 장의 모든 계산은 이 한 줄과 그 앞뒤(입자·화상·상관)에서 나온다.
+        </div>
+        <p>이 식에서 실무의 세 손잡이가 바로 보인다. ① <strong>배율 M</strong>은 시야(FOV)와 화소 수가 정한다 — 큰 시야를 담으려면 M이 작아지고, 같은 Δx가 더 큰 변위(m)를 뜻한다. ② <strong>Δt</strong>는 속도에 맞춰 바꾸는 유일한 손잡이다 — 빠른 유동에는 µs, 느린 유동에는 수백 µs~ms. ③ <strong>Δx의 정밀도</strong>는 화상의 품질(입자 영상 직경·노출·노이즈)과 알고리즘(서브픽셀)이 정한다. 0.05 px의 변위 오차는 Δx = 4 px에서 1.25 %, Δx = 1 px에서 5 %의 속도 오차가 된다 — 그래서 <strong>변위를 충분히 크게(2~8 px) 두라</strong>고 말하는 것이다.</p>
+
+        <h2 id="sec2">2. 추적 입자(Seeding) 물리 — 스토크스 수 · 완화 시간 · Mie 산란</h2>
+        <h3 id="s2-1">2-1 그림 먼저 — 입자는 빛을 얼마나 되쏘는가 (Mie 산란)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f02-mie-cross-section.jpg" width="1300" height="1015" loading="lazy" decoding="async" alt="DEHS 입자의 산란 단면적 대 입자 반지름/파장 곡선">
+          <figcaption>그림 9-3. DEHS(디에틸헥실 세바케이트, 굴절률 1.45, 650 nm) 구형 입자 하나의 <strong>산란 단면적을 입자 반지름/파장으로 그린 곡선</strong> — 가로축은 입자 반지름을 파장으로 나눈 값(10⁻²~10¹), 세로축은 산란 단면적(파장² 단위, 10⁻¹⁵~10⁵). 작은 입자(반지름 ≪ λ, 왼쪽)에서는 <strong>레이리 한계</strong>로 산란 단면적이 반지름의 6제곱에 비례해 급격히 줄고(기울기 6), 입자가 파장만 해지면(가운데) <strong>Mie 산란</strong>의 굴절·간섭이 겹쳐 곡선이 완만해지며 큰 입자(오른쪽)에서는 기하학적 단면적(πr²)에 가까워진다. PIV 입자(0.3~1 µm)는 532 nm 파장의 1/5~1보다 작아 <strong>산란이 약하지만 그래도 레이저·카메라로 충분히 보이는</strong> 경계에 있다 — 이것이 「작아야 따라가고, 커야 빛난다」는 맞바꿈의 정체다. <span class="fig-src-line">A. Fischer, <i>Imaging Flow Velocimetry with Laser Mie Scattering</i>, Applied Sciences 7(12) 1298 (2017), Fig 1 · <a href="https://doi.org/10.3390/app7121298">doi:10.3390/app7121298</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>scattering cross-section</b> = 산란 단면적 — 입자가 빛을 되쏘는 유효 면적 · <b>particle radius / wavelength</b> = 입자 반지름 ÷ 파장 (무차원 크기 변수) · <b>DEHS</b> = 디에틸헥실 세바케이트 — 기체 유동 PIV의 표준 오일 입자 · <b>refractive index 1.45</b> = 굴절률 1.45 (650 nm) · <b>Rayleigh / Mie</b> = 레이리 한계(작은 입자) / 미 산란(파장만 한 입자)</span></figcaption>
+        </figure>
+        <p>입자가 빛을 되쏘는 양은 <strong>산란 단면적 C_sca</strong>로 잰다. 레이저 세기 I₀[W/m²]가 입자에 닿으면 입자가 모든 방향으로 되쏘는 빛의 세기는 대략 I₀·C_sca에 비례한다. 문제는 이 C_sca가 입자 지름의 <strong>6제곱</strong>에 가깝게 줄어든다는 점이다(레이리 영역) — 지름을 절반으로 하면 빛이 1/64로 약해진다. 그래서 입자를 무작정 작게 할 수 없다. 반대로 지름을 두 배로 하면 빛은 수십 배 밝아지지만 완화 시간 τ_p는 <strong>지름의 제곱</strong>으로 커져(식 2) 유동을 못 따라간다. PIV 입자 선택은 언제나 이 두 곡선(빛의 세기 ∝ d⁶, 지연 시간 ∝ d²) 사이의 좁은 골짜기다.</p>
+        <div class="callout">
+          <strong>식 (6) — Mie 산란 — 크기 변수 x_M과 산란 단면적 C_sca</strong><br>
+          <img src="assets/img/meas-ch09-eq06.svg" alt="식 (6)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          입자 지름과 파장의 비 x_M = πd_p/λ가 <strong>Mie 크기 변수</strong>다. x_M ≪ 1이면 레이리 영역(산란 ∝ d_p⁶/λ⁴), x_M ≈ 1이면 Mie 영역(Q_sca가 진동하며 커짐), x_M ≫ 1이면 기하학적 광학(Q_sca → 2, 빛은 입자 단면 πd_p²/4의 두 배를 가로막는다). PIV 입자(0.3~1 µm, 532 nm)는 x_M ≈ 1.8~5.9로 Mie 영역 — <strong>레이리보다 훨씬 밝고</strong>, 입자 지름·굴절률·파장에 따라 산란량이 완만하게 변한다. DEHS(굴절률 1.45)는 TiO₂(2.5~2.7)보다 산란이 약하지만 값싸고 응집이 적다.
+        </div>
+        <h3 id="s2-2">2-2 스토크스 항력과 완화 시간 — τ_p = ρ_p d_p²/(18 μ)</h3>
+        <div class="callout">
+          <strong>식 (2) — 스토크스 완화 시간 — 입자가 유동에 적응하는 시간</strong><br>
+          <img src="assets/img/meas-ch09-eq02.svg" alt="식 (2)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          지름 d_p·밀도 ρ_p인 작은 구가 점성계수 μ인 유체 속에서 스토크스 항력(3πμd_p·Δu)을 받으며 유동과 속도 차이 Δu를 줄여 가는 특성 시간이 <strong>완화 시간 τ_p</strong>다(ρ_p d_p²/(18μ)). 공기(μ = 1.81×10⁻⁵ Pa·s) 속 DEHS 입자(d = 1 µm, ρ_p = 912 kg/m³)면 τ_p = 912×(10⁻⁶)²/(18×1.81×10⁻⁵) = <strong>2.80 µs</strong>다. 입자가 유동보다 얼마나 늦는지는 「유동이 변하는 시간」과 τ_p의 비로 정해진다.
+        </div>
+        <div class="callout">
+          <strong>식 (3) — 입자 응답과 스토크스 수 — Stk = τ_p·U/L ≪ 0.1</strong><br>
+          <img src="assets/img/meas-ch09-eq03.svg" alt="식 (3)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          유동이 어느 순간 계단처럼 바뀌면 입자 속도는 u_p(t) = u[1 − exp(−t/τ_p)]로 따라붙는다 — τ_p 뒤 63 %, 3τ_p 뒤 95 %, 4.6τ_p 뒤 99 %다. 유동의 특성 길이 L(경계층 두께·모델 앞전 반지름·충격파 간격 등)과 속도 U로 무차원화한 <strong>스토크스 수 Stk = τ_p·U/L</strong>가 입자가 유동을 따라가는지의 척도다. 실무 기준은 <strong>Stk &lt; 0.1</strong>(보통 &lt; 0.05~0.1)이며, τ_p가 d_p²에 비례하므로 입자 지름을 절반으로 하면 스토크스 수가 1/4로 준다.
+        </div>
+        <p>그림 9-4가 바로 이 응답을 주파수로 본 것이다. 입자가 유동의 사인파 변화(주파수 f)를 얼마나 따라가는지는 ωτ_p = 2πfτ_p가 1을 넘는 순간부터 무너진다. DEHS(τ_p 약 2~3 µs)는 10 kHz(ωτ_p ≈ 0.15)까지 진폭 오차 1 % 이내로 따라가지만, 100 kHz(ωτ_p ≈ 1.5)에서는 진폭이 20 % 이상 줄고 위상이 크게 늦는다. 난류의 작은 소용돌이(고주파)를 재려면 <strong>τ_p가 더 작은 입자</strong>가 필요하고, 그 순간 산란 광량이 줄어 카메라·레이저 세기가 아쉬워진다.</p>
+        <h3 id="s2-3">2-3 그림 먼저 — 입자는 유동의 주기적 변화를 따라갈 수 있는가</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f03-particle-response.jpg" width="1300" height="602" loading="lazy" decoding="async" alt="DEHS와 TiO2 입자의 주파수별 진폭·위상 추종 오차 곡선">
+          <figcaption>그림 9-4. 사인파 유동(주파수 0~10,000 Hz)에 대한 <strong>입자 추종 오차</strong> — (a) 진폭의 편차 ΔA/A [%], (b) 위상의 지연 Δφ [rad]. DEHS(검은 실선)와 TiO₂(초록 점선) 두 재료를 비교했다. 낮은 주파수에서는 오차가 0이지만, <strong>ωτ_p ≈ 1</strong>이 되는 무릎(DEHS는 수 kHz, TiO₂는 그보다 낮은 주파수)을 넘으면 진폭이 급격히 줄고 위상이 −π/2 rad(90°)를 향해 늦는다. 이 곡선 하나가 「완화 시간 τ_p가 곧 주파수 대역폭」임을 보여 준다 — 10 kHz 난류 성분까지 믿으려면 τ_p ≤ 2~3 µs(DEHS 1 µm급)가 필요하다. <span class="fig-src-line">A. Fischer, <i>Imaging Flow Velocimetry with Laser Mie Scattering</i>, Applied Sciences 7(12) 1298 (2017), Fig 8 · <a href="https://doi.org/10.3390/app7121298">doi:10.3390/app7121298</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ΔA/A</b> = 진폭의 상대 편차 — 입자가 진폭을 얼마나 놓치는가 · <b>Δφ</b> = 위상 지연 [rad] — 입자가 유동보다 얼마나 늦는가 · <b>frequency</b> = 유동 변화의 주파수 [Hz] · <b>DEHS</b> = 디에틸헥실 세바케이트 오일 입자 · <b>TiO₂</b> = 이산화티타늄 고체 입자 — 무거워 더 일찍 못 따라간다</span></figcaption>
+        </figure>
+        <p>식 3의 「계단 응답」을 주파수 영역으로 옮기면 그림 9-4가 된다. 1차 저주파 통과 필터(시정수 τ_p)와 같은 꼴이라, 차단 주파수는 f_c = 1/(2πτ_p)다 — DEHS 1 µm(τ_p 2.8 µs)면 f_c ≈ 57 kHz다. 즉 <strong>PIV로 재는 속도는 입자 응답으로 한 번 걸러진 값</strong>이고, 유동의 난류 스펙트럼이 그 위로 올라가면 PIV는 실제보다 완만하게 본다. 풍동의 충격파(µs 이하의 급변)나 연소의 고주파 요동(수 kHz~수십 kHz)에서는 이 필터를 의식해야 한다.</p>
+        <h3 id="s2-4">2-4 아주 작은 입자의 슬립 보정 — C_c (Cunningham)</h3>
+        <div class="callout">
+          <strong>식 (4) — 슬립 보정 계수 — 1 µm 이하에서 공기가 「연속체」가 아니다</strong><br>
+          <img src="assets/img/meas-ch09-eq04.svg" alt="식 (4)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          입자 지름이 공기 분자의 평균자유행로(λ_mfp ≈ 68 nm)에 가까워지면(Kn = 2λ_mfp/d_p > 0.1) 공기는 입자 주변을 「미끄러지는」 것처럼 보여 실제 항력이 스토크스 식보다 작다. 그 보정이 <strong>Cunningham 슬립 보정 계수 C_c</strong>다. d_p = 1 µm면 Kn = 0.136으로 C_c = 1.171 — 완화 시간이 17 % 길어진다(2.80 → 3.28 µs). 0.3 µm면 C_c ≈ 1.6까지 커진다. 나노 입자(TiO₂ 30~50 nm)를 초음속 PIV에 쓰는 경우 이 보정이 수십 %를 바꾼다.
+        </div>
+        <h3 id="s2-5">2-5 침강 — 가라앉지 않을 만큼 작게</h3>
+        <div class="callout">
+          <strong>식 (5) — 스토크스 침강 속도 — 중력에 끌려 내려가는 속도</strong><br>
+          <img src="assets/img/meas-ch09-eq05.svg" alt="식 (5)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          입자가 중력으로 가라앉는 종말 속도는 스토크스 항력과 부력의 평형으로 정한다. 공기(ρ_f = 1.225) 속 TiO₂(ρ_p = 4230) d = 1 µm면 v_s = 0.16 mm/s — 10 m/s 유동의 10⁻⁵ 수준이라 무시할 수 있다. 그러나 d = 20 µm 유리구(ρ_p 2500)를 물속에서 쓰면 v_s ≈ 0.33 mm/s로 커지고(물의 μ가 1×10⁻³로 공기보다 55배 크니 실제로는 d 10 µm에서 0.05 mm/s), 정지 유동에서 입자가 가라앉거나 관벽에 붙는 문제가 생긴다. 「입자는 유동을 따라가되 가라앉지 않을 만큼 작게」가 액체 PIV의 기준이다.
+        </div>
+        <h3 id="s2-6">2-6 입자 밀도와 빛 산란 — 촘촘함의 한계</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f04-seeding-spacing.jpg" width="1300" height="1167" loading="lazy" decoding="async" alt="시딩 입자 농도에 따른 평균 자유 거리/입자 지름 곡선">
+          <figcaption>그림 9-5. 시딩 입자 농도에 따른 <strong>평균 자유 거리 ÷ 입자 지름</strong> — 가로축은 입자 수 농도(10⁷~10¹³ 1/m³), 세로축은 입자 사이 평균 거리를 입자 지름으로 나눈 값(10¹~10⁵). 검은 실선이 d_p = 1 µm, 초록 점선이 0.4 µm다. 같은 농도에서 입자가 작을수록 「지름의 몇 배 떨어져 있는가」가 커지고(점선이 위), 농도를 10배 올리면 평균 거리가 절반 이하(10⁻¹/³ ≈ 0.46배)로 줄어든다. PIV 조사 창(수십~수백 µm) 안에 입자가 8~12개 이상 들어가려면 이 자유 거리가 <strong>창 크기/4 이하</strong>여야 한다 — 입자 농도와 크기를 정하는 첫 번째 산수다. <span class="fig-src-line">A. Fischer, <i>Imaging Flow Velocimetry with Laser Mie Scattering</i>, Applied Sciences 7(12) 1298 (2017), Fig 7 · <a href="https://doi.org/10.3390/app7121298">doi:10.3390/app7121298</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>mean free distance / d_p</b> = 평균 자유 거리 ÷ 입자 지름 · <b>particle concentration</b> = 입자 수 농도 [1/m³] — 단위 체적의 입자 수 · <b>1 µm · 0.4 µm</b> = 입자 지름 두 가지 경우</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f05-seeding-density.jpg" width="1300" height="628" loading="lazy" decoding="async" alt="시딩 농도에 따른 유체 밀도 변화와 체적 비율 그래프">
+          <figcaption>그림 9-6. 시딩이 유동 자체를 바꾸지 않는가 — 입자 농도(10⁷~10¹³ 1/m³)에 따른 (a) <strong>유체 평균 밀도의 변화 Δρ_fluid [%]</strong>, (b) <strong>시딩이 차지하는 체적 비율 [%]</strong>. DEHS(검은 실선)와 TiO₂(초록 점선) 모두 농도 10¹⁰ 1/m³(1 cm³당 10⁴개)까지는 Δρ &lt; 0.1 %, 체적 비율 &lt; 10⁻⁴ %로 <strong>유동에 아무 영향이 없다</strong>. 10¹³ 1/m³의 극한 농도에서도 TiO₂의 체적 비율은 0.01 % 수준이다. 시딩이 유동을 바꾸는 문제(입자 부하)는 보통 <strong>무게가 아니라 유동장에 뿌려진 총량</strong>과 응집(agglomeration)에서 생긴다 — 입자가 뭉치면 유효 지름이 커져 따로 따라가고 산란이 들쭉날쭉한다. <span class="fig-src-line">A. Fischer, <i>Imaging Flow Velocimetry with Laser Mie Scattering</i>, Applied Sciences 7(12) 1298 (2017), Fig 6 · <a href="https://doi.org/10.3390/app7121298">doi:10.3390/app7121298</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Δρ_fluid</b> = 유체 평균 밀도의 변화 [%] · <b>volume percentage</b> = 입자가 차지하는 체적 비율 [%] · <b>particle concentration</b> = 입자 수 농도 [1/m³] · <b>DEHS · TiO₂</b> = 오일 입자 · 이산화티타늄 입자</span></figcaption>
+        </figure>
+        <h3 id="s2-7">2-7 그림 먼저 — 입자 크기·재료별 완화 시간 한 장</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-own1-seeding-response.jpg" width="1700" height="726" loading="lazy" decoding="async" alt="입자 지름·재료별 완화 시간과 침강 속도 그래프">
+          <figcaption>그림 9-7. <strong>입자 크기와 재료가 정하는 완화 시간과 침강 속도</strong> (자체 계산) — (a) 입자 지름 d_p 0.2~50 µm(log)에 대한 스토크스 완화 시간 τ_p [µs] (DEHS 912 · 물 998 · TiO₂ 4230 · 유리 2500 kg/m³). 빨간 점선은 Stk = 0.1의 한계(τ = 0.1·L/U: U 10 m/s, L 10 mm → 100 µs) — 이 선 아래에 있으면 입자가 유동을 따라간다. 동그라미(흰 원)는 슬립 보정 C_c를 넣은 유효 완화 시간으로, 1 µm 아래에서 곡선보다 위로 뜬다(식 4). 1 µm DEHS는 2.8 µs(보정 3.3 µs)로 한계 아래지만, 10 µm 물방울은 55 µs로 아슬아슬하고, 50 µm 물방울은 1,400 µs로 <strong>유동을 거의 못 따라간다</strong>. (b) 같은 입자의 침강 속도 v_s [mm/s] — 1 µm DEHS는 0.027 mm/s(무시), 20 µm 유리구는 3 mm/s로 이미 상승기류 없이는 가라앉는다. 재료 밀도가 4~5배(TiO₂·유리 vs 오일)면 같은 크기에서 τ_p도 4~5배다. <span class="fig-src-line">자체 계산 · piv_ptv_calcs.py · 자체 계산 · piv_ptv_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>τ_p</b> = 완화 시간 [µs] — 입자가 유동에 적응하는 시간 · <b>d_p</b> = 입자 지름 [µm] · <b>Stk = 0.1 한계</b> = 스토크스 수 0.1 (따라가는가의 실무 기준) · <b>C_c (흰 원)</b> = 슬립 보정을 넣은 유효 완화 시간 · <b>v_s</b> = 스토크스 침강 속도 [mm/s]</span></figcaption>
+        </figure>
+        <h3 id="s2-8">2-8 충격파를 지나는 입자 — 이완 길이 ξ_p</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-own6-shock-relaxation.jpg" width="1700" height="800" loading="lazy" decoding="async" alt="M=2 충격파 뒤 완화 시간별 입자 속도 이완 곡선">
+          <figcaption>그림 9-8. <strong>M = 2 수직 충격파 뒤 입자의 이완</strong> (자체 계산) — 유동이 충격파를 지나면 속도가 U₁ = 681 m/s에서 U₂ = 255 m/s로 급히 줄고(정상충격파 M = 2, T₂ = 486 K), 입자는 관성 때문에 그 감속을 <strong>τ_p의 시간만큼 늦게</strong> 따라간다: u_p/U₂ = 1 − exp(−x/ξ_p), ξ_p = τ_p·U₂. τ_p = 0.3 µs(작은 TiO₂)면 ξ_p = 0.08 mm로 충격파에 바짝 붙어 멈추지만, 2 µs(DEHS)면 ξ_p = 0.51 mm, 5 µs면 1.28 mm로 <strong>충격파 뒤 첫 1~2 mm의 속도를 실제보다 높게</strong> 읽게 된다. 초음속 PIV에서 충격파 바로 뒤 한두 벡터를 신뢰하지 말라는 이유가 이 그림이다 — 「τ_p ≤ 1 µs 또는 충격파 뒤 2 mm를 버릴 것」. <span class="fig-src-line">자체 계산 · piv_ptv_calcs.py · 자체 계산 · piv_ptv_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>u_p/U₂</b> = 입자 속도 ÷ 충격파 뒤 유동 속도 · <b>x</b> = 충격파 뒤 거리 [mm] · <b>ξ_p = τ_p·U₂</b> = 이완 길이 — 입자가 63 % 따라붙는 거리 · <b>90 % 추종</b> = 입자 속도가 유동의 90 %가 되는 선</span></figcaption>
+        </figure>
+        <h3 id="s2-9">2-9 무엇을 쓸까 — 기체 유동과 액체 유동의 입자 선택</h3>
+        <p>입자 선택은 「유동(기체·액체·연소), 속도, 온도, 얼마나 작은 소용돌이까지 볼 것인가」의 네 조건으로 정해진다. 기체 유동의 표준은 <strong>DEHS 오일 입자</strong>(0.3~1 µm, Laskin 노즐 발생기)이고, 연소·고온·초음속에는 <strong>TiO₂·Al₂O₃·SiO₂ 고체 분말</strong>(유동층·사이클론 발생기)을 쓴다. 물·액체 PIV에는 <strong>중성 부력에 가까운 폴리스티렌(PS) 형광 입자</strong>(1~10 µm)나 <strong>유리구·은코팅 중공구(HGS)</strong>(10~50 µm)를 쓴다. 고체 입자는 액체의 슬립·증발 문제가 없지만 <strong>응집</strong>이 잘 되므로 건조·필터(1 µm)·분산장치가 품질을 좌우한다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-2. 추적 입자 재료 비교 — 밀도 · 전형 지름 · 완화 시간(공기) · 침강 · 주 용도</caption>
+            <thead><tr><th scope="col">재료</th><th scope="col">밀도 ρ_p [kg/m³]</th><th scope="col">전형 d_p [µm]</th><th scope="col">τ_p (공기) [µs]</th><th scope="col">특징 · 주 용도</th></tr></thead>
+            <tbody>
+              <tr><td>DEHS (오일)</td><td>912</td><td>0.3~1</td><td>0.25~2.8 (슬립 0.4~3.3)</td><td>기체 유동 표준 · Laskin 노즐 · 10 kHz 난류까지</td></tr>
+              <tr><td>올리브유 · 파라핀</td><td>~910</td><td>1~3</td><td>2.8~25</td><td>값싼 대안 · 큰 시야 풍동(저속)</td></tr>
+              <tr><td>물 · 안개</td><td>998</td><td>1~5</td><td>2.8~70</td><td>가습·수증기·물 분무 · 증발 주의</td></tr>
+              <tr><td>TiO₂ (루타일)</td><td>4230</td><td>0.3~1</td><td>1.2~13 (슬립 1.5~14)</td><td>연소·고온·초음속 · 응집 주의 · 건조·필터</td></tr>
+              <tr><td>Al₂O₃ · SiO₂</td><td>2200~3950</td><td>0.5~2</td><td>3.4~70</td><td>고온 유동 · 초음속 · 연소</td></tr>
+              <tr><td>폴리스티렌 (PS)</td><td>1050</td><td>1~10 (물)</td><td>— (액체)</td><td>중성 부력 근접 · 형광 염색 · micro-PIV 0.5~2 µm</td></tr>
+              <tr><td>유리구 · 중공유리(HGS)</td><td>2500 · 250~600</td><td>10~50 (물)</td><td>— (액체)</td><td>액체·수조 PIV · 레이저 시트 산란 · 은코팅</td></tr>
+              <tr><td>나노 TiO₂ (30~50 nm)</td><td>4230</td><td>0.03~0.05</td><td>0.01~0.03 (슬립 큼)</td><td>초음속·극초음속(τ 0.4~0.6 µs급) — 응집으로 실효 지름 커짐</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">τ_p는 스토크스 식 ρ_p d_p²/(18μ), 공기 μ = 1.81×10⁻⁵ Pa·s 기준. 괄호는 C_c 슬립 보정을 넣은 유효값. 액체 유동(물 μ = 1×10⁻³)에서는 같은 입자라도 τ_p가 55배 작다 — 그래서 물속에서는 10~50 µm 입자를 쓸 수 있다.</p>
+        </figure>
+        <div class="callout"><b>입자 선택의 세 문장 요약</b><br>
+① <strong>따라가게</strong> — Stk = τ_p U/L &lt; 0.1 (d_p²에 비례, 슬립 C_c로 1 µm 아래는 더 큼). ② <strong>빛나게</strong> — 레이저 세기와 f/#로 산란을 벌충, d_pi 2~3 px를 맞춘다. ③ <strong>떠 있게</strong> — 침강 v_s ≤ 0.01 U, 응집·증발·독성을 확인한다.</div>
+
+        <h2 id="sec3">3. 레이저 시트와 광학계 — 이중 펄스 Nd:YAG · 빔 시트 · 동기화 · Δt 설계</h2>
+        <h3 id="s3-1">3-1 그림 먼저 — PIV의 기본 배치</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f06-piv-principle.jpg" width="1300" height="916" loading="lazy" decoding="async" alt="PIV 기본 배치도(추적 입자 발생기, 레이저 시트, 카메라, 입자 경로)">
+          <figcaption>그림 9-9. PIV의 <strong>기본 배치</strong> — 아래쪽 <strong>추적 입자 발생기(tracer particle generator)</strong>가 뿌린 입자가 유동(왼쪽에서 오른쪽)을 따라 흐른다. 레이저에서 나온 빛을 <strong>원통 렌즈</strong>로 펴서 만든 얇은 <strong>레이저 시트(light sheet)</strong>가 시험부를 가로지르고, 시트를 지나는 입자가 빛을 산란해 밝은 점이 된다. 카메라가 시트를 <strong>수직으로</strong> 바라보며, 펄스 A(t₁)와 B(t₂ = t₁+Δt)에 맞춰 한 장에 반씩 나눠(이중 프레임) 또는 두 장으로 찍는다. 같은 입자가 화상 A에는 왼쪽, B에는 오른쪽(이동 경로)으로 나타나 두 장의 변위 Δx가 속도 u = Δx/(M·Δt)가 된다. <span class="fig-src-line">S. Li, J. Guo, Z. Chi, B. Zhao, S. Zhao, <i>Analysis of Flow Field Characteristics of the Propane Jet Combustion Flame</i>, Fire 6(12) 464 (2023), Fig 2 · <a href="https://doi.org/10.3390/fire6120464">doi:10.3390/fire6120464</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>tracer particle generator</b> = 추적 입자 발생기 — 시딩(시드) 장치 · <b>laser</b> = 레이저 — 이중 펄스 광원 · <b>light sheet</b> = 레이저 시트 — 얇게 펴진 빛의 면 · <b>particles</b> = 추적 입자 — 유동을 따라가는 작은 입자 · <b>particle path</b> = 입자 이동 경로 · <b>camera</b> = 카메라 — 시트에 수직으로 배치 · <b>t1 · t2</b> = 펄스 A·B의 시각 (간격 Δt)</span></figcaption>
+        </figure>
+        <p>그림 9-9가 PIV의 교과서 배치다. 부품은 다섯 가지다 — ① <strong>레이저</strong>(이중 펄스 Nd:YAG, 532 nm 파장의 2배음), ② <strong>시트 광학계</strong>(원통 렌즈 + 구면 렌즈로 빔을 얇은 면으로 펴고 두께·초점을 맞춤), ③ <strong>카메라</strong>(시트에 수직으로, 렌즈·밴드패스 필터(532 nm) 장착), ④ <strong>동기 장치(Synchronizer)</strong>(레이저 Q-switch와 카메라 노광을 µs·ns 단위로 맞춤), ⑤ <strong>시딩 장치</strong>다. 여기에 보정판(격자)과 격자 영상을 찍을 기준면이 더해진다.</p>
+        <h3 id="s3-2">3-2 그림 먼저 — 평면 PIV · 레이저 경로 · 토모 4카메라 · 시딩 장치 한 장</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f07-piv-layout-laser.jpg" width="1200" height="1272" loading="lazy" decoding="async" alt="표준 PIV 개략도·레이저 경로 사진·토모 4카메라 배치·시딩 장치 종합 그림">
+          <figcaption>그림 9-10. 실험실 PIV의 전모 — (a) <strong>표준 PIV</strong>의 개략도: Nd:YAG 레이저 → 시트 광학계 → 테스트 섹션 → 카메라(직각) → 데이터 수집, (b) <strong>레이저 빔 경로의 실제 사진</strong>(초록 시트가 시험부를 가로지름), (c) <strong>토모그래픽 PIV의 4카메라 배치</strong>, (d) <strong>입자 시딩 장치</strong>(압력 용기·분산기·노즐), (e) 와류관(vortex tube) 데이터용 레이저 조명 도식, (f) 에어포일 데이터용 조명 도식. 한 장 안에 「평면 PIV의 표준」과 「체적 PIV로의 확장」이 같이 들어 있어, 카메라 수와 조명 방식만 바뀌면 같은 원리로 3차원까지 간다는 것을 보여 준다. <span class="fig-src-line">B. Carlson, A. H. Ullah, J. Estevadeordal, <i>Experimental Investigation of Vortex-Tube Streamwise-Vorticity Characteristics and Interaction Effects with a Finite-Aspect-Ratio Wing</i>, Fluids 5(3) 122 (2020), Fig 4 · <a href="https://doi.org/10.3390/fluids5030122">doi:10.3390/fluids5030122</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Nd:YAG laser</b> = 네오디뮴 야그 이중 펄스 레이저 · <b>sheet optics</b> = 시트 광학계 — 빔을 얇은 면으로 · <b>test section</b> = 시험부 — 시험 모델과 유동이 있는 곳 · <b>camera</b> = 카메라 · <b>data acquisition</b> = 데이터 수집 장치 · <b>tomographic camera arrangement</b> = 토모그래픽 PIV 4카메라 배치 · <b>seeding system</b> = 시딩 장치 — 압력 용기·분산기·노즐 · <b>vortex tube</b> = 와류관 — 스트림와이즈 와류 발생기 · <b>airfoil</b> = 에어포일 — NACA0012 날개 단면 · <b>laser beam path</b> = 레이저 빔 경로 (실제 사진)</span></figcaption>
+        </figure>
+        <h3 id="s3-3">3-3 그림 먼저 — NASA 에임스 40×80 풍동의 레이저 시트 준비 (1993)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f07b-nasa-ames-lightsheet.jpg" width="1150" height="767" loading="lazy" decoding="async" alt="NASA 에임스 40x80 풍동에서 ADP 나셀에 레이저 시트를 준비하는 1993년 사진">
+          <figcaption>그림 9-11. 1993년 NASA 에임스 <strong>40×80 ft 아음속 풍동</strong> — 프랫앤휘트니 <strong>고급 덕트 추진기(ADP)</strong> 시험 모델의 나셀 안에서 엔지니어들이 <strong>레이저 시트</strong>를 준비하는 장면(사진: Tom Trower). 왼쪽에서 푸른 레이저 광 시트가 나셀 입구를 비추고, NASA 기록은 「유동 가시화 시험을 위해 레이저 광 시트를 준비하는 중」이라고 적는다. 큰 풍동에서는 시트가 시험부를 가로지르는 <strong>평면</strong>을 정하고, 모델 주위에 시딩을 뿌려 그 면을 찍는다 — 9-1의 글렌 결빙풍동 사진과 같은 일을 22년 먼저 찍은 셈이다. 광 시트의 푸른색은 파장(아르곤 레이저)에 따른 것이고, PIV가 쓰는 Nd:YAG 532 nm는 초록색이다. <span class="fig-src-line">NASA Ames Research Center (photo: Tom Trower), <i>ARC-1993-AC93-0237-120 — Pratt &amp; Whitney Advanced Ducted Propulsor test in the NASA Ames 40×80 ft Subsonic Wind Tunnel: engineers preparing a laser light sheet for a flow visualization test</i> (1993-05-13) · <a href="https://images.nasa.gov/details/ARC-1993-AC93-0237-120">images.nasa.gov ID ARC-1993-AC93-0237-120</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>40×80 ft wind tunnel</b> = NASA 에임스 40×80 ft(12×24 m) 아음속 풍동 · <b>laser light sheet</b> = 레이저 광 시트 — 유동 가시화를 위한 얇은 빛의 면 · <b>advanced ducted propulsor (ADP)</b> = 고급 덕트 추진기 — 나셀 안 팬을 가진 시험 모델 · <b>flow visualization</b> = 유동 가시화 — 시트 면 위 입자의 산란으로 흐름을 보는 것</span></figcaption>
+        </figure>
+        <h3 id="s3-4">3-4 그림 먼저 — 고속 카메라와 모델·레이저·카메라 배치</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f08-highspeed-piv-setup.jpg" width="1300" height="764" loading="lazy" decoding="async" alt="윙팁 플래퍼 실험의 고속 카메라와 PIV 레이저 배치 도식">
+          <figcaption>그림 9-12. 날개 끝 <strong>플래퍼(wingtip flapper)</strong> 실험의 고속 카메라·PIV 배치 — 왼쪽에 <strong>팬텀(Phantom) 고속 카메라</strong> 두 대(위·아래)가 <strong>윙 모델</strong>을 향하고, 오른쪽에서 <strong>레이저</strong>가 시트가 되어 모델 뒤쪽을 비춘다. 아래 모델 도식에는 받음각·플래퍼 각도·x·y·z 좌표가 표시되어 있다. 위상 잠금(phase-locked) PIV로 날갯짓 주기(20 Hz)의 27개 위상에서 2D 속도장을 찍어, 날개 끝 와류의 중심과 강도를 추적했다. 고속 카메라는 <strong>같은 위상의 순간</strong>을 여러 주기에 걸쳐 모아 평균할 수 있게 해 준다. <span class="fig-src-line">L. Zhao, S. Shkarayev, E. Su, <i>Aerodynamics of a Wing with a Wingtip Flapper</i>, Fluids 3(2) 29 (2018), Fig 4 · <a href="https://doi.org/10.3390/fluids3020029">doi:10.3390/fluids3020029</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Phantom camera</b> = 팬텀 고속 카메라 — 위·아래 두 대 · <b>wing model</b> = 윙 모델 — 윙팁 플래퍼가 달린 날개 · <b>laser</b> = 레이저 — 시트 광원 · <b>PIV camera</b> = PIV 카메라 · <b>x · y · z</b> = 좌표축 — 흐름·수직·스팬 방향 · <b>phase-locked</b> = 위상 잠금 — 주기 운동의 같은 위상에서 촬영</span></figcaption>
+        </figure>
+        <h3 id="s3-5">3-5 이중 펄스 Nd:YAG와 시트 광학 — 원통 렌즈 · 빔 웨이스트 · 시트 두께</h3>
+        <p>PIV의 광원은 <strong>이중 펄스 Nd:YAG 레이저</strong>가 표준이다. 주파수 2배음(2ω)으로 1064 nm를 532 nm 초록빛으로 바꾸고, 두 개의 공진기(dual cavity)에서 펄스 A와 B를 연달아 쏜다. 펄스 폭은 5~10 ns — 이 짧은 시간 동안에는 100 m/s의 입자도 1 µm도 움직이지 않아(모션 블러 0) <strong>입자를 얼려 찍는다</strong>. 펄스 에너지는 10~400 mJ, 반복률은 10~15 Hz(일반) 또는 kHz(고속·TR-PIV). 두 펄스 사이의 간격 Δt는 1 µs~수 ms까지 전자적으로 맞춘다(동기 장치가 Q-switch 신호와 카메라 노광을 함께 보냄).</p>
+        <p><strong>시트 광학계</strong>는 빛을 얇은 면으로 펴는 부분이다. 원통 렌즈(볼록)가 빔을 한 방향으로 펴고, 구면 렌즈가 그 방향과 수직으로 초점을 맞춘다. 만들어지는 시트는 가운데 <strong>빔 웨이스트(가장 얇은 목)</strong>가 있고 초점 거리로 두께와 길이를 맞바꾼다 — 0.5~2 mm 시트가 일반적이다. 시트가 두꺼우면 시트 깊이 방향의 속도 변화가 화상에 섞여(면외 손실) 상관 피크가 낮아지고, 너무 얇으면 시야 가장자리에서 빛이 모자란다. 시트를 <strong>모델 앞/뒤로 살짝 옮겨</strong> 벽 반사·모델 산란을 피하고, 카메라에는 532 nm <strong>밴드패스 필터</strong>를 달아 주변광과 모델 반사를 거른다.</p>
+        <h3 id="s3-6">3-6 광원과 카메라 — 무엇을 고를까</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-3. PIV 광원과 카메라 — 사양 · 특징 · 쓰는 곳</caption>
+            <thead><tr><th scope="col">장치</th><th scope="col">전형 사양</th><th scope="col">특징</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>이중 펄스 Nd:YAG (532 nm)</td><td>10~400 mJ/펄스 · 10~15 Hz · 5~10 ns</td><td>가장 밝고 짧은 펄스 — 입자를 얼림 · 표준</td><td>2D2C·스테레오·토모 PIV 대부분</td></tr>
+              <tr><td>이중 펄스 Nd:YLF (527 nm)</td><td>20~60 mJ · 1~10 kHz</td><td>고반복률 — 긴 펄스로 에너지 분배</td><td>시간분해(TR) PIV · 고속 제트·연소</td></tr>
+              <tr><td>연속파(CW) 레이저 + 촬상(chop)</td><td>수 W · 연속</td><td>값싸고 다루기 쉬움 · 노출 길어 모션 블러</td><td>교실 실험·고속도로·마이크로 PIV</td></tr>
+              <tr><td>LED 펄스</td><td>고휘도 · µs 펄스</td><td>안전·소형·저가 · 광량 부족</td><td>체적 PIV·교육·현장</td></tr>
+              <tr><td>sCMOS 카메라</td><td>2048×2048 · 6.5 µm · 50~100 fps(이중 프레임)</td><td>높은 동적범위·양자효율 · 요즘 표준</td><td>2D2C·스테레오·토모 PIV</td></tr>
+              <tr><td>고속 CMOS</td><td>1024×1024 · 1~20 kHz</td><td>연속 촬영(TR-PIV) · 저장·대역폭 한계</td><td>시간분해 PIV · kHz 난류·화염</td></tr>
+              <tr><td>CCD(구형)</td><td>1024×1280 · 이중 노광</td><td>프레임 전송 느림 · 이중 노광 단일 프레임</td><td>옛 문헌·이중 노출 PIV</td></tr>
+              <tr><td>밴드패스 필터(532 nm)</td><td>FWHM 10 nm</td><td>주변광·모델 반사·화염 발광을 차단</td><td>대부분의 PIV(특히 연소·금속 모델)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">「이중 프레임」은 한 번의 노광 사이클에서 A·B를 연달아 읽는 모드(프레임 스트래들링), 「이중 노출」은 한 장에 A·B를 겹쳐 찍는 옛 방식(방향 모호·자기상관)이다(4부).</p>
+        </figure>
+        <h3 id="s3-7">3-7 단일 노출/이중 프레임 — 화상 쌍을 어떻게 받는가</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f09-single-double-frame.jpg" width="1300" height="348" loading="lazy" decoding="async" alt="단일 노출 이중 프레임 PIV의 상호상관 흐름 도식">
+          <figcaption>그림 9-13. <strong>단일 노출/이중 프레임(single-exposure/double-frame)</strong> 흐름 — 왼쪽 창 A의 입자 무리(격자 위 파란 점)와 오른쪽 창 B의 입자 무리(조금 이동)를 <strong>상호상관(cross-correlation)</strong>하면 가운데 «상관 지도»에 피크 하나가 선다. 피크의 위치 (Δx, Δy)가 그 창 안 입자 무리의 평균 변위다. (아래 예: A에서 B로 (x+2, y+1)만큼 이동 → 상관 지도의 피크가 오른쪽 아래 2번째 칸에 나타남.) 이 방식은 A·B를 <strong>따로</strong> 찍으므로 변위의 <strong>부호(방향)</strong>를 알 수 있다 — 옛 이중 노출(한 장에 A·B를 겹침)은 자기상관이라 좌우 대칭으로 두 개의 피크가 생겨 방향을 구분하지 못했다. <span class="fig-src-line">S. Li, J. Guo, Z. Chi, B. Zhao, S. Zhao, <i>Analysis of Flow Field Characteristics of the Propane Jet Combustion Flame</i>, Fire 6(12) 464 (2023), Fig 3 · <a href="https://doi.org/10.3390/fire6120464">doi:10.3390/fire6120464</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>frame A · frame B</b> = 화상 A(펄스 t₁) · 화상 B(펄스 t₂) · <b>t = t₁, t = t₁ + Δt</b> = 두 펄스의 시각과 간격 · <b>cross-correlation</b> = 상호상관 — A와 B를 밀어 보며 가장 잘 맞는 이동량 찾기 · <b>shift Δx, Δy</b> = 변위 — 피크가 가리키는 이동량</span></figcaption>
+        </figure>
+        <h3 id="s3-8">3-8 입자 영상의 크기 — 기하학적 지름과 회절 한계</h3>
+        <div class="callout">
+          <strong>식 (7) — 입자 영상 직경 — 기하학적 상과 회절 무늬의 제곱합</strong><br>
+          <img src="assets/img/meas-ch09-eq07.svg" alt="식 (7)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          카메라 화소에 맺히는 입자 점의 지름 d_pi[px]는 두 몫의 제곱합이다 — ① 입자 자체를 확대한 <strong>기하학적 지름 M·d_p</strong>, ② 렌즈 구경(f/#)이 만드는 <strong>에어리(Airy) 회절 무늬</strong> 2.44(1+M)λ·f/#. 여기서 f/#는 렌즈 조리개 값이다. 예: M = 0.2(1 px = 5 µm), d_p = 1 µm → 기하 0.2 px로 아주 작고, λ 532 nm·f/8 → 회절 2.44×1×532 nm×8 ≈ 10.4 µm ≈ 2.1 px. 즉 <strong>작은 입자에서는 회절이 지름을 정한다</strong> — 조리개를 조이면(f/# ↑) 회절 점이 커지고(2~3 px로 키움), 열면(f/# ↓) 빛이 많이 들지만 점이 1 px 아래로 작아져 피크 록킹이 온다.
+        </div>
+        <p>실무 공식은 「<strong>d_pi ≈ 2~3 px</strong>」이다. 너무 작으면(≤ 1 px) 입자 영상이 화소에 제대로 샘플링되지 않아 <strong>피크 록킹</strong>(4-5절)이 커지고, 너무 크면(≥ 4~5 px) 입자가 번져 창 안에서 서로 겹치고 상관 피크가 넓어져 정밀도가 떨어진다. 원하는 d_pi는 <strong>조리개 f/#</strong>로 맞춘다 — 회절 항이 f/#에 비례하기 때문이다. 회절 항에 (1+M)이 붙는 것은 상측 개구수를 물측으로 환산한 것으로, 배율이 작은 풍동 PIV(M ≪ 1)에서는 거의 1이다.</p>
+        <h3 id="s3-9">3-9 Δt 설계 — 변위가 2~8 px가 되게</h3>
+        <div class="callout">
+          <strong>식 (8) — Δt 설계 — 변위 2~8 px(최적 4 px)로 δt를 정한다</strong><br>
+          <img src="assets/img/meas-ch09-eq08.svg" alt="식 (8)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          Δt를 정하는 기준은 속도가 아니라 <strong>화소 변위</strong>다. 너무 작으면(Δx &lt; 1~2 px) 무작위 오차(0.05 px)의 상대 몫이 커지고, 너무 크면(Δx > 창의 1/4~1/3) 입자가 창 밖으로 나가거나(면외·손실) 창 안의 속도 구배가 변위를 번지게 한다. 그래서 <strong>Δx ≈ 2~8 px, 최적 약 4 px</strong>(IA 32 px의 1/4)가 표준이다. 최고 속도 u_max에서 8 px를 넘지 않게 Δt를 정하면, 가장 느린 곳은 1~2 px가 되어 정밀도가 떨어진다 — 그래서 <strong>속도 동적 범위(최고/최저)</strong>는 8 px/2 px = 4:1 수준이고, 64 px 창·창 변형으로 더 넓힌다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-own2-dt-design.jpg" width="1700" height="848" loading="lazy" decoding="async" alt="유속과 펄스 간격의 Δt 설계 도표(변위 2~8 px 허용 띠)">
+          <figcaption>그림 9-14. <strong>Δt 설계 도표</strong> (자체 계산) — 배율 M = 10 px/mm(1 px = 0.1 mm, 시야 ~100 mm / 1024 px)에서, 세로축 유속 U[0.1~1000 m/s]와 가로축 펄스 간격 Δt[1~10,000 µs]의 관계. 파란 띠가 <strong>변위 2~8 px 허용 구간</strong>(가운데 실선이 최적 4 px)이고, 빨간 점은 piv_dt_design.csv의 U별 최적 Δt다. U = 20 m/s면 Δt = 10~40 µs(최적 20 µs), U = 500 m/s(마하 ~1.5)면 Δt = 0.4~1.6 µs로 <strong>이중 펄스 Nd:YAG의 최소 간격(µs 이하)까지 내려간다</strong>. 반대로 0.1 m/s 풍동이면 Δt = 2~8 ms로 카메라 프레임 속도(수백 Hz)가 아니라 <strong>레이저 반복률</strong>이 병목이 된다. <span class="fig-src-line">자체 계산 · piv_ptv_calcs.py · 자체 계산 · piv_ptv_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>U</b> = 유속 [m/s] · <b>Δt</b> = 펄스 간격 [µs] · <b>변위 2~8 px 허용 띠</b> = Δx = M·U·Δt가 2~8 px가 되는 구간 · <b>최적 4 px</b> = IA 32 px의 1/4 — 무작위 오차와 구배 손실의 균형</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-4. Δt 설계 예 — U별 최적 펄스 간격 (M = 10 px/mm, Δx = 4 px)</caption>
+            <thead><tr><th scope="col">유속 U [m/s]</th><th scope="col">Δt 최소 (2 px) [µs]</th><th scope="col">Δt 최적 (4 px) [µs]</th><th scope="col">Δt 최대 (8 px) [µs]</th><th scope="col">쓰는 흐름 · 예</th></tr></thead>
+            <tbody>
+              <tr><td>0.1</td><td>2000</td><td>4000</td><td>8000</td><td>자연 대류 · 아주 느린 수조</td></tr>
+              <tr><td>0.5</td><td>400</td><td>800</td><td>1600</td><td>물탱크 · 연기 트레이서</td></tr>
+              <tr><td>2</td><td>100</td><td>200</td><td>400</td><td>풍동 저속 · 건물 모형</td></tr>
+              <tr><td>10</td><td>20</td><td>40</td><td>80</td><td>풍동 표준 · 날개 후류</td></tr>
+              <tr><td>20</td><td>10</td><td>20</td><td>40</td><td>풍동 고속 · 프로펠러 후류</td></tr>
+              <tr><td>50</td><td>4</td><td>8</td><td>16</td><td>압축성 아음속 · 터보기계</td></tr>
+              <tr><td>100</td><td>2</td><td>4</td><td>8</td><td>마하 0.3 · 급제트</td></tr>
+              <tr><td>200</td><td>1</td><td>2</td><td>4</td><td>마하 0.6 · 초음속 노즐</td></tr>
+              <tr><td>500</td><td>0.4</td><td>0.8</td><td>1.6</td><td>마하 1.5 · 초음속 경계층</td></tr>
+              <tr><td>1000</td><td>0.2</td><td>0.4</td><td>0.8</td><td>마하 3 · 초음속 제트</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">piv_dt_design.csv(13행)의 값을 표로 옮겼다. Δt &lt; 1 µs는 Nd:YAG 이중 펄스의 전자 지연 한계에 가깝고, Δt > 1 ms는 연속파·고속 셔터·LED의 영역이다. 실제로는 시트 두께 안에서의 면외 이동(Δz = w·Δt)도 Δt 상한을 정한다 — w = 1 m/s, 시트 1 mm, 허용 Δz 0.2 mm면 Δt ≤ 200 µs.</p>
+        </figure>
+        <div class="callout"><b>동기화와 Δt의 검증 — 찍기 전에 세 가지를 확인</b><br>
+① <strong>펄스 간격 정확도</strong> — 동기 장치의 지연(µs)을 오실로스코프 또는 광검출기로 확인(±1 % 이내). ② <strong>변위 확인</strong> — 첫 화상으로 Δx가 2~8 px인지(입자 경로 길이) 직접 보고 Δt를 고친다. ③ <strong>면외 손실</strong> — 시트 두께(0.5~2 mm) 안에서 Δz = w·Δt가 시트의 1/4을 넘으면 상관 피크가 낮아진다 — 시트를 두껍게 하거나 3D(스테레오·토모) 또는 3성분 시간분해로 간다.</div>
+
+        <h2 id="sec4">4. 영상 기록 — 이중 노출/프레임 스트래들링 · CMOS · 입자 영상 2~3 px · 피크 록킹</h2>
+        <h3 id="s4-1">4-1 그림 먼저 — 조사 창(IA)을 바꾸면 벡터장이 어떻게 변하는가</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f10-interrogation-area.jpg" width="1300" height="672" loading="lazy" decoding="async" alt="조사 창 크기별 엔진 내 유동 벡터장과 유효 벡터 비율 그래프">
+          <figcaption>그림 9-15. 조사 창 크기를 16×16 · 32×32 · 64×64 px로 바꿨을 때 <strong>엔진 실린더 내 유동의 벡터장</strong>(왼쪽)과 <strong>유효 벡터 비율</strong>(오른쪽) — 창이 작으면(16×16) 창 안 입자 쌍이 적어 잡음·오류 벡터(빨간 점)가 많고 유효 벡터 비율이 떨어지며, 창이 크면(64×64) 유효 비율은 높지만 <strong>속도장이 평균되어 작은 소용돌이가 사라진다</strong>. 오른쪽 아래 그래프는 창 크기(16·32·64)별 유효 벡터 [%]와 난류 강도를 비교한 것 — 32×32(57 % 겹침)에서 유효 벡터 90 % 이상·난류 강도 ~7 %로 균형이 잡힌다. 「창 크기」는 PIV의 <strong>공간 분해능과 정밀도를 맞바꾸는 손잡이</strong>다. <span class="fig-src-line">A. Nishiyama, M. K. Le, T. Furui, Y. Ikeda, <i>Simultaneous In-Cylinder Flow Measurement and Flame Imaging in a Realistic Operating Engine Environment Using High-Speed PIV</i>, Applied Sciences 9(13) 2678 (2019), Fig 5 · <a href="https://doi.org/10.3390/app9132678">doi:10.3390/app9132678</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>interrogation area</b> = 조사 창(IA) — 상호상관을 하는 작은 창 [px] · <b>16×16 · 32×32 · 64×64 pixels</b> = 창 크기 세 가지 (화소) · <b>valid vector</b> = 유효 벡터 — 검증을 통과한 속도 벡터 · <b>error vector</b> = 오류 벡터 — 상관이 잘못 잡힌 벡터 · <b>valid vectors [%]</b> = 유효 벡터 비율 [%] · <b>turbulence intensity</b> = 난류 강도 [%] — 속도 요동 ÷ 평균 속도 · <b>crank angle [deg. ATDC]</b> = 크랭크 각 [도, 상사점 후]</span></figcaption>
+        </figure>
+        <h3 id="s4-2">4-2 그림 먼저 — 잡은 화상에서 속도장까지의 네 단계</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f11-image-processing-grid.jpg" width="1300" height="1148" loading="lazy" decoding="async" alt="프로판 화염 PIV의 원화상·전처리·다중격자 변위장·검증 후 변위장 네 단계">
+          <figcaption>그림 9-16. 프로판 제트 화염 PIV의 처리 단계 — (a) <strong>촬영 원화상</strong>(연소로 밝은 영역이 섞임), (b) <strong>전처리 결과</strong>(배경 제거·반전·대비 정리), (c) <strong>다중 레벨 격자 반복</strong>으로 계산한 변위장, (d) <strong>데이터 검증·보정 후</strong>의 변위장. (c)에는 아직 빈 곳·오류가 있고, (d)에서 이상치 제거·평활 후 매끄러운 속도장이 된다. 같은 원본 화상에서도 전처리(배경·화염 발광 제거)와 검증이 있느냐 없느냐로 결과가 이만큼 달라진다는 것을 한 장에 보여 준다. <span class="fig-src-line">S. Li, J. Guo, Z. Chi, B. Zhao, S. Zhao, <i>Analysis of Flow Field Characteristics of the Propane Jet Combustion Flame</i>, Fire 6(12) 464 (2023), Fig 12 · <a href="https://doi.org/10.3390/fire6120464">doi:10.3390/fire6120464</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>captured image</b> = 촬영 원화상 · <b>pre-processing results</b> = 전처리 결과(배경 제거·반전·대비 향상) · <b>multi-level grid iteration</b> = 다중 레벨 격자 반복 — 창을 단계적으로 줄이며 계산 · <b>data validation and correction</b> = 데이터 검증·보정 — 이상치 제거 후 속도장</span></figcaption>
+        </figure>
+        <h3 id="s4-3">4-3 그림 먼저 — 미세유체 PIV의 전처리와 동적 마스크</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f12-dynamic-masking.jpg" width="1300" height="518" loading="lazy" decoding="async" alt="미세유체 PIV 화상의 전처리와 동적 마스크 단계">
+          <figcaption>그림 9-17. 미세유체(micro-PIV) 화상의 전처리와 <strong>동적 마스크(dynamic masking)</strong> — (a) 액적이 끊어지는 순간의 <strong>원화상</strong>(채널 폭 250 µm), (b) 화소값 반전, (c) 조화평균 차감·임계 처리(반전), (d) <strong>동적 마스크</strong>(액적·계면을 검게 가림). 미세유체에서는 채널 벽·액적 계면·먼지가 빛을 강하게 반사해 상호상관을 망치므로, 시간에 따라 변하는 계면을 <strong>매 프레임 검출해 가리고</strong> 그 안의 입자만 상관한다. 계면 이동에 따라 마스크도 움직이는 것이 「동적」의 뜻이다. <span class="fig-src-line">F. G. Ergin, B. B. Watz, N. F. Gade-Nielsen, <i>A Review of Planar PIV Systems and Image Processing Tools for Lab-On-Chip Microfluidics</i>, Sensors 18(9) 3090 (2018), Fig 6 · <a href="https://doi.org/10.3390/s18093090">doi:10.3390/s18093090</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>raw image</b> = 원화상 · <b>pixel value inversion</b> = 화소값 반전 · <b>harmonic mean subtraction</b> = 조화평균 차감 — 배경 제거 · <b>thresholding</b> = 임계 처리 · <b>dynamic mask</b> = 동적 마스크 — 계면·액적을 가려 입자만 남김 · <b>channel width 250 µm</b> = 채널 폭 250 µm</span></figcaption>
+        </figure>
+        <h3 id="s4-4">4-4 카메라 — CCD·CMOS·sCMOS와 이중 노출/프레임 스트래들링</h3>
+        <p>PIV 카메라의 요구는 세 가지다 — ① <strong>이중 노광</strong>(펄스 A·B를 간격 Δt로 따로 받을 것), ② <strong>낮은 노이즈·넓은 동적범위</strong>(밝은 입자와 어두운 배경을 함께), ③ <strong>높은 양자효율</strong>(특히 532 nm). 현대의 표준은 <strong>sCMOS</strong>(2048×2048, 화소 6.5 µm, 고속 이중 프레임)이고, 시간분해에는 <strong>고속 CMOS</strong>(1024×1024, 1~20 kHz), 옛 문헌은 <strong>CCD</strong>다. 기록 방식은 세 가지다 — ① <strong>이중 노출 단일 프레임</strong>: 한 장에 A·B를 겹침(자기상관, 방향 모호 — 옛 방식), ② <strong>단일 노출 이중 프레임</strong>: A·B를 따로(상호상관, 방향 명확 — 표준, 「프레임 스트래들링」으로 노광 사이에 빠르게 읽어냄), ③ <strong>연속 프레임(TR-PIV)</strong>: 연속 촬영으로 매 프레임 사이 Δt를 정함.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-5. 기록 모드 세 가지 — 어떻게 받고 무엇을 잃는가</caption>
+            <thead><tr><th scope="col">기록 모드</th><th scope="col">카메라 동작</th><th scope="col">상관 방식</th><th scope="col">방향(부호)</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>이중 노출 단일 프레임</td><td>한 노광에 펄스 A·B를 겹쳐 찍음</td><td>자기상관(중앙 피크 + 대칭 쌍)</td><td>모호(좌우 구분 불가) · 화상 이동으로 보정</td><td>옛 필름·CCD PIV, 아주 빠른 Δt</td></tr>
+              <tr><td>단일 노출 이중 프레임</td><td>A·B를 연달아 두 장으로(프레임 스트래들링)</td><td>상호상관(피크 하나)</td><td>명확 — 표준</td><td>2D2C·스테레오·토모 PIV 대부분</td></tr>
+              <tr><td>연속 프레임 (TR-PIV)</td><td>고속 CMOS로 연속 촬영, Δt = 1/f_s</td><td>연속 쌍 상호상관</td><td>명확 · 시간 축</td><td>kHz 난류·제트·화염·POD/DMD</td></tr>
+              <tr><td>다중 노출 (multi-frame)</td><td>한 창에 펄스 여러 개(예: 4노광)</td><td>다중 상관·PYRAMID</td><td>명확 · 정밀도↑</td><td>시간분해 PIV의 정밀 측정</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">프레임 스트래들링(interline transfer)은 노광 A를 읽는 동안 노광 B를 동시에 저장하는 기술 — 읽기 시간(ms)이 Δt(µs)보다 길어도 두 장을 얻는다.</p>
+        </figure>
+        <h3 id="s4-5">4-5 화소 크기·회절·피크 록킹 — 입자 영상 직경 2~3 px</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-own3-peak-locking.jpg" width="1700" height="726" loading="lazy" decoding="async" alt="입자 영상 직경별 3점 가우시안 서브픽셀 피팅의 피크 록킹 편향 곡선">
+          <figcaption>그림 9-18. <strong>피크 록킹 — 3점 가우시안 서브픽셀 피팅의 편향</strong> (자체 계산, 합성 화상 몬테카를로) — (a) 참 변위 0~1 px에 대해 측정된 변위 [px] (각 입자 영상 직경 d_pi = 0.5·0.8·1.0·2.0·3.0 px, 32×32 창·18개 입자·30회 평균). d_pi ≥ 1.5~2 px면 측정점이 대각선 y = x 위에 정확히 놓이지만, d_pi = 0.5 px(빨강)는 계단처럼 <strong>정수 화소에 달라붙고</strong>(참 0.25 px → 측정 0.37 px, +15 %), (b) 편향(측정 − 참, 1 px의 %)이 ±10~15 %까지 흔들린다. 「입자 영상 직경 2~3 px를 맞춰라」는 규칙은 이 곡선에서 나온다 — <strong>화소 크기보다 작은 입자 영상은 방향·크기를 잃는다</strong>. <span class="fig-src-line">자체 계산 · piv_ptv_calcs.py · 자체 계산 · piv_ptv_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>true shift s</b> = 참 변위 [px] · <b>measured shift</b> = 측정 변위 [px] · <b>d_pi</b> = 입자 영상 직경 [px] · <b>bias</b> = 편향 = 측정 − 참 [% of 1 px]</span></figcaption>
+        </figure>
+        <p>피크 록킹은 「서브픽셀 값이 0이나 1에 몰리는」 계통 오차다. 원인은 <strong>입자 영상이 화소보다 작아</strong> 회절 점의 중심이 화소 사이 어디에 있느냐에 따라 샘플링된 밝기 분포가 비대칭이 되는 것이다. 대책은 네 가지 — ① <strong>조리개를 조여 d_pi를 2~3 px로 키운다</strong>(회절 흐림), ② <strong>약간 초점을 벗기거나 디퓨저</strong>로 입자를 부드럽게, ③ <strong>용량 가중(correlation weighting)·창 변형</strong>으로 상관 피크를 매끄럽게, ④ <strong>다중 Δt</strong>로 정수 화소 근처를 피한다. 피크 록킹은 <strong>난류 통계(레노즈 응력·분산)</strong>에 특히 해롭다 — 평균은 작아도 분산이 과대·과소평가된다.</p>
+        <h3 id="s4-6">4-6 조사 창·겹침·벡터 간격 — 공간 분해능의 산수</h3>
+        <div class="callout">
+          <strong>식 (9) — 벡터 간격과 공간 분해능 — 조사 창·겹침이 정한다</strong><br>
+          <img src="assets/img/meas-ch09-eq09.svg" alt="식 (9)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          조사 창 한 변을 W_IA[px], 겹침 비율 r_ov(보통 0.5~0.75)라 하면 이웃 벡터 사이의 거리(벡터 간격)는 Δy = W_IA(1−r_ov)/M[m]다. 창 32 px·50 % 겹침·M = 10.24 px/mm면 Δy = 32×0.5/10.24 = 1.56 mm — 시야 100 mm에 벡터 64×64개다. 창 크기가 곧 <strong>공간 평균의 길이</strong>라서, 창보다 작은 소용돌이(파장 λ_min ≲ 2Δy~W_IA)는 흐려진다. 겹침을 75 %로 올리면 간격은 절반(0.78 mm)이 되지만 벡터들이 <strong>독립이 아니게 되어</strong>(같은 입자가 여러 창에 겹침) 유효 분해능은 간격만큼 좋아지지 않는다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-own4-window-resolution.jpg" width="1700" height="812" loading="lazy" decoding="async" alt="조사 창 크기와 겹침에 따른 벡터 간격·공간 분해능 그래프">
+          <figcaption>그림 9-19. <strong>조사 창 크기가 정하는 벡터 간격과 공간 분해능</strong> (자체 계산) — 가로축 조사 창 한 변 16~128 px(log), 세로축 길이 [mm](시야 100 mm / 1024 px → 1 px = 97.7 µm). 파란 실선(겹침 50 %), 초록 점선(75 %), 회색 점선(0 %)이 벡터 간격 Δy, 빨간 사각 점선이 창 크기(≈ 공간 분해 한계) Δy×2다. 표준 32 px·50 %에서 간격 1.56 mm(점선 표시)이고, 창을 16 px로 줄이면 0.78 mm로 촘촘해지지만 그림 9-15·9-24처럼 <strong>창 안 입자 쌍이 줄어 오류가 는다</strong>. 「촘촘함」과 「유효 벡터 비율」은 이 축 위에서 맞바꾼다. <span class="fig-src-line">자체 계산 · piv_ptv_calcs.py · 자체 계산 · piv_ptv_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>IA</b> = 조사 창 한 변 [px] · <b>벡터 간격 Δy</b> = 이웃 벡터 사이 거리 [mm] · <b>겹침</b> = 이웃 창이 겹치는 비율 [%] · <b>창 크기 ≈ 공간 분해 한계</b> = 창보다 작은 구조는 평균되어 사라짐</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-6. 입자 영상·조사 창·변위 설계 기준 — 한 장 요약</caption>
+            <thead><tr><th scope="col">설계 항목</th><th scope="col">권장 범위</th><th scope="col">너무 작으면</th><th scope="col">너무 크면</th></tr></thead>
+            <tbody>
+              <tr><td>입자 영상 직경 d_pi</td><td>2~3 px (최소 1.5)</td><td>피크 록킹 (±10~15 %)</td><td>입자 겹침·피크 번짐·대비 저하</td></tr>
+              <tr><td>조사 창 W_IA</td><td>32×32 px (16~64)</td><td>창 안 입자 쌍 &lt; 8 → 오류 벡터</td><td>속도장 평균 — 작은 소용돌이 소실</td></tr>
+              <tr><td>겹침 r_ov</td><td>50~75 %</td><td>벡터 간격 성김</td><td>상관 비용↑·독립성↓(유효 분해능 개선 적음)</td></tr>
+              <tr><td>화소 변위 Δx</td><td>2~8 px (최적 4)</td><td>무작위 오차 0.05 px의 몫이 큼(> 5 %)</td><td>창 밖 이탈·구배 번짐·면외 손실</td></tr>
+              <tr><td>창 안 입자 쌍 수</td><td>8~12개 이상</td><td>유효 벡터 비율 급락</td><td>겹침·다중 산란·상관 피크 혼동</td></tr>
+              <tr><td>노광 시간</td><td>M·u·t_exp ≤ 0.5 px</td><td>광량 부족(노이즈)</td><td>모션 블러 — 입자 영상이 늘어남</td></tr>
+              <tr><td>시트 두께</td><td>0.5~2 mm</td><td>광량 부족·벽 반사</td><td>면외 이동 손실(Δz > 시트/4)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">모두 「서로 맞바꾸는」 값이다 — 한 항목을 좋게 하면 다른 항목이 나빠진다. 표준 조합(IA 32 px·50 %·Δx 4 px·d_pi 2.5 px)에서 시작해 유동에 맞게 조정한다.</p>
+        </figure>
+
+        <h2 id="sec5">5. PIV 상호상관 — 조사 창 · FFT · 다중 패스 · 창 변형 · 서브픽셀 · 이상치</h2>
+        <h3 id="s5-1">5-1 그림 먼저 — 조사 창 A와 B의 상호상관 행렬</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f13-correlation-windows.jpg" width="1300" height="786" loading="lazy" decoding="async" alt="조사 창 A·B와 이동량별 상호상관 행렬을 만드는 과정 도식">
+          <figcaption>그림 9-20. <strong>상호상관 행렬의 계산</strong> — 왼쪽 위 파란 창이 화상 A의 <strong>질의 창(query window A)</strong>, 왼쪽 아래가 화상 B의 <strong>질의 창 B</strong>. 두 창을 여러 이동량(shift x, y)으로 밀어 겹쳐 보며 <strong>상관 행렬(correlation matrix)</strong>을 만든다: 이동 (0, 0)에서는 입자가 어긋나 낮은 값, 이동 (2, −1) 등 입자 무리가 가장 잘 겹치는 곳에서 <strong>검은 피크</strong>가 선다. 그 피크의 (shift x, shift y)가 창 안 입자 무리의 평균 변위다. 격자 한 칸이 1 px, 파란 칸이 창 안 입자 분포, 검은 칸이 상관값을 나타낸다. <span class="fig-src-line">S. Li, J. Guo, Z. Chi, B. Zhao, S. Zhao, <i>Analysis of Flow Field Characteristics of the Propane Jet Combustion Flame</i>, Fire 6(12) 464 (2023), Fig 4 · <a href="https://doi.org/10.3390/fire6120464">doi:10.3390/fire6120464</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>query window A · B</b> = 질의 창 A(펄스 1) · B(펄스 2) · <b>shift x, shift y</b> = 이동량 [px] — 창을 밀어 보는 양 · <b>correlation matrix</b> = 상관 행렬 — 이동량별 겹침 정도, 가장 검은 칸이 피크</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (10) — 상호상관 — 창 A와 창 B가 가장 잘 겹치는 이동량</strong><br>
+          <img src="assets/img/meas-ch09-eq10.svg" alt="식 (10)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          보정된(평균을 뺀) 화상 A와 B에서, 이동량 s[px]만큼 B를 밀어 A와 겹쳤을 때의 곱의 합이 상호상관 R(s)다. 같은 입자 무리가 s만큼 이동했다면 그 자리에서 R(s)가 <strong>뾰족한 피크</strong>를 이룬다. 실제 계산은 A·B의 평균을 빼고(배경 DC 제거), 필요하면 창 함수·정규화를 곱해 피크를 날카롭게 한다. R(s)의 피크 위치가 바로 <strong>창 안 입자 무리의 평균 변위 Δx, Δy</strong>다.
+        </div>
+        <div class="callout">
+          <strong>식 (11) — FFT 상호상관 — 합성곱을 주파수에서 곱셈 한 번으로</strong><br>
+          <img src="assets/img/meas-ch09-eq11.svg" alt="식 (11)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          상호상관을 화소 하나하나 훑어 계산하면 O(N⁴)이지만, 푸리에 변환으로 옮기면 A·B의 스펙트럼을 서로 <strong>복소켤레</strong>로 곱하고 역변환 한 번(O(N² log N))으로 끝난다 — 32×32 창이면 1024×1024 훑기보다 수십 배 빠르다. 이 FFT 상호상관이 디지털 PIV를 실용적으로 만든 알고리즘이다. 창을 2배로 채워 경계 넘침(원형 상관 오류)을 막기도 한다.
+        </div>
+        <p>상관 피크의 <strong>높이와 모양</strong>이 품질 척도다. 피크 대 잡음비(피크 ÷ 둘째로 높은 잡음 봉우리)가 높을수록 좋고, 보통 피크 높이의 1/2을 임계로 쓴다. 피크가 여러 개(다중 피크)면 창 안에 서로 다른 속도의 입자가 섞였다는 뜻이다 — 창을 줄이거나 창 변형(5-3절)을 쓴다. 피크 <strong>넓이</strong>는 입자 영상 직경과 구배(out-of-plane loss)가 넓히고, 넓을수록 변위 정밀도가 낮아진다.</p>
+        <h3 id="s5-2">5-2 그림 먼저 — 상관 표면의 피크를 어떻게 찾는가</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f14-correlation-surface.jpg" width="1300" height="677" loading="lazy" decoding="async" alt="상관 표면을 다항식 곡면으로 맞추어 피크를 찾는 그림(블러 후 격자점)">
+          <figcaption>그림 9-21. 상관 표면의 <strong>다항식 곡면 맞춤</strong> — (a) 상관 표면을 부드럽게(블러) 만든 뒤 격자점(검은 점)을 잡아 <strong>다항식 곡면</strong>을 맞춘다(노란색이 높은 상관값, 위로 솟은 봉우리가 피크). (b) 피크 주변을 확대한 그림으로, 곡면의 정점을 해석적으로 구하면 화소 한 칸의 1/10~1/100 수준까지 변위를 읽을 수 있다. 고전적인 <strong>3점 가우시안·포물선</strong> 피팅(식 12)은 이 아이디어의 가장 단순한 꼴이고, 최근에는 상관 표면 전체에 다항식·스플라인을 맞추어 <strong>잡음에 더 강하고 편향을 줄인다</strong>. <span class="fig-src-line">B. M. Steven, P. D. Docherty, <i>A Novel Polynomial Approach for Particle Image Velocimetry (PIV) Image Reconstruction</i>, Fluids 11(2) 56 (2026), Fig 2 · <a href="https://doi.org/10.3390/fluids11020056">doi:10.3390/fluids11020056</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>correlation surface</b> = 상관 표면 — 이동량 (x,y)에 대한 상관값의 3차원 곡면 · <b>blurring</b> = 블러 — 상관 표면을 부드럽게 · <b>grid points</b> = 격자점 — 곡면 맞춤에 쓰는 점 · <b>polynomial surface</b> = 다항식 곡면 — 피크 정점을 해석적으로 찾음 · <b>higher correlation value</b> = 상관값이 높은 곳(노란색)</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (12) — 3점 가우시안 서브픽셀 — 피크 주위 세 점으로 정점을 찾는다</strong><br>
+          <img src="assets/img/meas-ch09-eq12.svg" alt="식 (12)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          정수 화소 변위 Δ₀(피크 칸)에서 좌우 이웃 R(−1), R(+1)과 피크 R(0)의 세 값으로 가우시안 곡선의 꼭짓점을 계산한다. 예: R(−1) = 40, R(0) = 100, R(+1) = 55면 Δ = 0 + 0.5[ln40 − ln55]/[ln40 − 2ln100 + ln55] = 0 + 0.5(−0.3185)/(−1.5141) = <strong>0.105 px</strong> — 변위가 0에 0.105 px 더해진다(예제 3). 세 점만 보므로 잡음에 민감하고 입자 영상이 작으면 편향(피크 록킹)이 생긴다 — 창 변형+가우시안 가중, 또는 상관 표면 전체의 곡면 맞춤(그림 9-21)으로 보완한다.
+        </div>
+        <h3 id="s5-3">5-3 다중 패스와 창 변형 — 큰 변위와 큰 속도 구배를 다룬다</h3>
+        <div class="callout">
+          <strong>식 (13) — 창 변형(window deformation) — 이웃 변위로 창을 먼저 휘게 한다</strong><br>
+          <img src="assets/img/meas-ch09-eq13.svg" alt="식 (13)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          한 창 안에서 속도가 변하면(전단·소용돌이) 입자 무리가 찌그러져 상관 피크가 번지고 낮아진다. 창 변형은 이전 패스에서 얻은 변위장 u⁽ᵏ⁻¹⁾(x)으로 <strong>화상 B를 반대로, A를 정방향으로</strong> 반쯤(= ½) 휘게(resample) 해서 두 창의 입자를 겹치게 만든 뒤 다시 상관한다. 첫 패스는 큰 창(64×64)으로, 다음 패스는 작은 창(32→16)으로 줄이며 2~4회 반복(<strong>다중 패스·다중 격자</strong>)한다. 큰 변위와 큰 구배를 함께 다루며, 실효 공간 분해능이 창의 1/2~1/4까지 좋아진다 — 현대 PIV 알고리즘(Scarano 2002)의 표준이다.
+        </div>
+        <p>다중 패스의 첫 패스는 <strong>큰 창</strong>으로 시작한다 — 큰 창은 창 안 입자 쌍이 많아 큰 변위(수십 px)도 놓치지 않는다. 이후 창을 줄이고(64 → 32 → 16 px), 매 패스마다 이전 변위장으로 <strong>창을 변형</strong>하고 중앙값 필터로 이상치를 걸러 낸다. 이렇게 하면 「분해능은 16 px 창, 변위 동적 범위는 64 px 창」을 동시에 얻는다. 구현에서는 보간(쌍삼차·스플라인)의 질이 정밀도를 좌우하므로, 변형 보간은 반드시 고차 보간을 쓴다.</p>
+        <h3 id="s5-4">5-4 그림 먼저 — 오류 벡터의 제거</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f15-outlier-removal.jpg" width="1300" height="543" loading="lazy" decoding="async" alt="오류 벡터가 많은 변위장과 검증·보정 후 변위장 비교">
+          <figcaption>그림 9-22. <strong>오류 벡터의 제거</strong> — (a) <strong>상관 오류가 많은 변위장</strong>(화살표가 사방으로 튀는 검은 벡터들 — 입자 쌍 부족·배경 반사·창 경계에서 생김), (b) <strong>검증·보정 후</strong>의 변위장 — 이상치가 걸러지고 매끄러운 흐름이 드러난다. 오류 벡터는 <strong>중앙값 검정</strong>(이웃 8개 벡터의 중앙값과 비교)으로 찾아 지우고, 주변 벡터로 보간(대체)하거나 표시(flag)만 한다. 난류 통계를 낼 때 오류 벡터를 그대로 두면 <strong>분산·레노즈 응력이 수십 % 커진다</strong> — 「평균은 그럴듯한데 난류 강도가 이상하다」면 먼저 이 단계를 의심한다. <span class="fig-src-line">S. Li, J. Guo, Z. Chi, B. Zhao, S. Zhao, <i>Analysis of Flow Field Characteristics of the Propane Jet Combustion Flame</i>, Fire 6(12) 464 (2023), Fig 11 · <a href="https://doi.org/10.3390/fire6120464">doi:10.3390/fire6120464</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>displacement field</b> = 변위장 — 화소 변위 벡터 (x, y) · <b>error vectors</b> = 오류 벡터 — 상관이 잘못 잡힌 벡터 · <b>data validation</b> = 데이터 검증 — 중앙값 검정 등으로 이상치 판별 · <b>correction</b> = 보정 — 이상치를 이웃으로 대체·보간</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (14) — 보편 이상치 검정 — 이웃 중앙값과의 거리로 판정한다</strong><br>
+          <img src="assets/img/meas-ch09-eq14.svg" alt="식 (14)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          벡터 u_i를 이웃 8개(3×3)의 중앙값 u_m과 비교한다. 거리 |u_i − u_m|을 이웃의 흩어짐 σ_m(또는 정규화 잔차)으로 나눈 값 r_i가 임계(보통 2~3)를 넘으면 이상치로 표시한다. 단순히 「중앙값과 차이가 크면 지운다」보다, 이웃의 흩어짐으로 나눠 <strong>난류가 강한 곳(흩어짐 큼)은 덜 지우고 매끄러운 곳의 튀는 값은 확실히 지운다</strong>(Westerweel & Scarano 2005의 normalized median test·universal outlier detection). 진짜 강한 전단·충격파의 급변을 오류로 지우지 않도록, 임계와 대체 여부는 반드시 원화상으로 확인한다.
+        </div>
+        <h3 id="s5-5">5-5 그림 먼저 — PIV 처리 알고리즘 전체 흐름</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f16-piv-flowchart.jpg" width="617" height="1600" loading="lazy" decoding="async" alt="PIV 처리 알고리즘 흐름도(전처리→초기 변위→화상 변형→격자 정제→상관→서브픽셀→오류 제거→반복)">
+          <figcaption>그림 9-23. PIV 처리의 <strong>알고리즘 흐름도</strong> — 위에서부터 <strong>전처리</strong>(correlation·영상 준비) → <strong>초기 노드 변위</strong>(initial node displacement — 첫 패스 큰 창) → <strong>각 격자점 변위</strong> → <strong>화상 변형</strong>(image transformation — 창 변형) → <strong>격자 정제</strong>(mesh refinement — 창 줄이기) → <strong>상관 계산</strong> → <strong>노드 변위 추정</strong>(서브픽셀) → <strong>데이터 오류 제거</strong> → 「반복 횟수에 도달?」이면 끝(close), 아니면 화상 변형으로 되돌아간다. 이 순서가 다중 패스·창 변형 PIV의 전형적인 루프이고, 그림 9-14(c)의 「다중 레벨 격자 반복」이 바로 이 루프다. <span class="fig-src-line">S. Li, J. Guo, Z. Chi, B. Zhao, S. Zhao, <i>Analysis of Flow Field Characteristics of the Propane Jet Combustion Flame</i>, Fire 6(12) 464 (2023), Fig 5 · <a href="https://doi.org/10.3390/fire6120464">doi:10.3390/fire6120464</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>correlation</b> = 상관 준비 · <b>initial node displacement</b> = 초기 격자점 변위 — 첫 패스(큰 창) · <b>displacement of each grid point</b> = 각 격자점의 변위 · <b>image transformation</b> = 화상 변형 — 창 변형 · <b>mesh refinement</b> = 격자 정제 — 창 크기 줄이기 · <b>correlation calculation</b> = 상관 계산(FFT) · <b>node displacement estimation</b> = 격자점 변위 추정 — 서브픽셀 · <b>data error removal</b> = 데이터 오류 제거 — 이상치 검정 · <b>reach the number of iterations</b> = 반복 횟수에 도달했는가 · <b>close</b> = 종료</span></figcaption>
+        </figure>
+        <h3 id="s5-6">5-6 입자 수와 정밀도 — 몬테카를로</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-own10-mc-pairs.jpg" width="1700" height="823" loading="lazy" decoding="async" alt="조사 창 안 입자 수와 변위 오차의 몬테카를로 곡선">
+          <figcaption>그림 9-24. <strong>조사 창 안 입자 수와 변위 오차</strong> (자체 계산, 합성 화상 몬테카를로) — 32×32 px 창, 입자 영상 직경 2.5 px, 참 변위 3.2 px, 화소 잡음 2 % 조건에서 창 안 입자 수 N을 2~32개로 바꿔 120회씩 변위를 측정한 제곱평균 오차 [px]. N = 2면 1.26 px(오류가 잦음), 4 → 0.39, 8 → 0.21, 16 → 0.10, 32 → 0.063 px로 <strong>1/√N에 가깝게</strong> 줄어든다(회색 점선). 「창 안 입자 쌍 8~12개 이상」이라는 실무 규칙(5-6절)이 이 곡선의 무릎에서 나온다 — 입자 수를 2배로 하면 오차가 √2 ≈ 1.4배 줄고, 변위가 커질수록 상대 오차(σ/Δx)는 더 작아진다. 잡음이 커지면 N = 2~4의 오류가 급증해(검출 실패) 곡선이 위로 꺾인다. <span class="fig-src-line">자체 계산 · piv_ptv_calcs.py · 자체 계산 · piv_ptv_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>N</b> = 조사 창(32×32 px) 안의 입자 수 · <b>변위 오차 rms</b> = 제곱평균 변위 오차 [px] · <b>1/√N 기준선</b> = 입자 수가 4배면 오차가 절반이 되는 선 · <b>창 안 입자 쌍 8~12개</b> = 유효 벡터 비율이 90 %를 넘는 실무 기준</span></figcaption>
+        </figure>
+        <h3 id="s5-7">5-7 처리 단계를 표로 정리</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-7. PIV 상호상관 처리 단계 — 하는 일 · 설정 · 확인</caption>
+            <thead><tr><th scope="col">단계</th><th scope="col">하는 일</th><th scope="col">대표 설정</th><th scope="col">확인 · 함정</th></tr></thead>
+            <tbody>
+              <tr><td>1. 전처리</td><td>배경 제거·평균 차감·대비·마스크(반사·계면 가림)</td><td>화상 평균 차감 · 라플라시안·고역 필터</td><td>화염 발광·모델 반사·액적 계면(그림 9-17)</td></tr>
+              <tr><td>2. 조사 창 분할</td><td>창 크기·겹침으로 격자 나누기</td><td>IA 32×32 px · 50 % 겹침(다중 패스 64→16)</td><td>창 안 입자 8~12개 이상(그림 9-24)</td></tr>
+              <tr><td>3. 상호상관 (FFT)</td><td>각 창에서 R(s) 계산, 피크 찾기</td><td>식 10·11 · 창 함수·정규화</td><td>피크 대 잡음비 > 1.5~2</td></tr>
+              <tr><td>4. 서브픽셀</td><td>3점 가우시안 또는 곡면 맞춤</td><td>식 12 · d_pi ≥ 2 px</td><td>피크 록킹 편향(그림 9-18)</td></tr>
+              <tr><td>5. 다중 패스·창 변형</td><td>이전 변위로 창을 휘고 창을 줄여 재상관</td><td>64 → 32 → 16 px · 2~4회 · 고차 보간</td><td>큰 변위·큰 구배에서 피크 유지</td></tr>
+              <tr><td>6. 이상치 검정</td><td>이웃 중앙값과 비교해 오류 표시·대체</td><td>식 14 · 임계 2~3 · 3×3 이웃</td><td>진짜 전단·충격파를 지우지 않았는지</td></tr>
+              <tr><td>7. 스무딩(선택)</td><td>평활·잔차 검사 — 분해능과 정밀도 맞바꿈</td><td>가우시안 σ 1~2 벡터 · 잔차</td><td>스무딩으로 충격파를 번지게 하지 말 것</td></tr>
+              <tr><td>8. 보정·환산</td><td>배율 M·Δt·좌표 변환으로 속도장 [m/s]</td><td>u = Δx/(MΔt) · 왜곡 보정(고차 매핑)</td><td>보정판 영상의 잔차 &lt; 0.05 px</td></tr>
+              <tr><td>9. 통계·파생</td><td>평균·RMS·레노즈 응력·와도·TKE·POD/DMD·압력</td><td>다수 화상(수백~수천 쌍) · 수렴 확인</td><td>표본 수·독립성·오류 벡터의 영향</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">순서는 고정이 아니지만, 「전처리 → 상관 → 서브픽셀 → 창 변형 → 검증 → 보정」의 뼈대는 모든 PIV 소프트웨어가 같다. 그림 9-23의 흐름도와 함께 보면 좋다.</p>
+        </figure>
+
+        <h2 id="sec6">6. PTV와 라그랑주 추적 — 최근접 이웃 · 예측-보정 · Shake-The-Box</h2>
+        <h3 id="s6-1">6-1 그림 먼저 — 입자 하나하나를 잇는 PTV, 창으로 평균하는 PIV</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f17-ptv-schematic.jpg" width="1300" height="732" loading="lazy" decoding="async" alt="PTV(개별 입자 추적)와 PIV(창 상호상관)의 원리 비교 도식">
+          <figcaption>그림 9-25. <strong>PTV와 PIV의 차이</strong> — (a) <strong>2D2C PTV(입자 추적)</strong>: 입자 하나하나의 초기 위치(파란 점)와 최종 위치(빨간 점)를 <strong>개별로</strong> 이어 변위를 잰다(화살표 하나가 입자 하나의 속도). (b) <strong>2D2C PIV(입자 영상)</strong>: 창 안 <strong>입자 무리</strong>의 상호상관 함수에서 가장 높은 피크 하나로 그 창의 평균 변위를 얻는다(굵은 화살표 하나가 창 전체의 속도). PTV는 입자가 드물 때(창 안에 하나 둘) 개별 궤적·가속도를 주고, PIV는 입자가 촘촘할 때 창 평균 속도를 준다 — 밀도가 다르면 같은 화상이라도 다른 기법이 된다. <span class="fig-src-line">F. G. Ergin, B. B. Watz, N. F. Gade-Nielsen, <i>A Review of Planar PIV Systems and Image Processing Tools for Lab-On-Chip Microfluidics</i>, Sensors 18(9) 3090 (2018), Fig 1 · <a href="https://doi.org/10.3390/s18093090">doi:10.3390/s18093090</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>PTV</b> = 입자 추적 유속계 — 입자 하나하나의 변위를 이어 속도를 얻음 · <b>PIV</b> = 입자 영상 유속계 — 창 안 입자 무리의 상호상관 피크로 평균 변위 · <b>initial position · final position</b> = 초기 위치(파란 점) · 최종 위치(빨간 점) · <b>cross-correlation function</b> = 상호상관 함수 — 창 안 무리의 겹침 정도</span></figcaption>
+        </figure>
+        <p>지금까지는 <strong>창 안 입자 무리의 평균</strong>(오일러 관점)을 쟀다. 입자가 드물면(희소 시딩) 창에는 입자가 몇 개 없어 상호상관이 불안정하지만, 대신 <strong>입자 하나하나의 위치를 시각마다 찾아 이을 수</strong> 있다 — 이것이 <strong>PTV(Particle Tracking Velocimetry, 입자 추적 유속계)</strong>다. PTV는 창 평균 대신 <strong>라그랑주(lagrangian)</strong> 관점의 변위·속도·가속도와 <strong>궤적</strong>을 직접 준다 — 작은 입자를 수백~수천 개 추적하면 PIV보다 공간 분해능이 높고(창 평균이 없음), 시간 방향으로 이어진 궤적에서 가속도와 물질 도함수(압력 역산에 직결, 8부)를 얻는다.</p>
+        <h3 id="s6-2">6-2 그림 먼저 — 미세 스케일 PTV와 데이터 기반 파이프라인</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f18-micro-ptv-pipeline.jpg" width="1300" height="1345" loading="lazy" decoding="async" alt="미세 스케일 PTV의 전통적 방법과 데이터 기반 파이프라인 도식">
+          <figcaption>그림 9-26. 미세 스케일 PTV의 두 갈래 — (a) <strong>전통적(conventional) PTV</strong>: 거시(macro) 스케일은 <strong>다중 카메라</strong>(시야가 겹치는 여러 카메라로 3차원 삼각측량), 미세(micro) 스케일은 <strong>단일 카메라 + 마이크로 렌즈 배열·광학계·대물렌즈</strong>로 입자 이미지를 쌓아 3차원 위치를 얻는다. (b) <strong>데이터 기반(data-driven) PTV</strong>: 학습 화상(training images)으로 예측 모델을 학습 → 원화상(raw images)을 학습된 신경망에 넣어 입자 정보·유동장을 바로 예측한다 — 전통적 파이프라인(검출→대응→재구성)에서 가장 어려운 「대응(어느 입자가 어디로 갔나)」를 학습으로 대체하려는 시도다. <span class="fig-src-line">H. Wang, L. Hong, L. P. Chamorro, <i>Micro-Scale Particle Tracking: From Conventional to Data-Driven Methods</i>, Micromachines 15(5) 629 (2024), Fig 1 · <a href="https://doi.org/10.3390/mi15050629">doi:10.3390/mi15050629</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>conventional methods</b> = 전통적 방법 — 다중 카메라(거시) / 마이크로 렌즈 배열(미세) · <b>data-driven methods</b> = 데이터 기반 방법 — 학습으로 입자·유동장 예측 · <b>training images datasets</b> = 학습 화상 데이터셋 · <b>prediction model by training</b> = 학습으로 만든 예측 모델 · <b>raw images</b> = 원화상 — 실제로 찍은 입자 화상 · <b>trained neural network model</b> = 학습된 신경망 모델 · <b>particle information</b> = 입자 정보 — 위치·변위 · <b>flow field</b> = 유동장 — 속도장</span></figcaption>
+        </figure>
+        <p>PTV의 어려움은 <strong>대응 문제(correspondence problem)</strong>다 — 화상 A의 입자 i가 화상 B의 어느 입자로 갔는지 맞혀야 한다. 방법은 세 세대다. ① <strong>최근접 이웃(nearest neighbour)</strong>: B에서 가장 가까운 입자를 고른다 — 입자가 드물고 변위가 작을 때만 맞다. ② <strong>예측-보정(prediction–correction)</strong>: 이미 얻은 궤적의 속도·가속도로 다음 시각 위치를 <strong>예측</strong>하고, 그 주변 반경 ε 안에서 가장 가까운 입자를 <strong>찾아</strong> 궤적에 붙인다(식 15). ③ <strong>전역 최적화·신경망</strong>: 여러 시각의 입자 집합을 한꺼번에 맞춰(헝가리안·그래프·딥러닝) 오류를 줄인다.</p>
+        <h3 id="s6-3">6-3 예측-보정 — 궤적의 속도로 다음 위치를 먼저 맞힌다</h3>
+        <div class="callout">
+          <strong>식 (15) — PTV의 예측-보정 — 이전 궤적의 외삽과 탐색 반경</strong><br>
+          <img src="assets/img/meas-ch09-eq15.svg" alt="식 (15)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          궤적의 마지막 몇 점에 다항식(또는 B-스플라인·칼만 필터)을 맞춰 다음 시각의 위치 x_pred를 외삽한다. 다음 화상에서 그 예측점 중심의 탐색 원(반경 ε) 안에 있는 입자 가운데 거리·밝기·이웃 배치가 가장 잘 맞는 것을 골라 궤적에 붙인다. ε의 반경은 <strong>예측 오차의 2~3배</strong>로 — 너무 작으면 궤적이 끊기고, 크면 다른 입자를 붙여 오류가 난다. 이 예측–보정이 <strong>Shake-The-Box</strong>(아래)와 다중 프레임 PTV의 심장이다.
+        </div>
+        <h3 id="s6-4">6-4 그림 먼저 — 토모그래픽 PTV의 절차</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f19-tomo-ptv-procedure.jpg" width="1300" height="359" loading="lazy" decoding="async" alt="토모그래픽 PTV 절차 도식(체적 조명→화상→MART 재구성→3D 입자 추적→속도장)">
+          <figcaption>그림 9-27. <strong>토모그래픽 PTV의 표준 절차</strong>(Elsinga 등 2006의 도식 인용) — ① 레이저 1~2대가 <strong>체적(volume)</strong>을 비추고, ② 여러 카메라(그림은 2대의 예)가 시각 t의 화상 <strong>I(t)</strong>와 t+Δt의 화상 <strong>I(t+Δt)</strong>를 찍는다. ③ <strong>토모그래픽 재구성</strong>(MART 등)이 각 시각의 3차원 입자 강도장 <strong>E(X,t)</strong>를 만든다. ④ 재구성된 체적의 입자를 <strong>3D 입자 추적</strong>으로 이어 궤적(velocity field)을 얻는다. ⑤ 그것을 격자 위에 보간·평활해 <strong>3차원 속도장</strong>으로 만든다. 이 절차에서 유령 입자(ghost particle)를 얼마나 줄이느냐가 품질을 정한다. <span class="fig-src-line">H. Wang, L. Hong, L. P. Chamorro, <i>Micro-Scale Particle Tracking: From Conventional to Data-Driven Methods</i>, Micromachines 15(5) 629 (2024), Fig 3 · <a href="https://doi.org/10.3390/mi15050629">doi:10.3390/mi15050629</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>laser light</b> = 레이저 체적 조명 · <b>camera</b> = 카메라 — 여러 시각을 동시에 · <b>recorded images</b> = 기록된 화상 I(t), I(t+Δt) · <b>tomographic reconstruction</b> = 토모그래픽 재구성(MART) · <b>reconstructed volume</b> = 재구성된 체적 E(X, t) — 입자 강도장 · <b>3D particle tracking</b> = 3D 입자 추적 · <b>reconstructed velocity field</b> = 재구성된 3차원 속도장</span></figcaption>
+        </figure>
+        <h3 id="s6-5">6-5 Shake-The-Box(STB) — 예측하고, 흔들어 맞추고, 새 입자를 찾는다</h3>
+        <p><strong>Shake-The-Box(STB)</strong>는 독일 DLR(괴팅겐)이 개발한 4D-PTV(3차원 + 시간) 기법이다(Schanz·Gesemann·Schröder 2016). 핵심은 「매 시각을 따로 재구성한다」를 버리고 <strong>시간 정보로 먼저 답을 거의 맞힌 뒤 조금만 고친다</strong>는 것이다. 한 스텝은 이렇다 — ① 이미 추적 중인 모든 입자 궤적의 마지막 몇 점에(가중 B-스플라인) 맞춘 곡선으로 다음 시각의 위치를 <strong>예측</strong>한다(예측만으로 이미 실제 입자에 매우 가깝다). ② 그 예측 위치에서 입자를 <strong>흔들어(shaking)</strong> 모든 카메라의 투영 화상과 실제 화상의 잔차가 최소가 되도록 위치·강도를 <strong>반복 보정</strong>한다(IPR: iterative particle reconstruction). ③ 보정 후 남은 <strong>잔차 화상</strong>에서 처음 보이는 입자를 <strong>삼각측량</strong>으로 찾아 새 궤적을 시작한다. ④ 궤적이 짧거나(4프레임 미만) 강도가 문턱 아래로 내려가면 버린다. ⑤ 앞뒤 방향으로 시간 축을 되짚으며 궤적을 잇고 보정한다.</p>
+        <p>STB가 강력한 이유는 셋이다. ① <strong>유령 입자를 거의 만들지 않는다</strong> — 매 시각의 모호한 3차원 재구성 문제를 시간 축이 이미 풀어 버리기 때문이다. ② <strong>훨씬 높은 시딩 밀도</strong>에서 쓸 수 있다(입자 영상 밀도 0.1 ppp 이상 — 보통 PTV의 10배 이상). ③ <strong>계산이 빠르다</strong> — 매 시각 모든 입자를 새로 삼각측량하지 않고 예측 오차만 고치므로, 가장 빠른 토모-PIV보다도 3~20배 빠르다고 보고된다. 결과는 수만~수십만 개 입자의 <strong>라그랑주 궤적</strong>이고, 여기서 (가중 B-스플라인으로 미분해) 속도·가속도·압력을 직접 얻는다. 궤적을 격자에 보간하는 3D B-스플라인 방법(FlowFit)은 <strong>발산(∇·u) 벌점</strong> 같은 물리적 정칙화를 넣을 수 있다.</p>
+        <h3 id="s6-6">6-6 PIV · PTV · Shake-The-Box 한눈 비교</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-8. PIV · PTV · Shake-The-Box(STB) 비교 — 무엇을 평균하고 무엇을 잇는가</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">창 기반 PIV (오일러)</th><th scope="col">고전 PTV (라그랑주)</th><th scope="col">Shake-The-Box (4D-PTV)</th></tr></thead>
+            <tbody>
+              <tr><td>입자 밀도</td><td>촘촘함 — 창 안 8~20개(0.05~0.1 ppp)</td><td>드뭄 — 창 안 0~2개</td><td>매우 촘촘함 — 0.1 ppp 이상</td></tr>
+              <tr><td>많은 카메라</td><td>1(2D2C)·2(스테레오)·4+(토모)</td><td>2(2D)·3~4(3D)</td><td>3~5대 + 시간 축(연속 촬영)</td></tr>
+              <tr><td>결과</td><td>격자 위 평균 속도 벡터</td><td>입자 궤적·속도·가속도</td><td>10⁴~10⁵개 입자의 긴 궤적</td></tr>
+              <tr><td>공간 분해능</td><td>조사 창(32 px ≈ 1.5 mm)</td><td>입자 간격(더 높음)</td><td>매우 높음(입자 단위) + 격자 보간</td></tr>
+              <tr><td>난류 통계</td><td>평균·RMS·레노즈(창 평균 편향)</td><td>라그랑주 통계·가속도</td><td>오일러·라그랑주 모두(FlowFit)</td></tr>
+              <tr><td>약점</td><td>창 평균·구배 번짐·이상치</td><td>대응 오류·밀도 한계·끊긴 궤적</td><td>구현 복잡·대용량·보정 민감</td></tr>
+              <tr><td>대표 식</td><td>R(s) 상호상관(식 10)</td><td>최근접 이웃·예측-보정(식 15)</td><td>예측→흔들기→잔차 삼각측량</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">STB는 「토모그래픽(체적) + PTV(궤적) + 시간(4D)」의 합작이다. 같은 고속 화상 여러 장이 입력이므로, 시간분해 데이터를 아는 실험실에서 특히 유리하다.</p>
+        </figure>
+
+        <h2 id="sec7">7. 확장 기법 — Stereo-PIV · Tomo-PIV · Micro-PIV · TR-PIV</h2>
+        <h3 id="s7-1">7-1 그림 먼저 — 기법 가족 한 장</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-c02-method-family.jpg" width="1700" height="1035" loading="lazy" decoding="async" alt="PIV·PTV 기법 가족 개념도(2D2C, 스테레오, 토모, STB, micro, TR)">
+          <figcaption>그림 9-28. PIV·PTV의 기법 가족 — 큰 갈래는 셋이다. <strong>A. 창 평균(오일러 PIV)</strong>: 2D2C 평면 PIV(카메라 1), 2D3C 스테레오 PIV(카메라 2, ±α). <strong>B. 입자 하나씩(라그랑주 PTV)</strong>: 2D PTV, 3D PTV, STB 4D-PTV(카메라 3~5 + 시간). <strong>C. 체적·시간·미소(확장)</strong>: 토모그래픽 PIV 3D3C(카메라 4+ · MART), 시간분해 TR-PIV(kHz), micro-PIV(현미경). 아래 줄은 기법별 핵심 설정이다 — 스테레오 각도 α 15~45°(면외 오차 σ_w = σ_Δ/(√2 sinα)), 토모 ppp 0.05~0.1(유령 입자), STB 0.1+ ppp, micro-PIV 입자 0.5~2 µm(브라운 운동), TR-PIV f_s 1~20 kHz. 「무엇을 재고 싶은가(성분 수·차원·시간·크기)」가 기법을 정한다. <span class="fig-src-line">자체 계산 · piv_ptv_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>2D2C</b> = 평면 2성분 — 카메라 1대 · <b>2D3C</b> = 평면 3성분 스테레오 — 카메라 2대, ±α · <b>3D3C</b> = 체적 3성분 토모그래픽 — 카메라 4대 이상 · <b>4D-PTV</b> = 3차원 + 시간 입자 추적(Shake-The-Box) · <b>micro-PIV</b> = 현미경 아래 미소 유동 · <b>TR-PIV</b> = 시간분해 PIV — kHz 고속 촬영 · <b>Scheimpflug</b> = 셰임플루그 조건 — 기울어진 시트에 초점을 맞추는 기하 · <b>MART</b> = 곱셈 대수 재구성 — 토모 재구성 알고리즘 · <b>ppp</b> = particles per pixel — 화소당 입자 수(밀도) · <b>σ_Δ</b> = 화소 변위 오차의 속도 환산 [m/s]</span></figcaption>
+        </figure>
+        <h3 id="s7-2">7-2 스테레오 PIV — Scheimpflug 조건과 세 번째 성분 w</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f20-scheimpflug-optics.jpg" width="1300" height="570" loading="lazy" decoding="async" alt="Scheimpflug 조건을 만족하는 스테레오 PIV 카메라 배치와 시차 도식">
+          <figcaption>그림 9-29. <strong>Scheimpflug(셰임플루그) 스테레오 카메라 배치</strong> — 두 카메라를 레이저 시트(물체면, object plane)에 대해 좌우 ±α로 기울여 놓으면, 렌즈면(lens plane)과 센서면(image plane)이 평행하지 않게 된다. 이때 <strong>물체면·렌즈면·상면 세 평면이 한 직선에서 만나면</strong>(Scheimpflug 조건) 시트 전체에 초점이 맞는다. 오른쪽 아래 화살표 — 왼쪽 카메라가 보는 <strong>변위(displacement seen from left camera)</strong>와 오른쪽 카메라가 보는 변위가 서로 다르며, 이 <strong>시차(parallax)</strong>가 면외 속도 w다. 두 카메라의 진짜 변위(true displacement)는 시차를 2sinα로 나눈 것(식 16)으로 복원된다. <span class="fig-src-line">M. El-Adawy, M. R. Heikal, A. R. A. Aziz, I. K. Adam, M. A. Ismael, M. E. Babiker, M. B. Baharom, F. Firmansyah, E. Z. Z. Abidin, <i>On the Application of Proper Orthogonal Decomposition (POD) for In-Cylinder Flow Analysis</i>, Energies 11(9) 2261 (2018), Fig 2 · <a href="https://doi.org/10.3390/en11092261">doi:10.3390/en11092261</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>object plane</b> = 물체면 — 레이저 시트 평면 · <b>lens plane</b> = 렌즈면 · <b>image plane</b> = 상면 — 카메라 센서면 · <b>optical axis</b> = 광축 — 렌즈 중심을 지나는 축 · <b>left camera · right camera</b> = 왼쪽·오른쪽 카메라 · <b>displacement seen from left camera</b> = 왼쪽 카메라가 본 변위 · <b>displacement seen from right camera</b> = 오른쪽 카메라가 본 변위 · <b>true displacement</b> = 진짜 변위(시트 면 내) · <b>laser sheet</b> = 레이저 시트 · <b>laser head</b> = 레이저 헤드</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (16) — 스테레오 PIV — 시차로 면외 성분 w를, 평균으로 면내 u를 얻는다</strong><br>
+          <img src="assets/img/meas-ch09-eq16.svg" alt="식 (16)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          두 카메라가 ±α로 기울어져 보면, 시트 면내 변위 u는 두 카메라에 <strong>u·cosα</strong>로, 면외 변위 w는 <strong>∓w·sinα</strong>로 보인다. 두 화상의 변위 차 Δx₁ − Δx₂를 2 sinα로 나누면 w, 합을 2 cosα로 나누면 u가 된다. 따라서 면외 오차는 <strong>σ_w = σ_Δ/(√2 sinα)</strong>로 α가 작을수록 커진다(15°에서 1.37배, 30°에서 0.71배, 45°에서 0.50배 — 그림 9-30). 반대로 α를 키우면 원근·구배 오차(tanα에 비례)와 스케일 변화가 커진다 — 실무의 균형점이 15~45°다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-own7-stereo-angle.jpg" width="1700" height="800" loading="lazy" decoding="async" alt="스테레오 PIV 반각에 따른 면외·면내 오차 증폭과 원근 민감도 그래프">
+          <figcaption>그림 9-30. <strong>스테레오 PIV의 각도와 오차</strong> (자체 계산) — 가로축 두 카메라 반각 α[5~60°], 왼쪽 세로축(log)은 화소 변위 오차에 대한 증폭 배율: 빨간 실선이 <strong>면외 w 오차 1/(√2 sinα)</strong>(α 10°에서 4.1배, 15° 2.7배, 30° 1.4배, 45° 1.0배), 파란 실선이 면내 u 오차 1/(√2 cosα)(α가 커질수록 서서히 증가). 오른쪽 세로축(주황 점선)은 <strong>원근·구배 민감도 tanα</strong>(15°를 1로 정규화 — 45°에서 3.7배). 초록 띠가 실무 권장 15~45°다. α를 키우면 면외 오차가 줄지만 원근 왜곡·초점 심도 문제가 커지고, 줄이면 반대다 — 「면외 성분이 필요 없는 유동에 스테레오를 쓰지 말라」는 것도 이 그림이 말해 준다. <span class="fig-src-line">자체 계산 · piv_ptv_calcs.py · 자체 계산 · piv_ptv_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>α</b> = 두 카메라 반각 [°] · <b>면외 w 오차 증폭</b> = 1/(√2 sinα) — α가 작으면 급증 · <b>면내 u 오차 증폭</b> = 1/(√2 cosα) · <b>원근·구배 민감도</b> = tanα (15° = 1) — α가 크면 급증</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f21-stereo-piv-flowchart.jpg" width="1089" height="1600" loading="lazy" decoding="async" alt="스테레오 PIV 벡터 계산 흐름도(보정→2D PIV→정합→3성분 복원)">
+          <figcaption>그림 9-31. <strong>스테레오 PIV의 벡터 계산 흐름</strong> — ① 두 카메라(카메라 1·2)에 <strong>보정판(calibration target)</strong>을 여러 깊이로 찍어 각 카메라의 <strong>매핑 함수</strong>(영상→공간, 다항식)를 구한다. ② 실제 측정 화상 쌍을 각 카메라에서 <strong>표준 2D2C PIV</strong>로 처리해 카메라 1·2의 2D 변위장(displacement field 1·2)을 얻는다. ③ 매핑 함수로 두 변위장을 <strong>정합(interpolation·de-warping)</strong>해 같은 공간 격자로 옮기고, ④ 시차로부터 3성분 속도 벡터장(u, v, w)을 계산한다. ⑤ 보정하지 않은 왜곡(displacement)을 점검·보정한다. 핵심은 「2D PIV 두 개 + 기하학(보정)」이라는 점 — 카메라 한 대의 알고리즘을 그대로 쓰고 기하만 더한다. <span class="fig-src-line">M. El-Adawy, M. R. Heikal, A. R. A. Aziz, I. K. Adam, M. A. Ismael, M. E. Babiker, M. B. Baharom, F. Firmansyah, E. Z. Z. Abidin, <i>On the Application of Proper Orthogonal Decomposition (POD) for In-Cylinder Flow Analysis</i>, Energies 11(9) 2261 (2018), Fig 3 · <a href="https://doi.org/10.3390/en11092261">doi:10.3390/en11092261</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>camera 1 · camera 2</b> = 카메라 1 · 카메라 2 · <b>target</b> = 보정판(격자·점) · <b>displacement field 1 · 2</b> = 카메라 1·2의 2D 변위장 · <b>interpolation</b> = 정합 보간 — 같은 격자로 옮김 · <b>displacement field plane</b> = 평면 변위장 · <b>velocity vector field</b> = 3성분 속도 벡터장 · <b>discrepancy check & adjust</b> = 불일치 점검·보정 · <b>camera calibration</b> = 카메라 보정(매핑 함수)</span></figcaption>
+        </figure>
+        <h3 id="s7-3">7-3 스테레오 PIV의 실제 — 잠수함 SUBOFF 모델을 옆에서 재다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f22-spiv-system.jpg" width="1300" height="845" loading="lazy" decoding="async" alt="SUBOFF 잠수함 모델 주위 유동을 재는 스테레오 PIV 시스템 구성도">
+          <figcaption>그림 9-32. 잠수함 <strong>SUBOFF 모델</strong> 주위 유동을 재는 <strong>스테레오 PIV 시스템</strong> — 모델 위쪽에서 <strong>레이저 시트</strong>가 시험부를 가로지르고, <strong>카메라 1·2</strong>가 시트를 향해 ±45°로 놓여 있다(셰임플루그 마운트). <strong>동기 장치(synchronizer)</strong>가 레이저·두 카메라를 맞추고, <strong>데이터 수집 단말</strong>이 화상을 받는다. 카메라는 풍동 창 밖에 있으므로 긴 초점거리(135 mm) 렌즈로 시트에 초점을 맞추고, 레이저는 이중 공진기 Nd:YAG(532 nm, 380 mJ)다. 이 배치는 「풍동 창이 좁아 카메라를 시트 가까이 못 놓는」 실제 풍동 스테레오 PIV의 전형이다. <span class="fig-src-line">M. Chen, N. Zhang, Z. Li, J. Liu, L. Yu, W. Zheng, X. Zhang, <i>Stereo Particle Image Velocimetry Measurement of the Flow around SUBOFF Submarine under Yaw Conditions</i>, J. Mar. Sci. Eng. 12(9) 1576 (2024), Fig 4 · <a href="https://doi.org/10.3390/jmse12091576">doi:10.3390/jmse12091576</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>SUBOFF model</b> = SUBOFF 잠수함 모델 — 표준 형상 모델 · <b>laser sheet</b> = 레이저 시트 · <b>camera 1 · camera 2</b> = 카메라 1·2 — 시트를 ±45°로 봄 · <b>synchronizer</b> = 동기 장치 — 레이저·카메라 동기 · <b>laser</b> = 레이저 — 532 nm 이중 펄스 · <b>light guide arm</b> = 광 가이드 암 — 빔 전달 · <b>data acquisition terminal</b> = 데이터 수집 단말 · <b>integrated power & cooling</b> = 전원·냉각 장치</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f23-spiv-wind-tunnel.jpg" width="1150" height="419" loading="lazy" decoding="async" alt="풍동 안에서 스테레오 PIV를 실시하는 장면(레이저 시트와 두 카메라)">
+          <figcaption>그림 9-33. 풍동에서의 <strong>스테레오 PIV 실시 장면</strong> — 왼쪽 두 패널은 초록 레이저 시트가 시험부(수조/풍동)와 모델을 가로지르는 모습(위: 시험부 전체, 아래: 모델·카메라 상세), 오른쪽은 카메라·광원·동기 장치·데이터 수집 계통의 배치다. 시트가 모델의 <strong>사선(yaw) 단면</strong>을 지나도록 모델을 6°·9°로 돌려, 프로펠러·사일(sail) 끝 와류의 3성분 속도장을 재었다. 그림 9-48이 그 결과(앙각 6°, x/L = 0.595 단면의 평균 속도·와도)다 — <strong>면외 성분 w</strong>가 있어야 모델 옆면의 와류 중심과 세기가 보인다. <span class="fig-src-line">M. Chen, N. Zhang, Z. Li, J. Liu, L. Yu, W. Zheng, X. Zhang, <i>Stereo Particle Image Velocimetry Measurement of the Flow around SUBOFF Submarine under Yaw Conditions</i>, J. Mar. Sci. Eng. 12(9) 1576 (2024), Fig 6 · <a href="https://doi.org/10.3390/jmse12091576">doi:10.3390/jmse12091576</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>test section</b> = 시험부 — 유동이 지나는 곳 · <b>SUBOFF model</b> = SUBOFF 모델 · <b>laser sheet</b> = 레이저 시트 — 초록색 평면 · <b>camera</b> = 카메라(스테레오 2대) · <b>synchronizer</b> = 동기 장치 · <b>data acquisition</b> = 데이터 수집 단말</span></figcaption>
+        </figure>
+        <h3 id="s7-4">7-4 토모그래픽 PIV — 체적을 비추고 네 카메라로 3D를 되살린다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f24-tomo-camera-config.jpg" width="1298" height="1600" loading="lazy" decoding="async" alt="토모그래픽 PIV의 다중 카메라 배치와 보정 불일치에 의한 유령 입자 도식">
+          <figcaption>그림 9-34. <strong>토모그래픽 PIV의 카메라 배치</strong> — (a) 수평 X–Z 평면에서 서로 다른 각도로 바라보는 카메라들의 전형적 배치(3~5대, 시야가 겹치도록), (b) 위에서 본 도식: <strong>완전히 보정된 경우</strong>(회색 실선 — 각 카메라의 시선(LOSt)이 실제 입자의 세계좌표에서 정확히 만난다)과 <strong>왼쪽 카메라가 면내로 어긋난 경우</strong>(검은 점선 — 시선이 서로 다른 곳에서 만나 <strong>유령 입자</strong>를 만든다). 토모그래픽 PIV는 여러 카메라의 시선을 역투영해 3차원 입자장을 재구성하므로, <strong>보정 오차가 곧 유령 입자</strong>다(그림 9-34의 체적 보정 정제가 이 문제를 다룬다). <span class="fig-src-line">C. Bruecker, D. Hess, B. Watz, <i>Volumetric Calibration Refinement of a Multi-Camera System Based on Tomographic Reconstruction of Particle Images</i>, Optics 1(1) 114–135 (2020), Fig 1 · <a href="https://doi.org/10.3390/opt1010009">doi:10.3390/opt1010009</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>camera</b> = 카메라 — 체적을 여러 각도에서 봄 · <b>angular views</b> = 시야각 — 서로 다른 방향 · <b>X–Z plane</b> = 수평면(가로·광축 방향) · <b>true particle world position</b> = 실제 입자의 세계 좌표 · <b>LOS</b> = 시선(line of sight) — 카메라에서 입자로 가는 직선 · <b>in-plane shift (calibration mismatch)</b> = 면내 어긋남 — 보정 불일치</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f25-tomo-4camera-tank.jpg" width="1300" height="490" loading="lazy" decoding="async" alt="물탱크 수직 제트를 재는 4카메라 토모그래픽 PIV 장치 사진과 평면도">
+          <figcaption>그림 9-35. 물탱크 속 수직 제트를 재는 <strong>4카메라 토모그래픽 PIV 장치</strong> — (a) 전면 사진: 4대의 카메라가 물탱크를 둘러싸고 수직 제트(물속)를 비춘다. (b) 위에서 본 탱크: <strong>다각형(팔각형) 단면</strong>으로 만들어 각 창면이 해당 카메라의 <strong>상면과 평행</strong>하게 했다 — 창을 비스듬히 지나는 빛의 굴절·왜곡을 없애기 위해서다. 제트 축은 화면 중심(종이면을 뚫는 방향)이다. 물속 토모 PIV는 굴절률이 커서 창·물·공기의 굴절 보정이 특히 중요하다. <span class="fig-src-line">C. Bruecker, D. Hess, B. Watz, <i>Volumetric Calibration Refinement of a Multi-Camera System Based on Tomographic Reconstruction of Particle Images</i>, Optics 1(1) 114–135 (2020), Fig 10 · <a href="https://doi.org/10.3390/opt1010009">doi:10.3390/opt1010009</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>camera</b> = 카메라 — 4대 · <b>water tank</b> = 물탱크 — 팔각형 단면 · <b>vertical jet</b> = 수직 제트 — 물속에서 위로 분사 · <b>polygonal cross-section</b> = 다각형 단면 — 창면을 카메라 상면과 평행하게</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f26-tpiv-camera-layout.jpg" width="1300" height="991" loading="lazy" decoding="async" alt="직사각형 충돌 제트 토모그래픽 PIV의 카메라 위치 사진">
+          <figcaption>그림 9-36. 직사각형 충돌 제트의 <strong>토모그래픽 PIV 카메라 위치</strong> — 카메라 여러 대(스탠드 위)가 레이저 체적(초록)을 여러 각도에서 동시에 본다. 이 실험은 고속 토모 PIV(527 nm Nd:YLF, 30 mJ/펄스, 체적 40×60×10 mm³)로 충돌 제트의 3차원 속도장을 얻고, 동적 모드 분해(DMD)로 와류 구조와 소음을 연결했다. <strong>카메라 수·각도·시야 겹침</strong>이 토모 PIV의 설계 변수다 — 카메라가 적으면 시선이 한 평면에 몰려 깊이 방향 분해가 나빠진다. <span class="fig-src-line">H. H. Assoum, J. Hamdi, M. Alkheir, K. Abed Meraim, A. Sakout, B. Obeid, M. El Hassan, <i>Tomographic Particle Image Velocimetry and Dynamic Mode Decomposition (DMD) in a Rectangular Impinging Jet: Vortex Dynamics and Acoustic Generation</i>, Fluids 6(12) 429 (2021), Fig 2 · <a href="https://doi.org/10.3390/fluids6120429">doi:10.3390/fluids6120429</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>camera</b> = 카메라 — 토모그래픽 PIV용 다중 카메라 · <b>laser volume</b> = 레이저 체적 — 두께를 키운 조명 · <b>jet</b> = 충돌 제트 — 슬롯 판으로 분사 · <b>slotted plate</b> = 슬롯 판 — 충돌판</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (17) — 토모그래픽 재구성 — MART(곱셈 대수 재구성)의 반복 갱신</strong><br>
+          <img src="assets/img/meas-ch09-eq17.svg" alt="식 (17)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          체적을 작은 복셀 j(강도 E_j)로 나누고, 복셀 j가 카메라 화소 i에 기여하는 가중치 w_ij(보정으로 계산 — 시선을 따라 적분한 가중)를 안다. 실제 화상 I_i와 현재 복셀로 예측한 화상(Σ_j w_ij E_j)의 <strong>비</strong>를 구해, 그 비를 μ(이완 계수 0.3~1)제곱으로 각 복셀에 곱해 갱신한다 — 3~5회 반복하면 입자 봉우리가 살아난다. MART는 <strong>양수</strong>를 보존하고 (가중치로) <strong>유한한 시선 수</strong>를 다루기에 토모 PIV의 표준이다. 대가는 <strong>유령 입자</strong> — 여러 시선이 우연히 겹치는 곳에 생기는 가짜 봉우리다. 보정 정제(체적 자기보정)·다중 노출·제한된 반복으로 줄인다.
+        </div>
+        <h3 id="s7-5">7-5 micro-PIV — 현미경 아래, 입자가 브라운 운동을 이긴다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f27-micro-piv-2d2c.jpg" width="1300" height="545" loading="lazy" decoding="async" alt="2D2C micro-PIV 장치의 그림자 조명 모드 도식과 형광 현미경 사진">
+          <figcaption>그림 9-37. <strong>2D2C micro-PIV(µPIV) 장치</strong> — (a) <strong>그림자 조명(shadow illumination)</strong> 모드: 펄스 Nd:YAG를 <strong>형광 여기</strong>(532 nm)나 <strong>투과</strong>(LED)로 써서 미세 채널을 비추고, 현미경 대물렌즈와 마이크로채널 사이의 거리(working distance)로 배율을 정한다. (b) <strong>형광 현미경 + PIV 카메라</strong> 실물 사진 — 채널 안 1 µm 형광 입자가 내는 빛을 대물렌즈가 모아 카메라로 보낸다. micro-PIV는 <strong>시트가 아니라 체적 조명</strong>을 쓴다 — 채널이 얇아(수십~수백 µm) 조명 전체가 시트 역할을 하기 때문이다. 배율이 커서(µm/px) 변위는 작은 화소(0.1 px 이하)로 읽는다. <span class="fig-src-line">F. G. Ergin, B. B. Watz, N. F. Gade-Nielsen, <i>A Review of Planar PIV Systems and Image Processing Tools for Lab-On-Chip Microfluidics</i>, Sensors 18(9) 3090 (2018), Fig 2 · <a href="https://doi.org/10.3390/s18093090">doi:10.3390/s18093090</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>pulse/diode laser (532 nm) or LED</b> = 펄스 Nd:YAG(532 nm) 또는 LED — 체적 조명 · <b>microscope objective</b> = 현미경 대물렌즈 · <b>microchannel</b> = 미세 채널 — 수십~수백 µm · <b>flow inlet · flow outlet</b> = 유입구 · 유출구 · <b>working distance</b> = 작동 거리 — 대물렌즈와 채널 사이 · <b>PIV camera</b> = PIV 카메라 · <b>fluorescence filter</b> = 형광 필터 — 여기광 차단</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (18) — micro-PIV의 적 — 브라운 운동 변위 √(2DΔt)</strong><br>
+          <img src="assets/img/meas-ch09-eq18.svg" alt="식 (18)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          물속 1 µm 입자의 브라운 운동(열 요동) 확산계수는 D = k_B T/(3πμd_p)다(T = 293 K, μ = 1×10⁻³ Pa·s면 D ≈ 4.3×10⁻¹³ m²/s). Δt = 100 µs 동안 브라운 변위는 √(2DΔt) = <strong>9.3 nm</strong>로, 유동 변위(예: 1 mm/s × 100 µs = 100 nm)의 10 %다 — 무시할 수 없고 <strong>Δt를 키우면 √Δt로 커진다</strong>. 대책은 ① 더 큰 입자(브라운 ∝ 1/√d), ② 짧은 Δt와 평균화(브라운은 무작위 — N장 평균하면 1/√N), ③ 채널 두께를 얇게(체적 조명이라 깊이 평균이 생김)다. 입자가 채널을 가로지르는 시간(출입)은 Δt의 상한을 정한다.
+        </div>
+        <h3 id="s7-6">7-6 시간분해 PIV(TR-PIV) — kHz로 시간 축을 연다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-own9-tr-piv.jpg" width="1700" height="800" loading="lazy" decoding="async" alt="TR-PIV 샘플링 주파수별 최대 Strouhal 수 곡선">
+          <figcaption>그림 9-38. <strong>TR-PIV의 시간 분해능</strong> (자체 계산) — 가로축 U/D[1~10,000 1/s, 속도÷특성 길이], 세로축은 나이퀴스트까지 담는 최대 Strouhal 수 St = f_s/(2·U/D). 네 곡선은 샘플링 주파수 f_s = 1 · 5 · 10 · 20 kHz. 노란 띠가 전형적인 Strouhal 수 0.1~2(와류 방출·제트·후류). 예를 들어 U/D = 100 1/s(1 m/s, D 1 cm)의 St = 1을 담으려면 f_s ≥ 2×100 = 200 Hz로 충분하지만, U/D = 10,000 1/s(100 m/s, D 1 cm)면 <strong>f_s ≥ 20 kHz</strong>가 필요하다 — 고속 카메라·고반복 레이저(Nd:YLF)·대용량 저장이 TR-PIV의 비용이다. 시간 축이 있으면 POD·DMD·시간 상관·궤적(라그랑주)이 가능해진다. <span class="fig-src-line">자체 계산 · piv_ptv_calcs.py · 자체 계산 · piv_ptv_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>U/D</b> = 속도 ÷ 특성 길이 [1/s] · <b>St</b> = Strouhal 수 = f·D/U · <b>f_s</b> = 샘플링 주파수(= 레이저 반복률) [Hz] · <b>나이퀴스트</b> = f_s/2 — 담을 수 있는 최고 주파수</span></figcaption>
+        </figure>
+        <p>TR-PIV(time-resolved PIV)는 고속 CMOS 카메라와 고반복률 레이저(Nd:YLF 1~10 kHz, 또는 연속파 레이저·버스트 모드)로 <strong>연속 프레임</strong>을 찍는다. 이중 펄스가 아닌 한 장씩 찍으므로 Δt = 1/f_s로 고정되고, 대신 시간 방향으로 <strong>모든 프레임이 이어진다</strong> — 시간 상관, POD(본 모드), DMD(동적 모드 분해), 라그랑주 궤적, 그리고 4D-PTV(STB)의 입력이 된다. 대가는 해상도(1024×1024 이하)와 저장량(초당 GB)이다. 더 빠른 100 kHz~1 MHz의 버스트 촬영도 가능하지만 저장 시간이 µs~ms로 짧다.</p>
+        <h3 id="s7-7">7-7 확장 기법을 한눈에 비교</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-9. PIV·PTV 확장 기법 비교 — 측정량 · 카메라 · 분해능 · 한계</caption>
+            <thead><tr><th scope="col">기법</th><th scope="col">측정량</th><th scope="col">카메라 · 광원</th><th scope="col">공간/시간 해상도</th><th scope="col">한계 · 주의</th></tr></thead>
+            <tbody>
+              <tr><td>2D2C PIV</td><td>평면 2성분 u, v</td><td>1대 · 이중 펄스 Nd:YAG</td><td>IA 32 px ≈ 1~2 mm · 10~15 Hz</td><td>면외 성분 없음 · 창 평균</td></tr>
+              <tr><td>2D3C 스테레오 PIV</td><td>평면 3성분 u, v, w</td><td>2대 ±α · Scheimpflug</td><td>σ_w = σ_Δ/(√2 sinα) · 15~45°</td><td>면외 정밀도 낮음 · 원근 왜곡</td></tr>
+              <tr><td>3D3C 토모 PIV</td><td>체적 3성분</td><td>4+대 · 체적 조명</td><td>ppp 0.05~0.1 · mm³~cm³</td><td>유령 입자 · 보정 민감 · 계산 무거움</td></tr>
+              <tr><td>4D-PTV(STB)</td><td>라그랑주 궤적·속도·가속도</td><td>3~5대 + 시간</td><td>10⁴~10⁵ 입자 · ppp 0.1+</td><td>구현 복잡 · 대용량 · 보정 민감</td></tr>
+              <tr><td>micro-PIV</td><td>µ단위 2D/3D 속도</td><td>현미경 · 체적 조명(형광)</td><td>0.1~1 µm/px · µm 채널</td><td>브라운 운동 · 깊이 평균 · 1~10 Hz</td></tr>
+              <tr><td>TR-PIV</td><td>시간 연속 2D/3D 속도장</td><td>고속 CMOS · Nd:YLF kHz</td><td>1~20 kHz · 512~1024 px</td><td>해상도·저장량 · 레이저 반복률</td></tr>
+              <tr><td>다중 Δt / 4노광</td><td>정밀도 향상(피크 록킹·오차)</td><td>보통 카메라 · 다중 펄스</td><td>Δx 동적 범위 ↑</td><td>동기 복잡 · 화상 겹침</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">그림 9-28의 기법 가족과 함께 본다. 기법 선택의 질문은 셋 — 「몇 성분?(2/3) · 몇 차원?(평면/체적) · 시간?(정지/연속)」.</p>
+        </figure>
+        <div class="callout"><b>확장 기법의 공통 뿌리 — 기하 보정</b><br>
+스테레오·토모·micro의 정밀도는 <strong>보정(calibration)</strong>이 정한다. ① 스테레오는 보정판을 여러 깊이로 찍어 매핑 함수의 잔차를 <strong>0.05~0.1 px</strong> 이하로. ② 토모는 <strong>체적 자기보정(volume self-calibration)</strong>으로 시선 불일치를 0.05 px 이하로 줄이고 유령 입자를 없앤다(그림 9-34). ③ micro는 현미경 왜곡·깊이 방향(체적 조명) 평균을 보정한다. 「2D PIV는 맞는데 스테레오·토모가 틀리다」면 거의 언제나 보정이다.</div>
+
+        <h2 id="sec8">8. 압력장 역산 — PIV 속도장에서 압력으로 (구배 적분 · 푸아송 · Taylor 가정)</h2>
+        <h3 id="s8-1">8-1 그림 먼저 — PIV로 속도와 압력을 함께 본다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f28-piv-pressure-trace.jpg" width="1150" height="626" loading="lazy" decoding="async" alt="PIV 속도장에서 푸아송 방정식으로 계산한 압력의 시간 이력 그래프">
+          <figcaption>그림 9-39. <strong>PIV로 얻은 속도에서 압력을 계산한 시간 이력</strong> — 가로축 시간 0~100 ms, 위에서부터 유동 방향 속도 u [m/s], <strong>PIV 기반 압력(pressure) [Pa]</strong>, 체적력 비(volumetric force ratio)다. 얇은 액체막이 경사판을 흐르며 <strong>역류(reversal)</strong>가 시작되는 구간(Case 2)에서, PIV 속도장으로 푸아송 방정식을 풀어 얻은 압력과 속도가 함께 요동친다 — 「표면 위에 압력 탐침을 꽂을 수 없는 얇은 막」에서도 PIV는 속도장에서 압력장을 <strong>비간섭</strong>으로 되찾는다. 여러 곡선(y = 200~700 등)은 관심 위치별 이력이다. <span class="fig-src-line">R. Wang, H. Jia, R. Duan, <i>Experimental Observation of Flow Reversal in Thin Liquid Film Flow Falling on an Inclined Plate</i>, Coatings 10(6) 599 (2020), Fig 16 · <a href="https://doi.org/10.3390/coatings10060599">doi:10.3390/coatings10060599</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>u [m/s]</b> = 유동 방향 속도 [m/s] · <b>pressure [Pa]</b> = PIV 기반 압력 [Pa] · <b>volumetric force ratio</b> = 체적력 비 — 관성력 대 점성력 · <b>time [s]</b> = 시간 [s] · <b>reversal</b> = 역류 — 막이 거꾸로 흐르는 구간 · <b>Case 2</b> = 실험 조건 2</span></figcaption>
+        </figure>
+        <h3 id="s8-2">8-2 오일러·라그랑주 가속도와 압력 구배</h3>
+        <div class="callout">
+          <strong>식 (19) — 운동량 방정식과 물질 가속도 — 압력 구배를 속도장에서 얻는다</strong><br>
+          <img src="assets/img/meas-ch09-eq19.svg" alt="식 (19)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          비압축성 나비에-스토크스 방정식은 압력 구배를 <strong>물질 가속도</strong>(유체 입자가 느끼는 가속도)와 점성 항으로 표현한다. 물질 가속도는 <strong>오일러 관점</strong>에서 국소 가속도 ∂u/∂t와 이류 가속도 (u·∇)u의 합이고, <strong>라그랑주 관점</strong>에서는 입자 궤적을 따라 속도의 시간 변화다(PTV·STB의 궤적이 여기서 빛난다). 레이놀즈 수가 충분히 크면 점성 항 μ∇²u는 무시할 수 있어 <strong>∇p ≈ −ρ·Du/Dt</strong> — 속도장만 알면 압력 구배를 얻는다. ρ는 유체 밀도(공기 1.225 kg/m³)다.
+        </div>
+        <p>PIV는 속도만 재므로 압력 항은 <strong>필연적으로 미분</strong>에서 나온다 — 미분은 잡음을 키운다. 오일러 방법은 ∂u/∂t를 시간분해 속도장의 시간 차분으로, (u·∇)u를 공간 차분으로 구한다. 라그랑주 방법은 개별 입자 궤적을 따라(PTV·STB) 속도의 시간 변화를 구하므로 공간 미분 이류 항이 사라져 <strong>잡음 증폭이 작다</strong>. 시간분해 데이터가 없으면 <strong>Taylor 가정</strong>(∂u/∂t ≈ −U_c·∂u/∂x, 난류 구조가 평균 속도 U_c로 이류한다는 가정)으로 대신한다 — 대류 속도 U_c를 어떻게 정하느냐가 오차를 좌우한다.</p>
+        <h3 id="s8-3">8-3 푸아송 압력 방정식과 경계 조건</h3>
+        <div class="callout">
+          <strong>식 (20) — 압력 푸아송 방정식 — 운동량 식의 발산을 취해 압력만 남긴다</strong><br>
+          <img src="assets/img/meas-ch09-eq20.svg" alt="식 (20)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          운동량 방정식의 양변에 발산(∇·)을 취하고 비압축성 조건 ∇·u = 0을 쓰면, 시간 미분 항이 사라지고 압력만 남는 <strong>푸아송 방정식</strong>이 된다(2D 비점성 형태: 오른쪽 세 항 — 속도 구배의 제곱과 곱). 이 방정식은 <strong>경계 조건</strong>이 있어야 풀린다 — ① <strong>디리클레</strong>: 경계에서 압력을 안다(자유 유동의 대기압, 정지 유체 p = p∞). ② <strong>노이만</strong>: 경계에서 압력 구배 ∂p/∂n = −ρ(Du/Dt)·n을 안다(식 19에서 직접). ③ <strong>가상 경계(omni-directional)</strong>: 직접 적분으로 경계 값을 추정해 푸아송의 디리클레 값으로 넣는다. 수치 풀이는 FFT(주기 경계)나 유한차분·SOR·다중격자 — 128×128 격자면 FFT로 밀리초 안에 끝난다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-own8-pressure-error.jpg" width="1700" height="726" loading="lazy" decoding="async" alt="속도 잡음에 따른 푸아송 압력 복원 오차 곡선과 단면 압력 분포 비교">
+          <figcaption>그림 9-40. <strong>속도 잡음이 압력으로 증폭된다</strong> (자체 계산, Taylor–Green 와동 128² · 푸아송 FFT) — (a) 속도장에 백색 잡음 σ_u/U = 0.2~5 %를 더했을 때 복원 압력의 제곱평균 오차 ÷ 압력 진폭 [%]. σ_u/U = 0.2 % → 1.6 %, 1 % → 35 %, 5 % → 96 %로 <strong>잡음의 제곱에 비례</strong>해 커진다(기준선 기울기 2 — 미분이 두 번 들어가기 때문). (b) 참 압력(파랑)과 1 % 잡음 속도장에서 복원한 압력(빨강)의 단면 분포 — 모양은 매끄럽지만 <strong>진폭이 절반 가까이 작아진다</strong>. PIV 압력은 「속도 오차 1 %가 압력 오차 30~50 %」라는 것을 보여 준다 — 공간·시간 <strong>평활화(또는 적절한 정칙화)</strong>와 <strong>정확한 경계 조건</strong>이 필수다. <span class="fig-src-line">자체 계산 · piv_ptv_calcs.py · 자체 계산 · piv_ptv_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>σ_u/U</b> = 속도 잡음 ÷ 유속 [%] · <b>압력 오차 rms</b> = 복원 압력의 제곱평균 오차 ÷ 압력 진폭 [%] · <b>Taylor–Green</b> = 테일러-그린 와동 — 해석 압력이 있는 2D 시험 유동 · <b>p / (¼ρU₀²)</b> = 압력의 무차원 값 · <b>참 압력</b> = 해석 압력 분포 · <b>복원</b> = 1 % 잡음 속도장에서 푸아송으로 복원한 압력</span></figcaption>
+        </figure>
+        <p>그림 9-40의 질문은 「왜 이렇게 증폭된가」다. 압력은 속도의 <strong>공간 미분</strong>을 한 번 더 적분(∇⁻²)하지만, 잡음은 모든 파수(짧은 파장)에 고르게 들어가고 짧은 파장일수록 미분(∂/∂x → k)이 k배로 키운다. 그래서 압력 오차의 대부분은 <strong>작은 스케일의 속도 잡음</strong>에서 온다. 대책은 ① 속도장의 평활화(창 평균·가우시안 σ 1~2 벡터·POD 필터)로 작은 스케일 잡음을 자르기, ② 경계 조건을 물리적으로 정하기(자유 유동 p = p∞), ③ 시간분해에서 시간 차분 대신 <strong>라그랑주 궤적</strong>으로 가속도를 구하기, ④ 가능하면 4노광·다중 Δt로 속도 정밀도를 올리기다.</p>
+        <h3 id="s8-4">8-4 방법 비교 — Taylor · 오일러 · 라그랑주 · 푸아송</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-10. PIV 압력 역산 네 가지 방법 — 필요한 입력 · 오차 · 쓰는 곳</caption>
+            <thead><tr><th scope="col">방법</th><th scope="col">가속도 계산</th><th scope="col">필요한 데이터</th><th scope="col">강점</th><th scope="col">약점</th></tr></thead>
+            <tbody>
+              <tr><td>압력 구배 직접 적분</td><td>∂u/∂t + (u·∇)u (또는 Taylor)</td><td>2D 속도장(시간분해 또는 Taylor)</td><td>단순·빠름 · 2D 평면에 적합</td><td>적분 경로 오차 누적 · 경계 1점 필요</td></tr>
+              <tr><td>푸아송 (Poisson)</td><td>∇·(Du/Dt) — 오일러·Taylor</td><td>2D/3D 속도장</td><td>잡음·경계에 상대적으로 강함 · 확장 쉬움</td><td>경계 조건 필수 · 시간 정보(또는 Taylor)</td></tr>
+              <tr><td>라그랑주 (PTV·STB)</td><td>궤적의 속도 시간 미분</td><td>시간분해 3D 궤적</td><td>공간 미분 이류 항 없음 — 정밀</td><td>궤적 긴 입자 필요 · 4D 데이터</td></tr>
+              <tr><td>4노광·다중 Δt</td><td>오일러(2차 정밀)</td><td>4노광 PIV(시간 3점)</td><td>∂u/∂t 시간 정밀도↑</td><td>동기·노광 복잡 · 속도 범위 제한</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">Taylor 가정 ∂u/∂t ≈ −U_c·∂u/∂x는 난류 구조가 평균 속도 U_c로 이류한다는 가정 — U_c를 잘못 고르면 계통 오차가 커진다. U_c는 상호상관(시간 지연)이나 압력 구배 균형으로 정한다.</p>
+        </figure>
+
+        <h2 id="sec9">9. 적용 사례 I — 날개·박리·충격파·제트·항공우주 (NASA 풍동 포함)</h2>
+        <h3 id="s9-1">9-1 그림 먼저 — NASA 랭글리 14×22 풍동의 하이브리드 윙바디 PIV (2013)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f29-nasa-hwb-larc.jpg" width="1150" height="816" loading="lazy" decoding="async" alt="NASA 랭글리 14x22 풍동에서 하이브리드 윙바디 모델에 초록 레이저 시트를 비추는 PIV 시험 사진">
+          <figcaption>그림 9-41. NASA 랭글리 <strong>14×22 ft 풍동</strong>에서 <strong>하이브리드 윙바디(HWB-N2A)</strong> 모델의 PIV 시험(2013) — 초록색 레이저 시트가 <strong>블렌딩 윙바디(몸통과 날개가 매끄럽게 이어지는 형상)</strong>의 윗면과 엔진 나셀 두 개를 가로지른다. 시험부 바닥에 줄무늬 무늬(보정 격자)가 깔려 있고, 시드는 모델 뒤로 흩날린다. NASA 기록은 「HWB-N2A 모델의 PIV 측정」이라고 적는다 — 큰 풍동에서 <strong>레이저 시트</strong>가 모델을 가로지르면, 그 면 위 속도장(날개 윗면 경계층·나셀 주위 간섭·후류)을 직접 잰다. <span class="fig-src-line">NASA Langley Research Center (photo: George Homich), <i>LRC-2013-00672 — Hybrid Wing Body Particle Image Velocimetry Test in LaRC 14×22 Foot Tunnel: PIV measurement of the HWB-N2A model</i> (2013-10-25) · <a href="https://images.nasa.gov/details/LRC-2013-00672">images.nasa.gov ID LRC-2013-00672</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>14×22 foot tunnel</b> = 랭글리 14×22 ft 풍동 — 시험부 4.3×6.7 m · <b>HWB-N2A model</b> = 하이브리드 윙바디 모델 N2A — 블렌딩 윙바디 형상 · <b>laser sheet</b> = 레이저 시트 — 초록색 빛의 면 · <b>seed</b> = 시드 — 모델 뒤에 뿌려진 입자 · <b>PIV measurement</b> = PIV 측정 — 시트 면의 속도장</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f30-nasa-hwb-wide.jpg" width="1150" height="879" loading="lazy" decoding="async" alt="NASA 랭글리 14x22 풍동 하이브리드 윙바디 PIV 시험의 넓은 시야 사진">
+          <figcaption>그림 9-42. 같은 시험의 <strong>넓은 시야</strong> — 레이저 시트가 모델의 두 나셀과 날개 위를 길게 가로지르고, 시트 평면이 어디를 지나는지 한눈에 보인다. 시험부 바닥의 검은 격자무늬는 <strong>보정·정렬용 표식</strong>이고, 바람은 화면 뒤로(또는 앞으로) 흐른다. 큰 풍동 PIV는 시트가 <strong>벽·창에 반사</strong>되고 시드가 고르지 않아 작은 실험실보다 어렵다 — 시트를 모델 앞뒤로 조금 옮기고, 시드 레이크를 상류에 두어 균일하게 뿌린다. <span class="fig-src-line">NASA Langley Research Center (photo: George Homich), <i>LRC-2013-00671 — Hybrid Wing Body Particle Image Velocimetry Test in LaRC 14×22 Foot Tunnel: PIV measurement of the HWB-N2A model</i> (2013-10-25) · <a href="https://images.nasa.gov/details/LRC-2013-00671">images.nasa.gov ID LRC-2013-00671</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>HWB-N2A model</b> = 하이브리드 윙바디 모델 N2A · <b>laser sheet</b> = 레이저 시트 — 모델을 가로지르는 초록 면 · <b>nacelle</b> = 나셀 — 엔진 덮개 두 개 · <b>floor markers</b> = 바닥 표식 — 정렬·보정용 격자</span></figcaption>
+        </figure>
+        <h3 id="s9-2">9-2 날개 후류와 박리 — NACA 64(3)-618의 제조 오차가 후류를 바꾼다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f31-airfoil-wake-instant.jpg" width="1150" height="486" loading="lazy" decoding="async" alt="NACA 64(3)-618 날개 후류의 순간 속도장과 와도장 두 레이놀즈 수 비교">
+          <figcaption>그림 9-43. NACA 64(3)-618 날개 <strong>뒷전 바로 뒤(0~0.4 시위) 후류</strong>의 순간 속도장 — (a) 레이놀즈 수 1.63×10⁴, (b) 6.13×10⁴ (받음각 0°). 화살표(둘째 벡터마다)가 속도 벡터이고, 배경 색은 <strong>와도 z성분 ω_z = (∂v/∂x − ∂u/∂y)</strong>다. 저 레이놀즈 수 (a)는 후류가 넓고 와도가 약하며, 높은 (b)에서는 <strong>반대 부호의 와도 띠(빨강·파랑)</strong>가 뒤섞인 좁은 난류 후류가 된다. 같은 날개 형상이라도 레이놀즈 수와 <strong>제조 편차(3D 프린트 오차)</strong>가 층류–난류 천이와 후류 폭을 바꾼다 — PIV가 「설계 대 제작」 차이를 후류 속도장으로 직접 보여 주는 예다. <span class="fig-src-line">D. Duda, V. Yanovych, V. Tsymbalyuk, V. Uruba, <i>Effect of Manufacturing Inaccuracies on the Wake Past Asymmetric Airfoil by PIV</i>, Energies 15(3) 1227 (2022), Fig 3 · <a href="https://doi.org/10.3390/en15031227">doi:10.3390/en15031227</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>instantaneous velocity field</b> = 순간 속도장 — 벡터 화살표 · <b>vorticity ω_z</b> = 와도 z성분 — 국소 회전 [1/s] · <b>trailing edge</b> = 뒷전 — 날개 끝 · <b>Re = 1.63×10⁴ / 6.13×10⁴</b> = 시위 기준 레이놀즈 수 두 경우 · <b>x/c</b> = 시위로 나눈 흐름 방향 거리 · <b>y/c</b> = 시위로 나눈 수직 거리</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f32-airfoil-wake-mean.jpg" width="1150" height="771" loading="lazy" decoding="async" alt="제조 편차가 다른 세 NACA 날개 시편의 평균 후류 속도장과 등속선 비교">
+          <figcaption>그림 9-44. 같은 날개의 <strong>평균 흐름 방향 속도 u/U_ref</strong> 지도 — 왼쪽 세 열이 제조 편차가 다른 세 시편(A, B, C), 오른쪽 네 번째 열이 등속선(isotachs)을 겹쳐 그린 것이다. 왼쪽 가장자리 초록 화살촉이 <strong>날개 뒷전의 위치</strong>다. 레이놀즈 수를 1.6×10⁴ ~ 1.6×10⁵으로 올리며(행), 후류의 <strong>속도 결손(defect)</strong> 폭과 깊이가 어떻게 변하는지 비교한다 — 제조 편차의 효과(열 간 차이)보다 레이놀즈 수의 효과(행 간 차이)가 훨씬 크다는 것이 이 그림의 결론이다. PIV 평균장이 「형상 공차보다 레이놀즈 수가 더 중요하다」를 정량으로 보여 준다. <span class="fig-src-line">D. Duda, V. Yanovych, V. Tsymbalyuk, V. Uruba, <i>Effect of Manufacturing Inaccuracies on the Wake Past Asymmetric Airfoil by PIV</i>, Energies 15(3) 1227 (2022), Fig 4 · <a href="https://doi.org/10.3390/en15031227">doi:10.3390/en15031227</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>average stream-wise velocity</b> = 평균 흐름 방향 속도 u · <b>U_ref</b> = 기준 속도(자유류) · <b>isotachs</b> = 등속선 — 같은 속도의 선 · <b>trailing edge</b> = 뒷전 위치(초록 화살촉) · <b>Product A · B · C</b> = 제조 편차가 다른 시편 A·B·C · <b>Re</b> = 시위 기준 레이놀즈 수</span></figcaption>
+        </figure>
+        <h3 id="s9-3">9-3 초음속 제트와 충격파 셀 — PIV로 마하수를 읽는다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f33-supersonic-jet-piv.jpg" width="1150" height="1049" loading="lazy" decoding="async" alt="과소팽창 초음속 제트의 순간 PIV 속도장(충격파 셀 구조)">
+          <figcaption>그림 9-45. 과소팽창 <strong>초음속 제트</strong>의 PIV — (a) 합쳐진 두 시야(instantaneous combined FOV)의 순간 속도장(색: 속도 크기, 화살표), (b) 12×12 px 최종 창·75 % 겹침으로 처리한 순간 속도장(CNPR = 2.50). 제트 출구(왼쪽)에서 나온 초음속 흐름이 <strong>연달아 다섯 개의 충격파 셀(shock cell)</strong>을 만들고, 여섯째·일곱째 셀이 <strong>비대칭으로 진동</strong>한다. 초음속 PIV는 Δt가 1 µs 이하로 짧고(식 8), 시트·카메라·시드를 모두 고속·고온 조건에 맞춰야 하며, 충격파 바로 뒤(그림 9-8의 이완 길이)는 입자 지연으로 편향된다 — 그래도 <strong>충격파 셀의 길이·마하수 분포</strong>를 직접 잴 수 있는 거의 유일한 비간섭 방법이다. <span class="fig-src-line">D. Guariglia, A. Rubio Carpio, C. Schram, <i>Design of a Facility for Studying Shock-Cell Noise on Single and Coaxial Jets</i>, Aerospace 5(1) 25 (2018), Fig 16 · <a href="https://doi.org/10.3390/aerospace5010025">doi:10.3390/aerospace5010025</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>instantaneous velocity field</b> = 순간 속도장 — 속도 크기(색)와 벡터 · <b>combined FOVs</b> = 합친 시야 두 개 · <b>shock cell</b> = 충격파 셀 — 초음속 제트 속의 마하 다이아몬드 구조 · <b>CNPR</b> = 완전팽창 마하수 비(제트 압력비) · <b>12×12 px window, 75 % overlap</b> = 최종 조사 창 12×12 px · 75 % 겹침</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f34-supersonic-jet-mach.jpg" width="1150" height="781" loading="lazy" decoding="async" alt="압력비별 과소팽창 초음속 제트의 평균 속도장과 마하수 등고선">
+          <figcaption>그림 9-46. 모든 압력비 조건(CNPR 2.3~3.67)의 <strong>평균 속도장 요약</strong> — 각 줄이 CNPR 조건 하나이고, 색은 평균 속도 크기 [m/s], 검은 등고선이 <strong>M = 0.9 · 1.0 · 1.1</strong> 선이다. 압력비가 커질수록(위 → 아래) <strong>충격파 셀 길이</strong>가 길어지고 셀 수가 늘며, 제트 반지름 방향으로 퍼지는 각도도 커진다. PIV 평균 속도에서 (총온도가 일정하다는 가정으로) 국소 마하수를 계산할 수 있다 — 「PIV가 속도만 주는 것이 아니라 <strong>압축성 유동의 마하수장</strong>을 준다」는 것을 보여 준다. <span class="fig-src-line">D. Guariglia, A. Rubio Carpio, C. Schram, <i>Design of a Facility for Studying Shock-Cell Noise on Single and Coaxial Jets</i>, Aerospace 5(1) 25 (2018), Fig 17 · <a href="https://doi.org/10.3390/aerospace5010025">doi:10.3390/aerospace5010025</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>averaged velocity field</b> = 평균 속도장 [m/s] · <b>CNPR</b> = 완전팽창 마하수 비 — 제트 압력비 · <b>M = 0.9 · 1.0 · 1.1 isocontour</b> = M = 0.9·1.0·1.1 등고선(검은 선) · <b>x/D_j</b> = 노즐 지름으로 나눈 축 방향 거리 · <b>r/D_j</b> = 노즐 지름으로 나눈 반지름 방향 거리</span></figcaption>
+        </figure>
+        <h3 id="s9-4">9-4 잠수함 SUBOFF 스테레오 PIV — 사일 끝 와류의 3성분</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f35-suboff-stereo-piv.jpg" width="1074" height="1600" loading="lazy" decoding="async" alt="SUBOFF 잠수함 모델 사일 끝 와류 단면의 스테레오 PIV 3성분 속도·와도장">
+          <figcaption>그림 9-47. SUBOFF 잠수함 모델 <strong>사일(sail) 끝 와류</strong> 단면의 스테레오 PIV 결과 — 위 다섯 줄(a~e): 평균 속도 성분 <strong>⟨U_x⟩/U∞, ⟨U_y⟩/U∞, ⟨U_z⟩/U∞</strong>(면외 w 포함), 속도 크기 ⟨U_xyz⟩/U∞, 그리고 <strong>와도 크기 ⟨ω_xyz⟩·L/U∞</strong>. 아래 세 줄: 사일 끝 와류 중심 주위의 와도장 확대. 앙각(yaw) ψ = 6°, x/L = 0.595 단면이다. 와류 중심에서 <strong>면외 성분 U_z</strong>가 뚜렷한 비대칭(빨강·파랑)을 보이고, 와도는 중심에서 뾰족하게 솟는다 — 2D PIV라면 못 보는 <strong>w 성분</strong>이 스테레오 PIV로 보인다. <span class="fig-src-line">M. Chen, N. Zhang, Z. Li, J. Liu, L. Yu, W. Zheng, X. Zhang, <i>Stereo Particle Image Velocimetry Measurement of the Flow around SUBOFF Submarine under Yaw Conditions</i>, J. Mar. Sci. Eng. 12(9) 1576 (2024), Fig 7 · <a href="https://doi.org/10.3390/jmse12091576">doi:10.3390/jmse12091576</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>⟨U_x⟩/U_∞</b> = 평균 흐름 방향 속도 ÷ 자유류 속도 · <b>⟨U_y⟩/U_∞</b> = 평균 수직 방향 속도 · <b>⟨U_z⟩/U_∞</b> = 평균 면외(스팬) 방향 속도 · <b>⟨U_xyz⟩/U_∞</b> = 평균 속도 크기 · <b>⟨ω_xyz⟩L/U_∞</b> = 무차원 와도 크기 · <b>yaw ψ</b> = 앙각 — 모델을 돌린 각도</span></figcaption>
+        </figure>
+        <h3 id="s9-5">9-5 프로펠러 끝 와류 — eVTOL 나란히 놓인 두 프로펠러</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f36-propeller-tip-vortex.jpg" width="1150" height="978" loading="lazy" decoding="async" alt="나란한 두 프로펠러에서 위상 평균한 무차원 와도 등고선(단일 대비)">
+          <figcaption>그림 9-48. eVTOL(전기 수직이착륙기) 공기역학용 <strong>나란히 놓인 두 프로펠러</strong>의 상호작용을 스테레오 PIV로 잰 결과 — 블레이드 방위각 ψ = 90°, Re_D = 1.96×10⁶, 팁 마하수 0.325에서의 <strong>위상 평균 무차원 와도 크기 ω·D/U_t</strong> 등고선. (a) 단일 프로펠러, (b)~(d) 나란한 두 프로펠러(간격 L_y/D = 0.55~0.75). 프로펠러 <strong>팁 와류(tip vortex)</strong>가 나선으로 흘러 내려가고, 옆 프로펠러의 후류와 만나 <strong>와류 중심이 옆으로 밀리거나(displacement) 와도가 흩어진다</strong>. 파란 화살표가 와류 중심 이동을 표시한다. 위상 잠금 스테레오 PIV(블레이드 방위각에 맞춰 촬영)로 「같은 위상」의 3성분 속도장을 여러 주기 평균한 예다. <span class="fig-src-line">A. Zanotti, <i>Experimental Study of the Aerodynamic Interaction between Side-by-Side Propellers in eVTOL Airplane Mode through Stereoscopic Particle Image Velocimetry</i>, Aerospace 8(9) 239 (2021), Fig 8 · <a href="https://doi.org/10.3390/aerospace8090239">doi:10.3390/aerospace8090239</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ω·D/U_t</b> = 무차원 와도 — 와도 × 프로펠러 지름 ÷ 팁 속도 · <b>blade azimuthal angle ψ</b> = 블레이드 방위각 · <b>single propeller</b> = 단일 프로펠러 · <b>side-by-side propeller</b> = 나란히 놓인 두 프로펠러 · <b>tip vortex core</b> = 팁 와류 중심 · <b>Re_D · M_t</b> = 지름 기준 레이놀즈 수 · 팁 마하수</span></figcaption>
+        </figure>
+        <h3 id="s9-6">9-6 미소 팽창 제트의 충돌 — 수직 충돌판 앞의 속도·난류·응력</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f37-impinging-jet-piv.jpg" width="1150" height="1119" loading="lazy" decoding="async" alt="과소팽창 초음속 제트가 평판에 충돌할 때의 평균 속도장·TKE·레놀즈 응력 PIV 결과">
+          <figcaption>그림 9-49. 과소팽창 초음속 제트가 <strong>평판에 수직 충돌</strong>하는 경우의 PIV 결과(노즐–판 거리 e = 30 mm, e/D_j = 2.46, 왼쪽 NPR 2.2 · 오른쪽 NPR 2.77) — (a) <strong>평균 면내 속도장</strong>(색: 속도 크기 [m/s], 흰 유선), (b) <strong>난류 운동에너지 k</strong> [m²/s²], (c) <strong>레놀즈 응력 ⟨u′v′⟩</strong> [m²/s²]. 제트가 판에 부딪히며 <strong>정체점(stagnation point)</strong>에서 속도가 0이 되고 옆으로 퍼지며, 전단층에서 큰 TKE(빨강·노랑)가 생기며, 응력의 부호(빨강·파랑)가 전단 방향을 보여 준다. 압력비가 커지면(NPR 2.77) 충격파 셀이 판 가까이까지 내려와 정체 영역과 난류 분포가 달라진다. <span class="fig-src-line">D. T. Nguyen, B. Maher, Y. Hassan, <i>Effects of Nozzle Pressure Ratio and Nozzle-to-Plate Distance to Flowfield Characteristics of an Under-Expanded Jet Impinging on a Flat Surface</i>, Aerospace 6(1) 4 (2019), Fig 4 · <a href="https://doi.org/10.3390/aerospace6010004">doi:10.3390/aerospace6010004</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>mean in-plane velocity</b> = 평균 면내 속도장 — 속도 크기(색)와 유선 · <b>turbulent kinetic energy k</b> = 난류 운동에너지 k [m²/s²] · <b>Reynolds stress ⟨u′v′⟩</b> = 레놀즈 전단응력 [m²/s²] · <b>NPR</b> = 노즐 압력비 — 완전팽창 조건과의 비 · <b>e/D_j</b> = 노즐–판 거리 ÷ 노즐 지름 · <b>stagnation point</b> = 정체점 — 판 중심의 속도 0 지점</span></figcaption>
+        </figure>
+
+        <h2 id="sec10">10. 적용 사례 II — 연소 화염 · 회전 · 미세유체</h2>
+        <h3 id="s10-1">10-1 그림 먼저 — 화염 앞에서 PIV 속도는 어떻게 틀어지는가</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f38-flame-front-velocity.jpg" width="1150" height="722" loading="lazy" decoding="async" alt="연소 PIV에서 화염 앞이 속도 계산에 미치는 영향과 조사 창 크기별 속도 비교">
+          <figcaption>그림 9-50. <strong>연소 PIV에서 화염 앞(flame front)이 속도 계산을 망치는 방식</strong> — 왼쪽: 고속 PIV 화상(화염 앞의 밝은 띠)과 분석 도식 — 화염 앞 <strong>연소 전(unburned)</strong>, <strong>연소 후(burned)</strong> 구역, 그 사이 <strong>화염 앞</strong>, 그리고 <strong>화염 영향권(flame effect)</strong> 반경을 표시한다. 오른쪽 위: 측정선(line A)을 따라 잰 밝기·속도 신호 — 화염 앞에서 밝기가 급하고(빨간 패널), 속도는 <strong>화염 앞을 지나며 값이 떨어진다</strong>. 오른쪽 아래: 조사 창 크기 16·24·32·48·64 px별 속도 — 창이 커지면 화염 앞을 가로질러 계산되어 속도가 <strong>연소 전후의 중간값</strong>으로 번진다. 화염 PIV에서는 창을 작게(16~24 px) 하고 화염 앞에 걸친 벡터를 표시해 걸러야 한다. <span class="fig-src-line">A. Nishiyama, M. K. Le, T. Furui, Y. Ikeda, <i>Simultaneous In-Cylinder Flow Measurement and Flame Imaging in a Realistic Operating Engine Environment Using High-Speed PIV</i>, Applied Sciences 9(13) 2678 (2019), Fig 7 · <a href="https://doi.org/10.3390/app9132678">doi:10.3390/app9132678</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>unburned · burned</b> = 연소 전 · 연소 후 구역 · <b>flame front</b> = 화염 앞 — 반응대 경계 · <b>flame effect</b> = 화염 영향권 — 밝기·굴절·온도가 변하는 영역 · <b>line A</b> = 측정선 A — 밝기·속도를 뽑은 선 · <b>intensity [a.u.]</b> = 밝기(임의 단위) · <b>U absolute [m/s]</b> = 속도 절댓값 [m/s] · <b>interrogation area 16–64 px</b> = 조사 창 크기 16~64 px</span></figcaption>
+        </figure>
+        <h3 id="s10-2">10-2 실린더 내 고속 PIV — 화염과 난류의 상호작용</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f39-flame-turbulence-piv.jpg" width="1150" height="1350" loading="lazy" decoding="async" alt="광학 엔진 실린더 안 고속 PIV의 순간 속도장과 난류 성분(화염 앞 전파)">
+          <figcaption>그림 9-51. 광학 기관(optical engine) 실린더 안의 <strong>고속 PIV(1.2 kHz급)</strong> — 사이클 A의 초기 화염 전파와 순간 속도·난류장(1200 rpm, 흡기압 60 kPa, 크랭크각 −8°~−18° ATDC). 위 패널이 <strong>순간 속도장</strong>, 아래 패널이 <strong>높은 난류 성분</strong>으로, 왼쪽부터 크랭크각이 진행되며 화염 앞(붉은 선)이 퍼져 나간다. <strong>화염 앞에서 난류가 강해지고</strong>(아래 패널의 밝은 영역), 연소 전 영역의 유동이 화염 앞을 따라 유지·강화된다 — 점화 후 화염은 <strong>텀블(tumble) 흐름</strong>을 따라 전파하고, 그 흐름이 다시 화염 앞 주위 난류를 키운다. 연소 환경의 고속 PIV는 레이저 반사·화염 발광·시드의 상태 변화를 모두 피해야 해서 가장 어려운 측정 중 하나다. <span class="fig-src-line">Y. Ikeda, <i>The Interaction between In-Cylinder Turbulent Flow and Flame Front Propagation in an Optical SI Engine Measured by High-Speed PIV</i>, Energies 15(8) 2783 (2022), Fig 11 · <a href="https://doi.org/10.3390/en15082783">doi:10.3390/en15082783</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>instantaneous velocity</b> = 순간 속도장 · <b>high turbulence component</b> = 높은 난류 성분(요동) · <b>flame front</b> = 화염 앞 · <b>crank angle ATDC</b> = 크랭크 각(상사점 후) · <b>cycle A</b> = 사이클 A · <b>1200 rpm</b> = 기관 회전수</span></figcaption>
+        </figure>
+        <h3 id="s10-3">10-3 프로판 제트 화염 — 저가 PIV로 잰 와도장</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f40-flame-vorticity.jpg" width="1150" height="537" loading="lazy" decoding="async" alt="프로판 제트 화염 위의 평균 맥동 와도장과 유선">
+          <figcaption>그림 9-52. 프로판 제트 화염 위의 <strong>평균 맥동 와도(pulsating vorticity)</strong> — 왼쪽: 와도 크기의 색 지도(빨강 양, 파랑 음), 오른쪽: 같은 와도의 <strong>유선(streamlines)</strong>. 불꽃 바로 위에서 <strong>반대 부호의 와류 쌍(빨강·파랑)</strong>이 주기적으로 생겼다 사라지며(맥동) 위로 올라가고, 유선은 좌우 대칭인 두 소용돌이를 그린다. 이 연구는 값싼 LED·카메라·MATLAB 상호상관 코드(PIVlab)로 화염 주위 속도장을 얻어 — 최대 속도 0.23 m/s, 최대 상대오차 ±5 %를 보고했다(1 px = 2.7×10⁻⁴ m, 48 fps). <strong>비싼 장비 없이도 화염 유동의 정성·정량 구조를 볼 수 있다</strong>는 예이지만, 낮은 속도(0.2 m/s)에서 48 fps·Δx 0.1 px급이라는 점은 정밀도 한계를 뜻한다. <span class="fig-src-line">S. Li, J. Guo, Z. Chi, B. Zhao, S. Zhao, <i>Analysis of Flow Field Characteristics of the Propane Jet Combustion Flame</i>, Fire 6(12) 464 (2023), Fig 18 · <a href="https://doi.org/10.3390/fire6120464">doi:10.3390/fire6120464</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>mean pulsating vorticity</b> = 평균 맥동 와도 [1/s] · <b>streamlines</b> = 유선 — 유동 방향 선 · <b>vorticity [1/s]</b> = 와도 [1/s] · <b>positive · negative</b> = 양의 와도 · 음의 와도(시계·반시계)</span></figcaption>
+        </figure>
+        <h3 id="s10-4">10-4 메탄 확산 화염의 「퍼프」 — 고속 PIV가 잡은 큰 구조</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f41-flame-puffs.jpg" width="1150" height="1491" loading="lazy" decoding="async" alt="메탄 확산 화염의 교란 없는 모습과 퍼프가 올라오는 순간 사진 비교">
+          <figcaption>그림 9-53. <strong>메탄 확산 화염</strong>(Re = 2312, 노즐 d = 3 mm, 길이 L = 1 m)의 두 모습 — (a) <strong>교란 없는 흐름(unperturbed)</strong>: 매끈한 불꽃 기둥, (b) <strong>퍼프(puff)가 올라오는 순간</strong>: 가느다란 목에서 끊어질 듯한 큰 덩어리가 위로 떠오른다. 7 kHz 고속 PIV(Δt = 143 µs)로 이 「퍼프형 초대형 구조(superstructure)」(길이 20~30D)를 추적한 결과, 난류 퍼프가 화염의 <strong>모양(프랙털 변형)과 연소 상태</strong>를 통째로 바꾼다 — 점 측정으로는 놓치는 수십 노즐 지름 크기의 구조를 <strong>시간분해 PIV</strong>가 한 화면에 담는다. <span class="fig-src-line">V. Lemanov, V. Lukashov, K. Sharov, <i>Turbulent Superstructures in Inert Jets and Diffusion Jet Flames</i>, Fluids 6(12) 459 (2021), Fig 9 · <a href="https://doi.org/10.3390/fluids6120459">doi:10.3390/fluids6120459</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>unperturbed flow</b> = 교란 없는 흐름 · <b>emanation of puffs</b> = 퍼프의 발생 — 큰 구조가 떠오름 · <b>methane diffusion flame</b> = 메탄 확산 화염 · <b>Re = 2312</b> = 노즐 지름 기준 레이놀즈 수</span></figcaption>
+        </figure>
+        <h3 id="s10-5">10-5 회전 원판에 충돌하는 제트 — TR-PIV로 본 와류의 시간 거동</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f42-trpiv-impinging-disk.jpg" width="1150" height="1056" loading="lazy" decoding="async" alt="회전 원판에 충돌하는 원형 제트의 TR-PIV 순간 속도장 두 시각">
+          <figcaption>그림 9-54. <strong>회전하는 원판에 수직 충돌하는 원형 제트</strong>의 시간분해 PIV(TR-PIV, 500 Hz, 2500쌍) 순간 속도장 — (a) t = t₁, (b) t = t₁ + 30 ms(정지 원판, Re_D = 2480, H = 4D). 색은 속도 크기(파랑 0 → 빨강 ~9 m/s), 벡터는 속도 방향, 검은 열린 원은 <strong>노즐 출구</strong>, 흰 파선·점선은 제트 경계·충돌면을 표시한다. 아래쪽 충돌면 근처에서 제트가 옆으로 꺾이며 <strong>벽 제트(wall jet)</strong>가 되고, 30 ms 사이에 제트 기둥과 와류 고리가 위아래로 흔들린다 — 같은 실험의 회전 원판(200 rpm)에서는 원심력이 벽 제트와 경계층을 바꾼다. 500 Hz로 찍었기에 와류의 <strong>시간 진화</strong>(FTLE·시간 상관)를 볼 수 있다. <span class="fig-src-line">M. El Hassan, D. S. Nobes, <i>Experimental Investigation of the Vortex Dynamics in Circular Jet Impinging on Rotating Disk</i>, Fluids 7(7) 223 (2022), Fig 4 · <a href="https://doi.org/10.3390/fluids7070223">doi:10.3390/fluids7070223</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>instantaneous velocity field</b> = 순간 속도장 · <b>nozzle exit</b> = 노즐 출구(열린 원) · <b>impinging wall</b> = 충돌면 — 원판 표면 · <b>U [m/s]</b> = 속도 크기 [m/s] · <b>t = t₁ · t₁ + 30 ms</b> = 두 시각(30 ms 간격) · <b>Re_D = 2480 · H = 4D</b> = 레이놀즈 수 · 노즐–판 거리</span></figcaption>
+        </figure>
+        <h3 id="s10-6">10-6 미세 채널의 micro-PIV — 입자 화상에서 속도 단면으로</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-f43-microchannel-vectors.jpg" width="1150" height="559" loading="lazy" decoding="async" alt="마이크로채널 입구의 micro-PIV 입자 화상과 속도 벡터(두 패널)">
+          <figcaption>그림 9-55. 정사각 마이크로채널(수력지름 D_h = 100~200 µm) 입구 영역의 <strong>micro-PIV</strong> — (a) 레이저로 비춘 <strong>입자 화상</strong>(1 µm 형광 입자가 밝은 점), (b) 상호상관으로 얻은 <strong>속도 벡터</strong>. 채널 폭이 수백 화소라 벡터장이 채널 단면을 가득 채우고, 입구에서 발달하는 <strong>포물선 속도 분포</strong>(층류)와 입구 길이를 Re 0.5~50에서 쟀다. micro-PIV는 시트 대신 <strong>체적 조명</strong>(형광 여기)을 쓰고, 채널 깊이 방향으로 평균된 속도를 준다 — 깊이 50~100 µm 채널에서 대물렌즈의 초점 심도(수 µm)가 선택한 한 층만 본다. <span class="fig-src-line">H. Li, B. Huang, M. Wu, <i>Experimental and Numerical Investigations on the Flow Characteristics within Hydrodynamic Entrance Regions in Microchannels</i>, Micromachines 10(5) 317 (2019), Fig 4 · <a href="https://doi.org/10.3390/mi10050317">doi:10.3390/mi10050317</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>particles illuminated by laser</b> = 레이저로 비춘 입자 화상 · <b>velocity vectors in microchannel</b> = 마이크로채널 속도 벡터 · <b>D_h = 100–200 µm</b> = 수력 지름 100~200 µm · <b>Re = 0.5–50</b> = 레이놀즈 수 범위</span></figcaption>
+        </figure>
+        <h3 id="s10-7">10-7 적용 사례 지도 — 무엇을 어느 PIV로</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-11. PIV·PTV 적용 사례 지도 — 유동 · 기법 · 무엇을 얻나</caption>
+            <thead><tr><th scope="col">분야 · 유동</th><th scope="col">쓰인 기법</th><th scope="col">얻은 것</th><th scope="col">그림 · 문헌</th></tr></thead>
+            <tbody>
+              <tr><td>날개 후류·박리 (아음속)</td><td>2D2C 평균·순간 PIV</td><td>평균 속도 결손·와도·난류 에너지 — 제조 편차 vs Re</td><td>9-43·9-44 (Duda 2022)</td></tr>
+              <tr><td>항공기 형상 (큰 풍동)</td><td>2D2C PIV (HWB·결빙풍동)</td><td>날개 윗면·나셀 주위 속도장 (동적 실속)</td><td>9-1 (NASA 2015)·9-41·9-42 (NASA 2013)</td></tr>
+              <tr><td>초음속 제트·충격파 셀</td><td>2D2C PIV (µs Δt, TiO₂)</td><td>속도장 → 마하수·충격파 셀 길이</td><td>9-45·9-46 (Guariglia 2018)</td></tr>
+              <tr><td>초음속 제트 충돌</td><td>2D2C PIV</td><td>정체점·TKE·레놀즈 응력</td><td>9-49 (Nguyen 2019)</td></tr>
+              <tr><td>잠수함 사일 와류</td><td>2D3C 스테레오 PIV</td><td>3성분 속도·와도(면외 w)</td><td>9-47 (Chen 2024)</td></tr>
+              <tr><td>프로펠러 끝 와류</td><td>위상 잠금 스테레오 PIV</td><td>위상 평균 와도·와류 중심 이동</td><td>9-48 (Zanotti 2021)</td></tr>
+              <tr><td>실린더 내 유동·화염</td><td>고속 PIV (1~12 kHz) · 위상 잠금</td><td>화염 앞·난류 상호작용 · 조사 창 영향</td><td>9-15 (Nishiyama 2019)·9-51 (Ikeda 2022)</td></tr>
+              <tr><td>프로판 제트 화염</td><td>2D2C PIV (저가·48 fps)</td><td>평균 맥동 와도·유선</td><td>9-52 (Li 2023)</td></tr>
+              <tr><td>메탄 확산 화염 퍼프</td><td>고속 2D PIV (7 kHz)</td><td>초대형 구조·화염 변형</td><td>9-53 (Lemanov 2021)</td></tr>
+              <tr><td>충돌 제트 (회전 원판)</td><td>TR-PIV (500 Hz)</td><td>시간 진화·FTLE·벽 제트</td><td>9-54 (El Hassan 2022)</td></tr>
+              <tr><td>충돌 제트 (직사각)</td><td>토모그래픽 PIV 3D3C</td><td>3차원 와류·DMD·소음</td><td>9-36 (Assoum 2021)</td></tr>
+              <tr><td>미세 채널·미세유체</td><td>micro-PIV (형광)</td><td>채널 단면 속도·입구 길이·액적</td><td>9-55 (Li 2019)·9-17 (Ergin 2018)</td></tr>
+              <tr><td>액체막·박막 유동</td><td>PIV/PLIF + 푸아송 압력</td><td>속도·막 두께·압력 이력</td><td>9-39 (Wang 2020)</td></tr>
+              <tr><td>수직 제트 (물탱크)</td><td>토모그래픽 PIV · 체적 보정</td><td>3D 속도장·보정 정제</td><td>9-34·9-35 (Bruecker 2020)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">이 장의 원문 그림 44종이 어느 유동·기법을 보여 주는지의 지도다. 「무엇을 재고 싶은가」에서 기법을 고를 때 이 표를 먼저 본다.</p>
+        </figure>
+
+        <h2 id="sec11">11. 현장 설치·정렬·시딩 체크리스트 · 증상표</h2>
+        <h3 id="s11-1">11-1 설치 전 — 레이저·시트·카메라·시딩의 조건</h3>
+        <p>PIV는 「잘 찍는 것」이 절반이다. 설치 전에 다음을 확인한다. ① <strong>레이저</strong> — 이중 펄스 Nd:YAG(532 nm), 펄스 에너지·간격(Δt) 범위가 유동 속도에 맞을 것. 레이저 안전(클래스 4 — 차광·인터록·보안경). ② <strong>시트 광학계</strong> — 원통·구면 렌즈로 시트 두께 0.5~2 mm, 시야 가장자리까지 빛이 고를 것. ③ <strong>카메라</strong> — 시트에 수직, 렌즈 f/#로 d_pi 2~3 px, 532 nm 밴드패스 필터, 센서 포화 없음. ④ <strong>동기 장치</strong> — 레이저 Q-switch와 카메라 노광을 µs 단위로 맞춤(오실로스코프로 확인). ⑤ <strong>시딩</strong> — 입자 재료·크기(스토크스 수 &lt; 0.1)·농도(창 안 8~12개 쌍)·균일성. ⑥ <strong>보정판</strong> — 시트면과 같은 깊이·평면에 두고 격자 영상(배율·왜곡) 확보.</p>
+        <h3 id="s11-2">11-2 정렬 순서와 정렬 후 확인</h3>
+<ol>
+<li><b>레이저·시트</b> — 레이저를 예열하고, 원통 렌즈로 시트를 만들고, 시트가 시험부의 원하는 평면(모델 중심면 등)에 오도록 높이·수평을 맞춘다. 빔 덤프·차광으로 반사를 막는다.</li>
+<li><b>카메라</b> — 카메라를 시트에 수직으로 놓고 시야(FOV)가 측정 영역을 덮게 한다. 렌즈 초점으로 입자가 또렷이 보이게 하고, 조리개 f/#를 조정해 <b>d_pi를 2~3 px</b>로 맞춘다(그림 9-18).</li>
+<li><b>밴드패스 필터·노광</b> — 532 nm 필터를 끼우고, 노광 시간을 레이저 펄스 폭(수 ns)에 맞춘다. 최대 밝기가 포화되지 않게 이득·노광을 낮춘다.</li>
+<li><b>동기화</b> — 동기 장치로 펄스 A·B와 카메라 노광을 맞추고, 오실로스코프·광검출기로 Δt를 확인한다(±1 % 이내).</li>
+<li><b>시딩</b> — 상류에서 입자를 뿌리고, 시드가 시야 전체에 고르게 퍼지게 한다. 시야의 밝기 분포와 입자 밀도(창 안 8~12개)를 화상으로 확인한다.</li>
+<li><b>보정(배율·왜곡)</b> — 시트면과 같은 깊이에 격자 보정판을 두고 영상을 찍어 배율 M과 왜곡(다항식 매핑)을 계산한다. 잔차가 0.05~0.1 px 이하여야 한다.</li>
+<li><b>시험 촬영</b> — 첫 화상 쌍으로 <b>Δx가 2~8 px</b>(최적 4 px)인지 확인하고 Δt를 고친다. 피크 록킹·포화·면외 손실을 점검한다(그림 9-18·9-24).</li>
+<li><b>검증</b> — 알려진 속도(정지 유체 = 0, 균일 제트·피토 비교, 또는 합성 화상)로 계통 오차를 확인한다.</li>
+</ol>
+        <h3 id="s11-3">11-3 체크리스트 — 해야 할 일과 합격 기준</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-12. PIV 설치·정렬·시딩 체크리스트 — 점검 항목과 합격 기준</caption>
+            <thead><tr><th scope="col">단계</th><th scope="col">점검 항목</th><th scope="col">합격 기준 · 확인법</th></tr></thead>
+            <tbody>
+              <tr><td>1. 레이저</td><td>이중 펄스 Nd:YAG 532 nm · Δt 범위 · 안전</td><td>펄스 에너지 안정(±5 %) · Δt 오차 ±1 %(오실로스코프) · 차광·인터록</td></tr>
+              <tr><td>2. 시트</td><td>원통·구면 렌즈 시트 · 두께 0.5~2 mm · 시야 균일</td><td>시야 가장자리 밝기 > 중심의 50 % · 두께를 표적으로 측정</td></tr>
+              <tr><td>3. 카메라·렌즈</td><td>시트 수직 · f/#로 d_pi 2~3 px · 밴드패스 필터</td><td>입자 영상 직경 2~3 px(화상 확인) · 포화 화소 0</td></tr>
+              <tr><td>4. 노광·이득</td><td>노광 = 펄스 폭(ns) · 포화 방지</td><td>최대 밝기 &lt; 90 % · 모션 블러 M·u·t_exp ≤ 0.5 px</td></tr>
+              <tr><td>5. 동기화</td><td>펄스 A·B ↔ 카메라 노광</td><td>Δt 확인 ±1 % · 화상 쌍에 같은 입자(변위 2~8 px)</td></tr>
+              <tr><td>6. 시딩</td><td>입자 재료·크기(Stk &lt; 0.1) · 농도(창 안 8~12쌍)</td><td>창 안 입자 쌍 8~12개 · 시야 밝기 균일(±20 %)</td></tr>
+              <tr><td>7. 보정</td><td>격자 보정판(시트 깊이) · 배율 M · 왜곡 매핑</td><td>보정 잔차 &lt; 0.05~0.1 px · M 확인(±0.5 %)</td></tr>
+              <tr><td>8. Δt</td><td>변위 2~8 px(최적 4 px) · 면외 Δz < 시트/4</td><td>Δx 2~8 px · 피크 대 잡음비 > 1.5~2</td></tr>
+              <tr><td>9. 처리 설정</td><td>IA 32×32 px · 50 % 겹침 · 다중 패스(64→16) · 서브픽셀 · 이상치</td><td>유효 벡터 > 90 % · 오류 벡터 &lt; 5 % · 잔차 검사</td></tr>
+              <tr><td>10. 검증</td><td>정지 유체(0) · 피토/CFD 비교 · 합성 화상</td><td>평균 속도 편차 ±2~3 % · 난류 강도 합리 범위</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">체크리스트는 08편 12부 간섭계 체크리스트와 함께 쓴다 — 광학계·노광·진동 항목이 공통이다. PIV 고유의 항목은 「시딩」과 「Δt(변위)」다.</p>
+        </figure>
+        <h3 id="s11-4">11-4 증상표 — 입자가 안 보이거나 속도가 이상할 때</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-13. PIV 증상 → 원인 → 대책</caption>
+            <thead><tr><th scope="col">증상</th><th scope="col">가능한 원인</th><th scope="col">대책 · 확인</th></tr></thead>
+            <tbody>
+              <tr><td>입자가 아예 안 보인다</td><td>시딩 부족 · 시트가 시험부에 없음 · 레이저 안 나옴 · 밴드패스 필터 오류</td><td>시드 증가 · 시트 위치·시트 카드로 확인 · 필터 파장 확인 · 노광(µs)</td></tr>
+              <tr><td>입자가 번져서 길게 보인다</td><td>노광 시간이 길거나 연속광 · 입자가 빠름</td><td>노광을 펄스 폭(ns)으로 · 이중 펄스 사용</td></tr>
+              <tr><td>입자 영상이 1 px 이하로 작다</td><td>f/# 과대(조리개 열림) · 배율 과소</td><td>조리개를 조여 d_pi 2~3 px · 배율↑ · 초점 약간 벗기기</td></tr>
+              <tr><td>속도가 정수 화소 배로 뭉친다</td><td>피크 록킹(입자 영상 &lt; 1~1.5 px)</td><td>d_pi 2~3 px · 창 변형·가중 · 다중 Δt · 디퓨저</td></tr>
+              <tr><td>유효 벡터가 적다(빈 곳 많음)</td><td>창 안 입자 부족 · 시드 불균일 · 면외 이동 과대</td><td>시드↑ · 시트 두께↑ · Δt↓ · 창 64→32 다중 패스</td></tr>
+              <tr><td>벡터가 사방으로 튄다</td><td>상관 오류 — 배경 반사·모델 반사·화염 발광·창 경계</td><td>밴드패스 필터·배경 차감·마스크 · 창 경계 회피 · 이상치 검정</td></tr>
+              <tr><td>속도장이 실제보다 완만하다</td><td>조사 창이 크다 · 스무딩 과다 · 시간 평균</td><td>창 축소·창 변형 · 스무딩 최소 · 순간 화상 확인</td></tr>
+              <tr><td>금지된 속도(0 또는 최대)가 반복</td><td>포화·암부 클리핑 · 노광 넘침 · 시트 가장자리</td><td>이득·노광 낮춤 · 시트 균일화 · 시야 가장자리 자르기</td></tr>
+              <tr><td>난류 강도·레놀즈 응력이 너무 크다</td><td>오류 벡터 미제거 · 피크 록킹 · 표본 부족</td><td>중앙값 검정·대체 · d_pi 키움 · 화상 수 수천 쌍</td></tr>
+              <tr><td>평균 속도가 피토와 2~5 % 다르다</td><td>배율 M 오차 · Δt 오차 · 시차(스테레오) · 입자 지연</td><td>보정판 재촬영 · Δt 재측정 · 보정 매핑 · τ_p 확인</td></tr>
+              <tr><td>충격파 뒤 첫 벡터만 이상하다</td><td>입자 지연(ξ_p = τ_p U₂) · 창이 충격파를 가로지름</td><td>τ_p 작은 입자 · 충격파 뒤 1~2 mm 제외 · 작은 창</td></tr>
+              <tr><td>화염 앞에서 속도가 떨어진다</td><td>화염 발광·굴절 · 창이 화염 앞을 가로지름</td><td>밴드패스·배경 차감 · 창 16~24 px · 화염 앞 벡터 표시</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">증상의 대부분은 시딩·노광·Δt·전처리 넷에서 나온다 — 후처리 설정을 바꾸기 전에 원화상(입자 크기·변위·배경)을 먼저 본다.</p>
+        </figure>
+
+        <h2 id="sec12">12. GUM 불확도 — 피크 록킹 · 시차 · 원근 · τ_p · 상관 통계</h2>
+        <h3 id="s12-1">12-1 GUM 불확도 전파 — u = Δx/(MΔt)의 각 인자</h3>
+        <div class="callout">
+          <strong>식 (21) — GUM 합성표준불확도 — u = Δx/(M·Δt)의 인자를 상대불확도로 더한다</strong><br>
+          <img src="assets/img/meas-ch09-eq21.svg" alt="식 (21)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          속도 환산식 u = Δx/(M·Δt)에서 각 인자의 상대불확도를 제곱해 더하면 합성표준불확도 u_c(u)가 된다(GUM, JCGM 100:2008). 항목은 ① <strong>변위 u_Δx</strong>(무작위 오차 — 입자 수·잡음·상관 통계, 보통 0.02~0.05 px, +π 록킹 계통), ② <strong>배율 u_M</strong>(보정판·왜곡 매핑, 0.1~0.5 %), ③ <strong>시간 u_Δt</strong>(동기 지연, 0.05~0.5 %), ④ <strong>입자 지연 u_slip</strong>(τ_p·a/u — 가속도 a에 비례), ⑤ <strong>시차·원근</strong>(스테레오 — 원근 왜곡·보정), ⑥ <strong>상관 통계·공간 구배</strong>(창 평균 편향). 확장불확도는 U = k·u_c(k = 2, 약 95 %). 피크 록킹·입자 지연은 <strong>계통(치우침)</strong>으로 따로 적는 것이 원칙이다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch09-own5-gum-budget.jpg" width="1700" height="814" loading="lazy" decoding="async" alt="PIV 속도 u = Δx/(MΔt)의 GUM 불확도 예산 막대그래프">
+          <figcaption>그림 9-56. <strong>PIV 속도의 GUM 불확도 예산</strong> (자체 계산, 예제 5 조건) — Δx = 2.00 px, M = 10 px/mm, Δt = 10 µs면 u = 20.0 m/s. 상대 기여(로그 눈금): <strong>변위 Δx 무작위 2.50 %(빨강, 분산 79.3 %)</strong>가 압도적이고, 상관 통계(공간 구배) 1.00 %(주황, 12.7 %), 시차·원근 0.50 %, 입자 지연 0.40 %, 피크 록킹 0.30 %, 시딩·면외 0.30 %, 배율 0.20 %, 타이머 0.05 %. 제곱합의 제곱근으로 <strong>u_c = 2.81 %, 확장불확도 U(k = 2) = 5.62 %</strong>(절대 0.56 m/s)다. 변위 오차 0.05 px를 0.02 px로 줄이면 u_c가 1.2 %로 내려간다 — <strong>화소 변위 정밀도(입자 수·잡음·서브픽셀)가 곧 속도 정밀도</strong>다. <span class="fig-src-line">자체 계산 · piv_ptv_calcs.py · 자체 계산 · piv_ptv_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Δx (변위, 무작위)</b> = 화소 변위의 무작위 불확도 — 가장 큰 항 · <b>M (배율·보정)</b> = 배율·왜곡 보정의 불확도 · <b>Δt (타이머)</b> = 동기 지연의 불확도 · <b>입자 지연 (τ_p)</b> = 입자가 유동을 못 따라가는 계통 몫 · <b>피크 록킹 (계통)</b> = 정수 화소로 달라붙는 편향 · <b>시차·원근 (스테레오)</b> = 스테레오·원근 왜곡의 몫 · <b>상관 통계 (공간 구배)</b> = 창 평균·구배 번짐의 몫 · <b>시딩·면외 손실</b> = 시드 부족·면외 이동 손실 · <b>u_c · U(k=2)</b> = 합성표준불확도 · 확장불확도</span></figcaption>
+        </figure>
+        <p>그림 9-56에서 배울 점은 셋이다. ① <strong>변위 항이 지배</strong>하므로 비싼 장치보다 <strong>입자 수(시딩)·노광·창 변형·서브픽셀</strong>이 정밀도를 좌우한다. ② <strong>피크 록킹과 입자 지연은 계통</strong>이라 평균을 내도 줄지 않는다 — d_pi 2~3 px·τ_p 작은 입자로 처음부터 줄여야 한다. ③ <strong>상관 통계</strong>(Wieneke 2015)는 벡터마다 국소 불확도를 주는 후처리 방법으로, 오류 벡터 가중·스무딩 강도 결정에 쓰인다. GUM 예산은 불확도(흩어짐)와 계통(치우침)을 나눠 적는다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-14. PIV 불확도 예산 — 항목 · 전형 크기 · 줄이는 법</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">전형 크기</th><th scope="col">성격</th><th scope="col">줄이는 법 · 확인</th></tr></thead>
+            <tbody>
+              <tr><td>변위 무작위 u_Δx</td><td>0.02~0.05 px (Δx의 0.5~2.5 %)</td><td>무작위</td><td>입자 쌍 8~12개 · 창 변형 · 다중 패스 · 표본 평균(1/√N쌍)</td></tr>
+              <tr><td>피크 록킹</td><td>0.01~0.1 px (d_pi &lt; 1.5 px에서 큼)</td><td>계통(치우침)</td><td>d_pi 2~3 px · 조리개 f/# · 용량 가중 · 다중 Δt</td></tr>
+              <tr><td>배율·왜곡 u_M</td><td>0.1~0.5 %</td><td>계통</td><td>격자 보정판 · 고차 매핑 · 보정 잔차 &lt; 0.1 px</td></tr>
+              <tr><td>시간 u_Δt</td><td>0.05~0.5 %</td><td>계통</td><td>오실로스코프 확인 · 동기 지연 고정 · 온도 안정</td></tr>
+              <tr><td>입자 지연 u_slip</td><td>τ_p·a/u (가속도에 비례)</td><td>계통</td><td>τ_p 작은 입자(Stk &lt; 0.1) · 충격파 뒤 제외 · C_c 슬립 보정</td></tr>
+              <tr><td>시차·원근 (스테레오)</td><td>σ_w = σ_Δ/(√2 sinα) · 0.5~2 %</td><td>무작위·계통</td><td>반각 15~45° · 다중 깊이 보정 · 셰임플루그 미세 조정</td></tr>
+              <tr><td>상관 통계·구배</td><td>0.5~2 % (창 평균 편향)</td><td>계통·무작위</td><td>창 변형 · 작은 창 · 국소 불확도(Wieneke 2015) 가중</td></tr>
+              <tr><td>시딩·면외 손실</td><td>0.1~1 %</td><td>무작위</td><td>시트 두께 · Δt · 3D(스테레오·토모)로 전환</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">u_c는 이 항목들의 제곱합의 제곱근. 예제 5(Δx 2 px · M 10 px/mm · Δt 10 µs · u 20 m/s)에서 u_c = 2.81 %, U(k = 2) = 5.62 %(0.56 m/s)다.</p>
+        </figure>
+
+        <h2 id="sec13">13. 손계산 예제 — 다섯 문제</h2>
+        <p>다섯 문제 모두 이 장 부속 스크립트 <strong>piv_ptv_calcs.py</strong>의 problem1()~problem5()로 그대로 계산된다. 공기는 288 K·1기압(μ = 1.81×10⁻⁵ Pa·s, ρ = 1.225 kg/m³), 추적 입자는 DEHS(ρ_p = 912 kg/m³), 배율은 M = 10 px/mm(1 px = 0.1 mm), 레이저는 532 nm를 기준으로 한다.</p>
+        <h3 id="s13-1">13-1 문제 1 — DEHS 1 µm 입자: 완화 시간·스토크스 수·침강·충격파 이완</h3>
+        <p><strong>문제</strong> — 지름 1 µm·밀도 912 kg/m³인 DEHS 입자에 대해 ① 스토크스 완화 시간 τ_p, ② 슬립 보정 C_c와 유효 완화 시간, ③ U = 10 m/s·L = 10 mm 유동에서의 스토크스 수, ④ 침강 속도 v_s, ⑤ M = 2 충격파(U₂ = 255 m/s) 뒤 이완 길이 ξ_p를 구하라.</p>
+        <p><strong>풀이</strong> — ① τ_p = ρ_p d_p²/(18μ) = 912×(10⁻⁶)²/(18×1.81×10⁻⁵) = 912×10⁻¹²/3.258×10⁻⁴ = <strong>2.80×10⁻⁶ s = 2.80 µs</strong>. ② Kn = 2λ_mfp/d = 2×68/1000 = 0.136 → C_c = 1 + 0.136[1.257 + 0.4exp(−8.09)] = 1 + 0.171 = <strong>1.171</strong>, τ_p,eff = 3.28 µs. ③ Stk = τ_p U/L = 2.80×10⁻⁶×10/0.010 = <strong>2.80×10⁻³</strong> ≪ 0.1 — 여유롭게 따라간다(슬립 없이 계산; 보정 포함 3.28×10⁻³). ④ v_s = (912 − 1.225)×10⁻¹²×9.81/(18×1.81×10⁻⁵) = 2.74×10⁻⁵ m/s = <strong>0.027 mm/s</strong>. ⑤ ξ_p = τ_p·U₂ = 2.80×10⁻⁶×255 = <strong>0.71 mm</strong>(보정 0.84 mm) — 충격파 뒤 첫 0.7 mm가 입자 지연 영역이다.</p>
+        <h3 id="s13-2">13-2 문제 2 — Δt 설계: U = 20 m/s, M = 10 px/mm에서 변위 2~8 px</h3>
+        <p><strong>문제</strong> — U = 20 m/s 유동을 M = 10 px/mm(1 px = 0.1 mm)로 찍을 때, 변위 Δx를 2~8 px(최적 4 px)로 만들 Δt는? 최적 Δt에서의 실제 변위(m)와 속도는?</p>
+        <p><strong>풀이</strong> — Δt = Δx/(M·U) = Δx/(10,000 px/m × 20 m/s) = Δx/(2.0×10⁵ px/s). Δx = 2 px → <strong>10 µs</strong>, 4 px → <strong>20 µs</strong>, 8 px → <strong>40 µs</strong>. 최적 Δt = 20 µs에서 변위 4 px = 0.4 mm, u = Δx/(MΔt) = 4/(2.0×10⁵) = <strong>20.0 m/s</strong>(거꾸로 맞아떨어짐). 확인: 면외 속도 1 m/s·시트 두께 1 mm이면 Δz = w·Δt = 20 µm(시트의 2 %) — 무시할 수 있다. <em>확장: U = 500 m/s면 Δt = 0.4~1.6 µs(최적 0.8 µs)로 이중 펄스 Nd:YAG의 전자 지연 한계에 가깝다.</em></p>
+        <h3 id="s13-3">13-3 문제 3 — 3점 가우시안 서브픽셀: 피크 세 값 40 · 100 · 55</h3>
+        <p><strong>문제</strong> — 상호상관 피크의 이웃 세 값이 R(−1) = 40, R(0) = 100, R(+1) = 55였다(피크는 정수 변위 Δ₀ = 0 px). 서브픽셀 변위 Δ를 구하고, M = 10 px/mm·Δt = 20 µs일 때 속도를 구하라.</p>
+        <p><strong>풀이</strong> — ln R(−1) = ln40 = 3.6889, ln R(0) = ln100 = 4.6052, ln R(+1) = ln55 = 4.0073. Δ = 0 + 0.5×[ln40 − ln55]/[ln40 − 2ln100 + ln55] = 0.5×(3.6889 − 4.0073)/(3.6889 − 9.2103 + 4.0073) = 0.5×(−0.3185)/(−1.5141) = <strong>0.105 px</strong>. 피크가 0에 더 가깝고 오른쪽(R(+1) = 55) 쪽이 왼쪽(40)보다 높으므로 양의 방향으로 0.105 px — 직관과 맞다. 속도 u = Δx/(M·Δt) = (0.105 px × 0.1 mm/px)/20 µs = 0.0105 mm/20 µs = <strong>0.526 m/s</strong>. <em>확인: 0.105 px는 Δx = 4 px의 2.6 %에 해당하는 서브픽셀 보정이다 — 이 보정이 없으면 변위가 0으로 보여 속도가 0.5 m/s나 틀어진다.</em></p>
+        <h3 id="s13-4">13-4 문제 4 — 스테레오 PIV 반각 30°: 화소 오차 0.05 px가 만드는 면외 오차</h3>
+        <p><strong>문제</strong> — 스테레오 PIV에서 두 카메라 반각 α = 30°, 화소 변위 오차 σ_Δ = 0.05 px, M = 10 px/mm, Δt = 10 µs일 때 면내(u)·면외(w) 속도 오차를 구하라. α = 15°·45°와 비교하라.</p>
+        <p><strong>풀이</strong> — 화소 오차의 속도 환산 σ = σ_Δ/(M·Δt) = (0.05 px × 0.1 mm/px)/10 µs = 0.005 mm/10 µs = <strong>0.5 m/s</strong>. 식 16의 오차 전파로 σ_u = σ/(√2 cosα), σ_w = σ/(√2 sinα). α = 30°: σ_u = 0.5/(1.414×0.866) = <strong>0.41 m/s</strong>, σ_w = 0.5/(1.414×0.5) = <strong>0.71 m/s</strong>. α = 15°: σ_w = 1.37 m/s · σ_u = 0.37 m/s. α = 45°: σ_w = 0.50 m/s · σ_u = 0.50 m/s. 즉 <strong>반각을 15°에서 30°로 키우면 면외 오차가 절반(0.71 m/s)이 되고</strong>, 45°까지 키우면 면내·면외가 같아지지만 원근 왜곡이 커진다 — 15~45°의 이유다.</p>
+        <h3 id="s13-5">13-5 문제 5 — GUM 불확도 전파: u = 20 m/s의 합성·확장 불확도</h3>
+        <p><strong>문제</strong> — Δx = 2.00 px, M = 10 px/mm, Δt = 10 µs로 u = 20.0 m/s를 쟀다. 각 인자: u(Δx) = 0.05 px, u(M)/M = 0.2 %, u(Δt)/Δt = 0.05 %, 입자 지연 0.4 %, 피크 록킹 0.3 %, 시차·원근 0.5 %, 상관 통계 1.0 %, 시딩·면외 0.3 %. 합성표준불확도와 확장불확도(k = 2)를 구하라.</p>
+        <p><strong>풀이</strong> — 상대불확도: u(Δx)/Δx = 0.05/2.00 = 2.50 %. 제곱합: 2.50² + 0.2² + 0.05² + 0.4² + 0.3² + 0.5² + 1.0² + 0.3² = 6.25 + 0.04 + 0.0025 + 0.16 + 0.09 + 0.25 + 1.00 + 0.09 = 7.8825 → u_c = √7.8825 = <strong>2.81 %</strong>. 절대값 u_c(u) = 20.0×0.0281 = <strong>0.56 m/s</strong>. 확장불확도 U = 2×2.81 % = <strong>5.62 %</strong>(1.12 m/s). <em>확장: u(Δx)를 0.05 → 0.02 px로 줄이면(입자 수 2배·창 변형) 제곱합 = 0.16 + 0.04 + … = 1.73 → u_c = 1.32 %로 2배 이상 좋아진다 — 변위 항이 지배하기 때문이다.</em></p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-15. 손계산 예제 다섯 문제의 답 — 스크립트 결과와 한 줄 요약</caption>
+            <thead><tr><th scope="col">문제</th><th scope="col">쓰는 식</th><th scope="col">핵심 숫자</th><th scope="col">배운 것</th></tr></thead>
+            <tbody>
+              <tr><td>1 · DEHS 1 µm 입자</td><td>식 2·3·4·5</td><td>τ_p = 2.80 µs(슬립 3.28 µs) · Stk = 2.8×10⁻³ · v_s = 0.027 mm/s · ξ_p(M=2) = 0.71 mm</td><td>Stk &lt; 0.1 — 여유롭게 따라간다</td></tr>
+              <tr><td>2 · Δt 설계</td><td>식 8</td><td>Δt = 10~40 µs(최적 20 µs) · Δx = 4 px = 0.4 mm · u = 20.0 m/s</td><td>속도가 아니라 화소 변위로 Δt를 정한다</td></tr>
+              <tr><td>3 · 3점 가우시안</td><td>식 12</td><td>Δ = 0.105 px · u = 0.526 m/s</td><td>서브픽셀이 없으면 0.5 m/s가 틀어진다</td></tr>
+              <tr><td>4 · 스테레오 반각 30°</td><td>식 16</td><td>σ_u = 0.41 m/s · σ_w = 0.71 m/s (15° 1.37 · 45° 0.50)</td><td>반각을 키우면 면외 오차가 줄고 원근이 는다</td></tr>
+              <tr><td>5 · GUM 불확도</td><td>식 21</td><td>u = 20.0 m/s · u_c = 2.81 % · U(k=2) = 5.62 %(0.56 m/s → 1.12 m/s)</td><td>변위 항(2.5 %)이 분산의 79 %를 차지</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">숫자는 piv_ptv_calcs.py 실행 결과와 일치한다(288 K 공기 μ = 1.81×10⁻⁵, DEHS 912 kg/m³, M = 10 px/mm).</p>
+        </figure>
+
+        <h2 id="sec14">14. Python 재현 스크립트 — piv_ptv_calcs.py와 CSV 4종</h2>
+        <p>이 장의 자체 계산 그림 10종(그림 9-7·9-8·9-14·9-18·9-19·9-24·9-30·9-38·9-40·9-56)과 손계산 예제 5문항, CSV 4종은 모두 스크립트 하나로 재현된다. 의존성은 <strong>numpy 하나</strong>이며(그림을 다시 그릴 때만 matplotlib), 실행하면 현재 폴더에 CSV 4종을 쓰고 예제 정답을 인쇄한다.</p>
+<ul>
+<li><b>입자 추종</b> — cunningham(d) · tau_stokes(ρ_p, d) · tau_effective · stokes_number(τ, U, L) · settling_velocity(ρ_p, d) · particle_response(t, τ) · normal_shock(M) → (T₂, a₂, U₂) · shock_relax_length(τ, M=2)</li>
+<li><b>입자 영상·변위</b> — particle_image_diameter(M, d_p, λ, f/#) · displacement_px(u, Δt, M) · velocity_from_displacement(Δx, M, Δt) · dt_window(u, M) → (Δt_min, Δt_opt, Δt_max)</li>
+<li><b>서브픽셀·합성 화상</b> — gaussian_subpixel(R₋₁, R₀, R₊₁) · synthetic_piv_pair(...) (가우시안 입자 화상 쌍, 점 샘플/화소 적분) · xcorr_peak(A, B) (FFT 상호상관 + 3점 가우시안) · peak_locking_curve(d_pi, shifts) · mc_displacement_error(N_list)</li>
+<li><b>확장·압력·불확도</b> — stereo_errors(α, σ_Δ, M, Δt) → (σ_u, σ_w) · micro_piv_brownian(d, Δt) · tr_piv_nyquist_st(f_s, U/D) · taylor_green(N) · pressure_from_velocity_poisson(u, v) · pressure_error_vs_noise(noise) · gum_velocity_budget(...)</li>
+<li><b>예제</b> — problem1()~problem5() · <b>CSV</b> — write_csv_seeding → piv_seeding_response.csv(24행) · write_csv_dt → piv_dt_design.csv(13행) · write_csv_peak_locking → piv_peak_locking.csv(21행) · write_csv_budget → piv_uncertainty_budget.csv(10행)</li>
+</ul>
+        <div class="callout"><strong>📥 이 장의 부속 파일</strong><br>
+<b>계산 스크립트</b> — <a href="assets/downloads/piv_ptv_calcs.py" download>piv_ptv_calcs.py</a> (numpy 하나로 자체 그림 10종과 예제 5문항, CSV 4종을 재현)<br>
+<b>CSV 4종</b> — <a href="assets/downloads/piv_seeding_response.csv" download>piv_seeding_response.csv</a>(24행) · <a href="assets/downloads/piv_dt_design.csv" download>piv_dt_design.csv</a>(13행) · <a href="assets/downloads/piv_peak_locking.csv" download>piv_peak_locking.csv</a>(21행) · <a href="assets/downloads/piv_uncertainty_budget.csv" download>piv_uncertainty_budget.csv</a>(10행)<br>
+<b>A4 PDF</b> — <a href="downloads/meas-ch09-piv-ptv-a4.pdf" download>meas-ch09-piv-ptv-a4.pdf</a> (원문 그림 44종 · 수식 카드 21 · 손계산 5문항 · 참고문헌 30항목)</div>
+        <div class="callout"><strong>실행 방법</strong><br>
+<code>python3 piv_ptv_calcs.py</code> — 현재 폴더에 CSV 4종 저장 + 예제 5문항 답 인쇄<br>
+<code>python3 piv_ptv_calcs.py /저장/폴더</code> — CSV 저장 위치 지정<br>
+출력 예 (P1~P5): <code>P1 {'tau_us': 2.799, 'Cc': 1.171, 'tau_eff_us': 3.278, 'Stk': 0.0028, 'vs_mm_s': 0.0274, 'xi_mm_M2': 0.714}</code> · <code>P2 {'dt_min_us': 10.0, 'dt_opt_us': 20.0, 'dt_max_us': 40.0, 'dx_mm_at_opt': 0.4}</code> · <code>P3 {'subpixel_px': 0.1052, 'u_m_s': 0.5258}</code> · <code>P4 {'sigma_u_30': 0.408, 'sigma_w_30': 0.707, 'sigma_w_15': 1.366, 'sigma_w_45': 0.5}</code> · <code>P5 {'u_c_rel_pct': 2.808, 'U_k2_rel_pct': 5.615, 'u_c_abs_m_s': 0.562}</code></div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 9-16. 스크립트가 만드는 CSV 4종 — 열 · 행 수 · 어디에 쓰나</caption>
+            <thead><tr><th scope="col">파일</th><th scope="col">열 이름</th><th scope="col">행 수</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>piv_seeding_response.csv</td><td>material · rho_p_kg_m3 · d_um · tau_p_us · tau_p_slip_us · stk_U10_L10mm · settling_mm_s · shock_relax_mm_M2</td><td>24</td><td>그림 9-7의 원표 — 재료(DEHS·물·TiO₂·Al₂O₃·SiO₂·유리·PS 7종) × 지름의 완화 시간·스토크스 수·침강·충격파 이완(예제 1)</td></tr>
+              <tr><td>piv_dt_design.csv</td><td>u_m_s · dt_min_us · dt_opt_us · dt_max_us · disp_px_at_opt · fps_max_for_dt_opt</td><td>13</td><td>그림 9-14의 원표 — U 0.1~1000 m/s 13행의 Δt 설계(변위 2·4·8 px, 예제 2)</td></tr>
+              <tr><td>piv_peak_locking.csv</td><td>true_shift_px · meas_d0p5px · meas_d0p8px · meas_d1p0px · meas_d2p0px · meas_d3p0px · bias_*_pct</td><td>21</td><td>그림 9-18의 원표 — 합성 화상 몬테카를로의 피크 록킹 곡선(true 0~1 px, 0.05 간격, 30회 평균)</td></tr>
+              <tr><td>piv_uncertainty_budget.csv</td><td>term · relative_pct · variance_share_pct · abs_m_s_at_20ms</td><td>10</td><td>그림 9-56의 원표 — GUM 불확도 예산 8항목 + 합성·확장(예제 5)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">CSV는 UTF-8(구분자 쉼표, 첫 줄 머리글)이다. 그림을 다시 그리려면 gen_figures.py(스크립트 함수 호출) · 수식 카드는 fig_eqs.py(matplotlib mathtext)를 쓴다. 공기 μ = 1.81×10⁻⁵ Pa·s, ρ = 1.225 kg/m³, DEHS 912 kg/m³, M = 10 px/mm로 고정했다.</p>
+        </figure>
+
+        <h2 id="sec15">15. 약어 한 줄 풀이 · 정리</h2>
+        <div class="callout">
+          <strong>약어 한 줄 풀이 — 별책 2 · 09 PIV·PTV의 약어를 새 줄에 하나씩, 넉넉한 풀이로</strong><br>
+          <strong>PIV</strong> — Particle Image Velocimetry · 입자영상 유속계 — 추적 입자 무리의 변위(상호상관 피크)로 평면·체적 속도장을 재는 법<br><strong>PTV</strong> — Particle Tracking Velocimetry · 입자 추적 유속계 — 입자 하나하나의 위치를 시간에 따라 이어 궤적·속도를 얻는 법(라그랑주)<br><strong>LPT</strong> — Lagrangian Particle Tracking · 라그랑주 입자 추적 — PTV·Shake-The-Box가 내놓는 개별 입자 궤적<br><strong>STB</strong> — Shake-The-Box · 예측–흔들기–새 입자 찾기의 4D-PTV — 시간 정보로 유령 입자를 없애고 고밀도(0.1 ppp+)를 다룬다<br><strong>IPR</strong> — Iterative Particle Reconstruction · 반복 입자 재구성 — 토모/STB에서 입자를 조금씩 흔들어 화상 잔차를 줄이는 알고리즘<br><strong>2D2C</strong> — Two-Dimensional, Two-Component · 평면 2성분 — 카메라 1대로 평면의 u, v만 재는 표준 PIV<br><strong>2D3C</strong> — Two-Dimensional, Three-Component · 평면 3성분 스테레오 PIV — 두 카메라의 시차로 면외 w까지<br><strong>3D3C</strong> — Three-Dimensional, Three-Component · 체적 3성분 토모그래픽 PIV — 여러 카메라 + MART 재구성<br><strong>4D-PTV</strong> — Four-Dimensional Particle Tracking Velocimetry · 3차원 + 시간의 입자 추적 — Shake-The-Box의 다른 이름<br><strong>TR-PIV</strong> — Time-Resolved PIV · 시간분해 PIV — kHz 고속 카메라로 연속 프레임을 찍어 시간 진화를 본다<br><strong>micro-PIV (µPIV)</strong> — Micro-Particle Image Velocimetry · 미소 PIV — 현미경 아래 µm 스케일 유동, 체적 조명(형광)과 브라운 운동 보정<br><strong>FFT</strong> — Fast Fourier Transform · 고속 푸리에 변환 — 상호상관을 O(N log N)으로 계산(식 11), POD·DMD·압력 풀이에도 쓰인다<br><strong>IA</strong> — Interrogation Area · 조사 창 — 상호상관을 하는 작은 창(보통 32×32 px, 50 % 겹침). 창 크기가 공간 분해능을 정한다<br><strong>PDF / ppp</strong> — Particles Per Pixel · 화소당 입자 수(입자 영상 밀도) — 토모 PIV 0.05~0.1 ppp, STB 0.1 ppp 이상<br><strong>CCD · CMOS · sCMOS</strong> — Charge-Coupled Device · Complementary Metal-Oxide-Semiconductor · scientific CMOS · 영상 센서 — sCMOS가 PIV 표준(이중 프레임·고 동적범위), 고속 CMOS가 TR-PIV<br><strong>Nd:YAG</strong> — Neodymium-doped Yttrium Aluminum Garnet · 네오디뮴 야그 레이저 — 1064 nm를 2배음한 532 nm 초록빛, 이중 펄스 PIV의 표준 광원<br><strong>Nd:YLF</strong> — Neodymium-doped Yttrium Lithium Fluoride · 네오디뮴 와이엘에프 레이저 — 527 nm, 1~10 kHz 고반복률로 TR-PIV에 쓰인다<br><strong>DEHS</strong> — Di-Ethyl-Hexyl Sebacate · 디에틸헥실 세바케이트 — 기체 유동 PIV의 표준 오일 입자(0.3~1 µm, ρ 912 kg/m³)<br><strong>TiO₂ · Al₂O₃ · SiO₂</strong> — Titanium dioxide · Aluminium oxide · Silicon dioxide · 이산화티타늄·알루미나·실리카 — 연소·고온·초음속 PIV의 고체 추적 입자<br><strong>PS · HGS</strong> — Polystyrene · Hollow Glass Spheres · 폴리스티렌 형광 입자(액체·micro-PIV) · 중공유리구(물·수조 PIV)<br><strong>MART</strong> — Multiplicative Algebraic Reconstruction Technique · 곱셈 대수 재구성 — 토모 PIV의 표준 반복 재구성(양수 보존, 식 17)<br><strong>ART · SART</strong> — Algebraic Reconstruction Technique · Simultaneous ART · 대수 재구성 기법 — 토모 PIV·단층의 반복 재구성 가족<br><strong>POD · DMD</strong> — Proper Orthogonal Decomposition · Dynamic Mode Decomposition · 고유 직교 분해·동적 모드 분해 — 시간분해 속도장을 공간 모드와 주파수로 나눈다<br><strong>TKE</strong> — Turbulent Kinetic Energy · 난류 운동에너지 — 속도 요동의 분산(½(⟨u′²⟩+⟨v′²⟩+⟨w′²⟩))<br><strong>Reynolds stress</strong> — Reynolds Stress Tensor · 레놀즈 응력 — 속도 요동의 공분산(⟨u′v′⟩ 등), 난류 모델의 입력<br><strong>RMS</strong> — Root Mean Square · 제곱평균제곱근 — 요동의 크기(난류 강도)와 오차를 나타내는 통계<br><strong>SNR</strong> — Signal-to-Noise Ratio · 신호대잡음비 — 상관 피크 대 잡음 봉우리 비(> 1.5~2), 피크 품질의 척도<br><strong>GUM</strong> — Guide to the Expression of Uncertainty in Measurement · 측정 불확도 표현 지침(JCGM 100:2008) — 합성·확장 불확도의 국제 규범<br><strong>FOV</strong> — Field of View · 시야 — 한 번에 보이는 영역(배율 M을 정한다: M = 화소 수 ÷ FOV)<br><strong>ROI</strong> — Region of Interest · 관심 영역 — 계산·저장을 좁혀 속도를 높이는 부분 영역<br><strong>NACA 64(3)-618 · SUBOFF · HWB</strong> — airfoil · submarine · Hybrid Wing Body · NACA 날개 단면(시험 날개) · 잠수함 표준 모델 · 하이브리드 윙바디(블렌딩 윙바디)<br><strong>eVTOL</strong> — electric Vertical Take-Off and Landing · 전기 수직이착륙기 — 나란한 프로펠러 상호작용 PIV의 대상<br><strong>CNPR · NPR</strong> — Corrected Nozzle Pressure Ratio · Nozzle Pressure Ratio · 완전팽창 마하수 비 · 노즐 압력비 — 초음속 제트의 과소팽창 정도<br><strong>ATDC</strong> — After Top Dead Center · 상사점 후 크랭크 각 — 실린더 내 고속 PIV의 시간 축<br><strong>NASA</strong> — National Aeronautics and Space Administration · 미국 항공우주국 — 글렌(GRC, 결빙풍동 PIV)·랭글리(LRC, 14×22 풍동)·에임스(ARC, 40×80 풍동 레이저 시트)<br><strong>GRC · LRC · ARC</strong> — Glenn · Langley · Ames Research Centers · NASA 글렌·랭글리·에임스 연구센터 — 이 장의 NASA 공공 영역 사진 네 장의 출처<br><strong>ADP</strong> — Advanced Ducted Propulsor · 고급 덕트 추진기 — 1993년 NASA 에임스 40×80 풍동 레이저 시트 사진의 시험 모델<br><strong>PLIF</strong> — Planar Laser-Induced Fluorescence · 평면 레이저 유도 형광 — 농도·화염장을 평면으로 찍는 기법(11편). PIV와 동시에 쓰기도 한다<br><strong>CFD</strong> — Computational Fluid Dynamics · 전산 유체 역학 — PIV 검증의 짝, 또는 합성 화상의 원천
+        </div>
+        <p>이 장을 관통하는 생각은 하나다. <strong>유동을 따라가는 작은 입자의 변위 Δx를 배율 M과 시간 Δt로 나누면 속도가 된다</strong> — u = Δx/(MΔt). PIV는 이 한 줄을 「한 화면 전체」로 넓힌 것이고, PTV는 「입자 하나하나」로, 스테레오·토모는 「세 번째 성분·체적」으로, TR-PIV는 「시간 축」으로 확장한 것이다. 06편의 핫와이어가 한 점의 속도를 열선 냉각으로, 10편의 LDV가 한 점의 속도를 도플러 주파수로 잰다면, 09편의 PIV는 <strong>레이저 시트·입자·고속 카메라·상호상관</strong>으로 공간 전체를 한 번에 채운다.</p>
+        <p>입자는 「따라가는가(Stk = τ_p U/L &lt; 0.1, τ_p = ρ_p d_p²/18μ)」와 「빛나는가(Mie 산란, d_pi 2~3 px)」의 균형이다. 광학계는 이중 펄스 Nd:YAG(532 nm)와 원통 렌즈 시트, 동기 장치, 그리고 <strong>Δx가 2~8 px</strong>가 되게 정한 Δt다(그림 9-14). 화상은 sCMOS의 이중 프레임이 표준이고, 입자 영상이 1 px 아래로 작아지면 <strong>피크 록킹</strong>이 ±10~15 %의 계통 오차를 만든다(그림 9-18).</p>
+        <p>처리는 「조사 창(32×32 px·50 %) → FFT 상호상관(식 10·11) → 3점 가우시안(식 12) → 다중 패스·창 변형(식 13) → 이상치 검정(식 14) → 보정·통계」의 뼈대다(그림 9-23). 창 안 입자 쌍이 8~12개 이상이어야 유효 벡터가 90 %를 넘고(그림 9-24), 창 크기는 공간 분해능과 정밀도를 맞바꾼다(그림 9-19). 창을 벗어나면 — 입자가 드물면 <strong>PTV·Shake-The-Box</strong>가 라그랑주 궤적·가속도를 주고(식 15), 세 번째 성분이 필요하면 <strong>스테레오 PIV</strong>(식 16, 반각 15~45°), 체적이면 <strong>토모그래픽 PIV</strong>(MART, 식 17), 작은 유동이면 <strong>micro-PIV</strong>(브라운 운동, 식 18), 빠르면 <strong>TR-PIV</strong>(나이퀴스트)다.</p>
+        <p>속도장에서 <strong>압력</strong>을 되찾는 길은 「운동량 방정식 → 물질 가속도(식 19) → 푸아송(식 20) → 경계 조건」이고, 잡음이 제곱으로 증폭되므로 평활화·라그랑주 가속도·정확한 경계조건이 필수다(그림 9-40). 불확도는 GUM 예산(식 21, 그림 9-56)에서 <strong>변위의 무작위 항</strong>이 79 %를 차지한다 — 시딩·노광·창 변형·서브픽셀이 곧 정밀도다. NASA 글렌 결빙풍동(2015, 그림 9-1)과 랭글리 14×22 풍동(2013, 그림 9-41·9-42), 에임스 40×80 풍동의 레이저 시트(1993, 그림 9-11)까지 — PIV는 반세기 넘게 날개·충격파·제트·화염·미세유체의 속도장을 한 장에 담아 왔다.</p>
+        <p>별책 2 「정밀 계측 총람」의 09로 PIV·PTV를 놓은 까닭도 그것이다. 06 핫와이어·10 LDV·LDA가 <strong>한 점</strong>의 속도를 정밀하게 재고, 07·08의 슐리렌·간섭계가 <strong>밀도장</strong>을 보여 주었다면, 09 PIV·PTV는 같은 레이저(532 nm)로 <strong>속도장 전체</strong>를 직접 채운다. 이어지는 10 LDV·LDA와 11 PLIF는 점의 정밀도와 농도장이라는 다음 계단이다.</p>
+        <div class="callout"><strong>이 장의 핵심 숫자 한 줄 정리</strong><br>
+u = Δx/(M·Δt) · Δx 2~8 px(최적 4 px) · τ_p = ρ_p d_p²/(18μ): DEHS 1 µm 2.80 µs(슬립 3.28 µs) · Stk = τ_p U/L &lt; 0.1 · C_c(1 µm) = 1.17 · v_s(DEHS 1 µm) = 0.027 mm/s · ξ_p(M=2) = 0.71 mm · d_pi = √[(M d_p)² + (2.44(1+M)λf/#)²] → 2~3 px · 피크 록킹: d_pi 0.5 px에서 ±15 % · IA 32 px·50 % → 벡터 간격 1.56 mm(FOV 100 mm·1024 px) · 피크 세 값 40·100·55 → Δ = 0.105 px · 스테레오 σ_w = σ_Δ/(√2 sinα): 30° 0.71 m/s · GUM u_c = 2.81 %·U(k=2) = 5.62 %(변위 항 79 %) · 원문 그림 44종 · 자체 계산 10종 · 개념도 2종 · 표 16종 · 수식 21 · 손계산 5문항 · 자료 30항목</div>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — 참고문헌 30항목 (원문 그림 출처 25항목 — MDPI CC BY 4.0 21편(그림 40종) + NASA 공공 영역 사진 4종(그림 4종) · 문헌값 5항목)</p>
+        <ol class="sources-list">
+          <li>A. Fischer, <i>Imaging Flow Velocimetry with Laser Mie Scattering</i>, Applied Sciences 7(12) 1298 (2017). <a href="https://doi.org/10.3390/app7121298">doi:10.3390/app7121298</a> — CC BY 4.0 · 그림 9-3, 9-4, 9-5, 9-6 (Fig 1·8·7·6)</li>
+          <li>S. Li, J. Guo, Z. Chi, B. Zhao, S. Zhao, <i>Analysis of Flow Field Characteristics of the Propane Jet Combustion Flame</i>, Fire 6(12) 464 (2023). <a href="https://doi.org/10.3390/fire6120464">doi:10.3390/fire6120464</a> — CC BY 4.0 · 그림 9-9, 9-13, 9-20, 9-22, 9-23, 9-52 (Fig 2·3·11·4·5·18)</li>
+          <li>F. G. Ergin, B. B. Watz, N. F. Gade-Nielsen, <i>A Review of Planar PIV Systems and Image Processing Tools for Lab-On-Chip Microfluidics</i>, Sensors 18(9) 3090 (2018). <a href="https://doi.org/10.3390/s18093090">doi:10.3390/s18093090</a> — CC BY 4.0 · 그림 9-17, 9-25, 9-36 (Fig 6·1·2)</li>
+          <li>H. Wang, L. Hong, L. P. Chamorro, <i>Micro-Scale Particle Tracking: From Conventional to Data-Driven Methods</i>, Micromachines 15(5) 629 (2024). <a href="https://doi.org/10.3390/mi15050629">doi:10.3390/mi15050629</a> — CC BY 4.0 · 그림 9-26, 9-27 (Fig 1·3)</li>
+          <li>M. El-Adawy, M. R. Heikal, A. R. A. Aziz, I. K. Adam, M. A. Ismael, M. E. Babiker, M. B. Baharom, F. Firmansyah, E. Z. Z. Abidin, <i>On the Application of Proper Orthogonal Decomposition (POD) for In-Cylinder Flow Analysis</i>, Energies 11(9) 2261 (2018). <a href="https://doi.org/10.3390/en11092261">doi:10.3390/en11092261</a> — CC BY 4.0 · 그림 9-29, 9-31 (Fig 2·3)</li>
+          <li>M. Chen, N. Zhang, Z. Li, J. Liu, L. Yu, W. Zheng, X. Zhang, <i>Stereo Particle Image Velocimetry Measurement of the Flow around SUBOFF Submarine under Yaw Conditions</i>, J. Mar. Sci. Eng. 12(9) 1576 (2024). <a href="https://doi.org/10.3390/jmse12091576">doi:10.3390/jmse12091576</a> — CC BY 4.0 · 그림 9-32, 9-33, 9-47 (Fig 4·6·7)</li>
+          <li>A. Zanotti, <i>Experimental Study of the Aerodynamic Interaction between Side-by-Side Propellers in eVTOL Airplane Mode through Stereoscopic Particle Image Velocimetry</i>, Aerospace 8(9) 239 (2021). <a href="https://doi.org/10.3390/aerospace8090239">doi:10.3390/aerospace8090239</a> — CC BY 4.0 · 그림 9-48 (Fig 8)</li>
+          <li>C. Bruecker, D. Hess, B. Watz, <i>Volumetric Calibration Refinement of a Multi-Camera System Based on Tomographic Reconstruction of Particle Images</i>, Optics 1(1) 114–135 (2020). <a href="https://doi.org/10.3390/opt1010009">doi:10.3390/opt1010009</a> — CC BY 4.0 · 그림 9-34, 9-35 (Fig 1·10)</li>
+          <li>H. H. Assoum, J. Hamdi, M. Alkheir, K. Abed Meraim, A. Sakout, B. Obeid, M. El Hassan, <i>Tomographic Particle Image Velocimetry and Dynamic Mode Decomposition (DMD) in a Rectangular Impinging Jet: Vortex Dynamics and Acoustic Generation</i>, Fluids 6(12) 429 (2021). <a href="https://doi.org/10.3390/fluids6120429">doi:10.3390/fluids6120429</a> — CC BY 4.0 · 그림 9-36 (Fig 2)</li>
+          <li>A. Nishiyama, M. K. Le, T. Furui, Y. Ikeda, <i>Simultaneous In-Cylinder Flow Measurement and Flame Imaging in a Realistic Operating Engine Environment Using High-Speed PIV</i>, Applied Sciences 9(13) 2678 (2019). <a href="https://doi.org/10.3390/app9132678">doi:10.3390/app9132678</a> — CC BY 4.0 · 그림 9-15, 9-50 (Fig 5·7)</li>
+          <li>Y. Ikeda, <i>The Interaction between In-Cylinder Turbulent Flow and Flame Front Propagation in an Optical SI Engine Measured by High-Speed PIV</i>, Energies 15(8) 2783 (2022). <a href="https://doi.org/10.3390/en15082783">doi:10.3390/en15082783</a> — CC BY 4.0 · 그림 9-51 (Fig 11)</li>
+          <li>D. Guariglia, A. Rubio Carpio, C. Schram, <i>Design of a Facility for Studying Shock-Cell Noise on Single and Coaxial Jets</i>, Aerospace 5(1) 25 (2018). <a href="https://doi.org/10.3390/aerospace5010025">doi:10.3390/aerospace5010025</a> — CC BY 4.0 · 그림 9-45, 9-46 (Fig 16·17)</li>
+          <li>D. Duda, V. Yanovych, V. Tsymbalyuk, V. Uruba, <i>Effect of Manufacturing Inaccuracies on the Wake Past Asymmetric Airfoil by PIV</i>, Energies 15(3) 1227 (2022). <a href="https://doi.org/10.3390/en15031227">doi:10.3390/en15031227</a> — CC BY 4.0 · 그림 9-43, 9-44 (Fig 3·4)</li>
+          <li>D. T. Nguyen, B. Maher, Y. Hassan, <i>Effects of Nozzle Pressure Ratio and Nozzle-to-Plate Distance to Flowfield Characteristics of an Under-Expanded Jet Impinging on a Flat Surface</i>, Aerospace 6(1) 4 (2019). <a href="https://doi.org/10.3390/aerospace6010004">doi:10.3390/aerospace6010004</a> — CC BY 4.0 · 그림 9-49 (Fig 4)</li>
+          <li>B. Carlson, A. H. Ullah, J. Estevadeordal, <i>Experimental Investigation of Vortex-Tube Streamwise-Vorticity Characteristics and Interaction Effects with a Finite-Aspect-Ratio Wing</i>, Fluids 5(3) 122 (2020). <a href="https://doi.org/10.3390/fluids5030122">doi:10.3390/fluids5030122</a> — CC BY 4.0 · 그림 9-10 (Fig 4)</li>
+          <li>H. Li, B. Huang, M. Wu, <i>Experimental and Numerical Investigations on the Flow Characteristics within Hydrodynamic Entrance Regions in Microchannels</i>, Micromachines 10(5) 317 (2019). <a href="https://doi.org/10.3390/mi10050317">doi:10.3390/mi10050317</a> — CC BY 4.0 · 그림 9-55 (Fig 4)</li>
+          <li>B. M. Steven, P. D. Docherty, <i>A Novel Polynomial Approach for Particle Image Velocimetry (PIV) Image Reconstruction</i>, Fluids 11(2) 56 (2026). <a href="https://doi.org/10.3390/fluids11020056">doi:10.3390/fluids11020056</a> — CC BY 4.0 · 그림 9-21 (Fig 2)</li>
+          <li>R. Wang, H. Jia, R. Duan, <i>Experimental Observation of Flow Reversal in Thin Liquid Film Flow Falling on an Inclined Plate</i>, Coatings 10(6) 599 (2020). <a href="https://doi.org/10.3390/coatings10060599">doi:10.3390/coatings10060599</a> — CC BY 4.0 · 그림 9-39 (Fig 16)</li>
+          <li>L. Zhao, S. Shkarayev, E. Su, <i>Aerodynamics of a Wing with a Wingtip Flapper</i>, Fluids 3(2) 29 (2018). <a href="https://doi.org/10.3390/fluids3020029">doi:10.3390/fluids3020029</a> — CC BY 4.0 · 그림 9-12 (Fig 4)</li>
+          <li>V. Lemanov, V. Lukashov, K. Sharov, <i>Turbulent Superstructures in Inert Jets and Diffusion Jet Flames</i>, Fluids 6(12) 459 (2021). <a href="https://doi.org/10.3390/fluids6120459">doi:10.3390/fluids6120459</a> — CC BY 4.0 · 그림 9-53 (Fig 9)</li>
+          <li>M. El Hassan, D. S. Nobes, <i>Experimental Investigation of the Vortex Dynamics in Circular Jet Impinging on Rotating Disk</i>, Fluids 7(7) 223 (2022). <a href="https://doi.org/10.3390/fluids7070223">doi:10.3390/fluids7070223</a> — CC BY 4.0 · 그림 9-54 (Fig 4)</li>
+          <li>NASA Glenn Research Center, <i>GRC-2015-C-03761 — Particle-image Velocimetry (PIV): PIV performed on the upper surface of a pitching airfoil in the NASA Glenn Icing Research Tunnel</i> (2015-05-12). <a href="https://images.nasa.gov/details/GRC-2015-C-03761">images.nasa.gov/details/GRC-2015-C-03761</a> — 공공 영역 · 그림 9-1</li>
+          <li>NASA Ames Research Center (photo: Tom Trower), <i>ARC-1993-AC93-0237-120 — Pratt &amp; Whitney Advanced Ducted Propulsor test in the NASA Ames 40×80 ft Subsonic Wind Tunnel: engineers preparing a laser light sheet for a flow visualization test</i> (1993-05-13). <a href="https://images.nasa.gov/details/ARC-1993-AC93-0237-120">images.nasa.gov/details/ARC-1993-AC93-0237-120</a> — 공공 영역 · 그림 9-11</li>
+          <li>NASA Langley Research Center (photo: George Homich), <i>LRC-2013-00672 — Hybrid Wing Body Particle Image Velocimetry Test in LaRC 14×22 Foot Tunnel: PIV measurement of the HWB-N2A model</i> (2013-10-25). <a href="https://images.nasa.gov/details/LRC-2013-00672">images.nasa.gov/details/LRC-2013-00672</a> — 공공 영역 · 그림 9-41</li>
+          <li>NASA Langley Research Center (photo: George Homich), <i>LRC-2013-00671 — Hybrid Wing Body Particle Image Velocimetry Test in LaRC 14×22 Foot Tunnel: PIV measurement of the HWB-N2A model</i> (2013-10-25). <a href="https://images.nasa.gov/details/LRC-2013-00671">images.nasa.gov/details/LRC-2013-00671</a> — 공공 영역 · 그림 9-42</li>
+          <li>R. D. Keane, R. J. Adrian, <i>Theory of cross-correlation analysis of PIV images</i>, Applied Scientific Research 49, 191–215 (1992). <a href="https://doi.org/10.1007/BF00384623">doi:10.1007/BF00384623</a> — 상호상관 이론과 「창 안 입자 쌍 6~12개」 기준(그림 미수록)</li>
+          <li>F. Scarano, <i>Iterative image deformation methods in PIV</i>, Measurement Science and Technology 13(1), R1–R19 (2002). <a href="https://doi.org/10.1088/0957-0233/13/1/201">doi:10.1088/0957-0233/13/1/201</a> — 창 변형·다중 패스(식 13)의 원문(그림 미수록)</li>
+          <li>J. Westerweel, F. Scarano, <i>Universal outlier detection for PIV data</i>, Experiments in Fluids 39, 1096–1100 (2005). <a href="https://doi.org/10.1007/s00348-005-0016-6">doi:10.1007/s00348-005-0016-6</a> — 보편 이상치 검정(식 14)의 원문(그림 미수록)</li>
+          <li>D. Schanz, S. Gesemann, A. Schröder, <i>Shake-The-Box: Lagrangian particle tracking at high particle image densities</i>, Experiments in Fluids 57, 70 (2016). <a href="https://doi.org/10.1007/s00348-016-2157-1">doi:10.1007/s00348-016-2157-1</a> — Shake-The-Box 4D-PTV의 원문(그림 미수록)</li>
+          <li>B. W. van Oudheusden, <i>PIV-based pressure measurement</i>, Measurement Science and Technology 24(3), 032001 (2013). <a href="https://doi.org/10.1088/0957-0233/24/3/032001">doi:10.1088/0957-0233/24/3/032001</a> — PIV 압력 역산(Taylor·오일러·라그랑주·푸아송)의 정리(그림 미수록)</li>
+        </ol>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="meas-ch08-interferometry.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 2 · 08 광학 간섭계 · 홀로그래피 — 빛의 위상으로 밀도와 온도를 재는 법</span>
+        </a>
+        <a class="next" href="index.html#sup2m-outline">
+          <span class="k">별책 2 목차</span>
+          <span class="t">별책 2 · 정밀 계측 총람 — 4개 부 · 01~14번 (01 압력 계측 · 02 PSP · 03 열전대·RTD · 04 IR 열화상 · 05 열유속 · 06 핫와이어 · 07 슐리렌·섀도우그래프·BOS · 08 광학 간섭계·홀로그래피 · 09 PIV·PTV · 12 TDLAS · 14 고체연료 초음파)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
