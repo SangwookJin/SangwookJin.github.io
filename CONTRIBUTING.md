@@ -62,7 +62,7 @@
 | 제4책 · 제10권 | 26편 | 로켓 기술의 세계 전파사 | `p12-prologue.html`, `p12-ch01.html`~`p12-ch06.html` | 프롤로그 + 전 6장 (7) |
 | 제4책 · 제10권 | 27편 | 하늘의 방패 — 방공·미사일 방어 | `p13-prologue.html`, `p13-ch01.html`~`p13-ch06.html` | 프롤로그 + 전 6장 (7) |
 | 별책 | 별책 1 | 유동 계측과 배관 현장 세팅 | `sup1-ch01`~`sup1-ch05.html` | 5장 (5) |
-| 별책 | 별책 2 | 정밀 계측 총람 (TDLAS급) | `meas-ch01-pressure.html` (+ 교차 수록 `p15-prologue.html` · `sup1-ch05.html`) | 1장 압력 계측(신설) + 특집 2편 |
+| 별책 | 별책 2 | 정밀 계측 총람 (4개 부 · 01~14번 체계) | `meas-ch01-pressure.html`(01) · `meas-ch02-psp.html`(02) (+ 교차 수록 `p15-prologue.html`(12 TDLAS) · `sup1-ch05.html`(14 고체연료 초음파)) | 01 압력 계측 · 02 PSP(신설) + 12·14 교차 2편 (4) |
 | 별책 | 부록 1 | 기초 수식 | `appendix.html` | 수식 카드 30 + 연습문제 10 (1) |
 | 별책 | 부록 2 | 응용·해석 수식 | `appendix2.html` | 수식 카드 51 + 변수/단위 표 + 도해 3 + 연습문제 12 (1) |
 | ★ 축소형 챌린지 | 1편 | ★ 축소형 챌린지 — RC 터보 250 N급 · 지상/저속 시현기 35 kg급 | `p21-ch09.html`·`p21-ch01.html`·`p21-ch14.html`·`p21-ch02.html`·`p21-ch17.html`·`p21-ch19.html`·`p21-ch03.html`~`p21-ch08.html` | 1~10장 초안 + 별도 장 2편(코킹 저감 · RC 가스터빈 완전 해부) (12) — 1장=3-DOF 궤적 계산, 3장=상용 RC 터보 8종 |
