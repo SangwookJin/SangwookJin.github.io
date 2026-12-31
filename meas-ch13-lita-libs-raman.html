@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 2 · 13 LITA · LIBS · 라만 분광 — 레이저로 점을 읽는 세 형제 — 바람과 불의 공학</title>
+<meta name="description" content="별책 2 「정밀 계측 총람」 13 LITA·LIBS·라만 분광 단독 장 — LITA(레이저 유도 열음향): 두 펌프 빔 격자 Λ = λ_p/(2 sin θ/2) · c_s = Λ·f_a/j · T = c_s²M/(γR) · 감쇠 진동과 FFT · 도플러 Δf_D = U/Λ · 브래그 회절 · DLIBT·충격파·초음속 풍동 · LIBS(레이저 유도 플라즈마 분광): 절연 파괴 플라즈마 · 지연 t_d·게이트 t_g · Boltzmann ln(Iλ/gA) → T_e · Stark 선폭 → n_e · McWhirter LTE · Saha · CF-LIBS · LOD 3σ/s · 자기흡수·matrix 효과 · 당량비 φ · 화성 탐사 · 라만(spontaneous/CARS): 비탄성 산란 Δν̃ · 스토크스/안티스토크스 비 R = (ν_S/ν_AS)⁴e^(ΔE/T) · 회전 Boltzmann · 다중 통과·CERS 공동·3채널·광섬유 · 천연가스·H₂·NOx·배기 · BOXCARS DPVCARS · 적용 사례 · 설치·레이저 안전 체크리스트·증상표 · GUM 불확도 · 손계산 5문항 · 원문 그림 43종(MDPI CC BY 4.0 25편 39종 · NASA 공공 영역 4종) + 자체 계산 10종 + 개념도 2종 + 표 17종 + 수식 카드 22 + 스크립트·CSV 4종 + A4 PDF.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/meas-ch13-lita-libs-raman.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 2 · 13 LITA · LIBS · 라만 분광 — 레이저로 점을 읽는 세 형제">
+<meta property="og:description" content="한 점에 레이저를 쏘고 돌아오는 빛의 시간·파장·위상을 읽는 세 형제 — LITA(열음향 격자 → 음속·온도·유속)·LIBS(플라즈마 방출선 → 원소·T_e·n_e·당량비)·라만/CARS(비탄성 산란 → 다성분 농도·온도). 원문 그림 43종 · 수식 카드 22 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF.">
+<meta property="og:url" content="https://sangwookjin.github.io/meas-ch13-lita-libs-raman.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/meas-ch13-f01-nasa-libs-schematic.jpg">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:section" content="별책 2 · 정밀 계측 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<style>
+  .fig-src-line { color: var(--ink-muted); }
+  .fig-label-line { color: var(--ink-soft); }
+  .prose code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 2 · 13 LITA · LIBS · 라만 분광 — 레이저로 점을 읽는 세 형제",
+  "description": "한 점에 레이저를 쏘고 돌아오는 빛의 시간·파장·위상을 읽는 세 형제 — LITA(열음향 격자 → 음속·온도·유속)·LIBS(플라즈마 방출선 → 원소·T_e·n_e·당량비)·라만/CARS(비탄성 산란 → 다성분 농도·온도). 원문 그림 43종 · 수식 카드 22 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "url": "https://sangwookjin.github.io/meas-ch13-lita-libs-raman.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/meas-ch13-lita-libs-raman.html",
+  "image": "https://sangwookjin.github.io/assets/img/meas-ch13-f01-nasa-libs-schematic.jpg",
+  "articleSection": "별책 2 · 정밀 계측 총람",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "바람과 불의 공학", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2m-outline">별책 2 목차</a>
+      <a href="downloads.html">📥 PDF 내려받기</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <article class="vol1">
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-sup">별책 · 현장 매뉴얼과 수식 사전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#sup2m-outline">별책 2 · 정밀 계측 총람</a>
+        </nav>
+        <p class="eyebrow">별책 2 · 정밀 계측 총람 · 13 (확장편 · 2026-12-31)</p>
+        <span class="chip">별책 2 · 13</span>
+        <h1>LITA · LIBS · 라만 분광 — 레이저로 <span style="white-space:nowrap">점을 읽는 세 형제</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 31. 발행</span>
+          <span>약 65분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">12편 TDLAS는 <strong>경로 전체</strong>를 적분해 온도를, 11편 PLIF는 <strong>한 면</strong>의 화학종을 읽었다. 그 사이의 빈칸 — <strong>«한 점의 분자와 원소를 이름까지 읽는»</strong> 계측 — 을 채우는 세 형제가 <strong>LITA</strong>(레이저 유도 열음향), <strong>LIBS</strong>(레이저 유도 플라즈마 분광), <strong>라만 분광(·CARS)</strong>이다. LITA는 두 펌프 빔이 공기 속에 새긴 <strong>격자</strong>의 음향 진동에서 음속 → 온도와 도플러 → 유속을 무시딩으로 읽고, LIBS는 레이저로 뜨거운 <strong>플라즈마</strong>를 만들어 원소 조성·전자온도·전자밀도를, 라만은 빛의 <strong>비탄성 산란</strong>에서 다성분 농도·온도를 읽는다. 세 기법을 같은 잣대로 나란히 놓고, 현장 설치·레이저 안전·GUM 불확도·손계산 5문항까지 열네 부로 정리했다 — 원문 그림 43종(MDPI CC BY 4.0 25편 39종 · NASA 공공 영역 4종)과 자체 계산 10종, 개념도 2종, 표 17종, 수식 카드 22장, 손계산 예제 5문항, 파이썬 스크립트·CSV 4종, A4 PDF.</p>
+      </header>
+
+      <div class="callout">
+        <strong>📄 A4 판 PDF(특집 챕터) 내려받기 — 원문 그림 43종과 수식 카드·손계산 예제로 확장</strong>
+        이 장의 A4 특집 챕터 <a href="downloads/meas-ch13-lita-libs-raman-a4.pdf" download>meas-ch13-lita-libs-raman-a4.pdf</a>를 함께 올렸다. PDF에는 이 글과 같은 원문 그림 43종(MDPI CC BY 4.0 25편 39종 · NASA 공공 영역 4종) · 자체 계산 10종 · 개념도 2종 · <strong>수식 카드 22장</strong> · <strong>손계산 예제 5문항</strong> · <strong>설치·레이저 안전·증상표·GUM 불확도 예산</strong> · <strong>참고문헌 30항목</strong>이 모두 들어 있다. 다른 배포 PDF는 <a href="downloads.html">📥 PDF 내려받기</a> 페이지에 모아 두었다.
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-31</strong> — 별책 2 「정밀 계측 총람」에 <strong>13 LITA · LIBS · 라만 분광 단독 장</strong>을 새로 올렸다(총 편수 263 → 264편). 4부(분광·연소·고체연료)의 두 번째 항목으로, LITA(열격자 Λ·f_a = j c_s/Λ·Boltzmann · 감쇠 진동과 FFT · 도플러 유속 · 브래그 각 · DLIBT·충격파·초음속 풍동) · LIBS(절연 파괴 플라즈마 · 시간 저울과 게이트 t_d·t_g · Boltzmann → T_e · Stark → n_e · McWhirter LTE · Saha · CF-LIBS · LOD·자기흡수·matrix 효과 · 당량비 φ·화성 탐사) · 라만(비탄성 산란·스토크스/안티스토크스 비 → T · 회전 Boltzmann · 다중 통과·CERS 공동·3채널·광섬유 · 천연가스·H₂·NOx·배기) · CARS 개요(BOXCARS·DPVCARS) · 적용 사례 · 설치·안전·증상표 · GUM 불확도 · 손계산 5문항까지 깊게 다뤘다. 기존 01~12와 14, 별책 1, 5편(광학 시각화)은 본문을 그대로 둔다.</p>
+
+      <div class="prose">
+
+        <h2 id="sec1">1. 질문 — 경로 적분(TDLAS)과 평면(PLIF) 사이의 빈칸</h2>
+        <h3 id="s1-1">1-1 그림 먼저 — 화성에서 레이저로 원소를 읽는다 (NASA)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f01-nasa-libs-schematic.jpg" width="853" height="720" loading="lazy" decoding="async" alt="NASA의 LIBS 원리 그림 — 레이저, 시료, 플라즈마, 분광기와 알루미늄·구리·현무암 스펙트럼">
+          <figcaption>그림 13-1. <strong>레이저 유도 플라즈마 분광(LIBS)</strong>의 원리(NASA/JPL-Caltech, 2011). 위: <strong>레이저(Laser)</strong>에서 나온 펄스가 <strong>시료(Sample)</strong> 표면에 모여 <strong>플라즈마(Plasma)</strong>를 만들고, 그 플라즈마가 내는 빛을 <strong>분광기(Spectrograph)</strong>가 받는다. 아래: 같은 장치로 얻은 <strong>알루미늄(Aluminum)·구리(Copper)·현무암(Basalt)</strong>의 방출 스펙트럼 — 원소마다 선의 위치가 달라 «무엇이 들어 있는가»가 선 지도로 읽힌다. 화성 탐사선 큐리오시티(Curiosity)의 <strong>케미캠(ChemCam)</strong>이 바로 이 방식으로 바위의 원소를 10 m 밖에서 읽는다. <span class="fig-src-line">NASA/JPL-Caltech, <i>Schematic of Laser-Induced Breakdown Spectroscopy</i> (2011-11-28) · <a href="https://images.nasa.gov/details/PIA15103">images.nasa.gov ID PIA15103</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Laser</b> = 레이저 — 시료에 펄스를 집속하는 광원 · <b>Sample</b> = 시료 — 바위·금속·연료 표면 · <b>Plasma</b> = 플라즈마 — 레이저가 뜨겁게 만든 이온화 기체 · <b>Spectrograph</b> = 분광기 — 방출선을 파장별로 나눠 읽는 장치 · <b>Aluminum</b> = 알루미늄 — 금속 원소 Al · <b>Copper</b> = 구리 — 금속 원소 Cu · <b>Basalt</b> = 현무암 — 규산염 암석</span></figcaption>
+        </figure>
+        <p>그림 13-1 한 장에 이 장의 세 형제 중 하나가 다 들어 있다. 레이저는 시료 표면의 <strong>핀머리만 한 점</strong>을 수십 나노초 만에 수만 도의 플라즈마로 만들고, 그 플라즈마가 식는 동안 원소마다 다른 파장의 빛을 낸다. 분광기가 그 빛을 파장별로 벌려 놓으면 — 알루미늄은 396 nm·308 nm에, 구리는 325 nm·510 nm에, 현무암은 규소·칼슘·마그네슘·철의 선을 — 원소 이름표가 나온다. <strong>시료 준비가 거의 없고, 한 점을 초 단위로 읽고, 탐침이 필요 없다</strong>는 것이 LIBS가 금속·광물·화성 탐사·고체추진제 현장 계측에서 사랑받는 이유다.</p>
+        <h3 id="s1-2">1-2 이야기 전에 그림 먼저 — 세 형제의 측정 사슬</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-c01-three-siblings.jpg" width="1700" height="1394" loading="lazy" decoding="async" alt="LITA·LIBS·라만·CARS 세 형제의 측정 사슬 개념도">
+          <figcaption>그림 13-2. 세 형제의 측정 사슬 — 위 <strong>LITA</strong>(파랑): 펌프 두 빔이 공기 속에 격자를 새기고 프로브가 그 음향 진동을 브래그 회절로 읽어 <strong>음속 → 온도</strong>·<strong>도플러 → 유속</strong>·<strong>감쇠 → 열확산</strong>을 되돌린다. 가운데 <strong>LIBS</strong>(노랑): 한 줄기 강한 펄스가 시료 표면에 플라즈마를 만들고, 지연 t_d 뒤 게이트 t_g를 열어 원자·이온 방출선을 모아 <strong>Boltzmann → 전자온도</strong>·<strong>Stark → 전자밀도</strong>·<strong>CF-LIBS/검량 → 원소 조성</strong>을 얻는다. 아래 <strong>라만·CARS</strong>(초록): 단색광(또는 펌프·스토크스·프로브 세 파장)이 분자의 진동·회전을 흔들어 돌아오는 <strong>비탄성 산란</strong>을 분광기로 받아 <strong>스토크스/안티스토크스 비 → 온도</strong>·<strong>다성분 피팅/검량 → 농도</strong>를 얻는다. 각 줄의 ⚠가 그 기법에서 값이 틀어지는 곳이다. <span class="fig-src-line">자체 계산 · lita_libs_raman_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>electrostrictive / thermal grating</b> = 전왜·열 격자 — 두 펌프 빔의 간섭 무늬가 만든 주기적 밀도·온도 무늬 · <b>Bragg diffraction</b> = 브래그 회절 — 격자 간격에 맞는 각도로만 프로브 빛이 회절하는 현상 · <b>bremsstrahlung</b> = 제동복사 — 플라즈마 초기의 밝은 연속 배경광 · <b>Boltzmann plot</b> = 볼츠만 도표 — ln(Iλ/(gA)) 대 상준위 에너지의 직선 · <b>Stark broadening</b> = 슈타르크 선폭 — 전자·이온의 전기장이 방출선을 넓히는 효과 · <b>CF-LIBS</b> = 검량 없는 LIBS — Boltzmann 분포와 Saha 방정식만으로 조성을 계산 · <b>Stokes / anti-Stokes</b> = 스토크스(저주파 쪽)·안티스토크스(고주파 쪽) 산란선 · <b>CARS</b> = 결맞음 반스토크스 라만 산란 — 펌프·스토크스·프로브로 만드는 강한 빔</span></figcaption>
+        </figure>
+        <p>그림 13-2의 세 줄은 «빛이 무엇과 부딪혀 무엇을 돌려주는가»만 다르다. <strong>LITA</strong>는 분자를 들뜨지 않는다 — 빛이 지나가며 만든 <strong>밀도 무늬(격자)</strong>가 소리처럼 진동하는 것을 본다. 그래서 <strong>시드(추적자) 없이</strong> 공기·연소가스·충격파 가스의 온도를 읽는다. <strong>LIBS</strong>는 반대로 시료를 <strong>부순다</strong> — 한 점을 플라즈마로 만들어 원소의 선을 읽으므로 고체·금속·광물에 강하다. <strong>라만</strong>은 빛이 분자의 진동·회전과 <strong>비탄성으로</strong> 부딪히는 약한 산란을 읽는다 — 거의 모든 분자(N₂·O₂·H₂·H₂O·CO₂·CH₄)를 한 번에 보고, 스토크스/안티스토크스 비로 온도까지 읽는다. <strong>CARS</strong>는 그 라만 산란을 결맞음(coherent)으로 증폭해 신호를 10⁴배 이상 키운 사촌이다.</p>
+        <h3 id="s1-3">1-3 왜 «점 분해» 분광인가 — 11 PLIF·12 TDLAS와의 분업</h3>
+        <p>11편 PLIF는 <strong>면</strong>의 화학종을, 12편 TDLAS는 <strong>경로</strong>의 적분값을 주었다. 그러나 시험실에는 «면»도 «경로 적분»도 답이 아닌 질문이 많다. ① <strong>«이 한 점의 온도가 몇 K인가»</strong> — 충격파 뒤, 풍동 노즐 목, 연소기 출구 단면의 한 점. ② <strong>«이 금속·연료·암석에 무슨 원소가 얼마나 있는가»</strong> — 고체 시료의 조성. ③ <strong>«이 점의 가스가 몇 %의 H₂·CH₄·CO₂인가»</strong> — 다성분 혼합가스. 세 질문에 답하는 기법이 각각 <strong>LITA</strong>, <strong>LIBS</strong>, <strong>라만(·CARS)</strong>다. 셋 다 <strong>레이저를 한 점에 모으고</strong>, 그 점에서 돌아오는 빛을 <strong>시간·파장·위상</strong>으로 읽는다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-1. 여섯 기법 한눈 비교 — 12 TDLAS · 11 PLIF · 13 LITA · LIBS · 라만 · CARS</caption>
+            <thead><tr><th scope="col">기법</th><th scope="col">무엇을 보나</th><th scope="col">측정량</th><th scope="col">공간 분해능</th><th scope="col">시간 분해능</th><th scope="col">시딩</th><th scope="col">고온·고압</th><th scope="col">한계</th></tr></thead>
+            <tbody>
+              <tr><td>12 TDLAS</td><td>분자의 적외선 흡수선(경로 적분)</td><td>T, x(H₂O·CO·CO₂) · 속도(도플러)</td><td>경로(수 cm~m)</td><td>µs~ms (kHz)</td><td>없음</td><td>고온·고압 우수</td><td>경로 평균 · 흡수선 선택 · 비균일장</td></tr>
+              <tr><td>11 PLIF</td><td>분자의 레이저 유도 형광(면)</td><td>종 농도장 · 2선 T · 화염면</td><td>면 (50 µm~mm)</td><td>ns 게이트 · 10 Hz~20 kHz</td><td>종에 따라 다름(OH·아세톤)</td><td>화염 우수 · 고압에서 소광</td><td>소광 보정 · 레이저·UV 광학 · 비정량</td></tr>
+              <tr><td>LITA</td><td>격자의 음향 진동(브래그 회절) — 4파동 혼합</td><td>음속 → T · U(도플러) · 열확산·점성</td><td>한 점 (~0.5 mm × 0.5 mm × 1 cm)</td><td>단발 ~ 10 ns 해상, 10 Hz~kHz</td><td>없음(전왜) · NO(공명)</td><td>고압에서 신호 ↑ · 고온(>2000 K) 보정</td><td>γ·M 가정 · 창 정렬·진동 · 신호 약함</td></tr>
+              <tr><td>LIBS</td><td>플라즈마의 원자·이온 방출선</td><td>원소 조성 · T_e · n_e · 당량비 φ</td><td>한 점 (10~100 µm, 레이저 크기)</td><td>단발 5~10 ns · 1~100 Hz</td><td>없음</td><td>고체·금속·광물 최강 · 고압에서 배경 ↑</td><td>파괴적 · matrix 효과 · 자기흡수 · 정량 한계</td></tr>
+              <tr><td>라만</td><td>분자의 비탄성 산란(스토크스·안티스토크스)</td><td>다성분 농도 · 진동/회전 T</td><td>한 점 (초점 부피 ~mm³ 이하)</td><td>ns~s (ICCD 적분)</td><td>없음</td><td>고온 OK · 압력↑ 시 선폭·밀도 효과</td><td>단면적 ~10⁻³¹ cm²/sr · 형광 간섭 · 낮은 SNR</td></tr>
+              <tr><td>CARS</td><td>결맞음 3차 비선형 산란(위상정합)</td><td>N₂·H₂O 등 T · 상대 농도</td><td>한 점 (~0.5 mm × mm)</td><td>단발 ns · kHz</td><td>없음</td><td>화염·고압 우수</td><td>비공명 배경 · 장치 복잡 · 스펙트럼 피팅</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">공간·시간 분해능과 시딩은 대표값이다. 여섯 기법은 경쟁이 아니라 분업이다 — TDLAS는 경로, PLIF는 면, LITA·LIBS·라만·CARS는 한 점을 맡는다.</p>
+        </figure>
+        <h3 id="s1-4">1-4 이 장의 지도 — 열여섯 부</h3>
+        <p>2~3부는 <strong>LITA</strong>(원리·신호 처리·도플러 유속·충격파·초음속 풍동 사례), 4~5부는 <strong>LIBS</strong>(플라즈마 물리·Boltzmann·Stark·LTE·정량·당량비·화성 탐사), 6~7부는 <strong>라만</strong>(비탄성 산란·온도·농도·다중 통과·공동·광섬유·배기·천연가스), 8부는 <strong>CARS</strong> 개요, 9부는 세 기법의 적용 사례를 한자리에 놓는다. 10부는 현장 설치·레이저 안전·증상표, 11부는 GUM 불확도, 12부는 손계산 5문항, 13부는 파이썬 스크립트와 CSV 4종, 14부는 약어 한 줄 풀이와 정리, 끝으로 주요 자료를 붙인다.</p>
+
+        <h2 id="sec2">2. LITA 원리 — 두 펌프 빔이 공기 속에 격자를 새긴다</h2>
+        <h3 id="s2-1">2-1 그림 먼저 — 과도 격자(transient grating)의 일반 배치</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f02-tg-general-scheme.jpg" width="1400" height="366" loading="lazy" decoding="async" alt="과도 격자(TG) 일반 원리 그림 — 펌프 두 빔의 간섭과 프로브 회절">
+          <figcaption>그림 13-3. <strong>과도 격자(transient grating, TG)의 일반 원리</strong>(Photonics 2015, Fig 1). (a) 펄스 1과 2가 파동벡터 <strong>k₁·k₂</strong>로 같은 순간에 시료에 닿아 간섭 무늬(격자)를 만들고, 펄스 3(<strong>프로브</strong>)가 격자에서 회절해 <strong>신호(k₄)</strong>가 나온다. 격자 때문에 생긴 비선형 분극 <strong>E_NL</strong>과 기준 빔 <strong>E_ref</strong>가 간섭(헤테로다인)해 약한 신호도 읽는다. (b) 실제 구현 예 — EUV 프로브 연속광을 토로이달 거울로 모아 시료(VO₂ 박막)에 겹쳐 놓은 격자에서 회절시킨다. 여기서 배우는 것은 «두 빔의 간섭 → 격자 → 프로브 회절»이라는 네 단계다 — 기체의 LITA도 뼈대는 똑같고, 격자를 <strong>열·전왜(밀도)</strong>가 만들 뿐이다. <span class="fig-src-line">J. Grilj, E. Sistrunk, J. Jeong, M. G. Samant, A. X. Gray, H. A. Dürr, S. S. P. Parkin, M. Gühr, <i>Self Referencing Heterodyne Transient Grating Spectroscopy with Short Wavelength</i>, Photonics 2(2) 392 (2015), Fig 1 · <a href="https://doi.org/10.3390/photonics2020392">doi:10.3390/photonics2020392</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Pulse 1, Pulse 2</b> = 펌프 펄스 1·2 — 간섭 무늬로 격자를 만드는 두 빔 · <b>Pulse 3 (probe)</b> = 프로브 펄스 — 격자에서 회절해 신호로 나오는 세 번째 빔 · <b>k₁, k₂</b> = 펌프 빔의 파동벡터 — 차이가 격자 벡터 q = k₁ − k₂ · <b>k₄</b> = 신호 광의 파동벡터 — 위상정합 조건을 만족하는 방향 · <b>E_NL</b> = 비선형 분극 — 격자가 만든 산란장 · <b>E_ref</b> = 기준 빔 — 약한 신호와 간섭시키는 헤테로다인 기준 · <b>sample</b> = 시료 — 격자가 새겨지는 영역 · <b>permanent grating</b> = 영구 격자 — 기준 신호를 만들기 위한 고정 격자 · <b>EUV probe continuum / toroidal mirror</b> = EUV 프로브 연속광 / 토로이달 거울 — 짧은 파장 구현 예</span></figcaption>
+        </figure>
+        <p>그림 13-3에서 두 펌프 빔은 <strong>간섭 무늬</strong>를 만든다. 밝은 줄에서는 분자가 들뜨거나 전기장이 걸려 <strong>온도·밀도가 주기적으로 다른 면</strong> — 즉 <strong>격자</strong>가 생긴다. 프로브 빔을 격자에 맞는 각도(브래그 각)로 지나가게 하면, 격자 간격 Λ에 따라 정해지는 방향으로만 회절해 <strong>신호 빔</strong>이 나온다. 이 신호의 <strong>시간 변화</strong>(주파수·감쇠)를 읽는 것이 LITA다. 격자를 만드는 힘이 <strong>전기장(전왜, electrostriction)</strong>이면 모든 분자가 받아 <strong>무시딩</strong>, <strong>흡수(열)</strong>이면 그 파장을 흡수하는 분자(예: NO₂)를 넣어야 한다 — LITA에는 이 두 갈래가 있다.</p>
+        <h3 id="s2-2">2-2 격자 간격 Λ와 음향 주파수 — c_s = Λ·f_a / j</h3>
+        <p>두 펌프 빔을 <strong>전각 θ</strong>로 교차하면 간섭 무늬의 간격은 파장과 각도만으로 정해진다. 격자 벡터 크기는 q = 2π/Λ다.</p>
+        <div class="callout">
+          <strong>식 (1) — 열격자 간격 — 파장과 교차각만으로 정해진다</strong><br>
+          <img src="assets/img/meas-ch13-eq01.svg" alt="식 (1)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          λ_p는 펌프 레이저 파장(보통 532 nm), θ는 두 펌프 빔이 이루는 <strong>전각</strong>이다. 532 nm·θ = 2°이면 Λ = 15.24 µm다. 이 격자 위에서 분자는 <strong>음속 c_s</strong>로 ±q 방향으로 진동하는 두 음향파(정재파)를 만든다.
+        </div>
+        <div class="callout">
+          <strong>식 (2) — LITA 신호 주파수 — 음속이 격자 간격을 나눈 만큼 진동한다</strong><br>
+          <img src="assets/img/meas-ch13-eq02.svg" alt="식 (2)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          프로브가 격자에서 회절한 신호는 <strong>음향파의 주기</strong>로 밝아졌다 어두워진다. 비공명(전왜) LITA에서는 두 음향파가 반대 방향으로 가므로 신호 주파수가 <strong>2배</strong>(j = 2)가 되고, 공명(흡수열) LITA에서는 격자 온도 무늬 자체가 음향파를 만드므로 j = 1이다. 즉 <strong>f_a를 재면 c_s가 나온다</strong>.
+        </div>
+        <div class="callout">
+          <strong>식 (3) — 음속 → 정적 온도 (무시딩·무소광)</strong><br>
+          <img src="assets/img/meas-ch13-eq03.svg" alt="식 (3)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          이상기체에서 음속은 <strong>γ(비열비)·R(기체상수)·T/M(몰질량)</strong>만으로 정해진다. 그래서 온도는 <strong>음속 하나</strong>로 읽는다 — 흡수 단면적도, 양자수율도, 소광도 필요 없다. 대신 <strong>γ와 M을 가정</strong>해야 하므로 가스 조성을 알아야 하고, 고온에서는 진동 완화로 γ가 내려가는 것을 보정한다.
+        </div>
+        <p>식을 숫자로 보자(그림 계산 1·2·3). λ_p = 532 nm, θ = 2° → Λ = <strong>15.24 µm</strong>. 300 K 공기(M = 28.96 g/mol, γ = 1.4)의 음속은 <strong>347.2 m/s</strong>이므로 j = 2에서 f_a = 2×347.2/15.24 µm = <strong>45.6 MHz</strong>다. 1000 K이면 c_s = 633.9 m/s, f_a = <strong>83.2 MHz</strong>; 2000 K이면 c_s = 896.5 m/s, f_a = <strong>117.6 MHz</strong>다. 온도 감도 dT/dc_s = 2T/c_s는 300 K에서 1.73 K/(m/s), 2000 K에서 4.46 K/(m/s) — 음속 오차 0.1 %가 1000 K에서 약 3.2 K의 온도 오차가 된다.</p>
+        <h3 id="s2-3">2-3 시간 신호 — 감쇠 진동과 열 꼬리, 그리고 FFT</h3>
+        <div class="callout">
+          <strong>식 (4) — LITA 신호 모형 — 감쇠하는 음향 진동 + 느린 열격자 꼬리</strong><br>
+          <img src="assets/img/meas-ch13-eq04.svg" alt="식 (4)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          검출기에 들어오는 신호는 세 조각의 합이다. ① <strong>음향 진동 A</strong> — 주파수 f_a로 진동하며 점성·열전도로 <strong>τ_ac</strong> 시간에 감쇠한다. ② <strong>열격자 꼬리 B</strong> — 음향파가 아니라 격자의 온도 무늬가 <strong>열확산</strong>으로 사라지는 느린 감쇠(τ_th). ③ 배경 I_0. 시간 신호를 <strong>FFT</strong> 하면 f_a가 봉우리로 나오고, 감쇠율에서 열확산도·점성·압력 정보가 나온다.
+        </div>
+        <div class="callout">
+          <strong>식 (5) — 열격자 감쇠 — 열확산도 D_T가 격자 간격의 제곱에 반비례해 사라진다</strong><br>
+          <img src="assets/img/meas-ch13-eq05.svg" alt="식 (5)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          격자 온도 무늬의 감쇠 시간은 <strong>τ_th = 1/(D_T q²)</strong>다. 300 K 공기(D_T = 2.20×10⁻⁵ m²/s), Λ = 15.24 µm(q = 4.12×10⁵ m⁻¹)이면 <strong>τ_th = 0.267 µs</strong>다. q²에 반비례하므로 <strong>교차각을 키우면(Λ↓) 열격자가 빨리 사라진다</strong> — 격자 주기와 열확산을 함께 다뤄야 한다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-own1-lita-signal-fft.jpg" width="1700" height="829" loading="lazy" decoding="async" alt="LITA 시간 신호와 FFT 결과 — 감쇠 진동에서 45.56 MHz 봉우리">
+          <figcaption>그림 13-4. <strong>LITA 신호의 시간영역(왼쪽)과 FFT(오른쪽)</strong>(자체 계산 · 300 K · θ = 2° · j = 2). (a) 0~1 µs에 걸쳐 45.56 MHz로 <strong>빠르게 진동하며 지수로 감쇠</strong>하는 음향 성분(진폭 0.5, τ_ac = 0.6 µs) 위에, 더 느린 <strong>열격자 꼬리</strong>(τ_th = 0.267 µs)가 겹친다. (b) 시간 신호를 Hanning 창을 씌워 FFT 하면 <strong>f_a = 45.56 MHz에 뾰족한 봉우리 하나</strong>가 나온다 — 주파수만 읽으면 음속 347.2 m/s → 온도 300 K다. 실제 분석은 이 봉우리를 Lorentzian(또는 감쇠 코사인 함수)으로 피팅해 <strong>중심주파수 f_a</strong>와 <strong>감쇠율 1/τ_ac</strong>를 함께 얻는다. <span class="fig-src-line">자체 계산 · lita_libs_raman_calcs.py · 자체 계산 · lita_libs_raman_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>time domain</b> = 시간 영역 — 신호 세기 대 시간 · <b>FFT</b> = 고속 푸리에 변환 — 주파수 봉우리로 바꾸는 계산 · <b>damped oscillation</b> = 감쇠 진동 — 음향 정재파가 점성·열전도로 사그라드는 신호</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f04-hd-tg-signal-fit.jpg" width="1400" height="1102" loading="lazy" decoding="async" alt="헤테로다인 과도 격자 감쇠 신호와 피팅 곡선">
+          <figcaption>그림 13-5. <strong>실제 과도 격자(HD-TG) 신호와 피팅</strong>(Applied Sciences 2019, Fig 1). 가로축은 30 ns~30000 ns(로그 눈금), 세로축은 신호(임의 단위)다. 회색 점이 측정, 빨간 선이 <strong>감쇠 진동 모형의 피팅</strong>이다. 오른쪽 위 확대: 수십 ns에서 <strong>주기 ~34 ns의 깨끗한 정현파</strong>가 보인다(파동벡터 q = 2.1 µm⁻¹). 1000 ns(1 µs)를 넘으면 진동은 사라지고 <strong>완만한 꼬리</strong>만 남는다 — 식 4의 «음향(진동) + 열(꼬리)» 두 성분이 실측에서도 그대로 보인다. 액체 시료(리소자임 용액)의 예지만, 신호의 형태와 해석법은 기체 LITA와 같다. <span class="fig-src-line">S. Catalini, A. Taschin, P. Bartolini, P. Foggi, R. Torre, <i>Probing Globular Protein Self-Assembling Dynamics by Heterodyne Transient Grating Experiments</i>, Applied Sciences 9(3) 405 (2019), Fig 1 · <a href="https://doi.org/10.3390/app9030405">doi:10.3390/app9030405</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>HD-TG Signal (arb. units)</b> = 헤테로다인 과도 격자 신호(임의 단위) · <b>Time (ns)</b> = 시간 [ns] — 로그 눈금 · <b>q = 2.1 µm⁻¹</b> = 파동벡터 q — 격자 간격의 역수</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-own2-lita-design.jpg" width="1700" height="1080" loading="lazy" decoding="async" alt="LITA 설계 도표 — 교차각별 온도 대 신호 주파수">
+          <figcaption>그림 13-6. <strong>LITA 설계 도표 — 교차 전각 θ와 온도 T가 신호 주파수 f_a를 정한다</strong>(자체 계산 · λ_p = 532 nm · j = 2). θ = 1°(파랑, Λ = 30.5 µm), 2°(빨강, 15.2 µm), 4°(초록, 7.6 µm) 세 경우다. 같은 온도에서 <strong>교차각을 2배로 키우면 f_a도 2배</strong>가 된다(Λ가 반). 2°에서 300 K는 45.6 MHz, 1000 K는 83.2 MHz, 2000 K는 117.6 MHz다. 검출기·오실로스코프 대역과 원하는 공간 분해능(빔 겹침 부피)을 함께 보고 θ를 고른다 — <strong>각도를 키우면 부피는 작아지고(공간 분해능↑) 주파수는 높아진다(대역 부담↑)</strong>. <span class="fig-src-line">자체 계산 · lita_libs_raman_calcs.py · 자체 계산 · lita_libs_raman_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>acoustic frequency</b> = 음향 주파수 — f_a = j·c_s/Λ · <b>crossing angle</b> = 교차 전각 — 두 펌프 빔 사이의 각</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-own3-soundspeed-temp.jpg" width="1700" height="1017" loading="lazy" decoding="async" alt="공기와 질소의 음속-온도 곡선과 온도 민감도">
+          <figcaption>그림 13-7. <strong>음속 c_s(T)와 온도 감도</strong>(자체 계산). 왼쪽 세로축: 공기(파랑)와 N₂(초록)의 음속 — 300 K에서 347 m/s, 1000 K에서 634 m/s, 2000 K에서 897 m/s로 <strong>√T에 비례</strong>한다. 오른쪽 세로축(주황 파선): 공기의 온도 감도 dT/dc_s = 2T/c_s — 300 K 1.73 K/(m/s)에서 2000 K 4.46 K/(m/s)까지 <strong>T에 비례해 둔해진다</strong>. H₂(M = 2.016)는 같은 γ에서 몰질량이 14.4배 작아 음속이 √14.4 = 3.8배 빠르다(300 K 1291 m/s → 2000 K 3333 m/s). <strong>«같은 음속 오차라도 고온일수록 온도 오차가 크다»</strong>는 것이 LITA 불확도의 첫째 사실이다. <span class="fig-src-line">자체 계산 · lita_libs_raman_calcs.py · 자체 계산 · lita_libs_raman_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>sound speed</b> = 음속 c_s [m/s] · <b>temperature sensitivity</b> = 온도 감도 dT/dc_s [K/(m/s)]</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f05-cs-temperature-tg.jpg" width="990" height="1600" loading="lazy" decoding="async" alt="과도 격자로 잰 음속의 온도 의존 곡선 세 패널">
+          <figcaption>그림 13-8. <strong>과도 격자로 잰 음속의 온도 의존</strong>(Applied Sciences 2019, Fig 3). (a) 120 mg/mL, (b) 240 mg/mL 리소자임 용액, (c) 겔(gel) 시료에서 <strong>음속 c_s가 20~75 °C 사이에서 1.44~1.53 km/s로 증가</strong>한다 — 온도가 오르면 음속이 오르는 식 3의 방향 그대로다. 50 °C 부근의 급격한 변화는 단백질의 열 변성(구조 전이)에 따른 것이고, 이처럼 LITA는 «음속»을 통해 <strong>유체의 상태·전이까지</strong> 읽는다. 점선은 온도에 따른 해석 기준이다. 기체 LITA도 같은 방식으로 <strong>c_s(T) 표</strong>에 대고 온도를 읽는다. <span class="fig-src-line">S. Catalini, A. Taschin, P. Bartolini, P. Foggi, R. Torre, <i>Probing Globular Protein Self-Assembling Dynamics by Heterodyne Transient Grating Experiments</i>, Applied Sciences 9(3) 405 (2019), Fig 3 · <a href="https://doi.org/10.3390/app9030405">doi:10.3390/app9030405</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Sound Velocity c_s (km/s)</b> = 음속 c_s [km/s] · <b>Temperature (°C)</b> = 온도 [°C] · <b>120 mg/mL / 240 mg/mL / GEL</b> = 시료 농도별 용액과 겔 상태</span></figcaption>
+        </figure>
+        <h3 id="s2-4">2-4 실제 LITA 배치 — 반사경·프로브·차동 검출기</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f03-tg-setup-metals.jpg" width="1400" height="637" loading="lazy" decoding="async" alt="레이저 유도 과도 열격자 실험 배치와 FFT 삽입 그림">
+          <figcaption>그림 13-9. <strong>레이저 유도 과도 열격자(LITG) 실험 배치</strong>(Metals 2019, Fig 2). <strong>펌프 레이저</strong>: 1064 nm, 10 ps 펄스, 1 kHz, 30 µJ/pulse — 거울·<strong>구면 렌즈</strong>로 시료 표면에 모아 간섭 무늬(격자)를 만든다. <strong>프로브</strong>: 100 mW 연속 532 nm — 같은 경로로 격자에 겹쳐 회절된 빛을 <strong>차동 광검출기(differential photodetector)</strong> 두 개로 받아 오실로스코프에 넣는다. 격자 간격은 <strong>광학 격자(grating)</strong>와 회전 시료대(rotational sample stage)·QWP로 조절한다. 오른쪽 위 삽입: 시간 신호(0~2 µs)와 그 FFT(0~4 MHz)에서 <strong>f₀ 봉우리</strong>가 나와 <strong>c = λ·f₀</strong>로 표면파 속도를 계산한다. 기체 LITA와 원리는 같지만, 고체에서는 표면탄성파(SAW)를 읽고 기체에서는 <strong>음향 격자</strong>를 읽는다는 점이 다르다. <span class="fig-src-line">A. Yin, X. Xu, S. Zhang, C. Glorieux, X. Shu, Y. Wang, X. Yan, <i>Characterization of Texture Evolution during Recrystallization by Laser-Induced Transient Thermal Grating Method</i>, Metals 9(3) 288 (2019), Fig 2 · <a href="https://doi.org/10.3390/met9030288">doi:10.3390/met9030288</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>pump laser 1064 nm</b> = 펌프 레이저 — 격자를 만드는 1064 nm 펄스 · <b>probe laser 532 nm</b> = 프로브 레이저 — 격자에서 회절할 532 nm 빔 · <b>spherical lens</b> = 구면 렌즈 — 펌프·프로브를 시료에 모으는 렌즈 · <b>differential photodetector</b> = 차동 광검출기 — 두 회절 빔의 차이를 읽는 검출기 · <b>oscilloscope</b> = 오실로스코프 — 시간 신호 기록 · <b>signal analysis</b> = 신호 분석 — FFT로 f₀ 추출 · <b>grating</b> = 격자 마스크 — 격자 간격을 정하는 광학 격자 · <b>QWP 532nm</b> = 4분의 1 파장판 — 프로브의 편광을 돌림 · <b>rotational sample stage</b> = 회전 시료대 — 각도 의존성을 재는 시료대</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-2. LITA 두 갈래 — 전왜(비공명) 격자 vs 공명 흡수 격자</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">전왜(비공명) LITA</th><th scope="col">공명(흡수) LITA</th></tr></thead>
+            <tbody>
+              <tr><td>격자를 만드는 힘</td><td>전기장의 전왜(electrostriction) — 모든 분자</td><td>레이저 파장을 흡수하는 분자의 열(photothermal)</td></tr>
+              <tr><td>시드(추적자)</td><td>없음 — 무시딩 (공기·N₂·연소가스 그대로)</td><td>필요 — 예: 532 nm에서 NO₂ 소량(수~수십 ppm)</td></tr>
+              <tr><td>파장 선택</td><td>비공명: 532 nm·1064 nm 아무거나</td><td>시드의 흡수선에 맞춰야 (NO₂ 532 nm 등)</td></tr>
+              <tr><td>신호 차수 j</td><td>j = 2 (두 음향파의 간섭 비트, f_a = 2c_s/Λ)</td><td>j = 1 (열격자 → 음향파, f_a = c_s/Λ)</td></tr>
+              <tr><td>신호 세기</td><td>압력 P에 비례 (분자 수 밀도) — 고압에 유리</td><td>시드 농도·흡수 단면적에 비례 — 고온에서 약해질 수 있음</td></tr>
+              <tr><td>쓰는 곳</td><td>충격파·초음속 풍동·연소가스 온도·유속 (무시딩)</td><td>저압·미소 농도 측정, 시드 가능한 실험실 유동</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">두 갈래 모두 «격자의 음향 진동 → c_s → T»라는 뼈대는 같다. 차이는 격자를 만드는 힘과 시드 유무뿐이다.</p>
+        </figure>
+
+        <h2 id="sec3">3. LITA 실전 — 도플러 유속 · 감쇠 · 초음속 풍동</h2>
+        <h3 id="s3-1">3-1 도플러 이동 — 격자가 흐르면 신호가 옮겨 간다</h3>
+        <div class="callout">
+          <strong>식 (6) — LITA 도플러 — 유속 U가 격자 벡터 방향 성분만큼 주파수를 옮긴다</strong><br>
+          <img src="assets/img/meas-ch13-eq06.svg" alt="식 (6)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          격자가 유속 U로 흐르면 프로브가 격자에서 받는 빛의 주파수가 <strong>q·U/(2π) = U cosβ/Λ</strong>만큼 옮겨 간다(β는 유속과 격자 벡터 q 사이 각). 두 음향파의 산란 성분은 <strong>f_± = (j c_s ± U cosβ)/Λ</strong>가 되어, <strong>두 봉우리의 평균</strong>에서 c_s를, <strong>차이</strong>에서 U cosβ를 얻는다. 532 nm·θ = 2°에서 1 m/s는 65.6 Hz, 500 m/s는 32.8 MHz의 이동이다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-own4-lita-doppler.jpg" width="1700" height="1081" loading="lazy" decoding="async" alt="LITA 도플러 이동 대 유속 그래프 — 교차각별">
+          <figcaption>그림 13-10. <strong>LITA 도플러 이동 Δf_D = U/Λ</strong>(자체 계산 · λ_p = 532 nm). θ = 1°(파랑, Λ = 30.5 µm), 2°(빨강, 15.2 µm), 4°(초록, 7.6 µm)에서 유속 U 0~2000 m/s에 대한 이동 [MHz]다. θ = 2°에서 U = 500 m/s는 <strong>Δf_D = 32.8 MHz</strong>(1 m/s당 65.6 Hz). <strong>교차각을 키우면 같은 속도가 더 큰 주파수 이동</strong>으로 보이므로 저속 측정에 유리하지만, 격자 간격이 작아져 음향 진동의 감쇠(τ_ac)가 빨라진다 — «속도 분해능»과 «신호 수명»의 맞바꿈이다. LITA는 이 이동의 <strong>부호</strong>까지 읽을 수 있어 유동 방향을 판별한다. <span class="fig-src-line">자체 계산 · lita_libs_raman_calcs.py · 자체 계산 · lita_libs_raman_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Doppler shift</b> = 도플러 이동 Δf_D [MHz] · <b>flow velocity</b> = 유속 U [m/s] — 격자 벡터 방향 성분</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (7) — 브래그 회절 조건 — 프로브가 격자에 맞닿는 각도</strong><br>
+          <img src="assets/img/meas-ch13-eq07.svg" alt="식 (7)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          프로브 빔(파장 λ_probe)이 격자 간격 Λ에서 회절해 나가는 각 ψ는 위상정합 조건이 정한다. λ_probe = λ_pump이면 ψ = θ/2다. 실제 배치에서는 프로브를 <strong>브래그 각 ψ</strong>에 맞춰 두고, 회절 신호만 들어오는 <strong>공간 필터(핀홀)</strong>를 둬 프로브의 직접 반사를 막는다.
+        </div>
+        <h3 id="s3-2">3-2 레이저 유도 플라즈마 음향(DLIBT) — LITA의 사촌</h3>
+        <p>LITA가 «약한 격자»를 만들면, <strong>같은 레이저로 아예 플라즈마를 터뜨려 그 충격파(음향)의 도달 시간</strong>으로 온도를 재는 방법도 있다. 이것이 <strong>레이저 유도 플라즈마 음향 온도계측(LIBT)</strong>이고, 두 점에서 연속으로 터뜨려 <strong>두 점 사이의 음속</strong>을 재는 개선판이 <strong>DLIBT</strong>(Dual-LIBT)다. LIBS와 같은 «레이저로 뜨거운 점을 만든다»는 원리를 쓰지만, 읽는 것은 방출선이 아니라 <strong>음향 펄스의 비행 시간</strong>이다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f06-dlibt-setup.jpg" width="1400" height="1009" loading="lazy" decoding="async" alt="DLIBT 실험 장치도 — 두 Nd:YAG 레이저, 버너, 마이크로폰, 지연 발생기">
+          <figcaption>그림 13-11. <strong>DLIBT(이중 레이저 유도 플라즈마 음향 온도계측) 장치</strong>(Sensors 2020, Fig 1). 두 대의 <strong>Nd:YAG 레이저(532 nm, 6 ns, 10 Hz)</strong>가 각각 렌즈(f = 15 cm)로 <strong>멀티젯 버너</strong> 화염 위 5 mm에 초점을 맺어 두 플라즈마 점(<strong>Spot 1, Spot 2</strong>)을 만든다. 두 점 사이 거리는 약 39 mm(공기 23 °C에서 비행 시간 112.6 µs × 345 m/s). <strong>마이크로폰</strong>이 29.52 cm 거리에서 음향 펄스를, <strong>포토다이오드</strong>가 레이저 순간을, <strong>지연 발생기(delay generator)</strong>가 두 레이저의 순서를 제어한다. 오른쪽: 버너 단면(제트관·동심류·수냉)과 버너 위 화염 사진. <strong>먼 점(Spot 2)을 먼저</strong> 터뜨려 국소 가열의 영향을 피한다. <span class="fig-src-line">S. Li, W. Weng, C. Kong, M. Aldén, Z. Li, <i>Dual-Laser-Induced Breakdown Thermometry via Sound Speed Measurement: A New Procedure for Improved Spatiotemporal Resolution</i>, Sensors 20(10) 2803 (2020), Fig 1 · <a href="https://doi.org/10.3390/s20102803">doi:10.3390/s20102803</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Nd:YAG Laser 1 / Laser 2</b> = Nd:YAG 레이저 1·2 — 두 플라즈마 점을 만드는 두 광원 · <b>Spot 1 / Spot 2</b> = 플라즈마 점 1·2 — 음향 펄스가 나오는 두 초점 · <b>Convex lenses</b> = 볼록 렌즈 — 레이저를 초점에 모으는 렌즈 · <b>Multi-jet burner</b> = 멀티젯 버너 — 화염을 만드는 버너 · <b>Burner top view with flame</b> = 버너 위에서 본 화염 사진 · <b>Microphone</b> = 마이크로폰 — 음향 파형 검출기 · <b>Photo diode</b> = 포토다이오드 — 레이저 발진 순간 검출 · <b>Oscilloscope</b> = 오실로스코프 — 신호 기록 · <b>Delay generator</b> = 지연 발생기 — 두 레이저 발진 순서·간격 제어 · <b>Jet chamber / Co-flow chamber</b> = 제트실 / 동심류실 — 연료·공기 공급실 · <b>Flow stabilizer</b> = 유동 안정기</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f07-dlibt-acoustic-signal.jpg" width="1400" height="997" loading="lazy" decoding="async" alt="DLIBT 포토다이오드와 음향 신호 시간 파형 두 패널">
+          <figcaption>그림 13-12. <strong>DLIBT 시간 신호 — 포토다이오드(초록)와 마이크로폰 음향(빨강)</strong>(Sensors 2020, Fig 2). (a) 먼 점(Spot 2)이 먼저 터지고(0 ms) 음향이 t₁(b점, ~0.77 ms)에 도착; 가까운 점(Spot 1)은 t₀(0.02 ms)에 터져 t₂(~4.9 ms)에 도착한다. 두 도달 시간의 차 Δt = t₁ − t₂가 <strong>두 점 사이의 비행 시간</strong>이고, 거리 39.01 mm를 나누면 <strong>음속</strong>이 나온다. (b) 음향 파형의 <strong>첫 음의 봉우리(b점)</strong>를 기준으로 잡으면 표준편차가 가장 작다. 80 MHz 샘플링, 100 mJ/pulse로 화염(1000~2000 K)을 뚫는다. <span class="fig-src-line">S. Li, W. Weng, C. Kong, M. Aldén, Z. Li, <i>Dual-Laser-Induced Breakdown Thermometry via Sound Speed Measurement: A New Procedure for Improved Spatiotemporal Resolution</i>, Sensors 20(10) 2803 (2020), Fig 2 · <a href="https://doi.org/10.3390/s20102803">doi:10.3390/s20102803</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Photo diode</b> = 포토다이오드 — 레이저 순간 · <b>Acoustic</b> = 마이크로폰 음향 신호 · <b>t₀, t₁, t₂</b> = 레이저 발진·도달 시간 표시 · <b>a, b, c</b> = 음향 파형의 특징점 — b(첫 음봉우리)를 기준으로 · <b>Signal (V)</b> = 신호 전압 [V] · <b>Time (ms)</b> = 시간 [ms]</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f08-dlibt-vs-tlaf.jpg" width="1400" height="1137" loading="lazy" decoding="async" alt="DLIBT와 TLAF, 시뮬레이션 온도 비교 그래프">
+          <figcaption>그림 13-13. <strong>DLIBT 온도 vs 기준(TLAF·CHEMKIN 시뮬레이션)</strong>(Sensors 2020, Fig 6). 가로축 전역 당량비 φ 0.6~1.4, 세로축 온도 1500~2200 K. 검은 네모가 DLIBT, 빨간 원이 <strong>2선 원자 형광(TLAF, 불확도 ~3 %)</strong>, 파란 세모가 CHEMKIN 시뮬레이션이다. <strong>DLIBT가 1000~2000 K 범위에서 TLAF와 수십 K 안에서 일치</strong>한다. 시간 분해능 0.5 ms, 공간 분해능 10 mm — 단발(單發) 레이저 음향으로 «한 점 온도»를 수 kHz급으로 읽을 수 있음을 보여 준다. 한계: 플라즈마가 국소 가열·이온화를 만들고(비침습이 아님), 입자·액적·소음에 취약하며, 경사가 심한 곳은 평균값만 준다. <span class="fig-src-line">S. Li, W. Weng, C. Kong, M. Aldén, Z. Li, <i>Dual-Laser-Induced Breakdown Thermometry via Sound Speed Measurement: A New Procedure for Improved Spatiotemporal Resolution</i>, Sensors 20(10) 2803 (2020), Fig 6 · <a href="https://doi.org/10.3390/s20102803">doi:10.3390/s20102803</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>TLAF</b> = 2선 원자 형광 — 기준 온도계 · <b>T_simulation</b> = CHEMKIN 시뮬레이션 온도 · <b>DLIBT</b> = 이중 레이저 유도 플라즈마 음향 온도계측 · <b>Global equivalence ratio</b> = 전역 당량비 φ · <b>Temperature (K)</b> = 온도 [K]</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f09-sbr50-laser-spark.jpg" width="1400" height="1118" loading="lazy" decoding="async" alt="SBR-50 풍동의 시뮬레이션·열전대·레이저 스파크 온도 비교">
+          <figcaption>그림 13-14. <strong>초음속 가열 풍동 SBR-50에서 «레이저 스파크» 온도 데이터</strong>(Fluids 2022, Fig 17). 마하 2, 전압 P₀ = 1.6 bar, 노즐 정체온도 목표 700 K 조건에서 시간(0.1~1.4 s)에 따른 온도를 비교했다. 파랑 실선: 밸브 열림 시뮬레이션, 빨강 실선: 밸브 닫힘 시뮬레이션, 빨강 파선: 열전대(밸브 열림), 검은 점: <strong>레이저 스파크 데이터</strong>(밸브 열림). <strong>레이저 스파크(플라즈마 음향) 온도가 시뮬레이션의 상승 구간(0.3~0.9 s, 650~700 K)을 잘 따라간다</strong> — 열전대보다 응답이 빠르고, 열전대가 놓치는 순간 변화를 잡는다. 초음속·고온 풍동에서 LITA·LIBT 같은 «음속 기반» 온도계가 왜 필요한지를 보여 주는 사례다. <span class="fig-src-line">P. Andrews, P. Lax, S. Elliott, A. Firsov, S. Leonov, <i>Flow Characterization at Heated Air Supersonic Facility SBR-50</i>, Fluids 7(5) 168 (2022), Fig 17 · <a href="https://doi.org/10.3390/fluids7050168">doi:10.3390/fluids7050168</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Simulation Valves On / Off</b> = 시뮬레이션(밸브 열림/닫힘) · <b>Thermocouple Valves On / Off</b> = 열전대(밸브 열림/닫힘) · <b>Laser Spark Valves On</b> = 레이저 스파크 데이터(밸브 열림) · <b>Temperature (K)</b> = 온도 [K] · <b>Time (sec)</b> = 시간 [s]</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-3. LITA·LIBT — 무엇을 읽고 무엇이 틀어지는가</caption>
+            <thead><tr><th scope="col">읽는 것</th><th scope="col">무엇에서 얻나</th><th scope="col">대표 조건·값</th><th scope="col">틀어지는 원인</th></tr></thead>
+            <tbody>
+              <tr><td>음속 c_s → 온도 T</td><td>신호 주파수 f_a = j c_s/Λ</td><td>532 nm·2° → 45.6 MHz (300 K) · 83.2 MHz (1000 K)</td><td>γ·M 가정, 조성 변화, 진동 완화, Λ 교정</td></tr>
+              <tr><td>유속 U (격자 방향)</td><td>도플러 이동 Δf_D = U cosβ/Λ</td><td>1 m/s = 65.6 Hz (θ = 2°) · 500 m/s = 32.8 MHz</td><td>β 정렬, 창 굴절, 유동 방향 모호성(부호로 해결)</td></tr>
+              <tr><td>열확산도 D_T</td><td>열격자 감쇠 τ_th = 1/(D_T q²)</td><td>300 K 공기·2° → 0.267 µs</td><td>빔 크기(유한 빔) 보정, 열전도·점성 모형</td></tr>
+              <tr><td>음향 감쇠·압력</td><td>음향 진동 감쇠율 1/τ_ac</td><td>점성·열전도·완화(릴랙세이션)</td><td>압력·조성·온도의 복합 의존 — 모형 필요</td></tr>
+              <tr><td>시료 상태(전이)</td><td>c_s(T) 곡선의 급변</td><td>리소자임 용액 50 °C 부근(그림 5)</td><td>유체 전이의 열 이력</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">LITA는 «시드 없이» 음속을 읽는 대신, γ·M 가정과 조성 정보를 요구한다. 조성을 모르면 온도는 « 그 조성에서의 음속»일 뿐이다.</p>
+        </figure>
+
+        <h2 id="sec4">4. LIBS 원리 — 레이저로 플라즈마를 만들고 방출선을 읽는다</h2>
+        <h3 id="s4-1">4-1 이야기 전에 그림 먼저 — 플라즈마의 시간 저울과 게이트</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-c02-libs-timegate.jpg" width="1700" height="884" loading="lazy" decoding="async" alt="LIBS 플라즈마 시간 저울과 게이트 창 개념도">
+          <figcaption>그림 13-15. <strong>LIBS 플라즈마의 시간 저울(개념도)</strong>. 레이저 펄스(5~12 ns)가 시료에 닿은 순간부터: <strong>연속 제동복사</strong>(회색, ~1 µs까지)가 초기 플라즈마의 밝은 배경을 만들고, <strong>이온·고전리 선</strong>(보라)은 초기(30~700 ns)에, <strong>원자 방출선</strong>(빨강, 분석 창)은 ~0.6~12 µs에, <strong>분자 띠 C₂·CN</strong>(초록, 3~30 µs)는 재결합 뒤에 나온다. 그래서 검출기는 <strong>지연 t_d ≈ 0.5~2 µs</strong> 동안 기다렸다가 <strong>게이트 t_g ≈ 1~5 µs</strong>만 연다(주황 띠) — 제동복사가 식은 뒤 «원자선 창»만 받는 것이다. 노란 화살표: t_d(지연), t_g(게이트 폭). <span class="fig-src-line">자체 계산 · lita_libs_raman_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>bremsstrahlung</b> = 제동복사 — 초기 플라즈마의 연속 배경광 · <b>gate delay t_d</b> = 게이트 지연 — 레이저 뒤 얼마나 기다렸다 여는가 · <b>gate width t_g</b> = 게이트 폭 — 얼마나 오래 받는가 · <b>ionic / atomic lines</b> = 이온선(초기) / 원자선(분석 창)</span></figcaption>
+        </figure>
+        <p>그림 13-15가 LIBS의 첫째 규칙이다. 레이저가 시료를 때린 직후 플라즈마는 <strong>연속 스펙트럼(제동복사)</strong>으로 하얗게 빛나 원소 선이 묻힌다. 수백 나노초가 지나 플라즈마가 팽창·냉각하면 연속 배경이 식고, <strong>원자·이온의 선</strong>이 도드라진다. 그래서 LIBS는 «레이저를 쏘고 곧바로 읽지» 않는다 — <strong>지연 t_d</strong>를 두고, <strong>게이트 t_g</strong>만큼만 연다. 이 창의 선택이 곧 스펙트럼의 질이고, <strong>LTE(국소 열평형)</strong>와 <strong>광학적 얇음(optically thin)</strong>이 성립하는 구간이기도 하다.</p>
+        <h3 id="s4-2">4-2 전형적인 LIBS 장치와 스펙트럼</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f10-libs-setup.jpg" width="1400" height="811" loading="lazy" decoding="async" alt="LIBS 실험 장치 개략도 — 레이저, 프리즘, 렌즈, 시료대, 광섬유, 분광기">
+          <figcaption>그림 13-16. <strong>LIBS 실험 장치의 전형</strong>(Molecules 2022, Fig 1). <strong>Nd:YAG 레이저(532 nm, 2배음)</strong>가 <strong>직각 프리즘 1</strong>로 내려와 <strong>볼록 렌즈</strong>로 시료 표면에 집속된다. 시료는 <strong>회전 시료대(revolving stage)</strong> 위에 있어 매 펄스마다 새 자리를 때린다(구멍·분별 증발 방지). 시료 표면 위에 <strong>플라즈마 플룸(plasma plume)</strong>이 생기고, 그 빛은 <strong>집광창</strong>을 통해 <strong>광섬유(optical fiber)</strong>로 <strong>LIBS 분광기(CCD 200~720 nm)</strong>에 들어간다. <strong>지연 발생기(delay generator)</strong>가 레이저와 검출기를 동기화해 t_d·t_g를 정하고, 컴퓨터가 스펙트럼을 기록한다. <span class="fig-src-line">T. A. Alrebdi, A. Fayyaz, H. Asghar, A. Zaman, M. Asghar, F. H. Alkallas, A. Hussain, J. Iqbal, W. Khan, <i>Quantification of Aluminum Gallium Arsenide (AlGaAs) Wafer Plasma Using Calibration-Free Laser-Induced Breakdown Spectroscopy (CF-LIBS)</i>, Molecules 27(12) 3754 (2022), Fig 1 · <a href="https://doi.org/10.3390/molecules27123754">doi:10.3390/molecules27123754</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Nd:YAG LASER 1064 nm</b> = Nd:YAG 레이저 — 1064 nm 기본파를 532 nm로 배가해 사용 · <b>Right angled prism 1 / 2</b> = 직각 프리즘 1·2 — 빔 경로를 90°로 꺾는 프리즘 · <b>Convex lens</b> = 볼록 렌즈 — 레이저를 시료 표면에 집속 · <b>Plasma plume</b> = 플라즈마 플룸 — 시료 위로 팽창하는 플라즈마 · <b>Sample</b> = 시료 — 분석 대상 · <b>Revolving stage</b> = 회전 시료대 — 매 펄스 새 자리를 때리게 함 · <b>Light collecting window</b> = 집광창 — 플라즈마 빛을 받는 창 · <b>Optical fiber</b> = 광섬유 — 빛을 분광기로 보냄 · <b>LIBS Spectrometer / CCD 200–720 nm</b> = LIBS 분광기 · CCD — 200~720 nm를 한 번에 기록 · <b>Delay Generator</b> = 지연 발생기 — 레이저·게이트 동기화 · <b>Computer</b> = 컴퓨터 — 스펙트럼 기록·처리</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f11-libs-oes-spectrum.jpg" width="1400" height="778" loading="lazy" decoding="async" alt="AlGaAs 시료의 LIBS 방출 스펙트럼 — 200~670 nm">
+          <figcaption>그림 13-17. <strong>LIBS 방출 스펙트럼의 실제</strong>(Molecules 2022, Fig 2). 가로축 파장 200~670 nm(중간 ~370~390 nm는 생략), 세로축 세기(임의 단위). Ga I(417.2 nm·403.3 nm·639.6 nm·641.3 nm), As I(228.8·234.98·286.04 nm…), Al I(394.4·396.15·309.27·308.2 nm)의 <strong>중성 원자선</strong>과 Ga I 2.5 s₁/₂→4p ²P₃/₂ 같은 전이 표기가 붙어 있다. 스펙트럼에는 <strong>수십 개의 선</strong>이 동시에 나타나므로, 원소를 «이름»으로 읽으려면 <strong>NIST ASD(원자 스펙트럼 데이터베이스)</strong>의 파장·A 계수·통계 가중치 표와 대조해야 한다. <span class="fig-src-line">T. A. Alrebdi, A. Fayyaz, H. Asghar, A. Zaman, M. Asghar, F. H. Alkallas, A. Hussain, J. Iqbal, W. Khan, <i>Quantification of Aluminum Gallium Arsenide (AlGaAs) Wafer Plasma Using Calibration-Free Laser-Induced Breakdown Spectroscopy (CF-LIBS)</i>, Molecules 27(12) 3754 (2022), Fig 2 · <a href="https://doi.org/10.3390/molecules27123754">doi:10.3390/molecules27123754</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wavelength [nm]</b> = 파장 [nm] · <b>Intensity [a.u.]</b> = 세기 [임의 단위] · <b>Ga I / As I / Al I</b> = 중성 갈륨 · 비소 · 알루미늄 원자선</span></figcaption>
+        </figure>
+        <h3 id="s4-3">4-3 플라즈마의 온도 — Boltzmann 직선</h3>
+        <p>플라즈마가 <strong>국소 열평형(LTE)</strong>에 있으면, 들뜬 준위 k의 원자 수는 Boltzmann 분포를 따른다. 방출선 세기 I_ki는 (상준위 수)×(A 계수)×(광자 에너지)에 비례하므로, 이를 정리하면 <strong>직선</strong>이 된다 — 기울기가 <strong>−1/(k_B T_e)</strong>인 Boltzmann 도표다.</p>
+        <div class="callout">
+          <strong>식 (8) — Boltzmann 도표 — ln(Iλ/(gA))를 상준위 에너지에 그리면 기울기가 1/T_e</strong><br>
+          <img src="assets/img/meas-ch13-eq08.svg" alt="식 (8)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          I_ki는 방출선 세기, λ_ki 파장, g_k 상준위 통계 가중치, A_ki 전이 확률(아인슈타인 A), E_k 상준위 에너지, n_s 종 수밀도, U_s(T_e) 분배함수다. <strong>여러 개의 선</strong>(에너지가 다른)을 한 직선에 놓고 기울기를 읽으면 <strong>전자 온도 T_e</strong>가 나온다. 절편은 종 수밀도(농도)에 관한 정보를 준다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f12-libs-boltzmann-plots.jpg" width="1400" height="1071" loading="lazy" decoding="async" alt="AlGaAs 플라즈마의 Ga·As·Al Boltzmann 도표와 온도 피팅">
+          <figcaption>그림 13-18. <strong>Boltzmann 도표의 실측 예 — AlGaAs 웨이퍼 플라즈마</strong>(Molecules 2022, Fig 3). 가로축 상준위 에너지 E_k(24 000~56 000 cm⁻¹), 세로축 ln(λI/gA)(스케일). Ga(검정), As(빨강), Al(파랑) 각각의 중성선 여러 개를 직선으로 피팅해 <strong>T_e(Ga) = 5730 ± 500 K, T_e(As) = 5675 ± 500 K, T_e(Al) = 5827 ± 500 K</strong>를 얻었다(평균 5744 ± 500 K). 세 원소가 <strong>같은 온도</strong>를 준다는 것이 LTE 가정의 첫째 자가 점검이다. 불확도 ±500 K의 주범은 <strong>NIST A 계수의 불확도</strong>와 선 세기 측정 오차다 — Boltzmann 도표는 «선을 많이, 넓게» 잡을수록 기울기가 안정된다. <span class="fig-src-line">T. A. Alrebdi, A. Fayyaz, H. Asghar, A. Zaman, M. Asghar, F. H. Alkallas, A. Hussain, J. Iqbal, W. Khan, <i>Quantification of Aluminum Gallium Arsenide (AlGaAs) Wafer Plasma Using Calibration-Free Laser-Induced Breakdown Spectroscopy (CF-LIBS)</i>, Molecules 27(12) 3754 (2022), Fig 3 · <a href="https://doi.org/10.3390/molecules27123754">doi:10.3390/molecules27123754</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Upper Energy Level E_k (cm⁻¹)</b> = 상준위 에너지 E_k [cm⁻¹] · <b>ln(λI/gA)</b> = ln(λI/(gA)) — Boltzmann 세로축 · <b>Al / Ga / As</b> = 알루미늄 · 갈륨 · 비소 원자선</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-own5-libs-boltzmann.jpg" width="1700" height="1110" loading="lazy" decoding="async" alt="Al I 두 선의 세기 비와 전자 온도 관계 곡선">
+          <figcaption>그림 13-19. <strong>Al I 두 선의 세기 비 vs 전자 온도</strong>(자체 계산 · NIST ASD 값: Al I 308.215 nm E = 4.0215 eV, g = 4, A = 5.93×10⁷ s⁻¹; Al I 396.152 nm E = 3.1427 eV, g = 2, A = 9.80×10⁷ s⁻¹). ΔE = 0.879 eV = <strong>10 198 K</strong>. T_e = 8000 K에서 세기 비 I₃₀₈/I₃₉₆ = <strong>0.435</strong>, 10 000 K에서 0.561이다. 이 비를 1 % 오차로 읽으면 8000 K에서 <strong>δT ≈ 63 K</strong> — 온도가 오를수록 T²에 비례해 둔해진다(식 8의 기울기 = −ΔE/kT²). Boltzmann 도표에서 <strong>두 에너지 사이 간격이 클수록</strong> 온도에 민감하다는 것도 같은 이유다. <span class="fig-src-line">자체 계산 · lita_libs_raman_calcs.py · 자체 계산 · lita_libs_raman_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>intensity ratio</b> = 세기 비 — I(308.215 nm)/I(396.152 nm) · <b>electron temperature</b> = 전자 온도 T_e [K]</span></figcaption>
+        </figure>
+        <h3 id="s4-4">4-4 플라즈마의 전자밀도 — Stark 선폭과 LTE 문턱</h3>
+        <p>LIBS 플라즈마의 <strong>전자밀도 n_e</strong>는 방출선의 <strong>슈타르크(Stark) 선폭</strong>에서 읽는다. 전자·이온의 전기장이 원자 준위를 갈라 방출선이 <strong>로렌츠형</strong>으로 넓어지는데, 그 폭이 n_e에 비례한다. Voigt 피팅(Gaussian 도플러·기기 폭 + Lorentzian Stark 폭)으로 구한 FWHM에서 n_e를 계산한다.</p>
+        <div class="callout">
+          <strong>식 (9) — Stark 선폭 → 전자밀도</strong><br>
+          <img src="assets/img/meas-ch13-eq09.svg" alt="식 (9)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          Δλ_FWHM은 측정한 선의 반높이 폭(nm), w_s는 그 선의 <strong>충격(impact) 폭 파라미터</strong>(보통 N_ref에서 문헌값)다. 중성 원소선은 N_ref = 10¹⁶ cm⁻³, 이온선은 10¹⁷ cm⁻³을 기준으로 한다. 실제로는 온도 T_e에 따른 w_s(T)와 이온 기여 보정을 곁들이지만, <strong>자릿수</strong>를 읽기에는 이 식으로 충분하다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f13-libs-stark-voigt.jpg" width="1400" height="1049" loading="lazy" decoding="async" alt="Ga I 417.20 nm 선의 Voigt 피팅과 Stark 선폭에서 구한 전자밀도">
+          <figcaption>그림 13-20. <strong>Stark 선폭의 실측 예 — Ga I 417.20 nm</strong>(Molecules 2022, Fig 4). 빨간 마름모가 측정값, 파란 실선이 <strong>Voigt 피팅</strong>이다. 피팅 결과 <strong>FWHM = 0.271 ± 0.006 nm</strong>, 충격 폭 파라미터 <strong>w = 0.00192 nm</strong>로부터 전자밀도 <strong>n_e = 7.06×10¹⁷ cm⁻³</strong>을 얻었다. 선의 모양이 좌우 대칭에 가까우면 <strong>자기흡수(optically thick)가 작다</strong>는 뜻이고, 비대칭 꼬리(자기반전)가 보이면 자기흡수를 먼저 의심해야 한다. 같은 논문에서 n_e는 레이저 세기와 거리에 따라 변한다 — «플라즈마 조건을 기록하는 것»이 LIBS 정량의 전제다. <span class="fig-src-line">T. A. Alrebdi, A. Fayyaz, H. Asghar, A. Zaman, M. Asghar, F. H. Alkallas, A. Hussain, J. Iqbal, W. Khan, <i>Quantification of Aluminum Gallium Arsenide (AlGaAs) Wafer Plasma Using Calibration-Free Laser-Induced Breakdown Spectroscopy (CF-LIBS)</i>, Molecules 27(12) 3754 (2022), Fig 4 · <a href="https://doi.org/10.3390/molecules27123754">doi:10.3390/molecules27123754</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wavelength [nm]</b> = 파장 [nm] · <b>Intensity [a.u.]</b> = 세기 [임의 단위] · <b>FWHM</b> = 반높이 폭 — Stark 선폭 · <b>ω (impact parameter)</b> = 충격 폭 파라미터 w · <b>N_e</b> = 전자밀도 n_e</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (10) — McWhirter 문턱 — LTE가 성립하려면 전자밀도가 이 값 이상</strong><br>
+          <img src="assets/img/meas-ch13-eq10.svg" alt="식 (10)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          LTE에서는 전자가 무거운 입자의 들뜸·이온화를 «충분히 빨리» 채워야 한다. 그 조건이 <strong>McWhirter 기준</strong>이다: T_e = 8000 K, ΔE = 3.14 eV(Al)이면 n_e ≥ 4.44×10¹⁵ cm⁻³이어야 한다. LIBS 플라즈마는 보통 n_e ~ 10¹⁶~10¹⁸ cm⁻³으로 이 문턱을 넘지만, <strong>레이저 세기가 낮거나 지연이 너무 길면</strong> LTE가 깨진다 — Boltzmann 도표가 휘는 이유다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-own6-libs-stark-lte.jpg" width="1700" height="853" loading="lazy" decoding="async" alt="Stark 선폭과 전자밀도, McWhirter LTE 문턱 그래프 두 패널">
+          <figcaption>그림 13-21. <strong>Stark 선폭 → n_e(왼쪽)와 McWhirter LTE 문턱(오른쪽)</strong>(자체 계산). (a) Ga I 417.20 nm(w = 0.00192 nm, N_ref = 10¹⁶ cm⁻³)의 Δλ_FWHM(nm) vs n_e(로그-로그): <strong>Δλ 0.135 nm → n_e = 3.52×10¹⁷ cm⁻³</strong>(빨간 점). (b) McWhirter 최소 n_e(초록) vs T_e 5000~15 000 K — ΔE = 3.14 eV에서 4×10¹⁵~5.5×10¹⁵ cm⁻³다. 빨간 파선은 측정 n_e(3.52×10¹⁷)로, 초록 음영(LTE 성립 영역) 안에 깊숙이 들어간다. <strong>«n_e ≫ 문턱»을 확인하고 Boltzmann 도표를 믿어야</strong> 한다. 드바이 길이 λ_D(8000 K, 10¹⁷ cm⁻³) ≈ 19.5 nm ≪ 플라즈마 크기(mm)도 함께 확인한다 — «준중성(quasi-neutral)·균일 플라즈마»의 조건이다. <span class="fig-src-line">자체 계산 · lita_libs_raman_calcs.py · 자체 계산 · lita_libs_raman_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Stark FWHM</b> = Stark 반높이 폭 [nm] · <b>electron density</b> = 전자밀도 n_e [cm⁻³] · <b>McWhirter threshold</b> = McWhirter LTE 문턱 n_e</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (11) — Saha 방정식 — 이온/원자 비로 이온화 정도를 정한다 (CF-LIBS의 둘째 기둥)</strong><br>
+          <img src="assets/img/meas-ch13-eq11.svg" alt="식 (11)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          이온화 에너지 E_ion보다 k_B T가 작아도, 전자밀도 n_e가 충분하면 <strong>Saha 평형</strong>에 따라 일부는 이온화된다. CF-LIBS(검량 없는 LIBS)는 Boltzmann 도표(중성선·이온선)와 이 Saha 식을 함께 써서 <strong>중성·이온 종의 수밀도를 같은 온도·전자밀도로</strong> 놓고, 분배함수 U_s(T)로 나눠 조성 C_s를 계산한다. 이온선과 중성선이 모두 보일 때 Saha-Boltzmann 도표로 온도를 더 정확히 낼 수도 있다.
+        </div>
+        <h3 id="s4-5">4-5 함정 — C 선 간섭과 자기흡수</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f14-libs-carbon-hydrogen.jpg" width="1400" height="675" loading="lazy" decoding="async" alt="탄소 선이 수소 Hα 선과 겹치는 스펙트럼">
+          <figcaption>그림 13-22. <strong>탄소 선이 수소 선을 가리는 함정</strong>(Atoms 2020, Fig 3). 화성 큐리오시티 케미캠 스펙트럼에서 <strong>수소 Hα(656.3 nm) 자리가 탄소 C(657.8 nm·658.3 nm) 선들과 겹쳐</strong> H 선의 FWHM을 잴 수 없게 된 예를 보여 준다. 예전에는 Hα 선폭으로 전자밀도를 구했지만, <strong>탄소가 있으면 H 선이 날개를 얻어 «가짜 넓음»</strong>이 된다. 대책: ① Hβ(486.1 nm)·다른 Stark 선으로 대체, ② Voigt 피팅에서 C 선을 함께 맞춰 분리, ③ 자기흡수·겹침이 적은 선을 고른다(선 선택표). <span class="fig-src-line">J. Stetzler, S. Tang, R. C. Chinni, <i>Plasma Temperature and Electron Density Determination Using Laser-Induced Breakdown Spectroscopy (LIBS) in Earth’s and Mars’s Atmospheres</i>, Atoms 8(3) 50 (2020), Fig 3 · <a href="https://doi.org/10.3390/atoms8030050">doi:10.3390/atoms8030050</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wavelength (nm)</b> = 파장 [nm] · <b>Intensity (a.u.)</b> = 세기 [임의 단위] · <b>hydrogen</b> = 수소 Hα 선 · <b>carbon</b> = 탄소 C 선 — Hα 옆에서 겹침</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f15-libs-self-absorption.jpg" width="1400" height="995" loading="lazy" decoding="async" alt="광학 두께별 자기흡수에 의한 선 모양 변화 — 흑체 한계와 포화">
+          <figcaption>그림 13-23. <strong>자기흡수의 선 모양 효과(수치 계산)</strong>(Applied Sciences 2020, Fig 1). 가로축 λ − λ₀(임의 단위), 세로축 정규화 세기 I(λ)/S(λ). 광학 두께 τ(λ₀) = 0.1(검정), 1(빨강), 10(파랑), 100(청록)으로 갈수록 <strong>선 중심이 납작해지고 선 날개가 넓어진다</strong>(포화). τ = 100에서는 중심이 <strong>흑체 한계(Black body limit, 점선 1.0)</strong>에 닿아 더 이상 세기가 늘지 않는다. <strong>«세기 ∝ 농도»라는 검량선의 전제가 무너지는 것</strong>이 자기흡수다. 대책: 저농도·약한 선(낮은 A) 선택, 시료 희석·선 두께 축소, 자기흡수 보정 모형(τ 계산식), 검량선 대신 «선 면적의 곡선 성장(curve of growth)» 사용. <span class="fig-src-line">S. Messaoud Aberkane, A. Safi, A. Botto, B. Campanella, S. Legnaioli, F. Poggialini, S. Raneri, F. Rezaei, V. Palleschi, <i>Laser-Induced Breakdown Spectroscopy for Determination of Spectral Fundamental Parameters</i>, Applied Sciences 10(14) 4973 (2020), Fig 1 · <a href="https://doi.org/10.3390/app10144973">doi:10.3390/app10144973</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Black body limit</b> = 흑체 한계 — 광학 두께가 무한히 커질 때의 포화 세기 · <b>τ(λ₀)</b> = 선 중심 광학 두께 — 0.1 / 1 / 10 / 100 · <b>λ − λ₀ (a.u.)</b> = 선 중심으로부터의 파장 차이</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-4. LIBS 선 선택과 판정 — «이 선을 써도 되는가» 체크리스트</caption>
+            <thead><tr><th scope="col">점검</th><th scope="col">기준 / 확인법</th><th scope="col">어기면 생기는 일</th></tr></thead>
+            <tbody>
+              <tr><td>광학적 얇음</td><td>선 세기 비가 이론 Boltzmann 비와 &lt; 10 % 이내 · τ &lt; 0.1~0.3</td><td>자기흡수 → 선 중심 포화·날개 넓어짐(그림 15)</td></tr>
+              <tr><td>겹침(간섭) 없음</td><td>NIST 파장표 대조 · 다른 원소 선과 분리(분해능의 2~3배)</td><td>Hα–C처럼 «가짜 선폭»·가짜 세기(그림 14)</td></tr>
+              <tr><td>상준위 에너지 범위</td><td>Boltzmann 도표에 여러 E_k(간격 넓게) — 최소 4~6개 선</td><td>기울기(T_e)가 불안정</td></tr>
+              <tr><td>A 계수 신뢰도</td><td>NIST 등급(A·B) 높은 선 · 상대 불확도 기록</td><td>T_e 불확도 ±500 K 이상(그림 12)</td></tr>
+              <tr><td>LTE 확인</td><td>n_e ≥ 1.6×10¹² T_e^0.5 (ΔE)³ · λ_D ≪ 플라즈마 크기 · McWhirter</td><td>Boltzmann 도표 휘어짐·비열평형</td></tr>
+              <tr><td>게이트 창</td><td>t_d 0.5~2 µs, t_g 1~5 µs (제동복사가 식은 뒤)</td><td>연속 배경에 선이 묻힘(그림 c02)</td></tr>
+              <tr><td>선 감도(자기 역전)</td><td>선 중심이 갈라지지(자기반전) 않았는지 Voigt 피팅 잔차 확인</td><td>농도를 과소평가</td></tr>
+              <tr><td>시료 표면 상태</td><td>매 펄스 새 자리(회전 시료대)·초점 거리 일정·산화막 제거</td><td>matrix 효과·펄스 간 세기 요동</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">LIBS에서 «선이 보인다»와 «선을 정량에 쓸 수 있다»는 다르다. 이 표는 정량 전에 반드시 통과해야 할 관문이다.</p>
+        </figure>
+
+        <h2 id="sec5">5. LIBS 정량 — 검량선 · CF-LIBS · LOD · 당량비</h2>
+        <h3 id="s5-1">5-1 검출한계(LOD)와 검량선 — «3σ/s»의 함정</h3>
+        <p>LIBS 정량의 출발점은 <strong>검량선</strong>이다. 농도 C의 표준 시료 여러 개를 쏘아 선 세기 I를 그리고, 직선 I = a + s·C의 <strong>기울기 s</strong>와 <strong>공백(blank) 신호의 표준편차 σ_B</strong>로 검출한계를 정한다. 그러나 «공백»을 어떻게 정의하느냐에 따라 LOD가 몇 배씩 달라진다 — IUPAC의 새 정의는 <strong>위양성(P_FP)과 위음성(P_FN)</strong> 확률까지 함께 본다.</p>
+        <div class="callout">
+          <strong>식 (12) — 검출한계(LOD)와 정량한계(LOQ) — 공백 요동 σ_B와 검량선 기울기 s</strong><br>
+          <img src="assets/img/meas-ch13-eq13.svg" alt="식 (12)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          σ_B는 <strong>분석선이 없는 blank 스펙트럼</strong>에서 같은 파장 창의 세기 요동(표준편차)이다. 기울기 s가 클수록(감도↑), 공백 요동이 작을수록 LOD가 낮다. LOD는 «검출할 수 있는 최소», LOQ는 «정량할 수 있는 최소»다. σ_B를 여러 스펙트럼의 표준편차로 잡으면 LOD는 낙관적으로, 단일 blank의 요동으로 잡으면 보수적으로 나온다 — LOD는 <strong>정의를 밝혀야</strong> 비교가 된다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f16-libs-lod-histogram.jpg" width="1263" height="1043" loading="lazy" decoding="async" alt="blank와 시료 신호 히스토그램 — 위음성·위양성 확률">
+          <figcaption>그림 13-24. <strong>LOD의 통계적 정의 — blank와 시료 신호의 히스토그램</strong>(Applied Sciences 2023, Fig 1). 회색이 blank(공백) 분포, 빨강이 시료 분포, 가로축 LIBS 신호. 두 분포가 겹치는 회색 면적이 <strong>위양성 P_FP</strong>(시료가 없는데 «있다»고 판정), 빨간 면적이 <strong>위음성 P_FN</strong>(시료가 있는데 «없다»고 판정)이다. «3σ/s» 규칙은 이 두 오류를 어느 정도로 잡느냐의 약속이며, 분포가 정규가 아니거나 분산이 농도에 따라 변하면 그대로 쓰면 안 된다. LOQ는 <strong>상대오차를 10 % 이하</strong>로 유지하는 최소 농도로 정의하기도 한다. <span class="fig-src-line">F. Poggialini, S. Legnaioli, B. Campanella, B. Cocciaro, G. Lorenzetti, S. Raneri, V. Palleschi, <i>Calculating the Limits of Detection in Laser-Induced Breakdown Spectroscopy: Not as Easy as It Might Seem</i>, Applied Sciences 13(6) 3642 (2023), Fig 1 · <a href="https://doi.org/10.3390/app13063642">doi:10.3390/app13063642</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>P_FN</b> = 위음성 확률 — 시료인데 검출 못 함 · <b>P_FP</b> = 위양성 확률 — blank인데 검출로 판정 · <b>LIBS signal</b> = LIBS 신호 세기 · <b>blank / sample</b> = 공백 분포 / 시료 분포</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f17-libs-cu-calibration.jpg" width="1400" height="1147" loading="lazy" decoding="async" alt="주철 속 구리 농도에 대한 LIBS 검량선과 선형 피팅">
+          <figcaption>그림 13-25. <strong>검량선의 실측 예 — 주철(cast iron) 속 구리 Cu</strong>(Applied Sciences 2023, Fig 5). 가로축 Cu 농도 0~0.6 w%, 세로축 LIBS 신호(임의 단위). 검은 네모가 측정값(오차 막대 포함), 빨간 선이 <strong>선형 영역의 최소제곱 피팅</strong>(y = a + b·x)이다. 표: 절편 a = 0.23014 ± 0.10157, 기울기 b = <strong>2.16188</strong> ± 0.67857, 조정 R² = 0.785. 고농도(0.55 w%)에서 <strong>오차 막대가 급격히 커지고</strong> 곡선이 휘기 시작한다 — 검량선은 «직선 구간 안»에서만 쓰고, 그 밖은 <strong>다변량·자기흡수 보정</strong>이 필요하다. <span class="fig-src-line">F. Poggialini, S. Legnaioli, B. Campanella, B. Cocciaro, G. Lorenzetti, S. Raneri, V. Palleschi, <i>Calculating the Limits of Detection in Laser-Induced Breakdown Spectroscopy: Not as Easy as It Might Seem</i>, Applied Sciences 13(6) 3642 (2023), Fig 5 · <a href="https://doi.org/10.3390/app13063642">doi:10.3390/app13063642</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Cu concentration (w%)</b> = Cu 농도 [질량 %] · <b>LIBS signal (a.u.)</b> = LIBS 신호 [임의 단위] · <b>Intercept / Slope</b> = 절편 a / 기울기 b · <b>Adj. R-Square</b> = 조정 결정계수 R²</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f18-libs-morphology-corr.jpg" width="1400" height="622" loading="lazy" decoding="async" alt="Co 검량선의 삭마 형태 보정 전후 비교 — RMSE 0.36에서 0.13으로">
+          <figcaption>그림 13-26. <strong>matrix 효과 보정 — 레이저 삭마 형태(크레이터)로 보정하기 전(왼쪽)과 후(오른쪽)</strong>(Applied Sciences 2025, Fig 14). 초경합금(WC-Co)에서 Co I 340.512 nm 선 세기 vs Co 함량(0~8 %). (a) 원(raw) 스펙트럼: 시료에 따라 직선이 <strong>들쭉날쭉(기울기·절편이 제각각, RMSE 0.36)</strong>. (b) <strong>3차원 레이저 삭마 크레이터 형상으로 보정한 뒤</strong>: 모든 직선이 한 다발로 모이고 <strong>RMSE 0.13</strong>으로 줄었다. 같은 Co 농도라도 삭마 부피가 다르면 플라즈마에 들어가는 원자 수가 달라 «matrix 효과»가 생긴다 — <strong>«얼마나 파였는가»를 함께 재서 나누면</strong> 검량선이 살아난다. <span class="fig-src-line">H. Pei, Q. Fan, Y. Duan, M. Zhang, <i>A Matrix Effect Calibration Method of Laser-Induced Breakdown Spectroscopy Based on Laser Ablation Morphology</i>, Applied Sciences 15(15) 8640 (2025), Fig 14 · <a href="https://doi.org/10.3390/app15158640">doi:10.3390/app15158640</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Co content (%)</b> = Co 함량 [%] · <b>Relative Strength</b> = 상대 세기 · <b>RMSE</b> = 평균제곱근 오차 — 작을수록 보정 성공 · <b>(a) raw / (b) corrected</b> = 보정 전 / 보정 후</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-own7-libs-calibration-lod.jpg" width="1700" height="853" loading="lazy" decoding="async" alt="LIBS 검량선과 LOD, 자기흡수 곡선 성장 그래프 두 패널">
+          <figcaption>그림 13-27. <strong>LIBS 정량의 두 벽 — 검출한계(왼쪽)와 자기흡수 포화(오른쪽)</strong>(자체 계산). (a) 검량선 I = s·C(s = 1.2 /ppm, 공백 σ_B = 15 counts): 회색 띠(±σ_B)를 넘어 3σ_B에 닿는 농도가 <strong>LOD = 37.5 ppm</strong>이다. (b) 자기흡수 곡선: 선 중심 광학 두께 τ = σ_line·n_lower·L가 커질수록 세기는 1 − e^(−τ)로 포화한다 — τ = 1에서 선형(점선 ∝ τ)의 63 %, τ ≫ 1에서는 <strong>농도를 2배로 해도 세기가 거의 안 는다</strong>. 그래서 «검량선이 휘는» 것이다. <span class="fig-src-line">자체 계산 · lita_libs_raman_calcs.py · 자체 계산 · lita_libs_raman_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>calibration / LOD</b> = 검량선과 검출한계 · <b>curve of growth</b> = 곡선 성장 — 자기흡수가 있는 선 세기 · <b>optical thickness τ</b> = 광학 두께 τ — 선 중심 흡수 정도</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-5. LIBS 정량 4전략 — 무엇을 언제 쓰는가</caption>
+            <thead><tr><th scope="col">전략</th><th scope="col">방법</th><th scope="col">장점</th><th scope="col">한계</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>단변량 검량선</td><td>표준 시료로 I = a + s·C (같은 matrix)</td><td>단순·해석 쉬움·R² 보고 가능</td><td>matrix-matched 표준 필요·직선 구간 밖 휨</td><td>합금·광석·암석의 주원소</td></tr>
+              <tr><td>내부 표준(비율)</td><td>I_분석/I_기지(다른 선·연속선)로 정규화</td><td>펄스 요동·삭마량·광학 손실 상쇄</td><td>내부 표준선이 없거나 겹치면 불가</td><td>분말·액체·고체 표면 요동 큰 시료</td></tr>
+              <tr><td>CF-LIBS(검량 없음)</td><td>Boltzmann + Saha + 분배함수로 조성 계산</td><td>표준 시료 불필요 — 우주·원자로·현장</td><td>LTE·광학적 얇음·균일 플라즈마 가정에 민감, 반정량</td><td>화성 탐사·문화재·핵물질·희귀 시료</td></tr>
+              <tr><td>다변량(PLS·SVR·RF·BPNN)</td><td>전 스펙트럼을 통째로 학습해 농도 예측</td><td>matrix 효과·겹침을 통계로 흡수 — R² 0.98+</td><td>대량 학습 데이터 필요·외삽 위험·해석 어려움</td><td>석탄 품질·MgO·가공 합금·현장 휴대 LIBS</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">어느 전략이 «옳다»가 아니라, 시료의 대응 표준이 있는지·정확도 요구가 몇 %인지에 따라 고른다.</p>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f19-libs-cf-vs-xrf.jpg" width="1400" height="1097" loading="lazy" decoding="async" alt="CF-LIBS와 XRF 조성 비교 막대 그래프">
+          <figcaption>그림 13-28. <strong>CF-LIBS(검량 없는 LIBS) vs XRF — 황동광(chalcopyrite) 조성</strong>(Applied Sciences 2020, Fig 6). 파랑 막대가 CF-LIBS, 갈색 막대가 XRF다. Cu(~59 vs 58 %), Fe(40 vs 35.5 %)는 서로 잘 맞지만, <strong>Si(CF 0 % vs XRF 6.5 %)·Ca(1.5 vs 0 %)</strong>는 어긋난다. CF-LIBS는 표준 시료·검량 없이도 <strong>주성분 조성</strong>을 얻는 강력한 도구지만, 광학적으로 얇지 않거나 플라즈마가 균일하지 않은 선은 <strong>반정량</strong>에 가깝다. 그래서 CF-LIBS 결과에는 «LTE 확인 + 자기흡수 점검 + 분해함수»가 짝으로 붙어야 한다. <span class="fig-src-line">A. Ahmad, M. Hafeez, S. A. Abbasi, T. M. Khan, M. R. I. Faruque, M. U. Khandaker, P. Ahmad, M. Rafique, N. Haleem, <i>Compositional Analysis of Chalcopyrite Using Calibration-Free Laser-Induced Breakdown Spectroscopy</i>, Applied Sciences 10(19) 6848 (2020), Fig 6 · <a href="https://doi.org/10.3390/app10196848">doi:10.3390/app10196848</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>CF-LIBS</b> = 검량 없는 LIBS로 계산한 조성 · <b>XRF</b> = X선 형광 — 비교 기준 · <b>Composition (%)</b> = 조성 [%] · <b>Element</b> = 원소</span></figcaption>
+        </figure>
+        <h3 id="s5-2">5-2 CF-LIBS — Boltzmann·Saha만으로 조성을 계산한다</h3>
+        <div class="callout">
+          <strong>식 (13) — CF-LIBS 조성 — Boltzmann 직선의 절편과 분배함수로 종 수밀도를 계산한다</strong><br>
+          <img src="assets/img/meas-ch13-eq12.svg" alt="식 (13)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          Boltzmann 도표 식 8의 절편을 풀면 <strong>종 s의 수밀도 N_s</strong>가 나온다(분배함수 U_s(T_e)·온도 T_e로 나누고). 플라즈마 전체 원소 수밀도의 합으로 나누면 <strong>조성 C_s</strong>다. 중성선만 보이면 중성만, 이온선이 함께 보이면 <strong>Saha 식 11</strong>로 중성·이온을 합산한다. 역할은 «표준 시료 없이» 조성을 얻는 것 — 화성·문화재·핵물질·희귀 광물에서 빛을 발한다.
+        </div>
+        <p>CF-LIBS의 전제는 셋이다. ① <strong>LTE</strong>(식 10 McWhirter와 선 온도 일치), ② <strong>광학적으로 얇음</strong>(자기흡수 없음 — 그림 f15), ③ <strong>화학양론적 삭마·균일 플라즈마</strong>(시료와 플라즈마의 조성이 같음). 하나라도 깨지면 조성은 반정량으로 떨어진다. 그래서 최근에는 CF-LIBS에 <strong>인공신경망·다변량 보정</strong>을 곁들이거나, <strong>분자 띠(C₂·CN)와 원자선의 비</strong>로 평형을 점검한다.</p>
+        <h3 id="s5-3">5-3 화성 탐사와 연소 당량비 — LIBS의 현장 응용</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f20-mars-marsconde.jpg" width="1400" height="959" loading="lazy" decoding="async" alt="화성 로버 마스콘드 LIBS 장치와 모사 챔버 MarSDEEP">
+          <figcaption>그림 13-29. <strong>화성 로버 LIBS — 마스콘드(MarSCoDe)와 실험실 모형</strong>(Remote Sensing 2023, Fig 1). (a) <strong>마스콘드</strong>의 작동 원리: 로버 몸체의 <strong>2D 포인팅 거울</strong>·망원경·발사 레이저로 <strong>1.5~7 m(검출 거리 2 m)</strong> 떨어진 바위 표면에 레이저를 쏘고, <strong>에셸 분광기(3채널)</strong>로 방출선을 받는다. 캐빈 환경: 876 Pa, CO₂ 95.73 %, N₂ 2.67 %, Ar 1.6 %, −16 °C — <strong>지구와 다른 대기</strong>가 LIBS 스펙트럼에 영향을 준다. (b) <strong>MarSDEEP</strong> 장비: 화성 대기를 모사한 진공·저온 챔버에서 실험실 <strong>마스콘드 모형</strong>으로 39종 시료의 스펙트럼 <strong>2340개</strong>를 모았다(이 논문의 데이터셋). <span class="fig-src-line">Z. Liu, L. Li, W. Xu, X. Xu, Z. Cui, L. Jia, W. Lv, Z. Shen, R. Shu, <i>Investigation into the Affect of Chemometrics and Spectral Data Preprocessing Approaches upon Laser-Induced Breakdown Spectroscopy Quantification Accuracy Based on MarSCoDe Laboratory Model and MarSDEEP Equipment</i>, Remote Sensing 15(13) 3311 (2023), Fig 1 · <a href="https://doi.org/10.3390/rs15133311">doi:10.3390/rs15133311</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Instrument cabin</b> = 기기 캐빈 — 로버 몸체의 레이저·분광기 · <b>sample cabin</b> = 시료 캐빈 — 대상에 레이저를 겨누는 곳 · <b>2D Pointing Mirror</b> = 2D 포인팅 거울 — 레이저를 원하는 점에 겨눔 · <b>Telescope</b> = 망원경 — 방출선을 모으는 광학 · <b>LIBS laser source</b> = LIBS 레이저 — 바위를 기화시키는 펄스 · <b>3-Channel Spectrometer / Echelle</b> = 3채널·에셸 분광기 — 넓은 파장을 한 번에 · <b>Cabin environment</b> = 캐빈 환경 — 화성 대기(876 Pa, CO₂ 95.73 %) · <b>sample import chamber</b> = 시료 투입 챔버 — 모사 장비의 시료 창</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f21-mars-spectrum-baseline.jpg" width="1400" height="1517" loading="lazy" decoding="async" alt="마스콘드 LIBS 스펙트럼 원본과 기준선 제거 결과">
+          <figcaption>그림 13-30. <strong>마스콘드 스펙트럼 — 원본(위)과 기준선 제거 뒤(아래)</strong>(Remote Sensing 2023, Fig 3). 가로축 파장 250~850 nm. (a) 원본 스펙트럼은 <strong>넓은 연속 배경(기준선)</strong> 위에 원소 선이 얹혀 있고, (b) 기준선을 제거하면 <strong>Fe·Mg·Si·Al·Ca·Na·K·O</strong> 등 원소의 선이 또렷이 분리된다. 기준선은 플라즈마 제동복사·기기 응답·화성 대기 산란이 섞여 생긴다 — <strong>기준선 제거는 정량의 첫 전처리</strong>다. 이 논문은 2340개 스펙트럼에서 MgO 정량의 전처리법(강도 정규화·기준선 제거·Mg 피크 파장 보정·특징 공학)과 다변량(PLS·BPNN)을 비교해 <strong>파장 보정이 가장 큰 효과</strong>를 냈다고 보고했다. <span class="fig-src-line">Z. Liu, L. Li, W. Xu, X. Xu, Z. Cui, L. Jia, W. Lv, Z. Shen, R. Shu, <i>Investigation into the Affect of Chemometrics and Spectral Data Preprocessing Approaches upon Laser-Induced Breakdown Spectroscopy Quantification Accuracy Based on MarSCoDe Laboratory Model and MarSDEEP Equipment</i>, Remote Sensing 15(13) 3311 (2023), Fig 3 · <a href="https://doi.org/10.3390/rs15133311">doi:10.3390/rs15133311</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wavelength (nm)</b> = 파장 [nm] · <b>Intensity (a.u.)</b> = 세기 [임의 단위] · <b>original spectrum / after baseline removal</b> = 원본 스펙트럼 / 기준선 제거 후 · <b>Fe, Mg, Si, Al, Ca, Na, K</b> = 원소별 방출선</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f22-fs-vs-ns-breakdown.jpg" width="1400" height="363" loading="lazy" decoding="async" alt="펨토초 필라멘트와 나노초 절연파괴의 방출 스펙트럼 비교">
+          <figcaption>그림 13-31. <strong>펨토초 필라멘트 vs 나노초 절연 파괴 vs 무가진 스펙트럼</strong>(Applied Sciences 2019, Fig 4). (a) <strong>펨토초 레이저 필라멘트</strong> 가진, (b) <strong>나노초 레이저 절연파괴</strong>, (c) 레이저 없는 배경. 같은 화염에서 얻은 방출 스펙트럼인데, 펨토초(a)는 <strong>CN·CH·C₂·H·O·OH·N₂</strong> 같은 분자·원자선이 촘촘하고 선명하며, 나노초(b)는 <strong>연속 배경과 넓은 띠</strong>가 더 강해 선이 묻히기 쉽다. 펨토초는 펄스가 짧아 플라즈마 냉각·재결합이 빨라 <strong>«절연파괴 뒤 제동복사»의 오염이 적고</strong>, 고압·그을음 조건에서도 안정적이다 — 다만 초점 부피가 작아 신호 수집이 까다롭다. <span class="fig-src-line">B. Li, D. Zhang, J. Liu, Y. Tian, Q. Gao, Z. Li, <i>A Review of Femtosecond Laser-Induced Emission Techniques for Combustion and Flow Field Diagnostics</i>, Applied Sciences 9(9) 1906 (2019), Fig 4 · <a href="https://doi.org/10.3390/app9091906">doi:10.3390/app9091906</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a) femtosecond filament</b> = 펨토초 레이저 필라멘트 가진 · <b>(b) nanosecond breakdown</b> = 나노초 레이저 절연파괴 · <b>(c) without laser</b> = 레이저 없는 배경 · <b>Wavelength (nm)</b> = 파장 [nm] · <b>Intensity</b> = 세기</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f23-fs-filament-phi-spectra.jpg" width="1400" height="777" loading="lazy" decoding="async" alt="CH4/공기 당량비별 펨토초 필라멘트 방출 스펙트럼">
+          <figcaption>그림 13-32. <strong>당량비 φ에 따라 달라지는 펨토초 필라멘트 스펙트럼</strong>(Processes 2021, Fig 3). CH₄/공기 예혼합 가스의 <strong>당량비 φ = 0.6(검정)~1.6(노랑)</strong>을 바꿔 가며 800 nm 펨토초(45 fs, 2 mJ) 필라멘트의 방출 스펙트럼을 모았다. <strong>N₂ 337 nm·357 nm</strong>, <strong>CN 388 nm</strong>, <strong>CH 431 nm</strong>, <strong>C₂ 516.5 nm</strong>, <strong>H 656 nm</strong> 선이 보이고, 삽입 확대처럼 <strong>연료(탄소)가 늘면 C₂·CN·CH·H가 커지고</strong> 공기(N₂)는 상대적으로 줄어든다. 이 «연료/공기 선 비»가 LIBS로 <strong>당량비</strong>를 읽는 근거다. <span class="fig-src-line">M. Li, J. Gu, D. Zhang, Q. Gao, B. Li, <i>Equivalence Ratio Measurements in CH4/Air Gases Based on the Spatial Distribution of the Emission Intensity of Femtosecond Laser-Induced Filament</i>, Processes 9(11) 2022 (2021), Fig 3 · <a href="https://doi.org/10.3390/pr9112022">doi:10.3390/pr9112022</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wavelength (nm)</b> = 파장 [nm] · <b>Intensity (a.u.)</b> = 세기 [임의 단위] · <b>Φ = 0.6 … 1.6</b> = 당량비 φ — 0.6(희박)부터 1.6(과농)까지 · <b>N₂ 337 nm / C₂ 516.5 nm / CN 388 / CH 431 / H 656</b> = 주요 방출선 표시</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f24-fs-filament-phi-calib.jpg" width="1299" height="1124" loading="lazy" decoding="async" alt="당량비에 따른 N2와 C2 신호 거리 검량선 — R² 0.982">
+          <figcaption>그림 13-33. <strong>당량비 검량 — N₂(337 nm)와 C₂(516.5 nm) 신호의 «공간 거리» vs φ</strong>(Processes 2021, Fig 8). 가로축 당량비 0.6~1.6, 세로축 두 신호 사이 거리(mm). 검은 원이 실험값, 빨간 선이 선형 피팅으로 <strong>R² = 0.982</strong>다 — φ가 커질수록 N₂(공기)와 C₂(연료) 방출 영역 사이 거리가 <strong>0.63 mm에서 0.22 mm로 줄어든다</strong>. 세기 «비» 대신 «공간 위치»를 쓰면 레이저 세기 요동·국소 공기 교란의 영향을 덜 받아 불확도가 낮아진다(세기 비 방법 R² = 0.933과 비교). 연소기에서 <strong>당량비 φ</strong>를 원격으로 읽는 LIBS 응용의 실례다. <span class="fig-src-line">M. Li, J. Gu, D. Zhang, Q. Gao, B. Li, <i>Equivalence Ratio Measurements in CH4/Air Gases Based on the Spatial Distribution of the Emission Intensity of Femtosecond Laser-Induced Filament</i>, Processes 9(11) 2022 (2021), Fig 8 · <a href="https://doi.org/10.3390/pr9112022">doi:10.3390/pr9112022</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Equivalence ratio</b> = 당량비 φ · <b>The distance between N₂ and C₂ signals (mm)</b> = N₂와 C₂ 신호 사이 거리 [mm] · <b>Experimental data / Linear fitting</b> = 실험값 / 선형 피팅</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-6. LIBS를 연소 진단에 쓸 때 — 당량비 φ 표시자와 조건</caption>
+            <thead><tr><th scope="col">표시자</th><th scope="col">선 / 띠</th><th scope="col">무엇에 비례</th><th scope="col">주의점</th></tr></thead>
+            <tbody>
+              <tr><td>H/O 비</td><td>H 656 nm / O 777 nm</td><td>연료(H)·산화제(O) 비 → φ</td><td>Hα는 C·N 선과 겹침(그림 14), 자기흡수</td></tr>
+              <tr><td>C/N 비</td><td>C 833 nm / N 744 nm</td><td>연료 탄소 / 공기 질소</td><td>그을음·CO₂ 배경, 고압에서 배경 증가</td></tr>
+              <tr><td>C₂/CN</td><td>C₂ 516.5 nm / CN 388 nm</td><td>연료 대비 탄화수소 분해</td><td>나노초는 제동복사에 묻힘 → 펨토초 유리</td></tr>
+              <tr><td>N₂/C₂ «거리»</td><td>N₂ 337 nm ↔ C₂ 516.5 nm 공간 간격</td><td>φ (R² 0.982)</td><td>균일한 φ 장에서만 — 공간 분포 가정 필요</td></tr>
+              <tr><td>알칼리 비</td><td>Na·K·Ca 등 알칼리 선</td><td>바이오매스·석탄 연료의 무기물</td><td>표준 시료·matrix-matched 검량 필요</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">LIBS는 «가스도 고체도» 한 점에서 읽는다. 연소가스에서는 나노초보다 펨토초 필라멘트가 제동복사·그을음에 덜 묻히고, «비»나 «거리»로 정규화하면 요동에 강해진다.</p>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f41-nasa-mars-spark.jpg" width="744" height="540" loading="lazy" decoding="async" alt="화성 바위에 레이저를 쏘는 순간 — 왼쪽 전, 오른쪽 스파크">
+          <figcaption>그림 13-34. <strong>화성에서 처음 찍힌 레이저 유도 스파크</strong>(NASA/JPL-Caltech/MSSS, 2014-07-16). 큐리오시티의 팔 카메라(MAHLI)가 «노바(Nova)»라는 바위에 케미캠 레이저를 쏘는 순간을 잡았다 — <strong>왼쪽: 레이저 전, 오른쪽: 레이저를 맞은 순간</strong>(바위 왼쪽 아래에 밝은 점이 스파크). 몇 나노초 동안 시료 표면이 이온화 플라즈마가 되어 빛을 내는 것이 LIBS의 «한 점»이다. 이 사진은 «원격 LIBS가 행성에서 정말 작동한다»는 검증이었고, 이후 케미캠은 화성 바위의 원소 지도를 수천 점에서 만들었다. <span class="fig-src-line">NASA/JPL-Caltech/MSSS, <i>First Imaging of Laser-Induced Spark on Mars</i> — Curiosity MAHLI, rock “Nova”, left: before, right: during laser shot (2014-07-16) · <a href="https://images.nasa.gov/details/PIA18401">images.nasa.gov ID PIA18401</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>before / during laser shot</b> = 레이저 전 / 레이저를 맞은 순간 · <b>rock “Nova”</b> = 노바 바위 — 큐리오시티가 조사한 암석</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f42-nasa-chemcam-test.jpg" width="1150" height="967" loading="lazy" decoding="async" alt="청정실에서 케미캠 레이저 발사를 관측창 너머로 지켜보는 시험자">
+          <figcaption>그림 13-35. <strong>케미캠 마스트 유닛의 레이저 발사 시험</strong>(NASA/JPL-Caltech, 2010-09-21). 청정실에서 <strong>레이저 고글</strong>을 쓴 시험자가 진공 챔버의 관측창 너머로 케미캠의 레이저 발사를 지켜본다 — 행성 탐사 LIBS도 <strong>«레이저 안전»</strong>이 첫째다. 케미캠은 10 m 밖에서 바위에 레이저를 쏘아 3채널 분광기로 원소를 읽는, 화성 탐사 첫 LIBS 기기다. <span class="fig-src-line">NASA/JPL-Caltech, <i>Viewing Spark Generated by ChemCam Laser for Mars Rover</i> (2010-09-21) · <a href="https://images.nasa.gov/details/PIA13397">images.nasa.gov ID PIA13397</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>laser goggles</b> = 레이저 고글 — 파장별 차광 안경 · <b>vacuum chamber / window</b> = 진공 챔버 / 관측창 · <b>ChemCam Mast Unit</b> = 케미캠 마스트 유닛 — 텔레스코프·레이저·분광기</span></figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 라만 원리 — 빛이 분자의 진동을 흔들고 색을 바꿔 돌아온다</h2>
+        <h3 id="s6-1">6-1 그림 먼저 — spontaneous 라만, 결맞음 라만, 비공명 배경</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f25-raman-cars-principle.jpg" width="1400" height="1094" loading="lazy" decoding="async" alt="라만 산란과 CARS, 비공명 4파동 배경의 에너지 준위 그림">
+          <figcaption>그림 13-36. <strong>라만 · CARS · 비공명 배경의 에너지 준위 그림</strong>(Molecules 2025, Fig 1). (a) <strong>자발 라만(spontaneous Raman)</strong>: 입사광 ω_L이 분자를 가상 준위로 들뜨고, 분자가 진동 준위를 바꾸며 ω_S(스토크스, 진동 에너지만큼 낮은 빛) 또는 ω_AS(안티스토크스, 높은 빛)를 낸다. 레일리 산란(ω_S = ω_L)은 거의 대부분이고, 라만 산란은 그 극히 일부다. (b) <strong>결맞음 라만(CARS·CSRS)</strong>: 펌프(홍색 화살표)와 스토크스(주황)가 분자 진동을 «결맞게» 흔들면, 프로브(초록)가 그 진동에서 산란해 ω_CARS(= ω_p − ω_S + ω_pr)라는 <strong>새로운 결맞음 빔</strong>이 나온다. CARS 신호는 라만 신호보다 10⁴~10⁶배 강하다. (c) <strong>비공명 4파동 배경(NR-FWM)</strong>: 진동 공명 없이도 전자 구름이 비선형으로 응답해 생기는 배경으로, CARS 스펙트럼의 바탕을 만든다. <span class="fig-src-line">K. Wang, J. T. Florence, X. Hua, Z. Han, Y. Shen, J. Wang, X. Wang, A. V. Sokolov, <i>Coherent Vibrational Anti-Stokes Raman Spectroscopy Assisted by Pulse Shaping</i>, Molecules 30(10) 2243 (2025), Fig 1 · <a href="https://doi.org/10.3390/molecules30102243">doi:10.3390/molecules30102243</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Virtual energy states</b> = 가상 에너지 준위 — 실제로 머무르지 않는 들뜬 상태 · <b>Vibrational energy states 0, 1, 2</b> = 진동 에너지 준위 0, 1, 2 · <b>Rayleigh scattering</b> = 레일리 산란 — 색이 변하지 않는 탄성 산란 · <b>Stokes scattering</b> = 스토크스 산란 — 진동 에너지만큼 낮은 빛 · <b>Anti-Stokes scattering</b> = 안티스토크스 산란 — 진동 에너지만큼 높은 빛 · <b>Infrared absorption</b> = 적외선 흡수 — ω_L = ω_AS − ω_S (진동을 직접 들뜸) · <b>ω_CARS</b> = CARS 빛 주파수 — 펌프·스토크스·프로브의 조합 · <b>NR FWM background</b> = 비공명 4파동 배경 — CARS의 바탕 신호</span></figcaption>
+        </figure>
+        <p>그림 13-36에서 라만 산란의 핵심은 <strong>«색이 변한다»</strong>는 것이다. 입사광 532 nm(18 797 cm⁻¹)가 N₂ 분자의 진동(Q-분지)과 부딪히면, 분자가 진동 에너지 <strong>2331 cm⁻¹</strong>만큼을 가져가거나(스토크스 → 607.3 nm) 내뱉어(안티스토크스 → 473.3 nm) 돌아온다. <strong>이동량 Δν̃가 분자의 지문</strong>이고, <strong>스토크스/안티스토크스 세기 비가 온도</strong>다. 그리고 라만 산란의 단면적은 Rayleigh 산란의 약 10⁻⁴, 형광 흡수 단면적의 약 10⁻¹⁵ — 그래서 라만은 <strong>«강하게 넣고, 오래 모으고, Rayleigh를 차단»</strong>하는 싸움이다.</p>
+        <h3 id="s6-2">6-2 라만 이동과 산란 단면적 — 신호가 작은 이유</h3>
+        <div class="callout">
+          <strong>식 (14) — 라만 이동 — 입사 파수와 산란 파수의 차가 분자의 진동 지문</strong><br>
+          <img src="assets/img/meas-ch13-eq14.svg" alt="식 (14)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          라만 이동 Δν̃는 <strong>입사광 파장과 무관</strong>하게 분자 고유의 진동·회전 에너지다(진동: N₂ 2331, O₂ 1555, H₂ 4156, H₂O 3657, CO₂ 1289/1387, CH₄ 2917 cm⁻¹). 스토크스는 λ_S > λ₀(붉은 쪽), 안티스토크스는 λ_AS < λ₀(푸른 쪽)다. 532 nm에서 N₂ Q-분지의 스토크스는 <strong>607.31 nm</strong>, 안티스토크스는 <strong>473.31 nm</strong>다.
+        </div>
+        <div class="callout">
+          <strong>식 (15) — 라만 산란 단면적과 신호 세기 — ν⁴에 비례하고, 분자 수·경로·입체각에 비례</strong><br>
+          <img src="assets/img/meas-ch13-eq15.svg" alt="식 (15)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          라만 산란 단면적은 <strong>산란광 주파수의 4제곱</strong>(ν⁴)과 분자의 <strong>분극률 미분 α′</strong>(진동에 따라 분극률이 얼마나 변하나)에 비례한다 — 짧은 파장(푸른/UV 레이저)이 유리하고, 대칭 진동(N₂·H₂·CH₄)이 강하다. 신호 S는 <strong>분자 수밀도 N</strong>·레이저 세기 I_L·경로 길이 L·수집 입체각 Ω·광학 효율 η에 비례한다. 이 곱의 «N»이 농도다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-own9-cross-sections.jpg" width="1700" height="902" loading="lazy" decoding="async" alt="형광·적외선 흡수·Rayleigh·라만 단면적 자릿수 비교 막대">
+          <figcaption>그림 13-37. <strong>상호작용 단면적의 자릿수 비교</strong>(자체 계산 · 문헌 대표값). 가로축은 로그 눈금의 단면적 [cm²]다. <strong>형광 흡수</strong>(OH 283 nm, ~10⁻¹⁶)가 가장 크고, <strong>적외선 흡수</strong>(TDLAS, CO₂ ~10⁻¹⁹), <strong>Rayleigh 산란</strong>(N₂, 532 nm, ~5×10⁻²⁷), <strong>라만 산란</strong>(H₂ 4156 ~10⁻³⁰, N₂ Q 2331 ~5×10⁻³¹ cm²/sr) 순으로 작아진다. 라만은 Rayleigh보다 <strong>~10⁻⁴</strong>, 형광 흡수보다 <strong>~10⁻¹⁵</strong> 작다 — 그런데도 라만이 화학종 계측의 표준인 것은 «어떤 분자든·동시에·비침습으로» 읽기 때문이다. 이 격차를 메우는 것이 7부의 <strong>다중 통과·공동·광섬유 강화</strong>와 8부의 <strong>CARS</strong>다. <span class="fig-src-line">자체 계산 · lita_libs_raman_calcs.py · 자체 계산 · lita_libs_raman_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>cross section</b> = 상호작용 단면적 [cm²] · <b>Rayleigh / Raman / fluorescence</b> = 레이슬리·라만·형광 단면적</span></figcaption>
+        </figure>
+        <h3 id="s6-3">6-3 라만 온도계 — 스토크스/안티스토크스 비와 회전 Boltzmann</h3>
+        <div class="callout">
+          <strong>식 (16) — 스토크스/안티스토크스 비 — 두 준위 점유의 Boltzmann 비가 그대로 세기 비</strong><br>
+          <img src="assets/img/meas-ch13-eq16.svg" alt="식 (16)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          진동 준위 0과 1의 점유율은 Boltzmann 분포 e^(−hcΔν̃/k_BT)를 따르므로, 스토크스(0→1)와 안티스토크스(1→0) 세기의 비 R이 <strong>온도</strong>를 직접 준다. ν⁴ 인자(식 15)를 곱으로 보정한다. 532 nm·N₂ 2331 cm⁻¹에서 (ν_S/ν_AS)⁴ = 0.369, ΔE/k = hcΔν̃/k_B = <strong>3354 K</strong>다.
+        </div>
+        <div class="callout">
+          <strong>식 (17) — 회전 라만 Boltzmann — 회전선 세기의 로그를 에너지에 그리면 기울기가 1/T</strong><br>
+          <img src="assets/img/meas-ch13-eq17.svg" alt="식 (17)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          진동 띠는 «로 분해»되지 않지만, <strong>회전 라만</strong>은 회전 양자수 J가 하나씩 바뀌는 <strong>개별 선</strong>으로 나뉜다(ΔJ = +2의 S-분지, ΔJ = −2의 O-분지). 각 선의 세기 I_J는 회전 준위 점유 (2J+1)·e^(−E_J/kT)에 비례하므로, ln[I_J/(g_J·ν_J⁴)]를 E_J에 대해 그리면 <strong>기울기 −1/(k_BT)</strong>의 직선이 된다. 진동 띠보다 <strong>여러 선</strong>을 쓰므로 낮은 온도에서도 정밀하고, N₂·O₂·CO₂·H₂ 모두에 쓴다.
+        </div>
+        <div class="callout">
+          <strong>식 (18) — 라만 온도 민감도 — 비율의 상대오차가 T²/ΔE 배로 온도 오차가 된다</strong><br>
+          <img src="assets/img/meas-ch13-eq18.svg" alt="식 (18)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          d ln R/dT = ΔE/(k_BT²)다. ΔE/k = 3354 K에서 300 K이면 <strong>3.73 %/K</strong>(비율 1 % 오차 → 0.27 K), 1500 K이면 <strong>0.149 %/K</strong>(1 % 오차 → 6.7 K), 2000 K이면 <strong>0.084 %/K</strong>(1 % 오차 → 11.9 K)다. <strong>고온일수록 비율을 정밀하게(SNR↑·앙상블) 읽어야</strong> 한다 — 11편 PLIF 2선 온도계와 똑같은 «T²/ΔE» 법칙이다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-own8-raman-ratio-temp.jpg" width="1700" height="931" loading="lazy" decoding="async" alt="라만 스토크스·안티스토크스 비와 온도 민감도 곡선">
+          <figcaption>그림 13-38. <strong>라만 스토크스/안티스토크스 비 R(T)와 민감도</strong>(자체 계산 · N₂ 2331 cm⁻¹ · 532 nm). 파랑 실선(왼쪽 로그축): R = 0.369·e^(3354/T) — 300 K에서 <strong>2.64×10⁴</strong>, 1500 K에서 <strong>3.45</strong>, 2000 K에서 <strong>1.97</strong>로 급히 1에 가까워진다(고온에서 위 준위 점유가 아래와 비슷해져 비가 1에 수렴). 빨강 파선(오른쪽 축): 상대 민감도 %/K — 300 K 3.73 %/K에서 2000 K 0.084 %/K로 둔해진다. 1500 K에서 비율 1 % 오차는 <strong>δT = 6.7 K</strong>, 2000 K에서는 11.9 K다. «R을 읽으면 T가 나온다»는 것을 이 한 장이 보여 준다. <span class="fig-src-line">자체 계산 · lita_libs_raman_calcs.py · 자체 계산 · lita_libs_raman_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Stokes/anti-Stokes ratio</b> = 스토크스/안티스토크스 세기 비 R · <b>sensitivity</b> = 상대 민감도 d ln R/dT [%/K]</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f28-n2-vrr-boltzmann.jpg" width="1400" height="695" loading="lazy" decoding="async" alt="N2 진동-회전 라만 Boltzmann 직선과 잔차">
+          <figcaption>그림 13-39. <strong>N₂ 진동-회전 라만(vibro-rotational Raman) Boltzmann 직선</strong>(Remote Sensing 2020, Fig 3a). 가로축 회전 라만 이동 0~1000 cm⁻¹, 세로축 k_B·ln[I_S/(ν̃·S·ν⁴)] (K). 점이 측정, 빨간 파선이 <strong>선형 피팅</strong>이다 — 기울기의 역수가 <strong>회전 온도 T</strong>다. 오른쪽(b): 같은 피팅의 잔차(residual)가 ±0.005 K 안에 흩어져 «직선»이 정말 들어맞는다. 이 논문은 대기 온도를 <strong>멀리서(원격)</strong> 읽기 위해 10 W 급 연속 광섬유 레이저로 N₂·O₂의 진동-회전 라만 스펙트럼을 모았고, 개별 선 피팅·두 선 비·분지별 방법을 비교해 <strong>여러 선을 함께 피팅</strong>하는 방법이 가장 안정적임을 보였다. <span class="fig-src-line">T. Capek, J. Borysow, C. Mazzoleni, M. Moraldi, <i>Toward Non-Invasive Measurement of Atmospheric Temperature Using Vibro-Rotational Raman Spectra of Diatomic Gases</i>, Remote Sensing 12(24) 4129 (2020), Fig 3 · <a href="https://doi.org/10.3390/rs12244129">doi:10.3390/rs12244129</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Rotational Raman Shift (cm⁻¹)</b> = 회전 라만 이동 [cm⁻¹] · <b>k_B ln(R/(S·ν⁴)) [K]</b> = Boltzmann 세로축 — k_B·ln(I/(ν⁴·S)) [K] · <b>Residuals</b> = 피팅 잔차</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f29-milli-raman-setup.jpg" width="1400" height="787" loading="lazy" decoding="async" alt="1 mm 채널 가스 유동의 라만 온도계측 장치와 초점 부피">
+          <figcaption>그림 13-40. <strong>밀리 유동(1 mm 채널) 라만 온도계측 장치</strong>(Sensors 2026, Fig 1). 532 nm 레이저 빔(초록)이 반파장판(P)·렌즈(L₁)를 지나 <strong>마이크로 채널</strong>(관찰창이 있는 1 mm 단면)을 가로지르고, 채널 안 가스의 라만 산란이 <strong>렌즈 L₂·L₃</strong>로 <strong>분광기(스펙트로그래프)</strong>에 들어간다. 오른쪽 원 확대: 채널 단면을 지나는 레이저 초점 부피(치수 a, b, c) — <strong>«1 mm 안»에서 어떻게 초점 크기와 신호 수집을 맞추는가</strong>가 이 장치의 핵심이다. 이 논문은 N₂·CO₂·H₂를 1 atm~11 mbar, 유속 8~450 cm/s로 흘려 <strong>채널을 가로지르는 온도 분포(공간 분해능 1 mm 이하)</strong>를 회전 라만으로 쟀다. <span class="fig-src-line">G. Tejeda, C. Álvarez, J. M. Fernández, <i>Raman Thermometry of Confined Gas Milli-Flows</i>, Sensors 26(19) 6344 (2026), Fig 1 · <a href="https://doi.org/10.3390/s26196344">doi:10.3390/s26196344</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Laser</b> = 레이저 — 532 nm 여기광 · <b>P</b> = 반파장판 — 편광 조절 · <b>L₁, L₂, L₃</b> = 렌즈 1·2·3 — 초점·수집 광학 · <b>Raman signal</b> = 라만 산란광 · <b>Spectrograph</b> = 분광기 — 파장 분해 · <b>a, b, c</b> = 초점 부피의 치수 — 채널 단면 방향</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f30-co2-rotational-raman.jpg" width="837" height="444" loading="lazy" decoding="async" alt="CO2 회전 라만 스펙트럼과 Boltzmann 삽입 그림 — 323.54 K">
+          <figcaption>그림 13-41. <strong>CO₂ 회전 라만 스펙트럼과 Boltzmann 삽입 그림</strong>(Sensors 2026, Fig 3). 채널 C1의 유동 #8에서 얻은 CO₂ 회전 라만 스펙트럼(0~100 cm⁻¹) — <strong>~12 cm⁻¹ 간격의 선들이 온도에 따라 봉우리 위치가 옮겨 간다</strong>(N₂ B = 1.998 cm⁻¹, Δν̃ = B(4J+6)). 삽입: ln(P_J) vs E_J(cm⁻¹)가 직선이고, 기울기에서 <strong>T = 323.54 ± 0.92 K</strong>를 얻었다. 100 mbar에서 정밀도 1σ는 <strong>CO₂ 0.8 K, N₂ 2.0 K, H₂ 3.7 K</strong> — 회전 라만이 «저압·소채널»에서도 얼마나 정밀한 온도계인지 보여 준다. <span class="fig-src-line">G. Tejeda, C. Álvarez, J. M. Fernández, <i>Raman Thermometry of Confined Gas Milli-Flows</i>, Sensors 26(19) 6344 (2026), Fig 3 · <a href="https://doi.org/10.3390/s26196344">doi:10.3390/s26196344</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Raman shift (cm⁻¹)</b> = 라만 이동 [cm⁻¹] · <b>Raman intensity (counts s⁻¹)</b> = 라만 세기 [counts/s] · <b>ln(P_J)/(u.a.)</b> = Boltzmann 세로축 ln(P_J) · <b>E_J (cm⁻¹)</b> = 회전 에너지 E_J [cm⁻¹] · <b>T = 323.54 ± 0.92 K</b> = 피팅으로 얻은 온도</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-7. 주요 분자의 라만 이동과 대표 산란 단면적 (532 nm 기준)</caption>
+            <thead><tr><th scope="col">분자</th><th scope="col">진동 모드</th><th scope="col">라만 이동 [cm⁻¹]</th><th scope="col">스토크스 파장 [nm]</th><th scope="col">상대 단면적 (대표)</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td>N₂</td><td>Q-분지 (N–N 신축)</td><td>2331</td><td>607.3</td><td>1 (기준)</td><td>공기·연소가스의 기준선 — 회전 S-분지로 온도</td></tr>
+              <tr><td>O₂</td><td>Q-분지 (O–O 신축)</td><td>1555</td><td>580.6</td><td>~1.4</td><td>연소·산화제 추적</td></tr>
+              <tr><td>H₂</td><td>Q-분지 (H–H 신축)</td><td>4156</td><td>687.5</td><td>~1.8</td><td>고주파 이동 — H₂ 연료·수소 혼입 검출</td></tr>
+              <tr><td>H₂O</td><td>OH 신축</td><td>3657</td><td>660.5</td><td>~0.2 (넓은 띠)</td><td>연소 생성물 — CARS에서도 흔함</td></tr>
+              <tr><td>CO₂</td><td>페르미 이중항</td><td>1289 / 1387</td><td>571.2 / 575.0</td><td>~1.2</td><td>온실가스·배기·천연가스</td></tr>
+              <tr><td>CH₄</td><td>C–H 신축</td><td>2917</td><td>626.2</td><td>~8</td><td>천연가스·바이오가스 주성분</td></tr>
+              <tr><td>CO</td><td>C–O 신축</td><td>2143</td><td>600.5</td><td>~0.9</td><td>불완전 연소 지표</td></tr>
+              <tr><td>NO</td><td>N–O 신축</td><td>1877</td><td>590.2</td><td>~0.5</td><td>NOx — 배기 모니터링</td></tr>
+              <tr><td>N₂O</td><td>ν₁ 대칭 신축</td><td>1285</td><td>570.8</td><td>~0.4</td><td>온실가스·미소 성분</td></tr>
+              <tr><td>NO₂</td><td>ν₁ 신축</td><td>750</td><td>554.1</td><td>~0.3</td><td>NOx — 반응성 미소 성분</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">이동은 분자 고유값(문헌 대표값), 상대 단면적은 532 nm에서 대표값이다 — 절대값은 편광·수집 각도·파장에 따라 다르다.</p>
+        </figure>
+
+        <h2 id="sec7">7. 라만 검출·농도 — 낮은 단면적을 이기는 법</h2>
+        <h3 id="s7-1">7-1 그림 먼저 — 라만 가스 프로브와 다성분 스펙트럼</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f26-raman-probe-setup.jpg" width="1400" height="401" loading="lazy" decoding="async" alt="다중 반사 공동 강화 라만 가스 프로브와 가스 챔버 사진">
+          <figcaption>그림 13-42. <strong>다중 반사 공동 강화 라만(CERS) 가스 프로브</strong>(Sensors 2021, Fig 1). (a) <strong>라만 가스 프로브</strong>에서 두 광섬유가 나온다 — <strong>S</strong>는 <strong>분광기(GRS-1000, CCD)</strong>로, <strong>L</strong>은 <strong>레이저</strong>로 이어진다. 프로브 안에는 빛을 여러 번 왕복시키는 <strong>다중 반사 공동</strong>이 들어 있어, 같은 레이저로 더 많은 분자를 때린다. (b) 실제 <strong>가스 챔버</strong>: 광섬유 창(fiber window), 가스 입구(gas inlet), 출구(gas outlet). 이 작은 프로브 하나로 CH₄·H₂·CO₂·H₂O를 <strong>동시에·현장에서</strong> ppm 수준으로 읽는다. <span class="fig-src-line">J. Guo, Z. Luo, Q. Liu, D. Yang, H. Dong, S. Huang, A. Kong, L. Wu, <i>High-Sensitivity Raman Gas Probe for In Situ Multi-Component Gas Detection</i>, Sensors 21(10) 3539 (2021), Fig 1 · <a href="https://doi.org/10.3390/s21103539">doi:10.3390/s21103539</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Raman gas probe</b> = 라만 가스 프로브 — 다중 반사 공동이 든 센서 헤드 · <b>Spectrometer GRS-1000 / CCD</b> = 분광기 GRS-1000 · CCD — 산란광을 파장별로 기록 · <b>Laser</b> = 레이저 — 532 nm 여기광 · <b>Fiber window</b> = 광섬유 창 — 챔버 안으로 빛을 넣는 창 · <b>Gas inlet / Gas outlet</b> = 가스 입구 / 출구</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f27-raman-cers-spectrum.jpg" width="1400" height="1193" loading="lazy" decoding="async" alt="CERS 프로브로 측정한 CO2, O2, N2, CH4, H2 다성분 라만 스펙트럼">
+          <figcaption>그림 13-43. <strong>CERS 프로브가 한 번에 읽은 다성분 가스 스펙트럼</strong>(Sensors 2021, Fig 3). 가로축 라만 이동 1000~4300 cm⁻¹, 세로축 세기(×10⁴). <strong>CO₂</strong>(1289/1387 cm⁻¹), <strong>O₂</strong>(1555), <strong>N₂</strong>(2331), <strong>CH₄</strong>(2917), <strong>H₂</strong>(4156)의 Q-분지 봉우리가 <strong>한 스펙트럼에 모두</strong> 나온다. 레이저 파장을 바꾸거나 시료를 나누지 않고도 «이 점의 가스가 무엇으로 이루어졌나»가 한 장에 담긴다 — 라만이 «화학종의 지문»이라 불리는 이유다. <span class="fig-src-line">J. Guo, Z. Luo, Q. Liu, D. Yang, H. Dong, S. Huang, A. Kong, L. Wu, <i>High-Sensitivity Raman Gas Probe for In Situ Multi-Component Gas Detection</i>, Sensors 21(10) 3539 (2021), Fig 3 · <a href="https://doi.org/10.3390/s21103539">doi:10.3390/s21103539</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Raman shift (cm⁻¹)</b> = 라만 이동 [cm⁻¹] · <b>Intensity (×10⁴ a.u.)</b> = 세기(×10⁴ 임의 단위) · <b>CO₂ / O₂ / N₂ / CH₄ / H₂</b> = 이산화탄소·산소·질소·메탄·수소의 봉우리</span></figcaption>
+        </figure>
+        <p>그림 13-43이 6부 식 15의 «작은 단면적»을 이기는 방법을 보여 준다. ① <strong>여러 번 통과</strong>(다중 반사 공동), ② <strong>많은 채널로 수집</strong>(90°·45°·135°), ③ <strong>분광기·CCD의 긴 적분</strong>, ④ <strong>강한 레이저</strong>(단 선형 영역 안에서). 이 네 손잡이를 어떻게 조합하느냐가 라만 가스 분석기의 성능을 가른다. 다음은 그 네 손잡이의 실제 구현들이다.</p>
+        <h3 id="s7-2">7-2 네 손잡이 — 다중 통과·공동·다중 채널·광섬유</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f31-cavity-raman-system.jpg" width="1400" height="935" loading="lazy" decoding="async" alt="다중 반사 공동과 세 채널 수집 라만 시스템의 3D 배치 및 광로도">
+          <figcaption>그림 13-44. <strong>다중 반사 공동 + 3채널 수집 라만 시스템</strong>(Sensors 2024, Fig 1). 왼쪽: 시스템 전체(레이저 → 가스 셀 → 수집 광학 → 분광기, 전원). 오른쪽: 광로 상세 — <strong>Nd:YAG 연속 532 nm</strong> 빛을 망원경(telescope)으로 가스 셀에 넣고, 셀 안에서 <strong>거울 M1·M2·M3</strong> 사이를 여러 번 왕복시켜 여기 강도를 키운다. 가스 셀에서 나온 라만 산란은 <strong>세 채널(CH1 90°, CH2 45°, CH3 135°)</strong>로 모아 저역통과 필터(LPF)와 <strong>광섬유 다발(fiber bundle)</strong>로 <strong>분광기 + CCD</strong>에 보낸다. <strong>«통과 횟수 × 수집 입체각»을 함께 키운</strong> 설계다. <span class="fig-src-line">D. Yang, W. Li, H. Tian, Z. Chen, Y. Ji, H. Dong, Y. Wang, <i>High-Sensitivity and In Situ Multi-Component Detection of Gases Based on Multiple-Reflection-Cavity-Enhanced Raman Spectroscopy</i>, Sensors 24(17) 5825 (2024), Fig 1 · <a href="https://doi.org/10.3390/s24175825">doi:10.3390/s24175825</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Laser / Power supply unit</b> = 레이저 · 전원 장치 · <b>Gas cell</b> = 가스 셀 — 레이저가 여러 번 왕복하는 측정실 · <b>Collection optics</b> = 수집 광학 — 산란광을 모으는 렌즈 · <b>Spectrometer / CCD</b> = 분광기 · CCD 검출기 · <b>Nd:YAG CW Laser 532 nm</b> = Nd:YAG 연속 532 nm 레이저 · <b>Telescope</b> = 망원경 — 빔을 셀에 맞춤 · <b>M1, M2, M3</b> = 거울 1·2·3 — 빔을 여러 번 반사시키는 공동 · <b>CH1 90° / CH2 45° / CH3 135°</b> = 세 수집 채널의 각도 · <b>LPF</b> = 저역통과·에지 필터 — Rayleigh 산란 차단 · <b>Fiber bundle / Fibers array</b> = 광섬유 다발 — 세 채널을 분광기로 · <b>Gas in / Gas out</b> = 가스 입구 / 출구</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f32-cavity-raman-calib.jpg" width="1400" height="1167" loading="lazy" decoding="async" alt="CH4, H2, CO2 농도별 라만 스펙트럼과 검량선 네 패널">
+          <figcaption>그림 13-45. <strong>다중 반사 공동 라만의 농도별 스펙트럼과 검량선</strong>(Sensors 2024, Fig 3). (a) CH₄ 2917·3019 cm⁻¹, (b) H₂ 4156 cm⁻¹, (c) CO₂ 1289·1387 cm⁻¹ 봉우리가 농도(ppm)에 따라 커진다. (d) 세 가스의 <strong>검량선</strong>: y = 4.521x + 2055(CH₄, R² = 0.99925), y = 0.816x + 2362(CO₂, R² = 0.9991), y = 0.411x + 2452(H₂, R² = 0.99989) — 모두 <strong>R² &gt; 0.999</strong>의 직선이다. 20 s 적분에서 검출한계는 <strong>CH₄ 3.1 ppm, H₂ 34.9 ppm, CO₂ 17.9 ppm, O₂ 27 ppm, N₂ 35.2 ppm</strong>까지 내려간다. CH₄가 가장 잘 보이는 것은 C–H 진동의 산란 단면적이 크기 때문이다(표 6-1). <span class="fig-src-line">D. Yang, W. Li, H. Tian, Z. Chen, Y. Ji, H. Dong, Y. Wang, <i>High-Sensitivity and In Situ Multi-Component Detection of Gases Based on Multiple-Reflection-Cavity-Enhanced Raman Spectroscopy</i>, Sensors 24(17) 5825 (2024), Fig 3 · <a href="https://doi.org/10.3390/s24175825">doi:10.3390/s24175825</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Raman Shift (cm⁻¹)</b> = 라만 이동 [cm⁻¹] · <b>Intensity (×10⁴ a.u.)</b> = 세기(×10⁴ 임의 단위) · <b>Concentrations</b> = 농도(ppm)별 스펙트럼 · <b>Calibration curves</b> = 검량선 — 농도 대 세기 · <b>Conc. (ppm)</b> = 농도 [ppm]</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f33-ng-raman-analyzer.jpg" width="1400" height="1229" loading="lazy" decoding="async" alt="천연가스 라만 분석기의 세 채널 수집 광학 구조">
+          <figcaption>그림 13-46. <strong>천연가스 라만 분석기의 3채널 수집 구조</strong>(Sensors 2022, Fig 1). <strong>Nd:YAG 연속 532 nm</strong> 레이저가 <strong>시료 셀</strong>을 지나고, 산란광을 <strong>45°·90°·135° 세 방향(M1·M2·M3 거울 + CH1·CH2·CH3)</strong>에서 <strong>광섬유 다발</strong>로 모아 <strong>분광기·CCD</strong>로 보낸다. 이 논문은 <strong>25 atm 고압 천연가스</strong>에서 C1~C6 알케인을 0.005~100 % 범위로 분석하며, 고압에서 <strong>CH₄ 선의 폭이 넓어져 O₂ 정량에 최대 200 ppm 오차</strong>가 생긴다는 것을 보였다 — «천연가스는 측정 자체가 쉽지 않다»는 것도 배워야 한다. <span class="fig-src-line">D. V. Petrov, I. I. Matrosov, A. R. Zaripov, A. S. Tanichev, <i>Raman Natural Gas Analyzer: Effects of Composition on Measurement Precision</i>, Sensors 22(9) 3492 (2022), Fig 1 · <a href="https://doi.org/10.3390/s22093492">doi:10.3390/s22093492</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Nd:YAG CW Laser 532 nm</b> = Nd:YAG 연속 532 nm 레이저 · <b>Telescope</b> = 망원경 — 빔을 시료 셀에 · <b>Sample Cell</b> = 시료 셀 — 가스가 흐르는 측정실 · <b>Gas in / Gas out</b> = 가스 입구 / 출구 · <b>M1, M2, M3</b> = 거울 1·2·3 — 산란광을 모으는 거울 · <b>CH1 / CH2 / CH3</b> = 세 수집 채널(90°·45°·135°) · <b>LPF / L1 / L2</b> = 필터와 렌즈 — Rayleigh 차단·초점 · <b>Fiber bundle / Fibers array</b> = 광섬유 다발 — 청색 채널을 합침 · <b>Spectrograph / CCD</b> = 분광기 · CCD — 스펙트럼 기록</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f34-h2-raman-2d-frame.jpg" width="1400" height="765" loading="lazy" decoding="async" alt="수소 라만 신호 2차원 CCD 프레임 — 스펙트럼 데이터 영역 표시">
+          <figcaption>그림 13-47. <strong>수소 라만 신호의 2차원 CCD 프레임</strong>(Sensors 2026, Fig 3). 가로축이 분산 방향(파장, 4× binning 화소), 세로축이 레이저 진행 방향(공간)이다. 빨간 점선 <strong>spectral data region</strong> 안에 <strong>H₂ Q-분지(약 4156 cm⁻¹)</strong>가 밝은 띠로 보이고, <strong>Q₁</strong> 표시가 그 봉우리다. 시험 조건은 40 s 적분, 2 bar 수소다. 2차원 프레임을 쓰는 까닭은 «공간 위치(세로) × 파장(가로)»를 한 번에 얻기 위해서고, 이 프레임에서 띠를 따라 세로로 적분해 스펙트럼 1차원으로 만든다. 이 시스템은 <strong>450 nm 다이오드 레이저</strong>로 천연가스·수소 혼입 가스의 발열량을 ±0.5 % 이내로 읽는다. <span class="fig-src-line">F. Melison, L. Cocola, E. Meneghin, R. Danese, D. Rossi, L. Poletto, <i>Diode-Laser-Based Raman Spectroscopy Applied to the Thermodynamic Characterization of Natural Gas and Hydrogen-Enriched Natural Gas</i>, Sensors 26(12) 3820 (2026), Fig 3 · <a href="https://doi.org/10.3390/s26123820">doi:10.3390/s26123820</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>spectral dispersion</b> = 분광 방향 — 파장이 가로로 퍼지는 방향 · <b>laser propagation</b> = 레이저 진행 방향 — 세로축(공간) · <b>spectral data region</b> = 스펙트럼 데이터 영역 — 적분할 영역 · <b>Q₁</b> = 수소 Q₁ 봉우리 — 4156 cm⁻¹ 부근 · <b>4 × binned pixel</b> = 4×4 binning 화소 — 감도↑ · <b>counts</b> = 계수 — CCD 신호</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f35-nox-raman-setup.jpg" width="1400" height="1366" loading="lazy" decoding="async" alt="NOx와 N2O 라만 분석 장치의 부품 번호 도면">
+          <figcaption>그림 13-48. <strong>연소 배기 NOx·N₂O 라만 분석 장치</strong>(Sensors 2026, Fig 1). 번호가 장치의 부품이다: ① 레이저, ② 포토다이오드(레이저 세기 모니터), ③ 초점 렌즈, ④ <strong>구면 거울</strong> — 빛을 여러 번 반사시켜 가스 셀 안 여기 강도를 높임, ⑤ <strong>가스 분석 셀</strong>, ⑥ 수집 광학, ⑦ <strong>후방 반사경</strong> — 빛을 되돌려 다시 통과시킴, ⑧ 분광기·CMOS, ⑨ 빔 덤프. 가스 입구·출구가 셀에 붙어 있다. 이 장치로 <strong>N₂O(1285 cm⁻¹)·NO(1877 cm⁻¹)·NO₂(750 cm⁻¹)</strong>를 13 mbar 부분압 수준에서 분해한다 — 암모니아·수소 연소 배기의 NOx를 <strong>현장에서</strong> 읽기 위한 라만 센서다. <span class="fig-src-line">R. Dal Moro, F. Melison, L. Cocola, L. Poletto, <i>Raman Spectroscopy for Monitoring NOx and N2O in Combustion Products</i>, Sensors 26(10) 3180 (2026), Fig 1 · <a href="https://doi.org/10.3390/s26103180">doi:10.3390/s26103180</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Laser source (1)</b> = 레이저 — 여기광 · <b>Photodiode (2)</b> = 포토다이오드 — 레이저 세기 감시 · <b>Focalizing lens (3)</b> = 초점 렌즈 — 빔을 셀에 모음 · <b>Spherical mirrors (4)</b> = 구면 거울 — 빛을 가스 셀 안에 여러 번 반사 · <b>Gas analysis cell (5)</b> = 가스 분석 셀 — 배기가 흐르는 측정실 · <b>Collection optics (6)</b> = 수집 광학 — 라만 산란을 모음 · <b>Back-reflector (7)</b> = 후방 반사경 — 빛을 되돌려 통과 · <b>Spectrometer–CMOS (8)</b> = 분광기·CMOS — 스펙트럼 기록 · <b>Beam dump (9)</b> = 빔 덤프 — 남은 레이저를 흡수 · <b>Gas IN / Gas OUT</b> = 가스 입구 / 출구</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-8. 라만 신호를 키우는 네 손잡이 — 원리와 실제 구현</caption>
+            <thead><tr><th scope="col">손잡이</th><th scope="col">원리</th><th scope="col">실제 구현 (문헌)</th><th scope="col">얻는 것 · 대가</th></tr></thead>
+            <tbody>
+              <tr><td>다중 통과</td><td>레이저를 거울 사이로 N번 왕복 → 여기 체적 N배</td><td>D형 거울 공동 26회 통과(Sensors 2021) · 구면 거울+반사경(그림 f35)</td><td>신호 ∝ N · 정렬·창 오염 민감</td></tr>
+              <tr><td>다중 반사 공동(CERS)</td><td>레이저를 가스 셀 안에 가두어 수십~수백 번 통과</td><td>프로브형 공동(Sensors 2021) · 3채널 공동(Sensors 2024)</td><td>LOD 수십 ppm → 수 ppm · 셀 설계 복잡</td></tr>
+              <tr><td>다중 채널 수집</td><td>여러 각도(45°·90°·135°)에서 산란광을 모아 합침</td><td>3채널 광섬유 다발(그림 f31·f33)</td><td>수집 입체각 2~3배 · 광섬유·검출기 정렬</td></tr>
+              <tr><td>광섬유·긴 적분</td><td>광섬유 강화(HC-ARF) 또는 시간 적분(20~100 s)으로 광자 수↑</td><td>60 s·40 s 적분(그림 f32·f34) · 다중 통과 프로브</td><td>LOD ppm 이하 · 시간 분해능 희생</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">라만은 «작은 단면적»을 «여러 번, 넓게, 오래» 모아 이긴다. 그 대가는 시간 분해능과 장치 복잡도다 — 실시간 연소 계측이 필요하면 CARS(8부)를 봐야 한다.</p>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-9. 라만 가스 분석 검출한계 비교 — 같은 가스, 다른 장치</caption>
+            <thead><tr><th scope="col">분석기 (문헌)</th><th scope="col">적분 시간</th><th scope="col">CH₄</th><th scope="col">H₂</th><th scope="col">CO₂</th><th scope="col">그 밖</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td>CERS 프로브 (Sensors 2021)</td><td>—(대표)</td><td>44.5 ppm</td><td>192.9 ppm</td><td>317.5 ppm</td><td>H₂O 0.67 %</td><td>다중 반사 공동 프로브 · 3σ 기준</td></tr>
+              <tr><td>다중 반사 공동 (Sensors 2024)</td><td>20 s</td><td><strong>3.1 ppm</strong></td><td><strong>34.9 ppm</strong></td><td><strong>17.9 ppm</strong></td><td>O₂ 27 · N₂ 35.2 ppm</td><td>3채널 수집 · R² > 0.999</td></tr>
+              <tr><td>다중 반사 공동 (Sensors 2024)</td><td>100 s</td><td>< 10 ppm</td><td>< 10 ppm</td><td>50 ppm 분해</td><td>—</td><td>긴 적분으로 미소 농도 확인</td></tr>
+              <tr><td>천연가스 라만 (Sensors 2022)</td><td>—</td><td>C1~C6 분석</td><td>—</td><td>—</td><td>O₂ 오차 ≤ 200 ppm(25 atm)</td><td>고압 선폭 확장이 오차 원인</td></tr>
+              <tr><td>다이오드 라만 (Sensors 2026)</td><td>40~60 s</td><td>—</td><td>Q₁ 4156 cm⁻¹</td><td>—</td><td>HHV ±0.5 %</td><td>450 nm LD · ATEX · Class A</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">값은 각 논문이 밝힌 조건(온도·압력·적분·검출기)에서의 검출한계다. «검출한계»는 조건을 함께 적어야 비교가 된다.</p>
+        </figure>
+        <h3 id="s7-3">7-3 내부 표준 정량 — 레이저 요동·광학 손실을 나눠 없앤다</h3>
+        <div class="callout">
+          <strong>식 (19) — 내부 표준 정량 — 분석종 신호를 기준종(보통 N₂) 신호로 나눈다</strong><br>
+          <img src="assets/img/meas-ch13-eq19.svg" alt="식 (19)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          라만 신호는 레이저 세기·초점·창 오염·수집 효율에 비례하므로 «절대 세기»는 불안정하다. 그래서 <strong>같은 스펙트럼 안의 기준종</strong>(공기면 N₂, 연소 배기면 N₂·CO₂) 신호로 나눈다. 비 I_x/I_ref는 <strong>몰분율 비 x_x/x_ref</strong>에 비례하고, 비례상수 K는 기기·검량으로 한 번 정한다. 그러면 레이저 요동·창 오염·정렬 변화가 <strong>분자와 분모에서 함께 상쇄</strong>된다 — 내부 표준의 표준 방정식이다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f43-nasa-sherloc.jpg" width="1150" height="862" loading="lazy" decoding="async" alt="화성 2020 로버의 SHERLOC 기기 근접 사진">
+          <figcaption>그림 13-49. <strong>화성 2020 로버의 심자외선 라만·형광 기기 SHERLOC</strong>(NASA/JPL-Caltech, 2020-02-20). 로버 로봇 팔 끝에 장착된 SHERLOC(Scanning Habitable Environments with Raman &amp; Luminescence for Organics and Chemicals)의 근접 사진이다. <strong>심자외선(deep-UV) 레이저</strong>로 바위의 라만 산란과 형광을 동시에 읽어 <strong>광물 조성과 유기물</strong>을 찾는다. LIBS(케미캠·마스콘드)가 «원소»를 보는 자리에서 라만은 «분자 결합·광물 상»을 본다 — 두 기법이 화성 탐사에서 짝을 이룬다. <span class="fig-src-line">NASA/JPL-Caltech, <i>Close-up of NASA’s Mars 2020 Rover’s SHERLOC Instrument</i> (2020-02-20) · <a href="https://images.nasa.gov/details/PIA23621">images.nasa.gov ID PIA23621</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>SHERLOC</b> = 셜록 — 심자외선 라만·형광 분광기 · <b>robotic arm</b> = 로봇 팔 — 암석에 기기를 가까이 댐 · <b>deep-UV laser</b> = 심자외선 레이저 — 라만·형광 여기 · <b>lens / scanner</b> = 렌즈·스캐너 — 초점과 영상 획득</span></figcaption>
+        </figure>
+
+        <h2 id="sec8">8. CARS 개요 — 결맞음 라만으로 신호를 10⁴배 키운다</h2>
+        <h3 id="s8-1">8-1 세 파장의 위상정합 — BOXCARS</h3>
+        <div class="callout">
+          <strong>식 (20) — CARS의 에너지·운동량 보존 — 세 파장이 한 점에서 결맞게 만난다</strong><br>
+          <img src="assets/img/meas-ch13-eq20.svg" alt="식 (20)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          CARS는 <strong>펌프 ω_p·스토크스 ω_S·프로브 ω_pr</strong> 세 빛을 한 점에 모아 <strong>안티스토크스 ω_AS</strong>를 낸다. 에너지 보존(ω_AS = ω_p + ω_pr − ω_S)과 <strong>운동량 보존(위상정합)</strong>이 함께 만족해야 신호가 <strong>결맞게(빔처럼)</strong> 커진다. 위상정합이 어긋난 양 |Δk|·L이 π를 넘으면 서로 상쇄된다 — 그래서 BOXCARS처럼 <strong>세 빔을 상자 모양으로</strong> 모아 신호를 네 번째 꼭짓점에서 뽑는다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f36-boxcars-phase-matching.jpg" width="1400" height="828" loading="lazy" decoding="async" alt="접힌 BOXCARS 위상정합 기하 — 펌프·스토크스·프로브와 CARS 신호">
+          <figcaption>그림 13-50. <strong>접힌 BOXCARS(folded BOXCARS) 위상정합</strong>(Photonics 2024, Fig 2). <strong>펌프(초록)·스토크스(빨강)·프로브(파랑) 세 빔</strong>이 렌즈로 한 점에 모이고, 네 번째 방향(<strong>ω_CARS</strong>, 점선)으로 결맞은 신호가 나온다. 세 입력 빔이 «상자(Box)»의 세 꼭짓점을, 신호가 나머지 한 꼭짓점을 차지하는 기하라서 <strong>공간적으로 입력 빔과 신호를 분리</strong>할 수 있다 — 강한 펌프 빛 속에서 미세한 CARS 신호를 거르는 첫째 장치다. 접힌(folded) 배치는 거울로 빔을 접어 넣어 공간을 절약하고 정렬을 쉽게 한다. <span class="fig-src-line">K. Song, M. Xia, S. Yun, Y. Zhang, S. Zhang, H. Ge, Y. Deng, M. Liu, W. Wang, L. Zhao, Y. Wang, Z. Lv, Y. Xia, <i>Advances in Femtosecond Coherent Anti-Stokes Raman Scattering for Thermometry</i>, Photonics 11(7) 622 (2024), Fig 2 · <a href="https://doi.org/10.3390/photonics11070622">doi:10.3390/photonics11070622</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ω_pump</b> = 펌프 빛 — 분자 진동을 흔드는 첫 빔 · <b>ω_Stokes</b> = 스토크스 빛 — 진동 주파수만큼 낮은 빛 · <b>ω_probe</b> = 프로브 빛 — 진동에서 산란하는 빛 · <b>ω_CARS</b> = CARS 신호 — 네 번째 꼭짓점으로 나오는 결맞은 빛</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (21) — CARS 신호 세기 — 공명 감수율과 비공명 배경의 제곱 합</strong><br>
+          <img src="assets/img/meas-ch13-eq21.svg" alt="식 (21)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          CARS 신호는 3차 비선형 감수율 χ⁽³⁾의 제곱에 비례한다. <strong>공명 항 χ_R</strong>은 분자 수밀도 N에 비례하고, 주파수가 라만 공명 ω_R에서 벗어난 양 Δω와 선폭 Γ로 <strong>로렌츠 모양</strong>을 만든다. <strong>비공명 항 χ_NR</strong>은 전자 구름이 배경으로 내는 신호로, 공명 신호와 <strong>간섭</strong>해 스펙트럼을 비대칭·왜곡한다. 그래서 CARS 온도는 «봉우리 위치»가 아니라 <strong>이론 스펙트럼(χ_R + χ_NR) 피팅</strong>으로 얻는다.
+        </div>
+        <h3 id="s8-2">8-2 이중 펌프 CARS — 온도와 농도를 동시에</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f37-dpvcars-setup.jpg" width="1400" height="609" loading="lazy" decoding="async" alt="이중 펌프 진동 CARS 실험 장치도 — Nd:YAG, 색소 레이저, BOXCARS, 에셸 분광기">
+          <figcaption>그림 13-51. <strong>이중 펌프 진동 CARS(DPVCARS) 장치</strong>(Optics 2023, Fig 2). <strong>Nd:YAG</strong> 레이저가 <strong>좁은 띠 색소 레이저(NB-Dye)</strong>와 <strong>넓은 띠 색소 레이저(BB-Dye)</strong>를 펌핑하고, 거울(M)·분광기(BS)·빔 덤프(BT)·렌즈(L)를 거쳐 <strong>접힌 BOXCARS</strong>로 <strong>프로브 볼륨(가스 셀)</strong>에 모인다. 신호는 <strong>에셸 분광기 + CCD</strong>로 받는다. «이중 펌프»란 펌프 파장을 두 곳에 두어 <strong>N₂(2331 cm⁻¹)와 H₂O(3657 cm⁻¹)의 CARS 신호를 가까운 파장 대역에 나란히</strong> 놓은 것 — 한 검출기로 <strong>온도(N₂ 스펙트럼 피팅)</strong>와 <strong>물 증기 농도(세기 비)</strong>를 동시에 읽는다. <span class="fig-src-line">A. Too, E. Sidiropoulos, Y. Holz, N. W. Karuri, T. Seeger, <i>Dual-Pump Vibrational Coherent Anti-Stokes Raman Scattering System Developed for Simultaneous Temperature and Relative Nitrogen–Water Vapor Concentration Measurements</i>, Optics 4(4) 613 (2023), Fig 2 · <a href="https://doi.org/10.3390/opt4040046">doi:10.3390/opt4040046</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Nd:YAG</b> = Nd:YAG 레이저 — 색소 레이저 펌프 · <b>NB-Dye / BB-Dye</b> = 좁은 띠·넓은 띠 색소 레이저 — 펌프·스토크스 빛 · <b>BS1, BS2</b> = 분광기 — 빔을 나눔 · <b>BT1–BT3</b> = 빔 덤프 — 남은 빔 흡수 · <b>L1, L2, L3</b> = 렌즈 — 빔을 프로브 볼륨에 모음 · <b>Probe Volume</b> = 프로브 볼륨 — 세 빔이 겹치는 측정점 · <b>Echelle Spectrometer / CCD</b> = 에셸 분광기·CCD — CARS 스펙트럼 기록 · <b>M (거울)</b> = 거울 — 빔 경로</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f38-dpvcars-spectra.jpg" width="1400" height="1320" loading="lazy" decoding="async" alt="DPVCARS 스펙트럼 세 조건 — N2와 H2O 봉우리">
+          <figcaption>그림 13-52. <strong>DPVCARS 스펙트럼 — 온도와 물 농도에 따라</strong>(Optics 2023, Fig 5). 가로축 절대 파수 21 000~21 210 cm⁻¹(펌프 기준), 세로축 세기(정규화). (a) 24 % H₂O·473 K, (b) 32 % H₂O·473 K, (c) 32 % H₂O·673 K. 왼쪽 큰 봉우리가 <strong>N₂</strong>, 오른쪽 작은 봉우리(주황 화살표)가 <strong>H₂O</strong>다. 물 농도가 24 → 32 %로 늘면 (a)→(b)에서 H₂O 봉우리가 커지고, 온도가 473 → 673 K로 오르면 (b)→(c)에서 <strong>N₂ 띠 모양(회전 구조)이 바뀐다</strong> — 온도는 띠 «모양»에서, 농도는 «세기 비»에서 읽는다. <span class="fig-src-line">A. Too, E. Sidiropoulos, Y. Holz, N. W. Karuri, T. Seeger, <i>Dual-Pump Vibrational Coherent Anti-Stokes Raman Scattering System Developed for Simultaneous Temperature and Relative Nitrogen–Water Vapor Concentration Measurements</i>, Optics 4(4) 613 (2023), Fig 5 · <a href="https://doi.org/10.3390/opt4040046">doi:10.3390/opt4040046</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wavenumber / cm⁻¹</b> = 파수 [cm⁻¹] · <b>Intensity / arbit. units</b> = 세기(임의 단위) · <b>N₂ / H₂O</b> = 질소·물 봉우리 · <b>x = 24 %, 32 % · T = 473 K, 673 K</b> = 물 농도와 온도 조건</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f39-n2-vcars-fit.jpg" width="1400" height="1197" loading="lazy" decoding="async" alt="단발 N2 CARS 스펙트럼과 이론 피팅, 차이 곡선 — 551 K">
+          <figcaption>그림 13-53. <strong>단발 N₂ 진동 CARS 스펙트럼과 이론 피팅</strong>(Optics 2023, Fig 8). 가로축 라만 이동 2290~2340 cm⁻¹, 세로축 CARS 세기(임의 단위). 파랑이 <strong>단발(single-pulse) 측정</strong>, 빨강이 <strong>이론 스펙트럼 최소제곱 피팅</strong>, 검정이 차이다. 551 K에서 얻은 이 스펙트럼에서 피팅 온도는 <strong>551 K</strong>(열전대 553 K) — 500 단발 스펙트럼 평균 <strong>550 K, 표준편차 4.9 %</strong>, 물 농도 25.8 %(설정 26 %, 표준편차 5.7 %)였다. N₂ CARS는 «봉우리 하나»가 아니라 <strong>Q-분지의 회전 구조 전체</strong>를 이론 스펙트럼과 맞춰 온도를 낸다. <span class="fig-src-line">A. Too, E. Sidiropoulos, Y. Holz, N. W. Karuri, T. Seeger, <i>Dual-Pump Vibrational Coherent Anti-Stokes Raman Scattering System Developed for Simultaneous Temperature and Relative Nitrogen–Water Vapor Concentration Measurements</i>, Optics 4(4) 613 (2023), Fig 8 · <a href="https://doi.org/10.3390/opt4040046">doi:10.3390/opt4040046</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Raman shift / cm⁻¹</b> = 라만 이동 [cm⁻¹] · <b>CARS intensity / arbit. units</b> = CARS 세기(임의 단위) · <b>measured / best fit / difference</b> = 측정 / 최적 피팅 / 차이</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-f40-o2-cars-spectrum.jpg" width="1400" height="1123" loading="lazy" decoding="async" alt="공기 중 산소의 CARS 스펙트럼 — 1555.6 cm-1 중심과 회전선">
+          <figcaption>그림 13-54. <strong>공기 중 O₂의 CARS 스펙트럼</strong>(Applied Sciences 2017, Fig 2). 가로축 라만 이동 1400~1700 cm⁻¹, 세로축 CARS 세기(CCD counts, 로그 눈금). 중심의 가장 큰 봉우리가 <strong>1555.6 cm⁻¹(ΔJ = 0)</strong>이고, 양옆에 O₂ 회전선(1469.7 J = 15, 1481.9 J = 13, …, 1581.2 J = 3, 1592.2 J = 5, …, 1654.9 J = 17)이 <strong>하나하나 분해</strong>되어 보인다. «공기»만으로 이렇게 선이 보이므로, CARS는 <strong>시드 없이·한 점에서·단발로</strong> 가스 조성 지도(그림의 N₂ 제트가 공기를 밀어내는 2차원 지도)를 만들 수 있다. <span class="fig-src-line">A. Shutov, D. Pestov, N. Altangerel, Z. Yi, X. Wang, A. V. Sokolov, M. O. Scully, <i>Collinear FAST CARS for Chemical Mapping of Gases</i>, Applied Sciences 7(7) 705 (2017), Fig 2 · <a href="https://doi.org/10.3390/app7070705">doi:10.3390/app7070705</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Raman shift (cm⁻¹)</b> = 라만 이동 [cm⁻¹] · <b>CARS signal (CCD counts)</b> = CARS 신호(CCD 계수) · <b>1555.6; ΔJ = 0</b> = O₂ Q-분지 중심 — 1555.6 cm⁻¹ · <b>J = 3 … 19</b> = O₂ 회전 양자수별 선</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-10. 자발 라만 vs CARS — 같은 라만, 다른 무기</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">자발 라만 (spontaneous)</th><th scope="col">CARS (결맞음)</th></tr></thead>
+            <tbody>
+              <tr><td>신호 세기</td><td>매우 약함(단면적 ~10⁻³¹ cm²/sr)</td><td>10⁴~10⁶배 강함(결맞은 빔)</td></tr>
+              <tr><td>레이저</td><td>단색 1파장(펄스·CW)</td><td>펌프·스토크스(·프로브) 세 파장 — 색소·OPA 필요</td></tr>
+              <tr><td>스펙트럼</td><td>진동 Q-분지 띠(선 하나)</td><td>Q-분지 회전 구조 전체 — 이론 피팅으로 온도</td></tr>
+              <tr><td>배경/간섭</td><td>형광·Rayleigh 산란 — 필터로 차단</td><td>비공명 4파동 배경 χ_NR — 편광·지연·피팅으로 보정</td></tr>
+              <tr><td>시간 분해능</td><td>적분(µs~s) — ICCD·다중 통과</td><td>단발 진동(ns) — kHz까지</td></tr>
+              <tr><td>공간 분해능</td><td>초점 부피(~mm³ 이하)</td><td>프로브 볼륨(~0.5 mm)</td></tr>
+              <tr><td>쓰는 곳</td><td>다성분 농도(천연가스·배기·미세유동)·회전 온도</td><td>화염·고압 연소 온도·N₂·H₂O 농도·조성 지도</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">«약하지만 모든 분자를 한 번에»(자발 라만) vs «강하지만 장치가 복잡»(CARS). 현장 가스 분석은 자발 라만, 화염·터빈 단발 온도는 CARS가 답이다.</p>
+        </figure>
+
+        <h2 id="sec9">9. 적용 사례 — 세 형제가 현장에서</h2>
+        <p>세 기법의 차이는 «무엇을 넣고 무엇을 돌려받는가»에 있다. LITA는 음속을 넣어 온도·유속을, LIBS는 레이저 에너지를 넣어 원소를, 라만은 빛을 넣어 분자 농도를 돌려받는다. 아래 표가 이 장에서 다룬 사례를 «질문 → 기법 → 측정값 → 문헌» 순으로 정리한 것이다. 부록의 다른 장(07~12)과 겹치는 부분은 «왜 그 기법인가»로 읽으면 된다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-11. 적용 사례 매트릭스 — 질문별로 고르는 세 형제</caption>
+            <thead><tr><th scope="col">질문</th><th scope="col">기법</th><th scope="col">측정값(문헌)</th><th scope="col">왜 이 기법인가</th><th scope="col">그림·문헌</th></tr></thead>
+            <tbody>
+              <tr><td>초음속 화염 1000~2000 K의 한 점 온도</td><td>DLIBT(LIBT)</td><td>TLAF와 수십 K 일치 · 0.5 ms·10 mm</td><td>시드 없음 · 단발 ns · 화염 속 진동에 강함</td><td>그림 f06~f08 (Sensors 2020)</td></tr>
+              <tr><td>마하 2~4 풍동의 순간 온도(700 K 상승)</td><td>레이저 스파크(LIBT)</td><td>시뮬레이션 상승 구간 추종</td><td>열전대보다 빠름 · 풍동 창으로 원격</td><td>그림 f09 (Fluids 2022)</td></tr>
+              <tr><td>반도체·금속의 원소 조성</td><td>CF-LIBS</td><td>Ga·As·Al T_e 5675~5827 K · n_e 7.1×10¹⁷</td><td>표준 시료 불필요 · 한 점 · µs</td><td>그림 f10~f13 (Molecules 2022)</td></tr>
+              <tr><td>화성 바위의 원소(10 m 밖)</td><td>LIBS(케미캠·마스콘드)</td><td>MgO·주원소 정량 · 기준선 제거·다변량</td><td>원격 · 시료 준비 없음 · 휴대</td><td>그림 f20·f21·f41·f42 (Remote Sens 2023 · NASA)</td></tr>
+              <tr><td>연소기 당량비 φ의 원격 측정</td><td>fs-LIBS 필라멘트</td><td>N₂–C₂ 거리 vs φ R² = 0.982</td><td>비(ratio)·거리 정규화로 요동 강함</td><td>그림 f22~f24 (Processes 2021)</td></tr>
+              <tr><td>고체 시료의 matrix 효과 보정</td><td>LIBS + 삭마 형상</td><td>Co 검량 RMSE 0.36 → 0.13</td><td>«얼마나 파였나»를 함께 재면 보정 가능</td><td>그림 f18 (Appl Sci 2025)</td></tr>
+              <tr><td>천연가스·수소 혼입 가스 품질</td><td>라만 CERS·다중 반사</td><td>CH₄ 3.1 · H₂ 34.9 · CO₂ 17.9 ppm</td><td>다성분 동시 · 비파괴 · 현장</td><td>그림 f26·f27·f31~f34 (Sensors 2021~2026)</td></tr>
+              <tr><td>연소 배기 NOx·N₂O</td><td>라만 (다중 반사)</td><td>N₂O 1285 · NO 1877 · NO₂ 750 cm⁻¹</td><td>미소 농도 · 동시 · 실시간</td><td>그림 f35 (Sensors 2026)</td></tr>
+              <tr><td>1 mm 채널 가스 유동의 온도 분포</td><td>회전 라만</td><td>1σ 0.8 K(CO₂) · 2.0 K(N₂) · 3.7 K(H₂)</td><td>공간 분해능 1 mm · 저압(11 mbar)까지</td><td>그림 f29·f30 (Sensors 2026)</td></tr>
+              <tr><td>대기 온도의 원격 측정</td><td>진동-회전 라만</td><td>N₂·O₂ Boltzmann 선 피팅</td><td>10 W CW 광섬유 레이저로 원격</td><td>그림 f28 (Remote Sens 2020)</td></tr>
+              <tr><td>화염 단발 온도·물 농도</td><td>DPVCARS</td><td>550 K(4.9 %) · H₂O 25.8 %(5.7 %)</td><td>단발 ns · 고압 화염 · 시드 없음</td><td>그림 f37~f39 (Optics 2023)</td></tr>
+              <tr><td>화성 광물·유기물</td><td>심자외선 라만·형광(SHERLOC)</td><td>광물 상·유기물 탐지</td><td>«원소»가 아닌 «분자 결합»을 읽음</td><td>그림 f43 (NASA PIA23621)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">한 질문에 여러 기법이 가능하면 «시드·공간 분해능·시간 분해능·정량 난이도»를 비교해 고른다 — 이 장의 여섯 기법 비교표(표 1-1)가 그 잣대다.</p>
+        </figure>
+
+        <h2 id="sec10">10. 현장 설치·레이저 안전·교정 체크리스트 · 증상표</h2>
+        <h3 id="s10-1">10-1 설치 전 — 레이저·광로·시료·검출의 조건</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-12. 세 형제 설치·교정 체크리스트 — 점검 항목과 합격 기준</caption>
+            <thead><tr><th scope="col">분야</th><th scope="col">점검 항목</th><th scope="col">합격 기준 / 확인법</th></tr></thead>
+            <tbody>
+              <tr><td>레이저 (LITA)</td><td>펌프 532/1064 nm 펄스 에너지·안정성 · 선폭</td><td>펄스별 요동 < ±5 % · 교차 전각 θ ±0.05° 이내 · Λ 실측 보정</td></tr>
+              <tr><td>광로 (LITA)</td><td>펌프 두 빔 겹침·프로브 브래그 각·창 굴절</td><td>겹침 부피 ~mm · 브래그 각 ψ 정렬(핀홀) · 창 각도=수직(굴절 방지)</td></tr>
+              <tr><td>시드 (공명 LITA)</td><td>NO₂ 등 흡수 시드 농도</td><td>수~수십 ppm · 흡수선 파장 일치 · 균일 혼합</td></tr>
+              <tr><td>레이저 (LIBS)</td><td>펄스 에너지·초점·시료대</td><td>10~100 mJ(펄스 6~10 ns) · 초점 거리 고정 · 회전 시료대 매 펄스 새 자리</td></tr>
+              <tr><td>게이트 (LIBS)</td><td>지연 t_d · 게이트 폭 t_g · 동기화</td><td>t_d 0.5~2 µs · t_g 1~5 µs · 지터 &lt; 10 ns · 제동복사 식은 뒤</td></tr>
+              <tr><td>검출 (LIBS)</td><td>분광기 파장 교정·해상도·다채널</td><td>Hg/Ar 램프 교정 · λ 오차 &lt; 0.02 nm · 200~900 nm 한 번에</td></tr>
+              <tr><td>시료 (LIBS)</td><td>표면 오염·산화막·수분·입자 크기</td><td>연마·세척 · 압축 펠릿 · 같은 matrix 표준</td></tr>
+              <tr><td>레이저 (라만)</td><td>532 nm CW/펄스 출력·선폭·필터 OD</td><td>Rayleigh 차단 OD ≥ 6 ·(ICCD 게이트면 OD ≥ 4)· 선폭 ≤ 라만선의 1/3</td></tr>
+              <tr><td>광로 (라만)</td><td>분광기 분해능·초점 크기·채널 수</td><td>분해능 1~4 cm⁻¹ · 초점 ~0.1~1 mm · 다중 통과/3채널 정렬</td></tr>
+              <tr><td>배경 (라만)</td><td>형광 간섭·실내 조명·기판 산란</td><td>어두운 환경 · 시료 형광 시료 교체/시프트 · 배경 스펙트럼 뺄셈</td></tr>
+              <tr><td>검량</td><td>NIST AVS(절대 세기)·표준 가스</td><td>CH₄·H₂·CO₂ 표준가스로 R² > 0.999 · 절대 단면적 교정</td></tr>
+              <tr><td>기록</td><td>메타데이터</td><td>레이저·게이트·시료·온도·압력·시각·스펙트럼 파일 저장</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">«흔히 빠뜨리는 것» — LITA의 Λ 실측·창 굴절, LIBS의 지연 t_d, 라만의 Rayleigh 필터 OD. 셋 다 «신호가 안 나오는» 1등 원인이다.</p>
+        </figure>
+        <h3 id="s10-2">10-2 레이저 안전 — 세 형제의 공통 수칙과 각론</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-13. 레이저 안전 수칙 — LITA·LIBS·라만 공통 + 기법별 강조점</caption>
+            <thead><tr><th scope="col">위험</th><th scope="col">무엇이 위험한가</th><th scope="col">수칙</th></tr></thead>
+            <tbody>
+              <tr><td>직접광·반사광</td><td>펄스(10~100 mJ)는 망막을 순간 손상</td><td>파장별 레이저 안경(OD) · 광로 높이 고정 · 거울·창 반사 차단 · 인터록</td></tr>
+              <tr><td>LIBS 플라즈마</td><td>플라즈마 방출 UV·가시광(강한 섬광) · 시료 증기·분진</td><td>차광 고글 · 국소 배기(금속 증기 흡입 금지) · 시료 회전·덮개</td></tr>
+              <tr><td>LITA·라만 UV</td><td>UV(266~355 nm)는 각막·피부를 태움</td><td>UV 차폐판·차광 커튼 · 피부 노출 최소 · 오존·NOx 환기</td></tr>
+              <tr><td>빔 덤프·스톱</td><td>고에너지 펄스가 금속·플라스틱을 태우고 발화</td><td>적합한 흡수 빔 덤프 · 가연물 제거 · 소화기</td></tr>
+              <tr><td>시료·가스</td><td>H₂·CH₄·아세톤 증기 화재·폭발 · 고온 배기</td><td>가스 감지기·환기 · 점화원 관리 · 챔버 내압 확인</td></tr>
+              <tr><td>창·렌즈·광섬유</td><td>UV 용융 석영만 투과 · 오염·흠집에서 파손</td><td>석영 창 · 정기 점검 · 설계 굽힘 반경 · 광섬유 끝 면 청소</td></tr>
+              <tr><td>전기·고전압</td><td>펄스 레이저 전원·플래시램프 충전부</td><td>인터록·접지 · 정비 시 방전 확인</td></tr>
+              <tr><td>비상</td><td>눈·피부 노출 시</td><td>즉시 빔 차단 · 냉수 세척 · 안과 진료(UV 각막염은 수시간 뒤 증상)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">NASA 케미캠 발사 시험(그림 f42)처럼 «레이저 작업은 관측창 너머로»가 기본이다. 파장별 보호 안경을 반드시 확인한다.</p>
+        </figure>
+        <h3 id="s10-3">10-3 증상표 — «신호가 안 나온다 / 값이 이상하다»의 원인 찾기</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-14. 증상표 — LITA·LIBS·라만에서 신호가 없거나 값이 이상할 때</caption>
+            <thead><tr><th scope="col">증상</th><th scope="col">가능한 원인</th><th scope="col">확인·조치</th></tr></thead>
+            <tbody>
+              <tr><td>LITA: 화면에 진동이 없다</td><td>두 펌프 빔 초점 어긋남·프로브 브래그 각 벗어남·겹침 부피 밖</td><td>겹침을 촛점 망원경으로 확인 · ψ 재정렬 · 핀홀 위치 조정</td></tr>
+              <tr><td>LITA: f_a가 온도와 반대 방향으로 간다</td><td>j(1 vs 2) 잘못 가정 · Λ 잘못 · γ·M 가정 오류</td><td>공명/비공명 구분 확인(j=2/1) · Λ 실측 · 조성 확인</td></tr>
+              <tr><td>LITA: 신호가 몇 ns 만에 사라진다</td><td>Λ 너무 작음(θ 큼) → τ_th·τ_ac 짧음 · 빔이 너무 큼</td><td>θ 줄여 Λ↑ · 유한 빔 보정 · 대역·샘플링 확인</td></tr>
+              <tr><td>LITA: 도플러 이동이 잡음에 묻힌다</td><td>유속 작음·θ 작음·신호 약함</td><td>θ 키워 Δf↑ · 앙상블 평균 · 헤테로다인 검출</td></tr>
+              <tr><td>LIBS: 선이 보이지 않는다</td><td>게이트 지연 0·초점 과대/과소·트리거 누락</td><td>t_d 0.5~2 µs로 지연 · 초점 거리 조정 · 오실로스코프로 트리거 확인</td></tr>
+              <tr><td>LIBS: 스펙트럼 전체가 하얗다</td><td>t_d 너무 짧아 제동복사 포함 · 게이트 넓음</td><td>t_d↑ · t_g↓ · 게이트 창 재설정(그림 c02)</td></tr>
+              <tr><td>LIBS: 검량선이 휜다</td><td>자기흡수 · matrix 효과 · 선 겹침</td><td>τ 점검(그림 f15) · 삭마 형태 보정(그림 f18) · 다른 선 선택</td></tr>
+              <tr><td>LIBS: T_e가 ±500 K 흔들린다</td><td>A 계수 불확도 · 선 부족·과다 · LTE 붕괴</td><td>선 늘리고 E_k 범위 확대 · n_e 확인(McWhirter) · NIST 등급 높은 선</td></tr>
+              <tr><td>LIBS: 전자밀도가 비현실적으로 크다</td><td>Hα–C 겹침(그림 f14) · 기기 폭 미보정</td><td>다른 Stark 선 선택 · 기기 폭 디컨볼루션 · Voigt 피팅</td></tr>
+              <tr><td>라만: 스펙트럼이 Rayleigh에 덮였다</td><td>필터 OD 부족 · 레이저 파장=분광기 중심</td><td>OD 6+ 에지 필터 · 레이저 차단 필터 · 분광기 커버리지</td></tr>
+              <tr><td>라만: 형광 배경이 바탕을 들어 올린다</td><td>시료·창·렌즈 형광 · 주변광</td><td>어두운 환경 · 석영 창 · 배경 스펙트럼 뺄셈 · 레이저를 시료 밖으로</td></tr>
+              <tr><td>라만: SNR이 낮다(ppm 검출 실패)</td><td>단면적 작음 · 적분 짧음 · 초점·수집 정렬</td><td>다중 통과/공동 · 3채널 · 적분 연장 · 초점 재정렬</td></tr>
+              <tr><td>라만: 온도가 이상하다</td><td>비율 보정 ν⁴ 누락 · 형광·겹침 · 안티스토크스 약함</td><td>ν⁴ 보정 · 다른 분자 띠 · 스토크스 쪽 Boltzmann 피팅</td></tr>
+              <tr><td>CARS: 신호가 나오지 않는다</td><td>위상정합(BOXCARS) 정렬 어긋남 · 세 빔 겹침 실패</td><td>BOXCARS 꼭짓점 재정렬 · 프로브 볼륨 확인 · 빔 덤프</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">증상표는 «처방»이지 «진단»이 아니다 — 원인을 하나씩 끄고 켜서(on/off 대조) 확인한다.</p>
+        </figure>
+
+        <h2 id="sec11">11. GUM 불확도 — LITA 온도의 γ·M·f_a, 라만의 비율, LIBS의 A 계수</h2>
+        <div class="callout">
+          <strong>식 (22) — GUM 합성 불확도 — 인자별 상대 기여의 제곱합</strong><br>
+          <img src="assets/img/meas-ch13-eq22.svg" alt="식 (22)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          측정 모형 y = f(x₁, x₂, …)에 대해 각 입력의 표준불확도 u(x_i)에 <strong>민감도 계수 ∂f/∂x_i</strong>를 곱해 제곱합한다. LITA 온도 T = c_s²·M/(γR), c_s = Λ·f_a/j이므로 <strong>f_a와 Λ는 민감도 2</strong>, γ·M·진동완화 보정은 <strong>민감도 1</strong>이다. 확장 불확도 U = k·u_c (k = 2, 약 95 %). JCGM 100:2008(GUM)을 따른다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch13-own10-lita-gum-budget.jpg" width="1700" height="1056" loading="lazy" decoding="async" alt="LITA 온도 GUM 불확도 예산 수평 막대 그래프">
+          <figcaption>그림 13-55. <strong>LITA 온도 불확도 예산(자체 계산)</strong>. 성분별 상대표준불확도 기여 [%]: <strong>비열비 γ 0.50 %</strong>가 가장 크고, 음속 반복 재현성 0.30 %(민감도 2 × 0.15 %), 진동 완화 보정 0.30 %, f_a 피팅 0.20 %(2 × 0.10 %), Λ 교정 0.10 %(2 × 0.05 %), 몰질량 M 0.10 %, 도플러·창 정렬 0.10 %. 제곱합의 제곱근 <strong>u_c = 0.71 %, U(k=2) = 1.41 %</strong> → 1000 K에서 <strong>±14 K</strong>다. γ를 0.50 → 0.25 %로 줄이면 u_c = 0.56 %, U = 1.12 %로 좋아진다 — «온도계»보다 «가스 조성(γ)»이 불확도의 절반이다. <span class="fig-src-line">자체 계산 · lita_libs_raman_calcs.py · 자체 계산 · lita_libs_raman_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>relative std contribution</b> = 온도에 대한 상대표준불확도 기여 [%] · <b>ratio of specific heats γ</b> = 비열비 γ — 가장 큰 기여</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-15. GUM 불확도 예산 — LITA 온도(대표 조건)와 형제 기법의 주된 불확도</caption>
+            <thead><tr><th scope="col">성분</th><th scope="col">u_i [%]</th><th scope="col">민감도 c_i</th><th scope="col">기여 [%]</th><th scope="col">줄이는 법</th></tr></thead>
+            <tbody>
+              <tr><td>비열비 γ (조성·온도)</td><td>0.50</td><td>1</td><td>0.50</td><td>가스 조성 측정 · γ(T) 문헌표 · 진동 완화 모형</td></tr>
+              <tr><td>음속 반복 재현성</td><td>0.15</td><td>2</td><td>0.30</td><td>앙상블 평균 · 신호 SNR ↑ · 빔 겹침 안정</td></tr>
+              <tr><td>진동 완화 보정 (고온)</td><td>0.30</td><td>1</td><td>0.30</td><td>완화 시간 문헌값 · 온도 구간별 보정</td></tr>
+              <tr><td>신호 주파수 피팅 f_a</td><td>0.10</td><td>2</td><td>0.20</td><td>긴 시간 기록 · Lorentzian 피팅 · 대역 확보</td></tr>
+              <tr><td>격자 간격 Λ 교정</td><td>0.05</td><td>2</td><td>0.10</td><td>Λ 실측(간섭무늬) · 교차각 정밀 측정</td></tr>
+              <tr><td>몰질량 M (조성)</td><td>0.10</td><td>1</td><td>0.10</td><td>조성 분석 · 공기 표준 몰질량</td></tr>
+              <tr><td>도플러·창 정렬</td><td>0.05</td><td>2</td><td>0.10</td><td>창 수직 입사 · 각도 정렬 확인</td></tr>
+              <tr><td>합성표준불확도 u_c</td><td>—</td><td>—</td><td>0.71</td><td>제곱합의 제곱근</td></tr>
+              <tr><td>확장불확도 U (k = 2)</td><td>—</td><td>—</td><td>1.41</td><td>1000 K에서 ±14 K</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">spectro_uncertainty_budget.csv(9행)와 같은 예산이다. 라만 비율 온도는 δR/R = 1 %에서 1500 K 6.7 K·2000 K 11.9 K, LIBS T_e는 A 계수 불확도로 ±500 K(그림 f12)다 — «기법마다 불확도의 주범이 다르다»에 유의.</p>
+        </figure>
+
+        <h2 id="sec12">12. 손계산 예제 — 다섯 문제</h2>
+        <h3 id="s12-1">12-1 문제 1 — LITA: 격자 간격·신호 주파수에서 온도까지</h3>
+        <div class="callout"><strong>문제 1</strong> — 펌프 λ_p = 532 nm, 두 펌프 빔 교차 전각 θ = 2°, 비공명(전왜, j = 2) LITA로 공기의 <strong>f_a = 45.6 MHz</strong>를 읽었다. M = 28.9647 g/mol, γ = 1.4. ① 격자 간격 Λ[µm], ② 음속 c_s[m/s], ③ 정적 온도 T[K]는? ④ 이 온도에서 f_a를 1 MHz 잘못 읽으면 T 오차는?</div>
+        <p><strong>풀이</strong> — ① Λ = λ_p/(2 sin(θ/2)) = 532×10⁻⁹/(2 sin 1°) = 532×10⁻⁹/0.034905 = 1.524×10⁻⁵ m = <strong>15.24 µm</strong>. ② c_s = Λ·f_a/j = 15.24×10⁻⁶ × 45.6×10⁶/2 = <strong>347.5 m/s</strong>. ③ T = c_s²·M/(γR) = 347.5² × 0.0289647/(1.4 × 8.31446) = 3497.2/11.640 = <strong>300.4 K</strong>. ④ f_a ∝ √T이므로 δT/T = 2·δf/f → δT = 2T·(1/45.6) = 2×300.4×0.0219 = <strong>13.2 K</strong>. <strong>결론: 300 K에서 45.6 MHz는 300 K, 1 MHz 오차에 13 K</strong>다(식 2·3, 그림 계산 1·2).</p>
+        <h3 id="s12-2">12-2 문제 2 — LITA 도플러: 두 성분 주파수에서 음속과 유속</h3>
+        <div class="callout"><strong>문제 2</strong> — 문제 1과 같은 배치(Λ = 15.24 µm, j = 2)에서 1000 K·유속 U의 신호가 <strong>f₊ = 115.99 MHz, f₋ = 50.38 MHz</strong> 두 성분으로 갈렸다. ① 음속 c_s와 T, ② 격자 방향 유속 U[m/s]는? ③ 1 m/s는 몇 Hz인가?</div>
+        <p><strong>풀이</strong> — ① f₊ + f₋ = 2j·c_s/Λ → c_s = Λ(f₊ + f₋)/(2j) = 15.24×10⁻⁶ × 166.37×10⁶/4 = <strong>633.9 m/s</strong> → T = c_s²M/(γR) = 633.9²×0.0289647/11.640 = <strong>1000.2 K</strong>. ② f₊ − f₋ = 2U cosβ/Λ → U = (f₊ − f₋)·Λ/2 = 65.61×10⁶ × 15.24×10⁻⁶/2 = <strong>500.0 m/s</strong>(β = 0°). ③ Δf_D = U/Λ → 1 m/s = 1/15.24×10⁻⁶ = <strong>65.6 Hz</strong>. <strong>결론: 두 봉우리의 평균이 c_s(→T), 차이가 U cosβ</strong>다(식 6, 그림 계산 4).</p>
+        <h3 id="s12-3">12-3 문제 3 — LIBS: Boltzmann 비에서 T_e, Stark 선폭에서 n_e</h3>
+        <div class="callout"><strong>문제 3</strong> — Al I 308.215 nm(E = 4.0215 eV, g = 4, A = 5.93×10⁷)과 Al I 396.152 nm(E = 3.1427 eV, g = 2, A = 9.80×10⁷)의 세기 비가 <strong>I₃₀₈/I₃₉₆ = 0.44</strong>였다. Ga I 417.20 nm의 FWHM이 <strong>0.135 nm</strong>(w = 0.00192 nm, N_ref = 10¹⁶ cm⁻³). ① T_e[K]는? ② n_e[cm⁻³]는? ③ ΔE = 3.14 eV의 McWhirter 문턱과 비교해 LTE인가?</div>
+        <p><strong>풀이</strong> — ① I ∝ (gA/λ)·e^(−E/kT) → G = (gA/λ)₃₀₈/(gA/λ)₃₉₆ = (4×5.93×10⁷/308.215)/(2×9.80×10⁷/396.152) = 7.695×10⁵/4.948×10⁵ = 1.555. ΔE = 0.8788 eV = <strong>10 198 K</strong>. T_e = ΔE/[k·ln(G/R)] = 10198/ln(1.555/0.44) = 10198/1.2624 = <strong>8078 K</strong>. ② n_e = N_ref·Δλ/(2w) = 10¹⁶ × 0.135/(2×0.00192) = <strong>3.52×10¹⁷ cm⁻³</strong>. ③ McWhirter: n_e ≥ 1.6×10¹²×√8078×(3.14)³ = 1.6×10¹²×89.9×30.96 = <strong>4.45×10¹⁵ cm⁻³</strong> — 측정 n_e가 문턱의 <strong>약 79배</strong>로 LTE 성립. 드바이 길이 λ_D ≈ 19.5 nm ≪ 플라즈마(mm). <strong>결론: T_e 8078 K, n_e 3.5×10¹⁷ cm⁻³, LTE OK</strong>(식 8~10, 그림 계산 5·6).</p>
+        <h3 id="s12-4">12-4 문제 4 — 라만: 스토크스/안티스토크스 비로 온도 읽기</h3>
+        <div class="callout"><strong>문제 4</strong> — 532 nm 레이저로 N₂ Q-분지(2331 cm⁻¹, ΔE/k = 3354 K)의 스토크스·안티스토크스 세기를 읽는다. ① 두 산란 파장[nm], ② 1500 K에서 세기 비 R = I_S/I_AS, ③ 1500 K에서 비율을 1 % 잘못 읽으면 온도 오차 δT, ④ 300 K에서 R과 δT(1 %)는?</div>
+        <p><strong>풀이</strong> — ① ν̃₀ = 10⁷/532 = 18 797 cm⁻¹ → λ_S = 10⁷/(18 797 − 2331) = <strong>607.31 nm</strong>, λ_AS = 10⁷/(18 797 + 2331) = <strong>473.31 nm</strong>. ② R = (ν_S/ν_AS)⁴·e^(3354/T), (ν_S/ν_AS)⁴ = (16 466/21 128)⁴ = 0.369 → R(1500 K) = 0.369 × e^(2.236) = 0.369 × 9.36 = <strong>3.45</strong>. ③ d ln R/dT = 3354/1500² = 0.149 %/K → δT = 0.01/0.00149 = <strong>6.7 K</strong>. ④ R(300 K) = 0.369 × e^(11.18) = <strong>2.64×10⁴</strong>; 민감도 3.73 %/K → δT = 0.01/0.0373 = <strong>0.27 K</strong>. <strong>결론: 라만 비는 저온에서 아주 예민하고, 고온일수록 T²에 비례해 둔해진다</strong>(식 16·18, 그림 계산 8).</p>
+        <h3 id="s12-5">12-5 문제 5 — GUM: LITA 온도 불확도 예산</h3>
+        <div class="callout"><strong>문제 5</strong> — LITA 온도(T = c_s²M/(γR))의 상대표준불확도 성분: γ 0.50 %, 음속 재현성 0.15 %(민감도 2), 진동 완화 보정 0.30 %, f_a 0.10 %(2), Λ 0.05 %(2), M 0.10 %, 정렬 0.05 %(2). ① 합성표준불확도 u_c와 확장불확도 U(k=2), 1000 K에서 ±K, ② γ 불확도를 절반(0.25 %)으로 줄이면 U는?</div>
+        <p><strong>풀이</strong> — ① 기여: γ 0.50, 재현성 0.30, 완화 0.30, f_a 0.20, Λ 0.10, M 0.10, 정렬 0.10 [%]. 제곱합 = 0.2500 + 0.0900 + 0.0900 + 0.0400 + 0.0100 + 0.0100 + 0.0100 = <strong>0.5000 (%²)</strong> → u_c = √0.50 = <strong>0.707 %</strong>, U = 2×0.707 = <strong>1.41 %</strong> → 1000 K에서 <strong>±14.1 K</strong>. ② γ를 0.25 %로 줄이면 0.2500 → 0.0625, 제곱합 0.3125 → u_c = <strong>0.559 %</strong>, U = <strong>1.12 %</strong>(1000 K ±11.2 K). <strong>결론: γ가 불확도의 50 %를 차지 — 가스 조성을 아는 것이 LITA 정밀도의 열쇠</strong>(식 22, 그림 계산 10).</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-16. 손계산 5문항 요약 — 답 한눈에</caption>
+            <thead><tr><th scope="col">문항</th><th scope="col">핵심 식</th><th scope="col">답</th><th scope="col">그림·CSV</th></tr></thead>
+            <tbody>
+              <tr><td>1. LITA f_a → T</td><td>Λ = λ_p/(2 sin θ/2) · c_s = Λf_a/j · T = c_s²M/(γR)</td><td>Λ 15.24 µm · c_s 347.5 m/s · T 300.4 K · δT(f 1 MHz) 13.2 K</td><td>그림 계산 1·2 · spectro_lita_design.csv</td></tr>
+              <tr><td>2. LITA 도플러</td><td>c_s = Λ(f₊+f₋)/(2j) · U = (f₊−f₋)Λ/2</td><td>c_s 633.9 m/s · T 1000 K · U 500 m/s · 1 m/s = 65.6 Hz</td><td>그림 계산 3·4 · spectro_lita_design.csv</td></tr>
+              <tr><td>3. LIBS Boltzmann·Stark</td><td>T_e = ΔE/(k ln(G/R)) · n_e = N_ref Δλ/(2w) · McWhirter</td><td>T_e 8078 K · n_e 3.52×10¹⁷ cm⁻³ · 문턱 4.45×10¹⁵(79배, LTE OK)</td><td>그림 계산 5·6 · spectro_libs_plasma.csv</td></tr>
+              <tr><td>4. 라만 비율 온도</td><td>R = (ν_S/ν_AS)⁴ e^(ΔE/T) · δT = T²/ΔE·δR/R</td><td>607.31/473.31 nm · R(1500 K) 3.45 · δT 6.7 K · 300 K R 2.64×10⁴·δT 0.27 K</td><td>그림 계산 8 · spectro_raman_thermo.csv</td></tr>
+              <tr><td>5. GUM LITA T</td><td>u_c = √Σ(c_i u_i)² · U = 2u_c</td><td>u_c 0.707 % · U 1.41 %(1000 K ±14.1 K) · γ 절반 → U 1.12 %</td><td>그림 계산 10 · spectro_uncertainty_budget.csv</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">모든 수치는 lita_libs_raman_calcs.py를 그대로 실행해 재현된다(기준값·가정은 스크립트 머리말).</p>
+        </figure>
+
+        <h2 id="sec13">13. Python 재현 스크립트 — lita_libs_raman_calcs.py와 CSV 4종</h2>
+        <p>이 장의 계산 그림과 손계산 답은 부속 스크립트 <span class="u">lita_libs_raman_calcs.py</span> 하나로 재현된다. 파이썬 3 표준 라이브러리(math·csv)만 쓴다. <span class="u">python3 lita_libs_raman_calcs.py</span>로 실행하면 콘솔에 핵심 수치가 찍히고 <strong>out_csv/</strong>에 CSV 4종이 저장된다(경로는 <span class="u">--csv DIR</span>). 함수군: ① <span class="u">grating_spacing</span> · <span class="u">acoustic_freq</span> · <span class="u">sound_speed</span> · <span class="u">temperature_from_cs</span> · <span class="u">temperature_sensitivity</span>(식 1~3), ② <span class="u">doppler_shift</span> · <span class="u">sideband_freqs</span>(식 6), ③ <span class="u">thermal_grating_decay</span> · <span class="u">lita_signal</span>(식 4·5), ④ <span class="u">boltzmann_ratio</span> · <span class="u">boltzmann_T_from_ratio</span> · <span class="u">stark_ne</span> · <span class="u">stark_fwhm</span> · <span class="u">mcwhirter_ne</span> · <span class="u">debye_length</span>(식 8~10), ⑤ <span class="u">lod_3sigma</span> · <span class="u">curve_of_growth</span>(식 12), ⑥ <span class="u">raman_shift</span> · <span class="u">stokes_antistokes_ratio</span> · <span class="u">raman_T_sensitivity</span> · <span class="u">raman_dT_for_noise</span> · <span class="u">rot_energy_cm</span> · <span class="u">rot_boltzmann_peak_J</span> · <span class="u">rot_line_shift</span>(식 14~18), ⑦ <span class="u">gum</span>(식 22)이다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 13-17. 부속 스크립트·CSV 4종 — 무엇이 들어 있나</caption>
+            <thead><tr><th scope="col">파일</th><th scope="col">행 수</th><th scope="col">열(요약)</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>lita_libs_raman_calcs.py</td><td>—</td><td>7개 함수군 · 콘솔 출력 · CSV 저장</td><td>본문 모든 계산 그림·손계산 5문항</td></tr>
+              <tr><td>spectro_lita_design.csv</td><td>7</td><td>theta_full_deg, Lambda_um, f_a(300/1000/2000 K), df per 1 m/s, Δf(500 m/s)</td><td>식 1~3·6 · 그림 계산 2·4 · 문제 1·2</td></tr>
+              <tr><td>spectro_libs_plasma.csv</td><td>11</td><td>Te_K, Al 308/396 비, McWhirter n_e, Ga 417 FWHM, Debye length, ΔE_K</td><td>식 8~10 · 그림 계산 5·6 · 문제 3</td></tr>
+              <tr><td>spectro_raman_thermo.csv</td><td>28</td><td>T_K, N₂ I_S/I_AS 비, 민감도 %/K, δT(1 %), 회전 J_max</td><td>식 16~18 · 그림 계산 8 · 문제 4</td></tr>
+              <tr><td>spectro_uncertainty_budget.csv</td><td>9</td><td>component, u_i[%], 민감도 c_i, 기여[%], 분산[%²], u_c, U</td><td>식 22 · 그림 계산 10 · 문제 5</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">CSV는 UTF-8(BOM)이라 엑셀에서도 한글이 깨지지 않는다. 기준값(λ_p 532 nm, θ 2°, M·γ, Al I NIST 값, Ga I w 0.00192 nm, N₂ 2331 cm⁻¹, GUM 7성분)은 스크립트 머리말에 모두 밝혔다.</p>
+        </figure>
+        <p>스크립트의 <strong>기준값</strong>을 다시 적으면 — λ_p 532 nm · θ 2° · j = 2 · 공기 M 28.9647 g/mol·γ 1.4 · R 8.314462618 · Al I 396.152/308.215 nm(NIST E·g·A) · Ga I 417.20 nm w 0.00192 nm, N_ref 10¹⁶ · N₂ 2331 cm⁻¹ · B(N₂) 1.998 cm⁻¹ · 레이저 532 nm · GUM 7성분이다. <strong>«가정»과 «측정»을 섞지 않는 것</strong>이 이 장의 원칙이다 — 그림을 만들 때 쓴 가정은 전부 스크립트 머리말과 그림 캡션에 적었다.</p>
+
+        <h2 id="sec14">14. 약어 한 줄 풀이 · 정리</h2>
+        <div class="callout">
+          <strong>약어 한 줄 풀이 — 별책 2 · 13 LITA·LIBS·라만의 약어를 새 줄에 하나씩, 넉넉한 풀이로</strong><br>
+          <strong>LITA</strong> — Laser-Induced Thermal Acoustics · 레이저 유도 열음향 — 두 펌프 빔이 만든 열·전왜 격자의 음향 진동을 프로브 회절로 읽어 음속(→온도)·유속·열확산을 얻는 기법<br><strong>LIGS</strong> — Laser-Induced Grating Spectroscopy · 레이저 유도 격자 분광 — LITA의 다른 이름. 격자에서 회절한 빛을 분광·분석<br><strong>LIBT / DLIBT</strong> — Laser-Induced Breakdown Thermometry / Dual-LIBT · 레이저 유도 플라즈마 음향 온도계측 / 두 점을 순서대로 터뜨려 두 점 사이 음속을 재는 개선판<br><strong>LIBS</strong> — Laser-Induced Breakdown Spectroscopy · 레이저 유도 플라즈마 분광 — 레이저로 시료 표면에 플라즈마를 만들어 원자·이온 방출선으로 원소를 읽는 기법<br><strong>CF-LIBS</strong> — Calibration-Free LIBS · 검량 없는 LIBS — Boltzmann 도표와 Saha 방정식만으로 조성을 계산(표준 시료 불필요)<br><strong>OES</strong> — Optical Emission Spectroscopy · 광방출 분광 — 플라즈마·불꽃이 내는 빛을 파장별로 나눠 읽는 것<br><strong>CARS</strong> — Coherent Anti-Stokes Raman Scattering · 결맞음 반스토크스 라만 산란 — 펌프·스토크스·프로브 세 빛으로 만드는 강한 결맞은 라만 신호<br><strong>CSRS</strong> — Coherent Stokes Raman Scattering · 결맞음 스토크스 라만 산란 — CARS의 반대쪽(낮은 주파수) 결맞은 신호<br><strong>DPVCARS</strong> — Dual-Pump Vibrational CARS · 이중 펌프 진동 CARS — 펌프 파장 두 개로 N₂와 H₂O를 한 검출기로 동시에 읽음<br><strong>fs-CARS</strong> — Femtosecond CARS · 펨토초 CARS — 펨토초 펄스로 분자 진동을 결맞게 흔들어 단발·kHz 온도 측정<br><strong>BOX CARS</strong> — Boxcars Phase Matching · 박스카스 — 세 입력 빔을 상자 꼭짓점에, 신호를 네 번째 꼭짓점에 두는 위상정합 배치<br><strong>N₂ / O₂ / H₂</strong> — Nitrogen / Oxygen / Hydrogen · 질소(2331 cm⁻¹) · 산소(1555) · 수소(4156) — 라만 기준·연료 가스<br><strong>H₂O / CO₂ / CH₄</strong> — Water / Carbon Dioxide / Methane · 물(3657 cm⁻¹) · 이산화탄소(1289/1387) · 메탄(2917) — 연소·천연가스 주성분<br><strong>NOx</strong> — Nitrogen Oxides (NO, NO₂) · 질소산화물 — NO(1877 cm⁻¹)·NO₂(750 cm⁻¹) 라만으로 배기 모니터링<br><strong>N₂O</strong> — Nitrous Oxide · 아산화질소 — 온실가스, 라만 ν₁ 1285 cm⁻¹<br><strong>CERS</strong> — Cavity-Enhanced Raman Spectroscopy · 공동 강화 라만 — 가스 셀 안에 빛을 여러 번 반사시켜 여기 강도를 키운 라만<br><strong>HC-ARF</strong> — Hollow-Core Anti-Resonant Fiber · 중공 코어 반공명 광섬유 — 빛을 가둬 라만 신호를 강화하는 광섬유(광섬유 강화 라만)<br><strong>LPF</strong> — Low-Pass Filter · 저역통과 필터 — Rayleigh 산란(레이저 파장)을 차단하고 라만만 통과<br><strong>CCD / ICCD / CMOS</strong> — Charge-Coupled Device / Intensified CCD / Complementary MOS · 전하결합소자 / 강화 CCD(나노초 게이트) / 상보형 금속산화물 반도체 — 스펙트럼 검출기<br><strong>PMT</strong> — Photomultiplier Tube · 광전자 증배관 — 미약한 빛을 전자 증폭하는 검출기<br><strong>Nd:YAG</strong> — Neodymium-doped Yttrium Aluminum Garnet · 네오디뮴 야그 레이저 — 1064 nm(2배음 532·3배음 355·4배음 266 nm)<br><strong>Q-switch</strong> — Q-switched Laser · Q-스위치 — 나노초(5~12 ns) 고에너지 펄스를 만드는 스위치<br><strong>fs laser</strong> — Femtosecond Laser · 펨토초 레이저 — 10⁻¹⁵ s 펄스. 필라멘트로 제동복사가 적은 LIBS를 만든다<br><strong>Stark</strong> — Stark Broadening · 슈타르크 선폭 — 전자·이온의 전기장이 방출선을 넓히는 효과. 선폭으로 전자밀도 n_e를 얻는다<br><strong>FWHM</strong> — Full Width at Half Maximum · 반높이 폭 — 봉우리 중간 높이의 폭. 선폭·해상도·포화의 기준<br><strong>Voigt</strong> — Voigt Profile · 보이트 선 모양 — Gaussian(도플러·기기)과 Lorentzian(Stark)의 합성. 선폭 분해에 쓴다<br><strong>LTE</strong> — Local Thermodynamic Equilibrium · 국소 열평형 — 플라즈마가 Boltzmann·Saha 분포를 따르는 상태. Boltzmann 도표의 전제<br><strong>McWhirter</strong> — McWhirter Criterion · 맥휘터 기준 — LTE 성립에 필요한 최소 전자밀도 n_e ≥ 1.6×10¹²T^0.5(ΔE)³<br><strong>Saha</strong> — Saha Equation · 사하 방정식 — 이온화 정도를 전자밀도·온도로 정하는 식. CF-LIBS의 둘째 기둥<br><strong>Boltzmann plot</strong> — Boltzmann Plot · 볼츠만 도표 — ln(Iλ/(gA)) 대 E의 직선. 기울기로 전자온도 T_e<br><strong>NIST ASD</strong> — NIST Atomic Spectra Database · NIST 원자 스펙트럼 데이터베이스 — 파장·A 계수·g·E의 표준 표<br><strong>LOD / LOQ</strong> — Limit of Detection / Limit of Quantification · 검출한계 / 정량한계 — 3σ_B/s · 10σ_B/s<br><strong>σ_B</strong> — Blank Standard Deviation · 공백 신호의 표준편차 — 검출한계의 기준<br><strong>matrix effect</strong> — Matrix Effect · 매트릭스 효과 — 시료의 다른 성분·물성이 측정 원소 신호를 바꾸는 현상<br><strong>self-absorption</strong> — Self-Absorption · 자기흡수 — 플라즈마가 낸 빛이 플라즈마 자신에 흡수돼 선이 포화·왜곡되는 것<br><strong>optically thin</strong> — Optically Thin · 광학적으로 얇음 — 자기흡수가 무시될 만큼 선 세기가 약한 상태(τ ≪ 1)<br><strong>Saha-Boltzmann</strong> — Saha-Boltzmann Plot · 사하-볼츠만 도표 — 중성선과 이온선을 한 직선으로 합쳐 T_e를 더 넓은 범위에서<br><strong>PLS / SVR / RF / BPNN</strong> — Partial Least Squares / Support Vector Regression / Random Forest / Back-Propagation Neural Network · 다변량 회귀·머신러닝 기법 — 전 스펙트럼으로 농도·품질을 예측<br><strong>XRF</strong> — X-ray Fluorescence · X선 형광 — 조성 비교의 기준 분석법<br><strong>Hα / Hβ</strong> — Hydrogen Balmer Lines · 수소 발머선 — Hα 656.3 nm · Hβ 486.1 nm. Stark 선폭으로 전자밀도를 잰다<br><strong>C₂ / CN</strong> — Diatomic Carbon / Cyanogen · 탄소 2량체 516.5 nm · 사이아노젠 388 nm — 연소·연료 표시자(당량비)<br><strong>φ</strong> — Equivalence Ratio · 당량비 — 연료/공기 비(1이 화학양론)<br><strong>T_e / n_e</strong> — Electron Temperature / Electron Density · 전자 온도 [K] / 전자밀도 [cm⁻³] — 플라즈마의 두 눈금<br><strong>τ_th / τ_ac</strong> — Thermal Grating / Acoustic Decay Time · 열격자 감쇠 시간 / 음향 감쇠 시간 — LITA 신호의 두 감쇠<br><strong>D_T</strong> — Thermal Diffusivity · 열확산도 D_T = κ/(ρc_p) — 열격자 감쇠에서 얻는다<br><strong>Λ</strong> — Grating Spacing · 격자 간격 — 두 펌프 빔 간섭 무늬의 주기 λ_p/(2 sin θ/2)<br><strong>j</strong> — Grating Order Factor · 격자 차수 — 비공명(전왜) j = 2 · 공명(흡수) j = 1<br><strong>eo-f</strong> — Electrostriction · 전왜 — 전기장이 만드는 밀도 무늬. 시드 없이 모든 분자가 받는다<br><strong>Δλ_FWHM</strong> — Stark FWHM · Stark 반높이 폭 [nm] — n_e = N_ref·Δλ/(2w)<br><strong>R</strong> — Stokes/Anti-Stokes Ratio · 스토크스/안티스토크스 세기 비 I_S/I_AS — 라만 온도계의 신호<br><strong>Δν̃</strong> — Raman Shift · 라만 이동 [cm⁻¹] — 분자 진동·회전 에너지의 지문<br><strong>GUM</strong> — Guide to the Expression of Uncertainty in Measurement · 측정 불확도 표현 지침(JCGM 100:2008) — 합성·확장 불확도의 국제 규범<br><strong>SNR</strong> — Signal-to-Noise Ratio · 신호대잡음비 — 샷 노이즈 한계에서 √N<br><strong>FWHM / OD</strong> — Full Width at Half Maximum / Optical Density · 반높이 폭 / 광학 밀도 — 필터 차단 세기(OD 6 = 10⁻⁶)<br><strong>M / γ / R</strong> — Molar Mass / Heat Capacity Ratio / Gas Constant · 몰질량 [kg/mol] / 비열비 / 기체상수 8.3145 J/(mol·K)
+        </div>
+        <p>이 장을 관통하는 생각은 하나다. <strong>«한 점에 레이저를 쏘고, 돌아오는 빛의 시간·파장·위상을 읽는다»</strong> — LITA는 격자의 <strong>시간(주파수)</strong>에서 음속·유속을, LIBS는 플라즈마의 <strong>파장(방출선)</strong>에서 원소를, 라만은 산란광의 <strong>파장 이동</strong>에서 분자를 읽는다. 셋 다 «탐침을 넣지 않고, 시드 없이(라만·LITA), 한 점을» 읽는다는 점은 같고, «무엇을 넣고 무엇을 돌려받는가»가 다르다.</p>
+        <p>11편 PLIF가 <strong>면</strong>의 화학종을, 12편 TDLAS가 <strong>경로</strong>의 적분값을 주었다면, 13편의 세 형제는 <strong>한 점</strong>을 맡는다. 속도는 09 PIV(면)·10 LDV(점), 밀도는 07·08(광학), 온도는 03·04·12(접촉·복사·흡수)가 맡았다. LITA는 <strong>«무시딩 음속»</strong>으로 온도·유속을, LIBS는 <strong>«원소 지문»</strong>으로 조성·당량비를, 라만은 <strong>«분자 지문»</strong>으로 다성분 농도·온도를 보탠다. 4부(분광·연소·고체연료)의 12 TDLAS(흡수 분광) — 13 LITA·LIBS·라만(점 분광) — 14 고체연료 초음파(음향)가 이로써 갖춰진다.</p>
+        <p>불확도는 기법마다 주범이 다르다. LITA 온도는 <strong>γ 0.50 %</strong>가 절반을 차지해 u_c = 0.71 %, U = 1.41 %(1000 K ±14 K)이고, 라만 비율 온도는 <strong>비율 잡음</strong>이 T²/ΔE로 번져 1500 K에서 1 % → 6.7 K, LIBS T_e는 <strong>A 계수 불확도</strong>로 ±500 K다. 예제 1~5의 숫자(Λ 15.24 µm·45.6 MHz·347.5 m/s·300.4 K·U 500 m/s·T_e 8078 K·n_e 3.52×10¹⁷ cm⁻³·R 3.45·δT 6.7 K·u_c 0.707 %)를 손에 익히면, 어떤 논문의 LITA·LIBS·라만 스펙트럼을 펴도 «무엇을 보정했고 무엇을 놓쳤는가»가 읽힌다.</p>
+        <div class="callout"><strong>이 장의 핵심 숫자 한 줄 정리</strong><br>
+LITA: λ_p 532 nm · θ 2° → Λ 15.24 µm · 300 K c_s 347.2 m/s → f_a 45.56 MHz(j=2) · 1000 K 633.9 m/s·83.19 MHz · 2000 K 896.5 m/s·117.64 MHz · τ_th 0.267 µs · Δf_D = U/Λ (1 m/s = 65.6 Hz · 500 m/s = 32.81 MHz) · 브래그 sin ψ = (λ_probe/λ_pump) sin(θ/2) · u_c 0.71 % · U 1.41 %(1000 K ±14 K)<br>
+LIBS: Al I 308.215(4.0215 eV·g4·A 5.93×10⁷)/396.152 nm(3.1427 eV·g2·A 9.80×10⁷) · ΔE 0.879 eV = 10 198 K · 비 0.435 (8000 K) → 0.561 (10 000 K) · 8000 K δT(1 %) 63 K · Ga I 417.20 nm FWHM 0.271 nm·w 0.00192 nm → n_e 7.06×10¹⁷(문헌) / 0.135 nm → 3.52×10¹⁷(본 장 예) · McWhirter 4.44×10¹⁵ cm⁻³(8000 K, 3.14 eV) · Ga 5730·As 5675·Al 5827 K · LOD 3σ_B/s = 37.5 ppm · τ=1에서 선형의 63 %<br>
+라만: N₂ 2331 cm⁻¹(ΔE/k 3354 K · 스토크스 607.31 nm · 안티스토크스 473.31 nm) · R = 0.369·e^(3354/T) → 300 K 2.64×10⁴ · 1500 K 3.45 · 2000 K 1.97 · δT(1 %) 0.27 K(300 K)·6.7 K(1500 K)·11.9 K(2000 K) · J_max 6.7(300 K) · N₂ S-분지 11.99 cm⁻¹(J=0) · 단면적 Raman ~10⁻³¹ vs Rayleigh ~10⁻²⁷ vs 형광 ~10⁻¹⁶ cm² · CERS LOD CH₄ 3.1·H₂ 34.9·CO₂ 17.9 ppm<br>
+CARS: ω_AS = 2ω_p − ω_S · BOXCARS · I ∝ |χ_R + χ_NR|² · 단발 550 K(4.9 %)·H₂O 25.8 %(5.7 %) · O₂ 1555.6 cm⁻¹</div>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — 참고문헌 30항목 (원문 그림 출처 29항목 — MDPI CC BY 4.0 25편 + NASA 공공 영역 4종 · 문헌값 1항목)</p>
+        <ol class="sources-list">
+          <li>S. Li, W. Weng, C. Kong, M. Aldén, Z. Li, <i>Dual-Laser-Induced Breakdown Thermometry via Sound Speed Measurement: A New Procedure for Improved Spatiotemporal Resolution</i>, Sensors 20(10) 2803 (2020). <a href="https://doi.org/10.3390/s20102803">doi:10.3390/s20102803</a> — CC BY 4.0 · Fig 1·2·6</li>
+          <li>J. Grilj, E. Sistrunk, J. Jeong, M. G. Samant, A. X. Gray, H. A. Dürr, S. S. P. Parkin, M. Gühr, <i>Self Referencing Heterodyne Transient Grating Spectroscopy with Short Wavelength</i>, Photonics 2(2) 392 (2015). <a href="https://doi.org/10.3390/photonics2020392">doi:10.3390/photonics2020392</a> — CC BY 4.0 · Fig 1</li>
+          <li>A. Yin, X. Xu, S. Zhang, C. Glorieux, X. Shu, Y. Wang, X. Yan, <i>Characterization of Texture Evolution during Recrystallization by Laser-Induced Transient Thermal Grating Method</i>, Metals 9(3) 288 (2019). <a href="https://doi.org/10.3390/met9030288">doi:10.3390/met9030288</a> — CC BY 4.0 · Fig 2</li>
+          <li>S. Catalini, A. Taschin, P. Bartolini, P. Foggi, R. Torre, <i>Probing Globular Protein Self-Assembling Dynamics by Heterodyne Transient Grating Experiments</i>, Applied Sciences 9(3) 405 (2019). <a href="https://doi.org/10.3390/app9030405">doi:10.3390/app9030405</a> — CC BY 4.0 · Fig 1·3</li>
+          <li>P. Andrews, P. Lax, S. Elliott, A. Firsov, S. Leonov, <i>Flow Characterization at Heated Air Supersonic Facility SBR-50</i>, Fluids 7(5) 168 (2022). <a href="https://doi.org/10.3390/fluids7050168">doi:10.3390/fluids7050168</a> — CC BY 4.0 · Fig 17</li>
+          <li>T. A. Alrebdi, A. Fayyaz, H. Asghar, A. Zaman, M. Asghar, F. H. Alkallas, A. Hussain, J. Iqbal, W. Khan, <i>Quantification of Aluminum Gallium Arsenide (AlGaAs) Wafer Plasma Using Calibration-Free Laser-Induced Breakdown Spectroscopy (CF-LIBS)</i>, Molecules 27(12) 3754 (2022). <a href="https://doi.org/10.3390/molecules27123754">doi:10.3390/molecules27123754</a> — CC BY 4.0 · Fig 1·2·3·4</li>
+          <li>J. Stetzler, S. Tang, R. C. Chinni, <i>Plasma Temperature and Electron Density Determination Using Laser-Induced Breakdown Spectroscopy (LIBS) in Earth’s and Mars’s Atmospheres</i>, Atoms 8(3) 50 (2020). <a href="https://doi.org/10.3390/atoms8030050">doi:10.3390/atoms8030050</a> — CC BY 4.0 · Fig 3</li>
+          <li>F. Poggialini, S. Legnaioli, B. Campanella, B. Cocciaro, G. Lorenzetti, S. Raneri, V. Palleschi, <i>Calculating the Limits of Detection in Laser-Induced Breakdown Spectroscopy: Not as Easy as It Might Seem</i>, Applied Sciences 13(6) 3642 (2023). <a href="https://doi.org/10.3390/app13063642">doi:10.3390/app13063642</a> — CC BY 4.0 · Fig 1·5</li>
+          <li>H. Pei, Q. Fan, Y. Duan, M. Zhang, <i>A Matrix Effect Calibration Method of Laser-Induced Breakdown Spectroscopy Based on Laser Ablation Morphology</i>, Applied Sciences 15(15) 8640 (2025). <a href="https://doi.org/10.3390/app15158640">doi:10.3390/app15158640</a> — CC BY 4.0 · Fig 14</li>
+          <li>Z. Liu, L. Li, W. Xu, X. Xu, Z. Cui, L. Jia, W. Lv, Z. Shen, R. Shu, <i>Investigation into the Affect of Chemometrics and Spectral Data Preprocessing Approaches upon Laser-Induced Breakdown Spectroscopy Quantification Accuracy Based on MarSCoDe Laboratory Model and MarSDEEP Equipment</i>, Remote Sensing 15(13) 3311 (2023). <a href="https://doi.org/10.3390/rs15133311">doi:10.3390/rs15133311</a> — CC BY 4.0 · Fig 1·3</li>
+          <li>B. Li, D. Zhang, J. Liu, Y. Tian, Q. Gao, Z. Li, <i>A Review of Femtosecond Laser-Induced Emission Techniques for Combustion and Flow Field Diagnostics</i>, Applied Sciences 9(9) 1906 (2019). <a href="https://doi.org/10.3390/app9091906">doi:10.3390/app9091906</a> — CC BY 4.0 · Fig 4</li>
+          <li>M. Li, J. Gu, D. Zhang, Q. Gao, B. Li, <i>Equivalence Ratio Measurements in CH4/Air Gases Based on the Spatial Distribution of the Emission Intensity of Femtosecond Laser-Induced Filament</i>, Processes 9(11) 2022 (2021). <a href="https://doi.org/10.3390/pr9112022">doi:10.3390/pr9112022</a> — CC BY 4.0 · Fig 3·8</li>
+          <li>A. Ahmad, M. Hafeez, S. A. Abbasi, T. M. Khan, M. R. I. Faruque, M. U. Khandaker, P. Ahmad, M. Rafique, N. Haleem, <i>Compositional Analysis of Chalcopyrite Using Calibration-Free Laser-Induced Breakdown Spectroscopy</i>, Applied Sciences 10(19) 6848 (2020). <a href="https://doi.org/10.3390/app10196848">doi:10.3390/app10196848</a> — CC BY 4.0 · Fig 6</li>
+          <li>S. Messaoud Aberkane, A. Safi, A. Botto, B. Campanella, S. Legnaioli, F. Poggialini, S. Raneri, F. Rezaei, V. Palleschi, <i>Laser-Induced Breakdown Spectroscopy for Determination of Spectral Fundamental Parameters</i>, Applied Sciences 10(14) 4973 (2020). <a href="https://doi.org/10.3390/app10144973">doi:10.3390/app10144973</a> — CC BY 4.0 · Fig 1</li>
+          <li>J. Guo, Z. Luo, Q. Liu, D. Yang, H. Dong, S. Huang, A. Kong, L. Wu, <i>High-Sensitivity Raman Gas Probe for In Situ Multi-Component Gas Detection</i>, Sensors 21(10) 3539 (2021). <a href="https://doi.org/10.3390/s21103539">doi:10.3390/s21103539</a> — CC BY 4.0 · Fig 1·3</li>
+          <li>D. Yang, W. Li, H. Tian, Z. Chen, Y. Ji, H. Dong, Y. Wang, <i>High-Sensitivity and In Situ Multi-Component Detection of Gases Based on Multiple-Reflection-Cavity-Enhanced Raman Spectroscopy</i>, Sensors 24(17) 5825 (2024). <a href="https://doi.org/10.3390/s24175825">doi:10.3390/s24175825</a> — CC BY 4.0 · Fig 1·3</li>
+          <li>D. V. Petrov, I. I. Matrosov, A. R. Zaripov, A. S. Tanichev, <i>Raman Natural Gas Analyzer: Effects of Composition on Measurement Precision</i>, Sensors 22(9) 3492 (2022). <a href="https://doi.org/10.3390/s22093492">doi:10.3390/s22093492</a> — CC BY 4.0 · Fig 1</li>
+          <li>F. Melison, L. Cocola, E. Meneghin, R. Danese, D. Rossi, L. Poletto, <i>Diode-Laser-Based Raman Spectroscopy Applied to the Thermodynamic Characterization of Natural Gas and Hydrogen-Enriched Natural Gas</i>, Sensors 26(12) 3820 (2026). <a href="https://doi.org/10.3390/s26123820">doi:10.3390/s26123820</a> — CC BY 4.0 · Fig 3</li>
+          <li>G. Tejeda, C. Álvarez, J. M. Fernández, <i>Raman Thermometry of Confined Gas Milli-Flows</i>, Sensors 26(19) 6344 (2026). <a href="https://doi.org/10.3390/s26196344">doi:10.3390/s26196344</a> — CC BY 4.0 · Fig 1·3</li>
+          <li>T. Capek, J. Borysow, C. Mazzoleni, M. Moraldi, <i>Toward Non-Invasive Measurement of Atmospheric Temperature Using Vibro-Rotational Raman Spectra of Diatomic Gases</i>, Remote Sensing 12(24) 4129 (2020). <a href="https://doi.org/10.3390/rs12244129">doi:10.3390/rs12244129</a> — CC BY 4.0 · Fig 3</li>
+          <li>R. Dal Moro, F. Melison, L. Cocola, L. Poletto, <i>Raman Spectroscopy for Monitoring NOx and N2O in Combustion Products</i>, Sensors 26(10) 3180 (2026). <a href="https://doi.org/10.3390/s26103180">doi:10.3390/s26103180</a> — CC BY 4.0 · Fig 1</li>
+          <li>K. Wang, J. T. Florence, X. Hua, Z. Han, Y. Shen, J. Wang, X. Wang, A. V. Sokolov, <i>Coherent Vibrational Anti-Stokes Raman Spectroscopy Assisted by Pulse Shaping</i>, Molecules 30(10) 2243 (2025). <a href="https://doi.org/10.3390/molecules30102243">doi:10.3390/molecules30102243</a> — CC BY 4.0 · Fig 1</li>
+          <li>A. Too, E. Sidiropoulos, Y. Holz, N. W. Karuri, T. Seeger, <i>Dual-Pump Vibrational Coherent Anti-Stokes Raman Scattering System Developed for Simultaneous Temperature and Relative Nitrogen–Water Vapor Concentration Measurements</i>, Optics 4(4) 613 (2023). <a href="https://doi.org/10.3390/opt4040046">doi:10.3390/opt4040046</a> — CC BY 4.0 · Fig 2·5·8</li>
+          <li>K. Song, M. Xia, S. Yun, Y. Zhang, S. Zhang, H. Ge, Y. Deng, M. Liu, W. Wang, L. Zhao, Y. Wang, Z. Lv, Y. Xia, <i>Advances in Femtosecond Coherent Anti-Stokes Raman Scattering for Thermometry</i>, Photonics 11(7) 622 (2024). <a href="https://doi.org/10.3390/photonics11070622">doi:10.3390/photonics11070622</a> — CC BY 4.0 · Fig 2</li>
+          <li>A. Shutov, D. Pestov, N. Altangerel, Z. Yi, X. Wang, A. V. Sokolov, M. O. Scully, <i>Collinear FAST CARS for Chemical Mapping of Gases</i>, Applied Sciences 7(7) 705 (2017). <a href="https://doi.org/10.3390/app7070705">doi:10.3390/app7070705</a> — CC BY 4.0 · Fig 2</li>
+          <li>NASA/JPL-Caltech, <i>Schematic of Laser-Induced Breakdown Spectroscopy</i> (2011-11-28). <a href="https://images.nasa.gov/details/PIA15103">images.nasa.gov/details/PIA15103</a> — 공공 영역</li>
+          <li>NASA/JPL-Caltech/MSSS, <i>First Imaging of Laser-Induced Spark on Mars</i> — Curiosity MAHLI, rock “Nova” (2014-07-16). <a href="https://images.nasa.gov/details/PIA18401">images.nasa.gov/details/PIA18401</a> — 공공 영역</li>
+          <li>NASA/JPL-Caltech, <i>Viewing Spark Generated by ChemCam Laser for Mars Rover</i> (2010-09-21). <a href="https://images.nasa.gov/details/PIA13397">images.nasa.gov/details/PIA13397</a> — 공공 영역</li>
+          <li>NASA/JPL-Caltech, <i>Close-up of NASA’s Mars 2020 Rover’s SHERLOC Instrument</i> (2020-02-20). <a href="https://images.nasa.gov/details/PIA23621">images.nasa.gov/details/PIA23621</a> — 공공 영역</li>
+          <li>JCGM 100:2008, <i>Evaluation of measurement data — Guide to the expression of uncertainty in measurement (GUM)</i>, BIPM (2008). <a href="https://www.bipm.org/en/committees/jc/jcgm/publications">BIPM JCGM 100:2008</a> — 합성·확장 불확도의 국제 규범(식 22, 그림 미수록)</li>
+        </ol>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p15-prologue.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 2 · 12 TDLAS — 빛 한 줄기로 불꽃 속을 재다 (6편 프롤로그)</span>
+        </a>
+        <a class="next" href="sup1-ch05.html">
+          <span class="k">다음 글</span>
+          <span class="t">별책 2 · 14 고체연료 초음파 후퇴율 계측 — 별책 1 5장</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
