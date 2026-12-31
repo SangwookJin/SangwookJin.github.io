@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 2 · 04 IR 열화상 — 적외선 열화상 · 고온계로 온도를 찍는 법 — 바람과 불의 공학</title>
+<meta name="description" content="별책 2 「정밀 계측 총람」 04 IR 열화상·고온계 단독 장 — 플랑크 흑체 복사·빈 변위·스테판–볼츠만 · 대기 투과 창(SWIR·MWIR·LWIR 3~5/8~14 µm) · 방사율 ε·반사 겉보기 온도 T_refl·거칠기·산화·각도 의존성 · 2색/비율 고온계 · 마이크로볼로미터 vs 냉각 InSb·MCT·QWIP · NETD·IFOV·FOV·프레임레이트 · Ge·ZnSe·CaF₂·사파이어 광학·창 가열 보정 · 흑체로 교정·GUM 불확도 예산 · 극초음속·풍동·엔진 배기 적용(TSP·열유속 역산) · 원문 그림 31종(CC BY 4.0·3.0) + 자체 계산 8종 + 개념도 2종 + 표 16종 + 수식 카드 13 + 손계산 5문항 + 스크립트·CSV 4종 + A4 PDF(58쪽).">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/meas-ch04-ir-thermography.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 2 · 04 IR 열화상 — 적외선 열화상 · 고온계로 온도를 찍는 법">
+<meta property="og:description" content="IR 열화상·고온계 한 분야를 플랑크 복사에서 GUM 불확도까지 — 원문 그림 31종 · 수식 카드 13 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF(58쪽).">
+<meta property="og:url" content="https://sangwookjin.github.io/meas-ch04-ir-thermography.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/meas-ch04-f01-scene-radiation.png">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:section" content="별책 2 · 정밀 계측 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<style>
+  .fig-src-line { color: var(--ink-muted); }
+  .fig-label-line { color: var(--ink-soft); }
+  .prose code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 2 · 04 IR 열화상 — 적외선 열화상 · 고온계로 온도를 찍는 법",
+  "description": "IR 열화상·고온계 한 분야를 플랑크 복사에서 GUM 불확도까지 — 원문 그림 31종 · 수식 카드 13 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF(58쪽).",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "url": "https://sangwookjin.github.io/meas-ch04-ir-thermography.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/meas-ch04-ir-thermography.html",
+  "image": "https://sangwookjin.github.io/assets/img/meas-ch04-f01-scene-radiation.png",
+  "articleSection": "별책 2 · 정밀 계측 총람",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "바람과 불의 공학", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2m-outline">별책 2 목차</a>
+      <a href="downloads.html">📥 PDF 내려받기</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <article class="vol1">
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-sup">별책 · 현장 매뉴얼과 수식 사전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#sup2m-outline">별책 2 · 정밀 계측 총람</a>
+        </nav>
+        <p class="eyebrow">별책 2 · 정밀 계측 총람 · 04 (확장편 · 2026-12-31)</p>
+        <span class="chip">별책 2 · 04</span>
+        <h1>IR 열화상 · 고온계 — 적외선 열화상으로 <span style="white-space:nowrap">온도를 찍는 법</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 31. 발행</span>
+          <span>약 50분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">온도계를 대면 센서는 닿아 있어야 하고, 열전대는 식어 가는 접합 하나를 잰다. 적외선 열화상 카메라는 다르다 — <strong>닿지 않고, 한 번에 수십만 점을 찍는다</strong>. 그 대신 보이는 것은 온도가 아니라 <strong>복사</strong>이고, 복사를 온도로 되돌리려면 방사율·반사·대기·검출기·교정이 모두 맞아야 한다. 별책 2 「정밀 계측 총람」의 04로, IR 열화상과 고온계를 <strong>하나의 측정법</strong>으로 떼어 내어 플랑크 법칙에서 GUM 불확도까지 열다섯 부로 정리했다 — 원문 그림 31종(CC BY 4.0·3.0)과 자체 계산 8종, 개념도 2종, 수식 카드 13장, 손계산 예제 5문항, 파이썬 스크립트·CSV 4종, A4 PDF(58쪽).</p>
+      </header>
+
+      <div class="callout">
+        <strong>📄 A4 판 PDF(58쪽 · 9.6 MB) 내려받기 — 원문 그림 31종과 수식 카드·손계산 예제로 확장</strong>
+        이 장의 A4 특집 챕터 <a href="downloads/meas-ch04-ir-thermography-a4.pdf" download>meas-ch04-ir-thermography-a4.pdf (58쪽 · 9.6 MB)</a>를 함께 올렸다. PDF에는 이 글과 같은 원문 그림 31종(CC BY 4.0·3.0) · 자체 계산 8종 · 개념도 2종 · <strong>수식 카드 13장</strong> · <strong>손계산 예제 5문항</strong> · <strong>현장 설치 체크리스트·증상표</strong> · <strong>참고문헌 30항목</strong>이 모두 들어 있다. 다른 배포 PDF는 <a href="downloads.html">📥 PDF 내려받기</a> 페이지에 모아 두었다.
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-31</strong> — 별책 2 「정밀 계측 총람」에 <strong>04 IR 열화상 · 고온계 단독 장</strong>을 새로 올렸다(총 편수 255 → 256편). 2부(온도·열유속·난류)의 두 번째 항목으로, 플랑크 흑체 복사·빈 변위·스테판–볼츠만 · 대기 투과 창(SWIR·MWIR·LWIR) · 방사율 ε·반사 겉보기 온도·거칠기·산화·각도 의존성 · 2색/비율 고온계 · 검출기(비냉각 마이크로볼로미터 vs 냉각 InSb·MCT·QWIP) · NETD·IFOV·FOV·프레임레이트 · Ge·ZnSe·CaF₂·사파이어 광학·창 가열 · 흑체로 교정·GUM 불확도 예산 · 극초음속·풍동·엔진 배기 적용(TSP·열유속 역산)까지 깊게 다뤘다. 기존 01·02·03과 별책 1은 본문을 그대로 둔다.</p>
+
+      <div class="prose">
+
+        <h2 id="sec1">1. 질문 — IR 열화상은 온도를 어떻게 찍는가</h2>
+        <h3 id="s1-1">1-1 이야기 전에 그림 먼저 — IR 열화상의 신호 사슬</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-c01-signal-chain.png" width="2400" height="1157" loading="lazy" decoding="async" alt="IR 열화상의 신호 사슬 개념도(장면→복사→광학→검출기→ADC→보정→온도)">
+          <figcaption>그림 4-1. IR 열화상의 신호 사슬 — ① 장면(물체 T_obj·ε, 주변 반사 T_refl, 대기 T_atm·τ) → ② 복사(L = τ[εL(T_obj)+(1−ε)L(T_refl)]+(1−τ)L(T_atm)) → ③ 광학·창(렌즈·필터·Ge·ZnSe·CaF₂·창 투과율) → ④ 검출기(마이크로볼로미터 또는 냉각 광자검출기 InSb·MCT·QWIP·InGaAs) → ⑤ 적분·ADC → ⑥ 보정(NUC·SiTF·흑체 곡선) → ⑦ 온도(불확도 포함). 아래 붉은 상자가 단계마다 실제로 틀어지는 곳이다. <span class="fig-src-line">자체 계산 · ir_thermography_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>radiance</b> = 복사휘도 — 1 m² 당, 1 sr(입체각) 당, 단위 파장이 내는 일률 [W/(m²·sr·µm)] · <b>T_refl</b> = 반사 겉보기 온도 — 물체가 비추는 주변(environment)의 등가 흑체 온도 · <b>T_atm</b> = 대기 온도 — 경로의 공기 분자·먼지가 내는 복사 [°C] · <b>τ</b> = 투과율 — 대기를 통과하는 몫(0~1); τ = 1이면 손실 없음 · <b>ε</b> = 방사율 — 흑체와 비교한 표면의 복사 비율(0~1) · <b>NUC</b> = 비균일 보정(non-uniformity correction) — 픽셀마다 다른 감도를 맞추는 일 · <b>SiTF</b> = 신호전달함수(signal transfer function) — 온도차 → 디지털 신호 기울기 [DN/K] · <b>t_int</b> = 적분 시간(integration time) — 검출기가 빛을 쌓는 노출 시간 [µs] · <b>GUM</b> = 측정불확도 표현 지침(Guide to the Expression of Uncertainty in Measurement)</span></figcaption>
+        </figure>
+        <p>열화상 카메라는 <strong>렌즈로 장면의 복사를 한 점씩 모아 검출기 배열(FPA, focal plane array)에 맺고</strong>, 검출기는 받은 복사 에너지를 전기 신호로 바꾼다. 그 신호는 캘리브레이션 곡선(흑체를 여러 온도로 데워 미리 재 둔 DN–온도 관계)을 거쳐 온도로 바뀐다. 이 일곱 단계 중 <strong>①·②·③·⑥</strong>이 데이터가 아니라 <strong>우리가 넣은 가정</strong>이고, 온도 오류의 대부분은 그 가정에서 나온다.</p>
+        <h3 id="s1-2">1-2 그림 먼저 — 카메라가 실제로 받는 복사는 세 가지다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f01-scene-radiation.png" width="1600" height="529" loading="lazy" decoding="async" alt="적외선 카메라가 받는 세 가지 복사(물체·반사·대기) 모식도">
+          <figcaption>그림 4-2. 적외선 카메라가 받는 복사 — 물체의 복사 ε_obj·σ·T_obj⁴, 물체가 비추는 주변의 반사 (1−ε_obj)·σ·T_refl⁴, 그리고 대기를 지나며 생기는 감쇠(τ_atm)와 대기 자신의 복사 (1−τ_atm)·σ·T_atm⁴. 그림은 Stefan–Boltzmann 전대역 형식(σT⁴)으로 적었지만, 실제 카메라는 자기 파장 대역에서만 적분한다(3부). <span class="fig-src-line">R. Usamentiaga, P. Venegas, J. Guerediaga, L. Vega, J. Molleda &amp; F. G. Bulnes, <i>Sensors</i> 14(7) 12305 (2014), Fig 5 · doi:10.3390/s140712305 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Target object</b> = 목표 물체 — 온도를 알고 싶은 표면 · <b>Atmosphere</b> = 대기 — 물체와 카메라 사이의 공기 경로 · <b>Infrared camera</b> = 적외선 카메라 · <b>T_obj</b> = 물체 온도 [K] · <b>T_refl</b> = 반사 겉보기 온도 [K] · <b>ε_obj</b> = 물체 방사율 · <b>τ_atm</b> = 대기 투과율 · <b>ε_obj·σ·(T_obj)⁴</b> = 물체가 내는 복사(전대역 방출량) · <b>(1−ε_obj)·σ·(T_refl)⁴</b> = 물체가 반사하는 주변 복사 · <b>(1−τ_atm)·σ·(T_atm)⁴</b> = 대기가 스스로 내는 복사</span></figcaption>
+        </figure>
+        <p>카메라가 받는 신호를 한 줄로 쓰면 <strong>물체가 낸 것 + 물체가 반사한 것 + 대기가 낸 것</strong>이다. 물체가 흑체(ε = 1)면 반사 항이 0이지만, 실제 표면은 ε < 1이고 그만큼 <strong>(1−ε)만큼 주변을 비춘다</strong>(키르히호프 법칙: 흡수율 = 방사율). 광택 있는 금속판이 상온인데도 뜨겁게 보이는 것은 그 반사 항 때문이다.</p>
+        <h3 id="s1-3">1-3 이 장의 다섯 질문</h3>
+        <div class="callout"><strong>이 장의 다섯 질문</strong><br>
+① 복사는 온도와 어떻게 묶이는가 — 플랑크 흑체 복사·빈 변위·스테판–볼츠만 법칙과 대기 투과 창(SWIR·MWIR·LWIR 3~5/8~14 µm)은 무엇인가(2~3부) · ② 방사율 ε·반사 겉보기 온도 T<sub>refl</sub>·투과율은 어떻게 재고 보정하는가 — 거칠기·산화·각도 의존성까지(4부) · ③ 방사율을 지우는 2색/비율 고온계는 어떻게 온도를 내는가(5부) · ④ 비냉각 마이크로볼로미터와 냉각 InSb·MCT·QWIP는 무엇이 다르고, NETD·IFOV·FOV·프레임레이트는 얼마인가(6~7부) · ⑤ 렌즈·창(Ge·ZnSe·CaF₂·사파이어)과 현장 교정·GUM 불확도, 극초음속·풍동·엔진 배기 적용은(8~11부)</div>
+        <h3 id="s1-4">1-4 비접촉 온도 측정 네 가지 — 무엇으로 무엇을 재나</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-1. 비접촉 IR 온도 측정 네 가지 비교 — 열화상 카메라 · 점 고온계 · 2색 고온계 · 열전대(접촉)</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">IR 열화상 카메라</th><th scope="col">점 방사 고온계</th><th scope="col">2색(비율) 고온계</th><th scope="col">열전대(접촉, 비교)</th></tr></thead>
+            <tbody>
+              <tr><td>재는 것</td><td>2차원 복사 지도 → 온도장 전체</td><td>한 점(또는 한 줄)의 복사</td><td>두 파장대의 복사 비</td><td>접합의 온도(열평형)</td></tr>
+              <tr><td>파장대</td><td>LWIR 8~14 µm 또는 MWIR 3~5 µm, SWIR 1~2.5 µm</td><td>0.5~8 µm (용도별 선택)</td><td>두 협대역(예: 1.35~1.58 / 1.62~1.80 µm)</td><td>—</td></tr>
+              <tr><td>방사율 의존</td><td>강함 — ε 오차가 그대로 온도 오차</td><td>강함</td><td>약함 — ε의 크기는 지워지고 두 대역의 비만 남음</td><td>없음</td></tr>
+              <tr><td>대표 정확도</td><td>±1~3 °C(교정·ε 잘 알 때), ±(2 % + 2 °C)급</td><td>±0.5~1 %, ±2~5 °C</td><td>±1~2 % (ε<sub>1</sub>/ε<sub>2</sub>≈1일 때)</td><td>±0.5~2 °C(IEC 허용차 ~ ±1.5 °C)</td></tr>
+              <tr><td>속도</td><td>프레임레이트 30~200 Hz, 고속형 1~40 kHz</td><td>응답 1~100 ms</td><td>응답 µs~ms</td><td>시정수 0.01~수 초</td></tr>
+              <tr><td>강점</td><td>한 번에 온도장 전체, 비침습·비접촉</td><td>간단·값싸다</td><td>방사율·거리·오염에 덜 민감</td><td>저렴·정확·방사율 무관</td></tr>
+              <tr><td>약점</td><td>ε·반사·대기·창·이동 번짐</td><td>한 점만, ε을 모르면 틀린다</td><td>두 대역 ε 비 필요, 저온에 약함</td><td>접촉·열화·복사 오차</td></tr>
+              <tr><td>주 용도</td><td>풍동 표면 온도·열유속, 엔진 부품, 배기, 전기 설비</td><td>용융 금속·로·압연 라인</td><td>용융 금속·화염·고온 연소·자동차 브레이크 로터</td><td>국소 기준점·교차 확인</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">수치는 일반적 대표값이다. 같은 카메라라도 교정·방사율·광학계·대기 보정에 따라 정확도는 몇 배씩 달라진다(8~10부).</p>
+        </figure>
+        <p>그림 4-1의 붉은 상자 여섯 개를 보면, 흔히 <strong>「카메라가 얼마나 좋은가」보다 「표면과 경로를 얼마나 잘 아는가」가 온도를 좌우한다</strong>는 것이 보인다. 카메라의 NETD는 30~50 mK로 우수한데도, 방사율을 0.85로 두던 표면의 실제 방사율이 0.6이면 500 °C에서 <strong>수백 도</strong>가 틀린다(그림 4-12). 이 장의 나머지는 그 상자들을 하나씩 치우는 일이다.</p>
+        <h3 id="s1-5">1-5 이 장을 읽는 법 — 원문 그림·자체 계산·표기</h3>
+        <p>이 장의 실제 형상·장치·열화상 사례는 <strong>오픈액세스 논문의 원문 그림 31종</strong>을 재작도 없이 그대로 실었다(15편 — MDPI <i>Sensors</i>·<i>Micromachines</i>·<i>Applied Sciences</i>·<i>Aerospace</i>; 2013~2014년 논문 4편은 CC BY 3.0, 나머지는 CC BY 4.0). 그림마다 저자·연도·문헌번호·DOI·Figure 번호·라이선스를 밝히고, 그림 속 영어 라벨을 1:1로 한글로 풀었다.</p>
+        <p>자체 제작 그림은 <strong>계산 그래프 8종</strong>(흑체 스펙트럼 · 대역 몫 · 방사율 오류 · 반사 온도 오류 · 2색 비 오류 · 대기 투과율 · IFOV 스폿 · GUM 예산)과 <strong>개념도 2종</strong>(신호 사슬 · IFOV 기하)뿐이며, 계산 그래프는 모두 이 장 부속 스크립트 <span class="u">ir_thermography_calcs.py</span>로 재현된다. 물리 상수는 2019 SI 정의값(h, c, k<sub>B</sub>)에서 계산한 태양 값(c<sub>2</sub> = 1.438776877×10⁻² m·K, σ = 5.670374419×10⁻⁸ W/(m²·K⁴))을 썼다. 표준은 NIST·BIPM의 복사 온도(ITS-90), GUM(JCGM 100:2008), VDI/VDE 5585(열화상 카메라 특성화)를 따랐다.</p>
+
+        <h2 id="sec2">2. 복사 법칙 — 온도가 복사를 만드는 방식</h2>
+        <h3 id="s2-1">2-1 그림 먼저 — 플랑크 흑체 복사</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f02-planck-law.png" width="1600" height="883" loading="lazy" decoding="async" alt="플랑크 흑체 복사 곡선(고온은 MWIR, 저온은 LWIR에 집중)">
+          <figcaption>그림 4-3. 플랑크 법칙 — (a) 뜨거운 물체(1500 K·2000 K·2500 K)는 복사의 대부분을 중간파 적외선(MWIR, 3~5 µm)에 싣고, (b) 낮은 온도의 물체(300 K·400 K·500 K)는 긴파 적외선(LWIR, 8~14 µm)에 싣는다. 세로축은 분광 복사휘도, 가로축은 파장이다. <span class="fig-src-line">R. Usamentiaga et al., <i>Sensors</i> 14(7) 12305 (2014), Fig 1 · doi:10.3390/s140712305 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wavelength</b> = 파장 [µm] · <b>Spectral radiance</b> = 분광 복사휘도 [W/(m²·sr·µm)] · <b>MWIR</b> = 중간파 적외선(mid-wave infrared) 3~5 µm · <b>LWIR</b> = 긴파 적외선(long-wave infrared) 8~14 µm</span></figcaption>
+        </figure>
+        <p>모든 물체는 온도가 절대영도보다 높으면 복사를 낸다. 이상적인 <strong>흑체(blackbody)</strong> — 모든 파장의 복사를 완전히 흡수하고 완전히 방출하는 가상의 표면 — 가 내는 복사는 <strong>온도 하나로 정해진다</strong>. 그 분광 분포가 식 (1)의 플랑크 법칙이다.</p>
+        <div class="callout">
+          <strong>식 (1) — 플랑크 흑체 복사 법칙 — 분광 복사휘도</strong><br>
+          <img src="assets/img/meas-ch04-eq01.svg" alt="식 (1)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          파장 λ [µm]에서 흑체가 <strong>단위 면적·단위 입체각·단위 파장</strong>에 내는 일률 L<sub>λ</sub>(T) [W/(m²·sr·µm)]다. c<sub>1L</sub> = 2hc² = 1.191043×10⁻¹⁶ W·m²/sr, c<sub>2</sub> = hc/k<sub>B</sub> = 1.4387769×10⁻² m·K다. λT가 작을 때(짧은 파장·저온) 분모의 지수 항이 급격히 커져 복사가 0으로 꺾인다 — 이것이 <strong>가시광에서 상온 물체가 어두운</strong> 이유이고, 같은 온도에서도 LWIR 카메라가 상온을 볼 수 있는 이유다. 반구 전체로 내는 <strong>분광 방출량</strong>은 M<sub>λ</sub> = πL<sub>λ</sub> [W/(m²·µm)]다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-2. 식 (1)의 기호와 단위</caption>
+            <thead><tr><th scope="col">기호</th><th scope="col">이름 (원문)</th><th scope="col">뜻</th><th scope="col">단위</th></tr></thead>
+            <tbody>
+              <tr><td>L<sub>λ</sub>(T)</td><td>spectral radiance</td><td>파장 λ에서의 흑체 분광 복사휘도</td><td>W/(m²·sr·µm)</td></tr>
+              <tr><td>M<sub>λ</sub>(T)</td><td>spectral exitance</td><td>반구 전체로 내는 분광 방출량 = πL<sub>λ</sub></td><td>W/(m²·µm)</td></tr>
+              <tr><td>λ</td><td>wavelength</td><td>파장 — 8~14 µm가 LWIR의 주력 창</td><td>µm</td></tr>
+              <tr><td>T</td><td>absolute temperature</td><td>절대 온도 — °C + 273.15</td><td>K</td></tr>
+              <tr><td>c<sub>1L</sub></td><td>first radiation constant (radiance)</td><td>2hc² = 1.191043×10⁻¹⁶</td><td>W·m²/sr</td></tr>
+              <tr><td>c<sub>2</sub></td><td>second radiation constant</td><td>hc/k<sub>B</sub> = 1.4387769×10⁻²</td><td>m·K</td></tr>
+              <tr><td>h, c, k<sub>B</sub></td><td>Planck, speed of light, Boltzmann</td><td>6.62607015×10⁻³⁴ J·s · 2.99792458×10⁸ m/s · 1.380649×10⁻²³ J/K</td><td>SI 정의값</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">2019년 SI 재정의 이후 h·c·k_B는 오차 없는 정의값이고, c2와 σ는 이 셋에서 계산한 값이다.</p>
+        </figure>
+        <p>식 (1)을 파장에 대해 적분한 <strong>전대역 방출량</strong>이 스테판–볼츠만 법칙이고, 최댓값의 위치가 빈 변위 법칙이다. 둘 다 플랑크 법칙에서 바로 나오는 따름정리다(식 2).</p>
+        <div class="callout">
+          <strong>식 (2) — 빈 변위 법칙과 스테판–볼츠만 법칙</strong><br>
+          <img src="assets/img/meas-ch04-eq02.svg" alt="식 (2)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          첫째 식이 <strong>빈 변위 법칙</strong> — 온도 T [K]인 흑체의 복사가 가장 센 파장 λ<sub>peak</sub> [m]는 T에 반비례한다. 300 K(27 °C)이면 λ<sub>peak</sub> = 9.66 µm(LWIR 한가운데), 1000 K이면 2.90 µm(MWIR), 2000 K이면 1.45 µm(SWIR)다. 둘째 식이 <strong>스테판–볼츠만 법칙</strong> — 모든 파장을 합친 반구 방출량 M(T) [W/m²]는 T의 네제곱에 비례한다. σ = 5.670374419×10⁻⁸ W/(m²·K⁴)다. 온도가 2배 오르면 전 복사는 16배가 되므로, <strong>고온일수록 온도 차이에 대한 복사 신호가 훨씬 크다</strong>(그림 4-7).
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f03-wien-law.png" width="1600" height="1015" loading="lazy" decoding="async" alt="빈 변위 법칙 그래프(온도별 플랑크 곡선의 최대 파장 궤적)">
+          <figcaption>그림 4-4. 빈 변위 법칙 — 온도마다 최대 복사 파장이 반비례로 움직인다. 각 온도의 플랑크 곡선의 꼭짓점을 이은 점선이 λ_peak = 2898/T [µm]다. 300 K은 9.7 µm, 1000 K은 2.9 µm, 5800 K(태양 표면)는 0.5 µm(가시광)다. <span class="fig-src-line">R. Usamentiaga et al., <i>Sensors</i> 14(7) 12305 (2014), Fig 2 · doi:10.3390/s140712305 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wavelength</b> = 파장 [µm] · <b>Spectral radiance</b> = 분광 복사휘도 · <b>Temperature</b> = 온도 [K] · <b>Wien’s displacement</b> = 빈 변위 곡선 — 꼭짓점의 궤적</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f04-stefan-boltzmann.png" width="1600" height="1030" loading="lazy" decoding="async" alt="스테판–볼츠만 그래프(방사율별 회색체 방출량)">
+          <figcaption>그림 4-5. 스테판–볼츠만 법칙 — 회색체(greybody)의 방사율 ε(0.2·0.4·0.6·0.8·1.0)이 다르면 같은 온도에서 총 방출량이 ε배가 된다. 물리적으로는 ε = 1이 흑체이고, 나머지는 그 복사 곡선을 수직으로 같은 비율만큼 낮춘 것이다(회색체 가정). <span class="fig-src-line">R. Usamentiaga et al., <i>Sensors</i> 14(7) 12305 (2014), Fig 3 · doi:10.3390/s140712305 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Temperature</b> = 온도 [K] · <b>Power radiated</b> = 방출 일률(반구 방출량) [W/m²] · <b>ε</b> = 방사율(emissivity) · <b>ε = 1</b> = 흑체 — 이상적 복사체</span></figcaption>
+        </figure>
+        <p>그림 4-6은 자체 계산이다. 300 K·500 K·1000 K·2000 K의 플랑크 곡선을 파장 1~20 µm에 그려, MWIR(3~5 µm)와 LWIR(8~14 µm) 창을 음영으로 표시했다. <strong>300 K 곡선의 꼭짓점은 9.66 µm로 LWIR 한가운데</strong>, 1000 K는 2.90 µm, 2000 K는 SWIR(1.45 µm)에 있다. 세로축이 로그 눈금인 까닭은 300 K과 2000 K의 복사량이 <strong>10⁸배</strong> 차이 나기 때문이다 — 이것이 상온용 카메라와 고온용 카메라의 파장대가 다른 첫째 이유다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-own1-blackbody-spectra.png" width="2400" height="1200" loading="lazy" decoding="async" alt="흑체 분광 복사휘도 곡선 4개 온도와 MWIR·LWIR 창 음영">
+          <figcaption>그림 4-6. 플랑크 흑체 분광 복사휘도(자체 계산) — 300 K·500 K·1000 K·2000 K에서 파장 1~20 µm. 점은 빈 변위 최대 파장(9.66·5.80·2.90·1.45 µm)이다. 푸른 음영이 MWIR 3~5 µm, 주황 음영이 LWIR 8~14 µm 대기 창이다. 300 K은 LWIR에만 꼭짓점이 있고, 2000 K은 SWIR·MWIR에서 300 K보다 10⁶배 이상 강하다. <span class="fig-src-line">자체 계산 · ir_thermography_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>MWIR</b> = 중간파 적외선 창 3~5 µm · <b>LWIR</b> = 긴파 적외선 창 8~14 µm · <b>300 K</b> = 약 27 °C — 상온 물체 · <b>2000 K</b> = 약 1727 °C — 연소·배기·용융 금속</span></figcaption>
+        </figure>
+        <h3 id="s2-2">2-2 회색체와 방사율 — 실제 표면은 흑체가 아니다</h3>
+        <p>실제 표면은 흑체보다 덜 낸다. 같은 온도에서 표면이 내는 복사를 흑체의 몇 배로 적은 것이 <strong>방사율(emissivity) ε [—]</strong>이다. ε = 1이 흑체, 0에 가까우면 거울에 가깝다(닦은 금속 0.02~0.1). 파장에 따라 ε이 변하면 <strong>선택 방사체</strong>, 파장에 무관하게 일정하면 <strong>회색체(greybody)</strong>라 한다. 그림 4-5의 ε 배 곡선은 회색체 가정이다.</p>
+        <p>키르히호프 법칙에 따라 열평형에서 <strong>흡수율 α<sub>λ</sub> = 방사율 ε<sub>λ</sub></strong>이고, 에너지 보존은 <strong>ε<sub>λ</sub> + ρ<sub>λ</sub> + τ<sub>λ</sub> = 1</strong>(방사율 + 반사율 + 투과율)이다. 불투명한 고체는 τ = 0이므로 <strong>ρ = 1 − ε</strong> — 방사율이 낮을수록 반사율이 높다. 이것이 4부의 전부다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-3. 복사 법칙 세 가지 — 무엇을 말하고, 현장에서 어디에 쓰나</caption>
+            <thead><tr><th scope="col">법칙</th><th scope="col">식</th><th scope="col">말하는 것</th><th scope="col">현장에서 쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>플랑크</td><td>L_λ(T) = c1L/[λ⁵(e^{c2/λT}−1)]</td><td>파장별 복사는 온도 하나로 정해진다</td><td>카메라 캘리브레이션 곡선, 온도 역산</td></tr>
+              <tr><td>빈 변위</td><td>λ_peak = 2898/T [µm]</td><td>뜨거울수록 최대 파장이 짧다</td><td>파장대 선택(상온 LWIR, 고온 MWIR/SWIR)</td></tr>
+              <tr><td>스테판–볼츠만</td><td>M = σT⁴</td><td>전대역 복사는 T의 네제곱</td><td>전체 열손실·복사 열유속 추정, 고온 감도</td></tr>
+              <tr><td>회색체</td><td>M = εσT⁴</td><td>실제 표면은 ε배</td><td>방사율 보정(4부)</td></tr>
+              <tr><td>키르히호프</td><td>ε + ρ + τ = 1, α = ε</td><td>적게 내는 만큼 반사한다</td><td>반사 겉보기 온도 T<sub>refl</sub> 보정(4부)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">이 다섯 줄이 2~4부의 뼈다. 식 (1)·(2)의 상수는 2019 SI 정의값에서 계산했다.</p>
+        </figure>
+
+        <h2 id="sec3">3. 대기 투과 창 — 공기는 어느 파장을 통과시키는가</h2>
+        <h3 id="s3-1">3-1 그림 먼저 — 1해리 공기의 투과율</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f05-atm-transmittance.png" width="1600" height="1014" loading="lazy" decoding="async" alt="대기 투과율 곡선(가시광·MWIR·LWIR 창과 5~7.5 µm 흡수대)">
+          <figcaption>그림 4-7. 대기 투과율 — 해수면·15.5 °C·상대습도 70 %에서 1해리(1.852 km) 공기를 지난 복사가 남는 비율. 보라색이 가시광(0.4~0.7 µm, 약 60 %), 3~5 µm(MWIR)와 8~14 µm(LWIR)가 넓은 창이고, 5~7.5 µm는 거의 0이다 — CO₂·H₂O·O₃ 분자의 흡수 띠 때문이다. <span class="fig-src-line">R. Usamentiaga et al., <i>Sensors</i> 14(7) 12305 (2014), Fig 4 · doi:10.3390/s140712305 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wavelength</b> = 파장 [µm] · <b>Transmittance</b> = 투과율 (0~1) · <b>Visible</b> = 가시광 0.4~0.7 µm · <b>MWIR</b> = 중간파 적외선 창 3~5 µm · <b>LWIR</b> = 긴파 적외선 창 8~14 µm</span></figcaption>
+        </figure>
+        <p>공기는 가시광을 대체로 통과시키지만 적외선에는 <strong>울퉁불퉁한 장벽</strong>을 세운다. 물(H₂O)과 이산화탄소(CO₂), 오존(O₃)이 특정 파장의 빛을 흡수하기 때문이다. 그래서 적외선 카메라는 <strong>공기가 잘 통과시키는 두 창</strong> — MWIR(3~5 µm)와 LWIR(8~14 µm) — 중 하나를 골라 만든다. 2~5 µm를 함께 묶어 MWIR로, 1~2.5 µm를 SWIR로 부르기도 한다(표 4-4의 기준).</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-4. 적외선 대기 창 세 가지 — 파장·특징·검출기·주 용도</caption>
+            <thead><tr><th scope="col">대역</th><th scope="col">파장 [µm]</th><th scope="col">공기 투과</th><th scope="col">흡수·방해</th><th scope="col">대표 검출기</th><th scope="col">주 용도</th></tr></thead>
+            <tbody>
+              <tr><td>SWIR</td><td>1~2.5 (NIR 0.8~1.7)</td><td>좋음(단, 태양광 반사가 섞임)</td><td>수증기 약흡수, 1.4·1.9 µm</td><td>InGaAs (0.9~1.7 µm)</td><td>고온 금속(700 °C+), 2색 고온계, 야간 감시</td></tr>
+              <tr><td>MWIR</td><td>3~5</td><td>보통~좋음</td><td>CO₂ 4.2~4.4 µm 강흡수, 5~7.5 µm ≈ 0</td><td>InSb, MCT, T2SL, QWIP (77~150 K 냉각)</td><td>고온(300 °C+), 연소·배기·화염, 고속 열화상</td></tr>
+              <tr><td>LWIR</td><td>8~14</td><td>매우 좋음</td><td>9.6 µm O₃, >14 µm H₂O 회전대</td><td>비냉각 마이크로볼로미터, MCT, QWIP</td><td>상온~200 °C, 풍동 표면, 전기·건축, 소형·저가</td></tr>
+              <tr><td>(참고) NIR</td><td>0.7~1.0</td><td>매우 좋음</td><td>태양광·조명 반사</td><td>Si</td><td>고온(1000 °C+), 근적외 카메라</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">파장 구분은 문헌에 따라 조금씩 다르다. Usamentiaga et al.(2014)은 NIR 0.8~1.7 · SWIR 1~2.5 · MWIR 2~5 · LWIR 8~14 µm로 적는다. 이 장은 MWIR 3~5 µm, LWIR 8~14 µm를 주로 쓴다.</p>
+        </figure>
+        <p>버클리 카메라가 자기 대역 안에서 받는 복사는 플랑크 곡선을 그 대역에 대해 적분한 값이다. 온도로 하는 추론은 항상 그 <strong>대역 복사휘도 L<sub>band</sub></strong>에서 출발한다.</p>
+        <div class="callout">
+          <strong>식 (3) — 대역 복사휘도와 대역 몫</strong><br>
+          <img src="assets/img/meas-ch04-eq03.svg" alt="식 (3)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          첫째 식이 카메라가 보는 <strong>대역 복사휘도</strong> L<sub>band</sub>(T) [W/(m²·sr)] — 파장 λ₁~λ₂의 플랑크 곡선 아래 면적이다. 둘째 식이 그 대역이 흑체 전대역 복사 중 차지하는 <strong>몫</strong> F<sub>band</sub>(T) [—]다(πL = 반구 방출량). θ에 따라 달라지므로 온도로 하는 역산은 보통 이분법이다. 이 장의 스크립트는 사다리꼴 적분과 이분법으로 정확히 invert한다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-own2-band-fraction.png" width="2400" height="1175" loading="lazy" decoding="async" alt="온도에 따른 MWIR·LWIR 대역 몫 곡선">
+          <figcaption>그림 4-8. 대역 몫 F_band(T)(자체 계산) — 2–5 µm(점선), 3–5 µm, 8–14 µm. 300 K에서는 LWIR 8–14 µm가 37.6 %를 담고 MWIR 3–5 µm는 1.3 %뿐이다. 1000 K 부근에서는 MWIR 3–5 µm가 36.0 %로 가장 커지고, 2000 K에서는 LWIR가 4.4 %로 줄어든다. 그래서 「어느 대역으로 보느냐」가 같은 온도라도 신호의 크기와 온도 감도를 몇 배씩 바꾼다. <span class="fig-src-line">자체 계산 · ir_thermography_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>F_band</b> = 대역이 흑체 전대역 복사에서 차지하는 몫 [%] · <b>SW/MWIR 2–5 µm</b> = 3~5 µm와 2 µm 경계를 합쳐 본 넓은 창</span></figcaption>
+        </figure>
+        <p>실제 경로의 공기는 복사를 통과시키면서 <strong>자기 복사</strong>도 더한다(그림 4-2의 아래 화살표). 간이 모델은 투과율을 거리의 함수로 적는다(식 4). 계수 α·β는 15 °C·상대습도 50 %의 표준 조건에서 LOWTRAN 계산을 맞춘 값이다 — <strong>SW는 거리에 아주 민감</strong>하고(10 m에서 이미 43 %), LW는 100 m까지 93 %가 남는다.</p>
+        <div class="callout">
+          <strong>식 (4) — 대기 투과율의 간이 거리 모델</strong><br>
+          <img src="assets/img/meas-ch04-eq04.svg" alt="식 (4)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          카메라–물체 거리 d [m]에서 대기 투과율 τ<sub>atm</sub> [—]. d<sub>cal</sub> [m]은 카메라가 교정된 거리(보통 1 m)다. SW 대역은 α = 0.393, β = 4.9×10⁻⁴, LW 대역은 α = 0.008, β = 0이다(15 °C·RH 50 % 기준). √d 항이 있어 <strong>가까울수록 급격히 떨어지고 멀어질수록 둔해진다</strong>. 같은 거리라도 습도·온도·CO₂ 농도가 다르면 τ가 달라지므로, 정밀 측정에서는 그날의 대기 조건으로 다시 계산하거나 <strong>가까이서(1~3 m) 찍는다</strong>.
+        </div>
+        <p>그림 4-9는 이 모델로 계산한 오차다. 보정을 빼먹으면 10 m의 SW에서 1000 °C가 <strong>−275 °C</strong> 낮게 읽히고, LW에서도 100 m면 500 °C가 −23 °C 틀린다. 반대로 실험실 거리 1~2 m의 LW 측정에서는 대기 오차가 1 °C 안쪽이라 대기 항을 거의 무시할 수 있다. <strong>파장대와 거리가 함께 정해져야 대기 보정을 넣을지 말지가 결정된다.</strong></p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-own6-atm-transmittance.png" width="2400" height="1038" loading="lazy" decoding="async" alt="대기 투과율과 거리별 온도 오차 그래프">
+          <figcaption>그림 4-9. 대기 투과율과 거리별 오차(자체 계산, 식 4) — (a) SW/MWIR 2–5 µm(파랑)와 LWIR 8–12 µm(주황)의 투과율. LW는 100 m에서도 93 %가 남지만 SW는 10 m에서 43 %, 100 m에서 3 %로 꺾인다. (b) 대기 보정을 빼먹고 읽으면 그만큼 낮게 읽는다 — 10 m SW에서 1000 °C가 −275 °C, 100 m LW에서 500 °C가 −23 °C다. <span class="fig-src-line">자체 계산 · ir_thermography_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>SW/MWIR 2–5 µm</b> = 단파·중간파 적외선 창 · <b>LWIR 8–12 µm</b> = 긴파 적외선 창</span></figcaption>
+        </figure>
+
+        <h2 id="sec4">4. 방사율 — ε · 반사 겉보기 온도 · 투과율</h2>
+        <h3 id="s4-1">4-1 그림 먼저 — 테이프법과 반사판법으로 방사율·반사 온도를 잰다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f06-calib-tape-reflector.jpg" width="1800" height="685" loading="lazy" decoding="async" alt="적외선 화상: (a) 테이프로 방사율 측정, (b) 호일로 반사 온도 측정">
+          <figcaption>그림 4-10. 교정 중에 찍은 적외선 화상 — (a) <strong>참조 방사율 재료법(테이프법)</strong>: 방사율을 아는 검정 테이프를 표면에 붙이고(아래 흰 상자) 열전대/테이프가 가리키는 온도에 맞춰 ε을 조정한다. 윗 상자는 표면 영역. (b) <strong>반사판법</strong>: 반사가 큰 알루미늄 호일을 표면 가까이에 두고(무늬 영역) 그 안에서 읽히는 겉보기 온도를 T_refl로 삼는다. (a)는 70.6 °C 눈금, (b)는 23.8 °C 눈금으로, 반사 온도가 실온 근처임을 보여 준다. <span class="fig-src-line">R. Usamentiaga et al., <i>Sensors</i> 14(7) 12305 (2014), Fig 6 · doi:10.3390/s140712305 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a)</b> = 참조 방사율 재료법 — 검정 전기 테이프(ε ≈ 0.95) · <b>(b)</b> = 반사판법 — 주름진 알루미늄 호일 · <b>70.6 °C / 23.8 °C</b> = 화상 오른쪽 온도 눈금의 최댓값</span></figcaption>
+        </figure>
+        <p>표면이 받고 내는 복사는 식 (5)처럼 세 몫으로 나뉜다. <strong>스스로 낸 것(εL<sub>bb</sub>(T))</strong>, <strong>주변이 비춘 것을 반사한 것(ρL<sub>bb</sub>(T<sub>refl</sub>))</strong>, <strong>투과한 것(τL<sub>atm</sub>)</strong>이다. 불투명한 고체(τ = 0)는 ρ = 1 − ε이므로 두 몫뿐이다.</p>
+        <div class="callout">
+          <strong>식 (5) — 표면이 내는 복사 — 방사·반사·투과 세 몫</strong><br>
+          <img src="assets/img/meas-ch04-eq05.svg" alt="식 (5)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          파장 λ에서 표면이 카메라 쪽으로 내는 분광 복사휘도다. ε<sub>λ</sub>는 방사율, ρ<sub>λ</sub> = 1 − ε<sub>λ</sub>는 반사율, τ<sub>λ</sub>는 투과율(불투명체면 0)이다. T는 표면 온도, T<sub>refl</sub>은 표면이 비추는 주변의 <strong>겉보기(등가 흑체) 온도</strong>다. 주변은 한 온도가 아니라 벽·램프·하늘이 섞여 있으므로, 그 복사 분포와 같은 복사를 내는 흑체 온도로 바꾼 값이 T<sub>refl</sub>이다. <strong>ε이 낮으면 첫 항이 작아지고 둘째 항이 커진다</strong> — 금속이 거울처럼 보이는 이유다.
+        </div>
+        <div class="callout">
+          <strong>식 (6) — 카메라가 받는 총 복사 — 측정 방정식</strong><br>
+          <img src="assets/img/meas-ch04-eq06.svg" alt="식 (6)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          카메라 검출기에 도달하는 대역 복사휘도 L<sub>meas</sub> [W/(m²·sr)]다. 대괄호 안이 표면이 낸 복사(식 5에서 τ = 0), 그 앞의 τ<sub>atm</sub>이 공기를 지나며 남는 몫, 마지막 항이 <strong>공기가 스스로 내는 복사</strong>다. 카메라는 이 L<sub>meas</sub>를 검출기 신호로 바꾸고, 미리 맞춰 둔 <strong>흑체 곡선</strong>(L<sub>bb</sub><sup>−1</sup>)으로 온도를 낸다. 우리가 카메라에 입력하는 ε·T<sub>refl</sub>·τ<sub>atm</sub>은 이 식을 「풀어 주는」 값이다 — <strong>입력이 틀리면 화면의 숫자는 그대로 틀린다</strong>.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f08-scene-model.png" width="1500" height="812" loading="lazy" decoding="async" alt="열화상 측정 장면의 복사 모델(물체·주변·대기)">
+          <figcaption>그림 4-11. 열화상 측정 장면의 복사 모델 — 물체(Object, T_o·ε_o)가 내는 ε_o·M_o와, 주변(Environment, T_r·ε_r≈1)이 물체를 비추고 다시 반사된 (1−ε_o)·M_r, 그리고 대기를 지나며 τ_a가 곱해지고 대기 자신이 더하는 (1−τ_a)·M_a. 오른쪽의 열화상 카메라에 화살표 세 개가 도달한다. <span class="fig-src-line">T. Sosnowski, M. Kastek, K. Sawicki, A. Ligienza, S. Gogler &amp; B. Więcek, <i>Sensors</i> 24(17) 5831 (2024), Fig 3 · doi:10.3390/s24175831 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Object T_o, ε_o</b> = 물체 — 온도 T_o, 방사율 ε_o · <b>Environment T_r, ε_r ≈ 1</b> = 주변 환경 — 반사 온도 T_r, 방사율 ≈ 1 · <b>Atmosphere T_a, τ_a</b> = 대기 — 온도 T_a, 투과율 τ_a · <b>M_o</b> = 물체가 내는 복사(방출량) · <b>M_r</b> = 주변이 내는 복사 · <b>M_a</b> = 대기가 내는 복사 · <b>Thermal camera</b> = 열화상 카메라</span></figcaption>
+        </figure>
+        <p>이 방정식을 풀면 <strong>ε의 오차가 표시 온도 오차로 얼마나 커지는지</strong>가 나온다. 그림 4-12(자체 계산)은 실제로 그랬다 — 표면 온도 500 °C인데 방사율을 1로 두고 읽으면 ε 0.5일 때 −181 °C, ε 0.2일 때 −321 °C가 된다. <strong>대형 카메라의 NETD 0.04 °C와 ε을 모르는 오류 300 °C를 비교하면, 불확도의 99 %는 카메라 밖에 있다.</strong></p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-own3-emissivity-error.png" width="2400" height="1225" loading="lazy" decoding="async" alt="방사율 오류에 따른 표시 온도 오차 그래프">
+          <figcaption>그림 4-12. 방사율을 1로 두고 읽었을 때의 표시 온도 오차(자체 계산, T_refl 25 °C, 8–14 µm) — 참 온도 100·300·500·800 °C. ε이 낮을수록, 온도가 높을수록 오차가 커진다. 500 °C·ε 0.5이면 −181 °C, 300 °C·ε 0.5이면 −98 °C, 100 °C·ε 0.5이면 −38 °C다. ε을 모르는 것은 카메라 잡음과 비교가 안 되는 오차원이다. <span class="fig-src-line">자체 계산 · ir_thermography_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>T_refl</b> = 반사 겉보기 온도 25 °C 고정 · <b>ε</b> = 실제 표면 방사율(카메라는 ε = 1로 가정)</span></figcaption>
+        </figure>
+        <h3 id="s4-2">4-2 방사율이 무엇에 따라 변하나 — 재료·산화·거칠기·각도·파장</h3>
+        <p>ε은 재료 상수가 아니라 <strong>표면 상태의 함수</strong>다. 같은 스테인리스강이라도 닦은 면은 0.1~0.2, 산화면은 0.7~0.85다. 다음 다섯 요인이 순서대로 크게 작용한다. ① <strong>재료</strong>: 금속은 전자기체(자유전자) 때문에 복사를 잘 반사한다(ε 낮음). 세라믹·유기물·산화면은 격자 진동이 흡수해 ε이 0.85~0.98로 높다. ② <strong>산화·오염</strong>: 금속 표면에 수십 nm만 산화막이 생겨도 ε이 0.3~0.7로 뛴다 — 용접한 강판·터빈 블레이드에서 얇은 산화층이 「좋은 방사체」로 바뀌는 현상의 원인이다. ③ <strong>거칠기</strong>: 미세 거칠기는 반사를 공간적으로 흩어 거울 반사를 확산 반사로 바꿔 실제 ε을 올린다. ④ <strong>각도</strong>: 금속은 거의 수직(0°~45°)에서 ε이 높고, 60°를 넘어가면 급격히 줄어든다(프레넬 반사가 커짐). 반대로 유전체는 60° 부근에서 커지기도 한다(그래서 방사 온도계는 보통 60° 이내, 정밀 계측은 30° 이내). ⑤ <strong>파장</strong>: 금속은 장파장(LWIR 8~14 µm)에서 ε이 높고, 짧은 파장(SWIR·가시광)에서 낮다. 그래서 <strong>고온에서는 짧은 파장이, 상온에서는 LWIR이 유리</strong>하다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f07-emissivity-valve.png" width="1400" height="1438" loading="lazy" decoding="async" alt="스테인리스 밸브 표면 방사율의 파장·온도 의존 곡선">
+          <figcaption>그림 4-13. 스테인리스강 엔진 밸브 표면의 방사율 측정 — (a) 지수 모델, (b) 다항식 모델로 맞춘 ε(λ, T). 파장 1.4~2.0 µm(NIR/SWIR)에서 온도가 오를수록 방사율이 커지고(897→997 °C), 파장에 따라 완만하게 변한다. 이처럼 표면의 ε은 온도·파장의 함수로 재어 두어야 한다. <span class="fig-src-line">S. Neupane, G. S. Jatana, T. P. Lutz &amp; W. P. Partridge, <i>Sensors</i> 23(1) 105 (2023), Fig 1 · doi:10.3390/s23010105 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wavelength</b> = 파장 [µm] · <b>Emissivity</b> = 방사율 ε · <b>Measured at</b> = 측정 온도 — 897 °C, 947 °C, 997 °C</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-5. 대표 표면 방사율 ε (8~14 µm, 수직 근처) — 참고용 문헌값</caption>
+            <thead><tr><th scope="col">재료·표면 상태</th><th scope="col">ε (대표)</th><th scope="col">재료·표면 상태</th><th scope="col">ε (대표)</th></tr></thead>
+            <tbody>
+              <tr><td>연마한 금속(알루미늄·구리·스테인리스)</td><td>0.02~0.1</td><td>산화한 강철·주철</td><td>0.6~0.85</td></tr>
+              <tr><td>알루미늄 산화(거친 면)</td><td>0.2~0.4</td><td>녹슨 철·담금질 강</td><td>0.7~0.9</td></tr>
+              <tr><td>스테인리스 닦은 면 / 산화면</td><td>0.1~0.3 / 0.7~0.85</td><td>콘크리트·벽돌·석재</td><td>0.85~0.95</td></tr>
+              <tr><td>금(니켈·크롬) 도금</td><td>0.05~0.2</td><td>나무·종이·고무</td><td>0.85~0.95</td></tr>
+              <tr><td>흑체 페인트(무광 검정)</td><td>0.95~0.98</td><td>물·유리(표면)</td><td>0.9~0.96</td></tr>
+              <tr><td>검정 전기 테이프(참조용)</td><td>0.95 근처(제품별 확인)</td><td>세라믹·내화물</td><td>0.8~0.95</td></tr>
+              <tr><td>탄소 강(흑피, 100 °C+)</td><td>0.8~0.9</td><td>Tu(비행체)·Ti 합금(산화)</td><td>0.6~0.8</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">참고용 문헌값이다. 같은 재료라도 표면 처리·산화·거칠기·온도에 따라 크게 달라지므로, 정량 측정 전에는 반드시 그 표면의 ε을 테이프법이나 열전대 교차법으로 직접 확인한다(표 4-6).</p>
+        </figure>
+        <h3 id="s4-3">4-3 방사율·반사 온도를 얻는 네 가지 방법</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-6. 방사율 ε과 반사 온도 T_refl을 얻는 네 가지 방법 — 장점·한계·언제 쓰나</caption>
+            <thead><tr><th scope="col">방법</th><th scope="col">하는 일</th><th scope="col">장점</th><th scope="col">한계</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>참조 방사율 재료법(테이프법)</td><td>ε을 아는 검정 테이프를 붙이고, 테이프가 읽는 온도와 표면이 같아질 때까지 카메라 ε을 바꾼다</td><td>간단·빠름, 같은 카메라로 현장에서</td><td>테이프가 표면을 식힌다(전도), 곡면·거친 면엔 못 붙음</td><td>정지 시험물·시험부 정온점</td></tr>
+              <tr><td>열전대 교차법(접촉 기준)</td><td>표면에 접촉 열전대로 참 온도를 잰 뒤, 카메라 ε을 그 온도에 맞춘다</td><td>참 온도를 따로 안다·가장 신뢰</td><td>접촉점이 열을 빼앗음, 열전대 자체 불확도</td><td>시험부·교정·검증</td></tr>
+              <tr><td>에미시미터(적분구)</td><td>적분구 안에서 시료의 반사율을 재 ε = 1 − ρ</td><td>빠름·시료 손상 없음</td><td>한 대역(보통 8~14 µm) 전체 ε만, 실제 표면과 차이</td><td>재료 데이터베이스</td></tr>
+              <tr><td>반사판법(호일)</td><td>주름진 알루미늄 호일을 표면 가까이 두고 그 안의 방사 온도를 T_refl로 삼는다</td><td>간단, 저ε 표면의 반사 오차를 크게 줄임</td><td>호일이 주변을 가려 실제 환경과 다를 수 있음</td><td>금속·주석 냉연강판 등 저ε 표면</td></tr>
+              <tr><td>두 기준 온도법(2점)</td><td>두 온도(또는 두 흑체)로 ε과 T_refl을 동시에 푼다</td><td>실시간, 별도 재료 없음</td><td>두 영역의 실제 온도가 같아야 함</td><td>정지·균일 표면, 온라인 조정</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">정밀 측정에서는 보통 「테이프법으로 ε을 잡고 → 반사판법으로 T_refl을 잡고 → 열전대 교차로 확인」 순서로 한다.</p>
+        </figure>
+        <p>T<sub>refl</sub>은 ε이 높은 표면(ε 0.9↑)에서는 거의 영향이 없지만, <strong>ε이 0.1~0.2로 낮은 금속에서는 지배적</strong>이다. 그림 4-14(자체 계산)는 500 °C·ε 0.1인 표면에서 주변이 20 °C라고 두었는데 실제 반사원이 200 °C이면 <strong>+635 °C</strong>나 높게 읽는 것을 보여 준다. 반대로 실제보다 높게 잡은 T<sub>refl</sub>은 낮게 읽힌다 — 그래서 <strong>저ε 표면은 반사판법으로 T<sub>refl</sub>을 반드시 재야 한다</strong>.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-own4-reflected-error.png" width="2400" height="1200" loading="lazy" decoding="async" alt="반사 겉보기 온도 오류 그래프(ε별, 참 온도 500 °C)">
+          <figcaption>그림 4-14. 반사 겉보기 온도 오류(자체 계산) — 참 온도 500 °C, 카메라에는 T_refl = 20 °C를 입력했는데 실제 반사원 온도가 0~200 °C로 변할 때 표시 온도 오차. ε = 0.9(파랑)는 200 °C에서도 +9 °C지만, ε = 0.1(빨강)은 +635 °C나 높게 읽는다. 반사 온도가 낮은 금속의 온도 오차를 지배한다. <span class="fig-src-line">자체 계산 · ir_thermography_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>T_refl</b> = 반사 겉보기 온도 — 표면이 비추는 주변의 등가 흑체 온도 · <b>ε</b> = 표면 방사율</span></figcaption>
+        </figure>
+        <div class="callout"><strong>현장 3줄 요약 — 방사율·반사</strong><br>
+① 표면이 <strong>금속의 닦은 면</strong>이면 ε을 문헌값으로 쓰지 말고 테이프법·열전대 교차로 직접 잰다. ② ε이 0.3 미만이면 <strong>T<sub>refl</sub>을 반사판법으로 측정</strong>하고, 코팅(흑체 페인트·고방사율 테이프)이 가능하면 코팅한다. ③ <strong>시선 각도는 30° 이내</strong>(최대 60°), 열원·램프·창문이 표면에 비치지 않게 가리거나 시선을 옮긴다. 방사율을 모르면 어떤 카메라도 ±10 °C를 보장할 수 없다.</div>
+
+        <h2 id="sec5">5. 2색/비율 고온계 — 방사율을 지우는 방법</h2>
+        <h3 id="s5-1">5-1 그림 먼저 — 두 파장대의 비를 재는 장치</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f09-two-color-setup.jpg" width="1800" height="614" loading="lazy" decoding="async" alt="2색 열화상 장치 사진과 두 대역 효율 그래프">
+          <figcaption>그림 4-15. 2색(비율) 열화상 장치 — (a) 이분색 거울(dichroic mirror)로 물체의 빛을 두 갈래로 나눠, 서로 다른 필터를 단 두 대의 InGaAs 카메라(1350~1580 nm와 1620~1800 nm)에 맺는다. (b) 두 갈래의 합성 효율(combined efficiency) — 두 대역이 겹치지 않고 나란히 놓여 있다. <span class="fig-src-line">K. Schwarzkopf, R. Rothfelder, M. Rasch &amp; M. Schmidt, <i>Sensors</i> 23(10) 4908 (2023), Fig 1 · doi:10.3390/s23104908 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Object</b> = 측정 물체 · <b>Dichroic</b> = 이분색 거울 — 파장에 따라 반사·투과를 나눈다 · <b>Camera 1 (1350–1580 nm)</b> = 카메라 1 — 1.35~1.58 µm 대역 InGaAs · <b>Camera 2 (1620–1800 nm)</b> = 카메라 2 — 1.62~1.80 µm 대역 InGaAs · <b>Combined Efficiency vs. Wavelength</b> = 파장에 따른 합성 효율 · <b>Beam Path 1 / Beam Path 2</b> = 광로 1 / 광로 2</span></figcaption>
+        </figure>
+        <p>4부에서 보았듯 1색(단일 대역) 측정은 ε을 모르면 틀린다. 그런데 <strong>두 파장대의 복사 비</strong>를 재면 ε이 거의 지워진다. 같은 온도에서 두 대역의 플랑크 값이 <strong>온도에 따라 다른 비율로 변하기</strong> 때문이다 — 비는 온도에 따라 크게 변하고, ε의 크기는 두 항에 똑같이 곱해져 나뉘어 사라진다. 이것이 <strong>2색(비율) 고온계</strong>의 원리다.</p>
+        <div class="callout">
+          <strong>식 (7) — 2색(비율) 고온계 — 비에서 온도로</strong><br>
+          <img src="assets/img/meas-ch04-eq07.svg" alt="식 (7)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          두 대역(λ<sub>1</sub>, λ<sub>2</sub>)의 복사휘도 비 R [—]과 온도 T [K]의 관계다(빈 근사, 좁은 대역). ε<sub>1</sub>/ε<sub>2</sub>가 1이면 ε의 크기는 완전히 사라지고 <strong>λ<sub>1</sub>·λ<sub>2</sub>·R만으로 T가 정해진다</strong>. 두 파장의 간격이 멀수록(λ<sub>1</sub>−λ<sub>2</sub>가 클수록) ε 비 오차와 검출기 잡음에 대한 민감도가 작아지지만, 두 대역의 신호 세기가 달라져 검출기가 포화되지 않아야 한다. 실제 카메라는 광대역 필터를 쓰므로 식 (3)처럼 대역을 적분해 비를 계산한다(그림 4-16).
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f10-two-color-calibration.png" width="1300" height="1070" loading="lazy" decoding="async" alt="2색 열화상 교정 곡선(비 vs 온도, T = 1391r − 145)">
+          <figcaption>그림 4-16. 2색 열화상의 교정 곡선 — 비(intensity ratio)와 온도. 검은 점이 실험값, 빨간 직선이 맞춘 함수 T = 1391·r − 145 [K]다. 700~1400 K에서 비는 0.62~1.1 사이로 거의 직선이다. 온도를 알면 비가 정해지고, 비를 재면 온도가 나온다. <span class="fig-src-line">K. Schwarzkopf et al., <i>Sensors</i> 23(10) 4908 (2023), Fig 2 · doi:10.3390/s23104908 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Calibration Curve</b> = 교정 곡선 · <b>Experiments</b> = 실험값 · <b>Fitted Curve Function</b> = 맞춤 함수(직선) · <b>Temperature [K]</b> = 온도 [K] · <b>Intensity Ratio</b> = 세기 비 R</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f11-two-color-checkerboard.jpg" width="1800" height="595" loading="lazy" decoding="async" alt="방사율이 다른 격자판의 2색 열화상 결과(세기 화상 두 장과 균일한 온도 화상)">
+          <figcaption>그림 4-17. 방사율이 다른 격자판(체커보드)으로 시험한 2색 열화상 — 798 K로 데운 판에 레이저로 표시한 어두운 칸과 밝은 칸이 방사율이 다르다. (a)·(b) 두 카메라의 세기 화상은 격자 무늬가 보이지만, (c) 온도 화상은 균일한 T̄ = 806.29 K이다. 1색 화상이라면 방사율 차가 온도 차로 보였을 것이다. <span class="fig-src-line">K. Schwarzkopf et al., <i>Sensors</i> 23(10) 4908 (2023), Fig 7 · doi:10.3390/s23104908 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Camera 1 (1350–1580 nm)</b> = 카메라 1 — 1.35~1.58 µm 세기 · <b>Camera 2 (1620–1800 nm)</b> = 카메라 2 — 1.62~1.80 µm 세기 · <b>Temperature Plot</b> = 온도 화상 · <b>a.u.</b> = 임의 단위 · <b>pxl</b> = 픽셀 · <b>T̄</b> = 평균 온도</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f12-dual-color-vs-standard.png" width="1600" height="950" loading="lazy" decoding="async" alt="2색 온도와 표준 1색 온도의 방사율별 정확도 비교 그래프">
+          <figcaption>그림 4-18. 2색(dual-color)과 표준 1색 열화상의 성능 비교 — 가로축은 국소 평균 방사율(0.2~0.9), 세로축은 온도. 검은 화살표는 참 온도(±5 % 띠), 파란 점은 2색 온도 T_dc, 주황 삼각은 표준 1색 온도 T_sc(방사율에 −40 % 계통 오차를 넣은 경우). 텅스텐·C–C 복합재·흑연·GH536 초내열합금 모두에서 1색은 방사율 오류를 그대로 따라 1000~3000 °C로 치솟지만, 2색은 참 온도 근처에 붙는다. <span class="fig-src-line">M. De Cesare, L. Savino, A. Del Vecchio, F. Di Carolo, M. Musto, U. Galietti &amp; G. Rotondo, <i>Applied Sciences</i> 11(4) 1385 (2021), Fig 12 · doi:10.3390/app11041385 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>T_real with a 5% error bar</b> = 참 온도(±5 % 오차 띠) · <b>T_dc</b> = 2색(dual-color) 온도 · <b>T_sc with a systematic error of −40% on the emissivity value</b> = 표준(1색) 온도 — 방사율에 −40 % 계통 오차 · <b>local average emissivity</b> = 국소 평균 방사율 · <b>Tungsten / C–C composite / Graphite / GH536</b> = 텅스텐 / 탄소-탄소 복합재 / 흑연 / GH536 초내열합금</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f13-hypersonic-jet-temp.png" width="1500" height="1130" loading="lazy" decoding="async" alt="초음속 제트를 맞은 시료의 온도 이력 그래프">
+          <figcaption>그림 4-19. 초음속 제트(플라즈마 풍동)를 맞은 시료 표면의 온도 이력 — 검은 점이 2색으로 읽은 온도, 빨간 원이 열유속이 가장 커지는 순간의 점이다. 이 곡선에서 수치적으로 열유속을 뽑아 낸다. 고속·고온·비정상 조건에서 2색 고온계가 어떻게 쓰이는지 보여 주는 실측 예다. <span class="fig-src-line">M. De Cesare et al., <i>Applied Sciences</i> 11(4) 1385 (2021), Fig 9 · doi:10.3390/app11041385 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Temperature</b> = 온도 [°C] · <b>Time</b> = 시간 [s] · <b>Sampled temperature trend</b> = 샘플링한 온도 이력 · <b>Conservative temperature trend</b> = 보수적(상한) 온도 이력</span></figcaption>
+        </figure>
+        <p>2색 고온계의 장점은 분명하다. <strong>ε의 크기를 모르는</strong> 용융 금속·화염·고온 복합재·초음속 제트에서 1색보다 훨씬 정확하고, 거리가 변해 신호가 약해져도 <strong>비는 거의 변하지 않으며</strong>(거리 무관), 창이 부분적으로 오염돼도 비가 유지된다. 이 장의 자체 계산(그림 4-20)은 반대로 <strong>2색 고온계의 약점</strong>을 보여 준다 — ε<sub>1</sub>/ε<sub>2</sub>가 5 % 어긋나면 1200 K에서 ±50 K가 틀린다. 「ε을 지운다」는 것은 <strong>ε의 크기</strong>를 지우는 것이지 <strong>두 대역의 ε 차이</strong>까지 지우는 것은 아니다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-own5-two-color-ratio.png" width="2400" height="1200" loading="lazy" decoding="async" alt="2색 고온계의 방사율 비 오류에 따른 온도 오차 그래프">
+          <figcaption>그림 4-20. 2색 고온계의 오차(자체 계산) — 대역 1.35–1.58 / 1.62–1.80 µm, 방사율 비 ε1/ε2가 0.90·0.95·1.05·1.10일 때 온도 오차. 1200 K에서 ε1/ε2 = 0.95면 −51.8 K, 1.05면 +53.7 K다. 오차는 온도가 오를수록 커진다 — 짧은 파장에서 플랑크 곡선이 더 가파르기 때문이다. <span class="fig-src-line">자체 계산 · ir_thermography_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ε1/ε2</b> = 두 대역의 방사율 비(파장 의존 방사율의 차이) · <b>T</b> = 참 온도 [K]</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-7. 1색 고온계 vs 2색 고온계 — 무엇이 지워지고 무엇이 남나</caption>
+            <thead><tr><th scope="col">오차원</th><th scope="col">1색(광대역) 열화상</th><th scope="col">2색(비율) 고온계</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td>방사율 크기 ε</td><td>그대로 온도 오차(수십~수백 K)</td><td>거의 사라짐(비에서 약분)</td><td>2색의 존재 이유</td></tr>
+              <tr><td>방사율의 파장 의존 ε₁/ε₂</td><td>무관(한 대역)</td><td>남는다 — 5 %면 1200 K에서 ±50 K</td><td>회색체 가정이 아니면 편향</td></tr>
+              <tr><td>거리·신호 감쇠</td><td>복사 감쇠 → 낮게 읽음</td><td>비가 유지 → 거의 무관</td><td>창·필터의 오염에도 강함</td></tr>
+              <tr><td>대기·연기</td><td>흡수하면 낮게 읽음</td><td>두 대역이 함께 흡수되면 상쇄</td><td>선택적 흡수(CO₂ 4.3 µm 등)는 피한다</td></tr>
+              <tr><td>검출기 잡음·비선형</td><td>NETD로 직접</td><td>두 대역 신호의 비 → 잡음이 나뉘어 커짐</td><td>저온에서 신호가 작아 불리</td></tr>
+              <tr><td>저온 성능</td><td>LWIR에서 수 mK~수십 mK</td><td>SWIR 2색은 250~400 °C 아래에 약함</td><td>2색은 고온용</td></tr>
+              <tr><td>공간 분해</td><td>전체 2D 온도장</td><td>두 카메라 정렬 필요(또는 2대역 FPA)</td><td>분해능·정렬이 과제</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">2색 고온계는 「방사율의 크기」를 지우는 도구이지 「방사율의 파장 의존」까지 지우는 도구가 아니다. 정량 2색에는 대역별 ε 비가 필요하다.</p>
+        </figure>
+
+        <h2 id="sec6">6. 검출기 — 비냉각 마이크로볼로미터 vs 냉각 광자검출기</h2>
+        <h3 id="s6-1">6-1 그림 먼저 — 마이크로볼로미터 픽셀의 구조</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f14-microbolometer-pixel.jpg" width="1500" height="1295" loading="lazy" decoding="async" alt="마이크로볼로미터 픽셀 단면 모식도와 3차원 투시도">
+          <figcaption>그림 4-21. CMOS 호환 알루미늄 마이크로볼로미터 픽셀의 단면 모식도(확대 상자가 3차원 투시) — 적외선(IR radiation)을 받는 <strong>흡수막(absorbing membrane)</strong>과 <strong>서미스터(thermistor)</strong>, 열을 거의 흘리지 않도록 가느다랗게 만든 <strong>지지 다리(supporting legs)</strong>, 그 아래 <strong>반사막(reflector)</strong>이 반사 형 공진기를 만든다. 오른쪽 아래에 MOS 스위치(읽기 회로)가 MOS 게이트·금속층으로 들어 있다. <span class="fig-src-line">L. Yu, Y. Guo, H. Zhu, M. Luo, P. Han &amp; X. Ji, <i>Micromachines</i> 11(9) 800 (2020), Fig 3 · doi:10.3390/mi11090800 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>IR radiation</b> = 적외선 복사 · <b>Absorber</b> = 흡수막 — 복사를 흡수해 열로 바꾼다 · <b>Thermistor</b> = 서미스터 — 온도가 오르면 저항이 바뀐다 · <b>Supporting legs</b> = 지지 다리 — 열전도를 줄이려 가늘게 · <b>Si substrate</b> = 실리콘 기판 · <b>Metal 1/2/3</b> = 금속 배선층 · <b>Gate SiO₂</b> = 게이트 산화막 · <b>Poly Si</b> = 다결정 실리콘 · <b>W</b> = 텅스텐 플러그 · <b>Al</b> = 알루미늄 · <b>Si₃N₄</b> = 질화규소</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f15-microbolometer-3d.jpg" width="1500" height="1354" loading="lazy" decoding="async" alt="마이크로볼로미터 픽셀의 3차원 분해도">
+          <figcaption>그림 4-22. 마이크로볼로미터 픽셀의 3차원 분해도 — 위에서 <strong>감지 재료 코팅(sensing material coating)</strong> → <strong>지지 다리(support leg)</strong> → <strong>실리콘 기판(silicon substrate)</strong>. 가운데 그림은 지지 막(support membrane)과 <strong>감지 저항(sensing resistor)</strong>, 아래 <strong>반사 코팅(reflective coating)</strong>이고, 맨 아래는 <strong>MOS 스위치</strong>와 금속 배선(metal tracks)이다. 얇은 막이 다리 위에 공중에 떠 있어, 복사가 데운 만큼 온도가 쉽게 오른다. <span class="fig-src-line">S. Fusetto, A. Aprile, P. Malcovati &amp; E. Bonizzoni, <i>Sensors</i> 23(5) 2727 (2023), Fig 2 · doi:10.3390/s23052727 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Sensing Material Coating</b> = 감지 재료 코팅(VOx·a-Si 등) · <b>Support Leg</b> = 지지 다리 · <b>Silicon Substrate</b> = 실리콘 기판 · <b>Support Membrane</b> = 지지 막 · <b>Sensing Resistor</b> = 감지 저항 · <b>Reflective Coating</b> = 반사 코팅(광학 공진기) · <b>MOS Switch</b> = MOS 스위치 · <b>Metal Tracks</b> = 금속 배선</span></figcaption>
+        </figure>
+        <p><strong>마이크로볼로미터</strong>는 열검출기다. 복사가 얇은 막을 데우면 막의 온도가 오르고(ΔT = εP/G, G는 열컨덕턴스), 서미스터의 저항이 바뀐다(저항온도계수 TCR, VOx는 2~3 %/K). 이 저항 변화를 MOS 스위치·읽기 회로(ROIC, readout integrated circuit)로 읽어 픽셀마다 DN으로 바꾼다. <strong>냉각이 필요 없다</strong>(300 K 동작)는 것이 최대의 장점이고, 대신 감도·속도가 냉각형보다 떨어지며 <strong>진공 패키징</strong>(1 Pa 이하)이 필수다 — 공기로 열이 새면 어느 픽셀도 데워지지 않는다. 그림 4-21·4-22의 얇은 막이 바로 그 이유다.</p>
+        <h3 id="s6-2">6-2 광자검출기 — 냉각한다는 것은</h3>
+        <p>반면 <strong>광자검출기</strong>(photon detector)는 빛의 입자가 전자를 들뜨게 하는 성질을 쓴다. 밴드갭(또는 양자우물의 전이 에너지)보다 큰 에너지의 광자만 반응하므로 <strong>컷오프 파장</strong>이 있고, 열에너지(k<sub>B</sub>T)로 전자가 저절로 들뜨지 않게 하려면 <strong>검출기를 차갑게 식혀야</strong> 한다(77 K 액체질소 냉각, 스털링 냉동기, 150 K HOT까지).</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f18-qwip-band.png" width="504" height="550" loading="lazy" decoding="async" alt="QWIP 양자우물의 에너지 띠 다이어그램(E1→E2 전이)">
+          <figcaption>그림 4-23. 양자우물 적외선 검출기(QWIP)의 에너지 띠 — 우물(파란 장벽 사이) 안에 있는 전자 상태 E₁(바닥) → E₂(들뜬) 사이의 전이 에너지가 검출 파장을 정한다. 입사 광자가 E₁ → E₂로 전자를 올리면 전류가 생긴다. 밴드갭이 아니라 양자우물의 두께로 파장을 설계하므로 8~14 µm(LWIR)에 맞추기 쉽다. <span class="fig-src-line">C. Downs &amp; T. E. Vandervelde, <i>Sensors</i> 13(4) 5054 (2013), Fig 3 · doi:10.3390/s130405054 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>E₁</b> = 양자우물의 바닥 상태(전자의 출발점) · <b>E₂</b> = 들뜬 상태(전자가 도달하는 곳) · <b>Conduction band</b> = 전도 띠 · <b>Valence band</b> = 원자가 띠</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f17-absorption-bandgap.png" width="1500" height="1242" loading="lazy" decoding="async" alt="반도체 IR 검출기 재료의 흡수계수 대 밴드갭 에너지">
+          <figcaption>그림 4-24. 반도체 IR 검출기 재료의 흡수계수–밴드갭 에너지 — 가로축이 밴드갭 [eV], 위 축이 대응하는 컷오프 파장 [µm](1.24/λ). HgCdTe(붉은 점선)는 조성으로 0.1~1.5 eV를 덮어 SWIR~VLWIR을 모두 낼 수 있고, InAs/GaSb 제2종 초격자(InAs/GaSb T2SL), InAs/InAsSb, PbS CQD, 전이금속 이황화물(TMD)·흑린·MoS₂(2D)가 그 뒤를 잇는다. 밴드갭이 작을수록 긴 파장을 보지만 열잡음이 커져 더 차갑게 식혀야 한다. <span class="fig-src-line">A. Rogalski, M. Kopytko, W. Hu &amp; P. Martyniuk, <i>Sensors</i> 23(17) 7564 (2023), Fig 1 · doi:10.3390/s23177564 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Absorption coefficient</b> = 흡수계수 [cm⁻¹] · <b>Energy gap</b> = 밴드갭 에너지 [eV] · <b>Wavelength</b> = 컷오프 파장 [µm] · <b>Bulk</b> = 벌크 재료 · <b>Monolayers</b> = 단층(2차원) 재료 · <b>HgCdTe</b> = 수은-카드뮴-텔루륨(MCT)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f16-detectivity-commercial.png" width="1500" height="1167" loading="lazy" decoding="async" alt="상용 IR 검출기의 상온 분광 검출능 곡선(D*)">
+          <figcaption>그림 4-25. 상온(RT = 300 K)에서 상용 IR 검출기의 분광 검출능 D*(λ) — PV-Si·PV-Ge·PV-InGaAs(단파), PC-PbS·PC-PbSe(중파), PV-HgCdTe, 그리고 T2SL 기반 IB QCIP·2D 재료·CQD, 이론 한계(배경 한계, BLIP) 곡선. 상온에서도 1~5 µm대는 D*가 10¹⁰~10¹² cm·Hz^½/W에 이르지만, 10 µm를 넘으면 급격히 떨어진다. 그래서 LWIR 고성능은 냉각형이, 상온 LWIR은 마이크로볼로미터가 맡는다. <span class="fig-src-line">A. Rogalski et al., <i>Sensors</i> 23(17) 7564 (2023), Fig 7 · doi:10.3390/s23177564 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>D* [cm Hz^½/W]</b> = 비탐지도(검출능) — 면적·대역으로 정규화한 감도 · <b>Wavelength</b> = 파장 [µm] · <b>Room-temperature operation</b> = 상온 동작 영역 · <b>HgCdTe</b> = MCT · <b>T2SL</b> = 제2종 초격자 · <b>CQD</b> = 콜로이드 양자점</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-8. IR 검출기 6종 비교 — 원리·파장·동작 온도·특징</caption>
+            <thead><tr><th scope="col">검출기</th><th scope="col">원리</th><th scope="col">대역 [µm]</th><th scope="col">동작 온도</th><th scope="col">대표 NETD·감도</th><th scope="col">특징·주 용도</th></tr></thead>
+            <tbody>
+              <tr><td>마이크로볼로미터 (VOx·a-Si)</td><td>열검출 — 서미스터 저항</td><td>LWIR 8~14 (일부 3~5)</td><td>300 K (비냉각)</td><td>NETD 20~50 mK (f/1)</td><td>값싸고 작다, 셔터·NUC 필요, 상온~300 °C</td></tr>
+              <tr><td>InSb</td><td>광자 — 밴드갭 전이</td><td>MWIR 3~5</td><td>77 K (LN₂/스털링)</td><td>NETD 10~25 mK</td><td>MWIR의 표준, 고속·고온, 포화 전하 작음</td></tr>
+              <tr><td>HgCdTe (MCT)</td><td>광자 — 조성 조절 밴드갭</td><td>SWIR~LWIR (λc 2~14)</td><td>77~150 K</td><td>NETD 10~20 mK</td><td>양자효율 높고 파장 조절, 비싸고 균일도 과제</td></tr>
+              <tr><td>QWIP</td><td>광자 — 양자우물 간 전이</td><td>MWIR/LWIR (8~14)</td><td>60~77 K</td><td>NETD 15~30 mK</td><td>균일도 좋고 큰 배열, 양자효율 낮고 수직 입사 흡수 안 됨</td></tr>
+              <tr><td>T2SL (InAs/GaSb·InAs/InAsSb)</td><td>광자 — 제2종 초격자</td><td>MWIR~LWIR</td><td>77~150 K (HOT)</td><td>NETD 15~30 mK</td><td>InSb·MCT 대안, HOT화·대면적, 성숙도는 진행 중</td></tr>
+              <tr><td>InGaAs</td><td>광자 — 밴드갭 (0.9~1.7 µm)</td><td>SWIR 0.9~1.7</td><td>300 K 또는 TE 냉각</td><td>고감도·고속</td><td>고온 금속·2색 고온계·라인 스캔, 1 kHz 이상</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">NETD 수치는 대표적 카메라급(f/1~f/2, 300 K 배경) 값이다. 검출기 재료·픽셀 크기·읽기 회로·냉각 방식에 따라 달라진다.</p>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-9. 열검출기 vs 광자검출기 — 무엇을 얻고 무엇을 포기하나</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">열검출기 (마이크로볼로미터·열전퇴)</th><th scope="col">광자검출기 (InSb·MCT·QWIP·T2SL)</th></tr></thead>
+            <tbody>
+              <tr><td>반응 기구</td><td>흡수한 에너지 → 막의 온도 상승 → 저항 변화</td><td>광자 → 전자-홀쌍(또는 양자우물 전이) → 전류</td></tr>
+              <tr><td>파장 선택</td><td>흡수 코팅·공진기로 넓은 대역(LWIR)</td><td>밴드갭·양자우물·필터로 대역 선택</td></tr>
+              <tr><td>냉각</td><td>불필요(300 K)</td><td>77 K 냉각(스털링·LN₂·TE) 또는 HOT 150 K</td></tr>
+              <tr><td>응답 속도</td><td>ms~수십 ms (열시정수)</td><td>µs~ns (전자 전이)</td></tr>
+              <tr><td>감도(NETD)</td><td>20~50 mK</td><td>10~25 mK (배경 한계 가까움)</td></tr>
+              <tr><td>균일도·가격</td><td>균일도 낮음(NUC 필수)·값싸다</td><td>균일도·가격 문제, 큰 배열 비싸다</td></tr>
+              <tr><td>쓰는 곳</td><td>상온~200 °C, 현장·휴대·전기·건축·풍동</td><td>고온·고속·고정밀, 천문·군사·연구</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">이 장의 풍동·엔진 적용(11부)에서는 표면 온도 범위와 촬영 속도, 예산에 따라 둘을 고른다.</p>
+        </figure>
+
+        <h2 id="sec7">7. 성능 지표 — NETD · IFOV · FOV · 프레임레이트</h2>
+        <h3 id="s7-1">7-1 그림 먼저 — IFOV와 FOV의 기하</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-c02-ifov-geometry.png" width="2400" height="1047" loading="lazy" decoding="async" alt="IFOV·FOV 기하 개념도(카메라·화각·픽셀 스폿)">
+          <figcaption>그림 4-26. IFOV·FOV 기하 개념도 — 시야(FOV)는 배열 전체가 보는 각, IFOV는 픽셀 하나가 보는 각이다. 초점거리 f [mm], 픽셀 간격 p [µm], 배열 N×M일 때 IFOV = p/f [rad], FOV = 2·arctan(N·p/(2f))다. 거리 L [m]에서 1픽셀이 덮는 스폿 폭은 W = IFOV·L [m]이고, 거리÷스폿의 비(D:S)는 1/IFOV다. 가장자리 평균 오차를 1 % 안쪽으로 두려면 최소 측정 스폿은 3×3 픽셀 = 3W다. <span class="fig-src-line">자체 계산 · ir_thermography_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>FOV</b> = 시야(field of view) — 배열 전체의 화각 [°] · <b>IFOV</b> = 순간시야(instantaneous IFOV) — 1픽셀의 화각 [mrad] · <b>W = IFOV·L</b> = 거리 L에서 1픽셀이 덮는 폭 [m] · <b>D:S</b> = 거리 대 스폿 비(distance-to-spot ratio) = 1/IFOV · <b>최소 측정 스폿</b> = 가장자리 평균 오차 < 1 %가 되는 3×3 픽셀 폭 = 3W</span></figcaption>
+        </figure>
+        <p>IFOV(instantaneous field of view)는 <strong>카메라가 해상할 수 있는 가장 작은 각</strong>이다. IFOV보다 작은 물체는 1픽셀 안에 들어가 주변과 평균돼 버린다(partial filling). 그래서 <strong>측정 스폿 지름은 최소 3×3 픽셀</strong>이어야 하고, 초점이 안 맞아도(blur) 스폿이 커진다. FOV는 한 프레임에 보이는 전체 화각으로, 넓히려면 초점거리를 줄이거나 큰 배열을 쓰면 되지만 IFOV는 그만큼 나빠진다 — <strong>화각과 공간 분해능은 맞바꾸는 관계</strong>다.</p>
+        <div class="callout">
+          <strong>식 (8) — NETD와 온도 감도 — 잡음이 온도로 몇 도인가</strong><br>
+          <img src="assets/img/meas-ch04-eq08.svg" alt="식 (8)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          NETD(noise equivalent temperature difference) [K]는 흑체를 약간 다른 두 온도 T<sub>1</sub>·T<sub>2</sub>로 데워 두고 두 신호의 차(∂S/∂T, SiTF·온도)와 픽셀 잡음 σ<sub>n</sub> [DN]의 비다. 신호대잡음비 SNR = 1이 되는 최소 온도차, 즉 <strong>시간 잡음</strong>이 만드는 온도 한계다(VDI/VDE 5585는 k=1, 68.3 % 신뢰로 정의한다). NETD는 온도에 따라 달라진다 — 복사 감도 ∂L/∂T가 고온에서 커지므로, 300 K에서 40 mK인 카메라도 800 K에서는 ~10 mK 수준이 된다(예제 4). σ<sub>temp</sub>는 100프레임 이상의 시간 표준편차, σ<sub>spat</sub>은 한 프레임 안의 공간 표준편차다.
+        </div>
+        <div class="callout">
+          <strong>식 (9) — IFOV · FOV · 스폿 폭 · 거리 대 스폿 비</strong><br>
+          <img src="assets/img/meas-ch04-eq09.svg" alt="식 (9)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          픽셀 간격 p [µm], 초점거리 f [mm]일 때 IFOV [rad] = p/f(p[µm]/f[mm]는 mrad이다: 12 µm/25 mm = 0.48 mrad). FOV [°]는 N×p 배열의 폭 N·p를 거리 f에서 본 각이다. 거리 L [m]에서 1픽셀 스폿 W = IFOV·L [m]이고, 거리÷스폿(L/W) = 1/IFOV가 흔히 말하는 「D:S 비」다. 예: 640×512·12 µm·f 25 mm → IFOV 0.48 mrad, FOV 17.5°×14.0°, 5 m에서 스폿 2.4 mm, D:S ≈ 2,083:1.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f19-netd-trend.png" width="1400" height="792" loading="lazy" decoding="async" alt="마이크로볼로미터 NETD의 연도별 추세 그래프">
+          <figcaption>그림 4-27. 마이크로볼로미터의 NETD 추세 — 2006~2022년 주요 연구 보고값(년도별, 세로축 로그). 초기 수십~수백 mK에서 최근에는 10 mK 안쪽으로 내려왔고, 픽셀 크기·열컨덕턴스·흡수율을 함께 줄여 오늘의 비냉각 카메라가 상용화됐다. <span class="fig-src-line">S. Fusetto et al., <i>Sensors</i> 23(5) 2727 (2023), Fig 4 · doi:10.3390/s23052727 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>NETD [mK]</b> = NETD [mK] · <b>Year</b> = 연도 · <b>Reported by</b> = 보고 연구</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f20-spectral-response-tau2.png" width="1500" height="738" loading="lazy" decoding="async" alt="FLIR Tau 2 카메라 코어와 렌즈의 분광 응답 곡선">
+          <figcaption>그림 4-28. 비냉각 열화상 카메라(FLIR Tau 2 코어)와 렌즈(Umicore F#1.25, f=60 mm)의 분광 응답 — 가로축 파장 [µm]. 검출기·렌즈·필터를 합친 실제 통과 대역이 LWIR 7.5~13.5 µm에 놓여 있다. 카메라의 사양표에 적힌 「LWIR」는 이렇게 <strong>렌즈·필터·검출기가 합쳐진</strong> 응답이다. <span class="fig-src-line">K. Sommer, B. Plez, J. Cohen-Tanugi, S. Dagoret-Campagne, M. Moniez, J. Neveu et al., <i>Sensors</i> 24(14) 4498 (2024), Fig 4 · doi:10.3390/s24144498 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Transmission</b> = 투과율 [%] · <b>Wavelength</b> = 파장 [µm] · <b>Camera core</b> = 카메라 코어(검출기) · <b>Lens</b> = 렌즈</span></figcaption>
+        </figure>
+        <p>그림 4-29(자체 계산)는 「IFOV가 거리에서 얼마나 되는가」를 그린 것이다. 같은 5 m 거리라도 320×240·17 µm·f 12 mm의 광시야 렌즈는 스폿이 7.1 mm인 반면, 1280×1024·10 µm·f 50 mm는 1.0 mm밖에 안 된다 — <strong>같은 「640급 12 µm」 카메라도 초점거리가 2배면 스폿이 절반</strong>이다. 현장에서 「몇 도까지 잴 수 있나」를 묻기 전에 「스폿이 몇 mm인가」를 먼저 계산해야 한다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-own7-ifov-spot.png" width="2400" height="1200" loading="lazy" decoding="async" alt="거리별 1픽셀 스폿 폭 그래프(카메라 사양 4종)">
+          <figcaption>그림 4-29. 거리에 따른 1픽셀 스폿 폭(자체 계산, 식 9) — 320×240·17 µm·f 12 mm(IFOV 1.42 mrad), 640×512·12 µm·f 25 mm(0.48 mrad), 640×480·17 µm·f 50 mm(0.34 mrad), 1280×1024·10 µm·f 50 mm(0.20 mrad). 5 m에서 스폿은 각각 7.1·2.4·1.7·1.0 mm다. 측정 스폿은 최소 이 값의 3배(3×3 픽셀)를 봐야 한다. <span class="fig-src-line">자체 계산 · ir_thermography_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>IFOV</b> = 순간시야 [mrad] · <b>W = IFOV·L</b> = 1픽셀이 덮는 폭 [mm]</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-10. 열화상 카메라 성능 지표 — 정의·단위·읽는 법</caption>
+            <thead><tr><th scope="col">지표</th><th scope="col">정의</th><th scope="col">단위</th><th scope="col">대표값</th><th scope="col">읽는 법</th></tr></thead>
+            <tbody>
+              <tr><td>NETD</td><td>흑체 온도차 1 K에 대한 신호/시간 잡음</td><td>mK</td><td>20~50 mK (LWIR)</td><td>시간 잡음 — 작을수록 좋다</td></tr>
+              <tr><td>SiTF</td><td>신호전달함수 ∂S/∂T (DN/K)</td><td>DN/K</td><td>예: 221 K⁻¹ (Bae 2020)</td><td>클수록 온도 감도가 크다</td></tr>
+              <tr><td>IFOV</td><td>1픽셀의 화각 p/f</td><td>mrad</td><td>0.2~1.4 (일반)</td><td>작을수록 공간 분해가 좋다</td></tr>
+              <tr><td>FOV</td><td>배열 전체의 화각</td><td>°</td><td>예: 17.5°×14.0°</td><td>넓으면 담는 영역이 크고 IFOV는 나빠진다</td></tr>
+              <tr><td>D:S</td><td>거리 ÷ 스폿 = 1/IFOV</td><td>:1</td><td>700~5,000:1</td><td>이 비를 넘으면 1픽셀 안에 물체가 다 안 들어간다</td></tr>
+              <tr><td>MRTD</td><td>관측자가 4선 패턴을 50 % 식별하는 온도차</td><td>mK</td><td>NETD보다 3~5배</td><td>관측·탐지 성능 지표, 측정용과 다르다</td></tr>
+              <tr><td>프레임레이트</td><td>초당 프레임 수</td><td>Hz</td><td>30~200 (고속 1~40k)</td><td>움직이는 물체 번짐·시간 분해 결정</td></tr>
+              <tr><td>적분 시간</td><td>검출기가 빛을 쌓는 시간</td><td>µs</td><td>1~20,000 µs</td><td>짧으면 번짐↓·신호↓(잡음↑)</td></tr>
+              <tr><td>NUC</td><td>픽셀별 게인·오프셋 보정</td><td>—</td><td>셔터·흑체 기반</td><td>비균일을 지우는 보정, 드리프트 시 재실시</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">VDI/VDE 5585 Part 1(2018)은 열화상 카메라 특성화에서 NETD를 k=1(68.3 %)로 정의한다. NETD는 배경 온도·f수·적분 시간에 따라 달라지므로 조건과 함께 적어야 한다.</p>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-11. 카메라 사양별 IFOV·FOV·스폿·D:S — 식 (9)로 계산한 예 (ir_camera_ifov_fov.csv)</caption>
+            <thead><tr><th scope="col">카메라 (배열·픽셀·초점거리)</th><th scope="col">IFOV [mrad]</th><th scope="col">FOV [°]</th><th scope="col">1 m 스폿 [mm]</th><th scope="col">5 m 스폿 [mm]</th><th scope="col">D:S (:1)</th></tr></thead>
+            <tbody>
+              <tr><td>320×240 · 17 µm · f 12 mm</td><td>1.417</td><td>25.5 × 19.3</td><td>1.42</td><td>7.08</td><td>706</td></tr>
+              <tr><td>640×512 · 12 µm · f 25 mm</td><td>0.480</td><td>17.5 × 14.0</td><td>0.48</td><td>2.40</td><td>2,083</td></tr>
+              <tr><td>640×480 · 17 µm · f 50 mm</td><td>0.340</td><td>12.4 × 9.3</td><td>0.34</td><td>1.70</td><td>2,941</td></tr>
+              <tr><td>1280×1024 · 10 µm · f 50 mm</td><td>0.200</td><td>14.6 × 11.7</td><td>0.20</td><td>1.00</td><td>5,000</td></tr>
+              <tr><td>320×256 · 30 µm · f 100 mm</td><td>0.300</td><td>5.5 × 4.4</td><td>0.30</td><td>1.50</td><td>3,333</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">스폿은 1픽셀 기준값이다. 측정에 쓸 최소 스폿은 3×3 픽셀, 즉 위 값의 3배로 본다(5 m에서 640×512·f 25 mm는 7.2 mm).</p>
+        </figure>
+
+        <h2 id="sec8">8. 광학계와 창 — Ge · ZnSe · CaF₂ · 사파이어</h2>
+        <h3 id="s8-1">8-1 그림 먼저 — LWIR 렌즈 재료의 투과율</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f21-lwir-lens-transmittance.png" width="1400" height="1141" loading="lazy" decoding="async" alt="LWIR 렌즈 재료 7종의 파장별 투과율 곡선">
+          <figcaption>그림 4-30. LWIR(장파 적외선) 렌즈 재료의 투과율 — 두께 1 mm(As₂Se₃만 1.5 mm). Ge·Si·ZnSe·ZnS·CaF₂·BaF₂·As₂Se₃가 8~14 µm에서 높은 투과율을 보이지만, Si는 10 µm를 넘어가면 내부 흡수로 떨어지고 CaF₂·BaF₂는 8~12 µm까지만 쓴다. 표면 반사(프레넬)가 재료마다 다르므로 실제 투과율은 더 낮다(ZnSe·CaF₂의 낮은 반사가 유리하다). <span class="fig-src-line">S. Ogawa, M. Hanaoka, M. Iwakawa, S. Fukushima &amp; M. Shimatani, <i>Sensors</i> 25(12) 3781 (2025), Fig 1 · doi:10.3390/s25123781 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Transmittance</b> = 투과율 [%] · <b>Wavelength</b> = 파장 [µm] · <b>As₂Se₃ · BaF₂ · CaF₂ · ZnS · ZnSe · Ge · Si</b> = 렌즈 재료 7종</span></figcaption>
+        </figure>
+        <p>렌즈·창 재료는 <strong>투과 대역</strong>으로 고른다. Ge는 8~14 µm(LWIR)의 표준이지만 값비싸고 온도에 따라 초점이 바뀐다(dn/dT 큰 결점). ZnSe는 투과가 좋고 가시광도 통과해 정렬하기 쉽지만 독성이 있고 무르다. Si는 값싸고 단단하지만 10 µm 넘으면 흡수가 있다. CaF₂는 0.2~8 µm로 MWIR·가시광에 좋고, 사파이어(Al₂O₃)는 열전도율과 경도가 좋아 <strong>고온·풍동 창</strong>에 쓰인다. 고굴절률 재료(Ge n≈4.0)는 프레넬 반사만 36 %이므로 <strong>반사방지(AR) 코팅</strong>이 필수다(식 10).</p>
+        <div class="callout">
+          <strong>식 (10) — 프레넬 반사와 창의 투과율</strong><br>
+          <img src="assets/img/meas-ch04-eq10.svg" alt="식 (10)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          굴절률 n인 재질의 표면 하나에서 수직 입사로 반사되는 몫 R<sub>F</sub> [—]다. Ge(n = 4.0)는 R<sub>F</sub> = 0.36(36 %)이라 두 면을 지나면 41 %를 잃는다 — 그래서 AR 코팅을 해 1 % 아래로 낮춘다. 창 두께 d [m] 안의 흡수 α<sub>w</sub> [1/m]까지 넣으면 τ<sub>win</sub> = (1−R<sub>F</sub>)²e<sup>−α_w d</sup>다. <strong>창이 데워지면</strong> τ<sub>win</sub>이 줄고(흡수 증가) 창 자신이 ε<sub>win</sub>σT<sub>win</sub>⁴를 내므로, 측정 방정식(식 6)에 세 번째 항 τ<sub>win</sub>·(창 복사)이 <strong>더 생긴다</strong>. 풍동 창의 온도·투과율은 이력으로 재 두고 빼야 한다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-12. IR 렌즈·창 재료 비교 — 투과 대역·굴절률·장단점</caption>
+            <thead><tr><th scope="col">재료</th><th scope="col">투과 대역 [µm]</th><th scope="col">n (10 µm)</th><th scope="col">경도·내열</th><th scope="col">특징·주 용도</th></tr></thead>
+            <tbody>
+              <tr><td>게르마늄 Ge</td><td>2~14 (LWIR 표준)</td><td>4.00</td><td>중간·가열 시 dn/dT 큼</td><td>LWIR 렌즈의 1순위, 비싸고 온도 민감</td></tr>
+              <tr><td>실리콘 Si</td><td>1.2~10 (10 µm 넘으면 흡수)</td><td>3.42</td><td>단단·내마모</td><td>저가 LWIR 렌즈, 얇게 써야</td></tr>
+              <tr><td>셀렌화아연 ZnSe</td><td>0.6~20</td><td>2.41</td><td>무름·독성</td><td>넓은 대역·가시광 정렬 용이, CO₂ 레이저 광학</td></tr>
+              <tr><td>황화아연 ZnS</td><td>0.4~12</td><td>2.20</td><td>중간·프레스 성형</td><td>값싼 LWIR 렌즈·도광판</td></tr>
+              <tr><td>불화칼슘 CaF₂</td><td>0.2~8 (MWIR)</td><td>1.31</td><td>무름·열충격 약함</td><td>MWIR 렌즈·풍동 창(투과 좋고 반사 적다)</td></tr>
+              <tr><td>사파이어 Al₂O₃</td><td>0.2~5 (MWIR)</td><td>1.7 (MWIR)</td><td>매우 단단·열전도 좋음</td><td>고온·고열유속 풍동 창, 내마모 창</td></tr>
+              <tr><td>불화바륨 BaF₂</td><td>0.2~12 (LWIR 겸용)</td><td>1.40</td><td>무름·흡습</td><td>광대역 창·분광계</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">표는 문헌값(굴절률은 Ogawa 2025의 10 µm 값)을 요약한 것이다. 실제 창은 AR 코팅·두께·온도에 따라 투과율이 달라진다(그림 4-30).</p>
+        </figure>
+        <p>극초음속 풍동에서 창은 <strong>광학 부품이면서 동시에 열·압력 시험편</strong>이다. 마하 6 풍동에서 CaF₂ 창을 쓴 사례(그림 4-35·4-36, 11부)처럼 MWIR 카메라에는 CaF₂·사파이어가, LWIR 카메라에는 ZnSe·Ge가 쓰인다. 창이 뜨거워지면 <strong>① 창 투과율이 줄고 ② 창 자신이 복사를 내 ③ 굴절률이 변해 초점이 어긋난다</strong>. 그래서 풍동에서는 <strong>창 가열이 적은 시험 시간(수십 ms~수 s)에 찍거나, 창을 이중으로 두고 안쪽 창 온도를 재어 보정</strong>한다.</p>
+
+        <h2 id="sec9">9. 현장 교정 — 흑체로 · 테이프법 · 열전대 교차교정</h2>
+        <h3 id="s9-1">9-1 그림 먼저 — 방사 교정 스테이션</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f22-calibration-station.png" width="1500" height="768" loading="lazy" decoding="async" alt="방사 열화상 카메라 교정 스테이션 블록도">
+          <figcaption>그림 4-31. 방사 열화상 카메라의 파라미터를 정하고 교정하는 스테이션의 블록도 — 기후 챔버(climatic chamber) 안에 든 카메라(IR camera), 이를 향한 흑체(blackbody)·기준 온도계, 테이블·제어 컴퓨터. 카메라의 DN이 흑체 온도에 따라 어떻게 변하는지(SiTF)와 잡음(NETD), 비균일(NUC)을 재고, 기준 흑체 두 개로 절대 온도를 맞춘다. <span class="fig-src-line">T. Sosnowski et al., <i>Sensors</i> 24(17) 5831 (2024), Fig 6 · doi:10.3390/s24175831 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Table</b> = 측정 테이블 · <b>IR Camera Module</b> = 적외선 카메라 모듈 · <b>Black Body (reference)</b> = 기준 흑체 · <b>InSb / HgCdTe Sensor</b> = InSb·MCT 검출기 · <b>Reference thermometer</b> = 기준 온도계 · <b>Climatic chamber</b> = 기후 챔버(온·습도 고정)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f23-blackbody-stand.jpg" width="1800" height="764" loading="lazy" decoding="async" alt="시험대의 흑체 사진(a)과 열화상(b)">
+          <figcaption>그림 4-32. 시험대 위의 흑체들 — (a) 서로 다른 온도로 맞춘 흑체(왼쪽)와 그 앞의 카메라, (b) 시험대에서 찍은 열화상으로 카메라 정확도를 확인하는 영상. 밝은 네모가 흑체 개구, 어두운 배경과의 차이가 교정의 기준이 된다. <span class="fig-src-line">T. Sosnowski et al., <i>Sensors</i> 24(17) 5831 (2024), Fig 9 · doi:10.3390/s24175831 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a)</b> = 시험대에 놓인 흑체들 · <b>(b)</b> = 시험대에서 찍은 열화상 — 밝은 네모가 흑체 개구</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f24-large-area-blackbody.jpg" width="1500" height="1102" loading="lazy" decoding="async" alt="이동식 대면적 흑체 시스템의 3차원 투시도와 단면도">
+          <figcaption>그림 4-33. 이동식 대면적 흑체 시스템 — 위는 3차원 투시도, 아래는 단면(흑연·탄소섬유 히터, 단열재, 방열 차폐, 온도 센서). 무게 5 kg, 상온보다 최대 +15 °C까지 올릴 수 있으며, 흑체 온도 균일도와 방사율(0.987)을 실측해 항공 열화상의 기준으로 쓴다. NETD는 36.74 mK로 측정됐다. <span class="fig-src-line">J. Y. Bae et al., <i>Sensors</i> 20(20) 5836 (2020), Fig 1 · doi:10.3390/s20205836 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Black surface</b> = 흑색 방사면(ε 0.987) · <b>Heater</b> = 히터(탄소섬유) · <b>Insulation</b> = 단열재 · <b>Heat shield</b> = 방열 차폐 · <b>Temperature sensor</b> = 온도 센서</span></figcaption>
+        </figure>
+        <p>열화상 카메라의 교정은 한 가지가 아니라 <strong>세 층</strong>이다. ① <strong>방사 교정(radiometric calibration)</strong> — 흑체로 여러 온도를 비춰 DN ↔ 복사휘도(또는 온도) 곡선을 맞추는 일. SiTF 기울기, NETD, 비균일(NUC)을 여기서 얻는다. ② <strong>방사율·반사 온도</strong> — 그 표면의 ε과 T<sub>refl</sub>을 얻는 일(4부). ③ <strong>현장 확인</strong> — 열전대나 테이프로 같은 표면을 한 번 더 재 교차 확인한다. 카메라만 잘 맞춰도 ②가 없으면 절대 온도는 ±수십 도 틀린다 — 그림 4-31~4-33은 ①의 강한 도구다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-13. 흑체로 방사 교정 6단계 — 하는 일과 점검할 것</caption>
+            <thead><tr><th scope="col">단계</th><th scope="col">하는 일</th><th scope="col">입력·측정</th><th scope="col">점검·함정</th></tr></thead>
+            <tbody>
+              <tr><td>① 예열·안정</td><td>챔버·흑체·카메라를 켜고 설정 온도에서 30분~1시간 안정화</td><td>챔버 온도·습도, 카메라 전원</td><td>첫 데이터를 서두르면 드리프트가 교정에 들어간다</td></tr>
+              <tr><td>② NUC·셔터</td><td>흑체를 균일하게 비춰 픽셀별 오프셋·게인을 맞춘다</td><td>균일 흑체(어두운 면)</td><td>셔터는 자주, 비균일이 남으면 온도장에 줄무늬</td></tr>
+              <tr><td>③ SiTF·NETD</td><td>흑체를 ΔT씩 올려 신호 기울기와 잡음 표준편차를 잰다</td><td>DN(T+ΔT)−DN(T), 100프레임 이상</td><td>NETD는 k=1·조건(배경·f수·t_int)을 함께 적는다</td></tr>
+              <tr><td>④ 다점 곡선</td><td>온도 범위를 고르게 5~10점으로 훑어 DN–T 곡선을 맞춘다</td><td>흑체 온도, 기준 온도계</td><td>끝점에 가까울수록 포화·비선형 — 범위 안에서만 쓴다</td></tr>
+              <tr><td>⑤ 두 기준 흑체</td><td>두 기준 흑체(예: 20 °C·300 °C)로 영점·기울기를 다시 맞춘다</td><td>두 흑체의 기준 온도·불확도</td><td>흑체 방사율(0.98~0.99)도 불확도에 넣는다</td></tr>
+              <tr><td>⑥ 검증</td><td>별도 온도(제3의 흑체·열전대)로 오차와 확장불확도를 확인한다</td><td>검증 오차, U(k=2)</td><td>검증점이 교정 범위 밖이면 외삽하지 않는다</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">Sosnowski 2024는 두 기준 흑체로 교정해 참 흑체의 절대오차를 0.32 K 이내, 기준 흑체 확장불확도를 ±0.038 K(95 %)로 얻었다. 교정 후 방사율·반사 온도 보정(②)을 별도로 한다.</p>
+        </figure>
+        <div class="callout"><strong>테이프법·열전대 교차교정 — 카메라가 아니라 「표면」을 맞추는 일</strong><br>
+① <strong>테이프법</strong>: 표면보다 방사율이 확실히 높은 검정 전기 테이프(ε≈0.95)를 붙이고, 테이프가 읽는 온도와 표면이 같아질 때까지 카메라의 ε을 내린다. 그때의 ε이 표면의 ε이다. 테이프가 두꺼우면 표면을 식히므로 <strong>얇게, 가장자리에</strong>. ② <strong>열전대 교차</strong>: 표면에 접촉 열전대를 붙여 참 온도를 따로 잰다. 열전대가 열을 빼앗지 않도록 가는 선·같은 면에 밀착한다. ③ 결과가 다르면 <strong>표면이 균일하지 않거나 반사가 섞였다</strong>는 뜻이다 — 시선을 30° 이내로 돌리거나 반사판으로 가려 보고 다시 잰다.</div>
+
+        <h2 id="sec10">10. GUM 불확도 예산 — 어디에 힘을 쓰나</h2>
+        <h3 id="s10-1">10-1 그림 먼저 — 500 °C 강판의 불확도 예산</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-own8-gum-budget.png" width="2400" height="1225" loading="lazy" decoding="async" alt="IR 온도 측정의 GUM 불확도 예산 막대그래프(방사율 교정 전·후)">
+          <figcaption>그림 4-34. IR 온도 측정의 GUM 불확도 예산(자체 계산, 500 °C 강판·LWIR 8–14 µm·T_refl 25 °C·τ 0.99) — 빨강은 문헌값 방사율(ε 불확도 u=0.02)으로 잡았을 때, 파랑은 테이프법 교정으로 u(ε)=0.005로 좁혔을 때. 방사율 기여가 7.84 °C → 1.96 °C로 줄어 합성표준불확도 u_c가 8.17 → 3.04 °C, 확장불확도 U(k=2)가 16.3 → 6.1 °C가 된다. 대기 투과율(1.69 °C)·교정(1.50 °C)이 다음 차지다. <span class="fig-src-line">자체 계산 · ir_thermography_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ε</b> = 방사율 — 표준불확도 u = 0.02(문헌) / 0.005(테이프 교정) · <b>τ</b> = 대기 투과율 — u = 0.005 · <b>u_c / U</b> = 합성표준불확도 / 확장불확도(k = 2)</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (11) — GUM 불확도 전파 법칙</strong><br>
+          <img src="assets/img/meas-ch04-eq11.svg" alt="식 (11)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          측정 방정식 y = f(x<sub>1</sub>, x<sub>2</sub>, …)에서 각 입력 x<sub>i</sub>의 표준불확도 u<sub>i</sub>가 결과 y에 미치는 몫을 <strong>민감계수</strong> c<sub>i</sub> = ∂f/∂x<sub>i</sub>로 곱해 제곱합한다. 여기서 f는 식 (6)의 측온 방정식이고, 입력은 ε·T<sub>refl</sub>·τ<sub>atm</sub>·교정·NETD·드리프트다. 확장불확도 U = k·u<sub>c</sub>는 보통 k = 2(약 95 %)로 적는다. 민감계수는 <strong>「측정된 복사휘도는 그대로 두고, 우리가 넣은 설정값이 틀렸을 때 표시 온도가 얼마나 흔들리는가」</strong>로 수치 미분해 구한다 — ε의 c<sub>ε</sub> = −392 °C/단위(500 °C), τ의 c<sub>τ</sub> = −338 °C/단위, T<sub>refl</sub>의 c = −0.045(ε 0.85)다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-14. GUM 불확도 예산 — 500 °C 강판, LWIR 8–14 µm, ε 0.85, T_refl 25 °C, τ 0.99 (예제 5)</caption>
+            <thead><tr><th scope="col">성분</th><th scope="col">기호</th><th scope="col">표준불확도 u</th><th scope="col">민감계수 c</th><th scope="col">기여 |c|·u [°C]</th><th scope="col">줄이는 법</th></tr></thead>
+            <tbody>
+              <tr><td>방사율</td><td>ε</td><td>0.02 (문헌값)</td><td>−392 °C/ε</td><td>7.84</td><td>테이프법·열전대 교차 u 0.005 → 1.96</td></tr>
+              <tr><td>대기 투과율</td><td>τ_atm</td><td>0.005</td><td>−338 °C/τ</td><td>1.69</td><td>가까이서(1~2 m) 찍기, 기상 조건 입력</td></tr>
+              <tr><td>교정(흑체로·SiTF)</td><td>T_cal</td><td>1.5 °C</td><td>1</td><td>1.50</td><td>두 기준 흑체·추적성 있는 흑체</td></tr>
+              <tr><td>드리프트·안정도</td><td>T_drift</td><td>0.5 °C</td><td>1</td><td>0.50</td><td>충분한 예열, 주기적 재교정</td></tr>
+              <tr><td>반사 겉보기 온도</td><td>T_refl</td><td>3 °C</td><td>−0.045</td><td>0.13</td><td>ε 낮을 때 중요(ε 0.1이면 수 배)</td></tr>
+              <tr><td>NETD(시간 잡음)</td><td>NETD</td><td>0.05 °C</td><td>1</td><td>0.05</td><td>프레임 평균·적분 시간</td></tr>
+              <tr><td>합성표준불확도</td><td>u_c</td><td>—</td><td>—</td><td>8.17</td><td>ε 교정 시 3.04</td></tr>
+              <tr><td>확장불확도 (k=2)</td><td>U</td><td>—</td><td>—</td><td>16.3</td><td>ε 교정 시 6.1</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">기여는 제곱합으로 합친다. 방사율 하나가 전체의 92 %를 차지하므로, 다른 성분을 줄여도 소용없다 — 표면의 ε을 재는 일이 가장 큰 지렛대다.</p>
+        </figure>
+        <p>이 예산표가 말하는 것은 분명하다. <strong>방사율을 모르면 나머지를 아무리 잘 해도 소용없다.</strong> ε의 표준불확도를 0.02에서 0.005로 좁히는 것만으로 U가 16.3 °C에서 6.1 °C로 줄고, 그다음부터 대기 투과율·교정·드리프트가 보인다. 그리고 이 예산은 <strong>한 번 쓰고 버리는 표가 아니라 시험 뒤 「어느 항이 실제로 컸는지」 기록하는 표</strong>다 — 표면마다 ε이 다르므로 시험부의 시편마다 따로 적는다.</p>
+
+        <h2 id="sec11">11. 극초음속·풍동·엔진 배기 — IR 열화상의 현장</h2>
+        <h3 id="s11-1">11-1 그림 먼저 — 마하 6 풍동의 열화상</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f27-ir-leeward-mach6.jpg" width="1800" height="1342" loading="lazy" decoding="async" alt="마하 6 풍동 핀-콘 모델 풍하측 IR 화상 4장(첨두 반지름별)">
+          <figcaption>그림 4-35. 마하 6 Ludwieg tube에서 찍은 핀-콘 모델 풍하측(leeward)의 IR 화상 — 단위 레이놀즈 수 Re∞ = 6.09×10⁶ m⁻¹, 네 가지 첨두 반지름(코 블런트니스) (a) R_n = 0.06 mm, (b) 0.56 mm, (c) 1.125 mm, (d) 2.34 mm. 색은 표면 온도(Y [mm]·X [mm] 격자 위)이고, 흰 원들이 압력 센서·모델 형상 표시다. 첨두가 뭉툭해질수록 천이(층류→난류) 위치가 뒤로 밀리고 온도장이 달라진다. <span class="fig-src-line">Z. Fang et al., <i>Aerospace</i> 13(1) 64 (2026), Fig 7 · doi:10.3390/aerospace13010064 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a)–(d) R_n</b> = 첨두 반지름 0.06 / 0.56 / 1.125 / 2.34 mm · <b>X [mm] · Y [mm]</b> = 모델 표면 좌표 · <b>Re∞</b> = 단위 레이놀즈 수 · <b>Temperature</b> = 온도 눈금 [°C]</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f28-ludwieg-tube.jpg" width="1800" height="783" loading="lazy" decoding="async" alt="마하 6 Ludwieg tube 풍동 전경 사진">
+          <figcaption>그림 4-36. HUST(화중과기대) Φ 0.5 m 마하 6 Ludwieg tube 풍동 — 긴 관 앞에 시험부, 뒤쪽 대형 진공·압축 가스 탱크. 이 시험부에서 IRMC-615BB 열화상 카메라(온도 분해능 <20 mK, 200 Hz, 640×512)로 풍동 앞뒤 IR 화상의 차(ΔT)를 찍어 경계층 천이 위치를 찾았다. 풍동 창은 CaF₂(불화칼슘), 적분 시간은 ms급이다. <span class="fig-src-line">Z. Fang et al., <i>Aerospace</i> 13(1) 64 (2026), Fig 1 · doi:10.3390/aerospace13010064 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Ludwieg tube</b> = 루드비히 관 — 고압 가스로 초음속·극초음속 흐름을 만드는 관 · <b>Test section</b> = 시험부 · <b>Vacuum tank</b> = 진공 탱크</span></figcaption>
+        </figure>
+        <p>풍동의 IR 열화상은 <strong>시험 전후 화상의 차이</strong>로 쓴다. 유동이 켜지면 표면 온도가 오르고, 층류면 천천히, 천이·난류면 열전달계수가 몇 배로 커져 <strong>빨리 오른다</strong>. 그래서 ΔT 지도를 보면 천이선이 보인다. 이 때의 잠재적 오차원은 ① 표면 ε(시편 재료·산화) ② 창 투과율과 창 자체의 복사 ③ 적분 시간과 흐름의 이동(번짐) ④ 실제로 잰 온도가 아니라 <strong>모델 초기 온도와의 차이</strong>라는 점이다.</p>
+        <p>같은 이유로 <strong>마하 6의 시간 척도(수십 ms~수 s)에 맞춰</strong> 촬영 설정을 정한다. 200 Hz·적분 시간 100 µs면 5 ms의 흐름이 300 m/s로 1.5 m 움직이지만, 적분 시간 동안의 이동은 30 mm로 스폿보다 커질 수 있다 — 고속 촬영에서는 <strong>적분 시간을 스폿 크기 ÷ 유속보다 짧게</strong> 잡아야 번짐을 피한다.</p>
+        <h3 id="s11-2">11-2 TSP — 형광 도료로 표면 온도장을 찍다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f25-tsp-specimen.png" width="1600" height="572" loading="lazy" decoding="async" alt="TSP 평판 시험편의 층별 구조 그림">
+          <figcaption>그림 4-37. 고속 TSP(온도감응 도료) 측정용 평판 시험편의 층 구조 — 위에서 <strong>흑색 알루미늄 판(2 mm)</strong>, <strong>메시 히터(1 mm)</strong>, <strong>구리 리드(12 mm)·열전대(TC) 3개</strong>, <strong>TSP 도료(100 µm·Ru(phen))</strong>, <strong>열전도성 폴리우레탄(2 mm)</strong>, <strong>폴리우레탄(14 mm)</strong>, <strong>아크릴 프레임(18 mm)</strong>. 히터로 균일하게 데우고, 표면 온도를 TSP로 40 kHz로 찍는다. <span class="fig-src-line">M. Bitter, M. Hilfer, T. Schubert, C. Klein &amp; R. Niehuis, <i>Sensors</i> 22(2) 657 (2022), Fig 3 · doi:10.3390/s22020657 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Black aluminium plate (2 mm)</b> = 흑색 알루미늄 판(2 mm) · <b>Mesh heat pad (1 mm)</b> = 메시 히터(1 mm) · <b>Copper lead (12 mm) · TC</b> = 구리 리드·열전대 3개 · <b>TSP coating (100 µm)</b> = TSP 도료(100 µm, Ru(phen)) · <b>Thermally conductive polyurethane (2 mm)</b> = 열전도성 폴리우레탄(2 mm) · <b>Polyurethane (14 mm)</b> = 폴리우레탄(14 mm) · <b>Acrylic frame (18 mm)</b> = 아크릴 프레임(18 mm)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f26-tsp-windtunnel.jpg" width="1800" height="767" loading="lazy" decoding="async" alt="TSP 풍동 실험 장치 사진 두 장(시험부·여기광)">
+          <figcaption>그림 4-38. 고속 TSP 풍동 실험 장치 — 왼쪽: 시험부 안의 고속 카메라(HS-Camera)가 평판 위 원통(Cylinder) 앞면의 TSP를 내려다본다. 오른쪽: 5×20 W LED(청색 여기광)로 비추며 TSP 형광을 찍는다. TSP는 온도가 오르면 밝아지거나(또는 어두워지거나) 하는 루테늄 착체라, 온도를 2차원으로 찍어 단열벽 온도 T_aw와 열전달계수를 뽑는다. <span class="fig-src-line">M. Bitter et al., <i>Sensors</i> 22(2) 657 (2022), Fig 4 · doi:10.3390/s22020657 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>HS-Camera</b> = 고속 카메라(40 kHz) · <b>Cylinder</b> = 원통 — 와류 방출기 · <b>TSP</b> = 온도감응 도료 평판 · <b>T_s</b> = 표면 온도 센서(열전대) · <b>5×20W LEDs</b> = 청색 여기 LED 5기</span></figcaption>
+        </figure>
+        <p>TSP는 IR과 다른 광학 방법이다. 도료 속 <strong>Ru(phen)</strong> 형광의 세기가 온도에 따라 변한다(−5.6 %/K 수준). 청색 LED로 여기해 형광 카메라로 찍으면 <strong>온도 분해능 10⁻⁵ K</strong>에 가까운 2차원 온도장이 나오고, 카메라는 40 kHz까지 찍는다. IR 카메라와 비교하면 — TSP는 <strong>자체 발광(여기광)을 쓰므로 방사율·반사·대기의 영향을 덜 받고</strong>, 표면에 도료를 발라야 하며, 온도 범위가 좁다(−20~100 °C). IR은 <strong>도료 없이, 넓은 온도 범위에</strong> 쓰지만 ε·반사·창의 문제가 따라온다. 그림 4-37의 CNT 발열층은 TSP의 열전달계수를 정량화하려고 만든 균일 열원이다.</p>
+        <h3 id="s11-3">11-3 박막 열전대·동축 열전대와 1차원 열유속 역산</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f29-thin-skin-sensor.png" width="775" height="1263" loading="lazy" decoding="async" alt="박막 스킨 센서 개략도(유동·열유속·판 두께)">
+          <figcaption>그림 4-39. 박막 스킨 센서(thin-skin sensor)의 모식도 — 두께 s의 얇은 판이 유동(Flow)과 열을 주고받는다. 표면 열유속 q는 판의 열용량(ρcs)에 축적되므로, 판 뒤면을 단열(또는 일정 온도)로 두면 <strong>표면 온도 시간 이력만으로 열유속 q를 역산</strong>할 수 있다. IR 카메라로 이 표면 온도를 2차원으로 찍으면, 열유속 지도가 그대로 나온다. <span class="fig-src-line">G. M. Carlomagno, L. De Luca, G. Cardone &amp; T. Astarita, <i>Sensors</i> 14(11) 21065 (2014), Fig 9 · doi:10.3390/s141121065 · CC BY 3.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Flow</b> = 유동 · <b>q</b> = 유동이 표면에 주는 열유속 · <b>s</b> = 스킨(판)의 두께 · <b>ρ c s</b> = 판의 단위면적 열용량 · <b>thin skin</b> = 얇은 피부(열용량이 작은 판)</span></figcaption>
+        </figure>
+        <p>표면 온도를 열유속으로 바꾸는 고전적인 관계가 두 가지다. 하나는 <strong>회복 온도</strong>(식 12) — 단열벽(또는 TSP)의 온도는 유동의 정체온도 T₀에서 회복계수 r만큼 회복한 값이고, 표면이 열교환을 하면 q″ = h(T<sub>r</sub> − T<sub>w</sub>)가 된다. 다른 하나는 <strong>듀아멜 적분</strong>(식 13) — 반무한 고체의 표면 온도 이력 T(t)에서 열유속 q″(t)를 계산하는 식이다.</p>
+        <div class="callout">
+          <strong>식 (12) — 회복 온도와 단열벽 온도</strong><br>
+          <img src="assets/img/meas-ch04-eq12.svg" alt="식 (12)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          마하 수 M, 비열비 γ인 유동의 회복 온도 T<sub>r</sub> [K]다. 정체온도 T₀ = T∞[1 + (γ−1)/2·M²]의 <strong>r배만큼만 회복</strong>한다(층류 0.8~0.85, 난류 0.9~0.99). 단열벽 온도 T<sub>aw</sub> = T<sub>r</sub>이고, 표면이 T<sub>w</sub>로 식으면 열유속 q″ = h(T<sub>r</sub> − T<sub>w</sub>) [W/m²]가 된다. 공기(γ=1.4)·M 4·T∞ 250 K이면 T₀ = 1050 K이고, TSP로 T<sub>aw</sub>를 재면 h = q″/(T<sub>r</sub> − T<sub>w</sub>)로 열전달계수를 뽑는다.
+        </div>
+        <div class="callout">
+          <strong>식 (13) — 듀아멜 적분 — 표면 온도 이력에서 열유속</strong><br>
+          <img src="assets/img/meas-ch04-eq13.svg" alt="식 (13)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          반무한 고체 표면이 T(t)로 변할 때 표면 열유속 q″(t) [W/m²]다. 처음에 T(0)에서 t=0에 열유속이 가해지면 q″ ∝ T/√t의 전형적인 √t 법칙을 낸다. β = √(ρck) [W·s<sup>1/2</sup>/(m²·K)]는 <strong>열활동도</strong>로, 재료의 열용량과 열전도를 함께 가진다(스테인리스 ~7,000, 알루미늄 ~24,000). CMOS·적외선 카메라의 빠른 온도 이력을 식 13에 넣으면 열유속이 나온다 — 이 반복 계산은 스크립트의 <span class="u">heat_flux_duhamel()</span>로 재현할 수 있다.
+        </div>
+        <p>실제로 풍동에서 많이 쓰는 센서는 열전대 쪽에도 있다. <strong>동축 열전대</strong>는 중심 소선과 외부 쉬스가 동축으로 절연돼 표면까지 밀려 나온 구조로, 접합이 아주 작아(수십 µm) 시정수가 ms~µs까지 빠르다. <strong>박막 열전대</strong>(TFT)는 절연층 위에 진공 증착한 µm 두께의 열전대다. IR과 이들을 비교하면 — IR은 <strong>2차원 지도</strong>를 한 번에 주지만 ε·반사·창 보정이 필요하고, 동축·박막 열전대는 <strong>점 하나</strong>를 ε과 무관하게 잰다. 그래서 풍동에서는 <strong>IR로 넓게 깔고, 열전대로 몇 점을 교차 확인</strong>하는 조합이 표준이다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-15. 극초음속·풍동·엔진 표면 온도 측정법 6종 비교</caption>
+            <thead><tr><th scope="col">측정법</th><th scope="col">차원</th><th scope="col">온도 범위</th><th scope="col">시간 분해</th><th scope="col">ε 의존</th><th scope="col">강점·약점</th><th scope="col">대표 적용</th></tr></thead>
+            <tbody>
+              <tr><td>IR 열화상</td><td>2D</td><td>−40~1500 °C (LWIR/MWIR)</td><td>30~200 Hz (고속 1~40 kHz)</td><td>강함 — ε·T_refl 보정 필수</td><td>2D 온도장, 비접촉 / 창·ε·번짐</td><td>풍동 천이·열유속, 블레이드, 배기</td></tr>
+              <tr><td>2색 고온계</td><td>0D~2D</td><td>500~3000 °C</td><td>µs~ms</td><td>약함(ε 비만)</td><td>고온·저ε 금속 / 저온 불리</td><td>용융 금속, 초음속 제트, 화염</td></tr>
+              <tr><td>TSP (형광 도료)</td><td>2D</td><td>−20~100 °C</td><td>up to 40 kHz</td><td>없음(자체 발광)</td><td>고시간 분해 2D / 도료·좁은 범위</td><td>저속~초음속 열전달계수, 단열벽 온도</td></tr>
+              <tr><td>박막(스킨) 센서</td><td>2D(IR을 통해)</td><td>상온~600 °C</td><td>ms~s</td><td>IR 같은 약점</td><td>얇아서 열용량 작음 / 재료 한정</td><td>충격파관·고속 풍동 열유속</td></tr>
+              <tr><td>동축 열전대</td><td>0D</td><td>−200~1000 °C</td><td>ms~10 µs</td><td>없음</td><td>작고 빠름 / 점 하나</td><td>발사체·풍동 열유속, 엔진</td></tr>
+              <tr><td>박막 열전대 (TFT)</td><td>0D~2D</td><td>−200~1000 °C</td><td>µs~ms</td><td>없음</td><td>표면에 바름, 얇음 / 제작·내구성</td><td>터빈 블레이드·연소실 벽</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">시간 분해는 대표값이다. 실제로는 적분 시간·아날로그 대역폭·센서 시정수·재료 열확산까지 함께 제한한다.</p>
+        </figure>
+        <h3 id="s11-4">11-4 엔진 배기·연소장 — 가스가 내는 복사는 다르다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f30-combustion-absorbance.png" width="1600" height="1143" loading="lazy" decoding="async" alt="연소 생성물 흡수 스펙트럼과 고온계 필터 파장대">
+          <figcaption>그림 4-40. 연소 생성물의 흡수 스펙트럼과 다중 분광 고온계가 고른 대역 — CO₂(2700 nm, 4300 nm), H₂O(1700 nm, 2500 nm), C₂H₄(탄화수소 연료 대표, 3000~3400 nm), NO₂가 배경 흡수를 만들고, 그 사이의 좁은 창(1250 nm·1575 nm·2100 nm·3600 nm)을 골라 필터를 놓았다. 고온 가스의 흡수·방출을 피하면서 표면 온도를 재는 설계다. <span class="fig-src-line">S. Neupane et al., <i>Sensors</i> 23(1) 105 (2023), Fig 4 · doi:10.3390/s23010105 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Absorbance [1/pap·m]</b> = 흡수율(압력·거리 정규화) · <b>Wavelength</b> = 파장 [nm] · <b>Bandpass filter</b> = 대역 통과 필터 · <b>CO₂ · H₂O · C₂H₄ · NO₂</b> = 이산화탄소·물·에틸렌·이산화질소</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch04-f31-pyrometry-instrument.jpg" width="1800" height="738" loading="lazy" decoding="async" alt="다중 분광 고온계 장치 사진·개략도(4채널)">
+          <figcaption>그림 4-41. 다중 분광 고온계의 장치 사진과 개략도 — 광원(inlet signal)을 빔 스플리터 4개로 나눠 1250 nm·1575 nm·2100 nm·3600 nm 네 채널로 보낸다. 세 채널은 InGaAs 검출기, 3600 nm는 Vigo PVI-3TE-5(MCT)다. 각 채널의 필터·렌즈가 대역을 정하고, 4채널 신호를 넓은 비선형 맞춤으로 온도·방사율을 동시에 뽑는다. <span class="fig-src-line">S. Neupane et al., <i>Sensors</i> 23(1) 105 (2023), Fig 5 · doi:10.3390/s23010105 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Splitting Optics</b> = 분광 광학(빔 스플리터 4개) · <b>1250/1575/2100 nm Signal</b> = 세 단파 적외선 채널(InGaAs) · <b>3600 nm Signal</b> = 3.6 µm 채널(MCT 검출기) · <b>Inlet Signal</b> = 입사광(측정 물체) · <b>Bandpass filter</b> = 대역 통과 필터 · <b>Beamsplitter</b> = 빔 스플리터</span></figcaption>
+        </figure>
+        <p>엔진 배기·화염은 <strong>고체 표면과 달리 가스가 스스로 흡수·방출</strong>한다. CO₂는 4.2~4.4 µm(4300 nm)와 2.7 µm에서 강하게 흡수하고, H₂O는 1.4·1.9·2.5~3 µm 띠를 만든다. 그래서 ① <strong>대역을 고를 때</strong> 이 흡수 띠를 피하거나(그림 4-40의 창) ② 2색·다중 분광으로 <strong>가스 흡수의 영향을 지운다</strong> ③ 스크램제트 배기처럼 가스 자체의 온도를 알고 싶으면 <strong>H₂O 밴드의 방출 스펙트럼을 역산</strong>한다. IR 카메라로 배기 플룸을 찍을 때는 가스 온도와 창 온도, 배경 반사를 함께 봐야 한다 — 플룸은 반투명한 「뜨거운 유리」와 같아서, 뒤의 배경이 비친다.</p>
+        <div class="callout"><strong>엔진·극초음속 장착 — 하우징·냉각·창</strong><br>
+① <strong>단열 하우징</strong>: 카메라는 열복사·대류에서 격리 — 반사판·다층 단열(MLI)·물냉각 재킷, 내부 온도를 5 °C 안쪽 일정하게. ② <strong>공기냉각·퍼지</strong>: 렌즈 앞을 깨끗한 공기·N₂로 퍼지해 그을음·수증기·먼지를 막는다. ③ <strong>창</strong>: CaF₂(MWIR)·사파이어(고온·고열유속)·ZnSe(LWIR), AR 코팅, 이중 창, 창 온도를 열전대로 재다. ④ <strong>적분 시간</strong>: 번짐 = 유속 × t_int. 회전체 263 m/s에서 20 µs면 5.3 mm, 1 µs면 0.26 mm(Sisti 2025). ⑤ <strong>비균일·셔터</strong>: 셔터 없는 카메라는 시험 직전 흑체·균일면으로 NUC·영점. ⑥ <strong>시간 동기</strong>: 풍동 밸브·발사 신호와 IR 카메라 트리거를 같은 시계에 묶는다.</div>
+
+        <h2 id="sec12">12. 손계산 예제 — 다섯 문제</h2>
+        <p>아래 다섯 문제는 이 장 부속 스크립트 <span class="u">ir_thermography_calcs.py</span>로 그대로 검산된다(함수 이름을 각 문제 끝에 적었다). 물리 상수는 2019 SI 정의값에서 계산한 c₂ = 1.4387769×10⁻² m·K, σ = 5.670374×10⁻⁸ W/(m²·K⁴)를 썼다.</p>
+        <div class="callout"><strong>예제 1 — 1000 K 흑체: 최대 파장·총 방출량·대역 몫</strong><br>
+1000 K 흑체의 (a) 최대 복사 파장, (b) 반구 방출량, (c) 3~5 µm와 8~14 µm 대역이 차지하는 몫, (d) 4 µm·10 µm의 분광 복사휘도를 구하라.<br>
+<strong>풀이</strong> (a) 식 (2): λ<sub>peak</sub> = 2897.8/1000 = <strong>2.90 µm</strong>(MWIR 가장자리). (b) M = σT⁴ = 5.6704×10⁻⁸×10¹² = <strong>56.7 kW/m²</strong>. (c) 식 (3)처럼 플랑크 곡선을 적분하면 F<sub>3–5</sub> = <strong>36.0 %</strong>, F<sub>8–14</sub> = <strong>10.7 %</strong>다 — 1000 K이면 MWIR이 LWIR의 3.4배를 담는다(그림 4-8). (d) 식 (1): L(4 µm) = <strong>3,278 W/(m²·sr·µm)</strong>, L(10 µm) = <strong>370</strong>으로 8.9배 차이다. <span class="u">ir_thermography_calcs.hand_examples()['ex1'] · wien_peak_um() · band_fraction()</span></div>
+        <div class="callout"><strong>예제 2 — 500 °C 강판, ε을 0.90으로 두었는데 실제는 0.70</strong><br>
+500 °C 강판(ε = 0.70, 주변 25 °C)을 LWIR 8~14 µm 카메라로 잰다. 카메라 ε을 0.90으로 잘못 입력하면 몇 도로 표시되는가. ε = 1(흑체)로 보면 겉보기 온도는 몇 도인가.<br>
+<strong>풀이</strong> 식 (6)에서 실제 복사는 L = 0.70L<sub>bb</sub>(773 K) + 0.30L<sub>bb</sub>(298 K). 카메라가 ε = 0.90으로 풀면 L<sub>bb</sub>(T<sub>disp</sub>) = [L − 0.10L<sub>bb</sub>(298)]/0.90 → T<sub>disp</sub> = <strong>423.6 °C</strong>, 오차 <strong>−76.4 °C</strong>다. ε = 1로 두면 L = 0.70L<sub>bb</sub>(773) + 0.30L<sub>bb</sub>(298) → T<sub>app</sub> = <strong>395.6 °C</strong>(−104.4 °C). ε을 0.90으로 두면 틀려도 0.70보다는 낫다 — 하지만 둘 다 ±1 °C가 아니다. <strong>ε이 0.05만 틀려도 500 °C에서는 수십 도가 틀린다.</strong> <span class="u">ir_thermography_calcs.displayed_T() · apparent_T() · 그림 4-12·4-14</span></div>
+        <div class="callout"><strong>예제 3 — 2색 고온계: 1200 K, 대역 1.35–1.58 / 1.62–1.80 µm</strong><br>
+(a) 1200 K에서 두 대역의 복사휘도 비 R을 구하라. (b) ε₁/ε₂ = 0.95이면 몇 K로 읽히는가. 1.05이면?<br>
+<strong>풀이</strong> (a) 식 (3)으로 각 대역을 적분한 비는 R = <strong>0.8574</strong>다(대역 1이 짧으므로 분자; 1200 K의 최대 파장 2.4 µm보다 짧은 쪽이라 R<1). (b) 식 (7)에서 R<sub>meas</sub> = (ε₁/ε₂)R = 0.95×0.8574 = 0.8145 → 이분법으로 T = <strong>1148.2 K</strong>, <strong>−51.8 K</strong>다. 1.05면 0.9003 → T = <strong>1253.7 K</strong>, <strong>+53.7 K</strong>. 두 대역의 ε 비가 5 % 어긋나면 1200 K에서 ±50 K — 2색이 ε의 크기는 지워도 파장 의존은 남는다. <span class="u">ir_thermography_calcs.two_color_ratio() · T_from_ratio() · ratio_temperature_error() · 그림 4-20</span></div>
+        <div class="callout"><strong>예제 4 — IFOV·FOV·스폿·NETD: 640×512, 12 µm, f 25 mm, 5 m 거리</strong><br>
+(a) IFOV와 FOV, 5 m에서 1픽셀 스폿과 최소 측정 스폿을 구하라. (b) NETD 40 mK(@300 K) 카메라가 800 K·1200 K에서 갖는 시간 잡음은?<br>
+<strong>풀이</strong> (a) 식 (9): IFOV = p/f = 12/25 = <strong>0.48 mrad</strong>; FOV<sub>x</sub> = 2 arctan(640×12e-3/(2×25)) = <strong>17.46°</strong>, FOV<sub>y</sub> = <strong>14.01°</strong>. 1픽셀 스폿 W = 0.48 mrad×5 m = <strong>2.40 mm</strong>, 최소 측정 스폿 3×3픽셀 = <strong>7.2 mm</strong>. D:S = 1/IFOV = <strong>2,083:1</strong>. (b) 식 (8) — NETD는 σ<sub>L</sub>/(∂L/∂T)이므로 300 K의 40 mK는 7.7×10⁻³ W/(m²·sr) 정도의 잡음이다. 같은 σ<sub>L</sub>을 온도 감도가 큰 800 K에 넣으면 ΔT = <strong>10.1 mK</strong>, 1200 K에서는 <strong>8.7 mK</strong>다. 고온일수록 온도가 더 잘 보인다. <span class="u">ir_thermography_calcs.ifov_fov() · spot_size() · netd_to_temp_noise() · 표 4-11</span></div>
+        <div class="callout"><strong>예제 5 — GUM 불확도 예산: 500 °C 강판, LWIR, ε 0.85, T_refl 25 °C, τ 0.99</strong><br>
+성분은 — ① ε 불확도 0.02(문헌값), ② T_refl 3 °C, ③ τ 0.005, ④ 교정 1.5 °C, ⑤ NETD 0.05 °C, ⑥ 드리프트 0.5 °C다. 합성표준불확도 u_c와 확장불확도 U(k=2)를 구하고, 테이프법으로 u(ε)를 0.005로 줄이면 어떻게 되는가.<br>
+<strong>풀이</strong> 식 (11)과 민감계수 c<sub>ε</sub> = −392 °C/ε, c<sub>Tref</sub> = −0.045, c<sub>τ</sub> = −338 °C/τ로 — ① 392×0.02 = <strong>7.84</strong> °C, ② 0.045×3 = <strong>0.13</strong> °C, ③ 338×0.005 = <strong>1.69</strong> °C, ④ <strong>1.50</strong>, ⑤ <strong>0.05</strong>, ⑥ <strong>0.50</strong> °C. 제곱합 u<sub>c</sub> = √(7.84²+0.13²+1.69²+1.50²+0.05²+0.50²) = <strong>8.17 °C</strong>, U = <strong>16.3 °C</strong>. ε을 0.005로 줄이면 ①이 <strong>1.96</strong> °C가 되어 u<sub>c</sub> = <strong>3.04 °C</strong>, U = <strong>6.1 °C</strong>. 이제 가장 큰 항은 방사율(1.96)과 대기 투과율(1.69)이다 — 다음에 손볼 곳이 표에서 바로 보인다. <span class="u">ir_thermography_calcs.gum_budget() · 표 4-14 · 그림 4-34</span></div>
+
+        <h2 id="sec13">13. 현장 설치 체크리스트 · 증상표 · 다운로드</h2>
+        <div class="callout"><strong>IR 열화상 측정 전 10분 — 표면 · 시선 · 광학 · 교정 · 기록</strong><br>
+<strong>표면</strong> — 재료·산화·거칠기 확인, ε을 테이프법·열전대 교차로 직접 잰다. 저ε·광택 표면은 코팅(흑체 페인트·테이프) 또는 반사판법. 같은 면에 온도계(열전대)를 붙여 교차점 확보.<br>
+<strong>시선·반사</strong> — 시선 각도 30° 이내(최대 60°), 램프·창문·뜨거운 물체가 표면에 비치지 않게 가리거나 시선 회전, T<sub>refl</sub>은 반사판법으로 실측(실온 가정 금지).<br>
+<strong>광학·창</strong> — 대역(MWIR 3~5/LWIR 8~14)이 온도 범위에 맞나, 창 재료·AR 코팅·창 온도 확인, 깨끗하게·퍼지. 창이 데워지면 투과율·복사 보정.<br>
+<strong>거리·스폿</strong> — IFOV 계산으로 1픽셀 스폿·최소 3×3 스폿이 측정 영역보다 작은가, 초점 맞음, 거리 L·습도 입력(대기 보정).<br>
+<strong>카메라 설정</strong> — 대역·렌즈, 적분 시간(번짐 = 유속×t<sub>int</sub>), 프레임레이트, 게인·범위(포화 확인), 셔터·NUC, ε·T<sub>refl</sub>·τ·거리 입력, 배경 온도.<br>
+<strong>교정·기록</strong> — 흑체로·SiTF·NETD 확인, 검증점 1점, 불확도 예산(표 4-14), 시험 전후 영점, 촬영 시각·조건·설정을 화면 캡처와 함께 기록.</div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 4-16. 증상 → 원인 → 처방 — IR 열화상 온도가 이상할 때 좁히는 순서</caption>
+            <thead><tr><th scope="col">증상</th><th scope="col">흔한 원인</th><th scope="col">현장 처방</th></tr></thead>
+            <tbody>
+              <tr><td>화면 전체가 실제보다 낮다</td><td>ε을 1(또는 실제보다 크게)로 둠, 대기 보정 없음</td><td>테이프법으로 ε 산출, 거리·습도 입력·대기 보정</td></tr>
+              <tr><td>금속 표면만 뜨겁게/차갑게 보인다</td><td>낮은 ε으로 주변 반사(T_refl)를 읽음</td><td>반사판법으로 T_refl 측정, 시선 각도·가림, 코팅</td></tr>
+              <tr><td>온도가 시선 따라 변한다</td><td>각도 의존 ε(60° 이상), 반사 경로 변화</td><td>시선 30° 이내 고정, 표면 성질·각도 함께 기록</td></tr>
+              <tr><td>온도장에 줄무늬·고정 패턴</td><td>비균일(NUC) 미실시·드리프트</td><td>균일면·셔터로 NUC/영점, 예열 후 재측정</td></tr>
+              <tr><td>작은 물체가 주변과 섞여 보인다</td><td>IFOV·스폿 부족(partial filling)</td><td>렌즈 초점거리↑·거리↓, 최소 3×3픽셀 스폿 확보</td></tr>
+              <tr><td>움직이는 물체가 번져 보인다</td><td>적분 시간 > 스폿/유속</td><td>t_int 축소, 조명·게인↑, 스트로브·트리거 동기</td></tr>
+              <tr><td>화면 일부만 하얗다(포화)</td><td>고온부·반사·게인 과대</td><td>게인↓·ND 필터·범위 확장, 반사 경로 차단</td></tr>
+              <tr><td>창 근처가 유독 뜨겁다</td><td>창 자체 가열(흡수·복사)</td><td>창 온도 측정·보정, 시험 시간 단축, 이중 창·퍼지</td></tr>
+              <tr><td>시험 후 값이 흐른다</td><td>카메라·창·표면이 아직 열평형 전</td><td>30분~1시간 예열, 전후 영점, 드리프트 표 기록</td></tr>
+              <tr><td>같은 조건인데 시험마다 다르다</td><td>ε·T_refl·거리·습도 입력이 매번 다름</td><td>설정 파일(.seq/레시피) 고정, 시험 조건 기록</td></tr>
+              <tr><td>배기·화염에서 음수/이상값</td><td>가스 흡수·방출, 배경 반사 섞임</td><td>흡수 띠 피한 대역·2색/다중 분광, 배경 온도 별도 측정</td></tr>
+              <tr><td>카메라 온도가 열전대와 50 °C 차이</td><td>ε·반사·창·대기 중 하나가 틀림</td><td>열전대 교차점에서 순서대로 하나씩 바꿔 원인 좁히기</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">각 행의 원인·처방은 4~11부에서 자세히 다룬 내용의 요약이다.</p>
+        </figure>
+        <h3 id="s13-1">13-1 다운로드 — 스크립트 · CSV · A4 PDF</h3>
+        <p>이 장의 자체 계산 그림 8장(그림 4-6·4-8·4-9·4-12·4-14·4-20·4-29·4-34)과 예제 5문항의 숫자는 스크립트 하나로 재현된다. 입력값·가정은 스크립트 머리말에, 결과는 CSV 4종에 담았다. A4 특집 챕터 PDF에는 이 글의 원문 그림 31종·자체 그래프 8종·개념도 2종·표 16종·수식 카드 13장·손계산 5문항·참고문헌 30항목이 모두 들어 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">Python · 계산·교정</span>
+            <span class="dl-card__t">ir_thermography_calcs.py — 플랑크·빈·대역 적분·방사율 오류·2색 비율·NETD·IFOV·대기 투과·듀아멜·GUM</span>
+            <span class="dl-card__d">planck_L() · band_radiance() · band_fraction() · T_from_radiance() · apparent_T() · displayed_T() · two_color_ratio() · T_from_ratio() · netd_to_temp_noise() · ifov_fov() · atm_transmittance() · heat_flux_duhamel() · gum_budget() · hand_examples() · CSV 4종</span>
+            <span class="dl-card__meta">Python 3 · 표준 라이브러리만 (matplotlib 불필요)</span>
+            <a class="dl-btn" href="assets/downloads/ir_thermography_calcs.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 흑체 대역 몫</span>
+            <span class="dl-card__t">ir_blackbody_band_fraction.csv — 200~3000 K, 37행</span>
+            <span class="dl-card__d">T_K · lambda_peak_um · M_total_W_per_m2 · fraction_3_5um · fraction_8_14um · L_band_3_5um · L_band_8_14um</span>
+            <span class="dl-card__meta">UTF-8 · 38행</span>
+            <a class="dl-btn" href="assets/downloads/ir_blackbody_band_fraction.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 방사율·반사 오류</span>
+            <span class="dl-card__t">ir_emissivity_reflected_error.csv — 온도 5종 × ε 10종 + T_refl 6종 × ε 4종</span>
+            <span class="dl-card__d">T_true_C · eps_true · T_refl_true_C · T_apparent_eps1_C · T_displayed · error_C</span>
+            <span class="dl-card__meta">UTF-8 · 75행</span>
+            <a class="dl-btn" href="assets/downloads/ir_emissivity_reflected_error.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 2색 비율 오류</span>
+            <span class="dl-card__t">ir_two_color_ratio.csv — 450~2000 K, ε1/ε2 0.95·0.90·1.05</span>
+            <span class="dl-card__d">T_true_K · ratio_L1350_1580_over_L1620_1800 · T_from_ratio_K · err_K_epsratio_0.95 / 0.90 / 1.05</span>
+            <span class="dl-card__meta">UTF-8 · 8행</span>
+            <a class="dl-btn" href="assets/downloads/ir_two_color_ratio.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 카메라 IFOV·FOV</span>
+            <span class="dl-card__t">ir_camera_ifov_fov.csv — 카메라 사양 5종의 IFOV·FOV·스폿·D:S</span>
+            <span class="dl-card__d">camera · pitch_um · focal_mm · nx · ny · IFOV_mrad · FOV_x_deg · FOV_y_deg · spot_1m_mm · spot_5m_mm · distance_to_spot_ratio</span>
+            <span class="dl-card__meta">UTF-8 · 6행</span>
+            <a class="dl-btn" href="assets/downloads/ir_camera_ifov_fov.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">A4 PDF · 별책 2 · 04 IR 열화상 · 고온계 · 특집 챕터</span>
+            <span class="dl-card__t">meas-ch04-ir-thermography-a4.pdf</span>
+            <span class="dl-card__d">원문 그림 31종(CC BY 4.0·3.0) · 자체 계산 8종 · 개념도 2종 · 표 16종 · 수식 카드 13 · 손계산 5문항 · 참고문헌 30항목</span>
+            <span class="dl-card__meta">A4 · 양면 제본 · 표지·판권·차례</span>
+            <a class="dl-btn" href="downloads/meas-ch04-ir-thermography-a4.pdf" download>PDF 내려받기</a>
+          </div>
+        </div>
+
+        <h2 id="sec14">14. 약어 한 줄 풀이 — 이 장에서 쓰는 약어</h2>
+        <div class="callout">
+          <strong>약어 한 줄 풀이 — IR 열화상·고온계 한 분야의 약어를 새 줄에 하나씩, 넉넉한 풀이로</strong><br>
+          <strong>IR</strong> — infrared · 적외선 — 가시광(0.4~0.7 µm)보다 긴 0.7~1000 µm 전자기파<br><strong>IRT</strong> — infrared thermography · 적외선 열화상 — 표면 복사로 2차원 온도장을 찍는 측정법<br><strong>NIR / SWIR</strong> — near- / short-wavelength infrared · 근적외 0.8~1.7 µm / 단파적외 1~2.5 µm<br><strong>MWIR</strong> — mid-wavelength infrared · 중간파 적외선 3~5 µm — 고온·연소·배기용 대기 창<br><strong>LWIR</strong> — long-wavelength infrared · 긴파 적외선 8~14 µm — 상온~200 °C·비냉각 카메라 주력 창<br><strong>VLWIR</strong> — very long-wavelength infrared · 초장파 적외선 14~30 µm — 우주·저온 관측<br><strong>FPA</strong> — focal plane array · 초점면 배열 — 검출기를 2차원으로 늘어놓은 영상 소자(예: 640×512)<br><strong>ROIC</strong> — readout integrated circuit · 읽기 집적회로 — 픽셀 신호를 차례로 읽어 DN으로 바꾸는 회로<br><strong>NETD</strong> — noise equivalent temperature difference · 잡음 등가 온도차 [mK] — SNR 1이 되는 최소 온도차(시간 잡음)<br><strong>MRTD</strong> — minimum resolvable temperature difference · 최소 식별 온도차 — 관측자가 4선 패턴을 50 % 식별하는 온도차<br><strong>SiTF</strong> — signal transfer function · 신호전달함수 — 온도차에 대한 디지털 신호 기울기 [DN/K]<br><strong>NUC</strong> — non-uniformity correction · 비균일 보정 — 픽셀마다 다른 게인·오프셋을 맞추는 일(셔터·흑체)<br><strong>IFOV</strong> — instantaneous field of view · 순간시야 — 1픽셀이 보는 각 = p/f [mrad]<br><strong>FOV</strong> — field of view · 시야 — 배열 전체가 보는 화각 [°]<br><strong>D:S</strong> — distance-to-spot ratio · 거리 대 스폿 비 = 1/IFOV — 거리÷1픽셀 스폿<br><strong>F#</strong> — f-number (focal ratio) · f수 — 초점거리 ÷ 렌즈 유효 지름 (카메라 밝기)<br><strong>TCR</strong> — temperature coefficient of resistance · 저항온도계수 — 1 K당 저항 변화율 [%/K], VOx 2~3 %/K<br><strong>VOx / a-Si</strong> — vanadium oxide / amorphous silicon · 산화바나듐 / 비정질 실리콘 — 마이크로볼로미터 서미스터 재료<br><strong>InSb</strong> — indium antimonide · 안티몬화인듐 — MWIR 광자검출기(77 K, 3~5 µm)<br><strong>MCT / HgCdTe</strong> — mercury cadmium telluride · 수은-카드뮴-텔루륨 — 조성으로 파장을 맞추는 광자검출기(77~150 K)<br><strong>QWIP</strong> — quantum well infrared photodetector · 양자우물 적외선 검출기 — 양자우물 두께로 파장을 설계(60~77 K)<br><strong>T2SL</strong> — type-II superlattice · 제2종 초격자 — InAs/GaSb·InAs/InAsSb, InSb·MCT의 대안(HOT)<br><strong>IB QCIP</strong> — interband quantum cascade infrared photodetector · 밴드 간 양자폭포형 적외선 검출기 — 제2종 초격자 기반<br><strong>CQD</strong> — colloidal quantum dot · 콜로이드 양자점 — PbS 등 용액 공정 IR 검출 재료<br><strong>InGaAs</strong> — indium gallium arsenide · 인듐-갈륨-비소 — SWIR 0.9~1.7 µm 광자검출기(상온·고속)<br><strong>HOT</strong> — high operating temperature · 고온 동작 — 77 K보다 따뜻한 150 K 안팎에서 쓰는 광자검출기<br><strong>TE</strong> — thermoelectric (cooling) · 열전 냉각 — 펠티에 소자로 검출기를 수십 K 식히는 방법<br><strong>LN₂</strong> — liquid nitrogen · 액체질소 — 77 K 냉각<br><strong>Ge / Si</strong> — germanium / silicon · 게르마늄 / 실리콘 — LWIR 렌즈·창 재료(n 4.0 / 3.4)<br><strong>ZnSe / ZnS</strong> — zinc selenide / zinc sulfide · 셀렌화아연 / 황화아연 — 0.6~20 µm / 0.4~12 µm 창·렌즈<br><strong>CaF₂ / BaF₂</strong> — calcium fluoride / barium fluoride · 불화칼슘 / 불화바륨 — 0.2~8 / 0.2~12 µm 창(풍동용)<br><strong>사파이어</strong> — sapphire (Al₂O₃) · 알루미나 단결정 — 0.2~5 µm, 단단하고 열전도가 좋아 고온 풍동 창에 쓴다<br><strong>AR</strong> — anti-reflection coating · 반사방지 코팅 — 고굴절률 재료의 프레넬 반사를 1 % 아래로 낮춘다<br><strong>dn/dT</strong> — thermo-optic coefficient · 굴절률의 온도 계수 — Ge은 커서 온도에 따라 초점이 어긋난다<br><strong>ε (emissivity)</strong> — emissivity · 방사율 — 흑체 대비 표면 복사 비율(0~1)<br><strong>ρ (reflectivity)</strong> — reflectivity · 반사율 — 1 − ε (불투명체), 금속은 0.9 가깝다<br><strong>τ (transmittance)</strong> — transmittance · 투과율 — 대기·창·필터를 통과하는 몫<br><strong>α (absorptivity)</strong> — absorptivity · 흡수율 — 열평형에서 방사율과 같다(키르히호프 법칙)<br><strong>T_refl</strong> — reflected apparent temperature · 반사 겉보기 온도 — 표면이 비추는 주변의 등가 흑체 온도<br><strong>T_atm</strong> — atmospheric temperature · 대기 온도 — 경로 공기가 스스로 내는 복사의 등가 온도<br><strong>T_obj / T_aw</strong> — object / adiabatic wall temperature · 물체 표면 온도 / 단열벽(회복) 온도<br><strong>r</strong> — recovery factor · 회복계수 — 정체온도 중 표면이 실제로 회복한 몫(0.8~0.99)<br><strong>M / γ</strong> — Mach number / ratio of specific heats · 마하 수 / 비열비(공기 1.4)<br><strong>TSP</strong> — temperature-sensitive paint · 온도감응 도료 — 표면 온도장을 광학 카메라로 찍는 코팅<br><strong>PSP</strong> — pressure-sensitive paint · 감압 도료 — 압력장을 광학 카메라로 찍는 코팅(별책 2 · 02)<br><strong>CNT</strong> — carbon nanotube · 탄소나노튜브 — TSP에 균일한 발열층으로 까는 층<br><strong>BLT</strong> — boundary-layer transition · 경계층 천이 — 층류→난류로 바뀌며 열전달이 갑자기 커지는 현상<br><strong>Re</strong> — Reynolds number · 레이놀즈 수 — 관성력 ÷ 점성력<br><strong>q″</strong> — heat flux · 열유속 [W/m²]<br><strong>h</strong> — heat transfer coefficient · 대류 열전달계수 [W/(m²·K)]<br><strong>β</strong> — thermal effusivity · 열활동도 β = √(ρck) [W·s^½/(m²·K)]<br><strong>DN / ADU</strong> — digital number / analog-to-digital unit · 디지털 값 — ADC가 낸 정수(카메라의 원시 신호)<br><strong>t_int</strong> — integration time · 적분 시간 — 검출기가 빛을 쌓는 노출 시간 [µs]<br><strong>GUM</strong> — Guide to the Expression of Uncertainty in Measurement · 측정불확도 표현 지침(JCGM 100:2008)<br><strong>u_c / U / k</strong> — combined / expanded uncertainty / coverage factor · 합성표준불확도 / 확장불확도 / 포함인자(보통 k=2, 약 95 %)<br><strong>VDI/VDE 5585</strong> — Thermographic measurements on machines and components · 독일 VDI/VDE 열화상 카메라 특성화 표준(NETD를 k=1로 정의)<br><strong>NIST / BIPM</strong> — National Institute of Standards and Technology / Bureau International des Poids et Mesures · 미국 국립표준기술연구소 / 국제도량형국 — 복사 온도 기준
+        </div>
+
+        <h2 id="sec15">15. 정리 — IR 열화상은 방사가 아니라 「건강한 복사」를 읽는다</h2>
+        <p>이 장을 관통하는 생각은 하나다. <strong>IR 카메라가 측정하는 것은 온도가 아니라 복사이고, 온도는 우리가 넣은 가정(ε·T<sub>refl</sub>·τ·교정)으로 복사에서 되돌려 나온 해석이다.</strong> 카메라가 보는 것은 식 (6)의 L<sub>meas</sub>이고, 그 안에는 물체가 낸 복사 εσT⁴(식 1·2), 물체가 비춘 주변의 복사 (1−ε)T<sub>refl</sub>⁴, 대기의 감쇠와 복사가 모두 섞여 있다(그림 4-2·4-11).</p>
+        <p>그래서 이 장의 절반은 <strong>카메라가 아니라 표면과 경로</strong>를 다뤘다. 방사율을 재는 테이프법·반사판법(4부), 방사율을 지우는 2색 고온계와 그 한계(5부), 검출기·NETD·IFOV(6~7부), 렌즈·창과 가열(8부), 흑체로 교정(9부), GUM 예산(10부) — 이 순서는 「어디에 힘을 쓰면 온도가 ±1 °C로 좁혀지는가」의 순서이기도 하다. <strong>500 °C 강판에서 불확도 16.3 °C 중 92 %가 방사율 하나</strong>였고, ε을 재는 일만으로 6.1 °C가 됐다(예제 5).</p>
+        <p>별책 2 「정밀 계측 총람」의 04로 IR 열화상을 떼어 낸 까닭도 그것이다. 01(압력)·02(PSP)·03(열전대·RTD)이 각각 압력·온도를 「닿아서」 쟀다면, 04는 <strong>닿지 않고 「빛」으로</strong> 잰다 — 그래서 장점(2차원·비접촉·고속)과 약점(ε·반사·창)이 함께 온다. 다음 번호 <strong>05 열유속 · 박막 센서</strong>, <strong>06 핫와이어(CTA/CCA)</strong>가 이어져 2부(온도·열유속·난류)를 이룬다. 이 장의 열유속 역산(식 13)과 회복 온도(식 12)는 05로 그대로 이어진다.</p>
+        <div class="callout"><strong>이 장의 핵심 숫자 한 줄 정리</strong><br>
+플랑크: L<sub>λ</sub> = c<sub>1L</sub>/[λ⁵(e<sup>c2/λT</sup>−1)], c<sub>2</sub> = 1.4388×10⁻² m·K · 빈: λ<sub>peak</sub> = 2898/T [µm] (300 K → 9.66 µm, 1000 K → 2.90 µm) · 스테판–볼츠만: M = σT⁴, σ = 5.6704×10⁻⁸ · 대역 몫: 300 K 8–14 µm 37.6 %, 1000 K 3–5 µm 36.0 % · 대기: τ<sub>atm</sub> 간이 모델 (10 m SW 43 %, LW 100 m 93 %) · 방사율 오류: 500 °C·ε 0.5를 1로 읽으면 −181 °C · 반사 온도: ε 0.1·T<sub>refl</sub> 200 °C를 20 °C로 두면 +635 °C · 2색: 1200 K·ε₁/ε₂ 0.95 → −51.8 K · NETD: 40 mK(@300 K) → 800 K 10.1 mK · IFOV = p/f (640×512·12 µm·f 25 → 0.48 mrad, 5 m 스폿 2.4 mm, D:S 2,083:1) · GUM: 500 °C u(ε) 0.02 → U 16.3 °C, u(ε) 0.005 → U 6.1 °C · 회복 T<sub>r</sub> = T∞[1+r(γ−1)/2·M²] · 듀아멜 q″ = β/√π ∫T′/√(t−τ)dτ, β = √(ρck).</div>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — 참고문헌 30항목 (원문 그림 출처 15편에서 31종 — MDPI <i>Sensors</i>·<i>Micromachines</i>·<i>Applied Sciences</i>·<i>Aerospace</i> CC BY 4.0 12편 · 2013~2014년 3편 CC BY 3.0 · 문헌값 6편 · 표준·기준 데이터 5항목 · 유료 4항목)</p>
+        <ol class="sources-list">
+          <li>R. Usamentiaga, P. Venegas, J. Guerediaga, L. Vega, J. Molleda, F. G. Bulnes, <b>Infrared Thermography for Temperature Measurement and Non-Destructive Testing</b>, <i>Sensors</i> 14(7) 12305 (2014). <a href="https://doi.org/10.3390/s140712305">doi:10.3390/s140712305</a> — Fig 1(플랑크)·Fig 2(빈 변위)·Fig 3(스테판–볼츠만)·Fig 4(대기 투과율)·Fig 5(카메라가 받는 복사)·Fig 6(교정 열화상) 6종 (CC BY 3.0)</li>
+          <li>C. Downs, T. E. Vandervelde, <b>Progress in Infrared Photodetectors Since 2000</b>, <i>Sensors</i> 13(4) 5054 (2013). <a href="https://doi.org/10.3390/s130405054">doi:10.3390/s130405054</a> — Fig 3(QWIP 양자우물 띠) 1종 (CC BY 3.0)</li>
+          <li>G. M. Carlomagno, L. De Luca, G. Cardone, T. Astarita, <b>Heat Flux Sensors for Infrared Thermography in Convective Heat Transfer</b>, <i>Sensors</i> 14(11) 21065 (2014). <a href="https://doi.org/10.3390/s141121065">doi:10.3390/s141121065</a> — Fig 9(박막 스킨 센서) 1종 (CC BY 3.0)</li>
+          <li>L. Yu, Y. Guo, H. Zhu, M. Luo, P. Han, X. Ji, <b>Low-Cost Microbolometer Type Infrared Detectors</b>, <i>Micromachines</i> 11(9) 800 (2020). <a href="https://doi.org/10.3390/mi11090800">doi:10.3390/mi11090800</a> — Fig 3(알루미늄 마이크로볼로미터 픽셀) 1종</li>
+          <li>K. Schwarzkopf, R. Rothfelder, M. Rasch, M. Schmidt, <b>Two-Color-Thermography for Temperature Determination in Laser Beam Welding of Low-Melting Materials</b>, <i>Sensors</i> 23(10) 4908 (2023). <a href="https://doi.org/10.3390/s23104908">doi:10.3390/s23104908</a> — Fig 1(2색 열화상 장치)·Fig 2(교정 곡선)·Fig 7(격자판 방사율 무관성) 3종</li>
+          <li>M. De Cesare, L. Savino, A. Del Vecchio, F. Di Carolo, M. Musto, U. Galietti, G. Rotondo, <b>Advances in Material Wide Range Temperature Determination by Dual-Color Emissivity Free Methodology in Long-Mid-Near Infrared Ranges at Non-stationary Conditions</b>, <i>Applied Sciences</i> 11(4) 1385 (2021). <a href="https://doi.org/10.3390/app11041385">doi:10.3390/app11041385</a> — Fig 9(초음속 제트 온도 이력)·Fig 12(2색 vs 1색) 2종</li>
+          <li>S. Neupane, G. S. Jatana, T. P. Lutz, W. P. Partridge, <b>Development of A Multi-Spectral Pyrometry Sensor for High-Speed Transient Surface-Temperature Measurements in Combustion-Relevant Harsh Environments</b>, <i>Sensors</i> 23(1) 105 (2023). <a href="https://doi.org/10.3390/s23010105">doi:10.3390/s23010105</a> — Fig 1(밸브 방사율)·Fig 4(연소 생성물 흡수)·Fig 5(다중 분광 고온계) 3종</li>
+          <li>A. Rogalski, M. Kopytko, W. Hu, P. Martyniuk, <b>Infrared HOT Photodetectors: Status and Outlook</b>, <i>Sensors</i> 23(17) 7564 (2023). <a href="https://doi.org/10.3390/s23177564">doi:10.3390/s23177564</a> — Fig 1(재료 흡수–밴드갭)·Fig 7(상온 검출능 D*) 2종</li>
+          <li>S. Fusetto, A. Aprile, P. Malcovati, E. Bonizzoni, <b>Readout IC Architectures and Strategies for Uncooled Micro-Bolometers Infrared Focal Plane Arrays: A Review</b>, <i>Sensors</i> 23(5) 2727 (2023). <a href="https://doi.org/10.3390/s23052727">doi:10.3390/s23052727</a> — Fig 2(마이크로볼로미터 3D 분해도)·Fig 4(NETD 추세) 2종</li>
+          <li>K. Sommer, B. Plez, J. Cohen-Tanugi, S. Dagoret-Campagne, M. Moniez, J. Neveu, M. Betoule et al., <b>StarDICE II: Calibration of an Uncooled Infrared Thermal Camera for Atmospheric Gray Extinction Characterization</b>, <i>Sensors</i> 24(14) 4498 (2024). <a href="https://doi.org/10.3390/s24144498">doi:10.3390/s24144498</a> — Fig 4(FLIR Tau 2·렌즈 분광 응답) 1종</li>
+          <li>S. Ogawa, M. Hanaoka, M. Iwakawa, S. Fukushima, M. Shimatani, <b>All-Dielectric Metalenses for Long-Wavelength Infrared Imaging Applications: A Review</b>, <i>Sensors</i> 25(12) 3781 (2025). <a href="https://doi.org/10.3390/s25123781">doi:10.3390/s25123781</a> — Fig 1(LWIR 렌즈 재료 투과율, [12]에서 CC BY 4.0 적응) 1종</li>
+          <li>T. Sosnowski, M. Kastek, K. Sawicki, A. Ligienza, S. Gogler, B. Więcek, <b>High-Accuracy Calibration Method of a Thermal Camera Using Two Reference Blackbodies</b>, <i>Sensors</i> 24(17) 5831 (2024). <a href="https://doi.org/10.3390/s24175831">doi:10.3390/s24175831</a> — Fig 3(장면 복사 모델)·Fig 6(교정 스테이션 블록도)·Fig 9(흑체 시험대) 3종</li>
+          <li>J. Y. Bae, W. Choi, S.-J. Hong, S. Kim, E. Kim, C.-H. Lee et al., <b>Design, Fabrication, and Performance Evaluation of Portable and Large-Area Blackbody System</b>, <i>Sensors</i> 20(20) 5836 (2020). <a href="https://doi.org/10.3390/s20205836">doi:10.3390/s20205836</a> — Fig 1(이동식 대면적 흑체) 1종</li>
+          <li>M. Bitter, M. Hilfer, T. Schubert, C. Klein, R. Niehuis, <b>An Ultra-Fast TSP on a CNT Heating Layer for Unsteady Temperature and Heat Flux Measurements in Subsonic Flows</b>, <i>Sensors</i> 22(2) 657 (2022). <a href="https://doi.org/10.3390/s22020657">doi:10.3390/s22020657</a> — Fig 3(TSP 시험편)·Fig 4(풍동 실험 장치) 2종</li>
+          <li>Z. Fang, L. Xu, D. Xu, X. Li, F. Zhang, J. Wu, <b>Effect of Nose Bluntness on Boundary-Layer Transition of a Fin–Cone Configuration at Mach 6</b>, <i>Aerospace</i> 13(1) 64 (2026). <a href="https://doi.org/10.3390/aerospace13010064">doi:10.3390/aerospace13010064</a> — Fig 1(마하 6 Ludwieg tube)·Fig 7(풍하측 IR 화상) 2종</li>
+          <li>E. Barreira, R. M. S. F. Almeida, M. L. Simões, <b>Emissivity of Building Materials for Infrared Measurements</b>, <i>Sensors</i> 21(6) 1961 (2021). <a href="https://doi.org/10.3390/s21061961">doi:10.3390/s21061961</a> — 테이프법·에미시미터 방사율 비교, 습도에 따른 ε 변화(오픈액세스)</li>
+          <li>Z. Huang, L. Yin, J. Wang, H. Li, <b>Atmospheric Attenuation Correction Based on a Constant Reference for High-Precision Infrared Radiometry</b>, <i>Applied Sciences</i> 7, 1165 (2017). <a href="https://doi.org/10.3390/app7111165">doi:10.3390/app7111165</a> — MWIR 4.2~4.4 µm CO₂ 흡수와 대기 투과 보정</li>
+          <li>S. König, B. Gutschwager, R. D. Taubert, J. Hollandt, <b>Metrological characterization and calibration of thermographic cameras for quantitative temperature measurement</b>, <i>J. Sens. Sens. Syst.</i> 9, 425–441 (2020). <a href="https://doi.org/10.5194/jsss-9-425-2020">doi:10.5194/jsss-9-425-2020</a> — PTB의 열화상 카메라 교정·NETD 정의(VDI/VDE 5585)</li>
+          <li>W. Minkina, S. Dudzik, <b>Atmospheric transmission coefficient modelling in the infrared for thermovision measurements</b>, <i>J. Sens. Sens. Syst.</i> 5, 17–25 (2016). <a href="https://doi.org/10.5194/jsss-5-17-2016">doi:10.5194/jsss-5-17-2016</a> — SW·LW 간이 대기 투과 모델(식 4의 계수)</li>
+          <li>S. Yi, H. Ding, S. Luo, X. Sun, Z. Xia, <b>Research progress on aero-optical effects of hypersonic optical window with film cooling</b>, <i>Light: Science &amp; Applications</i> 13 (2024). <a href="https://doi.org/10.1038/s41377-024-01596-x">doi:10.1038/s41377-024-01596-x</a> — 극초음속 창의 가열·투과율 저하·자체 복사(오픈액세스)</li>
+          <li>A. Safarloo, A. Tapetado, C. Vázquez, <b>Experimental Validation of High Spatial Resolution of Two-Color Optical Fiber Pyrometer</b>, <i>Sensors</i> 23(9) 4320 (2023). <a href="https://doi.org/10.3390/s23094320">doi:10.3390/s23094320</a> — 1 kHz·µm 공간분해 2색 광섬유 고온계</li>
+          <li><b>JCGM 100:2008 (GUM)</b> — Evaluation of measurement data — Guide to the expression of uncertainty in measurement. <a href="https://www.bipm.org/en/committees/jc/jcgm/publications">bipm.org</a> — 합성표준불확도·확장불확도(식 11)</li>
+          <li><b>VDI/VDE 5585 Part 1 (2018)</b> — Technical temperature measurements — Thermographic measurements on machines and components — Part 1: Thermographic cameras, terms, characteristics (NETD를 k=1·68.3 %로 정의 · 유료 표준, 그림 미수록)</li>
+          <li><b>IEC 62492-1:2008</b> — Industrial process control devices — Radiation thermometers — Part 1: Technical data for radiation thermometers (유료 표준, 그림 미수록)</li>
+          <li>H. Preston-Thomas, <b>The International Temperature Scale of 1990 (ITS-90)</b>, <i>Metrologia</i> 27, 3–10 (1990) — ITS-90 정의와 복사 온도(고정점·정의식)</li>
+          <li>BIPM, <b>The International System of Units (SI Brochure), 9th ed. (2019)</b> — h·c·k<sub>B</sub>의 정의값과 c<sub>2</sub>·σ 계산. <a href="https://www.bipm.org/en/publications/si-brochure">bipm.org</a></li>
+          <li>M. Sisti, C. Falsetti, P. F. Beard, <b>High speed infrared thermography to investigate heat transfer of transonic turbine rotor blades</b>, <i>Measurement</i> 118103 (2025). <a href="https://doi.org/10.1016/j.measurement.2025.118103">doi:10.1016/j.measurement.2025.118103</a> — 회전 블레이드 적분시간 1~20 µs와 번짐(5.27→0.26 mm)·온도 오차(유료 · 요약 인용)</li>
+          <li>C. L. Running, J. A. Rataczak, M. Zaccara, G. Cardone, T. J. Juliano, <b>A wrap-film technique for infrared thermography heat-transfer measurements in high-speed wind tunnels</b>, <i>Exp. Therm. Fluid Sci.</i> 110604 (2022). <a href="https://doi.org/10.1016/j.expthermflusci.2022.110604">doi:10.1016/j.expthermflusci.2022.110604</a> — 고속 풍동 IR 열전달의 랩필름 기법(유료 · 요약 인용)</li>
+          <li><b>ASTM E1933-14(2018)</b> — Standard Test Methods for Measuring and Compensating for Emissivity Using Infrared Imaging Radiometers (유료 표준 · 그림 미수록)</li>
+          <li><b>ISO 18434-1</b> — Condition monitoring and diagnostics of machines — Thermography — Part 1: General procedures (유료 표준 · 그림 미수록)</li>
+        </ol>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="meas-ch03-thermocouple-rtd.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 2 · 03 열전대 · RTD — 열전대와 RTD로 온도를 읽는 법</span>
+        </a>
+        <a class="next" href="index.html#sup2m-outline">
+          <span class="k">별책 2 목차</span>
+          <span class="t">별책 2 · 정밀 계측 총람 — 4개 부 · 01~14번 (01 압력 계측 · 02 PSP · 03 열전대·RTD · 12 TDLAS · 14 고체연료 초음파)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
