@@ -38,6 +38,7 @@
   figure.diagram.sheet.m68 img { max-width: 68%; }
   figure.diagram.sheet.m72 img { max-width: 72%; }
   figure.diagram.sheet.m80 img { max-width: 80%; }
+  figure.diagram.sheet.m92 img { max-width: 92%; margin-left: auto; margin-right: auto; }
   @media (max-width: 560px) { figure.diagram.sheet img { max-width: 100% !important; } }
 </style>
 <script type="application/ld+json">
@@ -274,7 +275,7 @@
           <figcaption>그림 4-11. 열화상 측정 장면의 복사 모델 — 물체(Object, T_o·ε_o)가 내는 ε_o·M_o와, 주변(Environment, T_r·ε_r≈1)이 물체를 비추고 다시 반사된 (1−ε_o)·M_r, 그리고 대기를 지나며 τ_a가 곱해지고 대기 자신이 더하는 (1−τ_a)·M_a. 오른쪽의 열화상 카메라에 화살표 세 개가 도달한다. <span class="fig-src-line">T. Sosnowski, M. Kastek, K. Sawicki, A. Ligienza, S. Gogler &amp; B. Więcek, <i>Sensors</i> 24(17) 5831 (2024), Fig 3 · doi:10.3390/s24175831 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Object T_o, ε_o</b> = 물체 — 온도 T_o, 방사율 ε_o · <b>Environment T_r, ε_r ≈ 1</b> = 주변 환경 — 반사 온도 T_r, 방사율 ≈ 1 · <b>Atmosphere T_a, τ_a</b> = 대기 — 온도 T_a, 투과율 τ_a · <b>M_o</b> = 물체가 내는 복사(방출량) · <b>M_r</b> = 주변이 내는 복사 · <b>M_a</b> = 대기가 내는 복사 · <b>Thermal camera</b> = 열화상 카메라</span></figcaption>
         </figure>
         <p>이 방정식을 풀면 <strong>ε의 오차가 표시 온도 오차로 얼마나 커지는지</strong>가 나온다. 그림 4-12(자체 계산)은 실제로 그랬다 — 표면 온도 500 °C인데 방사율을 1로 두고 읽으면 ε 0.5일 때 −181 °C, ε 0.2일 때 −321 °C가 된다. <strong>대형 카메라의 NETD 0.04 °C와 ε을 모르는 오류 300 °C를 비교하면, 불확도의 99 %는 카메라 밖에 있다.</strong></p>
-        <figure class="diagram sheet">
+        <figure class="diagram sheet m92">
           <img src="assets/img/meas-ch04-own3-emissivity-error.png" width="2400" height="1225" loading="lazy" decoding="async" alt="방사율 오류에 따른 표시 온도 오차 그래프">
           <figcaption>그림 4-12. 방사율을 1로 두고 읽었을 때의 표시 온도 오차(자체 계산, T_refl 25 °C, 8–14 µm) — 참 온도 100·300·500·800 °C. ε이 낮을수록, 온도가 높을수록 오차가 커진다. 500 °C·ε 0.5이면 −181 °C, 300 °C·ε 0.5이면 −98 °C, 100 °C·ε 0.5이면 −38 °C다. ε을 모르는 것은 카메라 잡음과 비교가 안 되는 오차원이다. <span class="fig-src-line">자체 계산 · ir_thermography_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>T_refl</b> = 반사 겉보기 온도 25 °C 고정 · <b>ε</b> = 실제 표면 방사율(카메라는 ε = 1로 가정)</span></figcaption>
         </figure>
