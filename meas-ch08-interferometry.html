@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 2 · 08 광학 간섭계 · 홀로그래피 — 빛의 위상으로 밀도와 온도를 재는 법 — 바람과 불의 공학</title>
+<meta name="description" content="별책 2 「정밀 계측 총람」 08 광학 간섭계 · 홀로그래피(Interferometry · Holography) 단독 장 — 빛의 간섭 기초(Δφ = 2π K L Δρ/λ, 한 줄무늬 = λ/(K L))와 글래드스턴-데일 · 마흐-젠더 간섭계(MZI)의 광분할기·보상판·무한/유한 줄무늬·진동 민감도 · 마이컬슨·트와이먼-그린·전단(Wollaston)·격자(Talbot·Talbot–Lau)·집속 레이저 차분(FLDI) 간섭계 · 홀로그래피와 디지털 홀로그래피(DH)의 기록·프레넬/각스펙트럼 수치 재구성·이중노출/실시간/시간평균 간섭 · 위상 추출(Takeda FFT·위상 천이 PSI)·2D 언래핑과 2π 오류·충격파 불연속 · 밀도·온도 역산(이상기체·물의 dn/dT·화염) · 아벨 역변환과 다각도 3D 단층(SART·FBP·ML-EM) · 두 파장 간섭계의 전자밀도와 플라즈마 · 충격파·열대류·제트·화염·우주 현장 사례 · GUM 불확도 전파와 설치·정렬 체크리스트 · 손계산 5문항 · 원문 그림 37종(CC BY 4.0 14편 33종 · NASA 공공 영역 4종) + 자체 계산 10종 + 개념도 2종 + 표 14종 + 수식 카드 20 + 스크립트·CSV 4종 + A4 PDF.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/meas-ch08-interferometry.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 2 · 08 광학 간섭계 · 홀로그래피 — 빛의 위상으로 밀도와 온도를 재는 법">
+<meta property="og:description" content="빛의 위상으로 밀도를 직접 재는 간섭계 한 분야를 Δφ = 2πKLΔρ/λ에서 홀로그래피·위상 언래핑·아벨·단층·두 파장 플라즈마까지 — 원문 그림 37종 · 수식 카드 20 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF.">
+<meta property="og:url" content="https://sangwookjin.github.io/meas-ch08-interferometry.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/meas-ch08-f01-nasa-holo-airfoil.jpg">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:section" content="별책 2 · 정밀 계측 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<style>
+  .fig-src-line { color: var(--ink-muted); }
+  .fig-label-line { color: var(--ink-soft); }
+  .prose code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 2 · 08 광학 간섭계 · 홀로그래피 — 빛의 위상으로 밀도와 온도를 재는 법",
+  "description": "빛의 위상으로 밀도를 직접 재는 간섭계 한 분야를 Δφ = 2πKLΔρ/λ에서 홀로그래피·위상 언래핑·아벨·단층·두 파장 플라즈마까지 — 원문 그림 37종 · 수식 카드 20 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "url": "https://sangwookjin.github.io/meas-ch08-interferometry.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/meas-ch08-interferometry.html",
+  "image": "https://sangwookjin.github.io/assets/img/meas-ch08-f01-nasa-holo-airfoil.jpg",
+  "articleSection": "별책 2 · 정밀 계측 총람",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "바람과 불의 공학", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2m-outline">별책 2 목차</a>
+      <a href="downloads.html">📥 PDF 내려받기</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <article class="vol1">
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-sup">별책 · 현장 매뉴얼과 수식 사전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#sup2m-outline">별책 2 · 정밀 계측 총람</a>
+        </nav>
+        <p class="eyebrow">별책 2 · 정밀 계측 총람 · 08 (확장편 · 2026-12-31)</p>
+        <span class="chip">별책 2 · 08</span>
+        <h1>광학 간섭계 · 홀로그래피 — 빛의 위상으로 <span style="white-space:nowrap">밀도와 온도를 재는 법</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 31. 발행</span>
+          <span>약 60분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">07편에서 슐리렌은 밀도의 <strong>기울기</strong>(∂ρ/∂x)를, 섀도우그래프는 그 두 번째 미분(∂²ρ/∂x²)을 보았고, BOS는 굴절각을 배경 무늬의 이동으로 읽었다. <strong>간섭계</strong>는 한 계단 더 나아가 <strong>밀도 자체</strong>(ρ)를 잰다 — 압축된 공기는 굴절률이 100만분의 몇 커지고(공기 n − 1 = 2.77×10⁻⁴), 그 공기를 지난 빛은 위상이 조금 늦는다. 이 빛을 기준광과 겹치면 그 늦음이 밝고 어두운 <strong>간섭무늬</strong>가 된다: Δφ = 2π K L Δρ/λ, 한 줄무늬 = λ/(K L) — L 100 mm·532 nm에서 0.0235 kg/m³, 공기 온도로 약 5.6 K다. 이 장은 빛의 간섭 기초에서 출발해 <strong>마흐-젠더</strong>·마이컬슨·트와이먼-그린·<strong>전단(Wollaston)</strong>·격자(Talbot)·<strong>집속(FLDI)</strong> 간섭계, <strong>홀로그래피와 디지털 홀로그래피</strong>, 위상 추출(FFT·PSI)과 <strong>언래핑</strong>, 밀도·온도 역산, <strong>아벨 역변환과 다각도 3D 단층</strong>, <strong>두 파장으로 전자밀도와 중성밀도를 가르는 법</strong>, 충격파·열대류·제트·화염·플라즈마 사례까지 열다섯 부로 정리했다 — 원문 그림 37종(CC BY 4.0 14편 33종 · NASA 공공 영역 4종)과 자체 계산 10종, 개념도 2종, 표 14종, 수식 카드 20장, 손계산 예제 5문항, 파이썬 스크립트·CSV 4종, A4 PDF.</p>
+      </header>
+
+      <div class="callout">
+        <strong>📄 A4 판 PDF(특집 챕터) 내려받기 — 원문 그림 37종과 수식 카드·손계산 예제로 확장</strong>
+        이 장의 A4 특집 챕터 <a href="downloads/meas-ch08-interferometry-a4.pdf" download>meas-ch08-interferometry-a4.pdf</a>를 함께 올렸다. PDF에는 이 글과 같은 원문 그림 37종(CC BY 4.0 14편 33종 · NASA 공공 영역 4종) · 자체 계산 10종 · 개념도 2종 · <strong>수식 카드 20장</strong> · <strong>손계산 예제 5문항</strong> · <strong>설치·정렬 체크리스트·증상표·GUM 불확도 예산</strong> · <strong>참고문헌 30항목</strong>이 모두 들어 있다. 다른 배포 PDF는 <a href="downloads.html">📥 PDF 내려받기</a> 페이지에 모아 두었다.
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-31</strong> — 별책 2 「정밀 계측 총람」에 <strong>08 광학 간섭계 · 홀로그래피 단독 장</strong>을 새로 올렸다(총 편수 259 → 260편). 3부(광학 시각화 · 유속장)의 두 번째 항목으로, 빛의 간섭 기초(Δφ = 2πKLΔρ/λ) · 마흐-젠더 간섭계(광분할기·보상판·무한/유한 줄무늬·진동) · 마이컬슨·트와이먼-그린·전단(Wollaston)·격자(Talbot)·집속(FLDI) 간섭계 · 홀로그래피와 디지털 홀로그래피 · 위상 추출(FFT·PSI)과 언래핑 · 밀도·온도 역산 · 아벨 역변환과 다각도 3D 단층 · 두 파장 플라즈마 간섭 · 충격파·열대류·제트·화염·우주 현장 사례 · GUM 불확도·체크리스트까지 깊게 다뤘다. 기존 01~07과 별책 1, 5편(광학 시각화)은 본문을 그대로 둔다.</p>
+
+      <div class="prose">
+
+        <h2 id="sec1">1. 질문 — 빛의 위상으로 밀도를 「직접」 재는 간섭계</h2>
+        <h3 id="s1-1">1-1 그림 먼저 — 항공기 날개 위의 충격파를 홀로그램으로 (NASA 에임스, 1979)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f01-nasa-holo-airfoil.jpg" width="1150" height="1079" loading="lazy" decoding="async" alt="NASA 에임스 1979년 천이유동 홀로그래픽 간섭도(에어포일 주위의 무한 줄무늬)">
+          <figcaption>그림 8-1. NASA 에임스가 1979년 발표한 <strong>천이유동(transonic flow)의 홀로그래픽 간섭사진</strong> — 원판 모양 시야 안에 받음각을 준 에어포일(날개 단면)이 검은 실루엣으로 보이고, 그 주위를 감싸며 뻗은 <strong>검고 흰 무늬 다발</strong>이 밀도(정확히는 광로차)의 등고선이다. NASA 기록은 이 사진을 이렇게 적는다 — 「레이저 홀로그램을 재구성한 <strong>무한 줄무늬 간섭도(infinite-fringe interferogram)</strong>가 충격파의 모양·위치·경계층 분리를 보여 준다」. 무늬가 촘촘한 곳(날개 위 윗면·뒷전)일수록 밀도의 공간 변화가 급하고, 무늬 간격이 넓은 곳은 밀도가 거의 일정한 바깥 흐름이다. 슐리렌 사진의 「흰 선」과 달리 간섭도는 <strong>숫자로 셀 수 있는 무늬</strong>다 — 무늬 하나가 정해진 광로차(보통 한 파장)를 뜻한다. <span class="fig-src-line">NASA Ames Research Center, <i>ARC-1979-AC79-0054-1 — Interferogram of Transonic flow field: reconstructed laser hologram as an infinite-fringe interferogram shows shock-wave shape, location and separation of the airfoil boundary layer</i> (1979-01-25) · <a href="https://images.nasa.gov/details/ARC-1979-AC79-0054-1">images.nasa.gov ID ARC-1979-AC79-0054-1</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>infinite-fringe interferogram</b> = 무한 줄무늬 간섭도 — 기준 기울기 없이 위상차만으로 만든 무늬 · <b>transonic flow field</b> = 천이유동(마하수 약 1 부근의 유동장) · <b>shock-wave shape, location</b> = 충격파의 모양과 위치 · <b>separation of the airfoil boundary layer</b> = 에어포일 경계층의 분리(박리)</span></figcaption>
+        </figure>
+        <p>그림 8-1 한 장이 이 장의 절반이다. 날개 위에서 공기가 압축되면 밀도가 올라가고, 밀도가 올라가면 굴절률이 조금 커져서 그 공기를 지난 빛은 <strong>위상이 조금 늦는다</strong>. 그 빛을 손대지 않고 지나온 기준광과 겹치면, 늦은 만큼이 밝고 어두운 무늬로 바뀐다. 슐리렌이 빛의 <strong>꺾임</strong>을 칼날로 밝기로 바꿨다면, 간섭계는 빛의 <strong>늦음(위상)</strong>을 무늬로 바꾼다 — 그래서 간섭계는 밀도의 미분이 아니라 <strong>밀도 자체</strong>를 잰다.</p>
+        <p>이 장에서 다루는 것을 한 문장씩으로 먼저 구분해 두자. ① <strong>마흐-젠더 간섭계(MZI)</strong>는 빛을 두 팔로 나눠 한 팔만 시험부를 지나게 하고 다시 합친다 — 유동 간섭계의 표준이다. ② <strong>마이컬슨·트와이먼-그린</strong>은 빛이 시험부를 두 번 지나 감도가 두 배다. ③ <strong>전단(Wollaston)·격자(Talbot)</strong> 간섭계는 기준광 없이 파면을 자기 자신과 어긋나게 겹쳐 <strong>위상의 기울기</strong>를 잰다. ④ <strong>홀로그래피·디지털 홀로그래피(DH)</strong>는 기준광을 화면에 함께 기록해 파면을 통째로 저장하고 나중에 수치로 되살린다 — 이중노출로 두 순간의 위상차를, 시간평균으로 진동을 잰다. ⑤ 두 파장을 함께 쓰는 <strong>2색 간섭계</strong>는 전자와 중성 기체를 갈라낸다(10부).</p>
+        <h3 id="s1-2">1-2 이야기 전에 그림 먼저 — 간섭계 측정 사슬</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-c01-signal-chain.jpg" width="1700" height="1078" loading="lazy" decoding="async" alt="간섭계 측정 사슬 개념도(유동장→굴절률→광로차→위상차→간섭무늬→위상 추출→언래핑→밀도)">
+          <figcaption>그림 8-2. 간섭계의 측정 사슬 — 위 줄 ①~④는 <strong>유동이 빛의 위상을 바꾸는 과정</strong>, 아래 줄 ⑤~⑧은 <strong>장치와 계산이 그 위상을 다시 밀도로 되돌리는 과정</strong>이다. ① 유동장의 밀도 ρ·온도 T·압력 p가 ② 글래드스턴-데일 n = 1 + Kρ로 굴절률 차이(Δn ~ 10⁻⁶…10⁻⁴)를 만들고, ③ 빛이 두께 L을 지나는 동안의 광로차 OPD = (n − 1)L = KρL [m]이 ④ 위상차 Δφ = 2π·OPD/λ [rad]가 된다 — 한 줄무늬가 λ/(K L)만큼의 밀도다. ⑤ 두 빛이 겹쳐 만들어진 간섭무늬(무한 줄무늬 또는 유한 줄무늬)가 카메라에 기록되고, ⑥ 위상 추출(FFT·위상 천이)이 arctan로 위상을 꺼내며, ⑦ 언래핑이 2π마다 감긴 위상을 이어 붙이고, ⑧ Δρ = λΔφ/(2πKL)과 이상기체 T = p/(Rρ), 아벨 역변환·단층으로 밀도·온도·3D장을 얻는다. 각 상자 아래 붉은 글(⚠)이 그 단계에서 값이 틀어지는 곳이다. <span class="fig-src-line">자체 계산 · interferometry_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ρ</b> = 밀도 [kg/m³] · <b>K</b> = 글래드스턴-데일 상수, 공기 2.26×10⁻⁴ m³/kg · <b>n = 1 + Kρ</b> = 굴절률과 밀도의 비례 관계 · <b>OPD</b> = 광로차(optical path difference) = (n − 1)L [m] · <b>Δφ</b> = 위상차 [rad] — 2π가 한 줄무늬 · <b>L</b> = 빛이 시험부(유동)를 지나는 두께 [m] · <b>λ</b> = 레이저 파장 [m] — 532 nm · 632.8 nm 등 · <b>FFT</b> = 고속 푸리에 변환 — 공간 반송 주파수(Takeda) 위상 추출 · <b>PSI</b> = 위상 천이 간섭 — 여러 장에서 위상 추출 · <b>ART/SART</b> = 대수 재구성 기법 — 다각도 투영으로 3D 밀도장 복원</span></figcaption>
+        </figure>
+        <p>이 사슬에서 <strong>어렵고 돈이 드는 것은 광학계가 아니라 「어떤 위상차를 어떤 밀도로 바꿨는지 정확히 아는 일」</strong>이다. 같은 간섭도에서 충격파의 위치는 누구나 읽지만, 그 충격파 뒤의 밀도를 3 % 안쪽으로 말하려면 — 글래드스턴-데일 상수 K, 빛이 지나는 두께 L, 레이저 파장 λ, 2π를 넘는 무늬 차수(언래핑), 그리고 경로가 직선이라는 가정(굽힘·다중 통과)을 하나씩 확인해야 한다. 2~9부가 전부 그 이야기이고, 12부에 체크리스트로 모은다.</p>
+        <div class="callout"><strong>이 장의 다섯 질문</strong><br>
+① 두 빛이 겹치면 왜 무늬가 생기고, 무늬 하나는 밀도 얼마를 뜻하는가 — Δφ = 2π K L Δρ/λ, 한 줄무늬 = λ/(K L)(2부) · ② 마흐-젠더 간섭계는 어떻게 세우고, 무한/유한 줄무늬·광정렬·진동·공기요동은 감도를 어떻게 바꾸는가(3부) · ③ 마이컬슨·트와이먼-그린·전단(Wollaston)·격자(Talbot)·집속(FLDI)은 각각 무엇을 재는가(4부) · ④ 홀로그래피·디지털 홀로그래피는 무엇을 기록하고 어떻게 수치로 되살리며, 위상은 어떻게 뽑고 풀어내는가(5~7부) · ⑤ 위상에서 밀도·온도·3D장(아벨·단층)과 플라즈마 전자밀도까지, 무엇을 어떤 가정으로 얻는가(8~11부)</div>
+        <h3 id="s1-3">1-3 먼저 용어부터 — 이 장에서 되풀이되는 여덟 단어</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-1. 간섭계 계측의 기본 용어 — 영어 · 우리말 · 뜻 · 전형값</caption>
+            <thead><tr><th scope="col">용어(영어)</th><th scope="col">우리말 풀이</th><th scope="col">뜻 · 왜 중요한가</th><th scope="col">단위 · 전형값</th></tr></thead>
+            <tbody>
+              <tr><td>interference</td><td>간섭</td><td>두 빛이 같은 자리에서 겹쳐 밝기가 서로 더해지거나 상쇄되는 현상. 위상차 0이면 밝고 π면 어둡다.</td><td>— · 위상차 0~2π</td></tr>
+              <tr><td>OPD</td><td>광로차(optical path difference)</td><td>두 빛의 「빛이 걸은 길이」의 차이 = (n − 1)L. 밀도에 정비례한다.</td><td>m · 공기 L 100 mm에서 수십~수백 nm</td></tr>
+              <tr><td>Δφ (phase difference)</td><td>위상차</td><td>광로차를 파장으로 나눈 각도 Δφ = 2π·OPD/λ. 2π가 한 줄무늬(fringe)다.</td><td>rad · 한 줄무늬 = 2π</td></tr>
+              <tr><td>fringe / fringe order N</td><td>간섭무늬 · 무늬 차수</td><td>밝고 어두운 줄. 차수 N = Δφ/2π는 밀도 변화를 「몇 줄」로 센 것이다.</td><td>무차원 · N = K L Δρ/λ</td></tr>
+              <tr><td>Gladstone–Dale K</td><td>글래드스턴-데일 상수</td><td>n − 1 = Kρ의 비례상수. 기체마다 다르고 파장에 따라 조금 변한다.</td><td>m³/kg · 공기 2.26×10⁻⁴</td></tr>
+              <tr><td>coherence</td><td>결맞음(간섭성)</td><td>두 빛이 간섭하려면 위상 관계가 흔들리지 않아야 한다 — 레이저의 긴 결맞음 길이가 그 원천.</td><td>m · He-Ne 수십 cm 이상</td></tr>
+              <tr><td>visibility V</td><td>무늬 가시도(대비)</td><td>무늬가 얼마나 또렷한가 V = (I_max − I_min)/(I_max + I_min). 진동·잡음이 키운다.</td><td>0~1 · 실험실 0.5~0.9</td></tr>
+              <tr><td>carrier frequency</td><td>공간 반송 주파수</td><td>무늬에 일부러 기울기를 줘 만든 「곧은 무늬의 간격」. FFT로 한 장에서 위상을 뽑는 열쇠.</td><td>1/m · 줄 간격 5~20 px</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">용어는 첫 등장 때 우리말로 풀고, 영어 원문을 괄호에 병기한다. 단위는 SI와 실무 단위(rad, 무늬 차수)를 함께 쓴다.</p>
+        </figure>
+
+        <h2 id="sec2">2. 빛의 간섭 기초 — 파동 중첩 · 광로차 · 위상차 · 글래드스턴-데일</h2>
+        <h3 id="s2-1">2-1 그림 먼저 — 두 평면파가 만드는 무늬와 Λ = λ/(2 sinθ)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f02-plane-wave-interference.jpg" width="1300" height="591" loading="lazy" decoding="async" alt="두 평면파가 만드는 간섭무늬와 간격 Λ의 기하">
+          <figcaption>그림 8-3. 두 평면파가 겹칠 때 생기는 간섭무늬의 기하 — 기준파 A<sub>R</sub>과 물체파 A<sub>S</sub>가 굴절률 n인 매질 속에서 각각 ±θ의 각도로 들어와 겹치면, 두 파의 위상차가 가로 방향으로 주기적으로 늘었다 줄었다 하며 <strong>간격 Λ의 평행한 무늬</strong>가 생긴다. 기하를 따라가면 두 파의 광로차는 2·y·sinθ이므로 무늬 간격은 Λ = λ/(2 sinθ)다 — 홀로그래피와 오프액시스 디지털 홀로그래피에서 「기준광을 얼마나 비스듬히 넣을까」를 정하는 식이 바로 이것이다(θ가 1°이면 Λ ≈ 15 µm, 30 µm 화소의 카메라로는 담기지 않으므로 보통 0.3~2°를 쓴다). <span class="fig-src-line">V. Petrov, A. Pogoda, V. Sementin, A. Sevryugin, E. Shalymov, D. Venediktov, V. Venediktov, <i>Advances in Digital Holographic Interferometry</i>, J. Imaging 8(7) 196 (2022), Fig 1 · <a href="https://doi.org/10.3390/jimaging8070196">doi:10.3390/jimaging8070196</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>A_R</b> = 기준파(reference wave) — 손대지 않은 빛 · <b>A_S</b> = 물체파(subject wave) — 시험부를 지난 빛 · <b>θ</b> = 두 파가 축과 이루는 각(±θ) · <b>n</b> = 매질의 굴절률 · <b>Λ</b> = 간섭무늬 간격 = λ/(2 sinθ)</span></figcaption>
+        </figure>
+        <p>그림 8-3은 「간섭무늬가 왜 생기는가」를 한 장으로 답한다. 두 빛이 어느 점에서 만나면, 각 빛이 그 점까지 걸어온 <strong>빛의 길이</strong>가 서로 다르다. 그 차이가 파장의 정수배이면 두 빛의 봉우리가 겹쳐 밝아지고(보강), 반파장 어긋나면 봉우리와 골이 겹쳐 어두워진다(상쇄). 무늬의 간격은 「빛의 길이가 얼마나 빨리 변하는가」가 정한다 — 각도를 크게 벌리면(θ ↑) 빛의 길이가 빨리 변해 무늬가 촘촘해진다.</p>
+        <h3 id="s2-2">2-2 두 빛이 겹치면 — I = I₁ + I₂ + 2√(I₁I₂)·cos Δφ 와 가시도</h3>
+        <div class="callout">
+          <strong>식 (1) — 두 빛의 간섭 — 밝기는 위상차의 코사인이다</strong><br>
+          <img src="assets/img/meas-ch08-eq01.svg" alt="식 (1)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          두 빛의 세기를 I₁, I₂라 하면 겹친 자리의 밝기는 두 세기의 합에 <strong>위상차 Δφ의 코사인</strong>이 곱해진 항이 더해진다. I₁ = I₂ = I₀이면 I = 2I₀(1 + cos Δφ) — Δφ = 0에서 최대 4I₀, Δφ = π에서 최소 0으로, 위상차가 2π 돌 때마다 한 줄의 밝고 어두운 무늬가 지나간다. 두 빛의 세기가 다르거나 결맞음이 떨어지면 최대·최소의 차가 줄어드는데, 그 정도를 가시도(visibility) V로 잰다(완전 간섭 1, 전혀 안 보임 0).
+        </div>
+        <p>이 식에서 간섭계의 두 가지 성질이 곧바로 나온다. 첫째, <strong>간섭계는 위상의 변화에만 민감</strong>하고 빛의 세기에는 둔하다 — 레이저 세기가 조금 흔들려도 무늬의 「위치」는 변하지 않는다. 둘째, <strong>가시도 V가 곧 신호의 품질</strong>이다. 두 팔의 세기가 1:0.8이면 최대 1.8, 최소 0.2로 V = 0.8이고, 결맞음이 길이 차이를 못 견디거나 진동으로 위상이 흔들리면 V가 무너진다(그림 8-10). 실험실에서 무늬가 안 보일 때 먼저 볼 것이 바로 이 V다.</p>
+        <h3 id="s2-3">2-3 광로차와 위상차 — Δφ = 2π·OPD/λ, 그리고 광로 = (n − 1)L</h3>
+        <div class="callout">
+          <strong>식 (2) — 광로차 → 위상차 — 파장으로 나눈 각도</strong><br>
+          <img src="assets/img/meas-ch08-eq02.svg" alt="식 (2)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          빛이 굴절률 n인 매질 속을 두께 L만큼 지나면, 진공을 지난 빛보다 <strong>광로(optical path)가 (n − 1)L만큼 길어진다</strong>. 그 차이를 파장 λ로 나눠 2π를 곱한 것이 위상차 Δφ다. 공기(n − 1 = 2.77×10⁻⁴)를 L = 100 mm 지나면 OPD = 27.7 µm, λ = 532 nm로는 Δφ = 2π×52.1 rad — 무려 52줄무늬에 해당한다. 「빛의 길이를 세는 자」라는 비유가 여기서 나온다.
+        </div>
+        <p>여기서 <strong>L이 무엇인가</strong>가 실무에서 가장 자주 틀리는 지점이다. 유리창·시험부 벽·광학 부품을 지나는 빛은 <strong>유동이 없는 부분의 광로</strong>도 함께 지나간다. 기준 상태(유동 없음)의 간섭도를 먼저 찍어 빼면(기준 차감) 유동으로 생긴 부분만 남는다. 또는 기준광 쪽에 같은 두께의 유리판을 넣어(보상판) 유리 광로를 상쇄한다 — 3부의 「보상판」이 바로 그 장치다.</p>
+        <h3 id="s2-4">2-4 글래드스턴-데일과의 연결 — Δφ = 2π K L Δρ/λ, 한 줄무늬의 무게</h3>
+        <div class="callout">
+          <strong>식 (3) — 글래드스턴-데일을 위상차에 넣으면 — 위상은 밀도에 정비례한다</strong><br>
+          <img src="assets/img/meas-ch08-eq03.svg" alt="식 (3)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          07편의 글래드스턴-데일 관계 n − 1 = Kρ(식 7-1)를 식 (2)에 넣으면 <strong>위상차가 밀도 변화 Δρ에 정확히 비례</strong>한다. 공기 K = 2.26×10⁻⁴ m³/kg, L = 100 mm, λ = 532 nm이면 Δρ = 0.0235 kg/m³마다 한 줄무늬(2π)가 만들어진다. 슐리렌이 ∂ρ/∂x에 비례하는 신호를 주었던 것과 달리, 간섭계의 무늬 차수 N은 <strong>ρ 자체</strong>에 비례한다 — 적분이 필요 없다.
+        </div>
+        <div class="callout">
+          <strong>식 (4) — 위상에서 밀도로 — 한 줄무늬의 밀도 Δρ_fringe = λ/(K L)</strong><br>
+          <img src="assets/img/meas-ch08-eq04.svg" alt="식 (4)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          식 (3)을 뒤집으면 <strong>위상차 하나로 밀도 변화를 읽는</strong> 환산식이 된다. 같은 두께 L에서 파장이 짧을수록(λ ↓), 시험부가 두꺼울수록(L ↑) 한 줄무늬가 뜻하는 밀도 변화가 작아져 더 미세한 밀도 차이를 구별한다 — 즉 <strong>감도가 올라간다</strong>. 대신 무늬가 촘촘해져 카메라 화소와 해상도가 한계가 된다(그림 8-4).
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-own2-fringe-order.jpg" width="1700" height="649" loading="lazy" decoding="async" alt="시험부 두께와 파장에 따른 한 줄무늬당 밀도·온도 변화 그래프">
+          <figcaption>그림 8-4. <strong>한 줄무늬가 뜻하는 밀도와 온도</strong> (자체 계산) — (a) 시험부 두께 L을 10~500 mm로 바꿀 때 한 줄무늬(Δφ = 2π)에 해당하는 밀도 변화 Δρ_fringe = λ/(K L). 532 nm에서는 L = 100 mm에서 0.0235 kg/m³, L = 500 mm에서 0.0047 kg/m³이다(점선·화살표). 파장이 짧을수록(405 nm) 같은 L에서 작은 밀도를 읽고, 1064 nm에서는 두 배가 넘는 밀도가 한 줄이 된다. (b) 이를 공기 온도로 바꾼 것(288.15 K, 1기압, λ 532 nm) — 한 줄무늬가 L = 100 mm에서 ΔT ≈ 5.6 K, L = 200 mm에서 약 2.8 K, L = 50 mm에서 약 11 K에 해당한다. 10 K의 열기둥이 L = 100 mm에서 만드는 위상차가 약 1.7줄무늬라는 손계산(예제 1)과 일치한다. <span class="fig-src-line">자체 계산 · interferometry_calcs.py · 자체 계산 · interferometry_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Δρ_fringe = λ/(K L)</b> = 한 줄무늬당 밀도 변화 · <b>ΔT</b> = 같은 밀도 변화가 뜻하는 온도 변화(일정 압력) · <b>L</b> = 시험부 두께 [mm] · <b>λ</b> = 레이저 파장 [nm]</span></figcaption>
+        </figure>
+        <p>그림 8-4가 간섭계 설계의 첫 번째 계산이다. <strong>시험부 두께 L은 「감도」와 「해상도」를 맞바꾸는 손잡이</strong>다. L을 두 배로 하면 감도가 두 배(한 줄무늬의 밀도가 절반)가 되지만, 빛이 지나오는 유동의 방향으로 적분(선적분)이 두 배 길어져도 3D 재구성이 어려워진다. 2D 유동이면 L을 가능한 크게, 축대칭 제트면 L은 시험부 폭 그대로 두고 아벨 역변환으로 단면을 되찾는다(9부).</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-2. 공기의 밀도·온도·굴절률 — 간섭계가 읽는 양(건조 공기, R = 287.05 J/(kg·K))</caption>
+            <thead><tr><th scope="col">온도 T [°C]</th><th scope="col">밀도 ρ [kg/m³]</th><th scope="col">n − 1 [×10⁻⁴]</th><th scope="col">OPD (L 100 mm) [µm]</th><th scope="col">L 100 mm·532 nm 무늬 차수 N</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>1.293</td><td>2.92</td><td>29.2</td><td>54.9</td></tr>
+              <tr><td>15</td><td>1.225</td><td>2.77</td><td>27.7</td><td>52.0</td></tr>
+              <tr><td>100</td><td>0.946</td><td>2.14</td><td>21.4</td><td>40.2</td></tr>
+              <tr><td>300</td><td>0.616</td><td>1.39</td><td>13.9</td><td>26.2</td></tr>
+              <tr><td>600</td><td>0.411</td><td>0.93</td><td>9.3</td><td>17.5</td></tr>
+              <tr><td>1000</td><td>0.277</td><td>0.63</td><td>6.3</td><td>11.8</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">1기압(101,325 Pa) 기준. n − 1은 K = 2.26×10⁻⁴ m³/kg로 계산해 589 nm 근사값이다(532 nm에서 K는 약 1 % 큼). N은 기준 상태(같은 p, 15 °C)와의 차이다 — 예: 100 °C 공기 기둥(L 100 mm)은 12줄무늬 가까이 된다.</p>
+        </figure>
+        <h3 id="s2-5">2-5 섀도우그래프 · 슐리렌 · 간섭계 삼자 비교 확장 — 미분의 계단</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-own1-three-eyes.jpg" width="1700" height="947" loading="lazy" decoding="async" alt="같은 밀도 경계에 대한 간섭계·슐리렌·섀도우그래프 신호 비교">
+          <figcaption>그림 8-5. <strong>같은 밀도 변화를 세 가지 눈으로 본다</strong> (자체 계산) — 왼쪽에서 오른쪽으로 밀도가 1.2 → 1.8 kg/m³로 오르는 tanh 모양 경계(폭 1.2 mm)를 두고: (a) 밀도 ρ 자체 (간섭계는 위상 Δφ ∝ ρ를 본다) · (b) 첫 번째 미분 ∂ρ/∂x [kg/m⁴] (슐리렌 — 경계의 한쪽만 밝고 반대는 어둡다) · (c) 두 번째 미분 ∂²ρ/∂x² [kg/m⁵] (섀도우그래프 — 「밝음-어둠」 대칭 쌍) · (d) 이 경계(Δρ 0.30 kg/m³)가 L = 100 mm·532 nm 간섭계에서 만드는 무늬 차수 N = Δφ/2π — 완만한 계단을 그대로 따라간다. 미분의 계단을 올라갈수록 「가파른 곳」만 남고 「높이」는 사라진다: 섀도우그래프는 경계의 존재만, 슐리렌은 기울기의 부호와 크기를, 간섭계는 밀도의 높이 자체를 보여 준다. <span class="fig-src-line">자체 계산 · interferometry_calcs.py · 자체 계산 · interferometry_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ρ</b> = 밀도 [kg/m³] · <b>∂ρ/∂x</b> = 밀도 기울기 [kg/m⁴] · <b>∂²ρ/∂x²</b> = 밀도의 두 번째 미분 [kg/m⁵] · <b>N = Δφ/2π</b> = 무늬 차수(줄무늬 수) — 간섭계가 재는 양</span></figcaption>
+        </figure>
+        <p>07편 3부에서 세 가지 눈을 「∂²ρ · ∂ρ/∂x · ρ」로 한 줄로 놓았다. 그것을 <strong>확장</strong>하면 이렇게 된다 — 섀도우그래프와 슐리렌은 <strong>경계(기울기)를 강조</strong>하고 절대값은 못 주며(보정 없이는), 간섭계는 <strong>절대 밀도 차이를 무늬 수로 센다</strong>. 대가는 두 가지다: ① 간섭계는 결맞은 레이저와 정밀한 광학계가 필요하고, ② 무늬가 2π마다 되돌아와 <strong>언래핑</strong>이라는 후처리가 필요하며, ③ 충격파처럼 밀도가 급히 뛰는 곳에서는 무늬가 너무 촘촘해 카메라가 놓친다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-3. 세 가지 눈의 신호와 간섭계가 더하는 것 — 한눈 비교</caption>
+            <thead><tr><th scope="col">방법</th><th scope="col">재는 양</th><th scope="col">신호 ∝</th><th scope="col">절대 밀도?</th><th scope="col">강점</th><th scope="col">약점</th></tr></thead>
+            <tbody>
+              <tr><td>섀도우그래프</td><td>밀도의 두 번째 미분</td><td>∂²ρ/∂x² (굽음)</td><td>아니오(보정 필요)</td><td>가장 단순 · 큰 충격파에 강함</td><td>경계만 보이고 정량이 어렵다</td></tr>
+              <tr><td>슐리렌 (칼날)</td><td>밀도의 첫 미분</td><td>∂ρ/∂x</td><td>부분적(보정 렌즈)</td><td>예민 · 직관적 · 고속</td><td>부호 한쪽 · 포화 · 절대값 어려움</td></tr>
+              <tr><td>BOS</td><td>굴절각(밀도 기울기 적분)</td><td>∫∂ρ/∂x dz</td><td>적분으로 가능</td><td>거울·칼날 불필요 · 큰 시야</td><td>배경 필요 · 경계조건 의존</td></tr>
+              <tr><td>간섭계 (MZI 등)</td><td>광로차 = 밀도 자체</td><td>ρ (선적분)</td><td><strong>예 — 무늬 수로 직접</strong></td><td>절대 밀도 · 미세한 변화 · 온도로 직결</td><td>진동 민감 · 언래핑 · 촘촘한 무늬의 한계</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">간섭계의 「예」는 글래드스턴-데일 상수 K와 두께 L을 알 때 참이다. 07편의 BOS 감도(식 7-9)와 간섭계의 위상차(식 3)는 같은 글래드스턴-데일 관계에서 나온 형제다.</p>
+        </figure>
+        <div class="callout"><b>정리 — 간섭계가 「직접」 잰다는 말의 뜻</b><br>
+빛의 위상차는 경로에 놓인 <strong>굴절률의 적분</strong>과 파장의 몇 분의 일이라는 정확한 자로 비교된다. 밀도가 위상차로 바뀌는 비례상수(2πKL/λ)를 알면, 무늬 하나하나가 <strong>절대 밀도 변화</strong>를 뜻한다. 슐리렌·섀도우그래프는 이 미분을 보여 주지만, 「기준이 되는 법칙」이 아니라 「기준이 되는 사진」을 만든다. 간섭계는 그 법칙(글래드스턴-데일)을 자에 새긴 장치다.</div>
+
+        <h2 id="sec3">3. 마흐-젠더 간섭계(MZI) — 광분할기 · 보상판 · 무한/유한 줄무늬 · 진동</h2>
+        <h3 id="s3-1">3-1 그림 먼저 — 초음속 채널·제트를 재는 섬유 MZI (체코 Psota 등, 2021)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f03-mzi-fiber-scheme.jpg" width="1051" height="1600" loading="lazy" decoding="async" alt="초음속 유동 측정용 마흐-젠더 간섭계 배치도(광섬유 분할기·물체팔·기준팔)">
+          <figcaption>그림 8-6. 초음속 압축성 유동을 재는 <strong>고속 마흐-젠더 간섭계</strong>의 배치 — 레이저 LAS가 광섬유 분할기 FS로 두 팔(물체팔·기준팔)로 나뉜다. 물체팔은 렌즈 L0로 평행광이 되어 풍동 WT의 좁은 채널(높이 3 mm·길이 100 mm, 빛이 지나는 폭 L = 100 mm)과 그 출구의 자유 제트를 지나고, 렌즈 L1·L2로 결상되어 비편광 빔분할기 NBS에서 광섬유 끝 FF로 나온 기준광과 합쳐져 카메라 CAM에 닿는다. 광섬유를 쓴 덕으로 장치가 작고 옮기기 쉬우며, 기준광의 각도(θx = 0.34°, θy = 0.30°)를 파이버 끝을 조금 움직여 맞춰 <strong>공간 반송 주파수</strong>(곧은 무늬)를 만든다 — 한 장의 간섭도에서 FFT로 위상을 뽑는 장치다. 카메라의 노광은 10 µs, 매 화소 10 µm, 초당 1,080장. <span class="fig-src-line">P. Psota, G. Çubreli, J. Hála, D. Šimurda, P. Šidlof, J. Kredba, M. Stašík, V. Lédl, M. Jiránek, M. Luxa, J. Lepicovsky, <i>Characterization of Supersonic Compressible Fluid Flow Using High-Speed Interferometry</i>, Sensors 21(23) 8158 (2021), Fig 3 · <a href="https://doi.org/10.3390/s21238158">doi:10.3390/s21238158</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>LAS</b> = 레이저(파장 773 nm의 분포 궤환 DFB 레이저, 38 mW) · <b>FS</b> = 광섬유 분할기 — 빛을 두 팔로 나눔 · <b>FF</b> = 광섬유 끝단(ferrule) — 기준광의 각도를 맞춤 · <b>L0 · L1 · L2</b> = 렌즈 — 평행광·결상·배율(Mag ≈ 0.6) · <b>MA</b> = 측정 영역(measured area) — 채널과 출구 제트 · <b>WT</b> = 풍동(wind tunnel) · <b>P_in · P_out</b> = 채널 입구·출구 정압 측정점 · <b>NBS</b> = 비편광 빔분할기 — 물체광과 기준광을 합침 · <b>CAM</b> = 고속 카메라(2048×2048 화소, 10 µm, 1,080 fps) · <b>θx · θy</b> = 기준광의 수평·수직 입사각(0.34°·0.30°) — 반송 주파수 · <b>x · y · z</b> = 흐름 방향(x)·채널 높이(y)·빛의 방향(z) · <b>L</b> = 빛이 유동을 지나는 두께 100 mm</span></figcaption>
+        </figure>
+        <p>그림 8-6이 실전 마흐-젠더 간섭계의 교과서다. ① <strong>광원</strong>은 결맞음 길이가 긴 단일 주파수 레이저여야 한다(여기서는 773 nm DFB 레이저). ② <strong>분할</strong>은 광분할기(또는 광섬유 분할기)가 하고, 한쪽 빛만 시험부를 지나게 한다. ③ 시험부를 지나는 동안 빛은 유동의 밀도에 비례해 늦어지고, ④ <strong>합성</strong> 빔분할기에서 기준광과 겹쳐 무늬를 만들며, ⑤ 렌즈가 그 무늬(시험부에서 변형된 파면)을 카메라에 결상한다. ⑥ 기준광을 조금 비스듬히 넣으면 곧은 반송 무늬가 얹히고, 이 기울기를 알면 무늬 하나하나의 위상 이동에서 위상을 계산해 낼 수 있다(6부).</p>
+        <h3 id="s3-2">3-2 그림 먼저 — 휴대용 MZI로 물속 온도장을 재는 디지털 홀로그래피 장치</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f04-mzi-dhi-setup.jpg" width="1262" height="1600" loading="lazy" decoding="async" alt="물속 온도장 측정용 휴대용 마흐-젠더 간섭계(디지털 홀로그래피) 배치도">
+          <figcaption>그림 8-7. 물탱크 안 뜨거운 맥동 제트의 <strong>대칭 온도장</strong>을 재는 휴대용 마흐-젠더 간섭계(오프액시스 디지털 홀로그래피) — 레이저 LAS의 빛을 광섬유 분할기 FS로 나눠, 물체팔은 렌즈 L로 평행광을 만들어 <strong>물탱크 안의 시험 물체 OBJ</strong>(지름 4 mm 오리피스에서 나오는 따뜻한 물의 맥동 제트)를 지나게 하고 렌즈 L1·L2로 결상해 NBS에서 기준광과 합친다. 오른쪽 아래 상자(tilted 3D)는 물탱크와 좌표계(x, y, z) — 빛은 z 방향으로 지나가고, 온도장은 x·y 단면에 있고, 빛이 지나는 두께는 탱크 폭 L이다. θx·θy는 기준광의 입사각으로 반송 무늬를 만든다. 이 장치로 얻은 위상장을 아벨 역변환·필터 역투영으로 3D 온도장까지 올린다(9부). <span class="fig-src-line">G. Cubreli, P. Psota, P. Dančová, V. Lédl, T. Vít, <i>Digital Holographic Interferometry for the Measurement of Symmetrical Temperature Fields in Liquids</i>, Photonics 8(6) 200 (2021), Fig 2 · <a href="https://doi.org/10.3390/photonics8060200">doi:10.3390/photonics8060200</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>LAS</b> = 레이저 · <b>FS</b> = 광섬유 분할기 · <b>L · L1 · L2</b> = 렌즈 — 평행광·결상 · <b>OBJ</b> = 시험 물체 — 따뜻한 물의 맥동 제트(오리피스 지름 4 mm) · <b>NBS</b> = 비편광 빔분할기 · <b>CAM</b> = 카메라(디지털 홀로그램 기록) · <b>θx · θy</b> = 기준광 입사각 — 반송 주파수 · <b>x · y · z</b> = 탱크 좌표계 — 빛은 z로 지나간다 · <b>L</b> = 빛이 지나는 탱크 폭 · <b>CTA</b> = CTA 탐침 — DHI 결과와 비교한 점 측정(논문 Fig 11)</span></figcaption>
+        </figure>
+        <h3 id="s3-3">3-3 부품 여덟 가지와 제 역할 — 광원 · 분할기 · 거울 · 렌즈 · 보상판 · 창 · 합성기 · 카메라</h3>
+        <p>마흐-젠더 간섭계는 「빛을 나누고, 한쪽만 시험부를 지나게 하고, 다시 합치는」 네 단계로 이루어진다. 실험실에서 마주 보는 부품과 그 일을 정리하면 다음과 같다.</p>
+<ul>
+<li><b>광원</b> — 단일 모드·단일 주파수 레이저(He-Ne 632.8 nm, Nd:YAG 532 nm, 반도체 DFB 773 nm 등). 결맞음 길이가 두 팔의 광로차보다 길어야 무늬가 선다. 파장 안정도는 밀도 환산에 직접 들어간다(λ가 흔들리면 Δρ가 흔들린다).</li>
+<li><b>광분할기(beam splitter)</b> — 입사광을 기준광과 물체광으로 나눈다. 50:50 큐브형 또는 판형, 최근에는 광섬유 분할기. 두 팔의 세기가 같아야 가시도가 1에 가깝다(식 1).</li>
+<li><b>거울</b> — 네 모서리(rectangular MZI)에 두거나, 한쪽을 되돌아오게 하는 삼각형·folded 배치로 거울 수를 줄인다. 거울의 각도 변화는 곧 무늬의 평행이동이므로 진동에 취약한 부분이다.</li>
+<li><b>렌즈(콜리메이터·결상)</b> — 레이저 점광을 평행광(평면파)으로 넓히고, 시험부의 무늬를 카메라에 결상한다. 렌즈를 시험부 앞뒤에 한 쌍 또는 두 쌍 두어 시야·배율을 맞춘다.</li>
+<li><b>보상판(compensator)</b> — 기준팔에 물체팔의 유리창과 <strong>똑같은 두께·같은 유리의 판</strong>을 같은 각도로 넣어, 유리 속 광로를 서로 상쇄한다. 없으면 창의 두께 오차와 온도 변화가 그대로 밀도 오차가 된다.</li>
+<li><b>시험부 창(window)</b> — 풍동·수조의 광학 창. 평평하고 평행해야 하며(웨지 오차가 무늬를 왜곡), 창을 지나는 빛의 경로가 기준 상태와 같아야 기준 차감이 맞는다.</li>
+<li><b>합성 빔분할기</b> — 두 팔의 빛을 겹쳐 간섭무늬를 만든다. 여기서 기준광을 아주 조금 기울이면 유한 줄무늬(반송 주파수)가 된다(식 5).</li>
+<li><b>카메라</b> — 무늬를 기록한다. 반송 주파수 FFT법은 한 장으로 충분하지만(고속), 위상 천이법은 여러 장이 필요하다. 화소 크기·노광 시간·프레임레이트가 공간·시간 해상도를 정한다.</li>
+</ul>
+        <h3 id="s3-4">3-4 무한 줄무늬와 유한 줄무늬 — 영점과 반송 주파수</h3>
+        <div class="callout">
+          <strong>식 (5) — 유한 줄무늬(Fizeau·wedge fringe) — 기울기 α가 만든 반송 주파수 위에 위상차가 얹힌다</strong><br>
+          <img src="assets/img/meas-ch08-eq05.svg" alt="식 (5)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          두 팔의 파면을 <strong>완전히 나란히</strong> 맞추면(α = 0) 무늬는 위상차 Δφ만으로 결정된다 — 이른바 <strong>무한 줄무늬</strong>(광로차가 같은 곳을 잇는 등고선; 「무한」은 무늬 간격이 무한히 넓다는 뜻이 아니라 기준 기울기의 무늬가 없다는 뜻이다). 거울을 α만큼 기울이면 세로 방향으로 간격 λ/(2α)의 곧은 무늬가 기본으로 깔리고, 유동의 위상차가 그 무늬를 위아래로 「휜다」 — <strong>유한 줄무늬</strong>다. 휜 정도를 읽어 위상을 얻는 방법이 Takeda FFT법(6부)이고, α를 알면 무늬 간격이 곧 반송 주파수 f_c = 2α/λ다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-own10-fringe-modes.jpg" width="1700" height="761" loading="lazy" decoding="async" alt="무한 줄무늬와 유한 줄무늬 간섭도 시뮬레이션 비교">
+          <figcaption>그림 8-8. <strong>무한 줄무늬와 유한 줄무늬</strong> (자체 계산 시뮬레이션) — 반지름 0.35(정규화)의 뜨거운 기둥이 만드는 위상 지연 φ = 8·exp(−r²/0.35²) [rad]을 두고, (a) 무한 줄무늬(기울기 0)는 위상 지연만으로 동심원 모양의 밝고 어두운 무늬가 생긴다(가운데가 어두우면 위상 지연이 π 부근, 밝으면 0 또는 2π — <strong>2π마다 되돌아오는</strong> 감김을 눈으로 볼 수 있다). (b) 유한 줄무늬(기울기 6줄)는 곧은 세로 무늬 위에 같은 위상 지연이 얹혀, 가운데에서 무늬가 오른쪽으로 휜다. (b)의 곧은 무늬 간격을 알면 FFT로 한 장에서 위상을 꺼낼 수 있고, (a)는 위상 천이(PSI)나 다중 노출로 차수를 풀어야 한다. <span class="fig-src-line">자체 계산 · interferometry_calcs.py · 자체 계산 · interferometry_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>무한 줄무늬</b> = 기울기 0 — 위상 지연만으로 만든 등고선 · <b>유한 줄무늬</b> = 기울기 α — 곧은 반송 무늬 위에 위상 지연이 얹힘</span></figcaption>
+        </figure>
+        <p>두 모드의 실무 차이는 크다. <strong>무한 줄무늬</strong>는 무늬 하나하나가 등밀도선(등광로선)이라 읽기 직관적이고 NASA 1979년 홀로그램(그림 8-1·8-21)도 이것이다. 그러나 위상이 2π를 넘어가면 무늬가 되돌아오고, 무늬가 아예 없는 영역(위상 0)과 2π 영역을 구별할 수 없다 — 차수를 「세는」 다른 정보(위상 천이, 두 파장, 연속 촬영)가 필요하다. <strong>유한 줄무늬(반송 주파수)</strong>는 곧은 무늬를 기준으로 삼아 매 화소에서 위상을 직접 계산한다 — 한 장으로 위상장을 얻는 현대 고속 간섭계의 표준이다.</p>
+        <h3 id="s3-5">3-5 광정렬 · 진동 격리 · 온도 · 공기요동 — 민감도와 잡음의 정체</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f05-michelson-mzi-schemes.jpg" width="1300" height="881" loading="lazy" decoding="async" alt="마이컬슨 간섭계와 마흐-젠더 간섭계의 개략도 및 출력 무늬 곡선">
+          <figcaption>그림 8-9. 고전적인 두 간섭계의 개략도 — (a) <strong>마이컬슨 간섭계</strong>: 광원 1의 빛을 빔분할기에서 둘로 나눠 한쪽은 고정 거울(<i>A</i><sub>R</sub>), 다른 쪽은 위치 3–4의 이동 거울(<i>A</i><sub>S</sub>)에 보내 되돌아오게 한다. 이동 거울이 거리 L만큼 움직이면 빛이 두 번 지나므로 광로차는 2L이 되고, 되돌아온 두 빛이 간섭해 출력 I_OUT에 무늬가 생긴다(아래 곡선: 이동 거울을 움직일 때 밝기가 2θ 주기로 진동). (b) <strong>마흐-젠더 간섭계</strong>: 빛을 나눈 뒤 거울로 각 팔을 한 번씩 지그재그로 보내고 다른 빔분할기에서 다시 합친다(OUT1·OUT2 두 출력). 두 팔이 서로 분리되어 있어 한 팔에 시험부를 넣기 쉬운 것이 MZI가 유동 간섭계의 표준이 된 이유다. <span class="fig-src-line">V. Petrov, A. Pogoda, V. Sementin, A. Sevryugin, E. Shalymov, D. Venediktov, V. Venediktov, <i>Advances in Digital Holographic Interferometry</i>, J. Imaging 8(7) 196 (2022), Fig 3 · <a href="https://doi.org/10.3390/jimaging8070196">doi:10.3390/jimaging8070196</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>1</b> = 광원(laser) · <b>2</b> = 검출기 또는 카메라 · <b>3 · 4</b> = 이동 거울(3)과 그 이동 범위(4) · <b>L</b> = 이동 거울의 이동 거리 — 광로차는 2L · <b>A_R · A_S</b> = 기준파 · 물체파(시료파) · <b>OUT · OUT1 · OUT2</b> = 간섭 출력(무늬) · <b>φ</b> = 두 팔의 위상차 · <b>I_OUT</b> = 출력 밝기 — 거울 이동에 따라 2θ 주기로 변함 · <b>θ</b> = 빛의 입사각(무늬 주기 2θ)</span></figcaption>
+        </figure>
+        <p>그림 8-9의 (a) 마이컬슨과 (b) 마흐-젠더의 차이는 <strong>빛이 시험부를 몇 번 지나는가</strong>다. 마이컬슨은 같은 팔을 되돌아오므로 빛이 두 번 지나 광로차가 2배(감도 2배)지만, 시험부 너머에 거울을 두어야 해서 큰 풍동에는 부적합하다. 마흐-젠더는 두 팔이 공간적으로 분리되어 있어 시험부를 한 번 지나는 배치를 자유롭게 만들 수 있고, 4부의 트와이먼-그린(마이컬슨의 평행광 판)도 같은 「두 번 지남」 논리다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-own3-sensitivity-noise.jpg" width="1700" height="656" loading="lazy" decoding="async" alt="위상 잡음과 진동에 따른 밀도 검출한계와 무늬 가시도 그래프">
+          <figcaption>그림 8-10. <strong>무엇이 검출한계를 정하는가</strong> (자체 계산) — (a) 위상 잡음 δφ_rms [mrad]에 따른 밀도 검출한계 δρ = λ·δφ/(2π K L)(532 nm, L 50·100·200·500 mm). 예를 들어 L = 100 mm에서 위상 잡음 10 mrad이면 δρ = 7.5×10⁻⁴ kg/m³ — 288 K 공기에서 약 0.18 K에 해당한다. 잡음이 1 mrad로 줄면 0.018 K까지 내려간다. (b) 광로차 흔들림 σ_OPD(파장 단위)가 무늬 가시도를 어떻게 깎는가: V = exp(−½(2πσ/λ)²). λ/20의 흔들림(σ = 0.05λ)에서 이미 V = 0.61, λ/10에서 0.14, λ/5에서 0.0003 — 진동이 파장의 1/10만큼 두 팔의 길이를 흔들면 무늬가 거의 사라진다. 그래서 진동 격리판·짧은 노광·공통경로(전단·격자) 설계가 간섭계의 생명이다. <span class="fig-src-line">자체 계산 · interferometry_calcs.py · 자체 계산 · interferometry_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>δφ_rms</b> = 위상 잡음(제곱평균) [mrad] · <b>δρ</b> = 밀도 검출한계 [kg/m³] · <b>σ_OPD</b> = 광로차 흔들림(제곱평균) [파장 단위] · <b>V</b> = 무늬 가시도 0~1</span></figcaption>
+        </figure>
+        <p>진동의 크기를 감으로 잡지 말고 숫자로 보자(그림 8-10b). 두 팔의 길이가 100 mm이고 테이블 진동이 10 nm라면 σ_OPD = 10 nm/532 nm ≈ 0.019 λ로 V ≈ 0.93 — 아직 괜찮다. 그러나 거울 하나가 50 µrad 흔들려 300 mm 떨어진 빛이 15 µm 옮겨가면 위상은 2π×15/0.532 ≈ 177 rad 흔들려 무늬가 완전히 무너진다. 실무 대책은 세 가지다. ① <strong>진동 격리</strong>(에어 테이블·방진 패드), ② <strong>짧은 노광</strong>(진동 주기보다 짧게: 펄스 레이저·고속 셔터, µs~ns), ③ <strong>공통경로 설계</strong>(전단·격자·FLDI는 두 빛이 거의 같은 길을 지나 진동을 함께 탄다).</p>
+        <p>온도와 공기요동도 적이다. 레이저 파장은 온도에 따라 미세하게 변하고(반도체 레이저는 특히), 시험부 밖의 공기 대류가 광로를 흔든다. 광학계를 <strong>아크릴 덕트나 판으로 덮고</strong>, 레이저를 충분히 예열(30분 이상)하며, 기준 간섭도를 <strong>매 측정 직전에</strong> 찍어 차감하는 것이 기본이다. 보상판과 창의 온도 변화는 팔 사이의 드리프트를 만들므로, 열원(히터·플라즈마)과 광학계의 거리도 설계 변수다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-4. 마흐-젠더 간섭계의 부품별 역할 · 틀어졌을 때의 증상 · 대책</caption>
+            <thead><tr><th scope="col">부품</th><th scope="col">역할</th><th scope="col">틀어지면 보이는 증상</th><th scope="col">대책</th></tr></thead>
+            <tbody>
+              <tr><td>레이저</td><td>결맞은 단일 파장 광원</td><td>무늬 대비 저하 · 스페클 · 세로줄 무늬</td><td>단일 모드 · 결맞음 길이 > 광로차 · 예열</td></tr>
+              <tr><td>광분할기</td><td>기준광·물체광 분할(50:50)</td><td>가시도 저하(두 팔 세기 불균형) · 고스트</td><td>세기 균형 · 편광 정리 · 표면 청결</td></tr>
+              <tr><td>거울·마운트</td><td>광로 접기 · 방향 설정</td><td>무늬 흔들림 · 평행 이동 · 촘촘한 무늬</td><td>진동 격리 · 강성 마운트 · 예열</td></tr>
+              <tr><td>콜리메이터</td><td>평행광(평면파) 만들기</td><td>무늬 간격이 화면마다 다름 · 가장자리 휨</td><td>초점 정확히 · 조리개로 가장자리 차단</td></tr>
+              <tr><td>보상판</td><td>기준팔의 유리 광로 상쇄</td><td>드리프트 · 보정 없는 밀도 오차</td><td>물체팔 창과 같은 재질·두께·각도</td></tr>
+              <tr><td>시험부 창</td><td>유동 가두기 · 빛 투과</td><td>웨지 곱절 무늬 · 창 반사 고스트</td><td>평행도 확인 · 창을 살짝 기울여 반사 제거</td></tr>
+              <tr><td>기준광 각도(반송)</td><td>유한 줄무늬 만들기(FFT용)</td><td>무늬 너무 촘촘(앨리어싱) 또는 너무 성김</td><td>줄 간격 5~20 화소 · FFT 스펙트럼에서 1차 항 분리</td></tr>
+              <tr><td>카메라</td><td>무늬 기록</td><td>포화·블러·잡음 · 위상 오류</td><td>노광(µs) · 이득 낮춤(포화 금지) · 기준 차감</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">증상 → 원인 → 대책 순으로 12부의 현장 체크리스트에 다시 정리한다.</p>
+        </figure>
+        <div class="callout"><b>마흐-젠더 정렬의 다섯 걸음</b><br>
+① 레이저를 충분히 예열하고 모든 광학계를 같은 높이(빔 높이)로 맞춘다. ② 빔분할기에서 나눈 두 빛의 세기를 맞추고, 각 팔을 스크린에 겹쳐 <strong>하나의 점</strong>으로 만든다. ③ 두 팔의 광로 길이를 결맞음 길이 안으로 맞춘다(거울을 조금 움직여). ④ 기준팔 빔을 아주 조금 기울여(평행에 가깝게) 곧은 무늬를 띄우고, 무늬 간격을 화소의 5~20배로 조정한다. ⑤ 시험부 창·모델을 넣고 <strong>유동 없이 기준 간섭도</strong>를 찍는다 — 이 기준과의 차이가 측정이다.</div>
+
+        <h2 id="sec4">4. 다른 유동 간섭계 — 마이컬슨 · 트와이먼-그린 · 전단(Wollaston) · 격자(Talbot) · 집속(FLDI)</h2>
+        <h3 id="s4-1">4-1 그림 먼저 — 간섭계 가족 한 장</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-c02-interferometer-family.jpg" width="1700" height="1014" loading="lazy" decoding="async" alt="유동 간섭계 가족 개념도(두 팔 분리형과 자기참조형)">
+          <figcaption>그림 8-11. 유동 간섭계의 가족 — 큰 갈래는 «빛을 두 팔로 나누는가»(A, 기준광+물체광) 와 «한 팔 안에서 스스로 겹치는가»(B, 자기참조)다. A에는 <strong>마흐-젠더(MZI)</strong>(거울 4매·보상판·큰 시야·표준), <strong>마이컬슨·트와이먼-그린</strong>(빛이 시험부를 두 번 지나 감도 2배·후방 반사), <strong>전단(Wollaston)·노마르스키</strong>(파면과 자기 전단면의 간섭 — ∂φ/∂x를 직접, 진동에 강함)가 있다. B에는 <strong>홀로그래피·디지털 홀로그래피</strong>(기준광을 화면에 함께 기록 — 이중노출·실시간·시간평균·3D 파면), <strong>격자 간섭계(Talbot·Talbot–Lau)</strong>(회절 격자로 파면을 나눠 겹침 — 자기상 거리 Z_T = 2p²/λ, X선 위상 대비로 확장), <strong>집속 레이저 차분 간섭계(FLDI)</strong>(초점 쌍을 지나는 두 빔 사이의 ∂ρ/∂x 차분 — 극초음속 경계층)가 있다. 재는 양도 갈래마다 다르다: A는 OPD(밀도 ρ) 자체, B는 기록한 파면과의 차이(Δρ), 전단·FLDI는 파면의 기울기 ∂φ/∂x(밀도 기울기)다. <span class="fig-src-line">자체 계산 · interferometry_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>MZI</b> = 마흐-젠더 간섭계 · <b>Twyman–Green</b> = 트와이먼-그린 — 평행광 마이컬슨 · <b>Wollaston</b> = 월라스턴 프리즘 — 편광을 두 빔으로 갈라 전단 · <b>Talbot</b> = 탈보트 자기상 거리 · <b>FLDI</b> = 집속 레이저 차분 간섭계 · <b>OPD</b> = 광로차 — 밀도에 비례 · <b>∂φ/∂x</b> = 위상의 공간 기울기</span></figcaption>
+        </figure>
+        <p>간섭계 교과서에는 수십 가지 이름이 나오지만, 유동 계측에서 실제로 쓰이는 것은 위의 여섯 가족이다. 선택 기준은 세 가지다 — ① <strong>시험부가 얼마나 큰가</strong>(마흐-젠더는 큰 시야, 격자·전단은 렌즈 구경만큼), ② <strong>진동 환경이 어떤가</strong>(공통경로인 전단·격자·FLDI가 유리), ③ <strong>무엇을 재는가</strong>(절대 밀도 ρ면 두 팔형·홀로그래피, 기울기면 전단·FLDI).</p>
+        <h3 id="s4-2">4-2 마이컬슨과 트와이먼-그린 — 빛이 시험부를 두 번 지난다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f06-twyman-green-double.jpg" width="1300" height="1182" loading="lazy" decoding="async" alt="합성 제트 온도장 측정용 트와이먼-그린 간섭계(이중 감도) 배치도">
+          <figcaption>그림 8-12. 합성 제트(synthetic jet)의 온도장을 재는 <strong>트와이먼-그린 간섭계(이중 감도)</strong> — 레이저의 빛을 빔분할기 BS1에서 둘로 나눠(1, 2) 각 팔에 공간 필터 SF·콜리메이터 CO를 두어 평행광 두 다발로 만들고, 위쪽 다발은 BS2를 지나 시험부(가열 오리피스·합성 제트)를 지나 거울 M3에서 되돌아오고, 아래쪽 다발은 M2에서 되돌아 BS2로 간다. 빛이 시험부를 <strong>두 번 지나므로</strong> 감도가 2배다. 가열부(HEATING)·합성 제트 구동(AMP·FG)·카메라(CAMERA)와 데이터 전송·동기화가 묶여 있고, 점선 상자 「Area 50×50 mm visible by DHI」가 디지털 홀로그래피 간섭으로 보이는 영역이다. M2·M3을 조금 기울이면 유한(반송) 무늬가 만들어진다. <span class="fig-src-line">P. Dancova, P. Psota, T. Vit, <i>Measurement of a Temperature Field Generated by a Synthetic Jet Actuator using Digital Holographic Interferometry</i>, Actuators 8(1) 27 (2019), Fig 2 · <a href="https://doi.org/10.3390/act8010027">doi:10.3390/act8010027</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>LASER</b> = 레이저(반도체 레이저) · <b>BS1 · BS2</b> = 빔분할기 — 빛을 나누고 합침 · <b>SF</b> = 공간 필터 — 빔을 깨끗한 단일 모드로 · <b>CO</b> = 콜리메이터 — 평행광(평면파) · <b>M1 · M2 · M3</b> = 거울 — M3는 시험부 너머의 되돌이 거울 · <b>O</b> = 결상 렌즈(objective) · <b>CAMERA</b> = 카메라 · <b>FG · AMP</b> = 함수 발생기 · 증폭기 — 합성 제트 구동 · <b>Orifice</b> = 오리피스 — 합성 제트 노즐 · <b>HEATING</b> = 가열 판(온도 설정) · <b>SYNTHETIC JET DRIVE</b> = 합성 제트 구동 · <b>Area 50×50 mm visible by DHI</b> = DHI로 보이는 50×50 mm 영역 · <b>2 Blowers</b> = 블로어 2대 — 시험부 주변 흐름 · <b>DATA TRANSFER · TRIGGERING · SYNCHRONIZATION</b> = 데이터 전송 · 트리거 · 동기화</span></figcaption>
+        </figure>
+        <p>마이컬슨은 한 거울을 시험부 너머에 둔다. 빛이 갈 때와 올 때 시험부를 두 번 지나므로 광로차는 2(n − 1)L이고, 같은 L이라도 감도가 두 배다. 트와이먼-그린은 마이컬슨의 두 거울을 오목거울로 바꿔 평행광을 넣고 되돌아온 평행광을 결상하는 개량형이다. 유리판·변형·광학 부품 검사에 주로 쓰이지만, 그림 8-12처럼 <strong>자유 제트·열기둥</strong>처럼 빛이 지나는 양쪽이 트일 때는 소형 장치로 훌륭하다. 단점은 시험부 너머의 거울(먼지·진동·모델의 간섭)과, 되돌아오는 빛이 같은 창을 두 번 지나며 만드는 고스트다.</p>
+        <h3 id="s4-3">4-3 전단 간섭계(Wollaston·노마르스키) — 파면의 기울기를 직접 잰다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f07-wollaston-principle.jpg" width="1150" height="1315" loading="lazy" decoding="async" alt="월라스턴 프리즘의 원리 개략도와 사용 프리즘 사진">
+          <figcaption>그림 8-13. <strong>월라스턴 프리즘의 원리</strong> — (A) 월라스턴 프리즘은 복굴절 결정 두 조각을 광축을 직각으로 붙인 프리즘이다. 들어온 빛(특히 편광을 정리한 빛)을 서로 수직인 편광 두 빔으로 갈라 각 θ만큼 꺾이게 한다 — 거리 d만큼 떨어진 두 평행 광선이 렌즈를 지나 한 점에서 겹치게 되고, 그 두 빛의 위상차가 간섭무늬로 보인다. 두 빔의 간격 d(전단량)가 「파면과 자기 자신을 얼마나 어긋나게 겹칠지」를 정한다. (B) 실제로 쓴 프리즘의 사진. <span class="fig-src-line">A. Adelmann, B. Hermann, R. Ischebeck, M. C. Kaluza, U. Locans, <i>Real-Time Tomography of Gas-Jets with a Wollaston Interferometer</i>, Applied Sciences 8(3) 443 (2018), Fig 1 · <a href="https://doi.org/10.3390/app8030443">doi:10.3390/app8030443</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>d</b> = 전단량 — 두 빔이 어긋난 거리 · <b>θ</b> = 월라스턴 프리즘이 갈라내는 각 · <b>Wollaston prism</b> = 월라스턴 프리즘 — 복굴절 결정 2조각 · <b>crossed polarizers</b> = 교차 편광자 — 두 빔을 다시 겹쳐 간섭시키는 편광판 · <b>(A)</b> = 원리 개략도 · <b>(B)</b> = 사용한 프리즘 사진</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (6) — 전단 간섭계 — 파면과 자기 전단면의 위상차 = 위상의 기울기 × 전단량</strong><br>
+          <img src="assets/img/meas-ch08-eq06.svg" alt="식 (6)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          전단 간섭계는 파면을 <strong>자기 자신의 평행 이동(전단) 복사본</strong>과 겹친다. 두 파면의 위상차는 전단량 s만큼 떨어진 두 점의 위상 차이, 즉 <strong>위상의 공간 기울기</strong>다. 식 (3)을 넣으면 밀도 기울기 ∂ρ/∂x에 비례한다 — 그래서 전단 간섭계의 무늬는 슐리렌 사진과 닮았지만, 기준광이 필요 없고 두 빔이 거의 같은 길을 지나 <strong>진동·온도 드리프트에 매우 강하다</strong>. 대신 절대 밀도가 아니라 기울기를 주므로, 적분(1차원)과 적분 상수(경계 조건)가 필요하다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f08-wollaston-setup.jpg" width="1300" height="761" loading="lazy" decoding="async" alt="월라스턴 전단 간섭계로 가스 제트를 측정하는 실제 배치도">
+          <figcaption>그림 8-14. 기체 제트를 재는 <strong>월라스턴 전단 간섭계</strong>의 실제 배치 — He-Ne 레이저(632.8 nm) 빛이 페리스코프(반사경)로 들어와 가스 제트(gas jet)를 지나고, 렌즈(300 mm)를 지나 첫 편광자(Polarizer 1)에서 편광이 정리된 뒤 월라스턴 프리즘에 들어간다. 프리즘은 편광에 따라 두 빔으로 갈라(전단량 b) 두 번째 편광자(Polarizer 2)에서 다시 겹친다. 대물 렌즈(f = 200 mm)가 간섭무늬를 CCD에 결상하고, 영상 분석(image analysis)이 위상을 뽑는다. 두 빔이 <strong>같은 렌즈·같은 창을 거의 같은 길로</strong> 지나므로 진동에 강하고, 프리즘 하나로 장치가 끝난다 — 값싸고 견고한 유동 간섭계의 대표다. <span class="fig-src-line">A. Adelmann, B. Hermann, R. Ischebeck, M. C. Kaluza, U. Locans, <i>Real-Time Tomography of Gas-Jets with a Wollaston Interferometer</i>, Applied Sciences 8(3) 443 (2018), Fig 4 · <a href="https://doi.org/10.3390/app8030443">doi:10.3390/app8030443</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wollaston Prism</b> = 월라스턴 프리즘 — 전단 장치 · <b>Polarizer 1 · Polarizer 2</b> = 편광자 1·2 — 편광 정리와 간섭 재결합 · <b>Objective Lens (f = 200 mm)</b> = 대물 렌즈 — 결상 · <b>CCD</b> = 카메라 · <b>Image Analysis</b> = 영상 분석 — 위상 추출 · <b>Lens (300 mm)</b> = 렌즈 — 빛을 모음 · <b>Gas Jet</b> = 가스 제트 — 시험부 · <b>Controller</b> = 제트 제어기 · <b>Vacuum Pump</b> = 진공 펌프 — 제트를 빨아들임 · <b>Iris</b> = 조리개 — 잡광 차단 · <b>Periscope</b> = 페리스코프 — 빔 경로 높이 맞춤 · <b>Laser HeNe 632.8 nm</b> = He-Ne 레이저(632.8 nm) · <b>b</b> = 전단량(프리즘–CCD 영역의 어긋남) · <b>p</b> = 편광자·프리즘 간격</span></figcaption>
+        </figure>
+        <p>노마르스키(Nomarski) 간섭계도 같은 원리로, 편광현미경에 월라스턴 프리즘 두 개를 넣어 파면의 기울기를 위상차로 바꾼다. 유동 계측에서는 <strong>전단량 s</strong>가 모든 것을 정한다: s가 작으면 미세한 기울기를 잘 보지만(감도 ↑) 잡음이 크고, s가 크면 잡음에 강하지만 국소 구조(충격파)가 뭉개진다. 보통 시야의 1~5 %를 s로 잡고, 위상 결과를 다시 1차원 적분해 밀도(또는 온도)를 얻는다 — 9부의 아벨·단층과 같은 「기울기 → 밀도」 적분이다.</p>
+        <h3 id="s4-4">4-4 격자 간섭계 — Talbot 거리와 Talbot–Lau, X선으로 번진 방법</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f09-grating-interferometer.jpg" width="1300" height="710" loading="lazy" decoding="async" alt="격자 간섭계(Talbot)의 원리 개략도 — 시료, G1, G2, CCD">
+          <figcaption>그림 8-15. 격자 간섭계( Talbot 간섭계)의 원리 — 시료(sample)를 지난 빛이 첫 번째 격자 G1(회절 격자)을 지나면 ±1차 회절된 두 빛으로 갈라져 뒤쪽에서 다시 겹쳐 <strong>주기적인 밝고 어두운 무늬</strong>를 만든다. 시료가 있으면 그 안의 굴절률(위상) 변화가 무늬를 가로 방향으로 밀어 놓는다(오른쪽의 왜곡 파면). 두 번째 흡수 격자 G2를 같은 주기로 놓고 조금씩 옮기며(위상 계단) 검출기 CCD로 읽으면, 무늬의 이동량에서 시료의 <strong>굴절각(위상 기울기)</strong>을 얻는다. G1과 G2 사이의 거리는 자기상이 나타나는 Talbot 거리 Z_T = 2p²/λ로 정한다(p: 격자 주기). <span class="fig-src-line">S. Tao, C. He, X. Hao, C. Kuang, X. Liu, <i>Principles of Different X-ray Phase-Contrast Imaging: A Review</i>, Applied Sciences 11(7) 2971 (2021), Fig 10 · <a href="https://doi.org/10.3390/app11072971">doi:10.3390/app11072971</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Incident wave</b> = 입사파 — 균일한 빛 · <b>Distorted wave</b> = 왜곡파 — 시료에 의해 밀린 파면 · <b>Sample</b> = 시료(위상 물체) · <b>G1</b> = 회절 격자 1 — 빛을 ±1차로 나눔 · <b>G2</b> = 흡수 격자 2 — 무늬를 읽는 눈금 · <b>CCD</b> = 검출기 · <b>x_g</b> = 격자 G2의 이동 방향(위상 계단)</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (7) — Talbot 거리와 Talbot–Lau의 기하 — 격자 주기와 파장이 정하는 자기상의 거리</strong><br>
+          <img src="assets/img/meas-ch08-eq07.svg" alt="식 (7)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          격자(주기 p)에 빛을 비추면, 뒤쪽 거리 Z_T = 2p²/λ마다 격자의 자기상(같은 무늬)이 되살아난다 — 1836년 Talbot이 보았고, 빛이 파동이기 때문에 생기는 <strong>프레넬 회절의 초점</strong>이다. p = 20 µm, λ = 532 nm이면 Z_T = 1.5 mm — 손톱만 한 거리에서 무늬가 되살아난다. Talbot–Lau 간섭계는 여기에 광원 격자 G0를 하나 더 넣어(coherent하지 않은 일반 X선관에서도) 부분 결맞음 격자들을 만들어 내는 방법으로, 기하비 p₀/p₂ = l/d로 주기들을 맞춘다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f10-talbot-lau.jpg" width="1300" height="466" loading="lazy" decoding="async" alt="Talbot 간섭계와 Talbot–Lau 간섭계의 개략도">
+          <figcaption>그림 8-16. Talbot 간섭계 (a)와 Talbot–Lau 간섭계 (b) — (a)는 결맞은 X선(또는 레이저) 평면파를 위상 격자 G1에 비추면 그 뒤에서 자기상이 나타나고(파장 p²/λ의 배수 거리), 시료(object)가 그 안에 있으면 위상 변화가 무늬를 민다. 흡수 격자 G2를 자기상 위치에 두고 검출기 D로 읽는다. (b)는 보통 X선관처럼 결맞음이 짧은 광원 S를 쓰기 위해 <strong>광원 격자 G0</strong>를 더한 Talbot–Lau 형식이다: G0가 많은 미세 선광원을 만들고, 각 선광원의 자기상이 G2 평면에서 겹쳐(Lau 효과) 무늬 대비를 살린다. 이 덕분에 병원 X선기(Talbot–Lau)로 뼈·연골의 위상 대비 영상을 찍을 수 있게 되었다. <span class="fig-src-line">F. Zong, J. H. Yang, J. Guo, J. Zhang, Y. Du, C. Zhang, <i>Research Progress of Grating-Based X-Ray Phase-Contrast Imaging and Key Devices</i>, Photonics 12(3) 222 (2025), Fig 5 · <a href="https://doi.org/10.3390/photonics12030222">doi:10.3390/photonics12030222</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a)</b> = Talbot 간섭계 — G1 위상 격자, G2 흡수 격자, D 검출기 · <b>(b)</b> = Talbot–Lau 간섭계 — S 광원, G0 광원 격자, G1, G2, D · <b>X Ray</b> = X선 · <b>Object</b> = 시료 · <b>G0 · G1 · G2</b> = 광원 격자 · 위상 격자 · 흡수 격자 · <b>D</b> = 검출기 · <b>S</b> = 광원</span></figcaption>
+        </figure>
+        <p>격자 간섭계의 매력은 <strong>큰 시야와 견고함</strong>이다. 렌즈 없이 격자 두 장으로 파면의 기울기를 재고, Talbot–Lau는 결맞음이 짧은 광원에서도 동작한다. 유동 계측에서는 주로 <strong>격자 자기상(X-ray grating interferometry)의 응용</strong>이 아니라 「격자로 만든 반송 무늬」를 이용한 광학 변형으로 쓰이지만(가시광 Talbot–Lau 유동 계측·계면 측정 연구), 원리는 홀로그래피(5부)와도 통한다 — 회절 차수들이 기준파 노릇을 한다. 식 (7)의 Z_T는 손계산에서 늘 등장하는 숫자다.</p>
+        <h3 id="s4-5">4-5 집속 레이저 차분 간섭계(FLDI) — 초점 쌍 사이의 ∂ρ/∂x</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f11-fldi-quad-foci.jpg" width="1300" height="759" loading="lazy" decoding="async" alt="네 초점 집속 레이저 차분 간섭계(FLDI)의 평면도와 측면도">
+          <figcaption>그림 8-17. <strong>네 초점(quad-foci) FLDI</strong>의 광학 배치 — (a) 평면도: 레이저 빛을 비편광 빔분할기에서 나눠(파란·초록 경로) λ/2 웨이브플레이트·렌즈(f = 400 mm)로 평행광이 아닌 <strong>집속 빔</strong>을 만들고, 확대 렌즈·샌더슨 프리즘·편광자·월라스턴 프리즘(2°)을 지나 시험부(test section)의 <strong>아주 좁은 초점 영역</strong>에서 서로 아주 가까운(수십 µm) 두 빔이 나란히 흐름 방향을 가로지른다. (b) 측면도: 빛이 시험부를 지나는 모습을 보여 주며, 「Flowfield direction」 화살표가 유동 방향이다. 두 빛은 거의 같은 길을 지나므로 진동·큰 유동 구조에 둔감하고, <strong>초점 사이의 아주 작은</strong> 밀도 차이(∂ρ/∂x)만 신호로 남는다 — 극초음속 경계층처럼 얇고 빠른 구조를 재는 데 쓰인다. <span class="fig-src-line">G. P. Camillo, A. Wagner, T. Toki, C. Scalo, <i>Combined Experimental and Numerical Investigation of a Hypersonic Turbulent Boundary Layer by Means of FLDI and Large-Eddy Simulations</i>, Aerospace 10(6) 570 (2023), Fig 2 · <a href="https://doi.org/10.3390/aerospace10060570">doi:10.3390/aerospace10060570</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Laser</b> = 레이저 · <b>non-polarizing splitter cube</b> = 비편광 빔분할기 — 빔을 나눔 · <b>Plane mirror</b> = 평면 거울 · <b>λ/2 waveplate</b> = 반파장판 — 편광 방향 회전 · <b>Lens f = 400 mm</b> = 렌즈(초점거리 400 mm) — 집속 · <b>Expanding lens (convergent)</b> = 확대 렌즈 · <b>Sanderson</b> = 샌더슨 프리즘 — 빔 지름·간격 조정 · <b>Polarizer · Wollaston 2°</b> = 편광자 · 월라스턴 프리즘(2°) — 편광 분할과 간섭 · <b>Field lens</b> = 필드 렌즈 · <b>test section</b> = 시험부 — 초점이 놓이는 곳 · <b>Flowfield direction</b> = 유동 방향 · <b>(a) · (b)</b> = 평면도 · 측면도</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (8) — FLDI 신호 — 두 초점을 지나는 빛의 위상 차 = 밀도 기울기의 선적분</strong><br>
+          <img src="assets/img/meas-ch08-eq20.svg" alt="식 (8)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          FLDI는 <strong>서로 d만큼 떨어진 두 개의 아주 좁은 빛</strong>이 유동을 지날 때 받는 위상 차를 잰다. 각 빛은 경로 위의 밀도를 적분하지만, 두 빛의 차이를 취하면 적분이 <strong>공간 차분 ∂ρ/∂x</strong>로 바뀐다 — 슐리렌의 칼날이 하던 일을 초점 쌍 사이의 거리 d가 하는 셈이다. 초점은 직경 수십 µm·길이로 가늘게 만들어(원통 렌즈로) 2차원적 공간 필터링을 하므로, 초점 밖의 창·벽 경계층 잡음을 걸러 낸다. 신호는 빠르게 변하는 위상(주파수 10 kHz~MHz)이므로 광검출기로 시간 이력을 잰다.
+        </div>
+        <h3 id="s4-6">4-6 여섯 간섭계 한눈 비교</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-5. 유동 간섭계 여섯 가족의 비교 — 재는 양 · 장단점 · 대표 장치</caption>
+            <thead><tr><th scope="col">간섭계</th><th scope="col">재는 양</th><th scope="col">광원/시험부</th><th scope="col">진동 민감도</th><th scope="col">장점</th><th scope="col">단점 · 대표 사례</th></tr></thead>
+            <tbody>
+              <tr><td>마흐-젠더 (MZI)</td><td>OPD → 밀도 ρ (절대)</td><td>레이저, 팔 분리, 큰 창</td><td>높음</td><td>절대 밀도 · 큰 시야 · 표준</td><td>정렬·진동 · 유리창 보상판. Psota 2021(그림 8-6) · Cubreli 2021(그림 8-7)</td></tr>
+              <tr><td>마이컬슨 · 트와이먼-그린</td><td>2×OPD → 밀도 ρ</td><td>레이저, 빛이 두 번 통과</td><td>높음</td><td>감도 2배 · 소형 장치</td><td>후방 거울·창 고스트. Dancova 2019(그림 8-12) · 플라즈마(그림 8-41)</td></tr>
+              <tr><td>전단(Wollaston·노마르스키)</td><td>∂φ/∂x → ∂ρ/∂x</td><td>편광 레이저, 프리즘 1~2장</td><td>낮음(공통경로)</td><td>견고 · 값쌈 · 한 장으로</td><td>기울기만 → 적분 상수 필요. Adelmann 2018(그림 8-14) · JAXA HIEST</td></tr>
+              <tr><td>격자 (Talbot·Talbot–Lau)</td><td>위상 기울기(격자 무늬 이동)</td><td>격자 2~3장, 결맞음 요구 낮음</td><td>중간</td><td>큰 시야 · X선 확장</td><td>격자 제작·분석 복잡. Tao 2021(그림 8-15) · Zong 2025(그림 8-16)</td></tr>
+              <tr><td>홀로그래피 · DH</td><td>파면 위상(OPD 전체)</td><td>기준광 + CCD · 저장 후 수치 재구성</td><td>중간(펄스 가능)</td><td>이중노출 · 3D · 후처리 유연</td><td>광학계 정렬 · 계산량. Petrov 2022(그림 8-18·8-19·8-23) · Psota 2021</td></tr>
+              <tr><td>집속 차분 (FLDI)</td><td>d·∂ρ/∂x의 선적분(시간 파형)</td><td>레이저 + 원통 렌즈, 초점 쌍</td><td>매우 낮음(공통경로)</td><td>MHz 시간분해 · µm 공간분해</td><td>시야 없음(점 측정) · 2D 영상 불가. Camillo 2023(그림 8-17)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">진동 민감도는 「두 빛이 지나는 경로가 얼마나 다른가」에서 나온다. 공통경로 계열(전단·격자·FLDI)은 경로 차이가 mm 이하이고, 두 팔형(MZI·마이컬슨)은 팔 길이만큼(수십~수백 mm) 다르다.</p>
+        </figure>
+        <div class="callout"><b>어느 간섭계를 고를까 — 세 질문</b><br>
+① <strong>절대 밀도를 원하는가, 기울기면 충분한가</strong> — 절대 밀도면 MZI·홀로그래피, 기울기로 충분하면 전단·FLDI. ② <strong>시험부가 큰 풍동인가, 작은 제트인가</strong> — 큰 풍동은 창이 크고 진동도 커서 공통경로(전단·격자)나 홀로그래피가 현실적이다. ③ <strong>2D 영상인가 시간 파형인가</strong> — 2D 밀도장이면 MZI·홀로그래피·전단, 시간 해상도가 핵심이면 FLDI·고속 MZI(그림 8-6은 1,080 fps, 10 µs 노광).</div>
+
+        <h2 id="sec5">5. 홀로그래피와 디지털 홀로그래피 — 기준광을 함께 기록한다</h2>
+        <h3 id="s5-1">5-1 그림 먼저 — 홀로그램의 기록과 복원 (a~d)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f13-hologram-record-restore.jpg" width="1300" height="946" loading="lazy" decoding="async" alt="홀로그램의 기록(a)과 복원(b), 디지털 기록(c)과 수치 재구성(d) 개략도">
+          <figcaption>그림 8-18. 홀로그램의 기록과 복원 — (a) 기록: 레이저 1의 빛을 빔분할기 2로 나눠 한쪽(기준광 A_R)은 감광판 4로 바로 보내고, 다른 쪽(물체광 A_S)은 거울 3·물체(여기서는 렌즈)를 지나 감광판으로 보낸다. 두 빛이 감광판에서 겹쳐 간섭무늬(홀로그램)를 만든다. (b) <strong>오프액시스</strong> 홀로그램에 재구성광 A_IN을 비추면, 감광판이 회절 격자처럼 동작해 0차(A₀)와 양쪽 1차(A_{D+1}·A_{D−1}) 회절파가 생기고, 그중 한쪽이 원래 물체파의 복사본이 된다. (c) 디지털 기록: 감광판 대신 CCD 같은 <strong>영상 센서 5</strong>로 홀로그램을 기록하고, (d) 컴퓨터 6에서 수치로 재구성해 영상 7을 얻는다 — 이것이 디지털 홀로그래피다. 감광판이 없으니 화학 약품도, 암실도 필요 없다. <span class="fig-src-line">V. Petrov, A. Pogoda, V. Sementin, A. Sevryugin, E. Shalymov, D. Venediktov, V. Venediktov, <i>Advances in Digital Holographic Interferometry</i>, J. Imaging 8(7) 196 (2022), Fig 2 · <a href="https://doi.org/10.3390/jimaging8070196">doi:10.3390/jimaging8070196</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>1</b> = 레이저(광원) · <b>2</b> = 빔분할기 · <b>3</b> = 거울(또는 물체) · <b>4</b> = 감광판(홀로그램 기록 매체) · <b>5</b> = 영상 센서(CCD·CMOS) · <b>6</b> = 컴퓨터(수치 재구성) · <b>7</b> = 재구성 영상 · <b>A_R</b> = 기준파(reference wave) · <b>A_S</b> = 물체파(subject wave) · <b>A_IN</b> = 재구성 입사파 · <b>A<sub>0</sub></b> = 0차 회절파(직접 투과) · <b>A<sub>D+1</sub> · A<sub>D−1</sub></b> = ±1차 회절파 — 한쪽이 물체파의 복사본 · <b>(a) · (b)</b> = 홀로그램 기록 · 복원(오프액시스) · <b>(c) · (d)</b> = 디지털 기록 · 수치 재구성</span></figcaption>
+        </figure>
+        <p>그림 8-18가 홀로그래피의 전부다. <strong>기준광(A_R)</strong>과 <strong>물체광(A_S)</strong>을 감광판에서 겹치면, 두 빛의 위상차가 간섭무늬의 위치로 <strong>기록</strong>된다. 나중에 같은 기준광(또는 그 복사본)을 비추면, 간섭무늬가 회절 격자처럼 동작해 물체광을 그대로 되살린다 — 사진은 빛의 <strong>세기</strong>만 남기지만, 홀로그램은 <strong>위상</strong>까지 남긴다. 그래서 홀로그램을 통과하는 빛의 파면을 조금만 바꿔도(유동이 지나가도) 되살아난 영상의 위상이 바뀌고, 그 변화가 간섭무늬로 보인다 — 6부의 홀로그래픽 간섭이다.</p>
+        <div class="callout">
+          <strong>식 (9) — 홀로그램의 세기 — 기준광과 물체광의 간섭이 만드는 네 항</strong><br>
+          <img src="assets/img/meas-ch08-eq08.svg" alt="식 (9)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          감광판(또는 CCD)에 기록되는 것은 두 빛을 더한 진폭의 <strong>세기</strong>다. 식을 펼치면 네 항이 나온다: 기준광의 세기 |A_R|², 물체광의 세기 |A_S|², 그리고 <strong>두 빛이 간섭한 항</strong> A_R*·A_S와 A_R·A_S*다. 마지막 두 항이 물체광의 위상 정보를 「실어 나르는」 항이다 — 이 항이 있어야 재구성 때 물체광이 되살아난다. 간섭 항이 겹치지 않게 두 조명을 공간적으로 분리한 것이 오프액시스(비스듬한 기준광) 홀로그래피이고, 제자리에서 겹쳐 이중영상(쌍둥이 상)을 만들면서 푸는 것이 인라인(동축) 홀로그래피다.
+        </div>
+        <h3 id="s5-2">5-2 왜 「기준광」이 필요한가 — 위상은 세기에서 사라지기 때문이다</h3>
+        <p>카메라는 빛의 <strong>세기</strong> I = |A|²만 기록한다. 물체를 지난 빛의 위상 φ(x, y)는 세기에 들어 있지 않으므로, 물체광 하나만 찍으면 위상은 영원히 사라진다. 기준광을 함께 보내 겹치면 세기에 <strong>cos(φ_S − φ_R)</strong>이 나타나(식 1) 위상이 「가시화」된다. 기준광은 그래서 (1) 위상을 세기로 바꾸는 <strong>변환기</strong>이고, (2) 재구성 때 물체광을 되살리는 <strong>씨앗</strong>이며, (3) 기준 상태의 파면을 저장해 두는 <strong>기억</strong>이다.</p>
+        <p>이 세 번째 기능이 홀로그래픽 간섭의 핵심이다. 유동이 <strong>없는</strong> 순간에 홀로그램을 기록해 두고, 유동이 <strong>있는</strong> 순간의 홀로그램과 비교하면(이중노출), 두 파면의 차이 Δφ만이 무늬로 남는다. 유리창·렌즈·거울이 만드는 정지된 왜곡은 <strong>빼지고</strong>, 유동만이 신호가 된다. 기준 사진을 찍어 빼는 기준 차감(MZI)과 같은 일을, 홀로그래피는 화면 위에서 자동으로 한다.</p>
+        <h3 id="s5-3">5-3 인라인과 오프액시스 — 영쌍과 반송 주파수</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-6. 인라인(동축)과 오프액시스(축외) 홀로그래피 비교</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">인라인 (Gabor, 동축)</th><th scope="col">오프액시스 (Leith–Upatnieks)</th></tr></thead>
+            <tbody>
+              <tr><td>기준광 방향</td><td>물체광과 같은 축(거의 나란히)</td><td>물체광과 각도 θ로 비스듬히</td></tr>
+              <tr><td>무늬 간격 Λ</td><td>넓다 — 물체의 회절에너지가 만든다</td><td>λ/(2 sinθ) — 기준광 각도가 정한다(그림 8-3)</td></tr>
+              <tr><td>재구성 스펙트럼</td><td>0차·+1차·−1차가 겹침</td><td>0차와 ±1차가 공간적으로 분리(한 장에서 필터 가능)</td></tr>
+              <tr><td>문제</td><td>쌍둥이 상(영쌍, twin image)이 초점 흐림을 만든다</td><td>공간 대역폭(유효 화소)을 θ만큼 내준다</td></tr>
+              <tr><td>해결</td><td>반복 위상 복원 · 초점 차이 · 딥러닝</td><td>공간 반송 주파수 필터(한 장에서 물체파만 뽑음)</td></tr>
+              <tr><td>유동 계측</td><td>입자 추적(홀로그래픽 PTV) · 간단한 장치</td><td>디지털 홀로그래픽 간섭 — 위상 정량의 표준</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">오프액시스의 반송 주파수는 6부의 FFT 위상 추출(Takeda)과 같은 수학이다 — 「곧은 무늬를 깔고, 그 위에 유동의 위상이 얹히게」 하는 것.</p>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f14-inline-dh-process.jpg" width="1300" height="850" loading="lazy" decoding="async" alt="인라인 디지털 홀로그래피의 기록과 수치 재구성(위상 복원) 과정">
+          <figcaption>그림 8-19. 인라인(동축) 디지털 홀로그래피의 기록과 수치 재구성 과정 — 왼쪽 입력 파면(input wavefield)은 진폭(amplitude)과 위상(phase)을 가진 빛이다. 영상계(imaging system)는 선형계로 파면을 결상(연산자 A)하고, 영상 센서(imaging sensor)는 격자 모양 화소 위에 빛을 모아 <strong>시간·공간 적분</strong>(∫dt, ∫dr)을 한다. 그 결과로 잃은 위상(lost phase)과 앨리어싱(aliasing)이 생기고, 우리가 얻는 것은 세기(intensity)에서 나온 영상(captured image)이다. 아래의 「화소 초해상 + 위상 복원(pixel super-resolution + phase retrieval)」이 캡처한 영상에서 다시 파면을 되찾는 역문제를 푼다 — 인라인 홀로그래피의 핵심 과제가 이 <strong>위상 복원</strong>이다. <span class="fig-src-line">V. Petrov, A. Pogoda, V. Sementin, A. Sevryugin, E. Shalymov, D. Venediktov, V. Venediktov, <i>Advances in Digital Holographic Interferometry</i>, J. Imaging 8(7) 196 (2022), Fig 6 · <a href="https://doi.org/10.3390/jimaging8070196">doi:10.3390/jimaging8070196</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>input wavefield</b> = 입력 파면 — 진폭과 위상 · <b>imaging system</b> = 영상계(렌즈) · <b>linear system</b> = 선형계(연산자 A) · <b>output wavefield</b> = 영상계를 지난 파면 · <b>imaging sensor</b> = 영상 센서(화소 격자) · <b>Time & space integral</b> = 시간·공간 적분(∫dt, ∫dr) · <b>lost phase</b> = 잃어버린 위상 — 세기에 담기지 않음 · <b>aliasing</b> = 앨리어싱 — 화소 크기보다 촘촘한 무늬 · <b>intensity</b> = 세기 · <b>captured image</b> = 기록된 영상 · <b>Pixel super-resolution + phase retrieval</b> = 화소 초해상 + 위상 복원</span></figcaption>
+        </figure>
+        <h3 id="s5-4">5-4 디지털 홀로그래피 — CCD와 컴퓨터로 기록·재구성</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f15-dh-recording.jpg" width="1300" height="776" loading="lazy" decoding="async" alt="디지털 홀로그래피 기록: 물체광과 기준광이 기록 평면에서 겹치는 도식">
+          <figcaption>그림 8-20. <strong>디지털 홀로그래피의 기록</strong> — 물체(상자, 좌표계 X′, Y′, Z′, 원점 O′)를 지난 빛(물체광 O(x, y))과 비스듬히 들어온 기준광 R(x, y)이 거리 d 떨어진 기록 평면(recording plane, 좌표계 X, Y, Z, 원점 O)에서 겹쳐 <strong>홀로그램(간섭무늬)</strong>을 만든다. 기록 평면의 좌표 (x, y)에서 두 빛의 위상차가 세기로 저장되고, 물체는 이 평면에서 거리 d에 있다. 이 홀로그램을 수치적으로 뒤로(또는 앞으로) 전파시킨 거리 d에서 물체의 초점이 맞은 영상이 나타난다 — 렌즈로 초점을 맞추지 않고 <strong>계산으로 초점을 맞춘다</strong>. <span class="fig-src-line">W. Jiang, L. Liu, Y. Bu, <i>Application of Deep Learning in the Phase Processing of Digital Holographic Microscopy</i>, Photonics 12(8) 810 (2025), Fig 1 · <a href="https://doi.org/10.3390/photonics12080810">doi:10.3390/photonics12080810</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Plane wave</b> = 평면파(입사광) · <b>Reconstruct the object</b> = 물체 — 빛이 물체를 통과하며 변형 · <b>Object light wave O(x,y)</b> = 물체광 · <b>Reference beam R(x,y)</b> = 기준광 — 비스듬히 들어옴 · <b>Recording plane</b> = 기록 평면(카메라 센서) · <b>Reconstructed image</b> = 재구성 영상 · <b>d</b> = 물체–기록 평면 거리 · <b>X′ · Y′ · Z′ · O′</b> = 물체 좌표계 · <b>X · Y · Z · O</b> = 기록 평면 좌표계</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (10) — 프레넬(Fresnel) 수치 재구성 — 홀로그램을 거리 d만큼 뒤로 전파시킨다</strong><br>
+          <img src="assets/img/meas-ch08-eq09.svg" alt="식 (10)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          기록 평면의 홀로그램 U_H(x, y)를 거리 d만큼 뒤로(물체 쪽으로) 전파시키면 물체의 파면 U(x′, y′)이 된다. 프레넬 근사는 회절각이 작다는 가정(수치 개구가 작다)으로 이중 적분을 <strong>하나의 푸리에 변환</strong>으로 바꾼다 — 그래서 계산이 빠르다. 재구성 거리 d를 조금씩 바꿔 가며 초점이 맞는 면을 찾고(수치 초점), 그 면의 복소 진폭에서 위상 φ = arctan(Im/Re)을 꺼낸다.
+        </div>
+        <div class="callout">
+          <strong>식 (11) — 각스펙트럼(angular spectrum)법 — 평면파마다 위상을 더한다</strong><br>
+          <img src="assets/img/meas-ch08-eq10.svg" alt="식 (11)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          홀로그램을 평면파 성분으로 나눈(푸리에 변환) 뒤, 각 성분에 거리 d를 지나는 동안의 위상 지연 H를 곱하고 다시 합친다(역변환). 프레넬 근사 없이 <strong>정확한 회절</strong>을 계산하며, 고공간주파수(고해상도) 성분까지 다룬다. 계산은 FFT 두 번 — 화소 수 N×N에 대해 O(N log N)이다. 재구성 거리 d가 짧을수록(근접장) 프레넬보다 각스펙트럼이 정확하고, 멀수록(원접장) 두 방법이 같아진다.
+        </div>
+        <h3 id="s5-5">5-5 이중노출 · 실시간 · 시간평균 — 홀로그래픽 간섭의 세 모드</h3>
+        <div class="callout">
+          <strong>식 (12) — 홀로그래픽 간섭의 위상차 — 경로 위의 굴절률(밀도) 차이를 적분한다</strong><br>
+          <img src="assets/img/meas-ch08-eq11.svg" alt="식 (12)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          유동이 있는 상태와 없는 상태의 두 파면(또는 두 홀로그램)을 비교하면 그 위상차는 <strong>빛이 지나온 경로를 따라</strong> (n − n₀)를 적분한 값이다. 2D 유동(빛 방향으로 균일)이면 적분은 (n − n₀)L이 되어 2부의 식 (3)과 같아지고, 3D 유동이면 <strong>선적분</strong>이 된다 — 이 선적분을 단면으로 되돌리는 것이 아벨 역변환·단층(9부)이다. 홀로그래픽 간섭은 이 Δφ를 <strong>한 장 또는 한 쌍의 화면</strong>에서 무늬로 보여 준다.
+        </div>
+<ul>
+<li><b>이중노출(double-exposure) 홀로그래피</b> — 같은 감광판(또는 CCD 두 장)에 유동 <b>없음</b>과 <b>있음</b>을 이어 기록한다. 재구성하면 두 파면이 서로 간섭해 Δφ가 무늬로 나타난다. 정지·준정지 유동(충격파, 정상 제트)의 표준이며, NASA 1979년 에어포일 간섭도(그림 8-1·8-21)가 이 방식이다. 펄스 레이저 두 방으로 µs 간격을 잡으면 非정상 유동의 <b>두 순간 차이</b>도 찍는다.</li>
+<li><b>실시간(real-time) 홀로그래피</b> — 유동 없는 순간의 홀로그램을 먼저 기록해 두고, 그것을 판독할 때 유동 있는 빛을 비춘다. 재구성된 기준 파면이 <b>실시간으로</b> 유동 파면과 간섭하므로, 유동이 변하는 것을 연속으로 본다. 기준 홀로그램과 물체광의 정렬이 아주 정밀해야 한다(몇 도·몇 µm).</li>
+<li><b>시간평균(time-average) 홀로그래피</b> — 노광 시간 동안 파면이 주기적으로 진동하면, 각 위상 상태가 겹쳐 기록되어 무늬의 대비가 <b>제로차 베셀 함수 J₀</b>로 변조된다. 진폭이 큰 곳에서 J₀의 영점(첫 영점 2.4048)이 나타나므로, 무늬 어두운 띠의 모양에서 <b>진동 진폭</b>을 읽는다 — 음향·진동·유체 불안정의 고전 기법이다.</li>
+</ul>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f19-nasa-holo-airfoil-2.jpg" width="1150" height="943" loading="lazy" decoding="async" alt="NASA 에임스 1979년 천이유동 홀로그래픽 간섭도(두 번째)">
+          <figcaption>그림 8-21. NASA 에임스 1979년 홀로그래픽 간섭도의 다른 한 장 — 같은 천이유동 에어포일 실험의 <strong>무한 줄무늬 간섭도</strong>로, 시야 원 안에서 날개의 앞전·윗면·뒷전 주위로 등광로선(밀도 등고선)이 촘촘히 휘어 있다. 윗면 위의 촘촘한 무늬 다발이 가속·압축 구간(국소 초음속과 충격파), 앞전의 완만한 무늬가 정체 구간, 아래쪽의 큰 간격이 저압·저밀도 구간이다. 이중노출 홀로그래픽 간섭(유동 없음·있음)으로 찍어, 유리창·광학계의 정지 왜곡은 모두 빠지고 <strong>유동에 의한 광로차만</strong> 남았다 — 날개의 경계층 분리까지 무늬의 끊김으로 보인다. <span class="fig-src-line">NASA Ames Research Center, <i>ARC-1979-A79-0054-4 — Interferogram of Transonic flow field: reconstructed laser hologram as an infinite-fringe interferogram</i> (1979-01-25) · <a href="https://images.nasa.gov/details/ARC-1979-A79-0054-4">images.nasa.gov ID ARC-1979-A79-0054-4</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>infinite-fringe interferogram</b> = 무한 줄무늬 간섭도 — 기준 기울기 없는 등광로선 무늬 · <b>reconstructed laser hologram</b> = 재구성된 레이저 홀로그램 · <b>transonic flow field</b> = 천이유동(마하수 약 1)</span></figcaption>
+        </figure>
+        <h3 id="s5-6">5-6 기준 간섭도 한 장에서 위상까지 — 물속 온도장 디지털 홀로그래피 (Cubreli 등)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f20-interferogram-ft.jpg" width="1200" height="1107" loading="lazy" decoding="async" alt="물속 온도장 디지털 홀로그래피의 기준 간섭도(a), 푸리에 스펙트럼(b), 감긴 위상(c)">
+          <figcaption>그림 8-22. 물속 온도장 디지털 홀로그래피의 <strong>기준 간섭도 한 장</strong>에서 위상까지 — (a) 유동이 시작되기 전(t = 0 s, 기준 상태)의 간섭도: 오프액시스 기준광이 만든 <strong>비스듬한 반송 무늬</strong>가 화면을 채우고 있고, 확대 상자에 그 무늬(5~10 화소 간격)가 보인다(시야 x·y ±5.6 mm). (b) 그 간섭도의 <strong>푸리에 스펙트럼</strong>(로그 눈금, ν_x·ν_y ±280 mm⁻¹): 반송 주파수 ν_B가 만든 위치(+ν_x 쪽)에 <strong>1차 항 Ĉ(복소장)</strong>이 원 안에 떨어져 있고, 이 원만 골라 남기면(필터) 배경과 −1차 항이 사라진다. (c) Ĉ에서 계산한 <strong>감긴 위상 φ(x, y)</strong>(−π…π rad): 물줄기 중심에서 동심원 모양으로 감기며, 확대 상자에는 반송 무늬가 그대로 남아 있다. 이후 유동이 있는 순간의 간섭도와 이 기준의 위상 차이를 취하면 유동의 위상장이 얻어진다(그림 8-32). <span class="fig-src-line">G. Cubreli, P. Psota, P. Dančová, V. Lédl, T. Vít, <i>Digital Holographic Interferometry for the Measurement of Symmetrical Temperature Fields in Liquids</i>, Photonics 8(6) 200 (2021), Fig 3 · <a href="https://doi.org/10.3390/photonics8060200">doi:10.3390/photonics8060200</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a) Interferogram at t = 0 s</b> = 기준 상태(t = 0 s)의 간섭도 — 확대 상자에 반송 무늬 · <b>(b) FT spectrum</b> = 푸리에 스펙트럼(로그 눈금) · <b>ν_x · ν_y [mm⁻¹]</b> = 공간 주파수 좌표 · <b>ν_B</b> = 반송 주파수(carrier) · <b>Ĉ</b> = 1차 항의 복소 진폭 — 필터로 골라내는 부분 · <b>(c) wrapped phase</b> = 감긴 위상 φ(x, y) [rad, −π…π] · <b>x · y [mm]</b> = 시험부 좌표(±5.6 mm)</span></figcaption>
+        </figure>
+        <p>그림 8-22는 <strong>기준 상태의 간섭도 한 장</strong>이 위상장으로 바뀌는 과정을 보여 준다. (a)의 화면에는 기준광을 0.3° 남짓 비스듬히 넣어 만든 <strong>비스듬한 반송 무늬</strong>가 깔려 있고, (b)의 푸리에 스펙트럼에서 그 반송 주파수 ν_B가 만든 <strong>1차 항 Ĉ</strong>가 +ν_x 쪽에 떨어져 있다. 그 원(창)만 남기고 역변환하면 복소장 Ĉ(x, y)을 얻고, 그 위상이 (c)의 감긴 위상장이다. 유동이 있는 순간에도 같은 절차로 Ĉ를 얻어 <strong>기준 상태와의 위상 차</strong>를 취하면, 창·렌즈의 정지 왜곡은 빠지고 유동만의 위상장이 남는다(그림 8-25의 (c)→(d)). 이 기준 차감이 디지털 홀로그래피 간섭(DHI)의 기본이며, 7부의 Takeda FFT법과 같은 수학이다.</p>
+        <h3 id="s5-7">5-7 단일 노출 위상 복원 — 반복 알고리즘과 딥러닝</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f18-iterative-phase-retrieval.jpg" width="1300" height="751" loading="lazy" decoding="async" alt="단일 노출 인라인 홀로그래피의 반복 위상 복원 알고리즘 흐름도">
+          <figcaption>그림 8-23. 한 장의 세기 영상에서 <strong>위상을 되찾는 반복 알고리즘</strong>(인라인·단일 노출 홀로그래피) — (a) 홀로그램 평면에서 출발해 초기 진폭(측정한 |A_S + A_R|²)과 초기 위상 θ₀(기준광의 위상)을 넣고, (b) 물체 평면(object plane)으로 거꾸로 전파(backward propagation)시켜 추정 파면 A_S + A_R = 1 + o = T를 얻는다. (c) 추정 전달 함수 T(물체의 복소 투과율)의 크기·위상을 「알고 있는 제약」(진폭은 측정값과 일치, 위상은 물체 영역 밖 0 등)에 맞춰 갱신해 T′를 만들고, (d–e) 다시 앞으로 전파(forward propagation)시켜 홀로그램 평면에서 위상을 갱신(θ′)하며, (f) 이를 반복한다. 이 <strong>교대 투영(alternating projection)</strong>이 수렴하면 위상이 결정된다 — 인라인 홀로그램의 쌍둥이 상 문제를 푸는 고전적 해법이다. <span class="fig-src-line">V. Petrov, A. Pogoda, V. Sementin, A. Sevryugin, E. Shalymov, D. Venediktov, V. Venediktov, <i>Advances in Digital Holographic Interferometry</i>, J. Imaging 8(7) 196 (2022), Fig 7 · <a href="https://doi.org/10.3390/jimaging8070196">doi:10.3390/jimaging8070196</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>hologram plane</b> = 홀로그램 평면 · <b>object plane</b> = 물체 평면 · <b>initial amplitude |A_S + A_R|²</b> = 초기 진폭 — 측정한 세기 · <b>θ₀ — initial phase, the phase of A_R</b> = 초기 위상(기준광의 위상) · <b>backward propagation</b> = 거꾸로 전파(홀로그램→물체) · <b>forward propagation</b> = 앞으로 전파(물체→홀로그램) · <b>reconstructed transfer function T</b> = 재구성 전달 함수 T(물체의 복소 투과율) · <b>updated transfer function T′</b> = 갱신된 전달 함수 T′ · <b>θ′ = Arg(A_S + A_R)</b> = 갱신된 위상 · <b>(a)–(f)</b> = 반복 단계</span></figcaption>
+        </figure>
+        <p>오프액시스 홀로그래피는 반송 주파수 덕에 <strong>한 번의 푸리에 변환</strong>으로 위상을 얻는다(빠르고 직접적). 그러나 공간 대역폭을 반송 주파수에 내주고(유효 화소가 줄고), 기준광 각도가 커야 한다. 인라인은 그 대역폭을 전부 물체에 쓰지만 <strong>쌍둥이 상</strong>이 겹쳐 위상을 바로 못 얻는다 — 그래서 위의 반복법이나, 요즘은 <strong>딥러닝</strong>이 그 자리를 대신한다. 2025년 리뷰(그림 8-27의 논문)는 위상 추출·잡음 제거·언래핑·왜곡 보정의 각 단계에서 CNN·U-Net·GAN 계열이 쓰이며, 위상 언래핑은 Res-UNet으로 큰 영상도 1초 안에 풀고 UnwrapGAN은 2배 빠르다고 정리한다. 다만 딥러닝은 「학습한 분포 밖」의 위상(학습에 없던 충격파 세기·잡음)에서 틀릴 수 있으므로, 물리 제약(과거 데이터와 정합성)과 함께 써야 한다.</p>
+        <div class="callout"><b>디지털 홀로그래피의 세 가지 장점 (07편 슐리렌과 비교)</b><br>
+① <strong>초점을 계산으로</strong> — 렌즈를 움직이지 않고 재구성 거리 d를 바꿔 원하는 깊이의 단면을 본다(3D 입자 추적의 기초). ② <strong>파면을 저장</strong> — 한 장의 홀로그램에 진폭과 위상이 모두 들어 있어, 나중에 위상·진폭·슐리렌 상·간섭도 중 무엇이든 다시 만들 수 있다. ③ <strong>기준 차감이 자동</strong> — 유동 없는 기준 홀로그램과의 차이가 곧 유동 신호라, 창·렌즈 왜곡이 사라진다.</div>
+        <h3 id="s5-8">5-8 홀로그래피의 또 다른 얼굴 — 3차원 입자 추적(HAPTV)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f22-holographic-ptv.jpg" width="1300" height="929" loading="lazy" decoding="async" alt="홀로그래피 입자 추적 유속계(PTV)의 절차: 기록, 재구성, 3D 위치, 입자 추적, 3D 속도 벡터">
+          <figcaption>그림 8-24. <strong>홀로그래피 입자 추적 유속계(PTV)의 절차</strong> — (위) 결맞은 빛(coherent light)이 흐르는 입자 무리(particle cluster)를 비추면, 입자들이 산란한 물체광과 그대로 지나간 기준광이 영상 센서(image sensors)에서 겹쳐 <strong>홀로그램</strong>을 만든다. (아래) 이 홀로그램을 수치로 재구성(reconstruction)하면 입자 하나하나의 <strong>3차원 위치</strong>(x, y, z)가 깊이별로 얻어지고, 두 시각의 위치를 이어 붙이면(particle tracking) 3차원 속도 벡터(u, v, w)장이 된다. 2D 사진(가장 초점이 맞은 입자만 보임)과 달리, 한 장의 홀로그램에서 <strong>깊이 방향까지</strong> 입자를 되찾는 것이 특징이다 — 인라인 홀로그래피와 원통 렌즈(비점)를 써서 쌍둥이 상을 구별하고, 2026년 논문은 이 HAPTV로 자연 해수의 3D 난류를 현장 측정했다(오차 약 5.5 %). <span class="fig-src-line">Z. Zhou, B. Guo, W. Jiang, C. Bian, F. Deng, <i>In Situ Measurement of Oceanic 3D-Volume Two-Component Turbulence Based on Holographic Astigmatic Particle Tracking Velocimetry</i>, J. Mar. Sci. Eng. 14(6) 574 (2026), Fig 1 · <a href="https://doi.org/10.3390/jmse14060574">doi:10.3390/jmse14060574</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Coherent light</b> = 결맞은 빛 — 레이저 · <b>Particle · Particle cluster</b> = 입자 · 입자 무리(추적자) · <b>Laser beam</b> = 레이저 빔 · <b>Image sensors</b> = 영상 센서(디지털 홀로그래피) · <b>Hologram</b> = 홀로그램 — 간섭무늬 · <b>Recording</b> = 기록 · <b>Reconstruction</b> = 수치 재구성 — 깊이별 입자 위치 · <b>Particle tracking</b> = 입자 추적 — 시간에 따라 잇기 · <b>3D position</b> = 3차원 위치(x, y, z) · <b>3D vector</b> = 3차원 속도 벡터(u, v, w)</span></figcaption>
+        </figure>
+
+        <h2 id="sec6">6. 위상 추출 — FFT(Takeda) · 위상 천이(PSI) · 반송 주파수</h2>
+        <h3 id="s6-1">6-1 그림 먼저 — 간섭무늬 한 장에서 위상까지 (a~d)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f23-fft-phase-steps.jpg" width="1200" height="1015" loading="lazy" decoding="async" alt="간섭도(a), 푸리에 스펙트럼(b), 감긴 위상(c), 언래핑한 위상(d)의 네 단계">
+          <figcaption>그림 8-25. 간섭도 한 장에서 밀도장까지의 네 단계 — (a) 측정 중 찍은 <strong>간섭도(세기 영상)</strong>: 확대 상자에 보이듯 비스듬한 <strong>공간 반송 주파수</strong>(곧은 무늬)가 화면을 채우고, 채널 안에서만 무늬가 휜다. (b) 간섭도의 <strong>푸리에 스펙트럼</strong>(log 눈금): 반송 주파수가 만든 1차 항(order k = 1)이 +ξ 방향에 뚜렷한 점으로 떨어져 있고, 이 점(원)만 골라 내면 반송 항이 분리된다. (c) 1차 항을 Inverse FFT한 복소장의 <strong>감긴 위상 변화장</strong> [rad, −π…π]: 위상은 −π에서 π로 감기며(가운데 띠를 경계로 색이 툭 뛴다), 아직 2π 단위의 모호함이 남아 있다. (d) <strong>언래핑한 위상장</strong> [rad, −70…10]: 2π 점프를 이어 붙여 연속으로 만든 결과이고, 점선 ROI 안이 채널·제트 영역이다. 이 (d)의 위상에 Δρ = λΔφ/(2πKL)을 곱하면 밀도장이 된다 — x 방향 공간 분해능 약 50 µm. <span class="fig-src-line">P. Psota, G. Çubreli, J. Hála, D. Šimurda, P. Šidlof, J. Kredba, M. Stašík, V. Lédl, M. Jiránek, M. Luxa, J. Lepicovsky, <i>Characterization of Supersonic Compressible Fluid Flow Using High-Speed Interferometry</i>, Sensors 21(23) 8158 (2021), Fig 4 · <a href="https://doi.org/10.3390/s21238158">doi:10.3390/s21238158</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>a) Intensity image (interferogram)</b> = 간섭도(세기 영상) — 확대 상자에 간섭무늬 · <b>b) Fourier spectrum</b> = 푸리에 스펙트럼 — 1차 항(k=1)을 원으로 표시 · <b>c) phase change map</b> = 감긴 위상 변화장(−π…π rad) · <b>d) unwrapped phase change map</b> = 언래핑한 위상 변화장 · <b>ROI</b> = 관심 영역(점선) · <b>X · Y</b> = 시험부 좌표 [mm] · <b>ξx · ξy</b> = 공간 주파수 좌표 [1/mm] · <b>Order k = 1</b> = 반송 주파수의 1차 항</span></figcaption>
+        </figure>
+        <p>그림 8-25의 (a)→(d)가 「한 장의 간섭도에서 위상장까지」의 전 과정이다. (a)에서 (b)는 <strong>FFT</strong>, (b)에서 (c)는 <strong>1차 항 필터 + IFFT + arctan</strong>, (c)에서 (d)는 <strong>언래핑</strong>이다. 각 단계는 몇 줄의 코드로 끝나지만, 각각 함정이 하나씩 있다 — 반송 주파수가 화소 주파수(나이퀴스트)에 너무 가까우면 (b)의 항이 겹쳐(앨리어싱) 위상이 틀리며, 필터 창을 너무 좁게 잡으면 (c)의 해상도가 떨어지고, 너무 넓게 잡으면 잡음이 들어온다. (d)의 언래핑은 7부의 주제다.</p>
+        <h3 id="s6-2">6-2 Takeda 공간 반송 주파수 FFT법 — 한 장으로 위상 뽑기</h3>
+        <div class="callout">
+          <strong>식 (13) — Takeda FFT 위상 추출 — 반송 항(1차 항)의 복소 진폭에서 위상을 읽는다</strong><br>
+          <img src="assets/img/meas-ch08-eq12.svg" alt="식 (13)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          간섭도의 세기는 I = a + b·cos(φ + 2πf_x·x)로 쓸 수 있다(a: 배경, b: 무늬 대비, f_x: 반송 주파수). 오일러 공식으로 풀면 <strong>배경 항(a) + 1차 항(½b·e<sup>iφ</sup>) + −1차 항(½b·e<sup>−iφ</sup>)</strong>의 세 조각이 되고, 푸리에 평면에서 반송 주파수 f_x가 만든 위치에 1차 항이 떨어진다(그림 8-25b의 「Order k = 1」). 그 점 주위만 창을 씌워 남기고(필터) 역변환하면 복소장 c(x, y)을 얻고, 그 실수·허수부의 비로 위상 φ를 얻는다 — 이 방법(Takeda 1982)은 <strong>한 장</strong>의 간섭도로 위상장을 뽑는다. 빠르고(고속 유동의 표준), 위상 천이처럼 여러 장이 필요 없다. 대가는 반송 주파수를 위한 공간 대역폭(해상도)과, 필터 창 가장자리에서 생기는 번짐(ringing)이다.
+        </div>
+        <p>그림 8-25(a)의 확대 상자를 보면 반송 무늬가 「곧은 격자에 유동 위상이 얹힌」 모양이다. 반송 주파수를 정하는 것은 <strong>기준광의 각도 θ(또는 거울 기울기 α)</strong>다 — f_x = 2α/λ. 무늬 간격이 화소에 대한 나이퀴스트 한계의 1/3~1/5가 되도록 θ를 잡아야 1차 항이 0차와 겹치지 않는다(그림 8-3의 Λ = λ/(2 sinθ)). 너무 촘촘하면 앨리어싱, 너무 성기면 −1차 항과 겹친다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-7. 위상 추출 세 가지 방법 — Takeda FFT · 위상 천이(PSI) · 다파장·반복법</caption>
+            <thead><tr><th scope="col">방법</th><th scope="col">장 수</th><th scope="col">속도</th><th scope="col">공간 해상도</th><th scope="col">장점</th><th scope="col">약점</th></tr></thead>
+            <tbody>
+              <tr><td>Takeda 공간 반송 FFT</td><td>1장</td><td>한 장 → 거의 실시간</td><td>화소의 1/3~1/5(필터 창)</td><td>고속 유동 · 단발 사건 · 간단</td><td>반송 주파수 필요 · 필터 번짐 · 스펙클 잡음</td></tr>
+              <tr><td>위상 천이(PSI 3/4/5-step)</td><td>3~5장</td><td>느림(수 ms~)</td><td>화소 그대로</td><td>배경·대비에 둔감 · 정밀</td><td>정지 물체만 · 압전 거울 정밀 제어 필요</td></tr>
+              <tr><td>다파장 · 다초점</td><td>여러 장</td><td>중간</td><td>중간</td><td>2π 모호함을 파장으로 푼다</td><td>장치 복잡 · 두 파장 맞추기</td></tr>
+              <tr><td>반복 위상 복원(인라인)</td><td>1장</td><td>느림(반복)</td><td>화소 그대로</td><td>대역폭 전부 사용 · 기준광 각도 자유</td><td>수렴 문제 · 쌍둥이 상 · 계산량</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">유동 실험에서 가장 많이 쓰는 것은 Takeda FFT법이다 — 한 장으로 한 순간을 찍어야 하는 초음속·충격파 실험이 많기 때문이다. PSI는 정밀 광학 검사(렌즈·거울·창)와 정지 열장에, 반복법은 입자·미세 시료에 쓴다.</p>
+        </figure>
+        <h3 id="s6-3">6-3 위상 천이 간섭(PSI 3/4/5-step) — 시간 축으로 위상 뽑기</h3>
+        <div class="callout">
+          <strong>식 (14) — N단계 위상 천이(PSI) — 식 한 줄, 나눗셈 한 번</strong><br>
+          <img src="assets/img/meas-ch08-eq13.svg" alt="식 (14)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          기준 거울(또는 기준광 위상)을 압전 소자로 정확히 δ만큼씩(보통 2π/N) 옮기며 N장의 간섭도를 찍는다. N장의 세기를 각각 sinδ_k, cosδ_k로 가중해 더해 나누면 <strong>배경 세기와 무늬 대비가 약분되어</strong> 위상 φ만 남는다(3-step은 δ = 0°, 120°, 240°; 4-step은 0°, 90°, 180°, 270°). 위상 천이의 장점은 「화소 하나하나가 같은 음영과 대비로도 정확한 위상」을 준다는 것 — 배경 불균일·스펙클·세기 변화에 강하다. 대가는 <strong>여러 장</strong>이 필요하다는 점이다(시간에 따라 변하는 유동에는 부적합).
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f25-phase-stepping-curve.jpg" width="1200" height="928" loading="lazy" decoding="async" alt="위상 천이 간섭에서 시료 유무에 따른 세기 곡선과 위상 이동 Δφ">
+          <figcaption>그림 8-26. <strong>위상 천이가 만드는 세기의 사인 곡선</strong> — 시료가 없을 때(파란 곡선)와 있을 때(주황 곡선)의 세기를, 압전 거울을 이동시킨 거리(µm)에 대해 그린 것. 두 곡선은 같은 주기의 사인파이지만 <strong>위상이 Δφ만큼 어긋나</strong> 있다(점선 사이의 거리). 위상 천이는 이 사인 곡선을 몇 점(3·4·5점)에서 읽고, 그 점들의 조합으로 <strong>Δφ를 정확히</strong> 계산해 낸다(식 14). 사인 곡선의 주기 약 5 µm는 위상 계단 한 주기다 — 격자 간섭계에서는 G2 격자를 자기 주기(전형 2~5 µm)만큼 밀면 무늬가 2π 돌아온다. <span class="fig-src-line">F. Zong, J. H. Yang, J. Guo, J. Zhang, Y. Du, C. Zhang, <i>Research Progress of Grating-Based X-Ray Phase-Contrast Imaging and Key Devices</i>, Photonics 12(3) 222 (2025), Fig 6 · <a href="https://doi.org/10.3390/photonics12030222">doi:10.3390/photonics12030222</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Relative Intensity</b> = 상대 세기(0~1) · <b>Step distance of the Phase stepping process /µm</b> = 위상 계단(격자·거울 이동) 거리 [µm] · <b>without sample</b> = 시료 없음 — 기준 곡선 · <b>with sample</b> = 시료 있음 — 시료가 위상을 밉힌 곡선 · <b>Δφ</b> = 두 곡선의 위상 이동량</span></figcaption>
+        </figure>
+        <p>PSI는 1970년대 광학 검사(표면 형상·렌즈 수차)에서 발전해, 오늘날에는 <strong>위상 계단 격자 간섭(X선·격자)</strong>에서도 같은 수학으로 쓰인다(그림 8-26은 격자 간섭계의 G2를 µm 단위로 옮기며 세기를 잰 곡선). 유동 계측에서 PSI는 주로 <strong>정지 열장·정상 제트</strong>(수십 초 노광)에 쓰이고, 고속 유동에는 한 장으로 끝나는 Takeda FFT법이나 홀로그래피가 표준이다.</p>
+
+        <h2 id="sec7">7. 위상 언래핑 — 2π의 미끄러짐과 충격파 불연속</h2>
+        <h3 id="s7-1">7-1 그림 먼저 — 감긴 위상과 풀린 위상 (잡음·강한 노이즈)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f27-unwrap-noise.jpg" width="1200" height="1021" loading="lazy" decoding="async" alt="잡음이 강한 감긴 위상 지도(a)와 여러 알고리즘으로 언래핑한 결과(b)–(f)">
+          <figcaption>그림 8-27. <strong>감긴 위상과 언래핑 결과의 비교</strong> — (a) 감긴 위상 지도(−π…π): 동심원 모양의 무늬가 보이며, 색이 −3에서 +3(rad)으로 반복된다. (b)~(f) 여러 언래핑·위상 복원 알고리즘(SRFNP·TIE·ITIE·RTIE 등)으로 푼 결과(rad 또는 0~75 단위). 같은 감긴 위상에서 출발해도 (b)~(f)의 결과가 서로 다르다 — 특히 (b)와 (d)는 2π가 한 번 미끄러진 층(「단층」)이 보이고, (c)는 잡음이 많은 부분에서 국소 오류가 남는다. (a)처럼 무늬가 아주 촘촘하고 잡음이 강한 경우, 언래핑은 <strong>알고리즘에 따라 결과가 달라지는</strong> 어려운 문제다 — 딥러닝 기반 언래핑이 등장한 이유가 바로 이 그림이다. <span class="fig-src-line">W. Jiang, L. Liu, Y. Bu, <i>Application of Deep Learning in the Phase Processing of Digital Holographic Microscopy</i>, Photonics 12(8) 810 (2025), Fig 12 · <a href="https://doi.org/10.3390/photonics12080810">doi:10.3390/photonics12080810</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a)</b> = 감긴 위상 지도(−π…π rad, −3~3) · <b>(b)–(f)</b> = 여러 방법으로 푼 결과 — SRFNP · TIE · ITIE · RTIE 등 · <b>Wrapped phase</b> = 감긴 위상 — 2π마다 되돌아온 값 · <b>Unwrapped phase</b> = 풀린 위상 — 연속으로 이어 붙인 값</span></figcaption>
+        </figure>
+        <p>그림 8-27(a)의 동심원 무늬는 그림 8-8(a)의 무한 줄무늬와 같은 것이다 — 무늬 한 줄이 지나갈 때마다 위상이 2π씩 더해지지만, arctan는 늘 −π~π 안에서만 답을 준다. 그래서 감긴 위상 지도는 「계단 지형(terraces)」처럼 보이고, 언래핑은 이 계단을 <strong>빠짐없이, 방향을 틀리지 않고</strong> 이어 붙이는 일이다. 계단 한 칸을 잘못 넘으면 그 뒤의 모든 영역이 2π만큼(또는 그 배만큼) 어긋나 — 2π 오류가 「선」이 되어 나타난다.</p>
+        <h3 id="s7-2">7-2 왜 2π마다 감기는가 — arctan의 주기와 Itoh 조건</h3>
+        <div class="callout">
+          <strong>식 (15) — 언래핑의 전제 — 이웃한 화소의 위상 차이가 π보다 작아야 한다(Itoh 조건)</strong><br>
+          <img src="assets/img/meas-ch08-eq14.svg" alt="식 (15)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          감긴 위상 φ_w는 참 위상 φ에서 2π의 정수배 k(x)를 뺀 값이다(φ_w = φ − 2πk). 따라서 참 위상은 「감긴 위상 + 2π×정수」인데, 그 정수를 정하려면 <strong>이웃 화소 사이의 참 위상 차이가 π보다 작다</strong>는 조건이 필요하다(그래야 감긴 위상의 차이를 그대로 참 차이로 볼 수 있다). 이 조건이 깨지는 곳이 두 종류다 — ① <strong>무늬가 화소보다 촘촘한 곳</strong>(충격파·경계층: 위상이 한 화소에서 π 이상 뛴다), ② <strong>잡음</strong>(세기 잡음이 위상을 π 근처로 밀어 판정을 뒤집는다). ①은 촬영 설계(반송 주파수·해상도·노광)로, ②는 필터·가중·품질지도로 다룬다.
+        </div>
+        <p>이 식 하나로 언래핑의 모든 문제가 설명된다. <strong>1차원</strong>이면 왼쪽에서 오른쪽으로 한 번 훑으며 이웃 차이가 π를 넘으면 2π를 더하거나 빼면 된다 — np.unwrap 한 줄. 그러나 <strong>2차원</strong>에서는 닫힌 경로(루프)를 한 바퀴 돌아 제자리로 왔을 때 2π의 배수가 맞지 않는 「잔차(residue)」가 생길 수 있다(잡음·불연속 때문). 잔차를 하나라도 지나가는 적분 경로는 그 뒤가 전부 2π만큼 어긋난다 — 그래서 2차원 언래핑은 「어느 경로로 적분할까」를 정하는 최적화 문제가 된다.</p>
+        <h3 id="s7-3">7-3 언래핑 알고리즘 — 경로 추적 · 가지치기 · 최소제곱 · 시간축</h3>
+<ul>
+<li><b>행/열 순차(1차원) 언래핑</b> — 한 줄씩 np.unwrap. 가장 빠르고 간단. 잡음·불연속이 없으면 완벽하며, <b>기준은 위상이 0인 바깥(유동 없음)에서 시작</b>해야 한다. 잡음이 있으면 오류가 오른쪽으로 전파된다(그림 8-29c).</li>
+<li><b>경로 추적(path-following) · 품질 지도(quality-guided)</b> — 신호 품질(무늬 대비·위상 구배·신뢰도)이 높은 화소부터 먼저 풀고, 낮은 화소는 나중에 이웃에서 결정한다. 품질이 낮은 구멍(충격파 뒤)을 우회하므로 오류 전파를 막는다.</li>
+<li><b>가지치기(branch-cut)</b> — 잔차를 찾아 잔차끼리 선(가지)으로 이어 「오류가 지나가지 못하는 벽」을 만들고, 벽을 넘지 않는 영역 안에서만 적분한다. 오류를 국소화하지만, 벽 너머 영역의 2π 차수는 따로 정해야 한다.</li>
+<li><b>최소제곱(least-squares · PCG)</b> — 감긴 위상의 기울기와 참 위상의 기울기의 차이를 전체에서 최소화하는 위상을 푼다(푸아송 방정식 ∇²φ = ρ). 빠르고 잡음에 강하지만 2π 오류를 「번지게」 해 경계가 흐려진다(전역 해).</li>
+<li><b>시간축 언래핑 · 다파장</b> — 프레임 간 위상 변화가 π보다 작으면 시간 축으로 푼다(고속 카메라 시리즈). 두 파장 λ₁, λ₂의 위상차(합성 파장 Λ = λ₁λ₂/|λ₁−λ₂|)로 넓은 범위를 모호함 없이 푼다.</li>
+<li><b>딥러닝 언래핑</b> — CNN·U-Net이 감긴 위상에서 연속 위상을 직접 예측. 잡음·큰 불연속에 강하고 빠르지만, 학습 분포 밖에서는 보장이 없다(4부에서 본 리뷰).</li>
+</ul>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f28-wrapped-phase-classes.jpg" width="1150" height="757" loading="lazy" decoding="async" alt="감긴 위상 차이 영상의 여섯 부류(Class 1–6)">
+          <figcaption>그림 8-28. <strong>감긴 위상 차이 영상의 여섯 부류(Class 1~6)</strong> — 디지털 홀로그래피 간섭에서 두 홀로그램을 빼서 얻은 감긴 위상 차이 지도들을 품질·무늬 수준에 따라 나눈 것이다. 위쪽 Class 1~3은 무늬가 비교적 부드럽고, 아래 Class 4~6은 무늬가 촘촘하고 잡음이 많다(액체 시료의 농도 차이가 클수록 촘촘해진다). 이 논문은 언래핑을 거치지 않고 CNN으로 감긴 위상 영상에서 <strong>농도를 직접 추정</strong>해 정확도 0.0731 %·정밀도 ±0.0645를 얻었다 — 언래핑이 가장 어려운 영역(촘촘한 무늬 + 잡음)에서 우회로를 보여 준 사례다. 여섯 부류의 차이는 「언래핑이 왜 어려운가」를 그대로 보여 준다: 무늬 밀도가 화소 한계에 가까워질수록 이웃 위상 차이가 π를 넘는다. <span class="fig-src-line">C. Guerrero-Mendez, T. Saucedo-Anaya, I. Moreno, M. Araiza-Esquivel, C. Olvera-Olvera, <i>Digital Holographic Interferometry without Phase Unwrapping by a Convolutional Neural Network for Concentration Measurements in Liquid Samples</i>, Applied Sciences 10(14) 4974 (2020), Fig 2 · <a href="https://doi.org/10.3390/app10144974">doi:10.3390/app10144974</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Class 1 – Class 6</b> = 감긴 위상 차이 영상의 여섯 부류(무늬 품질별) · <b>wrapped phase</b> = 감긴 위상 — 2π마다 되돌아온 위상 지도</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-own4-unwrap-error.jpg" width="1700" height="584" loading="lazy" decoding="async" alt="잡음과 불연속이 만드는 위상 언래핑 2π 오류 시뮬레이션">
+          <figcaption>그림 8-29. <strong>잡음과 불연속이 만드는 2π 오류</strong> (자체 계산 시뮬레이션) — 반지름 방향으로 완만한 위상(14·exp(−r²/0.45²))과, <strong>충격파처럼 급한 위상 도약</strong>(폭 0.02의 tanh, 3×2π)을 더한 참 위상에 잡음 σ = 0.32 rad을 넣었다. (a) 감긴 위상(−π…π] — 도약선을 따라 무늬가 끊긴다. (b) 간단한 행 방향 언래핑 결과 — 도약선을 넘지 못하는 경우 2π 한 줄(또는 그 배)이 통째로 어긋나고, 그 오류가 오른쪽으로 전파된다. (c) 오차(복원 − 참값) [rad] — 붉은 띠가 2π 미끄러짐 구역이다. 같은 감긴 위상이라도 품질 지도·가지치기·시간축 언래핑을 쓰면 (c)의 띠를 줄일 수 있고, 물리적으로 <strong>충격파 같은 불연속을 따로 표시</strong>(가지 벽)해 주는 것이 정석이다. 충격파 뒤의 밀도를 읽으려면 반드시 이 오류를 확인해야 한다. <span class="fig-src-line">자체 계산 · interferometry_calcs.py · 자체 계산 · interferometry_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>wrap</b> = 감기 — −π…π로 접기 · <b>unwrapping</b> = 언래핑 — 2π 점프를 이어 붙이기 · <b>2π slip</b> = 2π 미끄러짐 — 차수를 한 칸 잘못 넘긴 오류</span></figcaption>
+        </figure>
+        <p>그림 8-29(c)의 붉은 띠가 「화면에는 보기 좋은 위상장」에 숨은 <strong>2π 오류</strong>다. 이런 오류는 밀도로 바꾸면 Δρ = λ·2π/(2πKL) = λ/(K L) — L = 100 mm·532 nm에서 0.0235 kg/m³만큼의 <strong>계단</strong>이 된다. 밋밋한 유동에서는 계단이 눈에 띄어 쉽게 잡히지만, 복잡한 유동(충격파·와류)에서는 잡음과 섞여 보일 수 있다. 확인법은 간단하다 — ① 위상장을 <strong>닫힌 루프로 한 바퀴</strong> 돌려 합이 0인지(잔차 0), ② 유동이 없는 <strong>바깥 경계</strong>에서 위상이 0(또는 알려진 값)으로 돌아오는지, ③ 두 개의 다른 언래핑 알고리즘 결과가 일치하는지.</p>
+        <h3 id="s7-4">7-4 위상 처리 전체 흐름 — 필터링 · 언래핑 · 왜곡 보정</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f26-phase-processing-flow.jpg" width="1300" height="524" loading="lazy" decoding="async" alt="디지털 홀로그래피 위상 처리 흐름도(홀로그램→위상 복원→필터→감긴 위상→언래핑→왜곡 보정→참 위상)">
+          <figcaption>그림 8-30. <strong>디지털 홀로그래피 위상 처리의 전체 흐름</strong> — 홀로그램(hologram)에서 「위상 복원(phase retrieval)」으로 복소 진폭 영상(complex amplitude image)을 얻고, 「위상 필터링」으로 잡음을 줄여 <strong>감긴 위상 지도</strong>(wrapped phase map)를 만든다. 붉은 점선 상자 안의 「위상 추출(phase extraction)」이 그다음 단계다 — 「언래핑(phase unwrapping)」으로 2π 점프를 풀어 「풀린 위상 지도」를 얻고, 「위상 왜곡 보정(phase distortion compensation)」(시스템·광학계가 만드는 정지 왜곡 제거)을 거쳐 마지막으로 「참 위상 지도(true phase map)」를 낸다. 이 상자가 이 장 6~7부에 해당하고, 그 결과가 8부의 밀도·온도 환산과 9부의 아벨·단층으로 이어진다. <span class="fig-src-line">W. Jiang, L. Liu, Y. Bu, <i>Application of Deep Learning in the Phase Processing of Digital Holographic Microscopy</i>, Photonics 12(8) 810 (2025), Fig 4 · <a href="https://doi.org/10.3390/photonics12080810">doi:10.3390/photonics12080810</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Hologram</b> = 홀로그램(기록된 간섭무늬) · <b>Phase retrieval</b> = 위상 복원 — 복소 진폭 얻기 · <b>Complex amplitude image</b> = 복소 진폭 영상 · <b>Phase filtering</b> = 위상 필터링 — 잡음 제거 · <b>Wrapped phase map</b> = 감긴 위상 지도(−π…π] · <b>Phase unwrapping</b> = 위상 언래핑 — 2π 점프 풀기 · <b>Phase unwrapped map</b> = 풀린 위상 지도 · <b>Phase distortion compensation</b> = 위상 왜곡 보정 — 광학계·시스템 왜곡 제거 · <b>True phase map</b> = 참 위상 지도 — 최종 결과 · <b>Phase extraction</b> = 위상 추출(붉은 점선 상자)</span></figcaption>
+        </figure>
+        <p>그림 8-30는 5~7부의 지도를 한 장으로 보여 준다. 실무에서는 이 흐름을 <strong>결정적(deterministic) 순서</strong>로 밟되, 각 단계의 오류를 다음 단계가 키우지 않도록 확인한다 — 위상 복원의 앨리어싱은 필터로 못 살리고, 필터가 과하면 해상도가 떨어지며, 언래핑 오류는 왜곡 보정으로 안 고쳐진다. 가장 좋은 대책은 <strong>애초에 잘 찍는 것</strong>(반송 주파수·노광·기준 홀로그램·진동 격리)이다.</p>
+
+        <h2 id="sec8">8. 정량 밀도·온도 역산 — 이상기체와 굴절률 관계</h2>
+        <h3 id="s8-1">8-1 그림 먼저 — 마하 2 채널·제트의 밀도장과 CFD</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f29-density-vs-cfd.jpg" width="1154" height="1600" loading="lazy" decoding="async" alt="초음속 채널·제트의 간섭계 측정 밀도장과 CFD 계산 비교(다섯 유동 영역)">
+          <figcaption>그림 8-31. 초음속 채널 출구·자유 제트의 <strong>밀도장: 간섭계 측정(왼쪽) vs CFD 계산(오른쪽)</strong> — 위에서부터 압력비 η가 낮아지는 다섯 영역(#1 0.560 → #5 0.243)이다. #1·#2는 아음속·약한 초음속 출구 제트, #3은 X자/다이아몬드 모양의 팽창·압축파, #4·#5는 배럴형 충격셀과 마하 디스크가 나타나는 과팽창 제트다. (a) 왼쪽 측정과 오른쪽 CFD의 밀도 분포(ρ 0.3~0.9 kg/m³)가 모양과 값 모두에서 잘 맞는다 — 측정은 λ = 773 nm·L = 100 mm·Δρ = λΔφ/(2πKL)로 환산한 절대 밀도다. (b) #5 영역의 점선 단면 밀도 곡선: 측정(실선)과 계산(점선)이 충격셀의 봉우리·골을 따라간다. 공간 분해능 약 50 µm. <span class="fig-src-line">P. Psota, G. Çubreli, J. Hála, D. Šimurda, P. Šidlof, J. Kredba, M. Stašík, V. Lédl, M. Jiránek, M. Luxa, J. Lepicovsky, <i>Characterization of Supersonic Compressible Fluid Flow Using High-Speed Interferometry</i>, Sensors 21(23) 8158 (2021), Fig 5 · <a href="https://doi.org/10.3390/s21238158">doi:10.3390/s21238158</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Measured · Simulated</b> = 측정(간섭계) · 계산(CFD) · <b>ρ [kg/m³]</b> = 밀도 — 색 띠 0.3~0.9 · <b>X [mm] · Y [mm]</b> = 채널·제트 좌표 · <b>#1 – #5</b> = 압력비 η가 낮아지는 다섯 유동 영역 · <b>η</b> = 압력비(출구 압력/입구 압력) · <b>Density ρ [kg/m³]</b> = 단면 밀도 곡선</span></figcaption>
+        </figure>
+        <p>그림 8-31가 간섭계 정량화의 교과서다. 측정과 CFD가 충격셀의 <strong>위치와 높이</strong>를 50 µm 해상도로 맞춘다는 것은, ① 위상 추출·언래핑이 옳았고 ② Δρ = λΔφ/(2πKL)의 비례상수가 옳았고 ③ 유동이 빛 방향으로 균일하다는 가정(2D)이 맞았다는 뜻이다. 하나라도 틀리면 곡선이 수평으로 늘어나거나 세로로 어긋난다 — 밀도 곡선의 「모양」보다 <strong>크기(절대값)</strong>가 일치하는 것이 간섭계의 자랑이다.</p>
+        <h3 id="s8-2">8-2 위상에서 밀도로 — Δρ = λΔφ/(2πKL)와 보정(calibration)</h3>
+        <p>정량화의 기본 환산은 2부의 식 (4)다. 실무에서는 세 가지 보정 중 하나를 반드시 한다. ① <strong>K·L을 문헌값으로</strong> — 공기 K = 2.26×10⁻⁴ m³/kg(파장 맞춤), L은 시험부 폭을 직접 잰다. ② <strong>알려진 기준으로</strong> — 기준 상태(유동 없음, 대기)의 간섭도를 빼면 위상 0이 정해지고, 벽면 압력·온도로 밀도 기준점을 잡는다. ③ <strong>보정 물체로</strong> — 두께를 아는 유리판(예: 1 mm)을 시험부에 넣어 위상 이동(잘 알려진 OPD)을 재면, 장치의 비례계수(2πKL/λ)를 직접 검정할 수 있다.</p>
+        <div class="callout"><b>환산 한 줄 — 기억할 숫자</b><br>
+Δρ [kg/m³] = 0.02354 × Δφ [rad] (L = 100 mm, λ = 532 nm) · 1줄무늬(2π) = 0.0235 kg/m³ = 288 K 공기에서 ΔT 5.6 K · L을 2배로 하면 절반 · 파장이 532 → 405 nm이면 0.76배. 이 세 숫자만 기억하면 실험실에서 대부분의 값을 머리로 어림할 수 있다(그림 8-4·예제 2).</div>
+        <h3 id="s8-3">8-3 밀도에서 온도로 — 이상기체 · 일정 압력 · 가압·압축성 유동의 함정</h3>
+        <div class="callout">
+          <strong>식 (16) — 밀도 → 온도 — 이상기체 상태방정식</strong><br>
+          <img src="assets/img/meas-ch08-eq19.svg" alt="식 (16)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          기체의 밀도를 알면 압력 p를 알 때 온도 T를 얻는다. 압력이 거의 일정한(대기 개방) 열유동이면 T = T₀·ρ₀/ρ 꼴로 <strong>절대 온도</strong>를 바로 계산한다(온도가 오르면 밀도가 내려가므로 Δρ < 0 ↔ ΔT > 0). 그러나 <strong>압력이 크게 변하는 유동</strong>(초음속 충격파·노즐 제트)에서는 Δρ가 온도가 아니라 압축에서 오므로, 밀도에서 온도를 얻으려면 압력(또는 등엔트로피 관계·상태방정식)을 따로 알아야 한다 — 「간섭계 밀도는 온도가 아니다」가 정량 화염·압축성 유동의 첫 번째 함정이다.
+        </div>
+        <p>이 함정을 피하는 방법은 세 가지다. ① <strong>열유동(압력 일정)</strong>이면 그대로 T = p/(Rρ) — 대류·가열 기둥·화염 바깥의 플룸. ② <strong>압축성 유동</strong>이면 등엔트로피·정상충격파 관계로 p를 ρ에 대해 계산하거나, 벽면 정압 측정과 함께 푼다. ③ <strong>화학조성 변화(연소)</strong>가 있으면 K가 가스마다 다르므로(CO₂·H₂O의 K가 공기와 다르다) 혼합물의 K를 따로 계산해야 한다 — 화염 온도장에서 간섭계가 「모양」은 잘 맞추고 「절대 온도」가 10~20 % 어긋나는 주된 원인이다.</p>
+        <h3 id="s8-4">8-4 액체의 온도장 — 물의 dn/dT와 가열 제트</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f21-phase-map-profile.jpg" width="1200" height="1024" loading="lazy" decoding="async" alt="물속 뜨거운 맥동 제트의 위상장과 수평 단면 위상 곡선(두 순간)">
+          <figcaption>그림 8-32. 물속 뜨거운 맥동 제트의 <strong>전면(whole-field) 위상장과 단면 곡선</strong> — (a) τ = 0.6075, (b) τ = 0.8542 (τ는 맥동 주기를 1로 한 정규화 시간)인 두 순간의 위상장 φ(x, y) [rad, −20…+5]. 왼쪽 지도(시야 ζ_x·ζ_y 0~11.264 mm)에서 뜨거운 물줄기가 위에서 아래로 지나가며 <strong>동심원 모양의 위상 골</strong>을 만들고(물은 dn/dT < 0이므로 뜨거운 곳이 음의 위상 — 파랑), 오른쪽 그래프는 지도에 표시한 검은·빨간 수평 단면을 따라 잰 위상 곡선이다 — 가운데의 좁고 깊은 골(폭 1~2 mm)이 물줄기 중심이다. 물은 (dn/dT)가 공기의 수백 배(−1.0×10⁻⁴ K⁻¹)여서 이렇게 작은 물줄기의 0.1 K 차이까지 위상으로 보인다. <span class="fig-src-line">G. Cubreli, P. Psota, P. Dančová, V. Lédl, T. Vít, <i>Digital Holographic Interferometry for the Measurement of Symmetrical Temperature Fields in Liquids</i>, Photonics 8(6) 200 (2021), Fig 4 · <a href="https://doi.org/10.3390/photonics8060200">doi:10.3390/photonics8060200</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>ζ_x · ζ_y [mm]</b> = 시험부 좌표(0~11.264 mm) · <b>φ (rad)</b> = 위상 [rad] — 뜨거운 물에서 음(−) · <b>τ</b> = 맥동 주기로 정규화한 시간(0.6075 · 0.8542) · <b>(a) · (b)</b> = 서로 다른 두 순간의 위상장과 단면 곡선</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-own5-phase-to-temp.jpg" width="1700" height="660" loading="lazy" decoding="async" alt="공기와 물에서 위상차와 온도 변화의 관계 그래프">
+          <figcaption>그림 8-33. <strong>위상 → 온도의 감도: 기체와 액체</strong> (자체 계산) — (a) 공기(293 K·1기압·532 nm)에서 뜨거운 기둥이 만드는 줄무늬 수 N에 대한 온도 상승 ΔT. L = 100 mm이면 1줄무늬 ≈ 5.7 K, 6줄무늬 ≈ 34 K이고, L = 200 mm이면 절반(1줄무늬 ≈ 2.9 K)이다. (b) 같은 1 K의 온도 변화가 만드는 위상차 |Δφ|를 공기(L 100 mm, Δρ→위상)와 물(L 50 mm, dn/dT = −1.0×10⁻⁴ K⁻¹)에 대해 비교한 것(로그-로그). 물 1 K는 약 59 rad(약 9.4줄무늬), 공기 1 K는 약 0.18 rad(0.03줄무늬) — <strong>물의 감도가 약 300배</strong>다. 그래서 물 실험은 두께를 얇게(수 mm~수십 mm) 하고, 공기 실험은 두께를 두껍게(수십~수백 mm) 해야 같은 범위의 위상을 다룬다. <span class="fig-src-line">자체 계산 · interferometry_calcs.py · 자체 계산 · interferometry_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>N</b> = 뜨거운 기둥이 만드는 줄무늬 수 · <b>ΔT</b> = 온도 상승 [K] · <b>|Δφ|</b> = 위상차의 크기 [rad] · <b>dn/dT</b> = 온도에 따른 굴절률 변화율 [1/K]</span></figcaption>
+        </figure>
+        <p>물·글리세린·오일 같은 액체는 <strong>dn/dT가 크고 음</strong>이다(물 약 −1.0×10⁻⁴ K⁻¹). 공기의 K = 2.26×10⁻⁴ m³/kg과 ρ ≈ 1.2 kg/m³를 합치면 dn/dT ≈ −K·ρ/T ≈ −9.3×10⁻⁷ K⁻¹ — 물의 약 1/100이다. 액체 실험은 이 큰 감도 때문에 ① 두께를 얇게(수 mm~수 cm), ② 온도차를 작게(0.1~수 K), ③ 진동·대류를 조심해야 한다. 반대로 공기 열유동은 두께를 크게(수십~수백 mm) 해야 1 K가 몇 줄무늬로 보인다(그림 8-33).</p>
+        <h3 id="s8-5">8-5 화염과 촛불 — 위상으로 온도를 읽다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f31-candle-flame-phase.jpg" width="1200" height="629" loading="lazy" decoding="async" alt="이중 시야 디지털 홀로그래피로 기록한 두 촛불의 감긴 위상 영상">
+          <figcaption>그림 8-34. 촛불 두 개의 <strong>감긴 위상 영상</strong>을 한 번에 기록한 이중 시야(double-FOV) 디지털 홀로그래피 — (a) FOV1의 위상 영상 [−3…3 rad], (b) FOV2의 위상 영상. 촛불의 뜨거운 공기 기둥(가운데 진한 파랑 = 위상이 크게 음)이 주위 공기와 다른 굴절률을 만들어 동심 모양의 위상 무늬를 만들고, 무늬는 −π…π로 감겨 있다. 한 장의 홀로그램에 두 시야(다른 공간 반송 주파수)를 겹쳐 기록해 한 번에 두 화염을 측정하는 것이 이 논문의 기법이며, 두 홀로그램(촛불 있음·없음)의 위상 차이에서 굴절률·온도를 계산한다. 화염 온도장은 앞 절의 조성(K)과 압력 가정이 필요해, 보통 상대 온도·모양으로 쓰고 절대 온도는 열전대·분광으로 검증한다. <span class="fig-src-line">M. Kumar, L. Pensia, K. Kaur, R. Kumar, Y. Awatsuji, O. Matoba, <i>Advances in Optical Metrology: High-Bandwidth Digital Holography for Transparent Objects Analysis</i>, Photonics 12(6) 617 (2025), Fig 4 · <a href="https://doi.org/10.3390/photonics12060617">doi:10.3390/photonics12060617</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a) FOV1 – Phase Image</b> = 시야 1의 위상 영상(감긴 위상) · <b>(b) FOV2 – Phase Image</b> = 시야 2의 위상 영상 · <b>Wrapped Phase (Radians)</b> = 감긴 위상 [rad] — 색 띠 −3…3</span></figcaption>
+        </figure>
+        <p>화염 간섭의 실무는 이렇다. 촛불·확산 화염처럼 <strong>매연·복사광</strong>이 있는 경우, 레이저 광에 좁은 대역 통과 필터(532±5 nm)를 걸어 화염의 빛을 차단하고, 노광을 짧게(µs) 해 불꽃의 흔들림을 멈춘다. 확산 화염은 조성 변화(공기·연료·CO₂·H₂O)·압력 차이·온도 차이가 뒤섞여 있어, 간섭계는 「굴절률 적분」을 주고 온도로 바꾸려면 조성·압력 가정이 붙는다 — 그래서 정량 화염 연구는 간섭계(굴절률·밀도)와 레일리 산란·열전대·분광을 함께 쓴다.</p>
+
+        <h2 id="sec9">9. 아벨 역변환과 다각도 3D 단층 — 축대칭에서 비대칭으로</h2>
+        <h3 id="s9-1">9-1 그림 먼저 — 아벨 역변환과 ML-EM의 비교 (Wollaston 간섭계)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f32-abel-vs-mlem.jpg" width="965" height="1600" loading="lazy" decoding="async" alt="가스 제트의 반지름 방향 밀도 분포 — 아벨 역변환(A)과 ML-EM 반복(B) 비교">
+          <figcaption>그림 8-35. 가스 제트의 <strong>반지름 방향 밀도 분포</strong> — 아벨 역변환 (A)와 ML-EM(최대가능도-기대값 최대화) 반복 (B)의 비교(제트 35 bar, 노즐에서 h = 0.4·0.8·1.2·1.6 mm 아래, x축 r [mm], y축 밀도 [10¹⁹ cm⁻³]). (A) 아벨 역변환은 중심(r → 0)에서 <strong>특이점(1/√r²) 때문에 스파이크</strong>가 서고, 점점 더 모서리가 날카롭게 보인다 — 0.4 mm 높이에서 중심값이 6×10¹⁹을 넘는다. (B) ML-EM 반복(15회)은 같은 데이터에서 <strong>중심에서 매끄럽고 비슷한 봉우리</strong>(약 5.5×10¹⁹)를 주며 특이점 문제가 없다. 같은 선적분 데이터를 두 방법으로 뒤집은 결과가 이렇게 다르다 — 정량 단면 재구성에서 「어떤 알고리즘을 쓰는가」가 중심값의 10~20 %를 정한다. <span class="fig-src-line">A. Adelmann, B. Hermann, R. Ischebeck, M. C. Kaluza, U. Locans, <i>Real-Time Tomography of Gas-Jets with a Wollaston Interferometer</i>, Applied Sciences 8(3) 443 (2018), Fig 8 · <a href="https://doi.org/10.3390/app8030443">doi:10.3390/app8030443</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(A)</b> = 아벨 역변환(abel) — 중심 특이점이 보인다 · <b>(B)</b> = ML-EM 반복 (iter., 15회) — 중심이 매끄럽다 · <b>Density [cm⁻³]</b> = 밀도 [cm⁻³] — 10¹⁹ 단위 · <b>r [mm]</b> = 제트 중심에서의 반지름 [mm] · <b>h = 1.6/1.2/0.8/0.4 mm</b> = 노즐 출구에서 아래로 내려간 높이 · <b>(1000p)…(1150p)</b> = 화소 열 번호(위치 표시)</span></figcaption>
+        </figure>
+        <h3 id="s9-2">9-2 아벨 역변환 — 축대칭 Δn(r)을 선적분에서 되찾기</h3>
+        <div class="callout">
+          <strong>식 (17) — 아벨 변환과 아벨 역변환 — 축대칭 단면의 선적분을 뒤집는다</strong><br>
+          <img src="assets/img/meas-ch08-eq15.svg" alt="식 (17)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          축대칭(원통 대칭) 물체를 빛이 x 방향에서 지나가면, 충격 거리 x인 광선은 x에서 바깥까지 반지름 r의 고리들을 지나며 <strong>OPD(x) = 2∫Δn(r)·r dr/√(r²−x²)</strong>를 받는다(아벨 변환). 이 적분을 뒤집는 식이 아벨 역변환 — 측정한 OPD(x)의 <strong>기울기</strong>에 1/√(x²−r²)을 가중해 적분하면 반지름 방향 분포 Δn(r)이 나온다. 한 장의 간섭도(한 시선)에서 3D 단면을 얻는 유일한 방법이며, 원기둥 제트·충격관·플라즈마 컬럼·열선 주위 대류가 모두 이 조건에 들어간다. 대가는 <strong>축대칭 가정</strong>과 중심(r = 0)에서의 수학적 특이점이다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-own6-abel-test.jpg" width="1700" height="660" loading="lazy" decoding="async" alt="가우시안 단면의 아벨 변환 OPD(x)와 아벨 역변환 복원 결과">
+          <figcaption>그림 8-36. <strong>아벨 역변환 수치 검증</strong> (자체 계산) — 반폭 a = 5 mm의 가우시안 Δn(r) = −2.0×10⁻⁵·exp(−r²/a²)을 두고, (a) 해석적 아벨 변환 OPD(x) = √π·a·Δn₀·exp(−x²/a²) — 중심에서 −0.177 µm, x = 5 mm에서 −0.065 µm, x = 10 mm에서 −0.0032 µm. (b) 그 OPD(x)에 식 (17)의 아벨 역변환(수치, cosh 치환)을 적용한 결과(붉은 점선)가 참값(파란 실선)과 겹친다 — 중심 r = 0에서 −1.967×10⁻⁵(참값 −2.0×10⁻⁵, 1.7 % 낮음), r = 2.5 mm −1.555×10⁻⁵(참값 −1.558×10⁻⁵), r = 5 mm −7.34×10⁻⁶(참값 −7.36×10⁻⁶). 격자 간격 0.5 mm에서 2 % 안쪽 재현을 확인했다. <span class="fig-src-line">자체 계산 · interferometry_calcs.py · 자체 계산 · interferometry_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>OPD(x)</b> = 선적분 광로차 [µm] · <b>Δn(r)</b> = 굴절률 변화 [10⁻⁵] · <b>a</b> = 가우시안 반폭 5 mm</span></figcaption>
+        </figure>
+        <p>그림 8-36이 아벨 역변환을 「믿어도되는가」의 검증이다. 수치 아벨 역변환은 <strong>미분(dOPD/dx)</strong>을 포함하므로 잡음이 증폭되고, 중심 특이점(1/√(x²−r²))은 샘플링 간격에 민감하다 — 0.5 mm 격자에서 중심 1.7 % 오차는 양호하지만, 격자가 거칠거나 잡음이 있으면 중심값이 10~30 % 튄다(그림 8-35A의 스파이크). 실무 대책은 ① OPD의 평활화(스플라인·사비츠키-골레이) 후 미분, ② 중심 주변은 ML-EM·정칙화 역변환으로, ③ 세 격자(×2, ×1, ÷2)에서 결과가 수렴하는지 확인.</p>
+        <h3 id="s9-3">9-3 다각도 단층 — 투영 p_θ(s)와 SART · FBP · ML-EM</h3>
+        <div class="callout">
+          <strong>식 (18) — 단층 재구성 — 각도 θ의 선적분 p_θ(s)로 2D 단면 Δn(x, y)을 푼다</strong><br>
+          <img src="assets/img/meas-ch08-eq16.svg" alt="식 (18)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          각도 θ에서 잰 선적분(투영) p_θ(s)는 단면 Δn(x, y)을 직선 x cosθ + y sinθ = s를 따라 적분한 값이다. 여러 각도의 투영을 모으면 단면을 유일하게 되찾을 수 있다(라돈 변환). 두 번째 식은 <strong>SART(동시 대수 재구성)</strong>의 갱신식: 각 방정식(빔 i) b_i = Σ_j a_ij ρ_j에 대해, 현재 추정치의 오차를 그 빔이 지나가는 화소 j들에 a_ij/Σa²의 가중으로 나눠 넣는다. FBP(필터 역투영)는 램프 필터를 곱한 투영을 거꾸로 펴는 해석적 방법(빠름), ML-EM은 곱셈 갱신으로 양수 제약을 자연히 지키는 반복법(느리지만 매끄러움)이다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f33-mlem-2d-density.jpg" width="1200" height="494" loading="lazy" decoding="async" alt="ML-EM으로 재구성한 가스 제트 2D 밀도장과 단면 밀도 곡선">
+          <figcaption>그림 8-37. <strong>ML-EM으로 재구성한 가스 제트 단면 밀도장</strong> — 왼쪽은 제트 흐름에 수직인 평면(노즐 출구에서 h = 2.6 mm 아래, 즉 칼날에서 1 mm)의 밀도 분포 [10¹⁹ cm⁻³]: 가로축 z = 3~10 mm, 세로축 y = −4~4 mm이고, z ≈ 4.6 mm에 뾰족한 중심 봉우리(약 3×10¹⁹ cm⁻³)가 서서 둘레로 퍼진다(팽창). 오른쪽은 y = 0.55 mm 단면의 z 방향 밀도 곡선(봉우리 3×10¹⁹ 뒤로 완만히 감소)이다. 여러 각도의 월라스턴(Wollaston) 투영을 ML-EM으로 푼 결과이며, 칼날이 만든 비대칭 충격파까지 맞추는 것이 이 논문의 목표였다. <span class="fig-src-line">A. Adelmann, B. Hermann, R. Ischebeck, M. C. Kaluza, U. Locans, <i>Real-Time Tomography of Gas-Jets with a Wollaston Interferometer</i>, Applied Sciences 8(3) 443 (2018), Fig 17 · <a href="https://doi.org/10.3390/app8030443">doi:10.3390/app8030443</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Density [10¹⁹ cm⁻³]</b> = 밀도 — 색 띠 0~3.5×10¹⁹ · <b>z [mm]</b> = 수평 방향 거리 · <b>y [mm]</b> = 높이 방향 거리 · <b>p_b = 35.0 bar</b> = 뒤쪽(공급) 압력 35 bar · <b>h_p = −2.7 mm</b> = 노즐 출구 기준 칼날 높이 · <b>Density Profile, y = 0.55 mm</b> = y = 0.55 mm 단면 밀도 곡선</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f34-tomo-reconstruction.jpg" width="1200" height="650" loading="lazy" decoding="async" alt="물속 뜨거운 맥동 제트의 3D 온도장 재구성(세 시점)">
+          <figcaption>그림 8-38. <strong>물속 뜨거운 맥동 제트의 3D 온도장</strong> — 세 시점(τ = 0.6075·0.8738·0.6765)에서 아벨 역변환과 필터 역투영(FBP)으로 되살린 3D 온도장 [°C, 17~30]. 맥동의 한 주기 동안 뜨거운 물 주머니가 오리피스에서 나와 위로 올라가며 퍼지고, 시선 방향 두께 T(°C) 축의 색이 뜨거운 핵(빨강 ~29 °C)을 보여 준다. 디지털 홀로그래피로 얻은 위상장(그림 8-32)을 각 높이에서 아벨 역변환(또는 FBP)해 쌓아 올린 결과 — 「한 장의 2D 위상에서 <strong>3D 체적 온도장</strong>」까지 가는 흐름을 보여 준다. 오리피스 근처 불확도는 5 % 이내, 먼 곳은 15 % 수준으로 저자들은 보고한다. <span class="fig-src-line">G. Cubreli, P. Psota, P. Dančová, V. Lédl, T. Vít, <i>Digital Holographic Interferometry for the Measurement of Symmetrical Temperature Fields in Liquids</i>, Photonics 8(6) 200 (2021), Fig 6 · <a href="https://doi.org/10.3390/photonics8060200">doi:10.3390/photonics8060200</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>τ</b> = 맥동 주기로 정규화한 시간(0.6075·0.8738·0.6765) · <b>T (°C)</b> = 온도 — 색 띠 17~30 · <b>(a) · (b) · (c)</b> = 서로 다른 시점의 3D 재구성 · <b>r · z · T</b> = 반지름·높이·온도 좌표</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f35-tomo-temperature-3d.jpg" width="1200" height="727" loading="lazy" decoding="async" alt="합성 제트의 3D 온도장 재구성과 열전대 측정 비교">
+          <figcaption>그림 8-39. <strong>합성 제트의 3D 온도장과 온도 곡선</strong> — (a) 정상 유동의 3D 온도장 재구성 [°C, 25~60]: 세 개의 노즐 출구에서 위로 뿜어 오르는 뜨거운 기둥이 보이고, 높이에 따라 온도가 25 °C 주변으로 내려간다. (b) 노즐에서 5 mm(A)·10 mm(B)·20 mm(C)·40 mm(D) 떨어진 높이에서의 수평 온도 곡선: 점선이 디지털 홀로그래피 간섭(DHI) 3D 재구성, 주황 점이 <strong>열전대(constant current anemometry, CCA)</strong> 실측값이다. 두 결과가 1~3 K 안에서 맞는다 — 3D 재구성(아벨·FBP)의 독립 검증이 열전대라는 뜻이다. <span class="fig-src-line">P. Dancova, P. Psota, T. Vit, <i>Measurement of a Temperature Field Generated by a Synthetic Jet Actuator using Digital Holographic Interferometry</i>, Actuators 8(1) 27 (2019), Fig 7 · <a href="https://doi.org/10.3390/act8010027">doi:10.3390/act8010027</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a)</b> = 3D 온도장 — 온도 [°C] 색 띠 25~60 · <b>(b) A–D</b> = 노즐에서 5·10·20·40 mm 높이의 온도 곡선 · <b>DHI</b> = 디지털 홀로그래피 간섭 — 3D 재구성 결과(점선) · <b>CCA</b> = 정전류 열선풍속계(열전대) — 점 측정(주황 점) · <b>T (°C)</b> = 온도 · <b>x [mm]</b> = 수평 위치</span></figcaption>
+        </figure>
+        <h3 id="s9-4">9-4 유한 격자의 아벨 역변환 — 손으로 검증하기</h3>
+        <p>아벨 역변환은 「한 장에서 3D」라는 매력 때문에 과신하기 쉽다. 그러나 실제 데이터는 <strong>유한 격자(0.5 mm 화소)</strong>·잡음·비축대칭을 갖는다. 검증 순서는 이렇다. ① 알려진 단면(가우시안·포물선)의 해석적 OPD를 만들어 수치 역변환이 수치를 되돌리는지 본다(그림 8-36 — 중심 1.7 % 이내). ② 실제 OPD에 잡음을 더해(SNR 100·30·10) 중심 오차가 얼마나 커지는지 본다. ③ 축대칭이 깨진 정도(예: ±5 % 비대칭)가 단면에 만드는 오차를 다각도 단층과 비교한다. ④ 가능하면 <strong>두 번째 각도</strong>에서도 찍어 아벨 결과(한 각도)와 단층 결과(여러 각도)가 맞는지 본다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-8. 아벨 역변환을 쓸 수 있는가 — 가정 점검표</caption>
+            <thead><tr><th scope="col">가정</th><th scope="col">확인법</th><th scope="col">어기면 생기는 오차</th><th scope="col">대안</th></tr></thead>
+            <tbody>
+              <tr><td>축대칭(원통 대칭)</td><td>두 각도(90°)에서 찍어 위상을 비교</td><td>비대칭 구조가 중심값을 10~30 % 왜곡</td><td>다각도 단층(SART·FBP·ML-EM)</td></tr>
+              <tr><td>빛이 직선으로 지난다(굴절 무시)</td><td>굽힘 무시 조건: Δn·L²/a² ≪ 1</td><td>충격파처럼 급한 굽힘에서 위치 오차</td><td>굽힘 보정 역변환 · 전단·FLDI</td></tr>
+              <tr><td>유동이 빛 방향으로 균일</td><td>두께 방향으로 압력·온도 균일성</td><td>적분 깊이 오해 → 밀도 비례 오차</td><td>단면이 좁으면 L을 실제 폭으로</td></tr>
+              <tr><td>격자가 충분히 촘촘</td><td>해상도 ≪ 반폭 a</td><td>중심 특이점 스파이크(그림 8-35A)</td><td>평활화 후 미분 · ML-EM</td></tr>
+              <tr><td>OPD의 기준(영점)</td><td>유동 바깥 경계에서 OPD = 0</td><td>상수 오차 → Δn 전체가 평행 이동</td><td>기준 간섭도 차감 · 바깥 기준점</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">축대칭 가정이 가장 자주 깨진다 — 제트의 나선 불안정·칼날이 만든 비대칭 충격파(그림 8-37)가 그 예다.</p>
+        </figure>
+        <h3 id="s9-5">9-5 각도 수와 오차 — 몇 방향이면 충분한가</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-own7-tomo-angles.jpg" width="1700" height="593" loading="lazy" decoding="async" alt="투영 각도 수에 따른 FBP 단층 재구성 오차와 재구성 영상(N=6 vs N=24)">
+          <figcaption>그림 8-40. <strong>투영 각도 수에 따른 단층 재구성 오차</strong> (자체 계산) — 비대칭인 두 제트(가장자리가 급한 초가우시안 두 덩이) 단면을 팬텀으로 두고, 평행빔 투영을 0~180°에서 N개 방향으로 만들어 FBP(램프 필터)로 되살렸다. (a) 각도 수 N에 대한 RMS 오차(봉우리 값의 %): N = 4에서 9.5 %, 6에서 3.4 %, 8에서 2.1 %, 10에서 1.7 %, 12에서 1.6 %이고 N ≥ 16에서는 격자 한계(1.6 %)에 닿는다 — <strong>8~10방향이면 매끄러운 제트는 충분</strong>하지만, 충격파처럼 급한 경계는 방향을 더 늘리거나 정칙화(TV 등)가 필요하다. (b) N = 6 재구성 — 별 모양의 띠 무늬(제한 각도 인공물)가 뚜렷하다. (c) N = 24 재구성 — 두 덩이가 깨끗하게 분리된다. 3부의 다시점 디지털 홀로그래피(6방향)가 한계에 가까운 이유도 여기서 보인다. <span class="fig-src-line">자체 계산 · interferometry_calcs.py · 자체 계산 · interferometry_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>N</b> = 0~180° 안의 투영 각도 수 · <b>RMS 오차 [% of peak]</b> = 재구성 오차 — 봉우리 값에 대한 비 · <b>FBP</b> = 필터 역투영(filtered back-projection)</span></figcaption>
+        </figure>
+        <p>다시점 디지털 홀로그래피(DHI)로 초음속 제트를 3D로 되살린 연구(프랑스 ONERA·CORIA 팀, J. Fluid Mech. 2022)는 <strong>6방향</strong> 동시 투영과 <strong>총변동 정칙화(TV)</strong> 단층 재구성을 썼다. 6방향만으로는 제한 각도 인공물이 생기므로, 충격파 같은 <strong>급한 경계를 살리는 정칙화</strong>가 필수였다 — 그 논문도 「제한된 수의 간섭 시선으로는 유동의 방위 대칭성을 이용하지 않고는 신뢰할 만한 밀도장 복원이 어렵다」고 적었다. 각도 수·정칙화·대칭성 가정은 함께 설계해야 한다.</p>
+
+        <h2 id="sec10">10. 다파장·2색 간섭계 — 전자밀도와 중성기체를 갈라내기</h2>
+        <h3 id="s10-1">10-1 그림 먼저 — 세타 핀치 플라즈마의 마이컬슨 간섭계</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f36-michelson-plasma-interf.jpg" width="1300" height="850" loading="lazy" decoding="async" alt="세타 핀치 플라즈마 전자밀도 측정용 마이컬슨 간섭계 배치도">
+          <figcaption>그림 8-41. 세타 핀치(Theta Pinch) 플라즈마의 평균 전자밀도를 재는 <strong>마이컬슨 간섭계</strong> — (1) 레이저(파장 632.8 nm 적색 또는 532 nm 녹색), (2) 빔분할기, (3)·(4) 거울(한쪽은 시험부 너머), (5) 레이저 파장에 맞춘 대역 통과 필터, (6) 고속 광검출기(1 ns 시간분해), (7) ND 필터. 빛은 두 갈래(Ray 1·Ray 2)로 갈라져 한쪽(Ray 2)은 세 개의 코일(three loops) 안의 <strong>플라즈마</strong> 기둥을 지나고, 다른 쪽(Ray 1)은 기준으로 돌아온다. 플라즈마가 생기면 그쪽 굴절률이 변해 두 빛의 간섭 신호가 위상 이동하고, 광검출기 파형(그림 8-43)에서 전자밀도를 계산한다. 기체는 왼쪽(가스 입력)에서 들어와 오른쪽(가스 펌프)으로 빠지며, 압력은 가스 모니터로 잰다. <span class="fig-src-line">S. Turiel, A. Gribov, D. Maler, Y. E. Krasik, <i>Characterization of the Plasma Generated by a Compact Theta Pinch</i>, Plasma 7(4) 978–997 (2024), Fig 10 · <a href="https://doi.org/10.3390/plasma7040053">doi:10.3390/plasma7040053</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>1</b> = 레이저(632.8 nm·15 mW 또는 532 nm·200 mW) · <b>2</b> = 빔분할기 · <b>3 · 4</b> = 거울 — Ray 1·Ray 2의 되돌이 · <b>5</b> = 대역 통과 필터(레이저 파장만 통과) · <b>6</b> = 고속 광검출기(1 ns) · <b>7</b> = ND 필터(세기 조절) · <b>Ray 1 · Ray 2</b> = 기준광과 플라즈마를 지나는 빛 · <b>Three loops</b> = 세 개의 유도 코일 — 세타 핀치 · <b>Plasma</b> = 플라즈마 기둥 · <b>Gas input · Gas pumping · Gas monitor</b> = 가스 주입 · 배기 · 압력계</span></figcaption>
+        </figure>
+        <h3 id="s10-2">10-2 플라즈마의 굴절률 — n − 1 = Kρ − r_e λ² n_e/2π</h3>
+        <div class="callout">
+          <strong>식 (19) — 플라즈마의 굴절률 — 중성 기체(양의 몫)와 자유전자(음의 몫)가 반대로 작용한다</strong><br>
+          <img src="assets/img/meas-ch08-eq17.svg" alt="식 (19)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          플라즈마 속에서 빛의 굴절률은 두 성분의 합이다 — <strong>중성 기체는 압축하면 n이 커지고(＋Kρ)</strong>, <strong>자유전자는 플라즈마 진동에 밀려 n을 1보다 작게(음의 몫)</strong> 만든다. 전자 항은 파장의 제곱에 비례(−r_e λ² n_e/2π, r_e = 2.818×10⁻¹⁵ m)하므로, <strong>파장을 바꾸면 전자 항의 크기가 변한다</strong> — 이것이 두 파장으로 전자와 중성을 가르는 열쇠다. 전자밀도가 임계밀도 n_c에 이르면 굴절률이 0이 되어 그 파장의 빛은 플라즈마를 통과하지 못한다(532 nm에서 n_c = 3.94×10²¹ cm⁻³, 632.8 nm에서 2.78×10²¹ cm⁻³).
+        </div>
+        <h3 id="s10-3">10-3 두 파장으로 두 미지수를 푸는 법</h3>
+        <p>한 파장의 위상차는 두 미지수(Δρ, n_e)의 <strong>조합</strong>이다 — Δφ_λ = (2π/λ)·L·(KΔρ − r_e λ² n_e/2π). 방정식 하나로는 풀 수 없다. 두 파장 λ₁·λ₂에서 재면 두 방정식이 되고, 정리하면 전자밀도가 먼저 나온다. Δφ_λ·λ/(2πL) ≡ C_λ라 하면 C_λ = KΔρ − r_e λ² n_e/(2π)이므로, 두 파장의 차는 <strong>중성 항이 사라지고 전자 항만</strong> 남는다:</p>
+        <p style="margin-left:6mm"><strong>C₂ − C₁ = −(r_e/2π)(λ₂² − λ₁²)·n_e</strong> → n_e = 2π(C₁ − C₂)/[r_e(λ₂² − λ₁²)], 그리고 Δρ = [C₁ + (r_e λ₁²/2π)·n_e]/K.</p>
+        <p>여기서 <strong>L은 전자·중성이 같은 경로 길이</strong>(빛이 지나는 플라즈마 두께)다. 적색 He-Ne(632.8 nm)과 녹색 Nd:YAG(532 nm)의 조합은 두 파장이 가깝기 때문에(λ₁² − λ₂² = −1.17×10⁻¹³ m²) 차이가 작아 <strong>잡음이 증폭</strong>된다 — 그림 8-42(b)에서 보듯 δφ = 0.01 rad·L = 0.2 m에서 전자밀도 분해능은 1.25×10¹⁴ cm⁻³이다(1×10¹⁵ cm⁻³의 12 %). 파장을 더 벌리면(632.8 nm와 3.39 µm He-Ne, 또는 1.06 µm와 0.532 µm Nd:YAG) 분리 능력이 커지지만, 적외선 광학·검출기와 창이 필요하다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-own8-two-color.jpg" width="1700" height="660" loading="lazy" decoding="async" alt="두 파장 간섭계의 전자밀도 감도와 분리 분해능 그래프">
+          <figcaption>그림 8-42. <strong>두 파장 간섭계의 분리 능력과 잡음 증폭</strong> (자체 계산) — (a) 중성 기여가 0일 때 전자밀도 n_e에 대한 위상차 |Δφ| (L = 200 mm): 532 nm(파랑)와 632.8 nm(빨강) 모두 로그-로그에서 기울기 1의 직선이고, 632.8 nm 쪽이 λ² 비율(약 1.41배)만큼 더 크다 — 전자가 긴 파장의 빛을 더 크게 늦춘다. n_c(532 nm) = 3.94×10²¹ cm⁻³에서 임계(굴절률 0). (b) 두 파장을 빼서 전자밀도를 구할 때의 <strong>분해능 δn_e</strong> = δφ·√(λ₁²+λ₂²)/[L·r_e·|λ₂²−λ₁²|] vs 경로 길이 L: δφ = 0.01 rad·L = 200 mm에서 1.25×10¹⁴ cm⁻³, δφ = 0.001 rad이면 1.25×10¹³ cm⁻³. 잡음이 작아야 뺄셈이 살아남는다 — 두 파장을 가깝게 고른 대가다. <span class="fig-src-line">자체 계산 · interferometry_calcs.py · 자체 계산 · interferometry_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>n_e</b> = 전자밀도 [cm⁻³] · <b>|Δφ|</b> = 위상차의 크기 [rad] · <b>δn_e</b> = 전자밀도 분해능 [cm⁻³] · <b>δφ</b> = 위상 측정 잡음 [rad] · <b>L</b> = 플라즈마를 지나는 경로 길이 [mm]</span></figcaption>
+        </figure>
+        <h3 id="s10-4">10-4 간섭 신호에서 전자밀도 시간 이력까지</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f37-plasma-electron-density.jpg" width="1200" height="311" loading="lazy" decoding="async" alt="세타 핀치 플라즈마의 전자밀도 시간 이력(파장별)">
+          <figcaption>그림 8-43. <strong>세타 핀치 전자밀도의 시간 이력</strong> — 532 nm(초록)과 632.8 nm(빨강) 레이저로 각각 얻은 평균 전자밀도 [cm⁻³, 10¹⁴~10¹⁶] vs 시간 [µs]: (a) 수소(초록 레이저) 53·79·105 Pa, (b) 수소(빨강 레이저) 53·79·105 Pa, (c) 헬륨(초록 레이저) 53·131·390 Pa. 플라즈마가 만들어지는 µs 순간에 전자밀도가 솟고(수소 약 6×10¹⁵, 헬륨 약 1.3×10¹⁶ cm⁻³), 코일이 압축하는 순간 뾰족한 봉우리가 선 뒤 수십 µs에 걸쳐 감소한다. 두 파장 결과가 거의 같은 것은 신호가 전자 지배적임을 뜻한다. 이 논문은 간섭계 결과를 마이크로파 컷오프(≥5×10¹³ cm⁻³)·분광·톰슨 산란과 교차 검증했다. <span class="fig-src-line">S. Turiel, A. Gribov, D. Maler, Y. E. Krasik, <i>Characterization of the Plasma Generated by a Compact Theta Pinch</i>, Plasma 7(4) 978–997 (2024), Fig 12 · <a href="https://doi.org/10.3390/plasma7040053">doi:10.3390/plasma7040053</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Electron density [cm⁻³]</b> = 전자밀도 [cm⁻³] · <b>Time [µs]</b> = 시간 [µs] · <b>(a) · (b) · (c)</b> = 수소·헬륨 플라즈마, 압력별 · <b>53 Pa · 79 Pa · 105 Pa · 131 Pa · 390 Pa</b> = 기체 압력 · <b>Red laser / Green laser</b> = 632.8 nm(빨강) · 532 nm(초록) 레이저 결과</span></figcaption>
+        </figure>
+        <p>그림 8-43이 「간섭계는 시간 분해능」이라는 것을 보여 준다. 광검출기(1 ns)로 위상(간섭 신호의 세기)을 시간의 함수로 기록하면, sin 모양 간섭 신호의 <strong>위상 이동</strong>이 곧 밀도 적분이다 — 플라즈마가 압축되는 순간(수십 ns)의 봉우리까지 읽는다. 이때 <strong>위상 이동의 부호</strong>가 진단의 핵심이다: 전자가 지배하면 긴 파장이 더 큰 음의 위상 이동(밀도 상승), 중성이 지배하면 양의 위상 이동. 그림 8-43에서 두 파장의 결과가 비슷하다는 것은 전자 지배를 뜻하고, 만약 서로 부호가 다르면 두 성분이 섞여 있다는 신호다.</p>
+        <h3 id="s10-5">10-5 잡음 증폭과 차분의 한계 — 두 파장 설계</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-9. 두 파장 조합과 전자밀도 분해능 (L = 200 mm, δφ = 0.01 rad)</caption>
+            <thead><tr><th scope="col">조합 (λ₁ / λ₂)</th><th scope="col">λ₂² − λ₁² [10⁻¹³ m²]</th><th scope="col">δn_e [10¹⁴ cm⁻³]</th><th scope="col">장점</th><th scope="col">단점</th></tr></thead>
+            <tbody>
+              <tr><td>532 nm / 632.8 nm</td><td>−1.17</td><td>1.25</td><td>가시광 검출기·광학 그대로 · 정렬 쉬움</td><td>파장 차가 작아 분리 능력 낮다</td></tr>
+              <tr><td>532 nm / 1064 nm (Nd:YAG 1ω·2ω)</td><td>−8.49</td><td>0.17</td><td>같은 레이저의 2배음 · 분리 능력 7배</td><td>적외선 검출기 · 광학</td></tr>
+              <tr><td>632.8 nm / 3.39 µm (He-Ne)</td><td>−114</td><td>0.013</td><td>분리 능력 매우 큼</td><td>적외선 광학·창·검출기 부담</td></tr>
+              <tr><td>532 nm / 355 nm (2ω·3ω)</td><td>+1.57</td><td>0.93</td><td>UV로 분리 · 플라즈마 자발광 적음</td><td>UV 창·렌즈·카메라 필요</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">δn_e ∝ √(λ₁²+λ₂²)/|λ₂²−λ₁²| — 파장을 멀리 벌릴수록 분리 능력이 커진다. 헬륨-네온 3.39 µm는 증폭기 항목이 열린(비어 있는) 전이여서 큰 출력이 나지 않는다는 다수의 보고가 있다.</p>
+        </figure>
+        <div class="callout"><b>2색 간섭계의 실무 규칙</b><br>
+① 두 파장은 <strong>같은 시각에 같은 경로</strong>를 지나야 한다(시험부·플라즈마 변동은 µs 단위) — 레이저를 합쳐(co-axial) 보낸다. ② 경로 길이 L을 정확히 알아야 한다(플라즈마가 균일하지 않으면 선적분의 뜻이 달라진다). ③ 식 (19)의 r_e 항은 <strong>이온</strong>에도 약하게 기여하므로 고밀도·고온에서는 보정이 필요하다. ④ 위상 이동이 π를 넘으면 언래핑(7부)이 필요하다 — 홀로그래피·시계열 위상 추적으로 차수를 센다.</div>
+
+        <h2 id="sec11">11. 적용 사례 — 충격파 · 경계층 · 열대류 · 노즐 제트 · 화염 · 플라즈마</h2>
+        <h3 id="s11-1">11-1 그림 먼저 — Wollaston 위상 투영으로 본 기체 제트의 충격파 전면</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f38-wollaston-shock-front.jpg" width="1200" height="530" loading="lazy" decoding="async" alt="월라스턴 간섭계로 본 기체 제트의 충격파 전면 위상 투영">
+          <figcaption>그림 8-44. 월라스턴 간섭계로 본 <strong>기체 제트 속 충격파 전면</strong> — 35 bar 제트(기체는 아래에서 위로, h 증가 방향)에 왼쪽에서 칼날(razor blade)을 밀어 넣어 만든 비대칭 충격파의 <strong>위상 투영</strong>[rad, −1.5…+2.0]: 가로축 z는 수평 방향(mm), 세로축 h는 높이(mm)다. 왼쪽의 빨간 띠(z ≈ 6.5, h 2.0~4.0, 위상이 크게 오르는 곳)가 칼날이 만든 <strong>경사 충격파</strong>이고, 오른쪽 푸른 띠(z ≈ 8.1)가 팽창·반사 구간이다. 그림 제목의 h_p = −2.7 mm는 노즐 출구 기준 칼날 위치다. 이 한 장의 투영을 여러 각도에서 얻어 ML-EM으로 되살린 것이 그림 8-37의 2D 밀도장이다 — 전단(Wollaston) 간섭계가 충격파를 「기울기」로 재고, 다각도 투영이 그것을 「밀도」로 바꾸는 흐름이다. <span class="fig-src-line">A. Adelmann, B. Hermann, R. Ischebeck, M. C. Kaluza, U. Locans, <i>Real-Time Tomography of Gas-Jets with a Wollaston Interferometer</i>, Applied Sciences 8(3) 443 (2018), Fig 16 · <a href="https://doi.org/10.3390/app8030443">doi:10.3390/app8030443</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Wollaston Phase Projection</b> = 월라스턴 위상 투영 [rad] · <b>z (mm)</b> = 수평 방향 거리 [mm] · <b>h (mm)</b> = 높이 [mm] — 기체는 위로 흐른다 · <b>Phase [rad]</b> = 위상 [rad] — 색 띠 −1.5~+2.0 · <b>35.0 bar</b> = 뒤쪽(공급) 압력 · <b>h_p = −2.7 mm</b> = 노즐 출구 기준 높이</span></figcaption>
+        </figure>
+        <h3 id="s11-2">11-2 열대류 — 열선 주위의 간섭무늬 (디지털 모아레 차감)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f39-dms-natural-convection.jpg" width="1150" height="923" loading="lazy" decoding="async" alt="가열 원통 주위 자연대류의 디지털 모아레 차감 간섭도(a)와 (b)">
+          <figcaption>그림 8-45. <strong>가열된 수평 원통 주위의 자연대류 간섭무늬</strong> — 디지털 모아레 차감(DMS: 두 격자 무늬의 세기 분포를 합쳐 광학계의 수차를 지우는 방법)으로 얻은 간섭도 (a)와 (b)(서로 다른 레일리 수 Ra 또는 조건). 아래의 검은 원이 가열 원통(지름 20 mm, 전력선 power leads가 아래로), 위로 올라가는 뜨거운 기둥(플룸)을 따라 무늬가 위로 밀려 올라간다 — 원통 옆을 지나는 공기가 뜨거워져 밀도가 낮아지고(굴절률 감소), 그 위상차가 무늬를 만든다. 아래쪽의 수평 띠(suspension wire·grid)는 원통의 지지선이다. 이 논문은 같은 간섭계로 열전달을 측정해, 추출한 온도장의 불확도를 최악 0.7 K로 보고했다. <span class="fig-src-line">S. Colin, J. M. Fernández, C. Barrot, L. Baldas, S. Bajić, <i>Review of Optical Thermometry Techniques for Flows at the Microscale towards Their Applicability to Gas Microflows</i>, Micromachines 13(11) 1819 (2022), Fig 21 · <a href="https://doi.org/10.3390/mi13111819">doi:10.3390/mi13111819</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a) · (b)</b> = 서로 다른 조건의 간섭도 · <b>Power Leads</b> = 가열선(전원) · <b>Grid</b> = 격자/배경 무늬 기준 · <b>Suspension Wire</b> = 지지선 · <b>hot cylinder</b> = 가열 원통(지름 20 mm) · <b>Ra</b> = 레이리 수(자연대류 강도)</span></figcaption>
+        </figure>
+        <p>열대류는 간섭계의 고전 무대다. 원통·수직 평판·전자부품 주위의 공기를 가열하면, 뜨거운 공기의 밀도가 낮아져 위상차가 생기고, 무늬 하나하나가 <strong>등온선(등밀도선)</strong>이 된다(무한 줄무늬). 이 무늬를 격자·모아레 차감으로 선명하게 만들고(광학계 수차 제거), 각 무늬가 몇 도인지 알면 온도장을 얻는다. 열전달 연구에서는 온도장에서 <strong>국소 열전달 계수(Nusselt 수)</strong>를 계산하고, 기준 실험(열전대·복사계)과 비교한다.</p>
+        <h3 id="s11-3">11-3 미세유체와 마이크로 열계측 — 간섭계의 한계와 적합성</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f40-microfluidics-setup.jpg" width="1300" height="1000" loading="lazy" decoding="async" alt="미세유체용 헤테로다인 간섭계 배치도(Nd:YAG, AOM, 현미경, 카메라)">
+          <figcaption>그림 8-46. <strong>미세유체용 간섭계의 전형적 배치</strong> — Nd:YAG 레이저 빛을 감쇠기(attenuator)로 줄이고 거울 M1으로 보내 빔분할기 BS1에서 둘로 나눈다. 한쪽은 음향광학 변조기 AOM1(80 MHz)을 지나 거울 M2·M3·M4로 가고, 다른 쪽은 AOM2(주파수 F₁ = F₀ + ΔF로 제어)와 압전 구동 거울(piezoelectric driven mirror)을 지나 두 팔이 시험부(test piece)에서 만난다 — 두 음향광학 변조기의 주파수 차(헤테로다인)로 위상을 정밀하게 읽는 <strong>헤테로다인 간섭계</strong>다. 시험부는 현미경(microscope)으로 확대되어 카메라로 결상되고, 간섭 신호는 2차 빔분할기 BS2에서 합쳐진다. 이 리뷰는 미세유체의 기체 흐름에서 간섭계 기반 온도측정이 <strong>해상도 한계 때문에 거의 쓸 수 없다</strong>고 결론짓는다 — 기체의 낮은 밀도와 마이크로 채널의 얇은 두께가 감도를 너무 낮추기 때문이며, 액체·마이크로 히터·박막에는 유리하다. <span class="fig-src-line">S. Colin, J. M. Fernández, C. Barrot, L. Baldas, S. Bajić, <i>Review of Optical Thermometry Techniques for Flows at the Microscale towards Their Applicability to Gas Microflows</i>, Micromachines 13(11) 1819 (2022), Fig 19 · <a href="https://doi.org/10.3390/mi13111819">doi:10.3390/mi13111819</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>NdYag Laser</b> = Nd:YAG 레이저 · <b>Attenuator</b> = 감쇠기 · <b>M1–M4</b> = 거울 · <b>BS1 · BS2</b> = 빔분할기 · <b>AOM1 (F₀ = 80 MHz) · AOM2 (F₁ = F₀ + ΔF controlled)</b> = 음향광학 변조기 — 헤테로다인 주파수 이동 · <b>Piezoelectric driven mirror</b> = 압전 구동 거울 — 위상 천이 · <b>Test piece</b> = 시험부(마이크로 채널) · <b>Microscope</b> = 현미경(확대) · <b>Camera</b> = 카메라 · <b>Intensity filter</b> = 세기 필터</span></figcaption>
+        </figure>
+        <h3 id="s11-4">11-4 초음속 · 극초음속 — 채널 · 제트 · 경계층</h3>
+        <p>이 장의 그림들이 보여 준 대표 사례를 정리하면 — ① <strong>마하 1~2 채널·자유 제트</strong>: 섬유 MZI + 고속 카메라(1,080 fps·10 µs 노광)로 X자 충격셀·배럴 충격파·마하 디스크의 <strong>절대 밀도</strong>를 50 µm 해상도로 잼(그림 8-6·8-25·8-31). ② <strong>천이유동 에어포일</strong>: 이중노출 홀로그래픽 간섭으로 충격파 위치·경계층 분리를 무한 줄무늬로(그림 8-1·8-21, NASA 1979). ③ <strong>과팽창 제트의 칼날 충격파</strong>: 월라스턴 전단 간섭계 투영 + ML-EM 단층(그림 8-37·8-44). ④ <strong>마하 6~7.4 경계층</strong>: FLDI·2P-CFLDI로 MHz 시간분해의 밀도 섭동·대류 속도(그림 8-17). ⑤ <strong>고속 재구성</strong>: 다시점 디지털 홀로그래피 6방향 + TV 정칙화 단층(J. Fluid Mech. 2022)으로 나선 모드 제트의 3D 밀도장.</p>
+        <div class="callout"><b>충격파 간섭의 딜레마 — 촘촘함과 해상도</b><br>
+충격파에서는 밀도가 수 mm에서 0.5 kg/m³ 이상 뛴다. L = 100 mm·532 nm에서 그것은 <strong>20줄무늬</strong>에 해당하고, 무늬 간격이 0.05~0.15 mm로 줄어든다. 화소가 10 µm(0.01 mm)면 무늬당 5~15화소로 아슬아슬하고, 카메라 해상도·노이즈·반송 주파수가 이걸 결정한다. 충격파를 「밀도로」 읽으려면 ① 화소를 더 촘촘히(고해상 카메라) ② L을 줄여 무늬 수를 줄이거나(감도↓) ③ 충격파 면을 <strong>불연속으로 따로 표시</strong>하고 양쪽에서만 언래핑(정칙화 단층의 TV 항) ④ 아니면 FLDI·슐리렌(07편)과 교차 검증한다.</div>
+        <h3 id="s11-5">11-5 우주·산업 현장 — 1966년 가스레이저 간섭계와 2019년 오리온 창</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f41-nasa-gas-laser-interf.jpg" width="1150" height="862" loading="lazy" decoding="async" alt="1966년 NASA 루이스 연구센터의 가스 레이저 간섭계로 플라즈마 밀도를 재는 장면">
+          <figcaption>그림 8-47. <strong>1966년 NASA 루이스 연구센터의 가스 레이저 간섭계</strong> — 전기 변환 실험실에서 Richard Lancashire가 가스 레이저 간섭계로 <strong>열전자 다이오드(thermionic diode)의 플라즈마 입자밀도</strong>를 재고 있다. NASA 기록에 따르면 루이스는 우주선에 전력을 보내는 방법(원자력·태양광·전기화학)을 연구하며 열전자 다이오드를 방사성 동위원소 열전 발전기(RTG)에 쓰려 했고, 그 다이오드의 <strong>과도 플라즈마</strong>를 진단하는 방법 중 하나가 마이크로파·레이저 간섭계였다. 붉은 레이저 빛줄기와 광학 테이블, 유리관 속 방전이 사진에 남아 있다 — 오늘의 DHI·2색 간섭계가 세운 뿌리다. <span class="fig-src-line">NASA Lewis Research Center, <i>GRC-1966-C-03919 — Gas Laser Interferometer in the Electric Conversion Laboratory: Richard Lancashire measuring the plasma particle density of a thermionic diode</i> (1966-10-23) · <a href="https://images.nasa.gov/details/GRC-1966-C-03919">images.nasa.gov ID GRC-1966-C-03919</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Gas Laser Interferometer</b> = 가스 레이저 간섭계(He-Ne) · <b>thermionic diode</b> = 열전자 다이오드 — 시험 물체 · <b>plasma particle density</b> = 플라즈마 입자밀도 — 측정 대상 · <b>Electric Conversion Laboratory</b> = 전기 변환 실험실(NASA Lewis, 1966)</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-f42-nasa-orion-window.jpg" width="1150" height="767" loading="lazy" decoding="async" alt="2019년 NASA 케네디 우주센터에서 오리온 창을 레이저 간섭계로 검사하는 장면">
+          <figcaption>그림 8-48. <strong>2019년 NASA 케네디 우주센터의 오리온 창 검사</strong> — 응용물리실험실의 물리학자 Mark Nurge가 레이저 간섭계 옆에 서 있다. NASA 기록에 따르면 이 간섭계는 오리온 캡슐의 <strong>모든 비행용 창(Artemis 1)</strong>의 왜곡과 결함을 광학 계측으로 검사하는 데 쓰였다 — 레이저 광원으로 <strong>파면(wavefront)</strong>과 투과도를 재고 색 균형을 평가한다. 유동 계측과는 다른 분야이지만 원리는 같다: 레이저 간섭무늬의 변형으로 유리 창의 광로 오차를 파장의 몇 분의 일까지 읽는다. 우주선·대형 망원경·항공기 창의 품질 검사가 간섭계의 또 다른 큰 쓰임새다. <span class="fig-src-line">NASA Kennedy Space Center (photo: Cory Huston), <i>KSC-20190509-PH_CSH02_0005 — Orion EM-1 Windows Testing Story: physicist Mark Nurge near a laser interferometer used to measure wavefront and transmission of the Orion capsule flight windows (Artemis 1)</i> (2019-05-09) · <a href="https://images.nasa.gov/details/KSC-20190509-PH_CSH02_0005">images.nasa.gov ID KSC-20190509-PH_CSH02_0005</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>laser interferometer</b> = 레이저 간섭계 — 파면·투과 측정 · <b>wavefront and transmission measurements</b> = 파면과 투과도 측정 · <b>color balance</b> = 색 균형 평가 · <b>Orion capsule flight windows</b> = 오리온 캡슐 비행용 창(Artemis 1)</span></figcaption>
+        </figure>
+        <h3 id="s11-6">11-6 적용 사례 지도 — 무엇을 어느 간섭계로</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-10. 유동·열·플라즈마 분야별 간섭계 선택 지도</caption>
+            <thead><tr><th scope="col">분야 / 대상</th><th scope="col">대표 간섭계</th><th scope="col">재는 양 → 환산</th><th scope="col">해상도 · 속도</th><th scope="col">주요 문헌 · 그림</th></tr></thead>
+            <tbody>
+              <tr><td>초음속 채널·제트 밀도</td><td>마흐-젠더 + 고속 카메라(FFT)</td><td>Δφ → Δρ = λΔφ/(2πKL)</td><td>50 µm · 1,080 fps</td><td>Psota 2021 (그림 8-6·8-25·8-31)</td></tr>
+              <tr><td>천이유동 에어포일·충격파</td><td>이중노출 홀로그래픽 간섭(무한 줄무늬)</td><td>OPD 무늬 → 등밀도선</td><td>수십 µm · 단발</td><td>NASA Ames 1979 (그림 8-1·8-21)</td></tr>
+              <tr><td>과팽창 제트·칼날 충격파</td><td>월라스턴 전단 + 다각도 ML-EM</td><td>∂φ/∂x → 단층 Δρ</td><td>수십 µm · 수 ms</td><td>Adelmann 2018 (그림 8-13·8-14·8-35·8-37·8-44)</td></tr>
+              <tr><td>물속 가열 제트 온도장</td><td>휴대용 MZI + DHI(오프액시스)</td><td>Δφ → Δn → T, 아벨·FBP</td><td>수십 µm · 수 ms</td><td>Cubreli 2021 (그림 8-7·8-22·8-32·8-38)</td></tr>
+              <tr><td>합성 제트·열대류</td><td>트와이먼-그린(2배 감도) · 모아레 차감</td><td>Δφ → ΔT (일정 압력)</td><td>mm · 수 ms</td><td>Dancova 2019 (그림 8-12·8-39) / Colin 2022 (그림 8-45·8-46)</td></tr>
+              <tr><td>화염 온도장(촛불·확산염)</td><td>이중 시야 DH · 이중노출 HI</td><td>Δφ → 굴절률 → T(조성 보정)</td><td>수십 µm · 단발</td><td>Kumar 2025 (그림 8-34)</td></tr>
+              <tr><td>플라즈마 전자밀도</td><td>마이컬슨·2색 간섭계 + 광검출기</td><td>Δφ → n_e (λ² 분산)</td><td>선적분 · 1 ns</td><td>Turiel 2024 (그림 8-41·8-43)</td></tr>
+              <tr><td>극초음속 경계층 섭동</td><td>FLDI · 2P-CFLDI(집속 차분)</td><td>Δφ → ∂ρ/∂x 적분 · 시간 파형</td><td>수십 µm · MHz</td><td>Camillo 2023 (그림 8-17)</td></tr>
+              <tr><td>미세유체·마이크로 열</td><td>헤테로다인 간섭 + 현미경</td><td>Δφ → ΔT(액체) · 기체는 한계</td><td>µm · kHz</td><td>Colin 2022 (그림 8-45·8-46)</td></tr>
+              <tr><td>창·광학 부품 검사</td><td>레이저 간섭계(파면 측정)</td><td>파면 오차 → λ/수십</td><td>전면 · 정밀</td><td>NASA KSC 2019 (그림 8-48)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">선택의 첫 질문은 「절대 밀도인가 기울기인가」, 둘째는 「2D 영상인가 시간 파형인가」다(4-6절의 비교표).</p>
+        </figure>
+
+        <h2 id="sec12">12. 현장 설치·정렬·오차 체크리스트 · GUM 불확도 · 다운로드</h2>
+        <h3 id="s12-1">12-1 설치 전 — 레이저·간섭계·시험부의 조건</h3>
+        <p>간섭계는 「잘 찍는 것」이 절반이다. 설치 전에 다음을 확인한다. ① <strong>레이저</strong> — 단일 모드·단일 주파수, 결맞음 길이가 두 팔 광로차보다 길 것. 30분 이상 예열. 파장을 알고(또는 측정하고) 있어야 한다. ② <strong>광학 테이블</strong> — 진동 격리(에어 테이블·방진 패드). 팔 길이를 가능한 짧고 대칭으로. ③ <strong>시험부 창</strong> — 평행도(웨지) 확인, 반사 고스트를 피하려 창을 약간 기울임. ④ <strong>보상판</strong> — 물체팔 창과 같은 재질·두께를 기준팔에. 창이 없으면 지나친다. ⑤ <strong>카메라</strong> — 화소 수·화소 크기·프레임레이트·노광 범위를 유동 속도에 맞춤(6부). ⑥ <strong>광선 환경</strong> — 광로를 덕트·판으로 덮어 공기 요동을 막는다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-11. 간섭계 설치·정렬 체크리스트 — 해야 할 일과 확인 기준</caption>
+            <thead><tr><th scope="col">단계</th><th scope="col">점검 항목</th><th scope="col">합격 기준 · 확인법</th></tr></thead>
+            <tbody>
+              <tr><td>1. 광원 예열</td><td>레이저 점등 후 대기(30분+) · 출력 안정도</td><td>파장·세기 안정(±1 % 이내). 파장계·스펙트럼으로 확인</td></tr>
+              <tr><td>2. 빔 정렬</td><td>모든 광학 부품을 같은 빔 높이로 · 아이리스 조정</td><td>빔이 스크린에서 한 점 · 가장자리 균일</td></tr>
+              <tr><td>3. 팔 맞추기</td><td>두 팔의 세기 균형 · 광로 길이 일치</td><td>두 스폿 세기 비 1:1(±10 %) · 광로차 < 결맞음 길이</td></tr>
+              <tr><td>4. 기준 무늬</td><td>기준광을 조금 기울여 곧은 반송 무늬</td><td>줄 간격 5~20화소 · 대비 V > 0.5 · 앨리어싱 없음</td></tr>
+              <tr><td>5. 기준 간섭도</td><td>유동 없이 10~50장 평균</td><td>평균 간섭도 저장 · 진동 RMS < λ/20</td></tr>
+              <tr><td>6. 시험부 삽입</td><td>창·모델·보상판 · 기준 간섭도 재촬영</td><td>시험부 삽입 전후 위상 차가 0(또는 상수)</td></tr>
+              <tr><td>7. 유동 켜기</td><td>기준 상태와 유동 상태 비교</td><td>위상 변화가 유동 영역에만 · 경계에서 0</td></tr>
+              <tr><td>8. 노광·이득</td><td>노광(µs)·이득(포화 금지)</td><td>최대 밝기 < 90 % 포화 · 모션 블러 < 1화소</td></tr>
+              <tr><td>9. 후처리</td><td>반송 필터 · 언래핑 · 기준 차감 · 왜곡 보정</td><td>바깥 경계 위상 0 · 두 알고리즘 일치</td></tr>
+              <tr><td>10. 검증</td><td>알려진 보정 물체(유리판)·CFD·프로브와 비교</td><td>비례계수 ±3 % · 절대 밀도 일치</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">체크리스트는 07편 12부의 슐리렌·BOS 체크리스트와 함께 쓴다 — 광학계·노광·진동 항목이 공통이다.</p>
+        </figure>
+        <h3 id="s12-2">12-2 정렬 순서와 정렬 후 확인</h3>
+<ol>
+<li><b>빔 띄우기</b> — 레이저를 충분히 예열한 뒤, 거울 두 개로 빔이 모든 부품의 같은 높이(예: 80 mm)를 지나게 한다.</li>
+<li><b>분할기·거울</b> — 빔분할기에서 나눈 두 빛을 각각 아이리스로 자르고, 스크린에서 <b>하나의 점</b>으로 겹친다.</li>
+<li><b>평행광</b> — 콜리메이터의 초점을 맞춰 시야 가장자리에서도 빔이 평행(파면 평면)이 되게 한다. 가장자리 휨이 크면 조리개로 바깥을 자른다.</li>
+<li><b>광로 길이 일치</b> — 두 팔의 광로 길이를 mm 이내로 맞춘다(결맞음 길이 안). 너무 길면 결맞음 길이를 넘어 무늬가 사라진다.</li>
+<li><b>유한(반송) 무늬</b> — 기준광의 거울을 1~5 mrad 기울여 곧은 무늬를 띄우고, 무늬 간격을 화소의 5~20배로 조정한다. 무늬가 수직(또는 수평)이 되게 방향을 맞춘다.</li>
+<li><b>초점·결상</b> — 결상 렌즈로 시험부(또는 그 바로 뒤)의 상이 카메라 화면 가득 오게 하고, 모델·창의 가장자리가 또렷한지 본다.</li>
+<li><b>기준 간섭도</b> — 유동 없이 여러 장을 찍어 평균 내고, 저장한다. 나중의 모든 위상은 이 기준과의 차이다.</li>
+<li><b>검증</b> — 시험부에 두께를 아는 유리판을 넣어 위상 이동(OPD)을 재고, 이론값 (n_glass − 1)·t와 비교한다(비례계수 보정).</li>
+</ol>
+        <h3 id="s12-3">12-3 증상표 — 무늬가 안 보이거나 틀릴 때</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-12. 간섭계 증상 → 원인 → 대책</caption>
+            <thead><tr><th scope="col">증상</th><th scope="col">가능한 원인</th><th scope="col">대책 · 확인</th></tr></thead>
+            <tbody>
+              <tr><td>무늬가 아예 안 보인다</td><td>두 팔 광로차 > 결맞음 길이 · 두 빔이 안 겹침 · 진동</td><td>광로차 줄이기 · 스크린으로 겹침 확인 · 진동 격리</td></tr>
+              <tr><td>무늬가 흔들리며 번진다</td><td>진동·공기 요동 · 긴 노광</td><td>노광 µs로 · 광로 덮개 · 짧은 펄스</td></tr>
+              <tr><td>무늬 대비가 낮다(뿌옇다)</td><td>두 팔 세기 불균형 · 결맞음 저하 · 편광 어긋남</td><td>세기 균형 · 레이저 예열 · 편광 정리</td></tr>
+              <tr><td>무늬가 너무 촘촘하고 끊긴다</td><td>반송 주파수 과대 · 화소 한계(앨리어싱)</td><td>기울기 줄이기 · 카메라 고해상 · 노광 재조정</td></tr>
+              <tr><td>무늬가 화면마다 다른 간격</td><td>빔이 평행하지 않음 · 결상 초점 어긋남</td><td>콜리메이터 재조정 · 결상 렌즈 초점</td></tr>
+              <tr><td>유동이 없는데도 무늬가 휜다</td><td>창·렌즈·거울 웨지 · 기준 상태 저장 오류</td><td>기준 간섭도 재촬영 · 보상판 · 광학계 점검</td></tr>
+              <tr><td>위상 지도에 계단(띠)이 생긴다</td><td>언래핑 2π 오류 · 품질 낮은 영역(충격파·경계)</td><td>품질 지도·가지치기 · 불연속 표시 · 시간축 언래핑</td></tr>
+              <tr><td>밀도가 CFD보다 계통적으로 크거나 작다</td><td>K·L·λ 상수 오류 · 보상판·유리 경로 미보정</td><td>보정 물체(유리판) · K를 파장에 맞춤 · L 실측</td></tr>
+              <tr><td>여러 프레임의 위상이 따로 논다</td><td>기준 간섭도를 매번 재촬영 · 레이저 파장 드리프트</td><td>기준 고정 · 파장 감시 · 온도 안정</td></tr>
+              <tr><td>플라즈마에서 부호가 반대다</td><td>전자 지배(음) vs 중성 지배(양) 혼동</td><td>두 파장으로 분리 · 식 (19) 부호 확인</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">증상의 70 %는 진동·정렬·노광 셋에서 나온다 — 후처리로 고치기 전에 광학계·촬영을 먼저 의심한다.</p>
+        </figure>
+        <h3 id="s12-4">12-4 GUM 불확도 전파 — Δρ의 불확도 예산</h3>
+        <div class="callout">
+          <strong>식 (20) — GUM 합성표준불확도 — 비례식 Δρ = λΔφ/(2πKL)의 각 인자를 상대불확도로 더한다</strong><br>
+          <img src="assets/img/meas-ch08-eq18.svg" alt="식 (20)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          밀도 환산식 Δρ = λΔφ/(2πKL)에서 각 인자의 상대불확도를 제곱해 더하면 합성표준불확도 u_c(Δρ)가 된다(GUM, JCGM 100:2008). 여기서 <strong>u_Δφ/Δφ</strong>는 위상 측정의 상대불확도(위상 잡음·필터·언래핑), <strong>u_L/L</strong>은 시험부 두께를 아는 정도, <strong>u_K/K</strong>는 글래드스턴-데일 상수의 불확도(파장·온도 의존 포함), <strong>u_λ/λ</strong>는 레이저 파장 안정도, 마지막 항 <strong>α·u_α</strong>는 광선이 경로에서 굽는 각도 α 무시에서 오는 상대 오차다(보통 수 ppm 수준으로 무시). 확장불확도는 U = k·u_c (k = 2, 약 95 %).
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch08-own9-gum-budget.jpg" width="1700" height="593" loading="lazy" decoding="async" alt="밀도 환산식의 GUM 불확도 예산 막대그래프(위상·길이·K·파장·각도 기여)">
+          <figcaption>그림 8-49. <strong>GUM 불확도 예산</strong> (자체 계산, 예제 5 조건) — Δφ = 1.00 rad, λ = 532 nm, L = 100 mm, K = 2.26×10⁻⁴ m³/kg이면 Δρ = 0.00375 kg/m³. 각 인자의 상대 기여: 위상 u(Δφ) = 0.05 rad → 5.0 %(가장 큰 막대, 빨강), K의 불확도 1 %(주황), L의 불확도 0.2 mm → 0.2 %(파랑), 파장 0.01 nm → 0.0019 %, 광선 각도 α 0.3°·u_α 0.1° → 0.0009 %. 제곱합의 제곱근으로 합성불확도 u_c = 5.10 %, 확장불확도 U(k = 2) = 10.2 %다. 막대가 로그 눈금인 것에 주의 — <strong>위상 항이 다른 항을 압도</strong>한다. 위상 잡음을 0.05에서 0.01 rad로 줄이면 u_c가 1.0 %로 내려간다 — 「위상 정밀도가 곧 밀도 정밀도」다. <span class="fig-src-line">자체 계산 · interferometry_calcs.py · 자체 계산 · interferometry_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>u(Δφ)</b> = 위상의 불확도 [rad] · <b>u(L)</b> = 길이의 불확도 [m] · <b>u(K)/K</b> = 글래드스턴-데일 상수의 상대불확도 · <b>u(λ)</b> = 파장의 불확도 [nm] · <b>α · u_α</b> = 광선 굽힘 각도와 그 불확도 · <b>u_c · U(k=2)</b> = 합성표준불확도 · 확장불확도(포함인자 2)</span></figcaption>
+        </figure>
+        <p>그림 8-49은 예제 5의 불확도 예산이다. 여기서 배울 점은 셋이다. ① <strong>위상 항이 지배</strong>하므로 비싼 장치보다 <strong>잡음·진동·노광·평균화</strong>가 정밀도를 좌우한다. ② K의 불확도(1 %)는 다른 항을 모두 합친 것의 1/5 수준으로, 파장·온도에 맞춘 K를 쓰면 무시할 수 있다. ③ L·λ는 정확히 알기 쉬우므로 보통 1 % 미만이다 — 다만 보상판·창을 빠뜨리면 L 자체가 틀려 「불확도가 아니라 계통 오차」가 된다. GUM 예산은 <strong>불확도</strong>(흩어짐)와 <strong>계통 오차</strong>(치우침)를 나눠 적는 것이 원칙이다.</p>
+        <h3 id="s12-5">12-5 다운로드 — 스크립트 · CSV 4종 · A4 PDF</h3>
+        <div class="callout"><strong>📥 이 장의 부속 파일</strong><br>
+<b>계산 스크립트</b> — <a href="assets/downloads/interferometry_calcs.py" download>interferometry_calcs.py</a> (numpy 하나로 자체 그림 10종과 예제 5문항, CSV 4종을 재현)<br>
+<b>CSV 4종</b> — <a href="assets/downloads/if_phase_sensitivity.csv" download>if_phase_sensitivity.csv</a>(24행) · <a href="assets/downloads/if_abel_reconstruction.csv" download>if_abel_reconstruction.csv</a>(61행) · <a href="assets/downloads/if_tomo_angles.csv" download>if_tomo_angles.csv</a>(12행) · <a href="assets/downloads/if_two_color_plasma.csv" download>if_two_color_plasma.csv</a>(10행)<br>
+<b>A4 PDF</b> — <a href="downloads/meas-ch08-interferometry-a4.pdf" download>meas-ch08-interferometry-a4.pdf</a> (원문 그림 37종 · 수식 카드 20 · 손계산 5문항 · 참고문헌 30항목)</div>
+
+        <h2 id="sec13">13. 손계산 예제 — 다섯 문제</h2>
+        <p>다섯 문제 모두 이 장 부속 스크립트 <strong>interferometry_calcs.py</strong>의 problem1()~problem5()로 그대로 계산된다. 머리로 어림한 값과 스크립트 결과를 함께 적었으니, 손으로 풀고 대조해 보기 바란다. 공기는 이상기체 R = 287.05 J/(kg·K), K = 2.26×10⁻⁴ m³/kg, λ = 532 nm(Nd:YAG 2배음)를 쓴다.</p>
+        <h3 id="s13-1">13-1 문제 1 — 10 K 뜨거운 공기 기둥은 몇 줄무늬(무늬 차수)인가</h3>
+        <p><strong>문제</strong> — 293 K·1기압의 공기 속에, 그보다 10 K 뜨거운 공기 기둥(폭 10 mm, 빛이 지나는 두께 L = 100 mm)이 있다. 기준(293 K) 공기와 이 기둥의 위상차 Δφ [rad]와 무늬 차수 N은? ① 기둥의 밀도 ρ_hot, ② 밀도 변화 Δρ, ③ Δφ = 2πKLΔρ/λ, ④ N = Δφ/2π.</p>
+        <p><strong>풀이</strong> — ① ρ₀ = p/(RT₀) = 101,325/(287.05×293) = 1.2047 kg/m³. ② 303 K 공기 밀도 ρ₁ = 101,325/(287.05×303) = 1.1650 kg/m³ → Δρ = ρ₀ − ρ₁ = 0.0398 kg/m³ (뜨거운 쪽이 가벼우므로, 기둥의 굴절률이 낮아 빛이 상대적으로 <strong>빨라진다</strong> — 위상은 「−」). 크기만 보면 |Δφ| = 2π K L Δρ/λ = 2π×2.26×10⁻⁴×0.1×0.03976/(532×10⁻⁹) = 10.61 rad. ③ N = 10.61/(2π) = 1.69 줄무늬. ④ 608° — 무늬가 한 줄 반을 조금 넘게 지난다. <strong>답: Δφ = 10.6 rad, N = 1.69</strong>. <em>확장: L = 200 mm로 두 배 하면 N = 3.38, L = 50 mm면 N = 0.84.</em></p>
+        <h3 id="s13-2">13-2 문제 2 — MZI 감도: 한 줄무늬의 밀도·온도와 1/100 줄무늬</h3>
+        <p><strong>문제</strong> — L = 100 mm·λ = 532 nm 마흐-젠더 간섭계에서 한 줄무늬(Δφ = 2π)는 공기 밀도를 얼마나 바꾸는가? 293 K 공기에서 그것은 몇 K인가? 위상 측정 분해능이 1/100 줄무늬(Δφ = 0.0628 rad)라면 몇 kg/m³, 몇 K까지 보이는가?</p>
+        <p><strong>풀이</strong> — Δρ_fringe = λ/(K L) = 532×10⁻⁹/(2.26×10⁻⁴×0.1) = <strong>0.02354 kg/m³</strong>. 일정 압력에서 ΔT ≈ T·Δρ/ρ = 293×0.02354/1.2047 = <strong>5.62 K</strong> (1줄무늬 ≈ 5.6 K). 1/100 줄무늬는 Δρ = 2.354×10⁻⁴ kg/m³, ΔT = 5.62/100 = <strong>0.0562 K = 56 mK</strong>. <em>확인: 그림 8-4에서 L = 100 mm·532 nm 곡선의 값과 일치한다. L을 200 mm로 하면 모든 값이 절반(0.0118 kg/m³, 2.8 K, 28 mK).</em></p>
+        <h3 id="s13-3">13-3 문제 3 — 아벨 역변환 손계산(가우시안 단면)</h3>
+        <p><strong>문제</strong> — 축대칭 열기둥의 굴절률 변화가 Δn(r) = Δn₀·exp(−r²/a²), Δn₀ = −2.0×10⁻⁵, a = 5 mm라 하자. ① 아벨 변환 OPD(x) = √π·a·Δn₀·exp(−x²/a²) (해석식)를 확인하고, ② OPD(0)와 OPD(5 mm), OPD(10 mm)를 구하라. ③ 이 OPD(x)에 아벨 역변환을 적용해 Δn(0), Δn(5 mm)이 참값으로 돌아오는지 보라.</p>
+        <p><strong>풀이</strong> — ① 가우시안의 아벨 변환은 같은 모양의 가우시안 √π·a·Δn₀·exp(−x²/a²)이다(a·√π = 0.00886 m). ② OPD(0) = 0.00886×(−2.0×10⁻⁵) = <strong>−1.772×10⁻⁷ m = −0.177 µm</strong>; OPD(2.5 mm) = −0.138 µm; OPD(5 mm) = −0.0652 µm; OPD(10 mm) = −0.0032 µm. ③ 수치 아벨 역변환(0.5 mm 격자) 결과: Δn(0) = −1.967×10⁻⁵(참값 −2.00×10⁻⁵, 1.7 % 낮음), Δn(2.5 mm) = −1.555×10⁻⁵(참값 −1.558×10⁻⁵), Δn(5 mm) = −7.34×10⁻⁶(참값 −7.36×10⁻⁶), Δn(10 mm) = −3.66×10⁻⁷(참값 −3.66×10⁻⁷). <strong>중심에서 2 % 안쪽</strong>으로 돌아온다 — 유한 격자에서는 첫 점 r = 0 대신 격자 반 칸(h/2)에서 계산하는 것이 안정하다.</p>
+        <h3 id="s13-4">13-4 문제 4 — 두 파장으로 전자밀도와 중성 밀도 나누기</h3>
+        <p><strong>문제</strong> — 두께 L = 0.20 m의 플라즈마에 532 nm와 632.8 nm 레이저를 같은 경로로 통과시켰더니, 기준(진공) 대비 위상차가 Δφ_532 = −1.134 rad, Δφ_632.8 = −1.163 rad이었다. 이 플라즈마의 전자밀도 n_e와 중성 기체의 밀도 변화 Δρ를 구하라(둘 다 음의 위상 이동이지만, 어느 성분이 얼마나 기여하는가?).</p>
+        <p><strong>풀이</strong> — C_λ = Δφ_λ·λ/(2π)라 하면 C_532 = −1.134×532×10⁻⁹/(2π) = −9.60×10⁻⁸ m, C_632.8 = −1.163×632.8×10⁻⁹/(2π) = −1.171×10⁻⁷ m. ① 전자밀도: C₂ − C₁ = −2.11×10⁻⁸ m = −(r_e/2π)(λ₂² − λ₁²)·L·n_e → n_e = 2π(C₁ − C₂)/[r_e L (λ₂² − λ₁²)] = 2π×2.11×10⁻⁸/[2.818×10⁻¹⁵×0.2×(−1.174×10⁻¹³)] = <strong>2.00×10²¹ m⁻³ = 2.0×10¹⁵ cm⁻³</strong> (532 nm 임계밀도 3.94×10²¹ cm⁻³의 0.05 %). ② 중성: C₁ = L(KΔρ − r_e λ₁² n_e/2π) → L K Δρ = C₁ + L r_e λ₁² n_e/(2π) = −9.60×10⁻⁸ + 5.08×10⁻⁸ = −4.52×10⁻⁸ m → Δρ = −4.52×10⁻⁸/(0.2×2.26×10⁻⁴) = <strong>−1.00×10⁻³ kg/m³</strong>(희박화). <em>확장: 전자가 위상의 55 %, 중성이 45 %를 차지하는 혼합 영역이었다 — 한 파장만 쟀다면 둘을 구별할 수 없었을 것이다.</em></p>
+        <h3 id="s13-5">13-5 문제 5 — GUM 불확도 전파</h3>
+        <p><strong>문제</strong> — Δφ = 1.00 rad, λ = 532 nm, L = 100 mm, K = 2.26×10⁻⁴ m³/kg에서 Δρ = 3.75×10⁻³ kg/m³이다. 각 인자의 불확도가 u(Δφ) = 0.05 rad, u(L) = 0.2 mm, u(K)/K = 1 %, u(λ) = 0.01 nm, 광선 굽힘 α = 0.3°(u_α = 0.1°)일 때 합성표준불확도와 확장불확도(k = 2)를 구하라.</p>
+        <p><strong>풀이</strong> — 상대불확도: u(Δφ)/Δφ = 5.0 %, u(L)/L = 0.2 %, u(K)/K = 1.0 %, u(λ)/λ = 1.9×10⁻⁵(0.0019 %), α·u_α = 0.00524×0.00175 = 9.1×10⁻⁶(0.0009 %). 제곱합: 25 + 0.04 + 1.0 + 0.0000004 + 0.0000001 = 26.04 → u_c = <strong>5.10 %</strong>. 절대값 u_c(Δρ) = 0.00375×0.0510 = <strong>1.91×10⁻⁴ kg/m³</strong>. 확장불확도 U = 2×5.10 % = <strong>10.2 %</strong>(0.38×10⁻³ kg/m³). <em>확장: 위상 잡음을 0.05에서 0.01 rad로 줄이면 u_c = √(1 + 0.04 + 1.0) ≈ 1.0 % — 5배 정밀해진다. 반대로 K를 5 %로 어림하면 u_c ≈ 7.1 %로 커진다.</em></p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-13. 손계산 예제 다섯 문제의 답 — 스크립트 결과와 한 줄 요약</caption>
+            <thead><tr><th scope="col">문제</th><th scope="col">쓰는 식</th><th scope="col">핵심 숫자</th><th scope="col">배운 것</th></tr></thead>
+            <tbody>
+              <tr><td>1 · 10 K 뜨거운 기둥</td><td>식 3·4</td><td>Δρ = 0.0398 kg/m³ · Δφ = 10.6 rad · N = 1.69 줄무늬</td><td>1줄무늬(L 100 mm) ≈ 5.6 K</td></tr>
+              <tr><td>2 · MZI 감도</td><td>식 4</td><td>0.02354 kg/m³/줄 · 5.62 K/줄 · 1/100줄 = 56 mK</td><td>두께·파장이 감도를 정한다</td></tr>
+              <tr><td>3 · 아벨 역변환</td><td>식 17</td><td>OPD(0) = −0.177 µm · Δn(0) 복원 −1.967×10⁻⁵(1.7 % 오차)</td><td>유한 격자에서도 2 % 안쪽</td></tr>
+              <tr><td>4 · 두 파장 분리</td><td>식 19</td><td>n_e = 2.00×10²¹ m⁻³(2.0×10¹⁵ cm⁻³) · Δρ = −1.00×10⁻³ kg/m³</td><td>위상의 55 % 전자 · 45 % 중성</td></tr>
+              <tr><td>5 · GUM 불확도</td><td>식 20</td><td>Δρ = 3.75×10⁻³ kg/m³ · u_c = 5.10 % · U(k=2) = 10.2 %</td><td>위상 항이 불확도를 지배</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">숫자는 interferometry_calcs.py 실행 결과와 일치한다(R = 287.05, K = 2.26×10⁻⁴, λ = 532 nm).</p>
+        </figure>
+
+        <h2 id="sec14">14. Python 재현 스크립트 — interferometry_calcs.py와 CSV 4종</h2>
+        <p>이 장의 자체 계산 그림 10종(그림 8-4·8-5·8-8·8-10·8-29·8-33·8-36·8-40·8-42·8-49)과 손계산 예제 5문항, CSV 4종은 모두 스크립트 하나로 재현된다. 의존성은 <strong>numpy 하나</strong>이며(그림을 다시 그릴 때만 matplotlib), 실행하면 현재 폴더에 CSV 4종을 쓰고 예제 정답을 인쇄한다.</p>
+<ul>
+<li><b>기본 관계</b> — air_density(T, p) · n_air(ρ) · phase_shift(Δρ, L, λ) · phase_from_rho(ρ, L, λ) · fringe_order · drho_per_fringe(L, λ) · drho_from_phase · temp_from_drho · drho_from_temp · visibility · fringe_spacing(λ, α) · talbot_distance(p, λ) · shear_phase(∂φ/∂x, s)</li>
+<li><b>플라즈마·2색</b> — critical_density(λ) · plasma_phase(Δρ, n_e, L, λ) · two_wavelength_forward · two_wavelength_solve(Δφ₁, λ₁, Δφ₂, λ₂, L) → (Δρ, n_e)</li>
+<li><b>아벨·단층</b> — gaussian_abel_forward(Δn₀, a, x) · abel_invert(OPD, x) (cosh 치환) · _project(팬텀, θ) (쌍선형) · fbp_reconstruct(투영, 각도) (램프 필터) · tomo_error_vs_angles(각도 목록)</li>
+<li><b>불확도·예제</b> — gum_density_uncertainty(Δφ, λ, L, K, 각 인자 불확도) · problem1()~problem5()</li>
+<li><b>CSV</b> — write_csv_sensitivity → if_phase_sensitivity.csv(24행: L 6 × λ 4) · write_csv_abel → if_abel_reconstruction.csv(61행) · write_csv_tomo → if_tomo_angles.csv(12행) · write_csv_two_color → if_two_color_plasma.csv(10행: n_e 10¹⁴~10²³ cm⁻³)</li>
+</ul>
+        <div class="callout"><strong>실행 방법</strong><br>
+<code>python3 interferometry_calcs.py</code> — 현재 폴더에 CSV 4종 저장 + 예제 5문항 답 인쇄<br>
+<code>python3 interferometry_calcs.py /저장/폴더</code> — CSV 저장 위치 지정<br>
+출력 예 (P1~P5): <code>P1 {'drho_kg_m3': 0.03976, 'dphi_rad': 10.6127, 'fringes': 1.6891}</code> · <code>P2 {'drho_per_fringe': 0.02354, 'dT_per_fringe_K': 5.6153, 'dT_1_100_fringe_mK': 57.24}</code> · <code>P3 {'dn_rec': ['-1.967e-05', ...]}</code> · <code>P4 {'ne_cm3': 2.005e+15, 'drho_kg_m3': -0.001}</code> · <code>P5 {'u_rel_pct': 5.1029, 'U95_rel_pct': 10.2059}</code></div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 8-14. 스크립트가 만드는 CSV 4종 — 열 · 행 수 · 어디에 쓰나</caption>
+            <thead><tr><th scope="col">파일</th><th scope="col">열 이름</th><th scope="col">행 수</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>if_phase_sensitivity.csv</td><td>L_mm · lambda_nm · drho_per_fringe_kg_m3 · dT_per_fringe_at_288K · dphi_rad_for_drho_0p01 · drho_for_dphi_0p01_rad</td><td>24</td><td>그림 8-4의 원표 — 시험부 두께·파장 조합의 한 줄무늬 감도(예제 2)</td></tr>
+              <tr><td>if_abel_reconstruction.csv</td><td>r_mm · dn_true · opd_um · dn_abel_recovered · err_pct_of_peak</td><td>61</td><td>그림 8-36의 원표 — 가우시안 단면의 OPD·아벨 복원·오차(예제 3)</td></tr>
+              <tr><td>if_tomo_angles.csv</td><td>n_angles_0_180 · rms_error_pct_of_peak</td><td>12</td><td>그림 8-40(a)의 원표 — 투영 각도 수 N에 따른 FBP 오차(N = 4~60)</td></tr>
+              <tr><td>if_two_color_plasma.csv</td><td>ne_cm3 · dphi_532_rad · dphi_632p8_rad · diff_632_minus_532_rad · nc_over_ne</td><td>10</td><td>그림 8-42의 원표 — 전자밀도에 따른 두 파장 위상차와 임계밀도비</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">CSV는 UTF-8(구분자 쉼표, 첫 줄 머리글)이다. 그림을 다시 그리려면 gen_figures.py(스크립트 함수 호출) · 수식 카드는 fig_eqs.py(matplotlib mathtext)를 쓴다. 공기 물성은 R = 287.05, K = 2.26×10⁻⁴ m³/kg, λ = 532 nm로 고정했다.</p>
+        </figure>
+
+        <h2 id="sec15">15. 약어 한 줄 풀이 · 정리</h2>
+        <div class="callout">
+          <strong>약어 한 줄 풀이 — 별책 2 · 08 광학 간섭계·홀로그래피의 약어를 새 줄에 하나씩, 넉넉한 풀이로</strong><br>
+          <strong>OPD</strong> — Optical Path Difference · 광로차 — 두 빛이 걸은 길이의 차이 (n − 1)L, 밀도에 정비례한다<br><strong>GD</strong> — Gladstone–Dale · 글래드스턴-데일 — n − 1 = Kρ, 굴절률과 밀도의 비례 관계(공기 K = 2.26×10⁻⁴ m³/kg)<br><strong>MZI</strong> — Mach–Zehnder Interferometer · 마흐-젠더 간섭계 — 빛을 두 팔로 나눠 한쪽만 시험부를 지나게 하는 유동 간섭계의 표준<br><strong>PSI</strong> — Phase-Shifting Interferometry · 위상 천이 간섭 — 거울·격자를 정해진 위상만큼 옮기며 여러 장에서 위상을 정밀하게 뽑는 방법<br><strong>FFT</strong> — Fast Fourier Transform · 고속 푸리에 변환 — 공간 반송 주파수에서 1차 항을 분리(Takeda)하고 홀로그램을 수치 재구성하는 알고리즘<br><strong>DH</strong> — Digital Holography · 디지털 홀로그래피 — CCD·CMOS로 홀로그램을 기록하고 컴퓨터로 수치 재구성하는 홀로그래피<br><strong>DHI</strong> — Digital Holographic Interferometry · 디지털 홀로그래픽 간섭 — 두 홀로그램(유동 없음·있음)의 위상 차이로 유동을 재는 방법<br><strong>HI</strong> — Holographic Interferometry · 홀로그래픽 간섭 — 이중노출·실시간·시간평균 홀로그래피로 파면 변화를 간섭무늬로 보는 기법<br><strong>CCD · CMOS</strong> — Charge-Coupled Device · Complementary Metal-Oxide-Semiconductor · 전하결합 소자 · 상보형 금속산화막 반도체 — 홀로그램·간섭무늬를 기록하는 영상 센서<br><strong>FLDI</strong> — Focused Laser Differential Interferometry · 집속 레이저 차분 간섭계 — 가는 초점 쌍이 받는 위상 차(∂ρ/∂x)를 시간 파형으로 재는 방법<br><strong>CFLDI · 2P-CFLDI</strong> — Cylindrical-Focused Laser Differential Interferometer · 원통 집속 FLDI — 초점을 가는 선(원통형)으로 만들고, 2P는 유동 방향으로 떨어진 두 점을 쓰는 방식<br><strong>Talbot</strong> — Talbot Effect · 탈보트 효과 — 격자 뒤 거리 Z_T = 2p²/λ마다 격자의 자기상이 되살아나는 회절 현상<br><strong>Talbot–Lau</strong> — Talbot–Lau Interferometer · 광원 격자 G0를 더해 결맞음이 짧은 X선관에서도 격자 간섭을 가능하게 한 Talbot 간섭계<br><strong>Wollaston</strong> — Wollaston Prism · 월라스턴 프리즘 — 복굴절 결정으로 편광 빛을 두 빔으로 갈라 전단 간섭을 만드는 프리즘<br><strong>ART</strong> — Algebraic Reconstruction Technique · 대수 재구성 기법 — 빔과 화소의 시스템 행렬을 한 방정씩 반복 갱신하는 단층 재구성 알고리즘<br><strong>SART</strong> — Simultaneous Algebraic Reconstruction Technique · 동시 대수 재구성 기법 — 한 방정식의 오차를 지나는 화소들에 나눠 넣는 반복 단층 알고리즘<br><strong>SIRT</strong> — Simultaneous Iterative Reconstruction Technique · 동시 반복 재구성 기법 — 모든 방정식의 오차를 함께 갱신하는 반복 단층 알고리즘<br><strong>FBP</strong> — Filtered Back-Projection · 필터 역투영 — 램프 필터를 곱한 투영을 거꾸로 펴는 해석적 단층 재구성(빠름)<br><strong>ML-EM</strong> — Maximum Likelihood–Expectation Maximization · 최대가능도-기대값 최대화 — 양수 제약을 지키며 반복하는 단층·아벨 재구성(중심 특이점에 강함)<br><strong>TV</strong> — Total Variation · 총변동 정칙화 — 충격파 같은 급한 경계를 살리면서 잡음을 억제하는 정칙화 기법<br><strong>FOV</strong> — Field of View · 시야 — 한 번에 보이는 영역(렌즈·거울 구경, 또는 센서 크기)<br><strong>ROI</strong> — Region of Interest · 관심 영역 — 위상 추출·재구성 계산을 좁혀 속도를 높이는 부분 영역<br><strong>SNR</strong> — Signal-to-Noise Ratio · 신호대잡음비 — 위상 잡음·무늬 가시도·평균화로 올린다<br><strong>GUM</strong> — Guide to the Expression of Uncertainty in Measurement · 측정 불확도 표현 지침(JCGM 100:2008) — 합성표준불확도·확장불확도의 국제 규범<br><strong>DFB</strong> — Distributed Feedback (Laser) · 분포 궤환 레이저 — 단일 주파수·긴 결맞음 길이를 갖는 반도체 레이저(예: 773 nm)<br><strong>Nd:YAG</strong> — Neodymium-doped Yttrium Aluminum Garnet · 네오디뮴 야그 레이저 — 1064 nm(기본)와 532 nm(2배음), 355 nm(3배음)의 고체 레이저<br><strong>He-Ne</strong> — Helium–Neon Laser · 헬륨-네온 레이저 — 632.8 nm 적색 간섭계의 고전 광원<br><strong>AOM</strong> — Acousto-Optic Modulator · 음향광학 변조기 — 결정에 음파를 걸어 빛의 주파수를 옮기는 소자(헤테로다인 간섭계)<br><strong>PTV</strong> — Particle Tracking Velocimetry · 입자 추적 유속계 — 홀로그래피로 입자의 3D 위치를 시간에 따라 이어 속도장을 얻는다<br><strong>HAPTV</strong> — Holographic Astigmatic Particle Tracking Velocimetry · 홀로그래피 비점(원통 렌즈) 입자 추적 — 쌍둥이 상을 구별해 3D 해양 유속장을 잰다<br><strong>NDT</strong> — Non-Destructive Testing · 비파괴 검사 — 시료를 파괴하지 않고 결함을 찾는 검사(디지털 홀로그래피의 큰 쓰임)<br><strong>NASA</strong> — National Aeronautics and Space Administration · 미국 항공우주국 — 루이스(GRC)·에임스(ARC)·케네디(KSC)의 간섭계 사진(그림 8-1·8-21·8-47·8-48)<br><strong>GRC · ARC · KSC</strong> — Glenn · Ames · Kennedy (NASA Centers) · NASA 글렌 연구센터(구 루이스) · 에임스 연구센터 · 케네디 우주센터
+        </div>
+        <p>이 장을 관통하는 생각은 하나다. <strong>빛이 밀도에 비례해 늦어지는 것을 위상으로 재면, 밀도를 직접 셀 수 있다.</strong> 글래드스턴-데일 n − 1 = Kρ를 위상차에 넣으면 Δφ = 2πKLΔρ/λ이고, 한 줄무늬(2π)는 λ/(KL)의 밀도다 — L = 100 mm·532 nm에서 0.0235 kg/m³, 공기 온도로 약 5.6 K다. 슐리렌(07편)이 ∂ρ/∂x를, 섀도우그래프가 ∂²ρ/∂x²를 보았지만, 간섭계는 적분 없이 <strong>ρ 자체</strong>를 무늬 수로 센다.</p>
+        <p>장치의 갈래는 「빛을 두 팔로 나누는가」로 정리된다. <strong>마흐-젠더</strong>는 큰 시야·절대 밀도의 표준이고, <strong>마이컬슨·트와이먼-그린</strong>은 빛이 시험부를 두 번 지나 감도가 2배다. <strong>전단(Wollaston)·격자(Talbot)</strong>·<strong>집속 차분(FLDI)</strong>은 기준광 없이 파면의 기울기를 재고 진동에 강하다 — 충격파·극초음속 경계층처럼 큰 풍동·빠른 유동에서 특히 유용하다. <strong>홀로그래피·디지털 홀로그래피</strong>는 기준광을 함께 기록해 파면을 저장하고 수치로 되살리며, 이중노출·실시간·시간평균 세 모드로 정지·동적 유동에 모두 쓰인다(그림 8-1·8-18·8-20·8-21·8-22·8-23).</p>
+        <p>정량으로 가는 길은 <strong>위상 추출 → 언래핑 → 밀도 → (온도·3D)</strong>다. 한 장의 간섭도에서 Takeda FFT(식 13)로 위상을 뽑고, PSI(식 14)로 정밀하게 확인하며, 2π의 미끄러짐을 품질 지도·가지치기·정칙화로 다스린다(식 15, 그림 8-29). 위상은 Δρ = λΔφ/(2πKL)로 밀도가 되고, 압력이 일정한 열유동이면 T = p/(Rρ)로 온도가 된다(식 16). 3D는 축대칭이면 아벨 역변환(식 17, 그림 8-36·8-35), 아니면 다각도 단층(SART·FBP·ML-EM, 식 18, 그림 8-37·8-40)이다. 플라즈마처럼 전자와 중성이 섞이면 두 파장으로 갈라낸다(식 19, 그림 8-42).</p>
+        <p>불확도는 위상이 좌우한다 — GUM 예산(식 20, 그림 8-49)에서 위상 항이 5 %면 합성불확도가 5.1 %, 확장( k = 2)이 10 %다. 그래서 좋은 간섭계보다 <strong>진동 격리·짧은 노광·기준 차감·보상판</strong>이 정밀도를 만든다. 1966년 NASA 루이스의 가스 레이저 간섭계(그림 8-47)에서 1979년 에임스의 홀로그래픽 간섭도(그림 8-1·8-21), 2019년 케네디의 오리온 창 검사(그림 8-48)까지 — 간섭계는 「빛의 길이를 세는 자」로 반세기 넘게 우주·유동·열·플라즈마를 재 왔다.</p>
+        <p>별책 2 「정밀 계측 총람」의 08로 간섭계·홀로그래피를 놓은 까닭도 그것이다. 07 슐리렌·섀도우그래프·BOS가 <strong>밀도의 기울기</strong>를 사진으로 보여 주었다면, 08은 <strong>밀도 자체</strong>를 절대값으로 세고, 위상을 통해 온도·3D·전자밀도로 넓힌다. 이어지는 09 PIV·PTV, 10 LDV·LDA, 11 PLIF는 같은 빛(레이저)으로 속도장·농도장을 재는 다음 계단이다.</p>
+        <div class="callout"><strong>이 장의 핵심 숫자 한 줄 정리</strong><br>
+글래드스턴-데일 n − 1 = Kρ, 공기 K = 2.26×10⁻⁴ m³/kg · Δφ = 2πKLΔρ/λ · 한 줄무늬 = λ/(KL): L 100 mm·532 nm에서 0.0235 kg/m³ ↔ 293 K에서 5.6 K · 1/100줄무늬 = 56 mK · 가시도 V = exp(−½(2πσ/λ)²): σ = λ/20이면 V = 0.61 · Takeda: c = ½b·e<sup>iφ</sup>, φ = arctan(Im/Re) · PSI: φ = arctan(ΣI_k sinδ_k / ΣI_k cosδ_k) · Talbot Z_T = 2p²/λ(20 µm·532 nm → 1.5 mm) · 전단 Δφ = s·∂φ/∂x · 플라즈마 n − 1 = Kρ − r_eλ²n_e/(2π), n_c(532 nm) = 3.94×10²¹ cm⁻³ · 아벨 Δn(r) = −(1/π)∫(dOPD/dx)dx/√(x²−r²) · 단층 8~10방향이면 매끄러운 제트 2 % · GUM u_c = 5.1 %(위상 0.05 rad, Δφ 1 rad) · 원문 그림 37종 · 자체 계산 10종 · 개념도 2종 · 표 14종 · 수식 20 · 손계산 5문항 · 자료 30항목</div>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — 참고문헌 30항목 (원문 그림 출처 18항목 — MDPI CC BY 4.0 14편(그림 33종) + NASA 공공 영역 사진 4종(그림 4종) · 문헌값 10항목 · 유료 도서 2항목 — 그림 미수록)</p>
+        <ol class="sources-list">
+          <li>P. Psota, G. Çubreli, J. Hála, D. Šimurda, P. Šidlof, J. Kredba, M. Stašík, V. Lédl, M. Jiránek, M. Luxa, J. Lepicovsky, <i>Characterization of Supersonic Compressible Fluid Flow Using High-Speed Interferometry</i>, Sensors 21(23) 8158 (2021). <a href="https://doi.org/10.3390/s21238158">doi:10.3390/s21238158</a> — CC BY 4.0 · 그림 8-6, 8-25, 8-31 (Fig 3·4·5)</li>
+          <li>G. Cubreli, P. Psota, P. Dančová, V. Lédl, T. Vít, <i>Digital Holographic Interferometry for the Measurement of Symmetrical Temperature Fields in Liquids</i>, Photonics 8(6) 200 (2021). <a href="https://doi.org/10.3390/photonics8060200">doi:10.3390/photonics8060200</a> — CC BY 4.0 · 그림 8-7, 8-22, 8-32, 8-38 (Fig 2·3·4·6)</li>
+          <li>V. Petrov, A. Pogoda, V. Sementin, A. Sevryugin, E. Shalymov, D. Venediktov, V. Venediktov, <i>Advances in Digital Holographic Interferometry</i>, J. Imaging 8(7) 196 (2022). <a href="https://doi.org/10.3390/jimaging8070196">doi:10.3390/jimaging8070196</a> — CC BY 4.0 · 그림 8-3, 8-9, 8-18, 8-19, 8-23 (Fig 1·2·3·6·7)</li>
+          <li>A. Adelmann, B. Hermann, R. Ischebeck, M. C. Kaluza, U. Locans, <i>Real-Time Tomography of Gas-Jets with a Wollaston Interferometer</i>, Applied Sciences 8(3) 443 (2018). <a href="https://doi.org/10.3390/app8030443">doi:10.3390/app8030443</a> — CC BY 4.0 · 그림 8-13, 8-14, 8-35, 8-37, 8-44 (Fig 1·4·8·16·17)</li>
+          <li>S. Turiel, A. Gribov, D. Maler, Y. E. Krasik, <i>Characterization of the Plasma Generated by a Compact Theta Pinch</i>, Plasma 7(4) 978–997 (2024). <a href="https://doi.org/10.3390/plasma7040053">doi:10.3390/plasma7040053</a> — CC BY 4.0 · 그림 8-41, 8-43 (Fig 10·12)</li>
+          <li>W. Jiang, L. Liu, Y. Bu, <i>Application of Deep Learning in the Phase Processing of Digital Holographic Microscopy</i>, Photonics 12(8) 810 (2025). <a href="https://doi.org/10.3390/photonics12080810">doi:10.3390/photonics12080810</a> — CC BY 4.0 · 그림 8-20, 8-27, 8-30 (Fig 1·4·12)</li>
+          <li>C. Guerrero-Mendez, T. Saucedo-Anaya, I. Moreno, M. Araiza-Esquivel, C. Olvera-Olvera, <i>Digital Holographic Interferometry without Phase Unwrapping by a Convolutional Neural Network for Concentration Measurements in Liquid Samples</i>, Applied Sciences 10(14) 4974 (2020). <a href="https://doi.org/10.3390/app10144974">doi:10.3390/app10144974</a> — CC BY 4.0 · 그림 8-28 (Fig 2)</li>
+          <li>P. Dancova, P. Psota, T. Vit, <i>Measurement of a Temperature Field Generated by a Synthetic Jet Actuator using Digital Holographic Interferometry</i>, Actuators 8(1) 27 (2019). <a href="https://doi.org/10.3390/act8010027">doi:10.3390/act8010027</a> — CC BY 4.0 · 그림 8-12, 8-39 (Fig 2·7)</li>
+          <li>S. Colin, J. M. Fernández, C. Barrot, L. Baldas, S. Bajić, <i>Review of Optical Thermometry Techniques for Flows at the Microscale towards Their Applicability to Gas Microflows</i>, Micromachines 13(11) 1819 (2022). <a href="https://doi.org/10.3390/mi13111819">doi:10.3390/mi13111819</a> — CC BY 4.0 · 그림 8-45, 8-46 (Fig 19·21)</li>
+          <li>M. Kumar, L. Pensia, K. Kaur, R. Kumar, Y. Awatsuji, O. Matoba, <i>Advances in Optical Metrology: High-Bandwidth Digital Holography for Transparent Objects Analysis</i>, Photonics 12(6) 617 (2025). <a href="https://doi.org/10.3390/photonics12060617">doi:10.3390/photonics12060617</a> — CC BY 4.0 · 그림 8-34 (Fig 4)</li>
+          <li>S. Tao, C. He, X. Hao, C. Kuang, X. Liu, <i>Principles of Different X-ray Phase-Contrast Imaging: A Review</i>, Applied Sciences 11(7) 2971 (2021). <a href="https://doi.org/10.3390/app11072971">doi:10.3390/app11072971</a> — CC BY 4.0 · 그림 8-15 (Fig 10)</li>
+          <li>F. Zong, J. H. Yang, J. Guo, J. Zhang, Y. Du, C. Zhang, <i>Research Progress of Grating-Based X-Ray Phase-Contrast Imaging and Key Devices</i>, Photonics 12(3) 222 (2025). <a href="https://doi.org/10.3390/photonics12030222">doi:10.3390/photonics12030222</a> — CC BY 4.0 · 그림 8-16, 8-26 (Fig 5·6)</li>
+          <li>X. Zheng, S. Fang, B. Guo, B. Sia, L. Yang, <i>Development of Simultaneous Dual-Resolution Digital Holography System</i>, Applied Sciences 13(5) 2856 (2023). <a href="https://doi.org/10.3390/app13052856">doi:10.3390/app13052856</a> — CC BY 4.0 · 그림 미수록(6-2절에서 인용)</li>
+          <li>Z. Zhou, B. Guo, W. Jiang, C. Bian, F. Deng, <i>In Situ Measurement of Oceanic 3D-Volume Two-Component Turbulence Based on Holographic Astigmatic Particle Tracking Velocimetry</i>, J. Mar. Sci. Eng. 14(6) 574 (2026). <a href="https://doi.org/10.3390/jmse14060574">doi:10.3390/jmse14060574</a> — CC BY 4.0 · 그림 8-24 (Fig 1)</li>
+          <li>G. P. Camillo, A. Wagner, T. Toki, C. Scalo, <i>Combined Experimental and Numerical Investigation of a Hypersonic Turbulent Boundary Layer by Means of FLDI and Large-Eddy Simulations</i>, Aerospace 10(6) 570 (2023). <a href="https://doi.org/10.3390/aerospace10060570">doi:10.3390/aerospace10060570</a> — CC BY 4.0 · 그림 8-17 (Fig 2)</li>
+          <li>R. Huang, T. Xue, J. Wu, <i>Measurement of the Convection Velocities in a Hypersonic Turbulent Boundary Layer Using Two-Point Cylindrical-Focused Laser Differential Interferometer</i>, Aerospace 11(1) 100 (2024). <a href="https://doi.org/10.3390/aerospace11010100">doi:10.3390/aerospace11010100</a> — CC BY 4.0 · 그림 미수록(4-5절에서 인용)</li>
+          <li>NASA Ames Research Center, <i>ARC-1979-AC79-0054-1 — Interferogram of Transonic flow field: reconstructed laser hologram as an infinite-fringe interferogram shows shock-wave shape, location and separation of the airfoil boundary layer</i> (1979-01-25). <a href="https://images.nasa.gov/details/ARC-1979-AC79-0054-1">images.nasa.gov/details/ARC-1979-AC79-0054-1</a> — 공공 영역 · 그림 8-1</li>
+          <li>NASA Ames Research Center, <i>ARC-1979-A79-0054-4 — Interferogram of Transonic flow field: reconstructed laser hologram as an infinite-fringe interferogram</i> (1979-01-25). <a href="https://images.nasa.gov/details/ARC-1979-A79-0054-4">images.nasa.gov/details/ARC-1979-A79-0054-4</a> — 공공 영역 · 그림 8-21</li>
+          <li>NASA Lewis Research Center, <i>GRC-1966-C-03919 — Gas Laser Interferometer in the Electric Conversion Laboratory: Richard Lancashire measuring the plate density of a thermionic diode plasma</i> (1966-10-23). <a href="https://images.nasa.gov/details/GRC-1966-C-03919">images.nasa.gov/details/GRC-1966-C-03919</a> — 공공 영역 · 그림 8-47</li>
+          <li>NASA Kennedy Space Center (photo: Cory Huston), <i>KSC-20190509-PH_CSH02_0005 — Orion EM-1 Windows Testing Story: a laser interferometer used to determine distortion and imperfections of the Orion capsule flight windows (Artemis 1)</i> (2019-05-09). <a href="https://images.nasa.gov/details/KSC-20190509-PH_CSH02_0005">images.nasa.gov/details/KSC-20190509-PH_CSH02_0005</a> — 공공 영역 · 그림 8-48</li>
+          <li>M. Takeda, H. Ina, S. Kobayashi, <i>Fourier-transform method of fringe-pattern analysis for computer-based topography and interferometry</i>, Journal of the Optical Society of America 72(1), 156–160 (1982). <a href="https://doi.org/10.1364/JOSA.72.000156">doi:10.1364/JOSA.72.000156</a> — 공간 반송 주파수 FFT법(Takeda)의 원문(그림 미수록)</li>
+          <li>K. Itoh, <i>Analysis of the phase unwrapping algorithm</i>, Applied Optics 21(14), 2470 (1982). <a href="https://doi.org/10.1364/AO.21.002470">doi:10.1364/AO.21.002470</a> — 이웃 위상 차 < π 조건(Itoh 조건)의 원문</li>
+          <li>U. Schnars, W. Jüptner, <i>Digital recording and numerical reconstruction of holograms</i>, Measurement Science and Technology 13(9), R85–R101 (2002). <a href="https://doi.org/10.1088/0957-0233/13/9/201">doi:10.1088/0957-0233/13/9/201</a> — 디지털 홀로그래피 재구성(프레넬·각스펙트럼) 리뷰</li>
+          <li>W. Hauf, U. Grigull, <i>Optical methods in heat transfer</i>, Advances in Heat Transfer 6, 133–366 (1970). <a href="https://doi.org/10.1016/S0065-2717(08)70149-3">doi:10.1016/S0065-2717(08)70149-3</a> — 마흐-젠더 간섭계를 열전달에 쓰는 고전(글래드스턴-데일·이상기체 환산)</li>
+          <li>J.-M. Desse, F. Olchewsky, <i>Dual-reference digital holographic interferometry for analyzing high-density gradients in fluid mechanics</i>, Optics Letters 43(8), 1635–1638 (2018). <a href="https://doi.org/10.1364/OL.43.001635">doi:10.1364/OL.43.001635</a> — 충격파·큰 밀도 구배를 위한 이중 기준 DHI(월라스턴을 기준팔에)</li>
+          <li>G. S. Settles, M. J. Hargather, <i>A review of recent developments in schlieren and shadowgraph techniques</i>, Measurement Science and Technology 28, 042001 (2017). <a href="https://doi.org/10.1088/1361-6501/aa5748">doi:10.1088/1361-6501/aa5748</a> — 07편과 공통인 밀도광학 기초·K 값(그림 미수록)</li>
+          <li>JCGM 100:2008, <i>Evaluation of measurement data — Guide to the expression of uncertainty in measurement (GUM)</i>, Joint Committee for Guides in Metrology (2008). <a href="https://doi.org/10.59161/JCGM100-2008E">doi:10.59161/JCGM100-2008E</a> — 불확도 전파(식 20)의 규범</li>
+          <li>V. Balasubramani, M. Kujawińska, C. Allier, V. Anand, C.-J. Cheng, <i>Roadmap on Digital Holography-Based Quantitative Phase Imaging</i>, J. Imaging 7(12) 252 (2021). <a href="https://doi.org/10.3390/jimaging7120252">doi:10.3390/jimaging7120252</a> — 디지털 홀로그래피 위상 영상의 로드맵(그림 미수록)</li>
+          <li>C. M. Vest, <i>Holographic Interferometry: Principles and Applications</i>, Wiley, New York (1979). ISBN 978-0-471-03831-6 — 홀로그래픽 간섭(이중노출·실시간·시간평균, 아벨 역변환)의 교과서(유료, 그림 미수록)</li>
+          <li>W. Merzkirch, <i>Flow Visualization</i>, 2nd ed., Academic Press, Orlando (1987). ISBN 978-0-12-491350-1 — 유동 가시화·간섭계·아벨 역변환의 고전 교과서(유료, 그림 미수록)</li>
+        </ol>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="meas-ch07-schlieren-bos.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 2 · 07 슐리렌 · 섀도우그래프 · BOS — 빛의 꺾임으로 공기의 밀도를 재는 법</span>
+        </a>
+        <a class="next" href="index.html#sup2m-outline">
+          <span class="k">별책 2 목차</span>
+          <span class="t">별책 2 · 정밀 계측 총람 — 4개 부 · 01~14번 (01 압력 계측 · 02 PSP · 03 열전대·RTD · 04 IR 열화상 · 05 열유속 · 06 핫와이어 · 07 슐리렌·섀도우그래프·BOS · 08 광학 간섭계·홀로그래피 · 12 TDLAS · 14 고체연료 초음파)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
