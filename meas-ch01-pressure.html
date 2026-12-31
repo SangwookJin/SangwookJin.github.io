@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 2 1장. 압력 계측 — 벽면 정압 탭에서 고주파 압전·키엘·다공 프로브까지 — 바람과 불의 공학</title>
+<meta name="description" content="별책 2 1장 TDLAS급 심화 — 압력 계측 단독 장. 벽면 정압 탭(버·d/δ* 오차) · 도압관과 캐비티(1/4파장·헬름홀츠 공명·점성 지연) · 피토관·키엘 프로브·5공 프로브(요·피치 계수, 초음속 Rayleigh–Pitot) · 압력 스캐너(ESP/PSI)와 변환기(영점·스팬·히스테리시스·사하중 교정) · 고주파 압전·피에조저항 센서(플러시 장착, 리세스 공명, RDE·SBLI) · 배선·차폐·저역통과 필터·샘플링·GUM 불확도까지. 원문 그림 19종(CC BY 4.0·NASA NTRS) + 자체 계산 7종 + 개념도 2종 + 수식 카드 8 + 손계산 5문항 + 스크립트·CSV 3종 + A4 PDF(51쪽).">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/meas-ch01-pressure.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 2 1장. 압력 계측 — 벽면 정압 탭에서 고주파 압전·키엘·다공 프로브까지">
+<meta property="og:description" content="압력 계측 한 분야를 정압 탭에서 디지털 숫자까지 — 원문 그림 19종 · 수식 카드 8 · 손계산 5문항 · 스크립트·CSV · A4 PDF(51쪽).">
+<meta property="og:url" content="https://sangwookjin.github.io/meas-ch01-pressure.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/meas-ch01-f01-pitot-config.png">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:section" content="별책 2 · 정밀 계측 총람 (TDLAS급)">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<style>
+  .fig-src-line { color: var(--ink-muted); }
+  .fig-label-line { color: var(--ink-soft); }
+  .prose code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 2 1장. 압력 계측 — 벽면 정압 탭에서 고주파 압전·키엘·다공 프로브까지",
+  "description": "압력 계측 한 분야를 정압 탭에서 디지털 숫자까지 — 원문 그림 19종 · 수식 카드 8 · 손계산 5문항 · 스크립트·CSV · A4 PDF(51쪽).",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "url": "https://sangwookjin.github.io/meas-ch01-pressure.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/meas-ch01-pressure.html",
+  "image": "https://sangwookjin.github.io/assets/img/meas-ch01-f01-pitot-config.png",
+  "articleSection": "별책 2 · 정밀 계측 총람 (TDLAS급)",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "바람과 불의 공학", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2m-outline">별책 2 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <article class="vol1">
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-sup">별책 · 현장 매뉴얼과 수식 사전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#sup2m-outline">별책 2 · 정밀 계측 총람 (TDLAS급)</a>
+        </nav>
+        <p class="eyebrow">별책 2 · 정밀 계측 총람 (TDLAS급) · 1장 (TDLAS급 심화 · 2026-12-31)</p>
+        <span class="chip">별책 2 · 1장</span>
+        <h1>압력 계측 — 벽면 정압 탭에서 <span style="white-space:nowrap">고주파 압전·키엘·다공 프로브까지</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 31. 발행</span>
+          <span>약 45분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">압력은 시험장에서 가장 많이, 가장 쉽게 잰다고 여기는 값이다. 그런데 그래프가 이상할 때 범인은 변환기가 아니라 <strong>정압 탭 입구의 0.1 mm 버</strong>, <strong>도압관의 1/4파장 공명</strong>, <strong>리세스 장착이 만든 헬름홀츠 공동</strong>, 그리고 초음속에서 등엔트로피 공식으로 피토압을 읽은 계산 실수다. 별책 2 「정밀 계측 총람 (TDLAS급)」의 첫 장으로, 압력 계측을 <strong>하나의 측정법</strong>으로 떼어 내어 벽의 구멍에서 디지털 숫자까지 신호가 걷는 길 전체를 원문 그림 19종(CC BY 4.0 · NASA NTRS)과 자체 계산 7종, 개념도 2종, 수식 카드 8장, 손계산 예제 5문항, 파이썬 스크립트·CSV, A4 PDF(51쪽)로 정리했다. 압력감응도료(PSP)는 다음 별도 장으로 넘기고 여기서는 비교만 한다.</p>
+      </header>
+
+      <div class="callout">
+        <strong>📄 A4 판 PDF(51쪽) 내려받기 — 원문 그림 19종과 수식 카드·손계산 예제로 확장</strong>
+        이 장의 A4 특집 챕터 <a href="downloads/meas-ch01-pressure-a4.pdf" download>meas-ch01-pressure-a4.pdf (51쪽 · 9.7 MB)</a>를 함께 올렸다. PDF에는 이 글과 같은 원문 그림 19종 · 자체 계산 7종 · 개념도 2종 · <strong>수식 카드 8장 + 기호·단위 표 8장</strong> · <strong>손계산 예제 5문항</strong> · <strong>현장 체크리스트</strong> · <strong>참고문헌 28항목</strong>이 모두 들어 있다.
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-31</strong> — 별책 2 「정밀 계측 총람 (TDLAS급)」을 신설하고 첫 장을 <strong>압력 계측 단독 장</strong>으로 새로 썼다(총 편수 252 → 253편). 별책 1 3장에 묶여 있던 압력 현장 노하우(정압 탭·도압관·매니폴드·영점·스팬·사하중 교정·DAQ·접지)는 <strong>모두 계승</strong>하고, 정압 탭 오차(d/δ*) · 도압관·공동 공명 · 피토 Rayleigh–Pitot · 키엘·차폐 전압관 · 5공 프로브 · 스캐너 · 고주파 압전(플러시·리세스) · GUM 불확도를 더해 TDLAS급으로 심화했다. 기존 별책 1 3장(<code>sup1-ch03.html</code>)은 그대로 둔다.</p>
+
+      <div class="prose">
+
+        <h2 id="sec1">1. 질문 — 압력 하나를 제대로 읽으려면</h2>
+        <h3 id="s1-1">1-1 이야기 전에 그림 먼저 — 신호 사슬</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-c01-signal-chain.png" width="2400" height="1018" loading="lazy" decoding="async" alt="압력 계측 신호 사슬 개념도">
+          <figcaption>그림 1-1. 압력 계측 신호 사슬 — ① 정압 탭 → ② 도압관 → ③ 변환기 → ④ 증폭·차폐 → ⑤ 저역통과 필터 → ⑥ ADC → ⑦ DAQ·PC. 아래 붉은 상자는 각 단계에서 실제로 틀어지는 곳이다. <span class="fig-src-line">자체 계산 · pressure_measurement_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>정압 탭</b> = 벽면에 뚫은 작은 구멍(static pressure tap) · <b>도압관</b> = 탭에서 변환기까지 압력을 실어 나르는 관(impulse line) · <b>변환기</b> = 압력을 전기 신호로 바꾸는 소자(transducer) · <b>스캐너</b> = 여러 압력 포트를 순서대로 읽는 다채널 장치(pressure scanner) · <b>저역통과 필터</b> = 높은 주파수를 먼저 깎는 아날로그 RC 필터 · <b>ADC</b> = 아날로그·디지털 변환기 · <b>버</b> = 구멍 가장자리에 남은 금속 부스러기(burr)</span></figcaption>
+        </figure>
+        <p>압력계를 샀을 때 사양서에 적힌 정확도는 ±0.05~0.25 % 풀 스케일, 응답 시간 1밀리초쯤 된다. 그런데 시험을 마치고 그래프를 열면 불규칙하게 튀는 압력, 60헤르츠 톱니가 얹힌 신호, 0점이 스르르 내려가는 곡선, 그리고 “분명히 1 kHz로 맥동했는데 200 Hz가 보이는” 파형을 만난다. 대체로 그 원인은 <strong>변환기 안이 아니라 변환기 앞과 뒤</strong>에 있다 — 흐름에서 센서 표면까지 오는 길(정압 탭, 도압관, 프로브 지지대)과, 센서에서 신호가 빠져나와 증폭기와 DAQ까지 가는 길(케이블·접지·차폐·필터·샘플링)이다.</p>
+        <p>이 길의 문제는 원리적으로 센서를 바꿔도 사라지지 않는다. 정압 탭에 버가 있으면 정확한 변환기를 달아도 구멍 입구의 작은 충격파가 압력을 바꿔 놓는다. 도압관을 1미터 늘어뜨리면 1밀리초짜리 변환기가 85헤르츠에서 우는 신호로 바뀐다. 고주파 압전 센서를 벽 아래 3밀리미터에 묻으면, 센서가 아무리 빨라도 공동이 6킬로헤르츠에서 공명한다. 그래서 이 장은 「센서 자체」보다 <strong>센서를 세우는 방법</strong>을 먼저 다룬다.</p>
+        <h3 id="s1-2">1-2 이 장의 다섯 질문</h3>
+        <div class="callout"><strong>이 장의 다섯 질문</strong><br>
+① 벽면 정압 탭은 어떤 모양·크기여야 하는가, 버와 d/δ*는 얼마나 틀리게 만드는가(2절) · ② 도압관과 공동은 신호를 얼마나 늦추고 어디서 울리는가(3절) · ③ 피토관·키엘 프로브·다공 프로브로 정체압과 유동 각도를 어떻게 읽는가, 초음속에서는 왜 공식이 바뀌는가(4~5절) · ④ 변환기·스캐너를 고르고 영점·스팬·교정을 어떻게 관리하는가(6절) · ⑤ 고주파 압전·피에조저항 센서를 플러시로 세우고, 배선·필터·샘플링·불확도를 어떻게 잡는가(7~8절)</div>
+
+        <h2 id="sec2">2. 벽면 정압 탭 — 0.1 mm 버와 d/δ*가 만드는 오차</h2>
+        <h3 id="s2-1">2-1 그림 먼저 — 구멍이 만드는 세 가지 교란</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f05-orifice-geom.png" width="1479" height="1197" loading="lazy" decoding="async" alt="NASA 평판 모델의 시험 오리피스 형상 단면도">
+          <figcaption>그림 1-2. 시험에 쓴 오리피스 형상 — 왼쪽이 평판에 직접 뚫은 구멍(직경 0.38 mm·1.14 mm·2.28 mm), 오른쪽이 큰 구멍(12.7 mm)에 다공 금속 마개(porous plug)를 끼운 것이다. 그림은 시험 오리피스의 단면과 치수를 보여 준다. <span class="fig-src-line">Plentovich &amp; Gloss, NASA TP-2545 (1986), Fig 6 · NASA NTRS 공개 (PUBLIC_USE_PERMITTED)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Test orifice</b> = 시험용 오리피스(정압 측정 구멍) · <b>Porous metal plug</b> = 다공 금속 마개 — 소결 금속으로 흐름을 국소적으로 정돈 · <b>orifice diameter</b> = 오리피스 지름 · <b>flat plate</b> = 평판 모델 · <b>static pressure orifice</b> = 벽면 정압을 재는 구멍</span></figcaption>
+        </figure>
+        <p>정압 탭(static pressure tap, 靜壓孔)은 벽면에 뚫은 작은 구멍으로, 흐르는 유체가 벽을 수직으로 미는 압력(정압)을 재는 입구다. 4편 3장에서 보았듯 초음속에서는 흐름에 탐침을 넣는 순간 충격파가 생기므로 벽에 구멍을 뚫어 재는 것이 기본이다. 그런데 이 구멍 하나가 만족해야 할 조건이 생각보다 까다롭다 — <strong>지름, 깊이, 모서리(버·모따기·둥글기), 위치</strong>다.</p>
+        <p>미국 랭글리 연구소의 플렌토비치와 글로스(NASA TP-2545, 1986)는 평판 모델에 지름이 다른 구멍을 뚫어 이 오차를 체계적으로 쟀다. 구멍이 유한한 크기를 가지면 세 가지가 겹친다 — ① 유선이 구멍 안으로 휘어 들어가고, ② 구멍 안에 와류(에디)가 생기며, ③ 구멍의 하류 쪽 모서리에서 흐름이 정체하는 피토 효과가 난다. 앞의 둘은 압력을 낮추고 셋째는 높이는데, 보통 합치면 <strong>측정 압력이 진짜보다 높게</strong> 나온다. 단, 구멍 깊이가 지름의 두 배가 안 될 만큼 얕으면 반대로 낮게 나올 수도 있다.</p>
+        <h3 id="s2-2">2-2 d/δ*가 오차를 키운다 — 식 (1)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f06-orifice-error.png" width="1409" height="1384" loading="lazy" decoding="async" alt="구멍 지름과 경계층 변위두께 비에 따른 정압 오차 그래프">
+          <figcaption>그림 1-3. 구멍 지름(d)이 경계층 변위두께(δ*)에 비해 커질수록 정압 오차(ΔCp)가 커진다 — M 0.40 평판에서 d/δ* = 0.92 · 2.81 · 5.62 · 11.23의 실측값. 다공 금속 마개는 같은 큰 구멍에서도 오차를 거의 없앤다. <span class="fig-src-line">Plentovich &amp; Gloss, NASA TP-2545 (1986), Fig 13 · NASA NTRS 공개 (PUBLIC_USE_PERMITTED)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>orifice diameter, in.</b> = 오리피스 지름 [인치] · <b>orifice diameter/boundary-layer displacement thickness</b> = 구멍 지름 ÷ 경계층 변위두께 = d/δ* · <b>porous metal</b> = 다공 금속 마개 · <b>error</b> = 압력 오차 · <b>Cp</b> = 압력계수</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (1) — 정압 탭 오차의 정의와 d/δ* 맞춤</strong><br>
+          <img src="assets/img/meas-ch01-eq01.svg" alt="식 (1)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          ΔC<sub>p</sub>는 측정 압력 p<sub>m</sub>과 참 정압 p<sub>s</sub>의 차이를 동압 q = p<sub>t</sub> − p<sub>s</sub>로 나눈 무차원 오차다. NASA TP-2545 Fig 13의 실측점 네 개(d/δ* = 0.92 · 2.81 · 5.62 · 11.23 → ΔC<sub>p</sub> = 0.005 · 0.009 · 0.016 · 0.021)를 거듭제곱으로 맞추면 지수 0.594, 계수 0.0052, R² = 0.987이 나온다. <strong>d/δ* &lt; 1이면 오차가 무시할 만하고, 5 이상이면 동압의 1 %대</strong>로 커진다. 같은 자료에서 다공 금속 마개를 끼우면 큰 구멍에서도 오차가 거의 0으로 떨어졌다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-1. 식 (1)의 기호와 단위</caption>
+            <thead><tr><th scope="col">기호</th><th scope="col">이름 (원문)</th><th scope="col">뜻</th><th scope="col">단위</th></tr></thead>
+            <tbody>
+              <tr><td>ΔC<sub>p</sub></td><td>pressure error coefficient (orifice-induced)</td><td>구멍 때문에 생긴 정압 오차 계수</td><td>무차원</td></tr>
+              <tr><td>p<sub>m</sub></td><td>measured pressure</td><td>구멍 너머 변환기가 읽은 압력</td><td>Pa</td></tr>
+              <tr><td>p<sub>s</sub></td><td>true (static) pressure</td><td>구멍이 없었다면의 참 벽면 정압</td><td>Pa</td></tr>
+              <tr><td>p<sub>t</sub></td><td>total pressure</td><td>전압(정체압)</td><td>Pa</td></tr>
+              <tr><td>q</td><td>dynamic pressure, q = p<sub>t</sub> − p<sub>s</sub></td><td>동압</td><td>Pa</td></tr>
+              <tr><td>d</td><td>orifice diameter</td><td>구멍 지름</td><td>m (mm)</td></tr>
+              <tr><td>δ*</td><td>boundary-layer displacement thickness</td><td>경계층 변위두께 — 유동이 벽에서 밀려난 두께</td><td>m (mm)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">맞춤 계수 0.0052와 지수 0.594는 NASA TP-2545 Fig 13의 M 0.40 평판 데이터에서 이 책이 최소제곱으로 구한 값이다(스크립트 tap_error()).</p>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-own1-tap-error.png" width="2400" height="1367" loading="lazy" decoding="async" alt="정압 탭 오차 ΔCp 대 d/δ* 그래프">
+          <figcaption>그림 1-4. 정압 탭 오차의 실측과 맞춤 — NASA Langley 평판 실측 네 점(M 0.40)과 거듭제곱 맞춤 ΔCp = 0.0052 (d/δ*)^0.594 (R² 0.987), 그리고 다공 금속 마개(porous plug)의 오차 거의 0. 초록 띠는 d &lt; δ* 구역이다. <span class="fig-src-line">자체 계산 · pressure_measurement_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span></figcaption>
+        </figure>
+        <h3 id="s2-3">2-3 현장 규칙 — 지름·깊이·버·위치</h3>
+        <p>이제 현장의 규칙이 보인다. 첫째, <strong>지름</strong>이다. 시험실에서 흔히 쓰는 정압 탭은 0.5~1.0밀리미터다. 너무 작으면(0.3밀리미터 아래) 먼지·기름·수증기가 막고 가공도 어려워 빠진다. 너무 크면 구멍이 경계층보다 큰 장애물이 되어 오차가 커지고, 빠른 압력 맥동이 구멍 안에서 평균화되어 사라진다. 원칙은 <strong>구멍 지름을 경계층 변위두께보다 작게</strong> 잡는 것이고, 그래서 초음속·박리 직후처럼 경계층이 얇은 곳에서는 0.3~0.5밀리미터가 흔하다.</p>
+        <p>둘째, <strong>깊이와 모서리</strong>다. 구멍은 벽면에 수직(90°)으로 뚫고, 안쪽에 턱·모따기(chamfer)·둥글림이 생기지 않게 한다. 라이브시 등(1962)은 깊은 구멍은 양(+)의 오차, 넓은 공동 배후의 얕은 구멍은 음(−)의 오차를 주며, 버만 깨끗이 제거하면 비교적 얕은 구멍이 참값에 가깝다고 보고했다. 미세 가공으로 뚫은 다음 안쪽 입구를 리머(reamer)나 연마로 매끈하게 다듬되, <strong>과하게 연마해 모서리를 둥글게 깎으면 그것도 오차를 만든다</strong> — 초음속에서는 날카로운 90도 모서리가 정답이고, 연마는 버만 제거하고 각은 유지해야 한다.</p>
+        <p>셋째, <strong>버(burr)</strong>다. 드릴로 뚫으면 안쪽이나 바깥쪽 가장자리에 아주 작은 금속 털이 밀려 나온다. 눈으로 보면 사포로 한 번 문지른 듯하지만, 초음속 흐름에게 0.1밀리미터의 돌출은 마하 2에서 몇 퍼센트의 압력 오차를 만들 만큼 큰 장애물이다. 버가 상류(흐름이 먼저 닿는 쪽) 가장자리에 있으면 유동이 부딪혀 작은 경사 충격파와 박리를 만들고, 하류 쪽에 있으면 구멍 위를 건너다니는 흐름이 구멍 안에 소용돌이를 만들어 압력을 낮춰 읽힌다. 그래서 버 제거(deburring)는 「하면 좋은 것」이 아니라 <b>필수 공정</b>이다. 구멍을 뚫은 뒤 입구 안쪽을 확대경이나 보어스코프로 들여다보고, 비슷한 지름의 핀으로 살짝 긁거나 연마 페이스트로 다듬은 다음, 압축공기로 씻어 낸다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f07-printed-taps.jpg" width="2400" height="2048" loading="lazy" decoding="async" alt="3D 프린팅 풍동 모델의 일체형 정압 탭과 실리콘 튜브">
+          <figcaption>그림 1-5. 적층 가공(3D 프린팅)으로 만든 풍동 모델과 일체형 정압 탭 — (a)(c) 모델 형상과 탭 배치, (b) 시험부에 설치한 모델, (d) 모델 아래로 빠져나온 수십 가닥의 실리콘 튜브가 압력 스캐너로 이어진다. 탭은 표면에 수직으로 뚫고 지름 0.7 mm로 설계했다. <span class="fig-src-line">Moioli et al., <i>Aerospace</i> 6(10) 113 (2019), Fig 1 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>fuselage</b> = 동체 · <b>péniche</b> = 펜니시(모델을 받치는 받침 기둥) · <b>WT/A</b> = 시험 풍동(WT-A) · <b>integrated pressure taps</b> = 모델 안에 일체로 넣은 정압 탭 · <b>silicon tubes</b> = 실리콘 튜브(도압관) · <b>acquisition system</b> = 데이터 수집 장치</span></figcaption>
+        </figure>
+        <p>넷째, <strong>위치와 주변</strong>이다. 정압 탭은 벽면의 곡률이나 모서리, 다른 구멍, 용접 자국에서 충분히 떨어진 매끈한 곳에 둔다. 흐름 방향으로는 충격파가 닿는 자리나 경계층이 갈라지는 자리를 피하고, 주위에 볼트 머리·센서 보스 같은 돌출물이 없는 곳을 고른다. 같은 단면의 반대편에 구멍을 하나 더 뚫어 두면 두 압력이 거의 같아야 한다 — 다르면 흐름이 비대칭이거나 구멍 하나가 막혔거나 버가 있다는 증거다. 시험 전에 구멍에 압축공기를 불어 넣어 뚫려 있는지 확인하고, 기름·먼지·연소 잔여물이 조금만 막아도 응답이 느려지고 값이 틀어진다고 기억하자.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-2. 정압 탭 설계·점검 기준 — 현장에서 바로 쓰는 숫자</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">깨지면 생기는 일</th><th scope="col">현장 확인</th></tr></thead>
+            <tbody>
+              <tr><td>지름 d</td><td>0.5~1.0 mm (하한 0.3 mm). 경계층이 얇으면 d &lt; δ* 권장, 고속·고레이놀즈 풍동은 다공 마개 고려</td><td>막힘(d &lt; 0.3 mm) 또는 ΔC<sub>p</sub> 1 %대(d/δ* &gt; 5)</td><td>드릴 규격 기록, 확대경·보어스코프</td></tr>
+              <tr><td>깊이·각</td><td>벽면에 수직 90°, 턱·모따기·둥글림 없음, 깊이 ≥ 2d(얕으면 음의 오차 위험)</td><td>음의 오차, 와류·박리</td><td>단면 사진, 리머 자국 확인</td></tr>
+              <tr><td>모서리</td><td>버 완전 제거 · 모서리 각은 날카롭게 유지</td><td>충격파·박리로 ±수 % 오차</td><td>보어스코프, 핀·연마 페이스트, 압축공기</td></tr>
+              <tr><td>위치</td><td>곡률·모서리·용접 자국·다른 탭에서 이격, 충격파·박리점 회피</td><td>국소 압력 구배를 잘못 읽음</td><td>반대편 탭과 값 비교(같아야 함)</td></tr>
+              <tr><td>막힘</td><td>시험 전 압축공기로 뚫림 확인, 시험 후 세척</td><td>응답 지연, 값 드리프트</td><td>탭마다 압력의 계단 응답 시간 기록</td></tr>
+              <tr><td>고레이놀즈</td><td>d/δ* &gt; 4~5면 다공 금속 마개(porous plug) 또는 구멍 축소</td><td>ΔC<sub>p</sub> 0.016~0.021 (Fig 1-3)</td><td>대형 풍동·비행 레이놀즈 시험</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">d/δ* 기준은 NASA TP-2545(1986), 버·모서리 기준은 라이브시 등(1962)과 4편 3장의 현장 지침을 합친 것이다.</p>
+        </figure>
+        <h3 id="s2-4">2-4 고레이놀즈 풍동과 다공 금속 마개</h3>
+        <p>마지막으로 <strong>경계층이 얇은 고레이놀즈 풍동</strong>을 조심하자. NASA TP-2545가 던진 핵심 질문이 그것이었다 — 전음속 극저온 풍동(NTF)처럼 경계층 변위두께가 일반 풍동의 10분의 1인 곳에서는, 0.5밀리미터 탭도 d/δ*가 수십에서 100이 될 수 있다. 연구소는 그래서 큰 구멍에 <strong>다공 금속 마개</strong>를 끼워 오차를 없앴고, 이 마개는 둥글지 않거나 버·모따기가 있는 구멍이 만드는 오차도 함께 없앴다. 다만 마개를 꼭 표면과 같은 높이로 맞춰야 하고(비행 전 10 % 코드 이내에서 효과가 뚜렷), 응답 시간과 하류 영향도 확인해야 한다.</p>
+
+        <h2 id="sec3">3. 도압관과 캐비티 — 늦추고 울리는 관</h2>
+        <h3 id="s3-1">3-1 그림 먼저 — 관–공동을 공명기로 본다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f08-helmholtz-pitot.png" width="2007" height="973" loading="lazy" decoding="async" alt="피토관과 압력 센서의 헬름홀츠 공명기 모형과 치수">
+          <figcaption>그림 1-6. 피토관과 압력 변환기를 하나의 헬름홀츠 공명기로 본 모형 — 왼쪽 청록색이 목(neck, Ø1.3→Ø0.9 mm, 길이 17 mm), 오른쪽 빨간색이 공동(cavity, Ø0.5·Ø1.2 mm, 길이 4.5+3+3 mm). 저자는 이 구조를 관 한쪽 끝이 열린 모형(1/4파장)과 관–공동 모형(헬름홀츠)으로 각각 계산해 3.2 kHz와 6.4 kHz의 공명을 예측했고, 실제 계측에서 3.4 kHz 부근의 봉우리를 관측했다. <span class="fig-src-line">Pieniążek et al., <i>Sensors</i> 23(5) 2843 (2023), Fig 7 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Neck</b> = 목(가는 관 구간) · <b>Cavity</b> = 공동(부피 V) · <b>Ø</b> = 지름 [mm] · <b>Helmholtz resonator</b> = 헬름홀츠 공명기</span></figcaption>
+        </figure>
+        <p>정압 탭에서 변환기까지 압력을 실어 나르는 관이 <strong>도압관</strong>(pressure tubing, impulse line)이다. 2장의 차압식 유량계에서도 말했지만, 이 관은 신호에 두 가지를 한다 — <strong>늦추고(lag), 울린다(ring)</strong>. 그리고 변환기를 벽 아래에 묻으면(리세스 장착) 그 공동이 또 하나의 공명기를 만든다.</p>
+        <h3 id="s3-2">3-2 두 공명 — 1/4파장과 헬름홀츠(식 2)</h3>
+        <p>두 공명은 같은 관–공동 시스템의 두 극한이다. <strong>공동 부피가 관 부피보다 훨씬 작을 때</strong>(V ≪ AL) 관은 한쪽 끝이 열린 막힌 관, 곧 오르간 파이프처럼 <strong>1/4파장</strong>으로 울린다 — 길이 L이면 f<sub>1</sub> = c/(4L)이고 홀수배(f<sub>3</sub> = 3c/(4L), f<sub>5</sub> = 5c/(4L))로 이어진다. 공기 중 음속 340 m/s로 길이 1미터 관은 약 85헤르츠, 0.3미터 관은 약 284헤르츠다. <strong>반대로 공동이 짧은 목(구멍) 뒤에 있을 때</strong>(리세스 장착, 센서 앞 구멍)는 <strong>헬름홀츠 공명기</strong>가 되어 f<sub>H</sub> = (c/2π)√(A/(V·L<sub>eff</sub>))로 준다. 여기서 A는 목의 단면적, L<sub>eff</sub> = h + 1.7r은 목 길이에 끝 보정을 더한 유효 길이다.</p>
+        <div class="callout">
+          <strong>식 (2) — 관–공동의 두 공명 — 1/4파장과 헬름홀츠</strong><br>
+          <img src="assets/img/meas-ch01-eq02.svg" alt="식 (2)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          L은 관 길이, c는 관 속 유체의 음속(공기 20 °C에서 343 m/s), A는 목 단면적 πd²/4, V는 공동 부피, h는 목(리세스) 깊이, r은 목 반지름이다. 1/4파장 식은 공동이 작을 때(도압관), 헬름홀츠 식은 목이 짧고 공동이 클 때(리세스 장착 센서 앞) 성립한다. 1 m·Ø1 mm 관에 0.1 cm³ 변환기 캐비티를 달면 관 부피(AL = 785 mm³)가 공동(100 mm³)보다 커서 1/4파장형이 맞고, f<sub>1</sub> = 85 Hz다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-3. 식 (2)의 기호와 단위</caption>
+            <thead><tr><th scope="col">기호</th><th scope="col">이름 (원문)</th><th scope="col">뜻</th><th scope="col">단위</th></tr></thead>
+            <tbody>
+              <tr><td>f<sub>1</sub></td><td>fundamental resonance frequency</td><td>막힌 관의 기본(1/4파장) 공명 주파수</td><td>Hz</td></tr>
+              <tr><td>f<sub>n</sub></td><td>n-th odd resonance</td><td>(2n−1)배 고조파 공명 주파수</td><td>Hz</td></tr>
+              <tr><td>c</td><td>speed of sound</td><td>관 속 유체의 음속 (공기 20 °C 343 m/s)</td><td>m/s</td></tr>
+              <tr><td>L</td><td>tube length</td><td>도압관 길이</td><td>m</td></tr>
+              <tr><td>A</td><td>neck cross-sectional area</td><td>목(구멍) 단면적 πd²/4</td><td>m²</td></tr>
+              <tr><td>V</td><td>cavity volume</td><td>센서 앞 공동의 부피(스크린·가스 체적 포함)</td><td>m³</td></tr>
+              <tr><td>h</td><td>neck length (recess depth)</td><td>목 길이 = 리세스 깊이</td><td>m (mm)</td></tr>
+              <tr><td>r</td><td>neck radius</td><td>목 반지름 d/2</td><td>m (mm)</td></tr>
+              <tr><td>L<sub>eff</sub></td><td>effective neck length</td><td>L<sub>eff</sub> = h + 1.7r (플랜지 없는 끝 보정)</td><td>m (mm)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">끝 보정 계수 1.7은 플랜지 없는 원형 개구의 표준값(음향학 문헌)이다.</p>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-own3-tubing-response.png" width="2400" height="1075" loading="lazy" decoding="async" alt="도압관 1/4파장 공명 주파수와 계단 응답 그래프">
+          <figcaption>그림 1-7. 도압관의 공명과 응답 — (a) 막힌 관의 1/4파장 공명 f1(굵은 실선)과 3차·5차 고조파(f3, f5)를 관 길이에 대해 그렸다. 1 m에서 85 Hz, 0.3 m에서 284 Hz다. 분홍 띠는 연소 불안정 1~20 kHz 대역. (b) 같은 계단 압력 입력에 대한 합성 응답 — 짧은 관 0.15 m는 빨리 오르고 빨리 정착하지만, 1 m 관은 늦게 오르고 85 Hz에서 오래 울린다. <span class="fig-src-line">자체 계산 · pressure_measurement_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span></figcaption>
+        </figure>
+        <p>그림 1-7의 (a)가 실무 규칙을 그대로 보여 준다. <strong>관이 길수록 공명 주파수는 내려온다.</strong> 1미터 관은 85헤르츠에서 울리므로, 시험에서 80~90헤르츠의 압력 맥동을 보고 싶었다면 도압관이 그 맥동을 몇 배로 부풀려 보여 줄 수 있다. 관을 0.3미터로 줄이면 기본 공명이 284헤르츠로 올라가고, 0.15미터면 567헤르츠, 3차 공명까지 따져도 1.7킬로헤르츠가 된다. 그래서 현장 기준은 <strong>도압관을 짧게(가급적 1미터 이내), 안지름은 되도록 굵게(1~2밀리미터 이상), 변환기는 정압 탭 가까이에</strong> 단다. 남는 관을 돌돌 말아 묶어 두는 것은 지연과 공진을 둘 다 키우는 나쁜 습관이고, 관 길이를 정할 때는 시험에서 예상되는 맥동 주파수(연소 불안정 1~수 킬로헤르츠, 펌프 맥동 수십~수백 헤르츠)를 먼저 적어 두고, 그 근처에 공명이 오지 않게 길이를 고른다.</p>
+        <h3 id="s3-3">3-3 점성 지연 — 식 (3)</h3>
+        <p>응답이 <strong>늦어지는</strong> 몫은 따로 있다. 변환기 앞에는 압력을 받는 작은 다이어프램과 일정한 부피의 캐비티가 있고, 도압관에도 유체가 가득 차 있다. 압력이 계단처럼 오르면 그 변화가 관 속 유체를 밀어 캐비티 부피를 줄여 주어야 변환기가 새 압력을 읽는다. 관이 길고 가늘수록, 이음부(티·밸브·어댑터)의 부피가 클수록 밀어 넣어야 할 유체가 많고 길목이 좁아 시간이 오래 걸린다. 저주파에서는 이것이 1차 지연(시정수 τ)으로 나타나고, 가스의 점성과 압축성을 넣으면 τ = 128μLV/(πd⁴p̄)다 — <strong>지름의 네제곱에 반비례</strong>하므로 관을 조금만 가늘게 해도 지연이 급격히 늘어난다.</p>
+        <div class="callout">
+          <strong>식 (3) — 도압관의 점성 지연과 차단 주파수</strong><br>
+          <img src="assets/img/meas-ch01-eq03.svg" alt="식 (3)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          μ는 유체 점성계수(공기 20 °C에서 1.81×10⁻⁵ Pa·s), L은 관 길이, V는 공동 부피, d는 관 안지름, p̄는 절대 압력이다. 1 m·Ø1 mm 관에 0.1 cm³ 캐비티, 대기압이면 τ = 0.73 ms로 차단 주파수(진폭 −3 dB) f<sub>c</sub> ≈ 219 Hz다. 관 지름을 절반(Ø0.5 mm)으로 줄이면 τ가 16배(11.6 ms, f<sub>c</sub> 14 Hz)로 늘어난다. 그러므로 「굵고 짧게」는 권고가 아니라 식이 요구하는 조건이다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-4. 식 (3)의 기호와 단위</caption>
+            <thead><tr><th scope="col">기호</th><th scope="col">이름 (원문)</th><th scope="col">뜻</th><th scope="col">단위</th></tr></thead>
+            <tbody>
+              <tr><td>τ</td><td>time constant</td><td>도압관·캐비티의 1차 지연 시정수</td><td>s (ms)</td></tr>
+              <tr><td>μ</td><td>dynamic viscosity</td><td>유체 점성계수 (공기 20 °C 1.81×10⁻⁵)</td><td>Pa·s</td></tr>
+              <tr><td>L</td><td>tube length</td><td>도압관 길이</td><td>m</td></tr>
+              <tr><td>V</td><td>cavity volume</td><td>변환기 캐비티와 이음부의 총 부피</td><td>m³ (cm³)</td></tr>
+              <tr><td>d</td><td>tube inner diameter</td><td>도압관 안지름</td><td>m (mm)</td></tr>
+              <tr><td>p̄</td><td>mean absolute pressure</td><td>관 속 평균 절대 압력(게이지압이 아님)</td><td>Pa</td></tr>
+              <tr><td>f<sub>c</sub></td><td>cut-off frequency (−3 dB)</td><td>진폭이 1/√2로 떨어지는 차단 주파수</td><td>Hz</td></tr>
+              <tr><td>f</td><td>frequency</td><td>맥동 주파수</td><td>Hz</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">Bergh &amp; Tijdeman(1965)의 저주파 한계식. 높은 주파수에서는 관 안 음파 전파(1/4파장)가 지배한다.</p>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f09-probe-cavity.png" width="2400" height="1934" loading="lazy" decoding="async" alt="정압 프로브 내부 공동 구조와 스피커 교정 장치">
+          <figcaption>그림 1-8. 정압 프로브 안의 공동과 동적 교정 장치 — 위는 스피커로 압력 맥동을 만들어 프로브 끝에 넣고 프로브 안 센서로 읽는 구성, 아래는 정압 프로브(노란 줄무늬)와 맥동 압력 센서(초록) 사이의 공동(파란 원)을 확대한 것이다. D1·L1은 센서 앞 목의 지름과 길이, D2·L2는 공동의 지름과 길이다. <span class="fig-src-line">Wang et al., <i>Dynamics</i> 5(1) 1 (2025), Fig 1 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Speaker</b> = 스피커(압력 맥동원) · <b>Power amplifier</b> = 전력 증폭기 · <b>Signal generator</b> = 신호 발생기 · <b>Signal acquisition system</b> = 신호 수집 시스템 · <b>Static Pressure Probe</b> = 정압 프로브 · <b>Cavity between Probe and Sensor</b> = 프로브와 센서 사이의 공동 · <b>Pulsating Pressure Sensor</b> = 맥동 압력 센서 · <b>D1, L1</b> = 센서 앞 목의 지름·길이 · <b>D2, L2</b> = 공동의 지름·길이</span></figcaption>
+        </figure>
+        <p>그림 1-8의 연구는 이 공동이 <strong>2차 언더댐프 시스템</strong>처럼 행동함을 보였다 — 특징 주파수 아래에서는 맥동을 오히려 <strong>증폭</strong>하고, 위에서는 감쇠시킨다. 저자들은 공동 기하(목 지름 D1·길이 L1, 공동 지름 D2·길이 L2) 중 <strong>목 지름이 특징 주파수와 증폭비에 가장 큰 영향</strong>을 준다고 정리했고, 헬름홀츠 식을 바탕으로 정압 프로브의 특징 주파수를 예측하는 반경험식을 제시했다. 현장의 뜻은 분명하다 — 동적 압력용 프로브를 살 때는 센서 사양서가 아니라 <strong>프로브 속 공동의 D1·L1·D2·L2</strong>까지 받아 적고, 스피커·충격파관으로 맥동 교정을 해서 그 공동의 전달 함수를 확인해야 한다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-5. 도압관·공동 설계 선택표 — 상황별 권장</caption>
+            <thead><tr><th scope="col">상황</th><th scope="col">도압관</th><th scope="col">주의점</th><th scope="col">대안</th></tr></thead>
+            <tbody>
+              <tr><td>평균 정압·느린 추세</td><td>길어도 됨(1 m 안팎), 지름 1~2 mm</td><td>공명은 평균에 거의 영향 없음</td><td>스너버(가늘거나 다공질)로 맥동·스파이크 제거</td></tr>
+              <tr><td>연소 불안정 1~20 kHz</td><td>≤ 0.3 m·Ø2 mm 이상, 변환기를 벽에 최근접</td><td>f<sub>1</sub>·f<sub>3</sub>이 관심 대역에 들어오면 봉우리를 불안정으로 오인</td><td>고주파 압전(플러시 장착)만 사용, 도압관은 제거</td></tr>
+              <tr><td>수백 Hz 맥동(펌프·팬)</td><td>≤ 0.5~1 m, 굵게, 이음부 최소화</td><td>τ·f<sub>c</sub>(식 3), U자·코일 배관 금지</td><td>차압 변환기를 탭 바로 옆에 부착</td></tr>
+              <tr><td>액체 라인</td><td>변환기 쪽으로 1:10 상향 구배</td><td>기포 한 덩어리가 스펀지처럼 압력을 흡수</td><td>높은 끝에 블리드 밸브, 시험 전 공기 빼기</td></tr>
+              <tr><td>기체 라인</td><td>낮은 쪽에 드레인</td><td>응축수 고임 → 정수두 오차</td><td>시험 전 드레인 확인</td></tr>
+              <tr><td>고온 가스(연소실)</td><td>그리스 충진 포트 + 짧은 관</td><td>슬래그·그을음 막힘, 포트 공명</td><td>약한 He/N<sub>2</sub> 퍼지, 포트 길이 최소(별책 1 5장 8절)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">스너버는 평균 정압·느린 추세에만 쓴다. 맥동을 봐야 하는 곳에 스너버를 달면 신호가 죽는다.</p>
+        </figure>
+        <h3 id="s3-4">3-4 현장 도구 — 스너버·블리딩·드레인</h3>
+        <p>현장의 나머지 도구들도 기억하자. <strong>스너버</strong>(snubber)는 변환기 앞에 끼우는 아주 작은 구멍(가늘거나 다공질 금속)으로, 압력 스파이크로부터 다이어프램을 보호하고 맥동·공진을 깎아 준다. 대신 좁은 목이 응답을 늦추므로, 평균 정압이나 느린 추세를 재는 곳에만 쓰고, 연소실 압력처럼 수 킬로헤르츠 맥동을 보아야 하는 곳에서는 쓰지 않거나 그 주파수 응답을 미리 확인한다. <strong>블리딩</strong>(bleeding, 공기 빼기)은 액체를 재는 도압관에서 가장 흔한 실수를 막는다 — 액체 라인에 기포가 한 덩어리 끼면 응답이 몇 배로 느려지고, 높은 곳에 고인 기포는 정수두 차만큼 오차를 만든다. 액체 라인은 배관을 변환기 쪽으로 살짝 올려 가며(1:10 구배) 높은 끝에 블리드 밸브를 달아 공기를 빼고, 기체 라인에는 응축수가 생길 수 있으므로 낮은 쪽에 드레인(drain) 밸브를 둔다. 시험 전에 블리드 밸브를 잠깐 열어 맑은 액체가 나오는지 보는 것이 기본 절차다.</p>
+
+        <h2 id="sec4">4. 피토관과 키엘 프로브 — 정체압을 읽는다</h2>
+        <h3 id="s4-1">4-1 그림 먼저 — 정체압을 읽는 관</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f01-pitot-config.png" width="2400" height="1070" loading="lazy" decoding="async" alt="피토관의 전압 포트와 정압 포트 구성">
+          <figcaption>그림 1-9. 피토관 방식의 정압·전압 동시 측정 구성 — 노란 화살표가 흐름(가스 입력), 주황색 타원이 정체점의 전압(총압) 포트, 초록색 타원이 관 옆면의 정압 포트, 둘 다 센서로 이어진다. <span class="fig-src-line">Bílek et al., <i>Sensors</i> 25(20) 6291 (2025), Fig 2 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Gas input</b> = 가스 유입(흐름) · <b>Total pressure</b> = 전압(정체압, 총압) · <b>Static pressure</b> = 정압 · <b>Sensor</b> = 압력 센서</span></figcaption>
+        </figure>
+        <p>벽면 정압 탭이 「흐르는 유체가 벽을 미는 압력」을 읽는다면, <strong>피토관</strong>(Pitot tube — 프랑스 공학자 앙리 피토 Henri Pitot, 1732)은 흐름을 정면으로 받아 <strong>정체점(stagnation point)</strong>에서 멈춘 유체의 압력, 곧 <strong>정체압</strong>(stagnation pressure, 停滯壓 · total pressure, 全壓 · 總壓)을 읽는다. 그림 1-9처럼 관 끝 정면의 구멍이 총압을, 관 옆면에 뚫은 구멍이 정압을 읽으면 두 압력의 차가 <strong>동압</strong> q = p<sub>t</sub> − p<sub>s</sub>이고, 거기서 속도를 얻는다.</p>
+        <h3 id="s4-2">4-2 아음속과 초음속 — 식 (4)</h3>
+        <p>아음속에서는 베르누이–등엔트로피 관계가 그대로 통한다. 정체압과 정압의 비는 <strong>p₀/p = (1 + (γ−1)M²/2)<sup>γ/(γ−1)</sup></strong>이고, γ = 1.4면 p₀/p = (1 + 0.2M²)<sup>3.5</sup>이다. 뒤집으면 <strong>M² = 5[(p₀/p)<sup>2/7</sup> − 1]</strong>이다. 그런데 <strong>초음속에서는 이 식을 쓸 수 없다.</strong> 피토관 앞에 <strong>수직 충격파</strong>(normal shock)가 서고, 충격파는 전압의 상당 부분을 엔트로피로 없애 버리기 때문이다. 피토관이 읽는 값은 자유류의 등엔트로피 정체압 p₀가 아니라 <strong>충격파 뒤의 정체압 p<sub>t2</sub></strong>다. 이것을 앞의 정압 p₁으로 나눈 식이 <strong>Rayleigh–Pitot 식</strong>(NACA Report 1135 식 100)이다.</p>
+        <div class="callout">
+          <strong>식 (4) — 피토관 — 아음속 등엔트로피 식과 초음속 Rayleigh–Pitot 식</strong><br>
+          <img src="assets/img/meas-ch01-eq04.svg" alt="식 (4)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          γ는 비열비(공기 1.4), M은 자유류 마하수, p는 정압, p₀는 등엔트로피 정체압, p<sub>t2</sub>는 수직 충격파 뒤 정체압(피토관이 읽는 값), p₁은 충격파 앞 정압이다. γ = 1.4에서 초음속 식은 (6M²/5)<sup>3.5</sup>·(6/(7M²−1))<sup>2.5</sup>가 된다. M 5에서 p<sub>t2</sub>/p₁ = 32.65인데 등엔트로피 p₀/p₁은 529.1 — <strong>16배나 다르다</strong>. 그러므로 초음속 풍동에서 피토압을 등엔트로피 식으로 뒤집으면 마하수를 크게 틀린다(=동압을 과대평가).
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-6. 식 (4)의 기호와 단위</caption>
+            <thead><tr><th scope="col">기호</th><th scope="col">이름 (원문)</th><th scope="col">뜻</th><th scope="col">단위</th></tr></thead>
+            <tbody>
+              <tr><td>M</td><td>Mach number</td><td>자유류 마하수 V/a</td><td>무차원</td></tr>
+              <tr><td>γ</td><td>ratio of specific heats</td><td>비열비 c<sub>p</sub>/c<sub>v</sub> (공기 1.4)</td><td>무차원</td></tr>
+              <tr><td>p</td><td>static pressure</td><td>자유류(또는 충격파 앞) 정압 p₁</td><td>Pa</td></tr>
+              <tr><td>p₀</td><td>stagnation (total) pressure, isentropic</td><td>등엔트로피 정체압</td><td>Pa</td></tr>
+              <tr><td>p<sub>t2</sub></td><td>stagnation pressure behind normal shock</td><td>수직 충격파 뒤 정체압 = 초음속 피토관이 읽는 압력</td><td>Pa</td></tr>
+              <tr><td>p₀/p₁</td><td>isentropic pressure ratio</td><td>아음속 피토–정압 비</td><td>무차원</td></tr>
+              <tr><td>p<sub>t2</sub>/p₁</td><td>Rayleigh–Pitot pressure ratio</td><td>초음속 피토–정압 비</td><td>무차원</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">NACA Report 1135, Equations, Tables, and Charts for Compressible Flow (1953) 식 (100).</p>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-own2-rayleigh-pitot.png" width="2400" height="1072" loading="lazy" decoding="async" alt="Rayleigh-Pitot 압력비와 등엔트로피 정체압 비, 충격파 전압 손실 그래프">
+          <figcaption>그림 1-10. 초음속 피토관이 읽는 압력 — (a) Rayleigh–Pitot 비 pt2/p1(파랑 실선)과 등엔트로피 p0/p1(회색 점선)을 마하수에 대해 세로 로그 눈금으로 그렸다. M 2에서 5.64 대 7.82, M 5에서 32.65 대 529.1, M 10에서 129.2 대 42,439다. (b) 수직 충격파가 지워 버리는 전압의 몫 pt2/pt1 — M 5에서 6.2 %, M 10에서 0.3 %만 남는다. <span class="fig-src-line">자체 계산 · pressure_measurement_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span></figcaption>
+        </figure>
+        <p>그림 1-10이 왜 그런지 보여 준다. 마하 1에서는 두 식이 만나지만, 마하 2에서 이미 5.64 대 7.82로 벌어지고 마하 5에서는 32.65 대 529.1, 마하 10에서는 129 대 42,439로 <strong>수백 배</strong> 차이가 난다. (b)는 그 이유다 — 수직 충격파를 지나면 전압은 M 2에서 72 %, M 3에서 33 %, M 5에서 6.2 %, M 10에서 0.3 %만 남는다. 그래서 초음속 시험에서 「피토압 비」표를 볼 때는 <strong>어느 식의 표인지</strong>(등엔트로피 p₀/p인지, Rayleigh–Pitot p<sub>t2</sub>/p₁인지)를 반드시 확인하고, 마하수 역산에는 반드시 Rayleigh–Pitot 식을 쓴다.</p>
+        <h3 id="s4-3">4-3 키엘 프로브와 차폐 전압관</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f03-kiel-probe.png" width="1624" height="1015" loading="lazy" decoding="async" alt="미소 키엘 프로브의 치수 도면">
+          <figcaption>그림 1-11. 미소 키엘 프로브의 도면 — 지름 0.254 mm 계측관(measurement tube)을 지름 1.65 mm·길이 약 3.2 mm의 바늘관(shroud) 안에 넣고 앞전을 45°로 모따기했다. 관과 바늘관의 개구는 중심선에 수직이다. <span class="fig-src-line">Wellborn &amp; Okiishi, NASA CR-198536 (1996), Fig B.3 · NASA NTRS 공개 (PUBLIC_USE_PERMITTED)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>MEASUREMENT TUBE (0.010 in. DIA.)</b> = 계측관(전압을 읽는 안쪽 관, 지름 0.254 mm) · <b>OPENING</b> = 개구 · <b>SHIELD</b> = 바늘관(차폐 외관) · <b>FILLET WELD</b> = 필릿 용접</span></figcaption>
+        </figure>
+        <p>피토관은 흐름에 정확히 정렬했을 때만 정확하다. 흐름이 몇 도만 기울어도 관 끝에 비스듬한 충격파·박리가 생겨 압력이 떨어진다. 그래서 <strong>키엘 프로브</strong>(Kiel probe — 독일 연구자 G. Kiel, 1935)는 피토관을 <strong>차폐 외관(shroud)</strong> 안에 넣어, 들어오는 흐름을 관 축 방향으로 바로잡아 준다. 외관 안의 벤투리 모양 입구가 유동을 축으로 꺾어 주므로 <strong>±40~45°의 큰 유동 각도에서도 전압을 그대로 읽는다</strong>. 대신 외관이 피토관 지름의 2~3배라 <strong>공간 분해능이 나쁘고</strong>, 벽이나 큰 구배가 있는 경계층에서는 외관 자체가 흐름을 막아 오차를 만든다. NASA CR-198536의 미니어처 키엘(그림 1-11)은 계측관 0.254 mm를 1.65 mm 외관에 넣어 가능한 한 가늘게 만든 예이고, 저자들은 이 프로브를 교정하지 않고 쓰되 넓은 각도에서 전압을 바르게 읽는지 확인만 했다 — 그리고 이상하면 <em>창던지기용</em>으로 썼다는 문장이 이 보고서의 유머다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f04-shielded-tube.png" width="2283" height="1320" loading="lazy" decoding="async" alt="곡면 벤투리 입구를 가진 차폐 전압관의 단면도">
+          <figcaption>그림 1-12. 초음속용 차폐 전압관(키엘형) 단면 — 지름 1인치 외관 안에 계측관을 두고, 입구는 곡면 벤투리(표준 키엘은 원뿔형)이며 외관 벽을 따라 통기 구멍 24개(0.25인치)를 뚫어 뒤쪽으로 직접 통하던 것을 옆벽으로 돌려 붐(boom) 끝 장착을 가능하게 했다. 통기 면적은 정면적의 1.5배다. <span class="fig-src-line">Gracey, Pearson &amp; Russell, NACA RM L51K19 (1952), Fig 1 · NASA NTRS 공개 (PUBLIC_USE_PERMITTED)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Section view of shielded total-pressure tube</b> = 차폐 전압관 단면도 · <b>Instrumentation hole</b> = 계측관 구멍 · <b>strut</b> = 지지대(스트럿) · <b>shroud</b> = 차폐 외관 · <b>24 holes DIA. Y/S in. (area = 1.5 × entrance area)</b> = 지름·간격이 표시된 통기 구멍 24개(면적 = 입구 면적의 1.5배)</span></figcaption>
+        </figure>
+        <p>그림 1-12는 NASA 랭글리의 그레이시 등(1952)이 초음속·천음속에서 시험한 차폐 전압관이다. 1935년 키엘의 원뿔형 입구를 <strong>곡면 벤투리 입구</strong>로 바꾸고, 외관 안의 통기를 뒤쪽 직선이 아니라 <strong>외관 벽을 따라 뚫은 구멍</strong>으로 돌려, 지지대 끝에 정면 장착할 수 있게 만들었다(스핀들 장착의 진동 문제를 피하려는 것). 결과는 「곡면 입구가 원뿔형보다 기울기에 둔감하고, 가장 둔한 입구가 가장 둔감했으며, 임계각(전압 오차가 충격압의 1 %가 되는 각)은 마하 0.26에서 ±63.2°까지 늘었다」는 것이었다.</p>
+        <h3 id="s4-4">4-4 피토관의 현장 함정 — 관 공명과 보정계수</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f18-ludwieg-pitot.jpg" width="2400" height="2124" loading="lazy" decoding="async" alt="마하 7 루드비히관의 이동 피토 프로브 장치">
+          <figcaption>그림 1-13. 마하 7 루드비히관의 이동 피토 프로브 장치 — 시험부(Test Section) 위 리니어 액추에이터로 피토 프로브를 457 mm 폭으로 이동한다. 이 연구는 1.7 mm 관 안 50 mm 뒤에 Kulite XCQ-062를 넣어 피토압을 쟀으며, 저자들은 그 관 공명을 6.6 kHz로 계산했다. <span class="fig-src-line">Hoffman et al., <i>Aerospace</i> 10(5) 463 (2023), Fig 3 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Linear Actuator</b> = 리니어 액추에이터(이송 장치) · <b>Mach 7</b> = 마하 7 유동 방향 · <b>Test Section</b> = 시험부 · <b>Pitot Probe</b> = 피토 프로브 · <b>457 mm</b> = 이송 범위·시험부 치수</span></figcaption>
+        </figure>
+        <p>피토관의 현장 함정을 정리하자. ① <strong>정렬</strong> — 요(yaw)·피치(pitch) 모두. 피토관은 ±5~10°를 벗어나면 오차가 커지고, 초음속에서는 관 앞의 <strong>보우 충격파</strong>와 경사 충격파가 생겨 읽는 압력 자체가 달라진다. ② <strong>막힘</strong> — 관 입구는 지름 1~2 mm의 가는 구멍이다. 먼지, 얼음, 액체 방울, 곤충이 막으면 값이 멈춘다. 비행 전 「피토 커버」를 확인하는 이유이고, 시험장에서는 시험 전후 <strong>압축공기로 뚫림을 확인</strong>하고 머리카락 굵기의 핀으로 확인한다. ③ <strong>응답</strong> — 피토관은 결국 <strong>도압관 + 변환기</strong>다. 그림 1-13처럼 관 안 50 mm 뒤에 센서를 넣으면 관 공명이 6.6 kHz에 앉고, 관 밖에 두면 관 길이 178 mm에서 공명이 310~600 Hz로 내려온다. ④ <strong>충격압 보정</strong> — 아음속에서는 마하수와 함께 <strong>충격압</strong>(impact pressure) q<sub>c</sub> = p₀ − p를 쓰기도 한다. 이때 「p₀ = p + C<sub>d</sub>·q<sub>c</sub>」처럼 <strong>프로브 보정계수 C<sub>d</sub></strong>(1.0에 가깝지만 1.001~1.03)를 곱한다. 교정 성적서에 C<sub>d</sub>와 레이놀즈·마하 의존성이 적혀 있는지 확인한다. ⑤ <strong>응축수</strong> — 기체 라인에 물이 고이면 정압·전압 둘 다 틀어지므로 낮은 곳에 드레인을 둔다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-7. 압력 프로브 비교 — 무엇을 읽고 어디서 실패하는가</caption>
+            <thead><tr><th scope="col">프로브</th><th scope="col">읽는 것</th><th scope="col">각도 내성</th><th scope="col">강점</th><th scope="col">약점·실패</th></tr></thead>
+            <tbody>
+              <tr><td>피토관(정압+전압)</td><td>p<sub>t</sub> − p<sub>s</sub> → M·V</td><td>±5~10°</td><td>가장 단순, 표준 교정</td><td>정렬 민감, 막힘, 초음속에선 Rayleigh–Pitot 필요</td></tr>
+              <tr><td>키엘 프로브</td><td>전압 p<sub>t</sub>만</td><td>±40~60°</td><td>각도에 둔감, 교정 거의 불필요</td><td>외관 크기 → 공간 분해능 나쁨, 벽 근처 오차</td></tr>
+              <tr><td>차폐 전압관(곡면 입구)</td><td>전압 p<sub>t</sub></td><td>±63°(M 0.26)</td><td>초음속·천음속, 붐 장착</td><td>설계 치수에 민감, 제작비</td></tr>
+              <tr><td>3공 프로브</td><td>전압 + 한 평면 각도</td><td>한 축 ±20~30°</td><td>2차원 유동장</td><td>다른 축 각도에는 무력</td></tr>
+              <tr><td>5공 프로브</td><td>전압 + 요·피치 + 정압</td><td>±20~40°(교정 격자)</td><td>3차원 유동·난류</td><td>교정 격자 필요, 간섭·구배 민감, 응답 느림</td></tr>
+              <tr><td>웨지 프로브</td><td>정압(한 방향 각도)</td><td>한 축</td><td>정압·각도 동시(별도 교정)</td><td>벽 근접 효과, 교정 필요</td></tr>
+              <tr><td>PSP(별도 장)</td><td>표면 압력 분포(영상)</td><td>—</td><td>면 전체를 한 번에</td><td>온도 보정·참조 영상·응답 한계 — meas-ch02에서</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">키엘·차폐 전압관 각도는 NACA RM L51K19(1952)·NASA CR-198536(1996), 5공·웨지 교정은 Rautenberg et al.(2019)·Sensors 25(24) 7526 리뷰를 참고했다.</p>
+        </figure>
+        <p>마지막으로 <strong>3공·5공 프로브</strong>로 넘어가기 전에 기억할 것 — 프로브는 「압력을 읽는 관」이 아니라 <strong>유동 각도까지 읽는 센서</strong>다. 다음 절에서 프로브에 뚫린 여러 구멍의 압력 차이를 계수로 바꿔 요·피치를 얻는 교정 절차를 다룬다.</p>
+
+        <h2 id="sec5">5. 다공(3공·5공) 프로브 — 각도까지 읽는다</h2>
+        <h3 id="s5-1">5-1 그림 먼저 — 다섯 구멍이 각도를 읽는다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f02-fivehole-probe.png" width="2400" height="1538" loading="lazy" decoding="async" alt="광섬유 파브리-페로 5공 압력 프로브 단면·정면·센서 원리">
+          <figcaption>그림 1-14. 광섬유 파브리–페로(Fabry–Perot) 5공 압력 프로브 — (a) 단면: 원뿔형 팁에 뚫린 다섯 구멍(1~5)이 각각 작은 민감 유닛 5개로 이어지고, 멀티모드 광섬유로 빛을 보내 압력을 읽는다. (b) 정면: 가운데 2번 중심 구멍, 위아래 3·1번(피치축), 좌우 4·5번(요축). (c) 민감 유닛 원리: 압력 P가 둥근 다이어프램을 휘어 패브리–페로 공동 길이 L을 바꾸고, 반사광 세기 I₁·I₂의 간섭이 압력을 준다. <span class="fig-src-line">Song et al., <i>Micromachines</i> 15(4) 554 (2024), Fig 1 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Multimode fiber</b> = 멀티모드 광섬유 · <b>Fusion points</b> = 융착점(광섬유 접합부) · <b>Tapered Probe tip</b> = 원뿔형 프로브 끝 · <b>Fabry-Perot sensor</b> = 패브리–페로 압력 센서 · <b>Probe base</b> = 프로브 몸체(나사·육각) · <b>Sensitive units</b> = 민감 유닛(압력 감지 소자 5개) · <b>Silicone film</b> = 실리콘 막(봉함) · <b>Y-axis / X-axis</b> = Y축 / X축 · <b>Fabry-Perot cavity</b> = 패브리–페로 공동 · <b>Round diaphragm</b> = 둥근 다이어프램 · <b>MMF</b> = 멀티모드 광섬유(Multimode Fiber) · <b>R1, R2</b> = 반사면 1(다이어프램 안쪽)·2(광섬유 끝) · <b>I1, I2</b> = 반사광 세기 1·2 · <b>P</b> = 가해진 압력 · <b>L</b> = 공동 길이 · <b>h</b> = 다이어프램 두께 · <b>y</b> = 다이어프램 휨(변위)</span></figcaption>
+        </figure>
+        <p>피토관·키엘 프로브는 흐름 쪽을 향한 <strong>한 구멍</strong>의 압력을 읽는다. 반면 <strong>다공 프로브</strong>(multi-hole probe)는 원뿔이나 반구 끝에 여러 구멍을 뚫어, 구멍마다 다른 압력을 <strong>한 번에</strong> 읽고 그 차이로 <strong>유동의 방향(요·피치)</strong>과 <strong>정체압·정압</strong>을 함께 얻는다. 3공은 한 평면의 각도(2차원 풍동·익형 뒤), 5공은 요와 피치 두 각도(3차원 난류·압축기 덕트·항공기 기단)를 잰다. 그림 1-14는 광섬유 패브리–페로 센서를 원뿔 5공 프로브 안에 넣은 최신 예 — 구멍 하나에 압력 감지 소자 하나가 붙어 압력 전달 관이 아예 없으므로, 도압관 공명(3절)이 사라지는 대신 각 구멍의 감도·봉함을 따로 확인해야 한다.</p>
+        <p>원리는 수식이 아니라 <strong>계수</strong>의 언어로 적는다. 다섯 구멍의 압력을 중심 구멍과 옆 구멍들의 차이로 나눠 무차원 계수 C<sub>α</sub>, C<sub>β</sub>를 만들고, 유동 각도 α(피치)·β(요)를 그 계수의 함수로 <strong>교정 격자</strong>에서 읽는다. 이때 정렬(α = β = 0)에서 C<sub>α</sub>와 C<sub>β</sub>가 0이 되도록 배치한다.</p>
+        <h3 id="s5-2">5-2 계수와 역산 — 식 (5)</h3>
+        <div class="callout">
+          <strong>식 (5) — 5공 프로브 계수 — 압력 다섯 개를 각도 두 개로 접는다</strong><br>
+          <img src="assets/img/meas-ch01-eq05.svg" alt="식 (5)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          p₁·p₃은 피치축(아래·위) 구멍, p₄·p₅는 요축 구멍, p₂는 중심 구멍, p̄는 옆 구멍 네 개의 평균이다. 분모 (p₂ − p̄)로 나누는 까닭은 압력 크기(q)에 따른 계수 변화를 상쇄하기 위해서다. 정렬 상태(α=β=0)면 p₁=p₃, p₄=p₅가 되어 C<sub>α</sub>=C<sub>β</sub>=0이다. 교정에서는 각 (α, β) 격자에서 C<sub>α</sub>·C<sub>β</sub>를 쟀다가, 현장에서는 반대로 계수에서 각도를 찾는다(2차원 보간 또는 2~3차 다항식). 정체압·정압은 같은 격자에서 함께 구한다 — p<sub>t</sub> = p₂ + q·g<sub>t</sub>(α,β), q = (p₂ − p̄)/h(α,β).
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-8. 식 (5)의 기호와 단위</caption>
+            <thead><tr><th scope="col">기호</th><th scope="col">이름 (원문)</th><th scope="col">뜻</th><th scope="col">단위</th></tr></thead>
+            <tbody>
+              <tr><td>p₁, p₃</td><td>pitch-plane port pressures</td><td>피치축(±z) 구멍 압력 — p₃가 +α(위) 쪽</td><td>Pa</td></tr>
+              <tr><td>p₄, p₅</td><td>yaw-plane port pressures</td><td>요축(±y) 구멍 압력 — p₄가 +β 쪽</td><td>Pa</td></tr>
+              <tr><td>p₂</td><td>center port pressure</td><td>중심 구멍 압력</td><td>Pa</td></tr>
+              <tr><td>p̄</td><td>mean of four outer ports</td><td>옆 구멍 네 개의 평균</td><td>Pa</td></tr>
+              <tr><td>C<sub>α</sub>, C<sub>β</sub></td><td>pitch / yaw calibration coefficients</td><td>피치·요 각도 계수</td><td>무차원</td></tr>
+              <tr><td>α, β</td><td>pitch and yaw angles</td><td>유동의 피치·요 각도(프로브 축 기준)</td><td>° (deg)</td></tr>
+              <tr><td>q</td><td>dynamic pressure</td><td>동압</td><td>Pa</td></tr>
+              <tr><td>p<sub>t</sub></td><td>total pressure</td><td>정체압</td><td>Pa</td></tr>
+              <tr><td>f, g, h, g<sub>t</sub></td><td>calibration functions</td><td>교정 격자에서 맞춘 함수(보간·다항식)</td><td>—</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">구멍 번호는 그림 1-14(b)의 1~5를 따른다. 문헌마다 번호 순서가 다르므로 교정 파일 먼저 확인할 것.</p>
+        </figure>
+        <h3 id="s5-3">5-3 합성 교정 지도와 교정 절차</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-own5-fivehole-calib.png" width="2400" height="1097" loading="lazy" decoding="async" alt="5공 프로브 각도 계수 등고선과 중심 구멍 계수 지도">
+          <figcaption>그림 1-15. 5공 프로브 합성 교정 지도 — 원뿔 반각 30°·코사인 제곱 법칙(p_i − p = ηq(û·n_i)²)으로 계산한 개념 모델이다. (a) Cα(색 실선)와 Cβ(초록 점선) 등고선, 별이 (α 7.5°, β −4.0°) → Cα 0.925 · Cβ −0.490인 점. (b) 중심 구멍 계수 (p₂ − p̄)/q — 정렬에서 0.95에 가깝고 각도가 커질수록 작아진다. <span class="fig-src-line">자체 계산 · pressure_measurement_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span></figcaption>
+        </figure>
+        <p>그림 1-15는 이 책의 스크립트가 만든 합성 교정 지도다. 실제 프로브의 등고선 모양은 원뿔 반각·구멍 크기·레이놀즈 수에 따라 다르지만, 성질은 같다 — <strong>C<sub>α</sub>는 α에 거의 비례하고 β가 커지면 둔해지며, 중심 구멍 계수 (p₂ − p̄)/q는 정렬에서 가장 크고 각도가 커질수록 작아진다.</strong> 그래서 실제 교정에서는 ㉠ 0° 부근을 촘촘하게, ㉡ 가장자리(±20~30°)를 다소 성기게 찍고, ㉢ 각 격자점에서 다섯 구멍 압력과 기준 전압(p₀)·정압(p)을 함께 기록한다. 계수 지도가 한쪽으로 기울면 프로브 축이 기준 유동과 어긋났다는 뜻이므로, <strong>정렬(nulling)</strong>부터 다시 한다 — 프로브를 돌려 좌우 구멍 압력이 같아지는 점을 요 0°로, 위아래 구멍이 같아지는 점을 피치 0°로 잡는다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-9. 5공 프로브 교정·운용 절차 — 순서와 산출물</caption>
+            <thead><tr><th scope="col">단계</th><th scope="col">할 일</th><th scope="col">산출물·확인</th></tr></thead>
+            <tbody>
+              <tr><td>① 정렬</td><td>제트 중심(균일 유동)에 팁을 두고 프로브를 돌려 p₁=p₃, p₄=p₅가 되는 요·피치를 0°로 정한다</td><td>0° 기준각, 제트 정체압 p₀·정압 p</td></tr>
+              <tr><td>② 격자 취득</td><td>α·β를 ±20~30° 범위에서 5° 간격으로 돌리며 각 점에서 p₁~p₅, p₀, p를 기록(정지 시간·평균 시간 고정)</td><td>압력 격자 표 (예: 13×13점)</td></tr>
+              <tr><td>③ 계수화</td><td>식 (5)로 C<sub>α</sub>·C<sub>β</sub>, (p₂−p̄)/q, p<sub>t</sub>/q, p/q를 계산</td><td>교정 파일(CSV) — Mach·Re 함께 기록</td></tr>
+              <tr><td>④ 함수 맞춤</td><td>2~3차 다항식 또는 2차원 보간으로 α=f(C<sub>α</sub>,C<sub>β</sub>), β=g(·), q=h(·)를 만든다</td><td>계수 행렬, 잔차(체크점 오차)</td></tr>
+              <tr><td>⑤ 검증</td><td>격자에 없는 체크점 5~10개에서 각도 오차·전압 오차를 확인(보통 ±0.5~1°)</td><td>검증 성적서</td></tr>
+              <tr><td>⑥ 현장 역산</td><td>측정 압력으로 계수 → 각도 → q·p<sub>t</sub>·p. Mach·Re 의존성 보정(교정표 보간)</td><td>유동 각도·전압·정압 시계열</td></tr>
+              <tr><td>⑦ 한계 기록</td><td>프로브 간섭(벽·인접 프로브 10D 이격), 큰 구배·박리·비정상 유동에서 오차 급증</td><td>측정 불확도·제외 구역</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">교정 범위·격자·검증은 Rautenberg et al.(2019, Atmosphere 10(3) 124)의 5공 프로브 교정 절차를 따랐다. 프로브 팁 지름은 4 mm·원뿔각 60°·±20° 교정 예.</p>
+        </figure>
+        <h3 id="s5-4">5-4 다공 프로브의 한계 — 느리고 유동을 방해한다</h3>
+        <p>다공 프로브는 정밀하지만 <strong>느리다</strong>. 구멍 다섯 개가 도압관 다섯 가닥을 타고 변환기로 가므로(광섬유형은 예외) 응답이 수십~수백 헤르츠에 묶인다. 난류 스펙트럼 전체를 보려면 7절의 고주파 센서를, 평균 유동장·각도는 다공 프로브를 쓰는 식으로 나눠 쓰는 것이 정석이다. 또 하나 — 5공 프로브는 <strong>프로브 주위 유동을 방해</strong>한다. 벽 가까이(반지름 몇 배 이내)나 강한 전단이 있는 곳에서는 교정값이 맞지 않으므로, 벽에서 띄울 거리와 인접 프로브 간격을 시험 기록에 함께 남긴다.</p>
+
+        <h2 id="sec6">6. 변환기와 압력 스캐너 — 영점·스팬·히스테리시스</h2>
+        <h3 id="s6-1">6-1 그림 먼저 — 압력을 전압으로 바꾸는 MEMS</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f12-mems-piezoresistive.jpg" width="2400" height="1520" loading="lazy" decoding="async" alt="MEMS 압저항 압력 센서의 SOI 구조와 단면 원리">
+          <figcaption>그림 1-16. MEMS 압저항 압력 센서의 구조와 원리 — (a) 실리콘-산화막-실리콘(SOI) 웨이퍼 위에 다이어프램과 네 개의 압저항을 만들고 유리 뚜껑을 붙여 진공 공동을 만든다. 확대 원은 중심 압저항과 산화막, 실리콘 연결부와 공기 갭. (b) A–A 단면: 압력이 다이어프램을 휘게 하면 압저항에 인장·압축 응력이 생기고 휘트스톤 브리지 저항이 변한다. <span class="fig-src-line">Meng et al., <i>Micromachines</i> 12(9) 1095 (2021), Fig 1 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Electrode</b> = 전극(금속 패드) · <b>Diaphragm</b> = 다이어프램(압력을 받아 휘는 얇은 막) · <b>SOI</b> = 실리콘–절연체–실리콘 웨이퍼(Silicon On Insulator) · <b>Glass</b> = 유리 뚜껑(진공 공동의 바닥·봉함) · <b>Oxide layer</b> = 산화막 · <b>Center piezoresistor</b> = 중심 압저항 · <b>Silicon connection</b> = 실리콘 연결부(브리지 배선) · <b>Air gap</b> = 공기 갭(소자 간 절연) · <b>Pressure</b> = 가해진 압력 · <b>Tensile stress</b> = 인장 응력 · <b>Compressive stress</b> = 압축 응력 · <b>Vacuum cavity</b> = 진공 공동 · <b>A–A</b> = A–A 단면</span></figcaption>
+        </figure>
+        <p>지금까지가 「압력이 흘러오는 길」이라면, 이제 그 압력을 전압으로 바꾸는 <strong>변환기</strong>(transducer)다. 가장 흔한 것은 실리콘 다이어프램에 확산한 네 개의 저항을 휘트스톤 브리지로 이은 <strong>압저항식</strong>(piezoresistive) MEMS 센서다(그림 1-16). 압력이 다이어프램을 휘면 가장자리의 저항은 한쪽이 늘고 다른 쪽이 줄어 브리지가 평형을 잃고, 그 전압이 압력에 거의 비례한다. 절대압 센서는 다이어프램 뒤를 <strong>진공 공동</strong>으로 봉해 두므로 「진공 위로 얼마나」를 잰다. 그림 1-17은 다이어프램 두 개와 온도 감지 소자 하나를 한 칩에 넣은 MEMS 공력 계측용 멀티센서 칩이다 — 압력 재는 소자 옆에 <strong>온도 소자</strong>를 같이 두는 까닭은 온도 드리프트를 그 자리에서 보정하기 위해서다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f19-mems-chip.jpg" width="2400" height="1071" loading="lazy" decoding="async" alt="MEMS 멀티센서 칩 앞면과 뒷면 사진">
+          <figcaption>그림 1-17. 제작한 MEMS 멀티센서 칩 — (a) 앞면: 네 모서리에 전극 패드, 가운데 두 개의 압력 감지 소자와 온도 소자, 아래에 칩 표기(IHTM-CMT MEMSAERO 1.0). (b) 뒷면: 네 개의 다이어프램이 가공되어 있고 유리 기판에 양극 접합(anodic bonding)되어 있다. <span class="fig-src-line">Lazić et al., <i>Sensors</i> 25(3) 600 (2025), Fig 11 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>top side</b> = 앞면(배선·전극·압저항 쪽) · <b>bottom side</b> = 뒷면(다이어프램 공동 쪽) · <b>IHTM-CMT MEMSAERO 1.0</b> = 칩 표기(제작 기관·프로젝트명)</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-10. 압력 변환기 방식 비교 — 무엇을 고를 것인가</caption>
+            <thead><tr><th scope="col">방식</th><th scope="col">원리</th><th scope="col">범위·정확도 경향</th><th scope="col">강점</th><th scope="col">약점</th></tr></thead>
+            <tbody>
+              <tr><td>압저항 MEMS(실리콘)</td><td>다이어프램 응력 → 휘트스톤 브리지 저항</td><td>수 kPa~수십 MPa, ±0.05~0.5 % FS</td><td>작고 값싸며 절대압·차압 모두 가능, DC 응답</td><td>온도 드리프트(브리지·영점), 히스테리시스, 습기·오염 민감</td></tr>
+              <tr><td>용량형</td><td>다이어프램–전극 간격 변화 → 커패시턴스</td><td>저압~중압, 고정밀·저드리프트</td><td>감도·안정성 좋음, 소비 전력 작음</td><td>기생 커패시턴스·전자부 필요, 진동 민감</td></tr>
+              <tr><td>스트레인 게이지 빔</td><td>금속 빔·기둥 변형 → 게이지 저항</td><td>중·고압(수십~수백 MPa)</td><td>튼튼, 고압·충격에 강함</td><td>크고 무거움, 감도 낮음</td></tr>
+              <tr><td>압전(피에조일렉트릭)</td><td>석영·PZT 결정의 전하 발생</td><td>수 kPa~수십 MPa(동적만)</td><td>매우 빠름(µs)·고주파(수백 kHz), 강성 높음</td><td><strong>DC 응답 없음</strong>(정적 압력 못 잼), 열충격·진동 오차, 전하 증폭기 필요</td></tr>
+              <tr><td>광학식(FP·FBG)</td><td>빛 간섭·파장 이동</td><td>중·저압, 전자기 간섭 무시</td><td>EMI 무시, 고온·소형(광섬유 5공)</td><td>복잡·고가, 온도 교차감도, 봉함</td></tr>
+              <tr><td>스캐너(다채널)</td><td>실리콘 압저항 소자 배열 + 멀티플렉서</td><td>±수 kPa~수백 kPa, ±0.05 % FS(영점 후)</td><td>한 번에 수십~수백 채널, 작고 가벼움</td><td>순차 샘플(채널 간 시각차), 온도 구배·영점 드리프트, 관 길이 제약</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">Pereira(2024, Sensors 24(2) 629)와 Song et al.(2020, Micromachines 11(1) 56)의 분류, 이 장의 원문 논문들을 종합했다.</p>
+        </figure>
+        <h3 id="s6-2">6-2 무엇을 0으로 두는가 — 절대·게이지·차압과 매니폴드</h3>
+        <p>변환기를 달기 전에 <strong>무엇을 0으로 둘 것인가</strong>를 정한다. <strong>절대압</strong>(absolute pressure)은 완전 진공을 0으로 둔 압력, <strong>게이지압</strong>(gauge pressure)은 그 순간의 대기압을 0으로 둔 압력, <strong>차압</strong>(differential pressure)은 두 지점의 압력 차이다. 연소실 압력이나 음속 노즐 상류 정체 압력처럼 「진공 위로 얼마나」가 중요한 곳에는 절대압 변환기를 쓴다. 게이지압 변환기는 대기압이 날마다 수십 헥토파스칼씩 변하므로 오래 두고 보면 0점이 서서히 움직이고, 낮은 절대압(진공조·고도 모사)을 재는 데는 아예 쓸 수 없다. 차압 변환기는 차압식 유량계나 필터 앞뒤 압력 강하처럼 두 점의 차이만 중요할 때 쓴다. 차압 변환기는 두 압력이 함께 오르내리는 공통 모드(common mode)를 잘 지워 주지만, 두 압력 자체가 변환기의 허용 정격 압력(라인 압력) 안에 있어야 한다.</p>
+        <p>설치의 기본 도구는 <strong>매니폴드</strong>(manifold, 3밸브 또는 5밸브 블록)다. 차압 변환기에는 차압을 읽는 고압·저압 포트 외에 두 포트를 서로 이어 주는 <strong>이퀄라이즈 밸브</strong>(equalizing valve)가 있고, 게이지압·절대압 변환기에는 대기로 여는 벤트 밸브가 있다. 순서가 안전과 정확도를 좌우한다 — 밸브를 조작할 때는 반드시 이퀄라이즈(또는 벤트)를 먼저 열어 변환기 양쪽에 같은 압력이 걸리게 한 뒤 고압·저압 밸브를 조작한다. 한쪽만 갑자기 열면 과압·압력 충격으로 다이어프램이 상한다.</p>
+        <h3 id="s6-3">6-3 영점과 스팬 — 운전 온도에서 잡는다</h3>
+        <p><strong>영점 조정</strong>(zeroing)은 변환기가 「0」이라고 읽어야 할 상태를 실제로 만들어 그때의 출력을 0으로 맞추는 일이다. 게이지압 변환기는 밸브를 대기로 열어 두고, 차압 변환기는 이퀄라이즈를 열어 양쪽에 같은 압력을 걸고, 절대압 변환기는 진공을 만들 수 없으니 제조사 영점 계수 또는 교정값으로 맞춘다. 중요한 것은 <strong>운전 온도에서 영점을 잡는 것</strong>이다. 변환기는 온도가 오르면 0점이 조금씩 움직인다(열 영점 드리프트). 차가운 장비에 압력을 걸기 전에 0을 잡고 더운 연소 시험을 하면, 시험이 끝날 무렵 0점이 허용 오차 밖으로 나가 있을 수 있다. 그래서 시험 전 워밍업 뒤에 한 번, 시험 직후 대기 상태에서 다시 한 번 0을 확인해 드리프트를 기록한다. <strong>스팬</strong>(span)은 풀 스케일에서 감도(기울기)이고, 영점만 맞추는 것으로는 부족하므로 일정한 간격으로 기준 압력을 걸어 직선성과 감도를 확인한다.</p>
+        <h3 id="s6-4">6-4 압력 스캐너 — 다채널의 이점과 함정</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f10-daq-block.png" width="2211" height="1566" loading="lazy" decoding="async" alt="압력 스캐너의 아날로그·디지털 데이터 수집 사슬 블록도">
+          <figcaption>그림 1-18. 압력 스캐너 데이터 수집 사슬의 블록도 — 왼쪽 아날로그 신호 구간(압력 센서 → 신호 어댑터 → 데이터 수집 모듈)과 오른쪽 디지털 구간(PLC → 이더넷 스위치 → PC·운전자 패널·프린터)이 나뉜다. 디지털 스캐너는 채널마다 A/D를 두어 이 체인을 짧게 만든다. <span class="fig-src-line">Nicolae et al., <i>Eng</i> 6(10) 263 (2025), Fig 1 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Pressure sensors</b> = 압력 센서(스캐너 채널) · <b>Signal adapters/CAD</b> = 신호 어댑터 / A/D 변환 · <b>Data acquisition module</b> = 데이터 수집 모듈 · <b>PLC</b> = 프로그래머블 논리 제어기 · <b>Switch ETHERNET</b> = 이더넷 스위치 · <b>Operator Panel</b> = 운전자 패널 · <b>Printer</b> = 프린터 · <b>PC Desktop</b> = 데스크톱 PC · <b>Analog signal</b> = 아날로그 신호 · <b>Digital signal</b> = 디지털 신호</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f11-scanners-photo.jpg" width="1723" height="1517" loading="lazy" decoding="async" alt="터보 엔진에 장착한 압력 스캐너와 케이블 사진">
+          <figcaption>그림 1-19. 터보 엔진 볼류트(volute)에 직접 장착한 압력 스캐너와 압력 측정 케이블 — 두 스캐너(ZOC17 아날로그형과 MPS4264 디지털형)를 같은 위치에 달아 정적·동적 성능을 비교한 시험이다. <span class="fig-src-line">Nicolae et al., <i>Eng</i> 6(10) 263 (2025), Fig 2 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Pressure measuring cables</b> = 압력 측정 케이블(스캐너에서 신호선이 나온다)</span></figcaption>
+        </figure>
+        <p>압력 탭이 수십 개면 변환기를 탭마다 다는 대신 <strong>압력 스캐너</strong>(electronic pressure scanner)를 쓴다. 스캐너는 실리콘 압저항 소자 16·32·64채널을 한 하이브리드 기판에 얹고, 아날로그 멀티플렉서로 채널을 <strong>순서대로</strong> 돌며 한 증폭기로 내보내거나(ESP·ZOC형), 채널마다 A/D를 두어 디지털로 보낸다(MPS4264형). 그림 1-18·1-19의 연구는 같은 터보 엔진에 아날로그형(ZOC17)과 디지털형(MPS4264)을 나란히 달아 비교했는데, 디지털형은 <strong>채널 동시 샘플링</strong>과 최대 500 Hz/채널, 자동 영점 보정(Dynamic Zero Correction)을 제공해 영점·온도 드리프트를 크게 줄였다. 스캐너를 고를 때 기억할 것 — <strong>채널당 샘플링률 = 총 샘플링률 ÷ 채널 수</strong>이고, 아날로그 멀티플렉서형은 채널끼리 같은 순간이 아니라 조금씩 다른 시각에 찍히며, 내부에 <strong>온라인 재영점(calibration manifold)</strong> 밸브가 있는지, 압력 기준이 공통(common)인지 채널별(true differential)인지가 성능을 가른다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-11. 스캐너 vs 개별 변환기 — 시험 규모에 맞게 고르기</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">전자 압력 스캐너(ESP·ZOC·MPS 등)</th><th scope="col">개별 변환기(탭마다 1개)</th></tr></thead>
+            <tbody>
+              <tr><td>채널 수</td><td>16·32·64채널을 한 상자에</td><td>채널 수만큼 변환기·케이블</td></tr>
+              <tr><td>샘플링</td><td>순차(멀티플렉서) 또는 채널별 A/D 동시. 총 속도 ÷ 채널 수</td><td>채널마다 독립 — 동시 샘플링 쉬움</td></tr>
+              <tr><td>정확도</td><td>±0.05 % FS(온라인 재영점 후), 온도 구배에 민감</td><td>±0.05~0.25 % FS, 개별 교정 성적서</td></tr>
+              <tr><td>설치</td><td>모델 표면·시험부 가까이(관 길이 ↓), 가볍고 컴팩트</td><td>유연하지만 부피·케이블 많음</td></tr>
+              <tr><td>고주파</td><td>수백 Hz~수 kHz(기종에 따라), 동적엔 부적합</td><td>압전·고속 피에조저항으로 수백 kHz</td></tr>
+              <tr><td>현장 함정</td><td>채널 간 시각차, 공통 기준압, 스캔 순서·정착 시간(≥50 µs)</td><td>접지 루프, 케이블 길이차, 개별 영점</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">ESP-32HD·9116 계열은 TE(PSI) 매뉴얼의 사양(채널당 500 Hz, 재영점 후 ±0.05 % FS, 주소 지정 후 정착 ≥ 50 µs)을 참고했다.</p>
+        </figure>
+        <h3 id="s6-5">6-5 교정 — 사하중 압력계와 성적서</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f14-deadweight-schem.png" width="1745" height="868" loading="lazy" decoding="async" alt="사하중 압력계의 구성 개략도">
+          <figcaption>그림 1-20. 사하중 압력계(deadweight tester)의 개략도 — 질량 M을 피스톤 P 위에 올려 실린더 C 속 유체에 정확한 압력을 만든다. F는 유체 저장조, V는 수동 밸브, S는 나사 펌프, G는 검사할 압력계, T는 시험할 변환기, E는 전원·표시 장치(D)다. <span class="fig-src-line">Pereira, <i>Sensors</i> 24(2) 629 (2024), Fig 6 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>M</b> = 기준 질량(추) · <b>P</b> = 피스톤 · <b>C</b> = 실린더 · <b>F</b> = 유체 저장조 · <b>V</b> = 수동 밸브 · <b>S</b> = 나사 펌프 · <b>G</b> = 검사할 압력계 · <b>T</b> = 시험할 압력 변환기 · <b>E</b> = 장비(전원·전류 측정) · <b>D</b> = 표시부</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f13-deadweight-photo.jpg" width="1531" height="1302" loading="lazy" decoding="async" alt="사하중 압력계 실물 사진">
+          <figcaption>그림 1-21. 사하중 압력계 실물 — 검사할 압력계(pressure manometer under test)를 수동 압력 펌프(manual pressure pump)와 피스톤에 연결하고, 교정된 추(calibrated deadweights)를 피스톤 위에 올려 압력을 만든다. <span class="fig-src-line">Pereira, <i>Sensors</i> 24(2) 629 (2024), Fig 1 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Calibrated deadweights</b> = 교정된 추(사하중) · <b>Pressure manometer under test</b> = 시험할 압력계 · <b>Manual pressure pump</b> = 수동 압력 펌프</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (6) — 변환기 교정 — 영점·감도·히스테리시스·비선형</strong><br>
+          <img src="assets/img/meas-ch01-eq06.svg" alt="식 (6)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          V는 변환기 출력 전압, V₀는 영점 출력, S는 감도(mV/kPa)다. 히스테리시스 H는 상승·하강 곡선의 최대 차이를 풀 스케일(FS)로 나눈 백분율이고, 비선형은 직선에서 가장 먼 편차를 FS로 나눈 값이다. 현장에서는 0·25·50·75·100 % 스팬을 <strong>오르고 내려가며 양방향</strong>으로 읽어 H를 확인하고, 정밀 계측은 2차 다항식(또는 제조사 교정 계수표)으로 보정한다. 온도 보정은 제조사가 준 열 영점·열 감도 계수로 하거나 운전 온도에서 다시 영점을 잡는다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-12. 식 (6)의 기호와 단위</caption>
+            <thead><tr><th scope="col">기호</th><th scope="col">이름 (원문)</th><th scope="col">뜻</th><th scope="col">단위</th></tr></thead>
+            <tbody>
+              <tr><td>p</td><td>indicated pressure</td><td>변환기가 가리키는 압력</td><td>Pa (kPa)</td></tr>
+              <tr><td>V</td><td>output voltage</td><td>변환기 출력 전압</td><td>V (mV)</td></tr>
+              <tr><td>V₀</td><td>zero output</td><td>영점(0 압력)에서의 출력</td><td>V (mV)</td></tr>
+              <tr><td>S</td><td>sensitivity (span)</td><td>감도 = ΔV/Δp</td><td>mV/kPa</td></tr>
+              <tr><td>H</td><td>hysteresis</td><td>상승·하강 곡선의 최대 차이 ÷ FS</td><td>% FS</td></tr>
+              <tr><td>p<sub>up</sub>, p<sub>dn</sub></td><td>reading on increasing / decreasing pressure</td><td>상승·하강 때의 읽기값</td><td>Pa</td></tr>
+              <tr><td>FS</td><td>full scale</td><td>최대로 잴 수 있는 압력 범위</td><td>Pa (kPa)</td></tr>
+              <tr><td>a₀, a₁, a₂</td><td>calibration coefficients</td><td>교정 다항식 계수</td><td>각각 kPa, kPa/V, kPa/V²</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">교정 기록 예시는 CSV pressure_calib_sample.csv(0~200 kPa, 11점 × 상승·하강)에 있다.</p>
+        </figure>
+        <p>가장 믿을 만한 기준기는 <strong>사하중 압력계</strong>(deadweight tester, 死荷重 — 알고 있는 질량의 추를 피스톤에 올려 그 무게가 만드는 정확한 압력을 기준으로 삼는 장치)다. 피스톤·실린더의 유효 면적과 추의 질량이 압력을 정하므로, 지방·고도에 따른 중력 보정만 하면 국가 표준까지 소급된다. 작은 압력 범위에는 정밀 디지털 압력계나 액체 기둥이 쓰인다. 그림 1-20·1-21처럼 사하중은 피스톤이 떠서 자유로이 돌아가는 상태에서 읽고, 상승·하강 양방향으로 5점 이상을 읽는다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-13. 교정 성적서에서 반드시 확인할 항목</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">무엇을 보나</th><th scope="col">왜 중요한가</th></tr></thead>
+            <tbody>
+              <tr><td>기준기</td><td>사하중·정밀 압력계의 번호·교정일·불확도</td><td>소급성(traceability) — 「무엇에 대해 교정했나」</td></tr>
+              <tr><td>영점·스팬 편차</td><td>각 교정점의 편차(FS %와 읽기 % 둘 다)</td><td>±0.05 % FS가 읽기값 기준이면 작은 압력에서 오차가 커진다</td></tr>
+              <tr><td>히스테리시스·비선형</td><td>상승·하강 차이, 직선 편차</td><td>식 (6) H, a₂ 계수에 반영</td></tr>
+              <tr><td>온도 계수</td><td>열 영점 드리프트·열 감도 (FS/°C)</td><td>운전 온도에서 영점 잡기·온도 보정에 필요</td></tr>
+              <tr><td>압력 범위(FS)</td><td>시험 압력에 맞는 FS인가</td><td>FS 과대 = 분해능·정확도 손실(±0.05 % × 200 kPa = 0.1 kPa)</td></tr>
+              <tr><td>교정 주기·이력</td><td>분기 또는 연 1회, 낙하·과압 후 즉시</td><td>사고 뒤 값은 믿을 수 없다</td></tr>
+              <tr><td>매체·라인 압력</td><td>공기·오일·가스, 허용 정격</td><td>차압 변환기의 공통 모드 한계</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">현장에서는 변환기 번호·교정일·기준기 번호·편차를 시험 기록에 남긴다(별책 1 3장 4절의 계승).</p>
+        </figure>
+
+        <h2 id="sec7">7. 고주파 압전·피에조저항 — 플러시가 생명이다</h2>
+        <h3 id="s7-1">7-1 그림 먼저 — 플러시가 생명이다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-c02-flush-vs-recess.png" width="2400" height="1035" loading="lazy" decoding="async" alt="고주파 압전 센서의 플러시 장착과 리세스 장착 단면 개념도">
+          <figcaption>그림 1-22. 플러시 장착과 리세스 장착의 차이 — 왼쪽은 다이어프램이 벽면과 같은 높이(플러시)라 공동이 없고 센서 고유 공명(수백 kHz)만 남는다. 오른쪽은 벽 아래 깊이 h·지름 d의 목과 부피 V의 공동을 지나 다이어프램에 닿으므로 헬름홀츠 공명 fH가 측정 대역 안에 들어온다. <span class="fig-src-line">자체 계산 · pressure_measurement_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>flush</b> = 플러시(다이어프램을 벽면과 같은 높이로) · <b>recessed</b> = 리세스(벽 아래 움푹 들어가게) · <b>공동 V</b> = 센서 앞 cavity volume · <b>h, d</b> = 목 길이(깊이)·지름</span></figcaption>
+        </figure>
+        <p>연소 불안정, 회전 폭굉, 충격파, 언스타트 — 수 kHz에서 수 MHz로 변하는 압력은 앞 절의 스캐너나 저주파 변환기로는 볼 수 없다. 여기에는 <strong>압전</strong>(piezoelectric, 壓電 — 석영·PZT 결정이 압력을 받으면 전하를 내는) <strong>고주파 압력 센서</strong>나, 소형 <strong>피에조저항 고주파 센서</strong>(Kulite 등)를 쓴다. 이 센서들의 성능을 좌우하는 단 한 가지를 꼽으라면 <strong>플러시(flush) 장착</strong>이다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f15-sidewall-piezo.jpg" width="1487" height="1763" loading="lazy" decoding="async" alt="충격파관 벽면에 플러시 장착한 압전 압력 센서 사진">
+          <figcaption>그림 1-23. 충격파관 벽면에 플러시 장착한 압전 압력 센서 — 센서 몸체를 관 벽에 나사로 고정하고, 다이어프램이 벽 안쪽 면과 같은 높이가 되도록 넣은 뒤, 센서 주위의 틈을 내열 퍼티(회색 덩어리)로 메워 열·진동·틈새 유동을 막았다. 위쪽 녹색 케이블이 신호선이다. <span class="fig-src-line">Svete et al., <i>Sensors</i> 22(6) 2103 (2022), Fig 2 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>side-wall pressure sensor</b> = 벽면 압력 센서 · <b>열 차폐 퍼티</b> = 센서 주위 틈을 메우는 내열 퍼티(cold-curing putty)</span></figcaption>
+        </figure>
+        <p>압전 센서는 압력이 걸리는 <strong>다이어프램 면</strong>이 곧 벽면이어야 한다. 센서를 벽 아래 1~3밀리미터 묻으면(리세스) 그 앞의 구멍과 공동이 <strong>헬름홀츠 공명기</strong>가 되어, 센서가 500 kHz로 빨라도 시스템은 6 kHz에서 운다. 그림 1-22와 1-24가 그 계산이고, 식 (7)이 리세스 공명과 센서 자체 공명을 함께 적은 것이다.</p>
+        <h3 id="s7-2">7-2 리세스 공명과 센서 고유 공명 — 식 (7)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-own4-recess-helmholtz.png" width="2400" height="1283" loading="lazy" decoding="async" alt="리세스 깊이와 지름에 따른 헬름홀츠 공명 주파수 그래프">
+          <figcaption>그림 1-24. 리세스 장착이 만든 헬름홀츠 공명 주파수 — 공동 부피 V = 0.05 cm³일 때 목 지름 d = 1·2·3 mm와 목 길이 h에 대해 fH를 로그 눈금으로 그렸다. 분홍 띠는 연소 불안정·회전 폭굉(1~20 kHz) 대역. d 2 mm·깊이 3 mm·V 0.05 cm³이면 fH = 6.3 kHz로 측정 대역 한가운데 들어온다. <span class="fig-src-line">자체 계산 · pressure_measurement_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (7) — 고주파 압전 센서 — 감도·고유 공명·상승 시간·리세스 공명</strong><br>
+          <img src="assets/img/meas-ch01-eq07.svg" alt="식 (7)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          S<sub>q</sub>는 전하·전압 감도, k·m은 센서 다이어프램의 등가 강성·질량, f<sub>n</sub>은 고유 공명 주파수, t<sub>r</sub>은 상승 시간이다. PCB 113B24는 공명 &gt;500 kHz·상승 시간 &lt;1.0 µs, 113B22는 &gt;500 kHz로 보고된다. 마지막 식이 리세스 공동에 의한 <strong>실효 공명</strong>이다 — 목 지름 d = 2r, 깊이 h, 공동 부피 V. 플러시면 h = 0·V ≈ 0으로 이 항이 사라지고 센서 고유 공명만 남는다. 리세스에서는 보통 f<sub>H</sub>가 f<sub>n</sub>보다 훨씬 낮았고, 그것이 먼저 온다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-14. 식 (7)의 기호와 단위</caption>
+            <thead><tr><th scope="col">기호</th><th scope="col">이름 (원문)</th><th scope="col">뜻</th><th scope="col">단위</th></tr></thead>
+            <tbody>
+              <tr><td>S<sub>q</sub></td><td>charge / voltage sensitivity</td><td>압력 1 kPa당 전압 변화(감도)</td><td>mV/kPa 또는 pC/kPa</td></tr>
+              <tr><td>f<sub>n</sub></td><td>natural frequency</td><td>센서 다이어프램의 고유 공명 주파수</td><td>kHz (Hz)</td></tr>
+              <tr><td>k</td><td>equivalent stiffness</td><td>다이어프램의 등가 강성</td><td>N/m</td></tr>
+              <tr><td>m</td><td>equivalent mass</td><td>다이어프램의 등가 질량</td><td>kg</td></tr>
+              <tr><td>t<sub>r</sub></td><td>rise time</td><td>계단 압력에 대한 상승 시간(10~90 %)</td><td>µs</td></tr>
+              <tr><td>f<sub>H</sub></td><td>Helmholtz resonance frequency</td><td>리세스 공동의 실효 공명 주파수</td><td>kHz (Hz)</td></tr>
+              <tr><td>A</td><td>neck cross-sectional area</td><td>리세스 목 단면적 πd²/4</td><td>m²</td></tr>
+              <tr><td>h</td><td>recess depth (neck length)</td><td>다이어프램이 벽면 아래 묻힌 깊이</td><td>m (mm)</td></tr>
+              <tr><td>r</td><td>neck radius</td><td>목 반지름 d/2</td><td>m (mm)</td></tr>
+              <tr><td>V</td><td>cavity volume</td><td>다이어프램 앞 공동 부피(센서 내부 체적 포함)</td><td>m³ (cm³)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">f<sub>H</sub>는 식 (2)의 헬름홀츠 식과 같다. h = 0(플러시)이면 공동 항이 사라진다.</p>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-15. 대표 고주파 압력 센서 — 문헌에 보고된 사양과 쓰임</caption>
+            <thead><tr><th scope="col">센서(형식)</th><th scope="col">범위</th><th scope="col">공명·응답</th><th scope="col">쓰임·장착</th><th scope="col">출처</th></tr></thead>
+            <tbody>
+              <tr><td>PCB 113B24 (압전)</td><td>6,895 kPa</td><td>공명 &gt;500 kHz, 상승 &lt;1.0 µs</td><td>디스크형 RDE 벽면 플러시, 500 kHz 샘플</td><td>Aerospace 10(8) 732</td></tr>
+              <tr><td>PCB 113B22 (압전)</td><td>34.47 MPa</td><td>공명 &gt;500 kHz</td><td>충격파관 끝벽 플러시, 3 MS/s</td><td>Sensors 25(8) 2453</td></tr>
+              <tr><td>PCB 113A21·113A24 (압전)</td><td>—</td><td>µs급 상승</td><td>충격파관 벽면·끝벽 플러시, 3 MS/s</td><td>Sensors 21(13) 4470</td></tr>
+              <tr><td>Kistler 603CAA (압전)</td><td>—</td><td>µs급</td><td>충격파관 벽면 플러시(4개로 ToF 속도 측정)</td><td>Sensors 22(6) 2103</td></tr>
+              <tr><td>Kulite XCQ-062 (피에조저항)</td><td>0~103 kPa ±0.5 kPa</td><td>응답 수십 kHz, Ø1.7×9.5 mm</td><td>마하 7 피토관(관 안 50 mm → 관 공명 6.6 kHz)·마하 2 덕트 플러시</td><td>Aerospace 10(5) 463; Micromachines 15(12) 1423</td></tr>
+              <tr><td>Kulite XCS-093-25A (피에조저항)</td><td>—</td><td>Ø2.36 mm·감지 0.97 mm, 최대 ~63 kHz(0.8U 대류), 200 kS/s</td><td>캐비티 유동 표면 플러시, 외부 증폭 20배</td><td>Aerospace 10(6) 504</td></tr>
+              <tr><td>Kulite MIC-190 (피에조저항)</td><td>—</td><td>공명 125 kHz, 200 kHz 샘플·70 kHz 컷오프</td><td>제트 유도 표면 압력 맥동</td><td>Appl. Sci. 10(13) 4605</td></tr>
+              <tr><td>PVDF 박막 어레이 (압전 필름)</td><td>—</td><td>얇은 필름, 스크린 프린트</td><td>마하 2 충격파/경계층 간섭(SBLI) 표면</td><td>Micromachines 15(12) 1423</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">수치는 각 원문에서 보고된 값이다. “—”는 그 문헌이 수치를 적지 않은 항목이다. 센서를 고를 때는 범위·공명·상승 시간·허용 온도를 성적서에서 확인한다.</p>
+        </figure>
+        <h3 id="s7-3">7-3 고주파 센서의 쓰임 — RDE와 SBLI</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f16-rde-sensors.png" width="2400" height="2677" loading="lazy" decoding="async" alt="디스크형 회전 폭굉 엔진의 센서 배치 단면도와 이온 프로브">
+          <figcaption>그림 1-25. 디스크형 회전 폭굉 엔진(RDE)의 센서 배치 — (a) 단면: 1 H₂ 공급관, 2 H₂ 플리넘, 3 분사면, 4 공기 플리넘, 5 공기 공급관, 6 스파크 플러그, 7 연소기, 8 이온 프로브, 9 피에조저항 센서(평균압), 10 피에조일렉트릭 센서(동압), 11 출구. (b) 연소기 오른쪽 벽에 원주 방향 90° 간격으로 PCB113B24 두 개(PCB1·PCB2)를 달았다. (c) 이온 프로브 구조. <span class="fig-src-line">Xia et al., <i>Aerospace</i> 10(8) 732 (2023), Fig 2 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>H₂ supply pipeline</b> = 수소 공급관 · <b>H₂ plenum</b> = 수소 플리넘 · <b>injection surface</b> = 분사면 · <b>air plenum</b> = 공기 플리넘 · <b>spark plug</b> = 점화 플러그 · <b>combustor</b> = 연소기 · <b>ion probe</b> = 이온 프로브 · <b>piezoresistive sensor</b> = 피에조저항 센서(평균압) · <b>piezoelectric sensor</b> = 압전 센서(동압, PCB113B24) · <b>outlet</b> = 출구 · <b>PCB1, PCB2</b> = 압전 센서 1·2번 · <b>R41·R46·R51</b> = 반경 치수 [mm] · <b>60°</b> = 두 센서·이온 프로브의 원주 각도 · <b>DC</b> = 직류 전원·회로 · <b>GND</b> = 접지 · <b>side electrode / central electrode</b> = 측면 전극 / 중심 전극 · <b>shell</b> = 외피 · <b>insulation</b> = 절연층 · <b>Acquisition port</b> = 수집 포트 · <b>Measuring circuit</b> = 측정 회로</span></figcaption>
+        </figure>
+        <p>그림 1-25는 회전 폭굉 엔진(RDE, Rotating Detonation Engine)의 전형적인 압력 계측 배치다. 평균 압력은 <strong>피에조저항 센서</strong>(9번)로, 폭굉파의 수 kHz~수십 kHz 동압은 <strong>압전 센서</strong> PCB113B24(10번, 공명 &gt;500 kHz, 상승 &lt;1.0 µs)로 500 kHz로 샘플링해 읽는다. 두 센서를 원주 90° 간격에 두어 폭굉파가 두 센서를 지나는 <strong>비행시간</strong>으로 전파 속도와 모드(단일파·이중파)를 판정한다. 이 시험에서 센서는 벽면에 플러시로 박혀 있어야 했고, 500 kHz로 찍어도 폭굉면(수 마이크로초)의 기울기를 겨우 몇 점으로 잡는다는 점을 기억하자.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-f17-sbli-mounting.jpg" width="2400" height="797" loading="lazy" decoding="async" alt="마하 2 충격파·경계층 간섭 시험부와 센서 장착 개략도">
+          <figcaption>그림 1-26. 마하 2 덕트의 충격파/경계층 간섭(SBLI) 시험부와 센서 장착 — (a) 쐐기(wedge)가 만든 경사 충격파와 시험부 덕트, (b) 충격파가 경계층과 만나 반사 충격파·팽창파·압축파·소닉 라인·박리 거품(separation bubble)을 만들고, 바닥의 센서 어레이(①~⑥)가 박리 거품 아래 표면 압력을 읽는다. 이 연구는 박리 거품 아래에 PVDF 박막 센서와 Kulite 센서를 함께 플러시로 넣어 견주었다. <span class="fig-src-line">Wang et al., <i>Micromachines</i> 15(12) 1423 (2024), Fig 21 · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>wedge</b> = 쐐기(충격파 발생기) · <b>incident shock</b> = 입사 충격파 · <b>reflected shock</b> = 반사 충격파 · <b>expansion wave</b> = 팽창파 · <b>compression wave</b> = 압축파 · <b>sonic line</b> = 소닉 라인(음속선) · <b>separation bubble</b> = 박리 거품(박리 영역) · <b>sensor array</b> = 센서 어레이 · <b>turbulence flowing field</b> = 난류 유동장 · <b>Inlet/Outlet</b> = 입구/출구 · <b>M=2</b> = 마하 2 · <b>L_sep / L_int</b> = 박리 거품 길이 / 간섭 영역 길이 · <b>①~⑥</b> = 센서 번호 6개</span></figcaption>
+        </figure>
+        <p>그림 1-26은 초음속 시험부에서 센서를 어떻게 박는지 보여 준다. 센서를 <strong>플러그 블록</strong>에 박아 시험부 바닥에 끼우고, 플러그 가장자리 틈으로 새는 소리를 막기 위해 <strong>O링·밀봉</strong>에 신경 썼다. 저자들은 Kulite(XCQ-062, Ø1.7 mm×9.5 mm)를 박으려면 위치마다 구멍을 뚫어야 해 설치가 번거롭고, 박막(PVDF)은 붙이면 되지만 감도·내구성이 다르다고 적었다. 두 센서를 같은 위치에서 동시에 재어 보니 압력 신호가 서로 닮았고, 이는 박막 어레이를 Kulite의 대체·보완으로 쓸 수 있다는 뜻이다.</p>
+        <h3 id="s7-4">7-4 세 가지 적 — 열충격·진동·막힘</h3>
+        <p>고주파 센서의 <strong>세 가지 적</strong>을 정리하자. ① <strong>열충격</strong>(thermal shock) — 압전 결정에 급격한 열이 닿으면 압력이 아닌데도 전하가 생겨 신호가 한쪽으로 기운다(수백 밀리초~수 초의 드리프트). 대책은 센서 주위를 내열 퍼티·RTV로 덮고(그림 1-23), 수냉 어댑터(sensor 064B06 같은 water-cooled adapter)를 쓰고, 시험 시간을 짧게(핫샷·0.3~1 s) 잡고, 같은 조건에서 반복해 <strong>열 드리프트를 표준 곡선으로 빼는 것</strong>이다. ② <strong>진동·기계 충격</strong> — 압전 소자는 가속도에도 반응한다. 케이블을 기계적으로 고정(스트레인 릴리프)하고, 센서 축을 진동원과 수직으로 두며, 가능하면 같은 진동을 견디는 이중 센서로 공통 모드를 뺀다. ③ <strong>막힘·오염</strong> — 그을음·슬래그가 다이어프램에 앉으면 감도가 떨어지고 열이 늦게 전달된다. 시험 후 다이어프램을 확인하고, 연소실에서는 그리스 포트·약한 퍼지(별책 1 5장 8절)를 둔다.</p>
+        <h3 id="s7-5">7-5 장착 절차 — 여덟 단계</h3>
+        <div class="callout"><strong>고주파 압전 센서 장착 절차 — 순서대로</strong><br>
+① <strong>자리</strong>: 플러시 장착이 원칙. 벽 두께가 부족하면 보스(boss)를 용접·볼트로 붙여 다이어프램이 유로면과 정확히 같은 높이가 되게 한다(0.05 mm 이내).<br>
+② <strong>구멍·슬리브</strong>: 볼트·롤러 스레드 슬리브를 벽에 체결하고, 센서 몸체는 슬리브 안에서 O링·구리 가스켓으로 밀봉(가스 누출 = 압력 오차).<br>
+③ <strong>접지</strong>: 센서 케이스는 벽과 전기적으로 한 점 접지(또는 절연형 센서는 케이스 절연을 유지). 케이블 차폐는 DAQ 쪽 한 점만 접지.<br>
+④ <strong>열 보호</strong>: 퍼티·RTV로 센서 주위 틈을 메우고, 수냉이 가능하면 냉각수 유량을 확인. 시험 전 워밍업으로 열 드리프트를 본다.<br>
+⑤ <strong>케이블</strong>: 저잡음 동축(마이크로도트·BNC), 전하 증폭기·ICP/IEPE 공급기가 센서 가까이. 케이블을 흔들면 트리보일렉트릭 잡음이 나므로 고정한다.<br>
+⑥ <strong>교정 확인</strong>: 시험 전 알려진 압력(사하중·충격파관)으로 감도와 상승 시간을 확인. 시험 후 같은 점을 다시 재 드리프트(±2 % 이상이면 데이터 폐기).<br>
+⑦ <strong>샘플링</strong>: f<sub>n</sub>의 5~10배 이상(예: 500 kHz 센서 → 2~5 MS/s). 16비트 동시 샘플링, ADC 앞 아날로그 저역통과 필터의 컷오프는 f<sub>s</sub>의 0.4배.<br>
+⑧ <strong>비교 검증</strong>: 한 채널은 반드시 평균압 센서(스캐너·피에조저항)와 나란히 달아 두 신호의 시간 평균이 맞는지 본다. 안 맞으면 열충격·오프셋·스케일 오류다.</div>
+
+        <h2 id="sec8">8. 배선·차폐·필터·샘플링·불확도 — 조용한 신호를 지키는 법</h2>
+        <h3 id="s8-1">8-1 그림 먼저 — 앨리어싱과 식 (8)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-own6-aliasing.png" width="2400" height="970" loading="lazy" decoding="async" alt="1,000 Hz 압력 맥동을 800 Hz로 샘플링할 때 보이는 200 Hz 앨리어싱 그래프">
+          <figcaption>그림 1-27. 앨리어싱(접힘) — (a) 1,000 Hz 압력 맥동을 800 Hz로 찍으면 200 Hz로 느리게 오르내리는 가짜 파동이 된다(점이 샘플, 초록 점선이 겉보기 200 Hz). (b) 1,000 Hz 신호가 샘플링률에 따라 100·200·400·800 Hz로 접히는 모습. 샘플링률이 정수배(500 Hz·1,000 Hz)면 0 Hz(DC)로 보인다. <span class="fig-src-line">자체 계산 · pressure_measurement_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span></figcaption>
+        </figure>
+        <p>센서가 아무리 좋아도 DAQ가 신호를 잘못 찍으면 그래프에는 없던 파동이 나타난다. 가장 흔한 것이 <strong>앨리어싱</strong>(aliasing, 折返 — 높은 주파수의 신호가 낮은 주파수의 가짜 신호로 접혀 보이는 현상)이다. 그림 1-27처럼 1킬로헤르츠로 맥동하는 압력을 초당 800번만 찍으면, 그 샘플들은 200헤르츠로 천천히 오르내리는 것처럼 보인다. 진짜 1킬로헤르츠 파동은 사라지고 없던 200헤르츠가 생긴다. 막는 방법은 두 가지를 함께 쓰는 것이다 — <strong>충분히 빠르게 샘플링</strong>하고(이론상 최고 주파수의 두 배가 나이퀴스트지만, 파형의 모양과 피크까지 보려면 5~10배), <strong>ADC 앞에 아날로그 저역통과 필터</strong>를 두어 샘플링 속도의 절반(실제로는 0.4배 안팎)보다 높은 주파수를 먼저 깎아낸다. 디지털 필터는 이미 샘플링된 뒤에 작동하므로 <strong>한 번 접혀 버린 가짜 파동은 절대로 되돌리지 못한다.</strong> 요즘 DAQ 카드에는 델타-시그마 ADC의 내장 디지털 필터가 있어 샘플링의 절반 아래를 깔끔하게 잘라 주지만, 그 설정이 켜져 있는지와 컷오프 주파수를 늘 확인한다.</p>
+        <div class="callout">
+          <strong>식 (8) — 샘플링·분해능·불확도 합산 — 디지털 구간의 네 가지 식</strong><br>
+          <img src="assets/img/meas-ch01-eq08.svg" alt="식 (8)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          f<sub>s</sub>는 샘플링률, f<sub>max</sub>는 관심 있는 가장 빠른 주파수, N은 몇 번째 정수배에서 접히는지(round(f/f<sub>s</sub>))다. ΔV<sub>LSB</sub>는 N비트 ADC의 최소 눈금 — ±10 V·16비트면 20 V/65,536 = 0.305 mV다. 마지막 두 식이 <strong>GUM</strong>(Guide to the Expression of Uncertainty in Measurement)의 합성 표준불확도 u<sub>c</sub>와 확장불확도 U = k·u<sub>c</sub>(보통 k = 2, 신뢰수준 약 95 %)다. c<sub>i</sub>는 감도 계수(∂측정량/∂입력량), u<sub>i</sub>는 각 입력량의 표준불확도이며, 상호 독립이면 제곱합의 제곱근(RSS)으로 합친다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-16. 식 (8)의 기호와 단위</caption>
+            <thead><tr><th scope="col">기호</th><th scope="col">이름 (원문)</th><th scope="col">뜻</th><th scope="col">단위</th></tr></thead>
+            <tbody>
+              <tr><td>f<sub>s</sub></td><td>sampling rate</td><td>초당 샘플 수</td><td>Hz (S/s)</td></tr>
+              <tr><td>f<sub>max</sub></td><td>maximum frequency of interest</td><td>관심 있는 가장 빠른 주파수</td><td>Hz (kHz)</td></tr>
+              <tr><td>f<sub>alias</sub></td><td>alias frequency</td><td>접혀서 보이는 겉보기 주파수</td><td>Hz</td></tr>
+              <tr><td>N</td><td>integer (folding number)</td><td>f/f<sub>s</sub>를 반올림한 정수</td><td>무차원</td></tr>
+              <tr><td>ΔV<sub>LSB</sub></td><td>least-significant-bit voltage</td><td>ADC 최소 눈금 전압 = FS/2<sup>N</sup></td><td>mV (V)</td></tr>
+              <tr><td>N(비트)</td><td>ADC resolution (bits)</td><td>ADC 분해능 비트 수 (예: 16)</td><td>bit</td></tr>
+              <tr><td>FS</td><td>full-scale input range</td><td>ADC 입력 풀 스케일(예: ±10 V)</td><td>V</td></tr>
+              <tr><td>u<sub>c</sub></td><td>combined standard uncertainty</td><td>합성 표준불확도</td><td>Pa (kPa)</td></tr>
+              <tr><td>u<sub>i</sub></td><td>standard uncertainty of input i</td><td>각 입력량(변환기·기준기·탭…)의 표준불확도</td><td>Pa (kPa)</td></tr>
+              <tr><td>c<sub>i</sub></td><td>sensitivity coefficient</td><td>감도 계수 ∂y/∂x<sub>i</sub></td><td>무차원</td></tr>
+              <tr><td>U</td><td>expanded uncertainty</td><td>확장불확도 U = k·u<sub>c</sub></td><td>Pa (kPa)</td></tr>
+              <tr><td>k</td><td>coverage factor</td><td>포함 인자(보통 2)</td><td>무차원</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">GUM(JCGM 100:2008)의 합성·확장불확도 절차. 상관이 있으면 공분산 항을 더한다.</p>
+        </figure>
+        <h3 id="s8-2">8-2 배선·차폐·접지 — 한 점 접지</h3>
+        <p><strong>배선·접지</strong>는 압력 계측에서도 온도 계측과 같은 규칙을 따른다. 압력 신호는 mV~V 수준이라 전원 주파수(한국 60 Hz)·모터·점화 잡음에 취약하다. ㉠ 케이블 외피의 <strong>차폐는 DAQ 쪽 한쪽 끝만 접지</strong>한다 — 양쪽을 접지하면 차폐가 또 하나의 접지 루프가 된다. ㉡ 신호선은 <strong>트위스트 페어</strong>(두 가닥을 꼬아 서로 반대되는 잡음을 상쇄)로 배선하고, 모터 전원선·점화 케이블과 나란히 붙여 지나가지 않게 한다(교차할 때는 직각). ㉢ DAQ가 <strong>채널 간 절연</strong>을 지원하면 채널마다 따로 떨어진 접지 기준으로 측정해 루프를 끊는다. ㉣ 압전 센서의 케이스가 금속 벽과 접지된 경우, 벽-대지-증폭기-신호선으로 닫힌 고리가 생기므로 <strong>절연형 센서</strong> 또는 절연 스탠드오프를 검토한다. ㉤ 접지형 변환기의 신호가 60 Hz 톱니로 떨리면, 먼저 케이블을 한 점 접지로 다시 잡고, 그다음 DAQ 채널 절연으로 간다 — 온도(열전대)에서 배운 순서 그대로다.</p>
+        <h3 id="s8-3">8-3 멀티플렉서와 동시 샘플링</h3>
+        <p>현장에서 자주 놓치는 함정이 <strong>멀티플렉서</strong>(multiplexer)의 채널 나눠 쓰기다. 한 장의 DAQ 카드가 여러 채널을 순서대로 돌아가며 재면, 사양서의 총 샘플링 속도를 채널 수로 나눈 것이 채널당 속도다. 초당 1만 번짜리 카드에 채널 8개를 꽂으면 채널당 1,250번뿐이고, 게다가 채널끼리 같은 순간이 아니라 조금씩 다른 시각에 찍힌다. 압력과 추력을 나란히 놓고 상관관계를 보거나 두 압력 채널의 위상차로 폭굉파 속도를 보려면 <strong>채널마다 ADC가 따로 있는 동시 샘플링</strong>(simultaneous sampling) 카드를 쓰고, 케이블 길이 차이까지 맞춘다. 또한 입력 범위(예: ±10볼트)와 분해능(16비트)을 확인한다 — ±10볼트를 16비트로 나누면 최소 눈금이 0.305밀리볼트쯤이므로, 수 밀리볼트짜리 신호를 증폭 없이 그대로 넣으면 눈금 몇 칸 위에서 읽는 셈이다.</p>
+        <h3 id="s8-4">8-4 GUM 불확도 합산 — 예산을 먼저 그린다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch01-own7-gum-budget.png" width="2400" height="1009" loading="lazy" decoding="async" alt="GUM RSS 불확도 예산 수평 막대 그래프">
+          <figcaption>그림 1-28. GUM RSS 불확도 예산 예 — M 0.8 동압 38.5 kPa에서 읽은 압력(101.3 kPa)의 불확도 기여도. 정압 탭 오차(ΔCp 0.009 → 0.35 kPa)가 전체 분산의 89.4 %를 차지하고, 변환기 정확도(±0.05 % FS, 200 kPa FS → 0.10 kPa) 7.3 %, 도압관·온도 드리프트 1.8 %, 기준기 1.2 %, ADC 0.3 %다. 합성 u_c = 0.370 kPa, 확장 U(k=2) = 0.740 kPa. <span class="fig-src-line">자체 계산 · pressure_measurement_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-17. GUM 불확도 예산 예 — M 0.8 · q = 38.5 kPa · 읽기 압력 101.3 kPa</caption>
+            <thead><tr><th scope="col">불확도 원</th><th scope="col">분포·가정</th><th scope="col">표준불확도 u<sub>i</sub> [kPa]</th><th scope="col">분산 기여 [%]</th></tr></thead>
+            <tbody>
+              <tr><td>변환기 정확도 ±0.05 % FS (FS 200 kPa)</td><td>정규(사양서 최대오차 ÷ √3 또는 그대로)</td><td>0.10</td><td>7.3</td></tr>
+              <tr><td>기준기(사하중) 교정 0.02 %</td><td>정규</td><td>0.04</td><td>1.2</td></tr>
+              <tr><td>정압 탭 오차 ΔC<sub>p</sub> = 0.009 (d/δ* 2.81)</td><td>정규</td><td>0.35</td><td>89.4</td></tr>
+              <tr><td>도압관·온도 드리프트</td><td>정규</td><td>0.05</td><td>1.8</td></tr>
+              <tr><td>DAQ 16비트(±10 V, LSB 0.305 mV)</td><td>정규</td><td>0.02</td><td>0.3</td></tr>
+              <tr><td><strong>합성 표준불확도 u<sub>c</sub></strong></td><td>RSS (제곱합의 제곱근)</td><td><strong>0.370</strong></td><td>100</td></tr>
+              <tr><td><strong>확장불확도 U (k = 2)</strong></td><td>약 95 % 신뢰수준</td><td><strong>0.740</strong> (읽기의 0.73 %)</td><td>—</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">표준불확도와 기여도는 식 (8)과 스크립트 gum_rss()로 계산했다. 이 예에서 가장 큰 항은 변환기가 아니라 정압 탭 오차다 — 돈을 변환기에 더 쓰기 전에 탭을 먼저 손봐야 한다는 뜻이다.</p>
+        </figure>
+        <p>그림 1-28과 표 1-17이 이 장의 메시지를 한 장으로 압축한다. 이 예에서 <strong>불확도의 89 %가 정압 탭 오차</strong>이고 변환기 정확도는 7 %뿐이다. ±0.05 % FS짜리 비싼 변환기를 사도, d/δ* 2.8짜리 탭을 그대로 두면 합성 불확도는 0.37 kPa(읽기의 0.37 %, 동압의 약 1 %)에서 움직이지 않는다. 반대로 탭을 고치면(버 제거·d 축소·다공 마개) 변환기 몫이 7 %에서 주역이 된다. 이것이 <strong>GUM 예산을 시험 전에 먼저 그려 보라</strong>는 이유다 — 어디에 돈과 시간을 쓸지가 한눈에 보인다.</p>
+
+        <h2 id="sec9">9. 손계산 예제 — 다섯 문제</h2>
+        <p>다섯 문제 모두 부속 스크립트 <code>pressure_measurement_calcs.py</code>를 돌리면 콘솔에 그대로 찍힌다. 숫자는 반올림해 적었다.</p>
+        <div class="callout"><strong>예제 1 — 정압 탭 오차는 동압의 몇 %인가</strong><br>
+M 0.8(표준 대기)에서 동압 q = 38.5 kPa다. 경계층 변위두께 δ* = 0.09 mm인 벽에 지름 d = 0.5 mm 구멍을 뚫었다면 d/δ* = 5.62다.<br>
+<strong>풀이</strong> 식 (1)의 맞춤식에 넣으면 ΔC<sub>p</sub> = 0.0052 × 5.62<sup>0.594</sup> = <strong>0.0145</strong>(NASA 실측 0.016과 10 % 안). 압력 오차는 Δp = ΔC<sub>p</sub>·q = 0.0145 × 38.5 kPa = <strong>0.559 kPa</strong> — 읽기 101.3 kPa의 0.55 %다. 같은 구멍을 지름 0.25 mm로 줄여 d/δ* = 2.81이 되면 ΔC<sub>p</sub> = 0.009로, 오차가 0.35 kPa(38 % 감소)로 줄고, 5.62 → 2.81의 효과는 「구멍 지름의 0.594제곱」이다. 버를 없애는 것만으로도 같은 크기 효과를 얻는다.</div>
+        <div class="callout"><strong>예제 2 — 초음속에서 피토압으로 마하수 읽기 (Rayleigh–Pitot)</strong><br>
+초음속 시험에서 벽면 정압 p₁ = 2.00 kPa, 피토관이 읽은 압력 p<sub>t2</sub> = 65.3 kPa였다.<br>
+<strong>풀이</strong> 비는 65.3 / 2.00 = 32.65. 식 (4)의 Rayleigh–Pitot 식에 M = 5를 넣으면 p<sub>t2</sub>/p₁ = <strong>32.65</strong> — 맞는다. 따라서 <strong>M = 5.00</strong>이다. 같은 비를 등엔트로피 식 p₀/p = (1+0.2M²)<sup>3.5</sup>로 풀면 M² = 5(32.65<sup>2/7</sup> − 1) = 8.54 → <strong>M = 2.92</strong>로 크게 틀린다. 수직 충격파 전후 전압비는 p<sub>t2</sub>/p<sub>t1</sub> = 0.0617이므로(그림 1-10b), 전압의 93.8 %가 충격파에서 사라졌다.</div>
+        <div class="callout"><strong>예제 3 — 1 m 도압관은 몇 헤르츠에서 울고, 응답은 얼마나 늦는가</strong><br>
+길이 L = 1.0 m, 안지름 d = 1.0 mm 도압관 끝에 부피 V = 0.1 cm³의 변환기 캐비티(대기압 101.3 kPa)를 달았다.<br>
+<strong>풀이</strong> ① 1/4파장 공명: f₁ = c/(4L) = 340.3/(4×1.0) = <strong>85.1 Hz</strong>(3차 255 Hz, 5차 425 Hz). 관 부피 AL = 785 mm³ &gt; 공동 100 mm³이므로 1/4파장 모형이 맞다. ② 점성 지연: τ = 128μLV/(πd⁴p̄) = 128×1.81×10⁻⁵×1.0×1.0×10⁻⁷ / (π×10⁻¹²×101,325) = <strong>0.73 ms</strong>, 차단 주파수 f<sub>c</sub> = 1/(2πτ) = <strong>219 Hz</strong>. ③ 관을 0.3 m로 줄이면 f₁ = <strong>284 Hz</strong>·τ = 0.22 ms·f<sub>c</sub> = 729 Hz, 지름을 0.5 mm로 줄이면 τ가 16배(11.6 ms, f<sub>c</sub> 14 Hz)로 늘어난다 — 「짧고 굵게」가 식으로 확인된다.</div>
+        <div class="callout"><strong>예제 4 — 리세스 장착 고주파 압전 센서의 실효 공명</strong><br>
+지름 d = 2 mm 구멍(반지름 r = 1 mm)에 센서를 벽 아래 h = 3 mm에 묻고, 센서 앞 공동 부피(스크린·내부 체적 포함)를 V = 0.05 cm³로 잡았다.<br>
+<strong>풀이</strong> A = πd²/4 = 3.14 mm² = 3.14×10⁻⁶ m², L<sub>eff</sub> = h + 1.7r = 3 + 1.7 = 4.7 mm, V = 0.05 cm³ = 5×10⁻⁸ m³. A/(V·L<sub>eff</sub>) = 3.14×10⁻⁶ / (5×10⁻⁸ × 4.7×10⁻³) = 13,370 m⁻², 제곱근은 115.6 m⁻¹. f<sub>H</sub> = (340.3/2π) × 115.6 = <strong>6.26 kHz</strong>. 연소 불안정 대역(1~20 kHz) 한가운데다. 해결: ① 플러시(h → 0, 공동 체적 최소화)면 이 공명이 사라지고 센서 고유 공명(&gt;500 kHz)만 남는다. ② 묻어야 하면 d 1 mm·h 1 mm·V 0.02 cm³로 줄여도 <strong>7.89 kHz</strong> — 깊이·부피를 반으로 줄이는 것만으로는 부족하고 플러시가 답이다.</div>
+        <div class="callout"><strong>예제 5 — 5공 프로브 계수와 각도 역산, 그리고 앨리어싱·GUM</strong><br>
+5공 프로브가 정렬에서 (α 7.5°, β −4.0°)만큼 기울어진 유동을 읽었다. 중심 구멍 p₂와 옆 구멍 평균 p̄의 차이를 동압으로 나눈 값은 (p₂ − p̄)/q = 0.228, 위·아래 구멍 차와 좌우 구멍 차로 만든 계수는 C<sub>α</sub> = <strong>+0.925</strong>, C<sub>β</sub> = <strong>−0.490</strong>이다.<br>
+<strong>풀이</strong> 교정 격자에서 C<sub>α</sub>=0.925·C<sub>β</sub>=−0.490인 점을 찾으면 <strong>α = 7.50°, β = −4.00°</strong> — 넣은 값이 그대로 나온다. 덧붙여: 1,000 Hz 맥동을 800 Hz로 찍으면 겉보기 주파수는 |1,000 − 1×800| = <strong>200 Hz</strong>, ±10 V·16비트 ADC의 최소 눈금은 20 V/65,536 = <strong>0.305 mV</strong>다. GUM으로 다섯 항(변환기 0.10·기준기 0.04·탭 0.35·드리프트 0.05·DAQ 0.02 kPa)을 RSS로 합치면 u<sub>c</sub> = √0.137 = <strong>0.370 kPa</strong>, U = 2u<sub>c</sub> = <strong>0.740 kPa</strong>(읽기 101.3 kPa의 0.73 %)이다.</div>
+
+        <h2 id="sec10">10. 현장 설치 체크리스트 — 시험 전 10분</h2>
+        <div class="callout"><strong>압력 계측 — 시험 전 10분 · 정압 탭 · 도압관 · 변환기 · 고주파 · DAQ · 교정</strong><br>
+<strong>정압 탭</strong> — 0.5~1.0 mm, 벽면 수직 90°, 버 제거·리머 다듬기(모서리 각 유지), 보어스코프·압축공기로 뚫림 확인, 반대편 탭과 값 비교, d &lt; δ* 확인(고레이놀즈면 다공 마개).<br>
+<strong>도압관</strong> — 1 m 이내·굵게·짧게, 코일·U자 금지, 이음부 최소화, 액체는 높은 끝 블리드·기체는 낮은 끝 드레인, 스너버는 평균압에만, 예상 맥동 주파수와 1/4파장 공명이 겹치지 않게(식 2).<br>
+<strong>변환기</strong> — 절대·게이지·차압 확인, 매니폴드 이퀄라이즈 먼저, 운전 온도에서 영점, 시험 전후 0점 기록, 25·50·75·100 % 스팬 상승·하강(히스테리시스), FS가 시험 압력에 맞는지.<br>
+<strong>스캐너</strong> — 채널당 속도(총 속도 ÷ 채널 수), 순차 샘플이면 채널 간 시각차, 동시 샘플링 필요 여부, 온라인 재영점 밸브, 정착 시간 ≥ 50 µs, 기준압(공통/차압) 확인.<br>
+<strong>고주파 압전</strong> — 플러시(0.05 mm 이내)·슬리브·O링 밀봉, 내열 퍼티·수냉으로 열충격 차단, 케이블 고정(트리보일렉트릭), 감도·상승 시간 확인, f<sub>s</sub> ≥ 5~10 f<sub>n</sub>, 평균압 센서와 평균 비교.<br>
+<strong>DAQ·배선</strong> — 최고 주파수의 5~10배 샘플링, ADC 앞 아날로그 RC(0.4 f<sub>s</sub>), 차폐는 DAQ 쪽 한 점 접지, 트위스트 페어, 모터·점화선 이격(직각 교차), 채널 절연, ±10 V·16비트 LSB 0.305 mV, 60 Hz 톱니 확인.<br>
+<strong>교정</strong> — 사하중·정밀 기준기 번호·교정일 기록, 성적서에서 FS·히스테리시스·온도 계수 확인, 스크립트·CSV로 예비 계산(GUM 예산 미리 그리기).</div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 1-18. 증상 → 원인 → 처방 — 압력 신호가 이상할 때 좁히는 순서</caption>
+            <thead><tr><th scope="col">증상</th><th scope="col">흔한 원인</th><th scope="col">현장 처방</th></tr></thead>
+            <tbody>
+              <tr><td>60/50 Hz 톱니, 모터 켤 때마다 튄다</td><td>접지 루프, 차폐 양단 접지, 모터선과 병행</td><td>차폐 한 점 접지(DAQ 쪽), 트위스트 페어, 채널 절연, 모터선과 이격·직각 교차</td></tr>
+              <tr><td>0점이 서서히 내려간다(또는 위로)</td><td>온도 드리프트, 압전 센서의 열충격</td><td>운전 온도에서 영점, 워밍업, 시험 전후 0점 기록, 내열 퍼티·수냉, 시험 시간 단축</td></tr>
+              <tr><td>1 kHz 맥동이 200 Hz로 보인다</td><td>앨리어싱(샘플링 부족)</td><td>f<sub>s</sub> 5~10배로 올림, ADC 앞 아날로그 저역통과(0.4 f<sub>s</sub>), 델타-시그마 필터 확인</td></tr>
+              <tr><td>관심 없는 좁은 스펙트럼 봉우리</td><td>도압관·포트·공동의 공명(1/4파장·헬름홀츠)</td><td>관을 짧게·굵게, 포트를 바꿔 봉우리가 이동하는지 확인(실제 불안정과 구분)</td></tr>
+              <tr><td>압력이 늦게 오르고 오래 울린다</td><td>긴 가는 관, 큰 캐비티, 이음부 부피</td><td>식 (3) τ·f<sub>c</sub> 계산, 변환기를 탭 바로 옆에, 스너버 제거(맥동 측정 시)</td></tr>
+              <tr><td>정압이 실제보다 높다(고레이놀즈)</td><td>정압 탭 오차(버, d/δ* 큼)</td><td>버 제거·리머, 구멍 축소, 다공 금속 마개, 반대편 탭과 비교</td></tr>
+              <tr><td>초음속에서 마하수가 크게 틀림</td><td>등엔트로피 정체압 식으로 피토압을 읽음</td><td>Rayleigh–Pitot 식(식 4)으로 역산, 시험 전 스크립트로 표 확인</td></tr>
+              <tr><td>값이 갑자기 멈추거나 계단처럼 뛴다</td><td>탭·관 막힘(기름·슬래그·얼음·응축수)</td><td>압축공기·핀으로 뚫림 확인, 드레인·블리드, 그리스 충진 포트·약한 퍼지</td></tr>
+              <tr><td>두 채널의 위상이 어긋난다</td><td>멀티플렉서 순차 샘플·케이블 길이차</td><td>동시 샘플링 카드, 케이블 길이 맞춤, 채널당 속도 확인</td></tr>
+              <tr><td>신호가 작아 잡음에 묻힌다</td><td>FS 과대(±0.05 % × 큰 FS), 증폭 부족</td><td>시험 압력에 맞는 FS, 센서 가까이 증폭, 차폐·접지 재확인</td></tr>
+              <tr><td>탭마다 값이 제각각</td><td>국소 구배·박리·탭 위치, 비대칭 유동</td><td>대칭 위치 탭과 비교, 위치 이격, 유동 비대칭 여부 확인</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">별책 1 3장 표 3-1(압력·온도 신호의 흔한 원인)의 압력 부분을 계승해 압력 전용으로 확장했다.</p>
+        </figure>
+
+        <h2 id="sec11">11. 다운로드 — 스크립트 · CSV · A4 PDF</h2>
+        <p>이 장의 자체 숫자와 그림 7장은 스크립트 하나로 재현된다. 입력값·가정은 스크립트 머리말에, 결과는 CSV에 담았다. A4 특집 챕터 PDF에는 이 글의 원문 그림 19종·자체 그래프 7종·개념도 2종·표 18종·수식 카드 8장·참고문헌 28항목이 모두 들어 있다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">Python · 계산·교정</span>
+            <span class="dl-card__t">pressure_measurement_calcs.py — Rayleigh–Pitot · 정압 탭 오차 · 도압관/공동 공명 · 5공 프로브 · GUM</span>
+            <span class="dl-card__d">rayleigh_pitot() · fit_tap_error() · quarter_wave_f1() · helmholtz_f() · tubing_tau() · fivehole_coeffs()/invert() · alias_freq() · gum_rss() · hand_examples() · CSV 3종</span>
+            <span class="dl-card__meta">Python 3 · numpy(필수)</span>
+            <a class="dl-btn" href="assets/downloads/pressure_measurement_calcs.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 센서 교정 기록</span>
+            <span class="dl-card__t">pressure_calib_sample.csv — 0~200 kPa, 11점 × 상승·하강</span>
+            <span class="dl-card__d">p_ref_kPa · V_up_mV · V_down_mV · p_ind_up_kPa · p_ind_down_kPa (합성: 영점 2.50 mV, 감도 5.000 mV/kPa, 히스테리시스 최대 0.06 kPa)</span>
+            <span class="dl-card__meta">UTF-8 · 12행</span>
+            <a class="dl-btn" href="assets/downloads/pressure_calib_sample.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · Rayleigh–Pitot 표</span>
+            <span class="dl-card__t">pressure_rayleigh_pitot.csv — M 0.2~10의 피토압 비</span>
+            <span class="dl-card__d">M · p_pitot_over_p1 · p0_isen_over_p1 · pt2_over_pt1 · ratio_pitot_to_isen</span>
+            <span class="dl-card__meta">UTF-8 · 41행</span>
+            <a class="dl-btn" href="assets/downloads/pressure_rayleigh_pitot.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">데이터 CSV · 5공 프로브 합성 교정 격자</span>
+            <span class="dl-card__t">pressure_fivehole_calib.csv — α·β −20~+20°, 5° 간격</span>
+            <span class="dl-card__d">alpha_deg · beta_deg · C_alpha · C_beta · q_over_qc</span>
+            <span class="dl-card__meta">UTF-8 · 82행</span>
+            <a class="dl-btn" href="assets/downloads/pressure_fivehole_calib.csv" download>CSV 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">A4 PDF · 별책 2 1장 · 특집 챕터</span>
+            <span class="dl-card__t">meas-ch01-pressure-a4.pdf</span>
+            <span class="dl-card__d">원문 그림 19종 · 자체 계산 7종 · 개념도 2종 · 표 18종 · 수식 카드 8 · 손계산 5문항 · 참고문헌 28항목</span>
+            <span class="dl-card__meta">A4 · 양면 제본 · 표지·판권·차례</span>
+            <a class="dl-btn" href="downloads/meas-ch01-pressure-a4.pdf" download>PDF 내려받기</a>
+          </div>
+        </div>
+
+        <h2 id="sec12">12. 약어 한 줄 풀이 — 이 장에서 쓰는 약어</h2>
+        <div class="callout">
+          <strong>약어 한 줄 풀이 — 압력 계측 한 분야의 약어를 새 줄에 하나씩, 넉넉한 풀이로</strong><br>
+          <strong>ADC</strong> — Analog-to-Digital Converter · 아날로그·디지털 변환기 — 연속 전압을 이산 숫자로 바꾸는 칩. 분해능(비트)과 샘플링률이 정확도를 정한다<br><strong>DAQ</strong> — Data Acquisition (system) · 데이터 수집 장치 — 센서 신호를 증폭·필터·디지털화해 기록하는 시스템<br><strong>MUX</strong> — Multiplexer · 멀티플렉서 — 여러 채널을 하나의 ADC·증폭기로 순서대로 돌려 보내는 스위치. 채널 간 시각차를 만든다<br><strong>SNR</strong> — Signal-to-Noise Ratio · 신호 대 잡음비 — 신호 전압 ÷ 잡음 전압<br><strong>CMRR</strong> — Common-Mode Rejection Ratio · 공통 모드 제거비 — 두 입력에 똑같이 얹힌 잡음(60 Hz 등)을 얼마나 잘 지우는가<br><strong>RC</strong> — Resistor–Capacitor · 저항–축전기 회로 — ADC 앞에서 고주파를 먼저 깎는 아날로그 저역통과 필터<br><strong>FFT</strong> — Fast Fourier Transform · 고속 푸리에 변환 — 시간 파형을 주파수 성분으로 나눠 보는 계산<br><strong>LSB</strong> — Least Significant Bit · 최소 유효 비트 — ADC가 구별할 수 있는 가장 작은 전압 눈금(±10 V·16비트면 0.305 mV)<br><strong>FS</strong> — Full Scale · 풀 스케일 — 잴 수 있는 최대 압력 또는 ADC 입력 범위<br><strong>GUM</strong> — Guide to the Expression of Uncertainty in Measurement · 측정 불확도 표현 지침(JCGM 100) — 표준불확도를 합성(RSS)하고 확장불확도 U = k·u<sub>c</sub>로 제시하는 국제 규칙<br><strong>RSS</strong> — Root Sum Square · 제곱합의 제곱근 — 서로 독립인 불확도 성분을 u<sub>c</sub> = √Σu<sub>i</sub>²로 합치는 방법<br><strong>MEMS</strong> — Micro-Electro-Mechanical Systems · 미세 전기·기계 시스템 — 실리콘 미세 가공으로 만든 초소형 센서(압저항·용량형 압력 센서)<br><strong>SOI</strong> — Silicon On Insulator · 실리콘–절연체–실리콘 웨이퍼 — 절연막 위 단결정 실리콘층에 다이어프램·압저항을 만드는 기판<br><strong>IEPE</strong> — Integrated Electronics Piezo-Electric · 압전 센서 안에 증폭 전자부를 넣은 표준 인터페이스 — 일정 전류로 전원을 공급하고 같은 선으로 신호를 읽는다<br><strong>ICP</strong> — Integrated Circuit Piezoelectric · IEPE와 같은 뜻의 PCB(Piezotronics)사 명칭<br><strong>PVDF</strong> — Polyvinylidene Fluoride · 폴리비닐리덴 플루오라이드 — 얇은 압전 필름. 스크린 프린트로 센서 어레이를 만든다<br><strong>PZT</strong> — Lead Zirconate Titanate · 티탄산 지르콘산 납 — 대표적인 압전 세라믹(압전 센서의 결정 재료)<br><strong>RTV</strong> — Room Temperature Vulcanizing (silicone) · 상온 경화 실리콘 고무 — 압전 센서 주위의 틈·열 보호용 퍼티에 쓴다<br><strong>PSP</strong> — Pressure-Sensitive Paint · 압력감응도료 — 형광 염료의 산소 소광으로 표면 압력 분포를 영상으로 읽는 광학 기법. 이 장에서는 비교 언급만, 별도 장(meas-ch02-psp) 예정<br><strong>RDE</strong> — Rotating Detonation Engine · 회전 폭굉 엔진 — 환형 연소실 안을 폭굉파가 원주 방향으로 돌며 연소하는 엔진<br><strong>SBLI</strong> — Shock-wave / Boundary-Layer Interaction · 충격파–경계층 간섭 — 초음속 흐름에서 충격파가 벽면 경계층과 만나 박리·맥동을 만드는 현상<br><strong>PCB (113B24 등)</strong> — PCB Piezotronics (model number) · (회사명) 미국 PCB Piezotronics의 압전 압력 센서 모델 — 113B24·113B22·113A24 등. 인쇄회로기판(printed circuit board)과 혼동하지 말 것<br><strong>Kulite (XCQ-062 등)</strong> — Kulite Semiconductor Products, Inc. · (회사명) 미국 Kulite의 소형 피에조저항 압력 센서 — XCQ-062·XCS-093 등. 고주파 압력 맥동에 널리 쓴다<br><strong>ESP</strong> — Electronic Pressure Scanner · 전자 압력 스캐너 — TE(구 PSI)의 16·32·64채널 스캐너 계열 이름<br><strong>ZOC</strong> — Scanivalve ZOC module · Scanivalve사의 소형 전자 압력 스캐너(ZOC) — 아날로그 채널별 증폭형<br><strong>NACA / NASA NTRS</strong> — National Advisory Committee for Aeronautics / NASA Technical Reports Server · 미국 항공자문위원회(NACA, 1958년 NASA로 이관) / NASA 기술보고서 서버 — 오래된·공개 기술보고서의 원문 그림 출처<br><strong>CC BY 4.0</strong> — Creative Commons Attribution 4.0 · 크리에이티브 커먼즈 저작자표시 4.0 — 출처·Figure 번호·라이선스를 밝히면 원본 그림을 그대로 쓸 수 있는 라이선스<br><strong>DOI</strong> — Digital Object Identifier · 디지털 객체 식별자 — 논문을 영구히 가리키는 번호(https://doi.org/…로 접속)<br><strong>Pitot · Kiel · Rayleigh–Pitot</strong> — Henri Pitot · G. Kiel · Lord Rayleigh · (인명) 앙리 피토(피토관, 1732) · G. 키엘(차폐 전압관, 1935) · 레일리(초음속 수직 충격파 뒤 정체압 식)<br><strong>p0 · pt2 · qc</strong> — stagnation pressure · stagnation pressure behind normal shock · impact pressure · 정체압 · 수직 충격파 뒤 정체압(초음속 피토압) · 충격압(p₀ − p). 초음속에서는 p₀ 대신 p<sub>t2</sub>를 쓴다
+        </div>
+
+        <h2 id="sec13">13. 정리 — 압력은 벽에서 디지털까지 걷는다</h2>
+        <p>이 장을 관통하는 생각은 하나다. <strong>압력 신호의 정확도는 변환기의 사양서가 아니라 벽에서 DAQ까지의 길이 정한다.</strong> 정압 탭의 0.1밀리미터 버, 1미터 도압관의 85헤르츠 공명, 리세스 장착이 만든 6킬로헤르츠 공동, 초음속에서 등엔트로피 식으로 뒤집은 마하수, ±10 V 16비트 ADC의 0.305밀리볼트 눈금 — 하나하나 작아 보이지만 쌓이면 시험 전체를 의심하게 만든다. 그리고 GUM 예산(그림 1-28)은 그 쌓임을 숫자로 보여 준다: 이 예에서 가장 큰 불확도는 변환기가 아니라 탭이었다.</p>
+        <p>별책 2 「정밀 계측 총람 (TDLAS급)」의 첫 장으로 압력 계측을 떼어 낸 까닭도 그것이다. 별책 1이 <strong>배관·유량·현장 계측·광학·연소실</strong>을 한 권으로 묶었다면, 별책 2는 <strong>측정법 하나마다 한 장</strong>을 내어 그 길을 끝까지 파고든다. 다음 장은 표면 압력을 영상으로 읽는 <strong>압력감응도료(PSP)</strong>, 그다음은 온도 계측(TDLAS·열전대·열화상), 열유속, 핫와이어가 차례로 온다. 이 장의 정압 탭·도압관·플러시·샘플링 규칙은 그 모든 장의 바탕이 된다.</p>
+        <p>시험 전 10분의 점검이 시험 후 일주일의 그래프 해석을 구한다. 구멍의 버를 걷어 내고, 관을 짧게 하고, 센서를 플러시로 박고, 차폐를 한 점에서 접지하고, 탭 오차를 예산에 적어 두는 일 — 그 작은 수고들이 압력 숫자의 값을 만든다.</p>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — 참고문헌 28항목 (원문 그림 출처 17종 · 문헌값 7종 · 유료 4종)</p>
+        <ol class="sources-list">
+          <li>E. B. Plentovich, B. B. Gloss, <b>Orifice-Induced Pressure Error Studies in Langley 7- by 10-Foot High-Speed Tunnel</b>, NASA Technical Paper 2545 (1986). <a href="https://ntrs.nasa.gov/citations/19860010876">ntrs.nasa.gov/citations/19860010876</a> — 원문 그림 Fig 6·13 (구멍 형상, d/δ* 오차)</li>
+          <li>W. Gracey, A. O. Pearson, W. R. Russell, <b>Wind-Tunnel Investigation of a Shielded Total-Pressure Tube at Transonic Speeds</b>, NACA RM L51K19 (1952). <a href="https://ntrs.nasa.gov/citations/19930087891">ntrs.nasa.gov/citations/19930087891</a> — 원문 그림 Fig 1 (차폐 전압관 단면)</li>
+          <li>S. R. Wellborn, T. H. Okiishi, <b>Effects of Shrouded Stator Cavity Flows on Multistage Axial Compressor Aerodynamic Performance</b>, NASA CR-198536 (1996). <a href="https://ntrs.nasa.gov/citations/19970001608">ntrs.nasa.gov/citations/19970001608</a> — 원문 그림 Fig B.3 (미소 키엘 프로브)</li>
+          <li>Ames Research Staff, <b>Equations, Tables, and Charts for Compressible Flow</b>, NACA Report 1135 (1953). <a href="https://ntrs.nasa.gov/citations/19930091059">ntrs.nasa.gov/citations/19930091059</a> — 식 (100) Rayleigh–Pitot (그림 미수록)</li>
+          <li>M. Bílek, J. Maxa, P. Šabacká, R. Bayer, T. Binar, <b>Application of a Total Pressure Sensor in Supersonic Flow for Shock Wave Analysis Under Low-Pressure Conditions</b>, <i>Sensors</i> 25(20) 6291 (2025). <a href="https://doi.org/10.3390/s25206291">doi:10.3390/s25206291</a> — 원문 그림 Fig 2</li>
+          <li>Y. Song, S. Ma, J. Zhao, J. Liu, J. Wang, <b>A Five-Hole Pressure Probe Based on Integrated MEMS Fiber-Optic Fabry-Perot Sensors</b>, <i>Micromachines</i> 15(4) 554 (2024). <a href="https://doi.org/10.3390/mi15040554">doi:10.3390/mi15040554</a> — 원문 그림 Fig 1</li>
+          <li>J. Pieniążek, P. Cieciński, D. Ficek, M. Szumski, <b>Dynamic Response of the Pitot Tube with Pressure Sensor</b>, <i>Sensors</i> 23(5) 2843 (2023). <a href="https://doi.org/10.3390/s23052843">doi:10.3390/s23052843</a> — 원문 그림 Fig 7</li>
+          <li>C. Wang, X. Yi, J. Lv, Q. Peng, <b>The Mechanism of How a Cavity Affects the Fluctuating Pressure Measurement Results of a Static Pressure Probe</b>, <i>Dynamics</i> 5(1) 1 (2025). <a href="https://doi.org/10.3390/dynamics5010001">doi:10.3390/dynamics5010001</a> — 원문 그림 Fig 1</li>
+          <li>R. Nicolae, C.-D. Oancea, R. Secareanu, D. Lale, <b>Performance and Uncertainty Analysis of Digital vs. Analog Pressure Scanners Under Static and Dynamic Conditions</b>, <i>Eng</i> 6(10) 263 (2025). <a href="https://doi.org/10.3390/eng6100263">doi:10.3390/eng6100263</a> — 원문 그림 Fig 1·2</li>
+          <li>M. Moioli, C. Reinbold, K. Sørensen, C. Breitsamter, <b>Investigation of Additively Manufactured Wind Tunnel Models with Integrated Pressure Taps for Vortex Flow Analysis</b>, <i>Aerospace</i> 6(10) 113 (2019). <a href="https://doi.org/10.3390/aerospace6100113">doi:10.3390/aerospace6100113</a> — 원문 그림 Fig 1</li>
+          <li>Q. Meng, Y. Lu, J. Wang, D. Chen, J. Chen, <b>A Piezoresistive Pressure Sensor with Optimized Positions and Thickness of Piezoresistors</b>, <i>Micromachines</i> 12(9) 1095 (2021). <a href="https://doi.org/10.3390/mi12091095">doi:10.3390/mi12091095</a> — 원문 그림 Fig 1</li>
+          <li>Ž. Lazić, M. M. Smiljanić, D. Tanasković, M. Rašljić-Rafajilović, K. Cvetanović, <b>Novel MEMS Multisensor Chip for Aerodynamic Pressure Measurements</b>, <i>Sensors</i> 25(3) 600 (2025). <a href="https://doi.org/10.3390/s25030600">doi:10.3390/s25030600</a> — 원문 그림 Fig 11</li>
+          <li>J. D. Pereira, <b>Pressure Sensors: Working Principles of Static and Dynamic Calibration</b>, <i>Sensors</i> 24(2) 629 (2024). <a href="https://doi.org/10.3390/s24020629">doi:10.3390/s24020629</a> — 원문 그림 Fig 1·6</li>
+          <li>A. Svete, F. J. Hernández Castro, J. Kutin, <b>Effect of the Dynamic Response of a Side-Wall Pressure Measurement System on Determining the Pressure Step Signal in a Shock Tube Using a Time-of-Flight Method</b>, <i>Sensors</i> 22(6) 2103 (2022). <a href="https://doi.org/10.3390/s22062103">doi:10.3390/s22062103</a> — 원문 그림 Fig 2</li>
+          <li>Z. Xia, H. Ma, G. Ge, Y. He, C. Zhou, <b>Effect of Combustor Outlet Geometry on Operating Characteristics of Disk-Shaped Rotating Detonation Engine</b>, <i>Aerospace</i> 10(8) 732 (2023). <a href="https://doi.org/10.3390/aerospace10080732">doi:10.3390/aerospace10080732</a> — 원문 그림 Fig 2</li>
+          <li>B. Wang, C. Corsi, T. Weiland, Z. Wang, T. Grund, <b>Screen-Printed PVDF Piezoelectric Pressure Transducer for Unsteadiness Study of Oblique Shock Wave Boundary Layer Interaction</b>, <i>Micromachines</i> 15(12) 1423 (2024). <a href="https://doi.org/10.3390/mi15121423">doi:10.3390/mi15121423</a> — 원문 그림 Fig 21</li>
+          <li>E. N. A. Hoffman, E. J. LaLonde, A. Andrade, I. Chen, H. A. Bilbo, C. S. Combs, <b>Flow Characterization of the UTSA Hypersonic Ludwieg Tube</b>, <i>Aerospace</i> 10(5) 463 (2023). <a href="https://doi.org/10.3390/aerospace10050463">doi:10.3390/aerospace10050463</a> — 원문 그림 Fig 3</li>
+          <li>A. Amer, M. Wozniak, G. Jönsson, F. Arrhén, <b>Evaluation of Shock Tube Retrofitted with Fast-Opening Valve for Dynamic Pressure Calibration</b>, <i>Sensors</i> 21(13) 4470 (2021). <a href="https://doi.org/10.3390/s21134470">doi:10.3390/s21134470</a> — 문헌값만 인용 (그림 미수록)</li>
+          <li>A. Amer, G. Jönsson, O. Penttinen, F. Arrhén, <b>Extending the Traceability of Dynamic Calibration to the High-Pressure Regime Using a Shock Tube</b>, <i>Sensors</i> 25(8) 2453 (2025). <a href="https://doi.org/10.3390/s25082453">doi:10.3390/s25082453</a> — 문헌값만 인용</li>
+          <li>A. Rautenberg, J. Allgeier, S. Jung, J. Bange, <b>Calibration Procedure and Accuracy of Wind and Turbulence Measurements with Five-Hole Probes on Fixed-Wing Unmanned Aircraft in the Atmospheric Boundary Layer and Wind Turbine Wakes</b>, <i>Atmosphere</i> 10(3) 124 (2019). <a href="https://doi.org/10.3390/atmos10030124">doi:10.3390/atmos10030124</a> — 교정 절차 참고</li>
+          <li>Y.-X. Huang, K.-M. Chung, <b>Mode Switching in a Compressible Rectangular Cavity Flow</b>, <i>Aerospace</i> 10(6) 504 (2023). <a href="https://doi.org/10.3390/aerospace10060504">doi:10.3390/aerospace10060504</a> — Kulite XCS-093 수치 참고</li>
+          <li>S. Meloni, R. Camussi, A. Di Marco, M. Mancinelli, <b>Single and Multivariate Statistics of Jet-Induced Pressure Fluctuations over an Infinite Plate</b>, <i>Applied Sciences</i> 10(13) 4605 (2020). <a href="https://doi.org/10.3390/app10134605">doi:10.3390/app10134605</a> — Kulite MIC-190 수치 참고</li>
+          <li>E.-G. Prisăcariu, O. Dumitrescu, <b>Instrumentation Strategies for Monitoring Flow in Centrifugal Compressor Diffusers: Techniques and Case Studies</b>, <i>Sensors</i> 25(24) 7526 (2025). <a href="https://doi.org/10.3390/s25247526">doi:10.3390/s25247526</a> — 리뷰(빌려온 그림은 싣지 않음)</li>
+          <li>P. Song, Z. Ma, J. Ma, L. Yang, J. Wei, <b>Recent Progress of Miniature MEMS Pressure Sensors</b>, <i>Micromachines</i> 11(1) 56 (2020). <a href="https://doi.org/10.3390/mi11010056">doi:10.3390/mi11010056</a> — 리뷰(인용 그림은 권리상 미수록)</li>
+          <li>J. L. Livesey, J. D. Jackson, C. J. Southern, <b>The Static Hole Error Problem: An Experimental Investigation of Errors for Holes of Varying Diameters and Depths</b>, <i>Aircraft Engineering and Aerospace Technology</i> 34(2) (1962). <a href="https://doi.org/10.1108/eb033517">doi:10.1108/eb033517</a> — 유료(그림 미수록)</li>
+          <li>N. Furuichi, M. Ono, <b>Static pressure measurement error for wall taps with high Reynolds number turbulent pipe flow</b>, <i>Flow Measurement and Instrumentation</i> 80, 101962 (2021). <a href="https://doi.org/10.1016/j.flowmeasinst.2021.101962">doi:10.1016/j.flowmeasinst.2021.101962</a> — 유료(그림 미수록)</li>
+          <li>A. L. Treaster, A. M. Yocum, <b>The Calibration and Application of Five-Hole Probes</b>, <i>ISA Transactions</i> 18(3) 23–34 (1979) — 유료(그림 미수록)</li>
+          <li>H. Bergh, H. Tijdeman, <b>Theoretical and Experimental Results for the Dynamic Response of Pressure Measuring Systems</b>, NLR Report TR F.238 (1965) — 식 (3) 저주파 지연의 원문</li>
+        </ol>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="sup1-ch05.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 1 5장. 고체 연료·연소실 계측 — 초음파 후퇴율에서 목 침식까지</span>
+        </a>
+        <a class="next" href="index.html#sup2m-outline">
+          <span class="k">별책 2 목차</span>
+          <span class="t">별책 2 · 정밀 계측 총람 (TDLAS급) — 1장 압력 계측 · TDLAS 특집 · 고체연료 초음파 특집</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
