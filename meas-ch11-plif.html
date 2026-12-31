@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별책 2 · 11 PLIF — 분자가 스스로 빛나는 면을 읽는 법 — 바람과 불의 공학</title>
+<meta name="description" content="별책 2 「정밀 계측 총람」 11 PLIF(평면 레이저 유도 형광) 단독 장 — 흡수·여기·형광(Jablonski) · 도플러 선폭 Δν_D = ν₀√(8kT ln2/mc²) · Boltzmann 분포 · Beer–Lambert 흡수 · 형광 신호 S = K·η·(Ω/4π)·(E/A)·n·σ·Φ · 선형 영역과 포화(LIPF, F_sat = hν/2σ) · Stern–Volmer 소광 Φ = A/(A+Σk_q n) · Nd:YAG 펌핑 색소·OPO와 UV 빔 시트(용융 석영) · OH·CH·CH₂O·NO·NH·Al·아세톤·톨루엔·PAH·염료 추적자 · ICCD 나노초 게이트·대역필터·배경 제거·플랫필드·시트 프로파일 G(y)·흡수 보정 · 광자 예산과 SNR · 2선 PLIF 온도계측 R = C·e^(−ΔE/kT) · 민감도 ΔE/(kT²) · CARS 검증 · kHz 버스트(20 kHz) · PIV+PLIF 동시 · SLIPI · CH-PLIF 화염면 · MTV 분자 태깅 · 적용 사례(스크램제트 캐비티 OH-PLIF · 가스터빈·NH₃·보일러·물분무 소화 · 초음속 핀 배열·아세톤 제트 · 고체추진제 OH·Al · 분무 PAH·CH₂O · 교반조·액체막) · 설치·레이저 안전·교정 체크리스트·증상표 · GUM 불확도(소광·포화·샷 노이즈) · 손계산 5문항 · 원문 그림 43종(MDPI CC BY 4.0 23편 41종 · NASA 공공 영역 2종) + 자체 계산 10종 + 개념도 2종 + 표 16종 + 수식 카드 21 + 스크립트·CSV 4종 + A4 PDF.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/meas-ch11-plif.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별책 2 · 11 PLIF — 분자가 스스로 빛나는 면을 읽는 법">
+<meta property="og:description" content="분자를 레이저로 들뜨고 스스로 내는 형광을 면으로 찍는 PLIF — Jablonski 광물리·Stern–Volmer 소광·포화(LIPF)·레이저 시트·ICCD 게이트·2선 온도계측·kHz 버스트·PIV+PLIF·SLIPI·스크램제트·가스터빈·분무·고체추진제 사례까지 — 원문 그림 43종 · 수식 카드 21 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF.">
+<meta property="og:url" content="https://sangwookjin.github.io/meas-ch11-plif.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/meas-ch11-f01-scramjet-ohplif.jpg">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:section" content="별책 2 · 정밀 계측 총람">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<style>
+  .fig-src-line { color: var(--ink-muted); }
+  .fig-label-line { color: var(--ink-soft); }
+  .prose code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "별책 2 · 11 PLIF — 분자가 스스로 빛나는 면을 읽는 법",
+  "description": "분자를 레이저로 들뜨고 스스로 내는 형광을 면으로 찍는 PLIF — Jablonski 광물리·Stern–Volmer 소광·포화(LIPF)·레이저 시트·ICCD 게이트·2선 온도계측·kHz 버스트·PIV+PLIF·SLIPI·스크램제트·가스터빈·분무·고체추진제 사례까지 — 원문 그림 43종 · 수식 카드 21 · 손계산 5문항 · 스크립트·CSV 4종 · A4 PDF.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "url": "https://sangwookjin.github.io/meas-ch11-plif.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/meas-ch11-plif.html",
+  "image": "https://sangwookjin.github.io/assets/img/meas-ch11-f01-scramjet-ohplif.jpg",
+  "articleSection": "별책 2 · 정밀 계측 총람",
+  "author": { "@type": "Person", "name": "진상욱", "url": "https://github.com/SangwookJin" },
+  "isPartOf": { "@type": "Blog", "name": "바람과 불의 공학", "url": "https://sangwookjin.github.io/" }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#sup2m-outline">별책 2 목차</a>
+      <a href="downloads.html">📥 PDF 내려받기</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <article class="vol1">
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-sup">별책 · 현장 매뉴얼과 수식 사전</a><span class="sep" aria-hidden="true">›</span><a href="index.html#sup2m-outline">별책 2 · 정밀 계측 총람</a>
+        </nav>
+        <p class="eyebrow">별책 2 · 정밀 계측 총람 · 11 (확장편 · 2026-12-31)</p>
+        <span class="chip">별책 2 · 11</span>
+        <h1>PLIF — 분자가 스스로 <span style="white-space:nowrap">빛나는 면을 읽는 법</span></h1>
+        <div class="article-meta">
+          <span>2026. 12. 31. 발행</span>
+          <span>약 70분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">09편 PIV와 10편 LDV는 <strong>입자</strong>를 심고 변위·도플러로 속도를 쟀다. 그런데 입자를 심으면 안 되는 곳이 있다 — 초음속 경계층에서는 입자가 충격파를 못 따라가고, 불꽃 속에서는 타 버린다. <strong>PLIF(평면 레이저 유도 형광)</strong>는 질문을 뒤집는다: <strong>유체 그 자체(분자)를</strong> 레이저 시트로 들뜨고 <strong>스스로 내는 형광</strong>을 면으로 찍는다. 흡수 → 여기 → 형광(스토크스 이동), 소광(Stern–Volmer)과 포화(LIPF), 레이저·시트·ICCD 게이트, OH·CH·CH₂O·NO·NH·아세톤·PAH 표적, 2선 PLIF 온도계측, 20 kHz 버스트·PIV+PLIF·SLIPI, 스크램제트·가스터빈·분무·고체추진제 사례까지 열여섯 부로 정리했다 — 원문 그림 43종(MDPI CC BY 4.0 23편 41종 · NASA 공공 영역 2종)과 자체 계산 10종, 개념도 2종, 표 16종, 수식 카드 21장, 손계산 예제 5문항, 파이썬 스크립트·CSV 4종, A4 PDF.</p>
+      </header>
+
+      <div class="callout">
+        <strong>📄 A4 판 PDF(특집 챕터) 내려받기 — 원문 그림 43종과 수식 카드·손계산 예제로 확장</strong>
+        이 장의 A4 특집 챕터 <a href="downloads/meas-ch11-plif-a4.pdf" download>meas-ch11-plif-a4.pdf</a>를 함께 올렸다. PDF에는 이 글과 같은 원문 그림 43종(MDPI CC BY 4.0 23편 41종 · NASA 공공 영역 2종) · 자체 계산 10종 · 개념도 2종 · <strong>수식 카드 21장</strong> · <strong>손계산 예제 5문항</strong> · <strong>설치·레이저 안전·증상표·GUM 불확도 예산</strong> · <strong>참고문헌 30항목</strong>이 모두 들어 있다. 다른 배포 PDF는 <a href="downloads.html">📥 PDF 내려받기</a> 페이지에 모아 두었다.
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px"><strong>변경 기록 · 2026-12-31</strong> — 별책 2 「정밀 계측 총람」에 <strong>11 PLIF 단독 장</strong>을 새로 올렸다(총 편수 262 → 263편). 3부(광학 시각화 · 유속장)의 마지막 항목으로, 흡수·여기·형광(Jablonski) · 도플러 선폭과 파장 동조 · Boltzmann 분포·Beer–Lambert 흡수 · 형광 신호와 포화(LIPF) · Stern–Volmer 소광 · Nd:YAG 펌핑 색소·OPO와 UV 빔 시트 · OH·CH·CH₂O·NO·NH·Al·아세톤·PAH·염료 추적자 · ICCD 나노초 게이트·대역필터·시트 프로파일·흡수 보정 · 광자 예산·SNR · 2선 PLIF 온도계측과 CARS 검증 · 20 kHz 버스트·PIV+PLIF·SLIPI·CH-PLIF 화염면·MTV · 스크램제트 캐비티·가스터빈·NH₃·물분무 소화·초음속 핀 배열·고체추진제·분무·교반조·액체막 사례 · GUM 불확도·체크리스트·증상표까지 깊게 다뤘다. 기존 01~10과 별책 1, 5편(광학 시각화)은 본문을 그대로 둔다.</p>
+
+      <div class="prose">
+
+        <h2 id="sec1">1. 질문 — 왜 «입자»가 아니라 «분자»가 빛나야 하는가</h2>
+        <h3 id="s1-1">1-1 그림 먼저 — 스크램제트 캐비티 위의 OH-PLIF (Energies 2020)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f01-scramjet-ohplif.jpg" width="1300" height="1306" loading="lazy" decoding="async" alt="스크램제트 캐비티 주위의 OH-PLIF 평균 이미지 여섯 패널">
+          <figcaption>그림 11-1. 초음속 수소 연소 모델 스크램제트 <strong>캐비티(공동) 주위의 OH-PLIF</strong> 여섯 장(Energies 2020, Fig 2). 각 패널 위는 <strong>평균 신호 OH-PLIF</strong>(색 눈금 = 10³ counts)이고, 아래는 그 평균을 캐비티 모서리에서 바깥 <strong>거리(x) 방향으로 잘라 누적한 분포</strong>다. <strong>(a)(b)</strong> 경사 분사, <strong>(c)(d)</strong> 평행 분사, <strong>(e)(f)</strong> 상류 분사이며, 짝수 패널은 더 진한 당량비(Φ = 0.44)다. 붉은 띠가 캐비티 안팎에 깔린 <strong>OH 라디칼(연소 생성물)의 자리</strong> — 분사 위치와 당량비에 따라 화염이 캐비티 뒤에서 시작되는지, 전단층을 따라 흘러가는지가 한눈에 갈린다. 마하 수 수준의 초음속 유동에서 탐침 없이, 입자 없이 «수소가 타서 물이 된 자리»를 찍은 것이다. <span class="fig-src-line">E. Jeong, S. O’Byrne, I.-S. Jeung, A. F. P. Houwing, <i>The Effect of Fuel Injection Location on Supersonic Hydrogen Combustion in a Cavity-Based Model Scramjet Combustor</i>, Energies 13(1) 193 (2020), Fig 2 · <a href="https://doi.org/10.3390/en13010193">doi:10.3390/en13010193</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Mean signal, 10³ counts</b> = 평균 신호 — OH-PLIF 세기(10³ 계수) · <b>Distance from corner, mm</b> = 캐비티 모서리로부터의 거리 [mm] · <b>z, mm</b> = 높이 방향 좌표 [mm] · <b>angled injection</b> = 경사 분사 — 연료를 비스듬히 분사 · <b>parallel injection</b> = 평행 분사 — 연료를 유동과 나란히 분사 · <b>upstream injection</b> = 상류 분사 — 캐비티 앞에서 분사 · <b>Φ (equivalence ratio)</b> = 당량비 — 연료/공기 비(1이 화학양론) · <b>min … max …</b> = 패널별 색 눈금의 최솟값·최댓값</span></figcaption>
+        </figure>
+        <p>그림 11-1 한 장이 이 장의 절반이다. 레이저는 <strong>캐비티를 가로지르는 얇은 면(시트)</strong>을 지나고, 그 면 위에 있는 <strong>OH 라디칼</strong>만 빛을 내 ICSD(강화 CCD 카메라)에 담겼다. 탐침은 유동 속에 없고, 유동을 흔들 입자도 없다. 초음속 수소 연소는 화염이 캐비티 전단층에 붙어 있는지(간헐적 화염면) 아니면 캐비티 뒤에 매달려 있는지가 «안정 연소»를 가르는데, 그 질문에 답하는 것이 바로 OH-PLIF 이미지다.</p>
+        <h3 id="s1-2">1-2 이야기 전에 그림 먼저 — PLIF 측정 사슬</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-c01-plif-chain.jpg" width="1700" height="1099" loading="lazy" decoding="async" alt="PLIF 측정 사슬 개념도 — 레이저 동조에서 농도·온도장까지 여덟 단계">
+          <figcaption>그림 11-2. PLIF의 측정 사슬 — 위 줄 ①~④는 <strong>빛이 분자를 들뜨고 형광이 카메라에 닿는 과정</strong>, 아래 줄 ⑤~⑧은 <strong>형광이 농도·온도·시계열로 바뀌는 과정</strong>이다. ① Nd:YAG(532 nm)로 색소 레이저·OPO를 펌핑해 표적의 흡수선에 맞춘 UV(예: OH 283.55 nm, 아세톤 266 nm, NO 226 nm)를 만들고, ② 실린더 렌즈(f = −100 mm)와 구면 렌즈(f = 1000 mm)로 55 mm × 0.4 mm의 얇은 <strong>빔 시트</strong>를 만든다. ③ 시트가 지나는 곳의 표적 분자가 <strong>흡수 σ → 여기 → 형광(양자수율 Φ)</strong>으로 응답하고, ④ <strong>ICCD 카메라</strong>(게이트 400 ns·UV 렌즈 f/2.8·대역필터 295–340 nm)가 형광만 잡는다. ⑤ 배경 뺄셈·플랫필드·시트 프로파일 G(y)·흡수 보정을 하고, ⑥ 포화(LIPF)·소광 모형으로 <strong>농도</strong>를, ⑦ 두 선의 비율 R(T)로 <strong>온도</strong>를, OH×CH₂O로 <strong>열방출률 표시자</strong>를 얻는다. ⑧ 10 Hz → 1 kHz → 20 kHz 버스트·PIV 동시·Tomo-PLIF·GUM 불확도로 확장한다. 각 상자 아래 ⚠가 그 단계에서 값이 틀어지는 곳이다. <span class="fig-src-line">자체 계산 · plif_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>dye laser</b> = 색소 레이저 — Nd:YAG 532 nm로 펌핑해 파장을 바꾸는 가변 레이저 · <b>sheet optics</b> = 시트 광학 — 원형 빔을 얇은 면으로 펴는 렌즈 조합 · <b>ICCD</b> = 강화 전하결합소자 카메라 — 나노초 게이트와 이득 증폭이 되는 카메라 · <b>beam sheet</b> = 빔 시트 — 한 면만 자르는 얇은 레이저 판 · <b>quenching (q)</b> = 소광 — 충돌로 들뜸 에너지가 열이 되는 무복사 감쇠 · <b>LIPF</b> = 포화 여기 형광 — 펄스가 F_sat를 넘어 포화 영역에서 나는 형광 · <b>sheet profile G(y)</b> = 시트 세기 분포 — 높이 방향으로 가우시안인 시트 보정 함수 · <b>HRR indicator</b> = 열방출률 표시자 — OH × CH₂O 곱</span></figcaption>
+        </figure>
+        <p>그림 11-2의 ①~④와 ⑤~⑧은 각각 다른 물리를 쓴다. 앞줄은 <strong>분자 분광</strong>(흡수 단면·양자수율·소광)이고, 뒷줄은 <strong>영상 보정과 반환</strong>(배경·시트 프로파일·포화·2선 비율)이다. 이 장의 부 배치도 그 둘을 따라간다 — 2~4부가 앞줄, 5~8부가 표적과 검출·반환, 9~11부가 적용 사례다.</p>
+        <h3 id="s1-3">1-3 전형적인 PLIF 배치 — Nd:YAG·색소 레이저에서 ICCD까지</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f02-plif-setup-oh-ch2o.jpg" width="1300" height="982" loading="lazy" decoding="async" alt="Nd:YAG·색소 레이저와 ICCD로 된 OH/CH2O PLIF 장치 개략도">
+          <figcaption>그림 11-3. <strong>OH와 CH₂O를 동시에 찍는 PLIF 실험 장치</strong>(Energies 2020, Fig 1). 위: 펄스 <strong>Nd:YAG 레이저(Quanta-Ray)</strong>가 <strong>색소 레이저(Sirah)</strong>를 펌핑해 <strong>283.05 nm</strong> UV를 낸다(색소를 빼면 355 nm). <strong>펠린 브로카 프리즘</strong>으로 UV를 골라낸 뒤 <strong>실린더 렌즈</strong>로 펴고 <strong>구면 렌즈</strong>로 제트 화염 위에 모아 시트를 만든다. 형광은 <strong>필터 미러</strong>로 반사해 <strong>ICCD</strong>로 잡고, 남은 빔은 <strong>빔 덤프</strong>로 버린다. 아래 왼쪽: 버너에 CH₄·공기·N₂(또는 CO₂)를 <strong>질량 유량 제어기(MFC)</strong>로 보내 <strong>동축류 화염</strong>을 만든다. 오른쪽: 이 장치로 얻은 <strong>OH 여기에서 나는 형광</strong>의 실제 모습. <span class="fig-src-line">L. Yang, W. Weng, Y. Zhu, Y. He, Z. Wang, Z. Li, <i>Investigation of Dilution Effect on CH4/Air Premixed Turbulent Flame Using OH and CH2O Planar Laser-Induced Fluorescence</i>, Energies 13(2) 325 (2020), Fig 1 · <a href="https://doi.org/10.3390/en13020325">doi:10.3390/en13020325</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Nd:YAG laser</b> = Nd:YAG 레이저 — 532 nm(2배음)로 색소를 펌핑하는 펌프 광원 · <b>Dye laser</b> = 색소 레이저 — 펌핑 빛을 받아 파장을 바꿔 내는 가변 레이저 · <b>283.05 nm laser (355 nm, without Dye laser)</b> = 색소 레이저 출력 283.05 nm(색소 없이 355 nm) · <b>Pellin–Broca prism</b> = 펠린 브로카 프리즘 — 색에 따라 빛을 갈라 UV만 남기는 프리즘 · <b>Cylindrical lens</b> = 실린더 렌즈 — 한 방향으로만 퍼뜨려 시트를 만드는 렌즈 · <b>Spherical lens</b> = 구면 렌즈 — 시트를 시험부에 모으는 렌즈 · <b>Filter mirror</b> = 필터 미러 — 형광은 반사하고 레이저 산란은 거르는 거울 · <b>ICCD</b> = 강화 CCD 카메라 — 나노초 게이트로 형광만 잡는다 · <b>Beam dump</b> = 빔 덤프 — 남은 레이저 빔을 흡수해 버리는 받침 · <b>Jet flow / Co-flow</b> = 제트 유동 / 동축류 — 중심 제트와 둘레 공기 · <b>Mass flow controller</b> = 질량 유량 제어기 — 기체 유량을 정밀히 조절 · <b>Burner</b> = 버너 — 시험 화염을 붙잡는 노즐</span></figcaption>
+        </figure>
+        <p>이 배치의 핵심은 <strong>파장</strong>이다. Nd:YAG의 1064 nm를 2배음하면 532 nm, 이를 색소에 넣으면 560~700 nm 가시광이 나오고, 그 빛을 다시 2배음(주파수 2배)하면 <strong>283 nm의 UV</strong>가 된다. 2배음은 비선형 결정(예: KDP·BBO)에서 일어나며 변환 효율은 수십 % 수준이다. 색소 레이저를 빼고 355 nm(3배음)만 쓰면 그것은 <strong>CH₂O-PLIF</strong>용이다 — 355 nm는 CH₂O의 A–X 흡수 띠 안에 들어간다.</p>
+        <h3 id="s1-4">1-4 그림 먼저 — OH-PLIF와 CH₂O-PLIF를 나란히: «타 버린 곳»과 «곧 탈 곳»</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f03-ch2o-oh-instantaneous.jpg" width="1300" height="582" loading="lazy" decoding="async" alt="CH2O-PLIF와 OH-PLIF 순간 이미지 비교 여덟 패널">
+          <figcaption>그림 11-4. <strong>CH₂O-PLIF(왼쪽)와 OH-PLIF(오른쪽)의 순간 이미지</strong>(Energies 2020, Fig 4). 네 화염(1~4)을 같은 조건 축(반경 방향 r/d = −4~4, 유동 방향 y/d = 6~36)에서 비교한다. <strong>CH₂O(포름알데히드)</strong>는 저온(< 1000 K) 연료 분해 구역 — 아직 타지 않고 «곧 타오를» 가스 — 에, <strong>OH</strong>는 고온(> 1500 K) <strong>연소 생성물/화염면</strong>에 나타난다. 두 장을 곱하면 <strong>열방출률(HRR) 표시자</strong>가 되고, 한 장 안에서 CH₂O 띠의 안쪽 끝과 OH 띠의 시작이 <strong>화염면</strong>을 표시한다. 색 눈금은 패널마다 최댓값이 다르다(0–700과 0–2000 등). <span class="fig-src-line">L. Yang, W. Weng, Y. Zhu, Y. He, Z. Wang, Z. Li, <i>Investigation of Dilution Effect on CH4/Air Premixed Turbulent Flame Using OH and CH2O Planar Laser-Induced Fluorescence</i>, Energies 13(2) 325 (2020), Fig 4 · <a href="https://doi.org/10.3390/en13020325">doi:10.3390/en13020325</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>CH₂O-PLIF</b> = 포름알데히드 PLIF — 저온 연료 분해 구역을 표시 · <b>OH-PLIF</b> = OH 라디칼 PLIF — 고온 연소 생성물·화염면을 표시 · <b>Downstream position (y/d)</b> = 하류 방향 무차원 거리 — 노즐 지름 d로 나눈 값 · <b>Radial distance (r/d)</b> = 반경 방향 무차원 거리 · <b>Flame 1 … Flame 4</b> = 화염 1~4 — 희석 조건을 바꾼 네 경우 · <b>(1) (2) (3) (4)</b> = 패널 번호 — 위 네 화염의 순간 이미지</span></figcaption>
+        </figure>
+        <p>이 두 장을 함께 보는 것이 현대 연소 PLIF의 표준이다. OH는 «이미 타 버린 가스»에만 있고, CH₂O는 «아직 타지 않은 쪽»에만 있다. 따라서 <strong>OH × CH₂O</strong>는 화염면 근처 얇은 띠에서만 0이 아니다 — 그리고 그 곱의 면 적분이 <strong>열방출률</strong>에 비례한다. 수백 나노초 게이트의 두 대역(또는 두 번의 레이저 펄스)으로 두 화학종을 동시에 찍는 이 방법이 <strong>HRR 지표 이미징</strong>이다.</p>
+        <h3 id="s1-5">1-5 기법 가족 — PLIF는 어디에 서 있나</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-1. 면·점 계측 기법 가족 — PLIF가 무엇을 주고, 무엇을 대가로 내는가</caption>
+            <thead><tr><th scope="col">기법</th><th scope="col">무엇을 심나</th><th scope="col">무엇을 얻나</th><th scope="col">공간</th><th scope="col">시간</th><th scope="col">약점</th></tr></thead>
+            <tbody>
+              <tr><td>PIV (09편)</td><td>추적 입자</td><td>속도장(면)</td><td>면 전체 (mm~m)</td><td>10 Hz~kHz</td><td>입자 추종 지연·벽면 반사·광학 접근</td></tr>
+              <tr><td>LDV/LDA (10편)</td><td>추적 입자</td><td>한 점의 절대 속도·난류</td><td>한 점 (µm급)</td><td>kHz~수십 kHz</td><td>한 점만·시딩·통계 편향</td></tr>
+              <tr><td>PLIF (이 장)</td><td><strong>분자·추적자</strong></td><td><strong>농도장·온도장·화염면</strong></td><td>면 전체 (mm~수십 cm)</td><td>10 Hz~20 kHz</td><td>파장 동조·소광·흡수·배경 보정</td></tr>
+              <tr><td>케미루미네선스</td><td>없음 (자발광)</td><td>화염 위치·대략 HRR</td><td>면(적분)</td><td>kHz</td><td>선 적분·농도 정보 없음</td></tr>
+              <tr><td>레일리 산란</td><td>없음 (기체 분자)</td><td>온도·밀도(면)</td><td>면 전체</td><td>kHz</td><td>입자(Mie) 산란에 취약 — 깨끗한 유동만</td></tr>
+              <tr><td>라만 산란</td><td>없음 (기체 분자)</td><td>온도·주요 화학종 농도</td><td>점~선</td><td>10 Hz</td><td>신호가 극히 약함(단면적 10⁻³⁰ cm²급)</td></tr>
+              <tr><td>TDLAS (12편)</td><td>없음 (기체 분자)</td><td>선 적분 온도·농도·속도</td><td>선(경로)</td><td>kHz</td><td>공간 분해능 없음(경로 적분)</td></tr>
+              <tr><td>슐리렌·간섭계 (07·08편)</td><td>없음 (밀도)</td><td>밀도장·충격파</td><td>면 전체</td><td>ns~µs</td><td>화학종·온도 구분 못 함</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">PLIF의 «대가»는 대부분 «보정»으로 갚는다 — 파장(레이저 동조), 양자수율(소광), 시트(프로파일), 배경(게이트·필터).</p>
+        </figure>
+        <p>표에서 보이듯 PLIF의 자리는 <strong>«무엇이 어디에 있는가»를 면으로</strong> 답하는 곳이다. 속도는 이웃 기법(PIV·LDV)이, 경로 적분 온도는 12편 TDLAS가, 밀도장은 07·08편이 맡는다. PLIF가 독보적인 까닭은 <strong>화학종 선택성</strong>이다 — OH를 볼지, CH₂O를 볼지, 아세톤을 볼지는 <strong>레이저 파장 하나</strong>로 고른다.</p>
+
+        <h2 id="sec2">2. 분자 광물리 — 흡수 · 여기 · 진동 완화 · 형광(스토크스 이동)</h2>
+        <h3 id="s2-1">2-1 그림 먼저 — 에너지 준위 위에서 무슨 일이 일어나는가 (Jablonski 도식)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-c02-jablonski.jpg" width="1700" height="1078" loading="lazy" decoding="async" alt="Jablonski 에너지 준위 개념도 — 흡수·진동완화·형광·소광">
+          <figcaption>그림 11-5. 분자의 <strong>Jablonski 에너지 준위 도식</strong> — 바닥 전자 상태 S₀와 첫 들뜬 전자 상태 S₁, 삼중항 T₁. ① <strong>흡수(펨토초)</strong>: 분자가 λ_exc의 광자 하나를 먹고 S₀(v″=0)에서 S₁의 진동 준위(v′=1·2 등)로 올라간다(이 장에서는 OH 283 nm, NO 226 nm). ② <strong>진동 완화(피코초, 무복사)</strong>: S₁의 v′=0으로 열을 내리며 내려온다. ③ <strong>형광 방출(나노초)</strong>: S₁(v′=0) → S₀의 진동 준위로 떨어지며 빛을 낸다 — 흡수보다 <strong>긴 파장</strong>(스토크스 이동), OH는 308~310 nm. ④ <strong>소광 q(충돌 무복사)</strong>: 들뜬 분자가 다른 분자와 부딪혀 빛 없이 바닥으로 떨어지며 열이 된다 — 대기압 화염에서 <strong>Φ ≈ 0.3 %</strong>밖에 남지 않는 주범. ⑤ <strong>계간 교차(ISC)</strong>로 T₁으로 넘어가면 <strong>인광(µs~ms)</strong>이 되지만, PLIF가 쓰는 것은 오직 «나노초 형광»이다. <span class="fig-src-line">자체 계산 · plif_calcs.py · 별책 2 자체 제작 (개념도 · 계산 그래프)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>S₀</b> = 바닥 전자 상태(ground state) · <b>S₁</b> = 첫 들뜬 단일항 전자 상태 · <b>T₁</b> = 첫 삼중항 상태 — 계간 교차로 간다 · <b>v″, v′</b> = 바닥·들뜬 상태의 진동 양자수 · <b>absorption (fs)</b> = 흡수 — 펨토초 시간에 일어나는 광자 흡수 · <b>vibrational relaxation (ps)</b> = 진동 완화 — 피코초 안의 무복사 이완 · <b>fluorescence (ns)</b> = 형광 — 나노초 안에 나오는 빛 · <b>quenching q</b> = 소광 — 충돌로 빛 없이 꺼지는 것 · <b>ISC</b> = 계간 교차 — 단일항에서 삼중항으로 넘어감 · <b>phosphorescence</b> = 인광 — 삼중항에서 바닥으로 가는 느린 빛</span></figcaption>
+        </figure>
+        <p>그림 11-5의 ②와 ③이 PLIF를 PLIF답게 만든다. 흡수(①)는 분자 종류마다 <strong>파장이 정해져</strong> 있으므로 «어느 분자를 볼지»는 레이저 파장으로 고른다. 그리고 ③의 형광은 <strong>흡수보다 긴 파장</strong>(OH: 283 nm 흡수 → 309 nm 방출)이므로, <strong>대역필터</strong>로 레이저 산란(283 nm)을 걸러내고 형광(295–340 nm)만 남길 수 있다. ④의 소광은 PLIF 정량의 가장 큰 복병이다 — 형광 세기는 «들뜬 분자 수 × 양자수율 Φ»인데 Φ가 주변 기체 조성·압력·온도에 따라 100배 넘게 변한다.</p>
+        <h3 id="s2-2">2-2 광자 하나의 에너지와 파수 — λ = 283.55 nm는 무슨 빛인가</h3>
+        <div class="callout">
+          <strong>식 (1) — 광자 에너지와 파수 — 파장 λ가 빛의 알갱이 하나의 에너지를 정한다</strong><br>
+          <img src="assets/img/meas-ch11-eq01.svg" alt="식 (1)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          λ = 283.55 nm(OH A–X(1,0) Q₁(8) 여기선)이면 <strong>ν₀ = 1.057×10¹⁵ Hz, hν = 7.006×10⁻¹⁹ J = 4.373 eV, ν̃ = 35 267 cm⁻¹</strong>다. 4.37 eV는 O₂·N₂의 결합 에너지(5~9 eV)보다 작아 <strong>공기를 해리시키지 않으면서</strong> OH만 골라 들뜬다 — 이 «적당한 UV»가 OH-PLIF가 가능한 까닭이다. 같은 계산으로 NO A–X(0,0)는 226 nm(5.49 eV), CH A–X(0,0)는 431 nm(2.88 eV)다.
+        </div>
+        <h3 id="s2-3">2-3 볼츠만 분포 — 회전·진동 준위에 분자가 어떻게 나뉘어 앉는가</h3>
+        <div class="callout">
+          <strong>식 (2) — 볼츠만 분포 — 온도 T에서 준위 i에 앉을 확률</strong><br>
+          <img src="assets/img/meas-ch11-eq02.svg" alt="식 (2)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          바닥 상태의 회전 준위 J″는 에너지 E″(J) = B·J(J+1)·hc (OH X²Π: B = 18.91 cm⁻¹)를 갖고, 겹침(degeneracy) g = 2J+1이다. 2000 K에서 OH의 점유율은 J″ = 3.5(429 K) 4.4 %, 5.5(973 K) 5.0 %, 7.5(1734 K) 4.6 %, 11.5(3911 K) 2.3 % — <strong>중간 J가 가장 많이 앉는 종 모양</strong>(그림 11-27)이다. 온도가 오르면 분포가 큰 J 쪽으로 <strong>밀려간다</strong>. 이 «밀려감»이 2선 온도계측의 씨앗이다: 낮은 J와 높은 J의 세기 비율이 온도의 함수가 된다.
+        </div>
+        <h3 id="s2-4">2-4 흡수 — Beer–Lambert 법칙과 포화의 씨앗</h3>
+        <div class="callout">
+          <strong>식 (3) — Beer–Lambert 흡수 — 빛이 지나갈수록 지수로 줄어든다</strong><br>
+          <img src="assets/img/meas-ch11-eq03.svg" alt="식 (3)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          σ₂₁는 <strong>흡수 단면적</strong>(OH Q₁(8) 선 중심에서 대표값 2.5×10⁻¹⁶ cm²), N₁은 아래 준위의 수밀도, L은 경로 길이다. 약한 빛에서는 I/I₀ = e^(−τ), τ = σ₂₁N₁L. 세기가 kW/cm²급으로 크면 아래 준위가 소모되고 윗준위가 채워져(N₂ 항) 흡수가 <strong>포화</strong>된다. 예: CH₄/공기 화염(2000 K, 1 atm, x_OH 0.3 %, J″ = 7.5, L = 2 cm)에서 N_J = 5.05×10¹⁴ cm⁻³ → τ = 0.253 → <strong>22 % 흡수</strong>, 보정 29 %다(그림 11-26). 같은 조건 10 atm이면 τ = 2.53 → 92 % 흡수로 Beer–Lambert가 무너지기 시작한다.
+        </div>
+        <h3 id="s2-5">2-5 들뜸과 형광 — 두 준위 속도 방정식</h3>
+        <div class="callout">
+          <strong>식 (4) — 들뜬 준위의 속도 방정식 — 펌핑이 채우고, 복사(A)와 소광(q)이 비운다</strong><br>
+          <img src="assets/img/meas-ch11-eq04.svg" alt="식 (4)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          왼쪽 항이 레이저 펌핑(단위시간에 들뜨는 수), 오른쪽이 비우는 두 길 — <strong>복사로 빛을 내며</strong>(Einstein A₂₁ = 1/τ_rad, OH는 τ_rad ≈ 0.7 µs → A ≈ 1.43×10⁶ s⁻¹) 또는 <strong>충돌로 열이 되며</strong>(q₂₁ = Σk_q,i·n_i). 대기압 화염에서 q ≈ 4.7×10⁸ s⁻¹로 A의 330배다. 즉 레이저로 올려놓은 분자 330개 중 하나만 빛을 내고 나머지는 충돌로 꺼진다 — 이것이 <strong>양자수율 Φ = A/(A+q) ≈ 0.3 %</strong>의 정체다. 펄스 폭(8 ns)이 수명(2 ns)보다 길어 위 식은 <strong>정상 상태</strong>에 거의 도달한다.
+        </div>
+        <h3 id="s2-6">2-6 실제 분자의 모습 — 형광 스펙트럼과 온도에 따른 스펙트럼 변화</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f04-flame-spectra-oh-ch.jpg" width="1300" height="1229" loading="lazy" decoding="async" alt="화염 다섯 개의 사진과 250-575 nm 방출 스펙트럼">
+          <figcaption>그림 11-6. <strong>화염 자체의 사진과 방출 스펙트럼</strong>(Energies 2020, Fig 2). 위: 다섯 화염(Flame 1~5)의 모습 — 푸른 빛은 주로 들뜬 <strong>CH*·OH*의 자발 방출(케미루미네선스)</strong>이다. 아래: 250~575 nm 스펙트럼으로, <strong>OH(A–X) 308 nm 부근 띠</strong>와 <strong>CH(A–X) 431 nm 부근 띠</strong>가 뚜렷하다. PLIF는 이 자발 방출(나노초 안에 «저절로» 나는 빛)이 아니라, <strong>레이저로 골라 들뜬 한 전이에서 나는 형광</strong>을 나노초 게이트로 가려 잡는다 — 그 까닭에 «어느 분자»인지가 명확해진다. <span class="fig-src-line">L. Yang, W. Weng, Y. Zhu, Y. He, Z. Wang, Z. Li, <i>Investigation of Dilution Effect on CH4/Air Premixed Turbulent Flame Using OH and CH2O Planar Laser-Induced Fluorescence</i>, Energies 13(2) 325 (2020), Fig 2 · <a href="https://doi.org/10.3390/en13020325">doi:10.3390/en13020325</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Flame 1 … Flame 5</b> = 화염 1~5 — 희석 조건이 다른 다섯 경우 · <b>Intensity (a.u.)</b> = 세기(임의 단위) · <b>Wavelength (nm)</b> = 파장 [nm] · <b>OH</b> = OH 라디칼 띠 — 308 nm 부근 · <b>CH</b> = CH 라디칼 띠 — 431 nm 부근</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f05-dye-spectra-temp.jpg" width="1300" height="862" loading="lazy" decoding="async" alt="닐레 레드의 온도별 흡수·방출 스펙트럼">
+          <figcaption>그림 11-7. <strong>온도에 따른 흡수·방출 스펙트럼의 이동</strong>(Sensors 2019, Fig 3). 액체 연료 톨리소(Toliso)에 녹인 형광 염료 <strong>닐레 레드(Nile Red, 9.38 mg/L)</strong>를 263~343 K에서 측정했다. 왼쪽 봉우리(500 nm 부근)가 <strong>흡수</strong>, 오른쪽 봉우리(550~600 nm)가 <strong>방출</strong>이다. 온도가 오르면(T 화살표 방향) 방출 봉우리가 <strong>오른쪽(긴 파장)으로 밀리고</strong> 세기가 줄어든다 — 분자 간 충돌·비복사 감쇠가 커지기 때문이다. «스토크스 이동»(흡수 < 방출 파장)과 «온도에 따라 스펙트럼이 변한다»는 두 사실이 각각 액체 연료 LIF와 온도계측의 기초가 된다. <span class="fig-src-line">M. Koegl, C. Mull, K. Baderschneider, J. Wislicenus, S. Will, L. Zigan, <i>Characterization of Nile Red as a Tracer for Laser-Induced Fluorescence Spectroscopy of Gasoline and Kerosene and Their Mixture with Biofuels</i>, Sensors 19(12) 2822 (2019), Fig 3 · <a href="https://doi.org/10.3390/s19122822">doi:10.3390/s19122822</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Emission / Absorption² (−)</b> = 방출 세기(정규화) / 흡수 제곱 — 세로축 눈금 · <b>Wavelength (nm)</b> = 파장 [nm] · <b>263 K … 343 K</b> = 온도 263~343 K(열 줄) · <b>T</b> = 온도가 오르는 방향 화살표 · <b>Toliso</b> = 톨리소 — 가솔린·등유 계열 시험 연료</span></figcaption>
+        </figure>
+
+        <h2 id="sec3">3. 형광 신호 — 선형 영역, 포화(LIPF), 그리고 소광(Stern–Volmer)</h2>
+        <h3 id="s3-1">3-1 형광 신호식 — 다섯 인자의 곱</h3>
+        <div class="callout">
+          <strong>식 (5) — PLIF 신호 — 레이저·분자·광학·검출의 다섯 인자</strong><br>
+          <img src="assets/img/meas-ch11-eq05.svg" alt="식 (5)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          S는 카메라가 받은 형광 신호(계수). <strong>E_s/A_s</strong>는 시트의 펄스 에너지를 면적으로 나눈 <strong>플루언스 F</strong>[J/cm²], <strong>n₁</strong>은 아래 준위 분자 수밀도, <strong>σ₂₁</strong>는 흡수 단면, <strong>Φ₂₁</strong>은 양자수율, <strong>Ω/4π</strong>는 렌즈가 받는 입체각 비율, <strong>η</strong>는 투과율·양자효율·이득·필터 투과를 묶은 계수, K는 기하·검출기 상수다. <strong>«S가 농도에 비례»하는 것은 약한 빛(선형)이고 소광이 일정할 때뿐</strong>이다 — 나머지 인자가 모두 보정 대상이다.
+        </div>
+        <div class="callout">
+          <strong>식 (6) — 선형(약-여기) 영역 — 신호가 플루언스·농도·단면·양자수율에 비례</strong><br>
+          <img src="assets/img/meas-ch11-eq06.svg" alt="식 (6)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          F가 F_sat보다 훨씬 작으면 들뜬 분자가 바닥으로 거의 되돌아오지 않아 N₁이 그대로이고, 흡수한 광자 수가 F에 비례한다. 이 영역에서 <strong>S ∝ n₁</strong>이 성립해 PLIF가 «농도 계측»이 된다. 아세톤·염료·저압 가스 PLIF는 대개 이 영역이다. 반대로 OH·NO처럼 단면이 크고 펄스가 센 경우는 <strong>포화 영역(LIPF)</strong>에 들어가고, 이때 S는 σ와 Φ 의존이 줄어드는 대신 <strong>F에 둔감</strong>해진다 — «신호는 세지지만 정량은 모형이 필요»해진다.
+        </div>
+        <h3 id="s3-2">3-2 포화(LIPF) — 플루언스가 F_sat를 넘으면 형광은 더 크지 않는다</h3>
+        <div class="callout">
+          <strong>식 (7) — 포화 들뜸 비율 — 두 준위가 반반으로 차면 멈춘다</strong><br>
+          <img src="assets/img/meas-ch11-eq07.svg" alt="식 (7)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          펄스가 길어 정상 상태에 이르면 들뜬 비율은 f_exc = ½·F/(F+F_sat)에 수렴한다. F = F_sat에서 정확히 ¼, F ≥ 10 F_sat이면 ½에 가깝다. OH Q₁(8)(σ = 2.5×10⁻¹⁶ cm²)이면 <strong>F_sat = 1.40 mJ/cm²</strong>다. 전형적 시트(55 mm × 0.4 mm = 0.22 cm²)에 3 mJ을 넣으면 F = 13.6 mJ/cm² → <strong>F/F_sat = 9.7, f_exc = 45.3 %</strong>다(그림 11-10). 즉 보통의 OH-PLIF는 <strong>이미 포화 영역(LIPF)</strong>에서 논다 — 이득은 «선형 예상의 몇 배»가 아니라 «신호가 F에 둔감해져 시트 불균일·에너지 요동에 강해진다»는 것이다.
+        </div>
+        <h3 id="s3-3">3-3 그림 먼저 — 온도가 선폭을 키우고, 레이저 선폭과 견준다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-own1-doppler-linewidth.jpg" width="1700" height="1092" loading="lazy" decoding="async" alt="OH 도플러 선폭과 온도의 관계 그래프">
+          <figcaption>그림 11-8. OH 283.55 nm 선의 <strong>도플러 폭 Δν_D(FWHM)</strong>이 온도에 따라 어떻게 커지는지(자체 계산). 300 K에서 3.18 GHz(0.106 cm⁻¹), 1000 K 5.81 GHz, 2000 K 8.21 GHz(0.274 cm⁻¹), 3000 K 10.1 GHz다. 붉은 점선은 <strong>색소 레이저의 전형적 선폭 0.4 cm⁻¹ = 12.0 GHz</strong> — 300 K에서는 레이저 선폭이 분자 선의 4배 가까이 넓어 «선 중심에 맞췄다» 해도 실제로는 선의 양옆을 함께 들뜬다. 그래서 <strong>파장 동조 정밀도</strong>와 <strong>레이저 선폭</strong>이 곧 여기 효율 η_tune을 정한다(식 9). <span class="fig-src-line">자체 계산 · plif_calcs.py · 자체 계산 · plif_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Doppler FWHM</b> = 도플러 반높이 폭 — 온도에 의한 열 운동 선폭 · <b>gas temperature T</b> = 기체 온도 · <b>laser linewidth</b> = 레이저 선폭 — 색소 레이저 0.4 cm⁻¹</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (8) — 도플러 선폭 — 온도의 제곱근에 비례한다</strong><br>
+          <img src="assets/img/meas-ch11-eq09.svg" alt="식 (8)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          열 운동으로 분자가 제각기 다른 속도로 움직여 도플러 이동이 퍼지고, 그 폭이 Δν_D다. m은 분자 질량(OH 17.007 u), M은 g/mol 단위다. ν̃₀ = 35 267 cm⁻¹, T = 2000 K → <strong>Δν_D = 0.274 cm⁻¹</strong>(8.21 GHz). 선폭이 넓으면 선 중심의 흡수 단면 σ_peak가 그만큼 <strong>작아진다</strong>(같은 선 세기가 넓게 퍼짐) — 고온 화염에서 OH-PLIF 신호가 약해지는 또 하나의 까닭이다. 고압에서는 압력(충돌) 넓힘이 더해져 Voigt 모양이 된다.
+        </div>
+        <div class="callout">
+          <strong>식 (9) — 파장 동조 효율 — 레이저 스펙트럼과 흡수선의 겹침</strong><br>
+          <img src="assets/img/meas-ch11-eq10.svg" alt="식 (9)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          레이저가 완벽히 단색이 아니면 실제 들뜸은 <strong>레이저 선 모양 g_L과 흡수선의 겹침 적분</strong>으로 정해진다. 레이저 선폭(0.4 cm⁻¹)이 흡수선(0.27 cm⁻¹)보다 넓으면 η_tune &lt; 1이고, 파장이 선 중심에서 Δν만큼 벗어나면 추가로 떨어진다. 실무에서는 <strong>기준 버너(예: McKenna 정량 CH₄/공기 화염)의 OH 형광을 실시간 모니터</strong>하며 파장을 잠그고, 레이저 스펙트럼을 따로 재어 g_L을 보정한다.
+        </div>
+        <h3 id="s3-4">3-4 소광(Stern–Volmer) — 형광이 99 % 꺼지는 까닭</h3>
+        <div class="callout">
+          <strong>식 (10) — Stern–Volmer — 양자수율은 소광 속도에 반비례한다</strong><br>
+          <img src="assets/img/meas-ch11-eq08.svg" alt="식 (10)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          τ₀ = 1/A₂₁ = 0.7 µs(OH), k_q,i는 소광 분자 i의 속도상수(cm³/s), n_i는 수밀도(cm⁻³)다. 대표값으로 H₂O 4.5×10⁻¹⁰, CO₂ 3.3×10⁻¹⁰, CH₄ 2.3×10⁻¹⁰, O₂ 7.0×10⁻¹¹, N₂ 2.0×10⁻¹¹, Ar 5.0×10⁻¹² cm³/s. <strong>CH₄/공기 화염(2000 K, 1 atm)</strong>이면 q = 4.71×10⁸ s⁻¹, <strong>Φ = 0.30 %</strong>, 유효 수명 τ_eff = 2.1 ns다. 같은 화염을 <strong>10 atm</strong>으로 올리면 n이 10배가 되어 q = 4.71×10⁹ s⁻¹, <strong>Φ = 0.030 %</strong> — 형광이 다시 10배 약해진다(그림 11-9).
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-own3-stern-volmer.jpg" width="1700" height="907" loading="lazy" decoding="async" alt="양자수율의 압력 의존 Stern-Volmer 그래프">
+          <figcaption>그림 11-9. <strong>양자수율 Φ의 압력 의존</strong>(자체 계산, Stern–Volmer 식 10). 세로축은 로그 눈금의 Φ[%], 가로축은 압력 0.1~10 atm이다. CH₄/공기 화염(2000 K)은 1 atm에서 0.302 %, 10 atm에서 0.030 % — <strong>압력에 정확히 반비례</strong>한다(소광이 복사보다 지배하므로). H₂/공기 화염(2400 K)은 수증기 몫이 커서 조금 더 낮고, 300 K 공기는 O₂·N₂만 있어 상대적으로 높다. 고압 연소기 PLIF에서 <strong>«압력을 올리면 왜 신호가 안 보이는가»</strong>에 대한 답이 이 한 장이다. <span class="fig-src-line">자체 계산 · plif_calcs.py · 자체 계산 · plif_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>quantum yield Φ [%]</b> = 형광 양자수율 [%] · <b>pressure P [atm]</b> = 압력 [atm] · <b>CH₄/air flame</b> = CH₄/공기 화염 — N₂ 0.72·H₂O 0.18·CO₂ 0.10</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-own2-saturation.jpg" width="1700" height="1090" loading="lazy" decoding="async" alt="형광 대비 플루언스 포화 곡선">
+          <figcaption>그림 11-10. <strong>포화(LIPF) 곡선</strong>(자체 계산, 식 7). 파란 실선은 포화 모형 S/S∞ = F/(F+F_sat), 회색 점선은 약-여기 선형 S ∝ F다. F_sat = 1.40 mJ/cm²에서 정확히 50 %이고, 전형적 시트(55 mm × 0.4 mm, 3 mJ → F = 13.64 mJ/cm²)는 <strong>F/F_sat = 9.7 · S/S∞ = 90.7 %</strong> — 이미 포화의 어깨 위에 있다. 선형 근사(점선)는 이 지점에서 «1070 %»를 예고하지만 실제는 100 %를 넘지 못한다. 즉 <strong>펄스가 강해도 세기 요동에 신호가 둔감해질 뿐, 농도에 비례하는 선형 영역은 F ≪ F_sat에서만</strong>이다. <span class="fig-src-line">자체 계산 · plif_calcs.py · 자체 계산 · plif_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>fluence F [mJ/cm²]</b> = 펄스 플루언스 [mJ/cm²] · <b>saturated fraction</b> = 포화 대비 형광 비율 [%] · <b>F_sat</b> = 포화 플루언스 — hν/(2σ) = 1.40 mJ/cm²</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-2. 표적별 흡수 단면·포화 플루언스·전형적 여기 조건 (대표 문헌값 — 실제 값은 선·온도·압력에 따라 다르다)</caption>
+            <thead><tr><th scope="col">표적</th><th scope="col">여기선 [nm]</th><th scope="col">전이</th><th scope="col">σ_peak (대표) [cm²]</th><th scope="col">F_sat [mJ/cm²]</th><th scope="col">검출 대역 [nm]</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>OH</td><td>283.55 (Q₁(8))</td><td>A²Σ⁺–X²Π(1,0)</td><td>2.5×10⁻¹⁶</td><td>1.4</td><td>295–340 (308–310 띠)</td><td>화염면·연소 생성물·2선 온도</td></tr>
+              <tr><td>OH</td><td>285–286</td><td>A–X(1,0)·(0,0) 다른 선</td><td>~2×10⁻¹⁶</td><td>~1.7</td><td>295–340</td><td>2색·2선 온도계측</td></tr>
+              <tr><td>CH</td><td>431 (A–X(0,0))</td><td>A²Δ–X²Π(0,0)</td><td>~1×10⁻¹⁶</td><td>~3.5</td><td>480–520 (430 띠 차단)</td><td>화염면·고난류 CH-PLIF</td></tr>
+              <tr><td>CH₂O</td><td>355</td><td>A¹A₂–X¹A₁(0,0)</td><td>~1×10⁻¹⁹</td><td>~3 500 (선형)</td><td>420–450</td><td>HRR 표시자(OH×CH₂O)·저온 연료</td></tr>
+              <tr><td>NO</td><td>226</td><td>A²Σ⁺–X²Π(0,0)</td><td>~1×10⁻¹⁶</td><td>~3.5</td><td>240–280</td><td>극초음속·고온(태깅·온도)</td></tr>
+              <tr><td>NH</td><td>305.3</td><td>A³Π–X³Σ⁻(0,0)</td><td>~1×10⁻¹⁶</td><td>~3.5</td><td>310–340</td><td>NH₃ 연소·연료 분포</td></tr>
+              <tr><td>아세톤</td><td>266 (또는 248·308)</td><td>S₁←S₀(π*←n)</td><td>5×10⁻²⁰</td><td>~7 000 (선형)</td><td>350–500</td><td>비반응 혼합·온도장(추적자)</td></tr>
+              <tr><td>톨루엔</td><td>248</td><td>S₁←S₀</td><td>~1×10⁻¹⁹</td><td>~3 500 (선형)</td><td>260–320</td><td>연료 증기 추적</td></tr>
+              <tr><td>PAH(방향족)</td><td>266·355 (다파장)</td><td>S₁←S₀</td><td>~1×10⁻¹⁷</td><td>~35</td><td>386·340·525</td><td>그을음 전구체</td></tr>
+              <tr><td>I₂</td><td>532 (가시광)</td><td>B–X</td><td>~1×10⁻¹⁸</td><td>~350</td><td>550–650</td><td>온도·속도(태깅)</td></tr>
+              <tr><td>Al 원자</td><td>309</td><td>4s²4p ← 4s²3d</td><td>~1×10⁻¹³</td><td>~0.004</td><td>394 띠</td><td>고체추진제 알루미늄 비산</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">F_sat = hν/(2σ)로 계산한 «참고«값이며 선 중심·열평형 기준이다. 실제 최적 플루언스는 문헌 조건을 따르고, 선형 영역 표적(아세톤·CH₂O·염료)은 포화 전에 이미 신호가 충분한 경우가 많다.</p>
+        </figure>
+
+        <h2 id="sec4">4. 레이저 · 파장 동조 · 시트 광학 — UV를 «면»으로 만들기</h2>
+        <h3 id="s4-1">4-1 레이저 원 — Nd:YAG 펌핑 색소 레이저와 OPO</h3>
+        <p>PLIF용 광원은 대부분 <strong>펄스 Nd:YAG 레이저(1064 nm, 532 nm)로 펌핑하는 가변 레이저</strong>다. 두 갈래가 있다 — <strong>색소 레이저(Dye Laser)</strong>는 유기 형광 염료 용액을 흐르게 하고 격자로 파장을 고르는 방식으로, 2배음하면 <strong>UV(예: 283 nm)에서 5~20 mJ, 0.1~0.4 cm⁻¹ 선폭</strong>을 낸다. <strong>OPO(광학 파라미터 발진기)</strong>는 비선형 결정 안에서 빛을 신호·이듬(신호+이듬 = 펌프)으로 나누는 방식으로, 파장 연속 가변(예: 192~2200 nm)과 좁은 선폭이 장점이지만 UV 출력이 색소보다 낮고 결정 손상에 주의한다. 이 밖에 <strong>엑시머 레이저(KrF 248 nm, 308 nm)</strong>는 한 파장에서 큰 에너지를 주지만 파장을 «고를» 수 없다(아세톤 248 nm·풍동 추적에 쓰임). <strong>버스트 모드 레이저</strong>는 100~300 kHz의 연속 펄스를 꾸러미로 내 20 kHz급 PLIF를 가능하게 한다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-3. PLIF용 레이저 비교 — 펄스 에너지 · 선폭 · 반복률 · 전형적 표적</caption>
+            <thead><tr><th scope="col">광원</th><th scope="col">대표 파장 [nm]</th><th scope="col">펄스 에너지</th><th scope="col">선폭 [cm⁻¹]</th><th scope="col">반복률</th><th scope="col">전형적 표적</th></tr></thead>
+            <tbody>
+              <tr><td>Nd:YAG 2배음 + 색소(2배음)</td><td>283·285·309·355·266</td><td>3~20 mJ</td><td>0.1~0.4</td><td>10 Hz</td><td>OH·CH·NO·CH₂O·NH·아세톤</td></tr>
+              <tr><td>Nd:YAG 3배음 + 색소</td><td>248~310 가변</td><td>5~30 mJ</td><td>0.1~0.3</td><td>10 Hz</td><td>OH·NO·아세톤·톨루엔</td></tr>
+              <tr><td>OPO (2·3·4배음)</td><td>192~2200 가변</td><td>1~15 mJ (UV는 낮음)</td><td>0.1~0.5</td><td>10~100 Hz</td><td>NO·OH·CO₂·CO(2.7 µm)</td></tr>
+              <tr><td>KrF 엑시머</td><td>248</td><td>100~400 mJ</td><td>넓음(고정)</td><td>100~1000 Hz</td><td>아세톤·OH(비선택)·풍동</td></tr>
+              <tr><td>Nd:YAG 3배음(고정)</td><td>355</td><td>50~200 mJ</td><td>넓음(고정)</td><td>10~100 Hz</td><td>CH₂O·PAH·염료</td></tr>
+              <tr><td>Nd:YAG 2배음(고정)</td><td>532</td><td>50~500 mJ</td><td>넓음(고정)</td><td>10 Hz~kHz</td><td>I₂·염료·Mie 기준</td></tr>
+              <tr><td>버스트 모드 (Nd:YAG·Yb)</td><td>266·355 → 색소</td><td>1~10 mJ/펄스</td><td>0.1~1</td><td>20~200 kHz (버스트)</td><td>CH₂O·SO₂·OH 고속</td></tr>
+              <tr><td>연속파·다이오드(약함)</td><td>UV/가시</td><td>µW~W</td><td>극좁음</td><td>CW</td><td>평면 불가 — LIF 분광·TDLAS</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">«선폭»은 색소·OPO의 경우 2배음 후 값이다. UV 출력은 532 nm 대비 수배 낮고(변환 효율), 대기 중 UV 흡수·오존 생성에 주의한다.</p>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f06-oh-nh-dual-dye.jpg" width="1112" height="628" loading="lazy" decoding="async" alt="OH-PLIF와 NH-PLIF용 이중 색소 레이저 장치 개략도">
+          <figcaption>그림 11-11. <strong>OH-PLIF와 NH-PLIF를 번갈아 찍는 이중 색소 레이저 장치</strong>(Applied Sciences 2026, Fig 2). 왼쪽 회색 상자 <strong>Beamtech Nimma 600</strong>이 <strong>Quantel Qsmart 850</strong> Nd:YAG(532 nm)를 펌핑하고, 두 대의 <strong>Sirah Cobra-Stretch</strong> 색소 레이저가 각각 <strong>282.96 nm(OH)</strong>와 <strong>305.28 nm(NH)</strong>를 낸다. 두 빔은 <strong>시트 형성 광학(sheet-forming optics)</strong>을 지나 시험 화염(Tested flame)을 가로지르고, 형광은 <strong>UV 렌즈와 필터</strong>를 통해 <strong>ICCD 카메라</strong>(EOS 80D가 아니라 강화형 PI-Max 계열)로 잡는다. 거울로 빔을 옮겨 두 파장 중 하나만 선택한다. <span class="fig-src-line">T. Lian, Y. Zhang, S. Bin, S. Chen, J. Jiang, X. Shi, Y. Li, <i>On Flame Morphologies and Stabilities of NH3/Air Premixed Flames in a Dual-Swirl Gas Turbine Model Combustor: A Comparative Study of NH3 and CH4 as Pilot Fuel</i>, Applied Sciences 16(10) 4704 (2026), Fig 2 · <a href="https://doi.org/10.3390/app16104704">doi:10.3390/app16104704</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Beamtech Nimma 600</b> = Nd:YAG 펌프 레이저 — 532 nm 2배음 · <b>Quantel Qsmart 850</b> = 두 번째 Nd:YAG — 532 nm 펌프 · <b>Sirah Cobra-Stretch (×2)</b> = 이중 색소 레이저 — 282.96 nm(OH)·305.28 nm(NH) · <b>282.96 nm / 305.28 nm</b> = OH·NH 여기 파장 · <b>Sheet-forming optics</b> = 시트 형성 광학 — 원형 빔을 얇은 면으로 · <b>Tested flame</b> = 시험 화염 — 측정 대상 연소기 · <b>ICCD</b> = 강화 CCD 카메라 — 나노초 게이트 · <b>UV lens + filter</b> = UV 렌즈와 대역필터 — 형광만 통과</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f07-ohplif-setup-lens.jpg" width="1300" height="1206" loading="lazy" decoding="async" alt="OH-PLIF 광학계 개략도 — Nd:YAG·색소·렌즈·ICCD">
+          <figcaption>그림 11-12. <strong>OH-PLIF 광학계의 표준 배치</strong>(Energies 2023, Fig 2). 위: <strong>Nd:YAG(Continuum Powerlite DLS)</strong>가 <strong>색소 레이저(Continuum ND6000)</strong>를 펌핑해 UV를 만들고, <strong>망원경 거울(telescopic mirrors)</strong>로 빔을 키운 뒤 <strong>실린더 렌즈(f = −100 mm)</strong>로 펴고 <strong>구면 렌즈(f = 1000 mm)</strong>로 버너 위에 모아 시트를 만든다. 형광은 <strong>UV 렌즈(LaVision 100 mm, f/2.8)</strong>와 <strong>대역필터 320 ± 20 nm</strong>를 통해 <strong>ICCD(Princeton PI-Max 3)</strong>로 간다. 아래: 실제 버너(환형 슬롯)와 시트가 지나는 위치. <span class="fig-src-line">C. D. Avila Jimenez, S. Cardona, M. A. Juaied, M. Younes, A. Jamal, T. F. Guiberti, W. L. Roberts, <i>Influence of the Pilot Flame on the Morphology and Exhaust Emissions of NH3-CH4-Air Swirl Flames Using a Reduced-Scale Burner at Atmospheric Pressure</i>, Energies 16(1) 231 (2023), Fig 2 · <a href="https://doi.org/10.3390/en16010231">doi:10.3390/en16010231</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Nd:YAG Laser (Continuum Powerlite DLS)</b> = Nd:YAG 레이저 — 펌프 광원(532 nm) · <b>Dye Laser (Continuum ND6000)</b> = 색소 레이저 — 가변 UV 출력 · <b>Telescopic mirrors arrangement</b> = 망원경 거울 배치 — 빔 지름 조절 · <b>Cyl. lens (f = −100 mm)</b> = 실린더 렌즈 — 한 방향으로 펴기 · <b>Sph. lens (f = 1000 mm)</b> = 구면 렌즈 — 시트를 시험부에 모으기 · <b>ICCD camera (Princeton Inst., PI-Max 3)</b> = 강화 CCD 카메라 — 나노초 게이트 · <b>UV lens + Bandpass filter (UV LaVision 100 mm, f/2.8) (320 ± 20 nm)</b> = UV 렌즈와 대역필터 320±20 nm — 형광만 통과 · <b>Burner</b> = 버너 — 시험 화염 노즐</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f08-nasa-sharc-laser-sheet.jpg" width="1067" height="1600" loading="lazy" decoding="async" alt="NASA 에임스 풍동에서 55% SHARC 모델을 가르는 녹색 레이저 시트">
+          <figcaption>그림 11-13. <strong>NASA 에임스 40×80 ft 풍동에서 녹색 레이저 시트로 비춘 55 % SHARC 모델</strong>(시험 597, 1994-11-28). 풍동 시험부 안에서 <strong>레이저 시트</strong>가 모델의 한 단면을 초록빛 평면으로 가르고 있다. PLIF는 이 «평면» 위에서만 형광이 나게 하므로, <strong>시트 품질(얇기·평평함·에너지 균일도)</strong>이 곧 영상 품질이다. 시트가 두꺼우면 면 밖 형광이 섞여 화염면이 뭉개지고, 시트 세기가 가장자리로 약해지면 그대로 «농도가 낮은 것»처럼 보인다(→ 식 15의 시트 프로파일 보정). <span class="fig-src-line">NASA Ames Research Center, <i>ARC-1994-AC94-0480-26 — 55% SHARC model in 40×80 ft wind tunnel test-597 with laser sheet</i> (1994-11-28) · <a href="https://images.nasa.gov/details/ARC-1994-AC94-0480-26">images.nasa.gov ID ARC-1994-AC94-0480-26</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>55% SHARC model</b> = 55 % 축소 SHARC 모델 — NASA 에임스의 고압각 연구 기체 · <b>40×80 ft wind tunnel</b> = 40×80 ft 풍동 — NASA 에임스 대형 풍동 · <b>laser sheet</b> = 레이저 시트 — 모델 단면을 가르는 녹색 빛판 · <b>test-597</b> = 시험 번호 597</span></figcaption>
+        </figure>
+        <h3 id="s4-2">4-2 시트 광학 — 원형 빔을 «얇은 판»으로</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f09-266nm-sheet-forming.jpg" width="1300" height="847" loading="lazy" decoding="async" alt="266 nm 레이저 시트를 만드는 광학계 개략도">
+          <figcaption>그림 11-14. <strong>266 nm 레이저 시트를 만드는 광학계</strong>(Aerospace 2024, Fig 3). <strong>Nd:YAG 레이저</strong>의 <strong>532 nm</strong> 빛을 <strong>BBO 결정</strong>에서 2배음해 <strong>266 nm</strong>를 만들고, <strong>펠린 브로카 프리즘</strong>(Pellin Broca prism)으로 266 nm만 고른다. <strong>조리개(aperture)</strong>로 빔을 다듬은 뒤 <strong>실린더 렌즈(f = −100 mm)</strong>로 펴고 <strong>구면 렌즈(f = 500 mm)</strong>로 1인치 높이의 시트로 모은다. 266 nm빔의 지름은 약 <strong>8 mm</strong>이고 시트는 시험부에서 <strong>폭 1″, 두께 ~10 mil</strong> 수준이다. 초음속 유동(아세톤 Mie/PLIF)에서 쓰는 전형적 시트 광학이다. <span class="fig-src-line">P. A. Lax, S. Elliott, S. Gordeyev, M. R. Kemnetz, S. B. Leonov, <i>Flow Structure behind Spanwise Pin Array in Supersonic Flow</i>, Aerospace 11(1) 93 (2024), Fig 3 · <a href="https://doi.org/10.3390/aerospace11010093">doi:10.3390/aerospace11010093</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Nd:YAG laser 532/1064 nm</b> = Nd:YAG 레이저 — 532 nm(2배음)·1064 nm(기본) · <b>BBO doubling crystal</b> = BBO 2배음 결정 — 532→266 nm · <b>Pellin Broca prism</b> = 펠린 브로카 프리즘 — 266 nm만 분리 · <b>Aperture</b> = 조리개 — 빔 단면 다듬기 · <b>Cylindrical lens (f = −100 mm)</b> = 실린더 렌즈 — 한 축으로 펴기 · <b>Spherical lens (f = 500 mm)</b> = 구면 렌즈 — 시트 초점·평행화 · <b>8 mm</b> = 시트 입구 빔 지름 · <b>1" wide × 0.02" thick sheet at test section</b> = 시험부 시트: 폭 1인치 × 두께 0.02인치(≈0.5 mm) · <b>Test section</b> = 시험부 — 유동·모델이 놓이는 곳</span></figcaption>
+        </figure>
+        <p>시트 광학의 기본 조합은 <strong>«음의 초점 실린더(−f) + 양의 초점 구면(+f)»</strong>이다. 실린더 렌즈로 한 방향만 발산시키고, 구면 렌즈가 그 초점 거리를 빔의 나머지 방향 초점과 맞춰 시험부에서 <strong>시트 허리</strong>를 만든다. 시트 두께 t는 빔 지름·렌즈 배치로 정해지며 보통 <strong>0.2~1 mm</strong>, 높이는 30~110 mm다. 두께가 <strong>픽셀 크기(δ_px)보다 크면</strong> 공간 분해능은 시트 두께가 정한다 — 화소를 아무리 잘게 나눠도 «시트 두께»보다 얇은 구조는 뭉개진다. 시트가 얇을수록 «면»이지만 에너지 밀도가 오르므로 <strong>포화·광학 손상(윈도)</strong>과 맞바꿔야 한다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-4. 문헌에 쓰인 PLIF 시트 조건의 예 — 높이·두께·펄스 에너지·표적</caption>
+            <thead><tr><th scope="col">문헌</th><th scope="col">표적</th><th scope="col">파장 [nm]</th><th scope="col">시트 크기</th><th scope="col">펄스 에너지</th><th scope="col">반복률</th><th scope="col">검출</th></tr></thead>
+            <tbody>
+              <tr><td>Jeong 2020 (Energies 13 193)</td><td>OH (스크램제트)</td><td>283</td><td>캐비티 단면 (UV 윈도)</td><td>수 mJ급</td><td>10 Hz</td><td>ICCD</td></tr>
+              <tr><td>Yang 2020 (Energies 13 325)</td><td>OH·CH₂O</td><td>283.05·355</td><td>버너 단면 FoV</td><td>—</td><td>10 Hz</td><td>ICCD + 필터 미러</td></tr>
+              <tr><td>Li 2023 (Appl Sci 13 176)</td><td>OH (2선 온도)</td><td>285 nm 부근 2색</td><td>제트 화염 단면</td><td>—</td><td>10 Hz</td><td>2대 ICCD</td></tr>
+              <tr><td>Alrebei 2022 (Energies 15 263)</td><td>OH (CARSOXY)</td><td>283</td><td>버너 단면</td><td>수 mJ</td><td>10 Hz</td><td>ICCD + 시트 카메라</td></tr>
+              <tr><td>Avila Jimenez 2023 (Energies 16 231)</td><td>OH (NH₃-CH₄)</td><td>283 부근</td><td>슬롯 버너 FoV</td><td>—</td><td>10 Hz</td><td>ICCD, 320±20 nm</td></tr>
+              <tr><td>Fu 2024 (Appl Sci 14 9419)</td><td>CH₂O·SO₂ (20 kHz)</td><td>355·266</td><td>20×25 mm급</td><td>—</td><td>20 kHz 버스트</td><td>고속 ICCD/CMOS</td></tr>
+              <tr><td>Sun 2026 (Processes 14 2638)</td><td>염료(PLIF)+PIV</td><td>532 (필터 필요)</td><td>교반조 단면</td><td>—</td><td>고속</td><td>고속 카메라 2대</td></tr>
+              <tr><td>Vilmart 2019 (Materials 12 2421)</td><td>Al 원자 (5 kHz)</td><td>309</td><td>추진제 표면 위</td><td>—</td><td>5 kHz</td><td>UV 렌즈 + 강화기</td></tr>
+              <tr><td>NASA ARC-1994 (풍동)</td><td>시트 시각화</td><td>532 (가시)</td><td>모델 단면</td><td>큼</td><td>단발</td><td>카메라 1대</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">시트 높이·두께·에너지는 논문마다 표기 방식이 달라 «—»는 본문에서 수치를 확인하지 못한 항목이다(그림은 원문 그대로 수록).</p>
+        </figure>
+
+        <h2 id="sec5">5. 표적 화학종과 추적자 — 무엇을 빛내면 무엇이 보이는가</h2>
+        <h3 id="s5-1">5-1 OH-PLIF — 화염면과 «타 버린 가스»의 표준</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f10-oh-flamefront-overlay.jpg" width="1300" height="1055" loading="lazy" decoding="async" alt="OH-PLIF 순간 이미지와 화염면, 500장 겹치기 세 패널">
+          <figcaption>그림 11-15. <strong>OH-PLIF 순간 이미지에서 화염면을 뽑아내기</strong>(Energies 2020, Fig 3). <strong>(a)</strong> 순간 OH-PLIF 이미지 — 밝은 띠가 OH가 많은 <strong>화염면·후류</strong>다. <strong>(b)</strong> 그 이미지에서 경계를 그은 <strong>화염면(front)</strong>. <strong>(c)</strong> 500장의 순간 화염면을 겹쳐 본 <strong>화염면 분포</strong> — 띠가 두껍게 퍼진 곳이 «화염면이 흔들리는 폭»이고, 그리는 <strong>화염면 밀도·주름 비율(wrinkle ratio)</strong>이 난류 연소 모델의 입력이 된다. OH의 강한 신호(수천 계수)와 얇은 띠 덕택에 이런 처리가 가능하다. <span class="fig-src-line">L. Yang, W. Weng, Y. Zhu, Y. He, Z. Wang, Z. Li, <i>Investigation of Dilution Effect on CH4/Air Premixed Turbulent Flame Using OH and CH2O Planar Laser-Induced Fluorescence</i>, Energies 13(2) 325 (2020), Fig 3 · <a href="https://doi.org/10.3390/en13020325">doi:10.3390/en13020325</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Instantaneous image of OH-PLIF</b> = OH-PLIF 순간 이미지 · <b>Flame front of the instantaneous image</b> = 순간 화염면 — 이미지에서 뽑은 경계 · <b>Overlaying of 500 flame front boundaries</b> = 500장 화염면 경계 겹치기 — 흔들림 폭 · <b>Downstream position (y/d)</b> = 하류 방향 무차원 거리 · <b>Radial distance (r/d)</b> = 반경 방향 무차원 거리</span></figcaption>
+        </figure>
+        <p>OH는 <strong>연소 생성물(고온)</strong>의 표지다 — 반응대 뒤쪽에 풍부하고 화염면에서 급격히 나타나며, 주변 공기에는 극미량이다. 그래서 OH-PLIF 이미지의 «가장자리»를 화염면으로 보고, <strong>화염면 밀도 Σ</strong>·<strong>주름 비율</strong>·<strong>화염면 위치의 통계</strong>를 계산한다. 한계도 분명하다 — OH는 <strong>고온 가스에만</strong> 있으므로 저온(예: 1000 K 이하) 구역이나 희박한 국소 소화 영역을 놓치고, 소광·온도에 따라 밝기가 달라 «밝다 = 많다»가 아니다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f11-nh-oh-ammonia-swirl.jpg" width="1030" height="1466" loading="lazy" decoding="async" alt="NH-PLIF와 OH-PLIF로 본 NH3 스월 화염의 분포와 반경 곡선">
+          <figcaption>그림 11-16. <strong>NH-PLIF와 OH-PLIF로 본 암모니아(NH₃) 스월 화염</strong>(Applied Sciences 2026, Fig 4). 위 줄 <strong>(a)</strong> <strong>NH 분포</strong>(파랑→빨강 정규화 세기)는 <strong>아직 타지 않은 NH₃ 연료</strong>가 흐르는 길을, 아래 줄 <strong>(b)</strong> <strong>OH 분포</strong>는 <strong>타서 생긴 고온 연소 생성물</strong>이 자리한 곳을 보여 준다. <strong>(c)</strong> 반경 방향으로 자른 정규화 OH 곡선 — 파일럿 화력 0.8~2.0 kW에 따라 OH 띠의 <strong>반경 위치</strong>가 움직인다. 탄화수소 연료에는 없는 NH를 «직접» 찍어야 NH₃ 연소의 연료 분포·혼합을 볼 수 있다 — NH-PLIF(305 nm 여기)가 그 답이다. <span class="fig-src-line">T. Lian, Y. Zhang, S. Bin, S. Chen, J. Jiang, X. Shi, Y. Li, <i>On Flame Morphologies and Stabilities of NH3/Air Premixed Flames in a Dual-Swirl Gas Turbine Model Combustor: A Comparative Study of NH3 and CH4 as Pilot Fuel</i>, Applied Sciences 16(10) 4704 (2026), Fig 4 · <a href="https://doi.org/10.3390/app16104704">doi:10.3390/app16104704</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>NH</b> = NH 라디칼 — 아직 타지 않은 NH₃ 연료 쪽 표지 · <b>OH</b> = OH 라디칼 — 타 버린 고온 가스 쪽 표지 · <b>Normalized OH</b> = 정규화 OH 세기 · <b>Radial position (mm)</b> = 반경 방향 위치 [mm] · <b>0.8 kW … 2.0 kW</b> = 파일럿 화력 0.8~2.0 kW</span></figcaption>
+        </figure>
+        <p>NH₃(암모니아)는 탄소가 없는 연료라 CO₂를 내지 않지만, <strong>NH·NH₂·NO 계열 중간체</strong>가 탄생하고 화염 속도가 낮아 안정화가 어렵다. <strong>NH-PLIF</strong>는 NH₃ 연료 자체(또는 NH 중간체)의 분포를, <strong>OH-PLIF</strong>는 타 버린 고온 구역을 표시해 «연료가 어디에서 타기 시작하는지»를 가른다(그림 11-16). 같은 이중 색소 레이저 장치(그림 11-11)로 두 파장(282.96·305.28 nm)을 번갈아 쏜다.</p>
+        <h3 id="s5-2">5-2 CH·CH₂O — 화염면과 «곧 탈 가스», 그리고 Al 원자</h3>
+        <p><strong>CH(A–X, 431 nm)</strong>는 화염면의 아주 얇은(< 1 mm) 반응대에만 존재해 «화염면의 직접 표지»로 불린다. <strong>CH₂O(포름알데히드, 355 nm)</strong>는 탄화수소의 저온(< 1000 K) 분해 구역에 풍부해 «곧 타오를 연료»를 표시한다 — 1부에서 본 대로 <strong>OH×CH₂O</strong>가 열방출률 표시자가 된다. <strong>Al 원자(309 nm)</strong>는 고체추진제(AP/HTPB+Al) 불꽃 속 알루미늄 증기를 직접 들뜬다(5 kHz Al-PLIF, 그림 11-17).</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f12-al-plif-setup.jpg" width="1300" height="1176" loading="lazy" decoding="async" alt="5 kHz Al 원자 PLIF 장치와 고체추진제 표면 위 Al 이미지">
+          <figcaption>그림 11-17. <strong>5 kHz 알루미늄 원자 LIF(Al-PLIF) 장치와 그 이미지</strong>(Materials 2019, Fig 1). <strong>Nd:YAG 532 nm</strong>로 <strong>주파수 2배음 색소 레이저</strong>를 펌핑해 <strong>309 nm</strong>를 만들고, <strong>렌즈 L₁·L₂·D·L₃·L₄·L₅</strong>를 지나 <strong>챔버</strong> 안 <strong>Al/AP/HTPB 고체추진제 시료</strong> 표면 위를 지난다. 표면은 별도의 <strong>CO₂ 레이저</strong>로 점화한다. 형광은 <strong>필터·UV 렌즈·강화기·CMOS 카메라</strong>로, 1.2~1.5 MPa 고압 연소 중에 5 kHz(0.2 ms 간격)로 기록한다. 아래 삽입 사진은 Al 원자 LIF의 실제 이미지 — 밝은 점들이 <strong>타고 있는 알루미늄 액적</strong>이다. <span class="fig-src-line">G. Vilmart, N. Dorval, R. Devillers, Y. Fabignon, B. Attal-Trétout, A. Bresson, <i>Imaging Aluminum Particles in Solid-Propellant Flames Using 5 kHz LIF of Al Atoms</i>, Materials 12(15) 2421 (2019), Fig 1 · <a href="https://doi.org/10.3390/ma12152421">doi:10.3390/ma12152421</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Nd:YAG laser 532 nm</b> = Nd:YAG 레이저 532 nm — 펌프 · <b>Frequency-doubled dye laser 309 nm</b> = 주파수 2배음 색소 레이저 309 nm — Al 여기선 · <b>L₁ … L₅, D</b> = 렌즈·조리개 — 빔 정형과 시트 형성 · <b>CO₂ laser</b> = CO₂ 레이저 — 추진제 점화용 · <b>chamber</b> = 연소 챔버 — 1.2~1.5 MPa 고압 · <b>Al/AP/HTPB sample</b> = Al/AP/HTPB 시료 — 알루미늄·과염소산암모늄·HTPB 고체추진제 · <b>Filters, UV lens, intensifier, CMOS camera</b> = 필터·UV 렌즈·강화기·CMOS 카메라 · <b>Al-PLIF image</b> = Al-PLIF 이미지 — 점들이 알루미늄 액적</span></figcaption>
+        </figure>
+        <p>그림 11-17의 «점»은 입자 산란이 아니라 <strong>알루미늄 원자 증기의 형광</strong>이다. 고체추진제 연소에서 알루미늄 액적이 표면을 떠나며 <strong>증발–연소</strong>하는데, Al 원자 LIF를 켜고 끄는(레이저 on/off) 방식으로 <strong>형광(LIF)과 자발 방출(emission)</strong>을 갈라 액적 주변의 증기 분포·비행 궤적·속도까지 잰다. <strong>5 kHz</strong>면 0.2 ms 간격 — 빠른 액적을 따라가기에 충분하다.</p>
+        <h3 id="s5-3">5-3 NO — 극초음속·고온의 표적 (226 nm)</h3>
+        <p><strong>NO(A–X, 0,0, 226 nm)</strong>는 두 가지로 쓰인다. 첫째 <strong>극초음속 유동의 표시자</strong> — 충격파 뒤 1000~2500 K의 공기에서는 NO가 열적으로 만들어지므로 NO-PLIF가 «온도·마하 수의 자취»가 된다. 둘째 <strong>태깅(MTV·태그 추적)</strong> — 레이저로 NO를 «표시»하고 이동한 거리를 시간차로 읽어 <strong>속도</strong>를 잰다. NO의 A–X 전이(226 nm)는 잘 알려진 <strong>2선 온도계측</strong>의 표준이기도 하다(ΔE가 커서 민감도가 좋다: σ_T ~0.1–0.5 %/K). 이 장에서는 그림 대신 사례(10부)와 2선 절(7부)에서 다룬다. <strong>극초음속 OH-PLIF</strong>는 충격파·연소에서 ON 226 nm·OH 283 nm를 함께 쓰기도 한다(연소 전후 구분).</p>
+        <div class="callout"><strong>왜 UV여야 하는가</strong> — OH(283 nm)·NO(226 nm)·CH(431 nm)의 흡수선은 대부분 UV~청색이다. 유리(보통 소다석회)는 UV(< 320 nm)를 흡수하므로 <strong>용융 석영(UV fused silica)</strong> 윈도·렌즈를 쓴다. 공기 중 산소도 &lt; 200 nm를 흡수하고 오존을 만들므로 <strong>개방 광로의 UV 빔은 차광·환기</strong>가 필수다. UV 렌즈(예: f/2.8 100 mm)는 코팅이 벗겨지거나 변색되기 쉬워 정기 점검한다.</div>
+        <h3 id="s5-4">5-4 비반응 추적자 — 아세톤·톨루엔·PAH·액체 염료</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f13-acetone-check.jpg" width="1300" height="960" loading="lazy" decoding="async" alt="아세톤 유무에 따른 형광 신호 비교 두 패널">
+          <figcaption>그림 11-18. <strong>아세톤을 심었을 때와 심지 않았을 때의 형광 비교</strong>(Aerospace 2022, Fig 3). 초음속 유동(마하 2 흡입)의 초임계 제트 혼합 실험에서 <strong>(a) 아세톤을 심은 경우</strong>에는 제트 위로 형광 신호가 뚜렷이 나타나고, <strong>(b) 아세톤이 없으면</strong> 같은 자리에 거의 신호가 없다. 이 «켜고 끄기» 대조가 아세톤 형광이 <strong>실제로 아세톤에서 오는 신호</strong>임을 확인하는 표준 절차다. 아세톤(266 nm 또는 248 nm 여기, 350~500 nm 형광)은 <strong>비반응(냉) 유동의 농도장·혼합·온도장</strong>을 재는 가장 흔한 추적자다. <span class="fig-src-line">W. Zhou, K. Xing, S. Dou, Q. Yang, X. Xu, <i>Experimental and Numerical Investigations on the Mixing Process of Supercritical Jet Injected into a Supersonic Crossflow</i>, Aerospace 9(11) 631 (2022), Fig 3 · <a href="https://doi.org/10.3390/aerospace9110631">doi:10.3390/aerospace9110631</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a) with acetone</b> = 아세톤 심음 — 추적자 형광이 나타남 · <b>(b) without acetone</b> = 아세톤 없음 — 배경만 남음(대조군) · <b>Test 1-1, operating condition</b> = 시험 1-1 조건 · <b>fluorescence signal</b> = 형광 신호 — 아세톤에서 나는 빛</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (11) — 아세톤 농도 — Beer–Lambert 흡수로 읽는다</strong><br>
+          <img src="assets/img/meas-ch11-eq21.svg" alt="식 (11)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          아세톤-PLIF는 <strong>신호가 농도에 선형</strong>이도록 약한 들뜸(F ≪ F_sat)으로 운전한다. 266 nm에서 흡수 단면은 약 5×10⁻²⁰ cm²로 OH(2.5×10⁻¹⁶)의 5 000분의 1이다 — 아주 «투명»해서 시트 두께 0.4 mm×농도 1 %에서도 τ ≈ 0.025로 선형이 유지된다(10 atm에서도 약 0.25). 대신 신호가 약해 <strong>시트 에너지를 키우거나 1 % 이상 시드</strong>한다. 248·266·308 nm에서 아세톤 형광 세기는 <strong>온도가 오르면 급격히 줄고</strong>(대략 −1 %/K 수준) 압력에도 약하게 의존하므로, 두 파장의 신호 비로 <strong>온도장</strong>을 얻는다.
+        </div>
+        <p><strong>추적자 선택의 원칙</strong>은 셋이다. ① <strong>여기 가능한 파장</strong>(레이저로 닿는가 — 266·248·355 nm), ② <strong>형광이 충분하고 선형인가</strong>(농도에 비례하는가), ③ <strong>유동을 바꾸지 않는가</strong>(독성·응축·반응성). 아세톤은 266/248 nm에서 잘 들뜨고 독성이 낮아 혼합·온도장의 표준이지만, <strong>반응 영역(불꽃)</strong>에 들어가면 타 버려 쓸 수 없다. 그래서 <em>냉유동 = 아세톤, 화염 = OH/CH₂O, 액체 = 염료</em>로 나뉜다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f14-rplif-micromixing.jpg" width="1300" height="960" loading="lazy" decoding="async" alt="비반응 로다민·AB-RPLIF·Oxi-RPLIF 세 패널 비교">
+          <figcaption>그림 11-19. <strong>반응형 PLIF(RPLIF)로 본 미세혼합</strong>(Processes 2022, Fig 12). 마이크로 T-제트 반응기 안에서 <strong>(a) 비반응 로다민(rhodamine) 추적자</strong>, <strong>(b) AB-RPLIF(산-염기 반응 형광)</strong>, <strong>(c) Oxi-RPLIF(산화 반응 형광)</strong>를 비교했다. 비반응 염료(a)는 «농도장»만 보여 주지만, <strong>반응형</strong>(b·c)은 두 유체가 분자 수준에서 섞인 <strong>미세혼합(micromixing)</strong> 영역에서만 형광이 켜지거나 꺼져 «혼합의 실시간 진행»을 보여 준다. 스트리밍 화학 반응기 설계에서 PLIF가 «농도»를 넘어 «반응 진행»까지 잡는 예다. <span class="fig-src-line">J. P. Ribeiro, M. S. C. A. Brito, R. J. Santos, M. I. Nunes, <i>Reactive PLIF Method for Characterisation of Micromixing in Continuous High-Throughput Chemical Reactors</i>, Processes 10(10) 1916 (2022), Fig 12 · <a href="https://doi.org/10.3390/pr10101916">doi:10.3390/pr10101916</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a) non-reactive rhodamine tracer</b> = 비반응 로다민 추적자 — 농도장 · <b>(b) AB-RPLIF method</b> = AB-RPLIF — 산-염기 반응으로 켜지는 형광 · <b>(c) Oxi-RPLIF method</b> = Oxi-RPLIF — 산화 반응으로 켜지는 형광 · <b>Re = 150</b> = 레이놀즈 수 150 — 층류에 가까운 유동 · <b>T-jet</b> = T자형 제트 — 마이크로 반응기 형상</span></figcaption>
+        </figure>
+        <p>그 밖의 추적자 — <strong>톨루엔</strong>(248 nm 여기, 연료 증기 흡수·형광), <strong>PAH(다환방향족탄화수소)</strong>(266·355 nm로 들떠 386·340·525 nm에서 방출 — 그을음 전구체), <strong>I₂</strong>(532 nm 가시광 흡수 — 온도·속도 태깅), <strong>액체 염료(로다민·플루오레세인·닐레 레드)</strong>는 액체 필름·분무·연료 자체의 LIF에 쓰인다(그림 11-7). I₂는 가시광을 쓰므로 석영이 필요 없고, <strong>532 nm로 직접 들뜨는</strong> 드문 추적자다.</p>
+        <h3 id="s5-5">5-5 지금까지의 숫자 한 장 — 파장·선폭·포화·소광</h3>
+        <div class="callout"><strong>이 부까지의 핵심 숫자</strong><br>
+λ(OH Q₁(8)) = 283.55 nm · ν̃ = 35 267 cm⁻¹ · hν = 7.006×10⁻¹⁹ J = 4.373 eV · Δν_D(OH) 300 K 3.18 GHz(0.106 cm⁻¹) → 2000 K 8.21 GHz(0.274 cm⁻¹) · 레이저 선폭 0.4 cm⁻¹ = 12.0 GHz · σ_peak(OH) 2.5×10⁻¹⁶ cm² · F_sat = hν/(2σ) = 1.40 mJ/cm² · 시트 55×0.4 mm에 3 mJ → F = 13.64 mJ/cm² · F/F_sat = 9.7 · f_exc = 45.3 % · τ_rad(OH) = 0.7 µs (A = 1.43×10⁶ s⁻¹) · CH₄/공기 2000 K 1 atm: q = 4.71×10⁸ s⁻¹ · Φ = 0.302 % · τ_eff = 2.1 ns · 10 atm: Φ = 0.030 % · B(OH X²Π) = 18.91 cm⁻¹ · J″ = 3.5: E″ = 429 K · J″ = 11.5: E″ = 3911 K · ΔE = 3483 K · τ(흡수: x_OH 0.3 %, 2000 K, 2 cm) = 0.253 → 22 % 흡수 · σ_acet(266 nm) ≈ 5×10⁻²⁰ cm²</div>
+
+        <h2 id="sec6">6. 검출 광학계와 배경 제거 — 나노초 게이트·필터·보정</h2>
+        <h3 id="s6-1">6-1 ICCD 카메라 — 게이트가 배경광을 자른다</h3>
+        <p><strong>ICCD(Intensified Charge-Coupled Device)</strong>는 이미지 강화기(광전음극 + MCP + 형광면)와 CCD를 붙인 카메라다. 강화기 앞의 <strong>게이트</strong>는 수 ns~수백 ns 동안만 열린다. 레이저 펄스(8 ns)와 형광(2 ns)이 도착하는 그 찰나에만 문을 열면, <strong>화염의 연속 자발광</strong>(케미루미네선스·흑체 복사)은 게이트가 닫힌 시간만큼 잘려 나간다. 게이트 폭은 형광 수명보다 조금 넉넉히(보통 100~400 ns) 잡는다 — 너무 짧으면 형광을 놓치고, 너무 길면 배경이 들어온다.</p>
+        <div class="callout">
+          <strong>식 (12) — 게이트의 배경 억제 — 열린 시간 비율만큼만 배경을 받는다</strong><br>
+          <img src="assets/img/meas-ch11-eq18.svg" alt="식 (12)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          화염 자발광이 프레임 내내 일정하다고 보면, 게이트 t_gate만 여는 ICCD가 받는 배경은 <strong>열린 시간 비율 t_gate/T_frame</strong>만큼으로 줄어든다. 예: 10 Hz(T_frame = 100 ms)에서 400 ns 게이트면 R_bg = 4×10⁻⁶ — 배경이 «사라진다». 펄스 반복률 f_rep로 보면 <strong>G_pulse = 1/(f_rep t_gate)</strong>가 «같은 평균 배경에서 얻는 펄스 이득»이다(10 Hz·400 ns → 2.5×10⁵). 반대로 <strong>버스트 20 kHz</strong>에서는 T_frame = 50 µs이므로 400 ns 게이트라도 R_bg = 0.8 %로 커진다 — 고속일수록 게이트를 더 좁히거나 필터로 배경을 먼저 줄여야 한다(그림 11-20).
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-own8-timescales.jpg" width="1700" height="877" loading="lazy" decoding="async" alt="PLIF 시간 저울 — 형광 수명에서 10 Hz 반복까지 로그 눈금">
+          <figcaption>그림 11-20. <strong>PLIF의 시간 저울</strong>(자체 계산). 형광 유효 수명 2.1 ns(1 atm 화염) → 레이저 펄스 폭 8 ns → ICCD 게이트 400 ns → 100 kHz(10 µs) → 20 kHz(50 µs) → 1 kHz(1 ms) → 시트 통과 시간 5.5 ms(55 mm 시트를 10 m/s 유동이 지나는 시간) → 10 Hz(100 ms). 게이트(400 ns)는 형광·펄스보다 50~200배 길고, <strong>시트 통과 시간(5.5 ms)보다는 1만 배 짧아</strong> «순간»을 얼려 찍는다. 20 kHz 버스트(50 µs)는 시트 통과 시간의 1/100 — 같은 유동 구조를 100장 넘게 연속으로 따라가 <strong>소멸·되살아남(blowoff)</strong>의 시간 진화를 본다. <span class="fig-src-line">자체 계산 · plif_calcs.py · 자체 계산 · plif_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>fluorescence lifetime</b> = 형광 유효 수명 — 1 atm 화염에서 2.1 ns · <b>laser pulse width</b> = 레이저 펄스 폭 — Nd:YAG 8 ns · <b>ICCD gate</b> = ICCD 게이트 폭 — 400 ns · <b>burst interval</b> = 버스트 간격 — 20 kHz면 50 µs · <b>sheet transit time</b> = 시트 통과 시간 — 시트 높이 ÷ 유속 · <b>time [s] (log scale)</b> = 시간 [s](로그 눈금)</span></figcaption>
+        </figure>
+        <h3 id="s6-2">6-2 형광 광자 예산 — 신호가 몇 개의 광전자가 되는가</h3>
+        <div class="callout">
+          <strong>식 (13) — 형광 광전자 수 — 들뜬 분자 수에서 화소 계수까지</strong><br>
+          <img src="assets/img/meas-ch11-eq16.svg" alt="식 (13)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          시트 부피 V 안의 아래 준위 분자 수 n₁V가 f_exc만큼 들뜨고, Φ만큼 형광을 내고, 렌즈 입체각 Ω/4π가 받고, 광학 투과 τ_opt와 양자효율 Q_E를 거쳐 전자가 된다. 대표 조건(OH 0.1 %, 2000 K, 1 atm, 시트 55×0.4×0.4 mm³, 3 mJ, f/2.8, τ_opt 0.3, Q_E 0.2)에서 <strong>광자 4.3×10¹⁵개</strong>가 들어가 <strong>형광 광자 6.1×10⁹개</strong>, 최종 <strong>광전자 2.9×10⁶개</strong>가 된다(그림 11-21). 400×400 화소로 나누면 <strong>평균 18 e⁻/화소</strong> — 단발로는 잡음 한계에 가깝다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-own10-photon-budget.jpg" width="1700" height="1066" loading="lazy" decoding="async" alt="형광 광자 예산 막대 그래프 — 광자에서 화소당 광전자까지">
+          <figcaption>그림 11-21. <strong>형광 광자 예산</strong>(자체 계산, 식 13). 로그 눈금 막대: 레이저 시트 광자 4.3×10¹⁵ → OH(J″=7.5) 분자 4.4×10¹² → 들뜬 분자(45.3 %) 2.0×10¹² → 형광 광자(Φ 0.30 %) 6.1×10⁹ → 렌즈 수집(Ω/4π = 0.80 %) 4.9×10⁷ → 광전자(τ·Q_E = 6 %) 2.9×10⁶ → 화소당(400×400) 18 e⁻. <strong>어디에서 가장 많이 줄어드는가</strong>가 보인다 — 소광(Φ 0.3 %)에서 3 300배, 수집·검출에서 다시 1 700배가 빠진다. 이 까닭에 화소 <strong>2×2~4×4 묶기(binning)</strong>과 앙상블 평균이 표준이다. <span class="fig-src-line">자체 계산 · plif_calcs.py · 자체 계산 · plif_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>laser sheet photons</b> = 레이저 시트 광자 — 3 mJ, 283.55 nm · <b>OH molecules</b> = OH(J″=7.5) 분자 — 시트 부피 안 · <b>excited molecules</b> = 들뜬 분자 — 포화 비율 45.3 % · <b>fluorescence photons</b> = 형광 광자 — 양자수율 0.30 % · <b>lens collection</b> = 렌즈 수집 — Ω/4π = 0.80 % · <b>photoelectrons</b> = 광전자 — τ·Q_E = 6 % · <b>per pixel</b> = 화소당 — 400×400 가정</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (14) — 샷 노이즈 한계의 신호대잡음비</strong><br>
+          <img src="assets/img/meas-ch11-eq17.svg" alt="식 (14)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          광전자 수 N_e가 푸아송 통계를 따르므로 잡음은 √N_e다. 배경 N_bg(연속 화염광·Mie 산란)와 읽기 잡음 σ_r가 더해진다. <strong>N_e = 18 e⁻/화소</strong>면 샷 노이즈만으로 SNR ≈ √18 ≈ 4.2(24 %)다 — 화소당 계수가 적으면 «밝기 차이»가 통계에 묻힌다. Binning 2×2(4 e⁻ 묶음 → 72 e⁻)면 SNR ≈ 8.5, 4×4면 17로 올라간다. <strong>신호를 4배 높이는 것보다 배경 N_bg를 0으로 만드는 것이 더 크다</strong>는 것을 식이 말해 준다.
+        </div>
+        <h3 id="s6-3">6-3 배경 광원과 차단 — Mie 산란 · 자발광 · 실험실 세팅</h3>
+        <p>PLIF를 망치는 배경은 셋이다. ① <strong>레이저 산란(Mie·Rayleigh)</strong> — 레이저 파장 그대로 산란된 빛은 형광보다 100~10 000배 셀 수 있다. <strong>대역필터</strong>(OH 295–340 nm, CH₂O 420–450 nm 등)로 레이저 파장을 거른다. ② <strong>화염 자발광</strong>(OH*·CH* 케미루미네선스, 그을음 복사) — 나노초 <strong>게이트</strong>와 프레임 간 배경 뺄셈으로 줄인다. ③ <strong>주변 광·카메라 암전류</strong> — 암전류(보통 수 e⁻)와 플랫필드로 보정한다. <strong>버너·챔버 창의 반사</strong>는 시트를 창에 맞게 정렬하고, 창 밖 <strong>빔 덤프</strong>로 잘 보낸다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f15-highspeed-plif-system.jpg" width="1300" height="728" loading="lazy" decoding="async" alt="20 kHz 버스트 레이저와 고속 카메라로 된 PLIF 장치 개략도">
+          <figcaption>그림 11-22. <strong>20 kHz 고속 PLIF/케미루미네선스 측정 장치</strong>(Applied Sciences 2024, Fig 3). <strong>Nd:YAG 버스트 레이저</strong>가 <strong>355 nm</strong>와 <strong>266 nm</strong>를 20 kHz로 번갈아 내고, <strong>266+355 nm → 355 nm(CH₂O 여기)</strong> 합주파수와 <strong>266+266 → 266 nm(SO₂ 여기?)</strong> 경로를 <strong>이색성 거울(DM)</strong>로 고른다. <strong>실린더 렌즈 ×2</strong>와 <strong>시트 광학</strong>으로 버너 위를 지나며, 빛은 <strong>우드혼 필터+ND</strong>, <strong>슬릿</strong>을 지나 <strong>고속 카메라(Phantom V1840)</strong>와 <strong>고속 ICCD(Lambert HiCATT+Zyla)</strong>로 들어간다. <strong>큐벳(cuvette)</strong>에 일부 빔을 넣어 매 펄스의 레이저 세기를 동시에 기록한다 — 시트 보정용이다. <span class="fig-src-line">C. Fu, X. Wang, Y. Wu, Y. Gao, <i>20 kHz CH2O- and SO2-PLIF/OH*-Chemiluminescence Measurements on Blowoff in a Non-Premixed Swirling Flame under Fuel Mass Flow Rate Fluctuations</i>, Applied Sciences 14(20) 9419 (2024), Fig 3 · <a href="https://doi.org/10.3390/app14209419">doi:10.3390/app14209419</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Nd:YAG Burst laser</b> = Nd:YAG 버스트 레이저 — 20 kHz 연속 펄스 꾸러미 · <b>355 nm / 266 nm</b> = 355 nm(CH₂O 여기)·266 nm(SO₂ 여기) · <b>DM (dichroic mirror)</b> = 이색성 거울 — 파장을 골라 합치거나 보냄 · <b>Cylindrical lens (f = 100 mm)</b> = 실린더 렌즈 — 시트로 펴기 · <b>Sheet optics</b> = 시트 광학 — 시트 폭·두께 조절 · <b>Burner</b> = 버너 — 비예혼합 스월 화염 · <b>cuvette</b> = 큐벳 — 레이저 세기 모니터용 형광 용기 · <b>High-speed camera Phantom V1840</b> = 고속 카메라 — OH* 케미루미네선스 · <b>Lambert HiCATT + sCMOS Zyla</b> = 고속 ICCD — PLIF 형광 검출 · <b>Woodhull filter + ND, slit</b> = 우드혼 필터·ND·슬릿 — 배경과 세기 조절</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f16-laser-intensity-correction.jpg" width="1300" height="459" loading="lazy" decoding="async" alt="큐벳 이미지·레이저 프로파일·보정 전후 PLIF 네 패널">
+          <figcaption>그림 11-23. <strong>레이저 세기 보정의 과정</strong>(Applied Sciences 2024, Fig 4). <strong>(a)</strong> 큐벳(cuvette)에 담긴 형광 용액 이미지 — <strong>(b)</strong> 그 세로 분포를 뽑은 <strong>레이저 세기 프로파일</strong>(선 = 시간 평균, 점 = 펄스별). <strong>(c)</strong> 보정 전 PLIF(왼쪽 CH₂O, 오른쪽 SO₂)는 시트 세기 분포가 그대로 «밝기»로 얹혀 있다. <strong>(d)</strong> 매 펄스의 큐벳 세기로 나눈 <strong>보정 후 PLIF</strong> — 시트 무늬(물결)가 사라지고 실제 분포만 남는다. 20 kHz 버스트에서는 <strong>펄스마다 에너지가 ±수십 %</strong> 흔들리므로 이 «매 펄스 보정»이 필수다. <span class="fig-src-line">C. Fu, X. Wang, Y. Wu, Y. Gao, <i>20 kHz CH2O- and SO2-PLIF/OH*-Chemiluminescence Measurements on Blowoff in a Non-Premixed Swirling Flame under Fuel Mass Flow Rate Fluctuations</i>, Applied Sciences 14(20) 9419 (2024), Fig 4 · <a href="https://doi.org/10.3390/app14209419">doi:10.3390/app14209419</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>cuvette</b> = 큐벳 — 레이저가 지나는 형광 용액 용기 · <b>laser intensity</b> = 레이저 세기 — 시트 높이 방향 프로파일 · <b>uncorrected PLIF</b> = 보정 전 PLIF — 시트 무늬가 얹혀 있음 · <b>corrected PLIF</b> = 보정 후 PLIF — 펄스별 세기로 나눈 결과 · <b>CH₂O-PLIF</b> = CH₂O-PLIF — 왼쪽 · <b>SO₂-PLIF</b> = SO₂-PLIF — 오른쪽(SO₂는 추적자)</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (15) — 시트 프로파일 보정 — 세기를 «가우시안»으로 나눈다</strong><br>
+          <img src="assets/img/meas-ch11-eq15.svg" alt="식 (15)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          시트 세기가 높이 y에 대해 G(y) = exp(−2y²/w²)로 변하면, 측정 신호 S(x,y) = n(x,y)·G(y)·(상수)다. <strong>G(y)를 나누면</strong> n(x,y)가 되살아난다(그림 11-24). G는 시트 가장자리의 큐벳·형광 기준판·빈 시트 사진으로 잰다. <strong>가우시안 시트(w = 20 mm)</strong>는 가장자리(y = ±27.5 mm)에서 중심의 <strong>2.3 %</strong>밖에 안 되므로, 보정으로 되살린 가장자리는 잡음이 40배 키워진다 — 그래서 실무는 <strong>«시트 평평한 중앙부(±w/2)만 쓴다»</strong>.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-own7-sheet-profile.jpg" width="1700" height="1112" loading="lazy" decoding="async" alt="가우시안 시트와 보정 전후 형광 분포 그래프">
+          <figcaption>그림 11-24. <strong>시트 프로파일 보정의 원리</strong>(자체 계산). 녹색 점선이 가우시안 시트 G(y) = exp(−2y²/w²)(w = 20 mm), 붉은 실선이 «편평한 참 형광 n = 0.85»에 시트를 곱한 <strong>측정 형광 S(y) = n·G(y)</strong>다. 보라 점선은 G로 나눈 보정 후 — <strong>회색 굵은 참 분포와 정확히 겹친다</strong>. 시트는 55 mm 창에서 가장자리로 갈수록 1/40로 약해지는데, 보정만으로 «참»이 되살아난다. 다만 가장자리의 잡음도 40배 커지므로 <strong>유효 시야를 중앙 ±10 mm로 제한</strong>하는 것이 정석이다. <span class="fig-src-line">자체 계산 · plif_calcs.py · 자체 계산 · plif_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>sheet profile G(y)</b> = 시트 세기 분포 G(y) — 가우시안 · <b>true profile n(y)</b> = 참 형광 분포 n(y) — 균일(0.85) · <b>measured S(y)</b> = 측정 형광 S(y) = n·G(y) · <b>corrected S(y)/G(y)</b> = 보정 후 — 참 분포와 겹침</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f17-sheet-gaussian-corr.jpg" width="1300" height="1017" loading="lazy" decoding="async" alt="시트 세기 프로파일과 가우시안 피팅">
+          <figcaption>그림 11-25. <strong>실제 시트 세기의 가우시안 피팅</strong>(Energies 2022, Fig 4). <strong>(A)</strong> 빈 화염 조건에서 시트가 비추는 세로 띠를 카메라로 잡은 원본(색 눈금 20~220 count) — 가로 줄무늬가 시트의 «물결»이다. <strong>(B)</strong> 높이 y(0~45 mm)에 따른 정규화 세기(파란 점)와 <strong>가우시안 피팅</strong>(붉은 선). 중앙(y ≈ 22 mm)이 가장 밝고(< 0.25) 가장자리로 0에 가깝다. 이 곡선이 식 15의 G(y)이며, <strong>매 실험·매 시트 정렬마다 새로 잰다</strong>. <span class="fig-src-line">O. Fawwaz Alrebei, A. I. Amhamed, S. Mashruk, P. Bowen, A. Valera Medina, <i>Planar Laser-Induced Fluorescence and Chemiluminescence Analyses of CO2-Argon-Steam Oxyfuel (CARSOXY) Combustion</i>, Energies 15(1) 263 (2022), Fig 4 · <a href="https://doi.org/10.3390/en15010263">doi:10.3390/en15010263</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Normalized</b> = 정규화 세기 — 시트 높이별 측정값 · <b>laser intensity</b> = 레이저 세기 — 시트 프로파일 · <b>Gaussian fitted</b> = 가우시안 피팅 — 보정 함수 G(y) · <b>Y (mm)</b> = 시트 높이 방향 좌표 [mm] · <b>(count)</b> = 카메라 계수</span></figcaption>
+        </figure>
+        <div class="callout">
+          <strong>식 (16) — 흡수 보정 — 경로 평균 투과율의 역수</strong><br>
+          <img src="assets/img/meas-ch11-eq14.svg" alt="식 (16)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          레이저가 화염을 지나며 OH에 흡수되면 뒤쪽에서 약해진다. τ가 작으면 투과율은 e^(−τ) ≈ 1−τ이고, 경로 평균 세기는 (1−e^(−τ))/τ라서 <strong>보정 계수는 τ/(1−e^(−τ))</strong>다. τ = 0.253(1 atm, x_OH 0.3 %, 2 cm)이면 보정 <strong>+29 %</strong>, τ = 2.53(10 atm)이면 <strong>+1 150 %</strong>로 폭발한다 — 고압·고농도에서는 흡수가 «선형 보정»을 넘어선다. 실무에서는 <strong>시트 앞뒤에 기준 형광을 두어 한 번에 τ를 재거나</strong>, 시트 에너지를 낮춰 포화로 «흡수를 둔하게» 한다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-own6-absorption.jpg" width="1700" height="1088" loading="lazy" decoding="async" alt="광학 두께에 따른 투과율과 보정량 그래프">
+          <figcaption>그림 11-26. <strong>Beer–Lambert 흡수와 보정량</strong>(자체 계산, 식 16). 파란 곡선은 투과율 e^(−τ)[%], 붉은 곡선은 보정량 τ/(1−e^(−τ)) − 1 [%]다. τ = 0.25(1 atm, x_OH 0.3 %, 2 cm)에서 투과 78 %·보정 29 %, τ = 2.53(10 atm)에서 투과 8 %·보정 1 150 %. <strong>τ > 1이면 «보정»이 아니라 «모형»</strong>이 되므로, 고압 연소기에서는 경로를 짧게(> 시트 높이 방향으로 레이저를 지나게) 하거나 x_OH가 낮은 가장자리를 쓴다. <span class="fig-src-line">자체 계산 · plif_calcs.py · 자체 계산 · plif_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>transmittance I/I₀ = e^(−τ)</b> = 투과율 — 지수 감쇠 · <b>correction τ/(1−e^(−τ)) − 1</b> = 보정량 — 경로 평균 보정 · <b>optical depth τ = σ₂₁N₁L</b> = 광학 두께 — 단면×수밀도×경로</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-5. 배경 제거와 보정의 순서 — 무엇을 언제 하는가</caption>
+            <thead><tr><th scope="col">단계</th><th scope="col">무엇을 하나</th><th scope="col">왜(무엇을 없애나)</th><th scope="col">잘못하면</th></tr></thead>
+            <tbody>
+              <tr><td>① 게이트·필터 (촬영 시)</td><td>레이저 펄스에 맞춘 ns 게이트, 대역필터(예 295–340 nm)</td><td>연속 자발광·레이저 Mie 산란 차단</td><td>게이트 너무 짧음 → 형광 놓침 / 너무 넓음 → 배경</td></tr>
+              <tr><td>② 암프레임 빼기</td><td>레이저를 끄고 같은 게이트로 찍은 프레임 뺄셈</td><td>카메라 암전류·주변광</td><td>레이저만 꺼서 자발광은 남는 경우 → 과소 보정</td></tr>
+              <tr><td>③ 배경(자발광) 빼기</td><td>레이저를 다른 파장으로 돌리거나 게이트를 늦춰 찍은 «off» 프레임</td><td>화염 자발광·반사</td><td>on/off 시트 세기가 달라 과·부족</td></tr>
+              <tr><td>④ 플랫필드</td><td>균일 형광판·적분구로 화소별 감도 나눗셈</td><td>화소 감도 차·UV 렌즈 주변 감쇠</td><td>광원 색온도·평탄도 오차가 남음</td></tr>
+              <tr><td>⑤ 시트 프로파일 G(y)</td><td>큐벳·빈 시트·기준 형광의 높이 분포로 나눗셈(매 펄스)</td><td>가우시안 시트·펄스별 에너지 요동</td><td>가장자리 잡음 40배 증폭 → 유효 시야 제한</td></tr>
+              <tr><td>⑥ 흡수 보정</td><td>τ = σN₁L를 재어 τ/(1−e^(−τ)) 곱</td><td>레이저가 화염을 지나며 약해짐</td><td>τ > 1에서 모형 붕괴</td></tr>
+              <tr><td>⑦ 소광·포화 모형</td><td>Φ(T,P,조성)·f_exc로 나눔 → «농도»</td><td>양자수율 0.3 %·포화 45 %</td><td>모형 선택 오차가 불확도의 주범</td></tr>
+              <tr><td>⑧ 앙상블·통계</td><td>50~1000장 평균·RMS·화염면 추출</td><td>샷 노이즈(18 e⁻/px)와 순간 요동</td><td>평균이 «화염면»을 지울 수 있음</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">①~③이 «촬영», ④~⑥이 «영상», ⑦~⑧이 «반환»이다. 순서를 바꾸면 배경이 플랫필드·시트 보정을 타고 증폭된다.</p>
+        </figure>
+
+        <h2 id="sec7">7. 2선(Two-line) PLIF 온도계측 — 두 선의 비율이 온도를 말한다</h2>
+        <h3 id="s7-1">7-1 왜 «비율»인가 — 소광·농도·시트 세기를 지운다</h3>
+        <p>형광 세기 S는 <strong>농도·소광·시트 세기·검출 감도</strong>가 모두 곱해진 값이라 «하나»의 세기로는 온도를 알 수 없다. 그러나 같은 점에서 <strong>두 전이선(파장)으로 번갈아 찍은 두 신호 S₁, S₂</strong>를 나누면, 농도·소광(같은 분자·같은 자리)·시트 세기·광학 투과가 <strong>대부분 약분</strong>된다. 남는 것은 <strong>두 아래 준위의 점유율 비</strong> — 즉 <strong>볼츠만 인자 e^(−ΔE/kT)</strong>다. 이것이 2선 PLIF 온도계측이다(그림 11-29).</p>
+        <div class="callout">
+          <strong>식 (17) — 2선 비율 — 볼츠만 인자의 지수 하나로 줄어든다</strong><br>
+          <img src="assets/img/meas-ch11-eq11.svg" alt="식 (17)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          ΔE는 두 아래 준위의 에너지 차, C₁/C₂는 각 선의 흡수 단면·겹침·필터 투과·광학 효율을 묶은 <strong>교정 상수</strong>다. OH A–X(1,0)에서 J″ = 3.5(E″ = 429 K)와 J″ = 11.5(E″ = 3911 K)를 고르면 ΔE/k_B = <strong>3483 K</strong>다. R(2000 K) = e^(−3483/2000) = <strong>0.175</strong>, R(1000 K) = 0.031, R(2500 K) = 0.248 — 온도가 오르면 비율이 커진다. C는 <strong>기준 버너(정량 CH₄/공기 화염)의 열전대 온도</strong>로 한 번 교정한다.
+        </div>
+        <div class="callout">
+          <strong>식 (18) — 온도 민감도 — ΔE가 클수록, 온도가 낮을수록 예민하다</strong><br>
+          <img src="assets/img/meas-ch11-eq12.svg" alt="식 (18)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          R을 T로 미분하면 <strong>σ_T = ΔE/(k_B T²)</strong>다. ΔE = 3483 K에서 1000 K: 0.348 %/K, 1500 K: 0.155 %/K, <strong>2000 K: 0.087 %/K</strong>, 2500 K: 0.056 %/K다(그림 11-28). «1 %의 비율 오차»로 환산하면 δT = T²/ΔE × 1 % = <strong>2000 K에서 11.5 K</strong>, 1000 K에서 2.9 K다. 마하 10·2000 K급 극초음속 유동에서 OH 두 선으로 ±10 K를 얻는다는 뜻이다. ΔE가 작은 선 쌍(1500 K)은 26.7 K로 두 배 나빠진다 — <strong>가능한 한 에너지가 멀리 떨어진 두 선</strong>을 고른다.
+        </div>
+        <div class="callout">
+          <strong>식 (19) — 2선 온도 불확도 — 비율 오차가 온도 오차로 번진다</strong><br>
+          <img src="assets/img/meas-ch11-eq13.svg" alt="식 (19)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          비율의 상대 오차 δR/R이 그대로 온도 오차가 된다. 1 % 비율 오차·2000 K·ΔE 3483 K → 11.5 K. <strong>R은 두 장의 세기 비</strong>이므로, 각 장의 샷 노이즈(√N_e)·시트 요동·배경 잔차·흡수 차이가 모두 δR/R에 들어간다. 그래서 2선 온도는 <strong>«각 선의 SNR이 둘 다 ≥ 20»</strong>인 영역에서만 믿을 수 있고, 비가 0.1~0.25로 작아지는 고온(2000 K+)일수록 두 선의 세기 차가 커져 S₂가 약하다 — 고온에서는 ΔE가 더 큰 선 쌍(NO·아세톤)을 쓴다.
+        </div>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-own4-boltzmann-rot.jpg" width="1700" height="1126" loading="lazy" decoding="async" alt="OH 회전 준위 점유율의 온도별 분포와 두 선 위치">
+          <figcaption>그림 11-27. <strong>OH 회전 준위 점유율과 2선 선택</strong>(자체 계산). 1000·2000·3000 K에서 각 J″(X²Π)의 점유율(2J+1)e^(−E/kT)/Q [%]다. 온도가 오르면 분포가 큰 J 쪽으로 밀린다 — 1000 K에서는 J″ = 3.5(점선, E″ = 429 K)가 7.2 %로 가장 높지만, 2000 K에서는 5.5(5.0 %)가 정점이고 11.5(3911 K)도 2.3 %나 된다. <strong>낮은 J 선(온도가 낮을 때 강함)과 높은 J 선(높을 때 강함)의 비율</strong>이 곧 온도계다. 두 선은 파장이 282.9~283.4 nm 부근으로 가깝다 — <strong>같은 염료·같은 레이저 스캔 범위</strong>에서 옮길 수 있는 것이 실용적 장점이다. <span class="fig-src-line">자체 계산 · plif_calcs.py · 자체 계산 · plif_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>rotational quantum number J″</b> = 회전 양자수 J″ — OH X²Π · <b>level population [%]</b> = 준위 점유율 [%] — (2J+1)e^(−E/kT)/Q · <b>line 1 (J″=3.5)</b> = 선 1 — J″=3.5, E″=429 K · <b>line 2 (J″=11.5)</b> = 선 2 — J″=11.5, E″=3911 K · <b>T = 1000 K … 3000 K</b> = 온도 1000~3000 K 세 곡선</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-own5-two-line-sensitivity.jpg" width="1700" height="1077" loading="lazy" decoding="async" alt="2선 비율의 온도 민감도 곡선 세 개">
+          <figcaption>그림 11-28. <strong>2선 비율의 온도 민감도 σ_T</strong>(자체 계산, 식 18). ΔE = 1500·3483·5000 K 세 경우에 대해 600~3000 K 범위를 그렸다. 온도가 오르면 <strong>T²에 반비례해 둔해진다</strong> — 2000 K에서 ΔE 3483 K는 0.087 %/K, 즉 «1 %의 비율 오차로 11.5 K»다. ΔE 5000 K(NO의 두 회전선·아세톤 2파장 등)면 0.125 %/K(8.0 K)로 좋아지고, ΔE 1500 K면 26.7 K로 나빠진다. 온도계를 설계할 때 <strong>«측정 온도 범위에서 σ_T×δT = 1 %»하는 ΔE 최소값</strong>을 먼저 정한다. <span class="fig-src-line">자체 계산 · plif_calcs.py · 자체 계산 · plif_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>temperature T [K]</b> = 온도 [K] · <b>σ_T = ΔE/(k_B T²) [%/K]</b> = 상대 온도 민감도 [%/K] · <b>ΔE = 3483 K (J″ 3.5→11.5)</b> = OH 두 선의 에너지 차</span></figcaption>
+        </figure>
+        <h3 id="s7-2">7-2 그림 먼저 — 2색 OH-PLIF 온도계 장치와 결과</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f18-two-color-thermometry.jpg" width="1300" height="723" loading="lazy" decoding="async" alt="2색 OH-PLIF 온도계측 장치 개략도">
+          <figcaption>그림 11-29. <strong>2색(2선) PLIF 온도계측 장치</strong>(Applied Sciences 2023, Fig 2). <strong>Nd:YAG I·II</strong>가 두 대의 <strong>색소 레이저 Dye Laser I·II</strong>를 펌핑해 <strong>285 nm 부근 두 파장</strong>을 내고, <strong>편광 빔 분할기(PBS)</strong>와 <strong>거울·파장판</strong>으로 두 빔을 한 겹으로 겹쳐 같은 시트 위를 지나게 한다. <strong>펄스 지연 발생기</strong>로 두 레이저를 수 µs 간격(또는 교대)으로 쏘고, <strong>ICCD I·II</strong>가 각각의 형광을 따로 받는다. <strong>2색(2선) 비율법</strong>의 핵심은 <strong>«같은 점·같은 순간»에 두 선을 찍는 것</strong> — 시트·흐름·소광이 같아야 약분된다. <span class="fig-src-line">G. Li, Z. Zhang, J. Ye, S. Wang, J. Shao, H. Wu, Y. Wang, Z. Hu, J. Wang, Z. Huang, <i>Planar Laser Induced Fluorescence of OH for Thermometry in a Flow Field Based on Two Temperature Point Calibration Method</i>, Applied Sciences 13(1) 176 (2023), Fig 2 · <a href="https://doi.org/10.3390/app13010176">doi:10.3390/app13010176</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Nd:YAG 1 / Nd:YAG 2</b> = Nd:YAG 레이저 두 대 — 각 색소 펌프 · <b>Dye Laser 1 / Dye Laser 2</b> = 색소 레이저 두 대 — 285 nm 부근 두 파장 · <b>PBS</b> = 편광 빔 분할기 — 편광으로 빔을 합·분 · <b>285 nm</b> = 여기 파장 — OH 두 선 · <b>ICCD 1 / ICCD 2</b> = ICCD 두 대 — 두 파장의 형광을 따로 기록 · <b>Delay generator</b> = 지연 발생기 — 두 펄스·게이트 시각 동기 · <b>Jet flame</b> = 제트 화염 — 측정 대상</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f19-oh-fluorescence-carsi.jpg" width="1300" height="626" loading="lazy" decoding="async" alt="OH 형광 이미지 위에 CARS 온도 측정점을 겹친 그림">
+          <figcaption>그림 11-30. <strong>OH 형광 이미지와 온도장</strong>(Applied Sciences 2023, Fig 4). 회색이 <strong>OH 형광 이미지</strong>, 색 격자가 그 위에 <strong>CARS(코히런트 반스토크스 라만)로 잰 온도 값</strong>이다. CARS는 한 점의 «기준 온도»를 정밀하게 주므로, 2선 PLIF 온도를 <strong>같은 자리에서 검증</strong>하는 도구다(그림 11-31). 온도는 <strong>색</strong>으로, OH 분포는 <strong>밝기</strong>로 겹쳐 보인다 — OH 띠의 «안쪽(고온)»과 «바깥쪽(저온)»이 온도장과 맞아떨어진다. <span class="fig-src-line">G. Li, Z. Zhang, J. Ye, S. Wang, J. Shao, H. Wu, Y. Wang, Z. Hu, J. Wang, Z. Huang, <i>Planar Laser Induced Fluorescence of OH for Thermometry in a Flow Field Based on Two Temperature Point Calibration Method</i>, Applied Sciences 13(1) 176 (2023), Fig 4 · <a href="https://doi.org/10.3390/app13010176">doi:10.3390/app13010176</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>OH fluorescence image</b> = OH 형광 이미지 — 회색 바탕 · <b>Temperature [K]</b> = 온도 [K] — CARS 측정점·색 격자 · <b>z, mm / r, mm</b> = 축 방향·반경 방향 위치 [mm]</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f20-plif-vs-cars-temp.jpg" width="1300" height="970" loading="lazy" decoding="async" alt="2선 PLIF 온도와 CARS 온도의 비교 산점도">
+          <figcaption>그림 11-31. <strong>2선 PLIF 온도와 CARS 온도의 비교</strong>(Applied Sciences 2023, Fig 5). 검은 점(단일점 보정)과 파란 점(두 온도점 보정법)이 <strong>CARS 온도(가로축)</strong>에 대비해 그려져 있다. <strong>1:1 선</strong> 근처에 놓일수록 정확하다. 단일점 보정은 온도 오차가 100 K를 넘지만, <strong>두 온도점 보정</strong>은 ±50 K 이내로 좁혀진다 — <strong>보정 상수 C₁/C₂의 온도 의존</strong>(레이저 겹침·흡수·필터)을 두 점으로 잡아주기 때문이다. 이 그림이 «2선 PLIF를 실전에서 어떻게 교정하는가»의 표준 답이다. <span class="fig-src-line">G. Li, Z. Zhang, J. Ye, S. Wang, J. Shao, H. Wu, Y. Wang, Z. Hu, J. Wang, Z. Huang, <i>Planar Laser Induced Fluorescence of OH for Thermometry in a Flow Field Based on Two Temperature Point Calibration Method</i>, Applied Sciences 13(1) 176 (2023), Fig 5 · <a href="https://doi.org/10.3390/app13010176">doi:10.3390/app13010176</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>CARS temperature [K]</b> = CARS 온도 — 기준값 · <b>PLIF temperature [K]</b> = PLIF 온도 — 2선 비율로 얻은 값 · <b>single-point / two-point calibration</b> = 단일점 보정 / 두 점 보정 · <b>y = x line</b> = 1:1 선 — 오차 0</span></figcaption>
+        </figure>
+        <h3 id="s7-3">7-3 다른 온도 표적 — 아세톤 2파장·OH 2색·염료 온도장</h3>
+        <p>OH 2선 외에 <strong>온도</strong>를 겨냥한 PLIF는 셋이 더 있다. ① <strong>아세톤 2파장</strong>(예: 248·266 nm 또는 266·308 nm) — 두 파장의 흡수 단면 온도 의존이 달라 <strong>신호 비율이 온도</strong>가 된다(냉유동, 최대 ~1000 K). ② <strong>OH 2색(283·~286 nm)</strong> — 서로 다른 전자·진동 상태를 들떠 필터로 분리한다(고온 화염). ③ <strong>액체 염료 온도장</strong> — 그림 11-32처럼 뜨거운 공기 중 물방울 주변의 온도장을 염료 형광 세기로 잰다(형광 세기가 온도에 따라 선형적으로 변하는 염료를 씀).</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f21-droplet-temp-fields.jpg" width="1300" height="1242" loading="lazy" decoding="async" alt="물방울 주변 온도장의 공기 온도·시간별 스냅샷 격자">
+          <figcaption>그림 11-32. <strong>뜨거운 공기 속 물방울 주변의 온도장</strong>(Energies 2023, Fig 9). 반지름 1.6 mm의 매달린 물방울을 <strong>100~500 °C</strong> 공기(3 m/s)에 노출하며, 형광 염료를 섞은 물방울 «안»과 주변의 온도를 <strong>PLIF</strong>로 시간을 따라 찍었다. 색 눈금은 20~100 °C. 공기 온도가 오를수록(행) 방울이 빠르게 데워지고(열), <strong>기화 냉각</strong> 때문에 방울 바로 옆 공기가 차가워지는 <strong>«증기 덮개»</strong>가 보인다. 액체–기체 계면 열전달(대류·증발)을 «면»으로 잰 PLIF 응용이다. <span class="fig-src-line">V. Dulin, A. Cherdantsev, R. Volkov, D. Markovich, <i>Application of Planar Laser-Induced Fluorescence for Interfacial Transfer Phenomena</i>, Energies 16(4) 1877 (2023), Fig 9 · <a href="https://doi.org/10.3390/en16041877">doi:10.3390/en16041877</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>T_a = 100 °C … 500 °C</b> = 공기 온도 100~500 °C — 각 행 · <b>0.5 s … 34 s</b> = 경과 시간 [s] — 각 열 · <b>T (°C)</b> = 온도 [°C] — 색 눈금 20~100 · <b>spherical water droplet</b> = 구형 물방울 — R_d ≈ 1.6 mm</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-6. 2선 온도계의 선 쌍과 민감도 (ΔE · σ_T @2000 K · 1 % 비율 잡음의 δT)</caption>
+            <thead><tr><th scope="col">표적·모드</th><th scope="col">선 1</th><th scope="col">선 2</th><th scope="col">ΔE/k_B [K]</th><th scope="col">σ_T @2000K [%/K]</th><th scope="col">δT (1 % 오차) [K]</th><th scope="col">적용 온도 [K]</th></tr></thead>
+            <tbody>
+              <tr><td>OH A–X(1,0) 회전 2선</td><td>J″=3.5 (E″ 429 K)</td><td>J″=11.5 (E″ 3911 K)</td><td>3483</td><td>0.087</td><td>11.5</td><td>1200~2800</td></tr>
+              <tr><td>OH A–X(1,0) 회전 2선(약한 쌍)</td><td>J″=5.5 (973 K)</td><td>J″=9.5 (2714 K)</td><td>1741</td><td>0.044</td><td>23.0</td><td>1000~2200</td></tr>
+              <tr><td>OH A–X(1,0)/(0,0) 2색</td><td>283.55 nm (v′=1)</td><td>~286 nm (다른 선)</td><td>— (교정 상수로 흡수)</td><td>≈0.1~0.5 (문헌)</td><td>수 K~수십 K</td><td>1500~3000</td></tr>
+              <tr><td>NO A–X(0,0) 회전 2선</td><td>낮은 J</td><td>높은 J</td><td>수백~수천</td><td>0.1~0.5</td><td>4~20</td><td>300~2500</td></tr>
+              <tr><td>아세톤 2파장</td><td>248 nm</td><td>266·308 nm</td><td>단면 온도 의존(≈−1 %/K)</td><td>≈1</td><td>≈10~20</td><td>300~1000</td></tr>
+              <tr><td>염료(닐레 레드·로다민)</td><td>단일 파장 세기</td><td>온도별 교정 곡선</td><td>—</td><td>0.5~1</td><td>1~5</td><td>260~360(K)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">OH 회전선은 스핀-궤도·Λ-갈림을 무시한 1차 근사(B = 18.91 cm⁻¹)다. 실제 선 파장·상대 세기(Hönl–London)는 분광 데이터베이스(HITRAN·LIFBASE)로 확인한다.</p>
+        </figure>
+        <div class="callout"><strong>2선 PLIF의 실무 규칙</strong> — ① <strong>같은 점·같은 시트</strong>로 두 선을 찍는다(시트·소광·농도 약분). ② 두 선의 <strong>SNR ≥ 20</strong>인 영역만 쓴다. ③ <strong>ΔE를 크게</strong>, 온도 범위의 «가운데»에서 σ_T ≥ 0.05 %/K가 되게 고른다. ④ <strong>기준 버너</strong>로 C₁/C₂를 교정하고, 가능하면 <strong>CARS·열전대</strong>로 두 점 보정한다. ⑤ <strong>흡수</strong>가 두 선에서 다르면(파장·단면 차) 보정한다. ⑥ <strong>앙상블</strong>은 비율의 평균이 아니라 <strong>«비율의 평균»</strong>을 구한다 — ⟨S₁⟩/⟨S₂⟩는 ⟨S₁/S₂⟩와 다르다(온도 요동의 편향).</div>
+
+        <h2 id="sec8">8. 확장 기법 — 3D/Tomo-PLIF · kHz 버스트 · MTV · PIV+PLIF · SLIPI</h2>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-7. PLIF 확장 기법 한눈 비교 — 무엇을 더하기 위해 무엇을 버리는가</caption>
+            <thead><tr><th scope="col">기법</th><th scope="col">핵심 아이디어</th><th scope="col">얻는 것</th><th scope="col">대가</th></tr></thead>
+            <tbody>
+              <tr><td>2색(2선) PLIF</td><td>두 파장의 형광 비율</td><td><strong>온도장</strong>(+농도)</td><td>두 레이저·두 카메라·교정 상수</td></tr>
+              <tr><td>Tomo-PLIF / 3D-PLIF</td><td>여러 방향에서 동시에 찍어 단층 재구성</td><td><strong>3차원 화학종 분포</strong></td><td>카메라 4~8대·재구성 계산·광학 접근</td></tr>
+              <tr><td>kHz 버스트 PLIF</td><td>20~100 kHz 연속 펄스 꾸러미 + 고속 카메라</td><td><strong>화염 소멸·재점화의 시간 진화</strong></td><td>펄스 에너지 낮음·게이트 배경·데이터 폭증</td></tr>
+              <tr><td>SLIPI</td><td>구조화 조명(격자·3위상)으로 다중 산란 배경 제거</td><td><strong>분무 내부의 정량 신호</strong></td><td>3~4회 촬영·정렬 민감</td></tr>
+              <tr><td>PIV + OH-PLIF 동시</td><td>입자 산란(PIV)과 분자 형광(PLIF)을 분리 검출</td><td><strong>속도장 + 화염면</strong> 동시</td><td>입자 Mie 산란이 형광에 섞임(필터·게이트)</td></tr>
+              <tr><td>PIV + PLIF(농도)</td><td>아세톤/염료 형광과 PIV를 같은 시트로</td><td><strong>속도·농도·스칼라 플럭스</strong></td><td>염료·입자 상호 간섭</td></tr>
+              <tr><td>MTV(분자 태깅)</td><td>레이저로 NO/I₂를 «태그»하고 이동을 추적</td><td><strong>속도장</strong>(입자 없이)</td><td>태그 수명·확산·시간 분해</td></tr>
+              <tr><td>FLEET / 레일리</td><td>원리적으로 «입자 없이» 밀도·속도</td><td>속도·온도(면)</td><td>Mie 산란에 극히 취약</td></tr>
+              <tr><td>RPLIF(반응형)</td><td>반응으로만 켜지는 형광</td><td><strong>미세혼합·반응 진행</strong></td><td>반응계 선택·교정 복잡</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">이 장의 범위는 PLIF가 «확장»되는 방향이다. 각 기법의 원리는 해당 절에서 그림과 함께 본다.</p>
+        </figure>
+        <h3 id="s8-1">8-1 PIV + PLIF 동시 계측 — 속도와 화염을 한 시트에</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f22-piv-plif-setup.jpg" width="1300" height="794" loading="lazy" decoding="async" alt="PIV와 PLIF를 동시에 하는 실험 장치 렌더링">
+          <figcaption>그림 11-33. <strong>PIV·PLIF 동시 측정 장치의 구성</strong>(Fluids 2021, Fig 1). <strong>PLIF 레이저</strong>(파란 상자)가 보라색 시트로 <strong>연구 대상(제트·연소기)</strong>을 가로지르고, <strong>PIV 레이저</strong>(초록)는 보조 시트를 만든다. 카메라가 넷 — <strong>PLIF 카메라</strong>(형광), <strong>PIV 카메라</strong> 두 대(스테레오 입자 산란), <strong>큐벳 카메라</strong>(시트 세기 모니터). 빔 덤프가 남은 빔을 받는다. 두 레이저를 <strong>수 µs 어긋나게</strong> 쏘면 «같은 순간»의 속도·농도·화염면을 동시에 얻는다. <span class="fig-src-line">A. Savitskii, A. Lobasov, D. Sharaborin, V. Dulin, <i>Testing Basic Gradient Turbulent Transport Models for Swirl Burners Using PIV and PLIF</i>, Fluids 6(11) 383 (2021), Fig 1 · <a href="https://doi.org/10.3390/fluids6110383">doi:10.3390/fluids6110383</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>PLIF laser</b> = PLIF 레이저 — 분자·염료 형광용 · <b>PIV laser</b> = PIV 레이저 — 입자 산란용(532 nm 등) · <b>Object of study</b> = 연구 대상 — 제트·연소기 · <b>PIV camera (×2)</b> = PIV 카메라 두 대 — 스테레오 · <b>PLIF camera</b> = PLIF 카메라 — 형광 검출 · <b>Cuvette / Cuvette camera</b> = 큐벳과 큐벳 카메라 — 시트 세기 모니터 · <b>Beam dump</b> = 빔 덤프 — 남은 빔 흡수</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f23-piv-ohplif-snapshots.jpg" width="1300" height="825" loading="lazy" decoding="async" alt="PIV 속도장과 OH-PLIF를 겹친 순간 스냅샷 여덟 패널">
+          <figcaption>그림 11-34. <strong>같은 순간의 PIV 속도장과 OH-PLIF</strong>(Energies 2021, Fig 5). 네 경우(왼쪽 위부터 <strong>a</strong> CH₄ 정상, <strong>b</strong> 합성가스 정상, <strong>c</strong> CH₄ 고압·고온, <strong>d</strong> 합성가스 고압·고온)에서 <strong>화살표 = 순간 속도 벡터</strong>, <strong>색 = 정규화 OH 세기</strong>(빨강이 진함)다. CH₄ 화염은 OH 띠가 «V자»로 둘러싸지만, 합성가스(Syngas)는 <strong>중심에도 OH가 강하게</strong> 나타나 «화염대가 안쪽으로 접힌» 구조가 된다. 속도장의 <strong>내부 재순환(IRZ)</strong>과 화염 위치가 맞물리는 모습이 보인다 — PIV+OH-PLIF가 아니면 얻을 수 없는 그림이다. <span class="fig-src-line">V. Dulin, L. Chikishev, D. Sharaborin, A. Lobasov, R. Tolstoguzov, Z. Liu, X. Shi, Y. Li, D. Markovich, <i>On the Flow Structure and Dynamics of Methane and Syngas Lean Flames in a Model Gas-Turbine Combustor</i>, Energies 14(24) 8267 (2021), Fig 5 · <a href="https://doi.org/10.3390/en14248267">doi:10.3390/en14248267</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>x/D, y/D</b> = 무차원 좌표 — 노즐 지름 D로 나눔 · <b>x/U_max</b> = 속도 — 최대 속도로 나눈 크기 · <b>x I_OH/I_max</b> = 정규화 OH 세기 — 화염면·연소 생성물 · <b>(a) CH₄ normal</b> = CH₄ 정상 조건 · <b>(b) syngas normal</b> = 합성가스 정상 조건 · <b>(c) CH₄ elevated p,T</b> = CH₄ 고압·고온 · <b>(d) syngas elevated p,T</b> = 합성가스 고압·고온</span></figcaption>
+        </figure>
+        <h3 id="s8-2">8-2 kHz 버스트 PLIF — 소멸(blowoff)의 시간 진화를 따라가다</h3>
+        <p>10 Hz PLIF는 «평균 화염»밖에 못 본다. 절반 이상의 연소 불안정 — 소멸(blowoff)·재점화·스윙 — 은 ms 이하에서 벌어지므로, 10 Hz(100 ms 간격)로는 «다음 장»을 찍기도 전에 화염이 꺼지거나 되살아난다. <strong>20 kHz 버스트 PLIF</strong>(간격 50 µs)는 시트 통과 시간(5.5 ms)을 100등분해 «같은 화염 구조»를 연속으로 따라간다. 버스트 모드 레이저는 10~100 ms 동안 수백~수천 개 펄스를 연속으로 내고, 고속 카메라(Phantom·Zyla)가 프레임마다 받는다. 이때 <strong>펄스별 에너지가 ±수십 % 요동</strong>하므로 큐벳의 매 펄스 세기 모니터(그림 11-23)가 필수다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f24-phase-averaged-20khz.jpg" width="1300" height="680" loading="lazy" decoding="async" alt="20 kHz 위상 평균 CH2O·SO2 PLIF 이미지 격자">
+          <figcaption>그림 11-35. <strong>20 kHz 위상 평균 CH₂O·SO₂-PLIF</strong>(Applied Sciences 2024, Fig 7). 연료 질량 유량을 80 % 진폭으로 «흔들 때»의 위상(0°→324°, 36° 간격)에 따라 <strong>CH₂O-PLIF(위)</strong>와 <strong>SO₂-PLIF(아래, 추적자)</strong>를 평균한 분포다(x = −20~20 mm, z = 0~72 mm). 위상에 따라 <strong>화염대가 위아래로 흔들리고</strong>, 특정 위상(72°·288°)에서 <strong>SO₂(연료)가 중심 축을 따라 솟구치는 «채찍»</strong>이 나타난다 — 이것이 <strong>소멸(blowoff)의 전조</strong>다. 20 kHz로 찍었기에 «36° 위상» 같은 <strong>주기 평균</strong>이 가능해진다. <span class="fig-src-line">C. Fu, X. Wang, Y. Wu, Y. Gao, <i>20 kHz CH2O- and SO2-PLIF/OH*-Chemiluminescence Measurements on Blowoff in a Non-Premixed Swirling Flame under Fuel Mass Flow Rate Fluctuations</i>, Applied Sciences 14(20) 9419 (2024), Fig 7 · <a href="https://doi.org/10.3390/app14209419">doi:10.3390/app14209419</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>x [mm] / z [mm]</b> = 반경·높이 좌표 [mm] · <b>Signal [A.U.]</b> = 정규화 신호(임의 단위) · <b>0° … 324°</b> = 연료 유량 흔들림의 위상 — 36° 간격 · <b>CH₂O-PLIF</b> = CH₂O-PLIF — 위 줄(저온 중간체) · <b>SO₂-PLIF</b> = SO₂-PLIF — 아래 줄(추적자, 연료 흐름)</span></figcaption>
+        </figure>
+        <p><strong>kHz PLIF</strong>의 가치는 «평균 한 장»이 아니라 «연속 시계열»을 얻는다는 것이다. 버스트 모드 레이저(100~300 kHz 펄스 꾸러미)와 고속 카메라(수십~수백 kHz)를 쓰면 <strong>20 kHz 수준</strong>에서 수천 장을 한 번에 얻는다. 10부의 화염 소멸(blowoff)·점화·재점화 연구는 이 시간 해상도에서만 보인다 — 시트 통과 시간 5.5 ms를 50 µs 간격으로 100번 넘게 찍는 셈이다(그림 11-20).</p>
+        <h3 id="s8-3">8-3 SLIPI — 분무 «안쪽»을 보려면 구조화 조명</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f25-slipi-montecarlo.jpg" width="1300" height="846" loading="lazy" decoding="async" alt="SLIPI와 보통 평면 이미징의 몬테카를로 비교">
+          <figcaption>그림 11-36. <strong>SLIPI(구조화 조명 평면 이미징)와 보통 평면 이미징의 비교</strong>(Applied Sciences 2020, Fig 1). 몬테카를로 시뮬레이션으로 <strong>(a) 보통 평면 조명</strong>은 빛이 액적 사이에서 <strong>여러 번 산란(다중 산란)</strong>해 «흐린 배경»이 화면을 덮고, <strong>(b) SLIPI</strong>는 <strong>격자 무늬(structured illumination)</strong>로 비추면 격자 무늬(공간 주파수)는 다중 산란에서만 사라지고 단일 산란은 살아남는 사실을 이용해 <strong>격자에서 나온 «배경»을 빼낸다</strong>. 오른쪽 두 사진이 그 차이 — SLIPI 쪽이 액적 흐름의 <strong>안쪽 구조</strong>를 보여 준다. <span class="fig-src-line">Y. N. Mishra, T. Tscharntke, E. Kristensson, E. Berrocal, <i>Application of SLIPI-Based Techniques for Droplet Size, Concentration, and Liquid Volume Fraction Mapping in Sprays</i>, Applied Sciences 10(4) 1369 (2020), Fig 1 · <a href="https://doi.org/10.3390/app10041369">doi:10.3390/app10041369</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>conventional planar imaging</b> = 보통 평면 이미징 — 다중 산란으로 흐림 · <b>structured laser illumination</b> = 구조화 레이저 조명 — 격자 무늬로 비춤 · <b>multiple scattering</b> = 다중 산란 — 두 번 이상 산란된 빛 · <b>SLIPI</b> = 구조화 조명 평면 이미징 — 다중 산란 제거</span></figcaption>
+        </figure>
+        <p>SLIPI는 <strong>LIF/Mie 비(ratio) 평면 액적 계측</strong>(LIF 세기 ÷ Mie 산란 세기 ∝ 지름)에 적용되면 분무의 <strong>액적 지름·농도·액체 체적 분율</strong>을 3차원으로 지도로 만든다(그림 11-36 뒤의 그림 4·6·9). 원리는 간단하지만 <strong>격자의 세 위상(0°, 120°, 240°)을 찍어 합성</strong>해야 하므로 3~4배 촬영이 필요하고, 격자 정렬에 민감하다.</p>
+        <h3 id="s8-4">8-4 CH-PLIF와 화염면 «형상» 추출 — 고난류 연소의 지도</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f26-ch-plif-flame-profile.jpg" width="1300" height="1230" loading="lazy" decoding="async" alt="CH-PLIF 이미지의 화염면 프로파일 추출 다섯 단계">
+          <figcaption>그림 11-37. <strong>CH-PLIF로 뽑은 화염면 «프로파일»과 특징 추출</strong>(Aerospace 2023, Fig 10). Re = 15,000·Φ = 0.8에서 <strong>C–X CH-PLIF</strong> 이미지를 5단계로 처리한다: <strong>(i)</strong> 원본, <strong>(ii)</strong> HSV 색 공간 변환, <strong>(iii)</strong> 주름 시작(wrinkle initiation), <strong>(iv)</strong> 화염면 가장자리, <strong>(v)</strong> 주름·<strong>cusp</strong>(뾰족점)이 표시된 최종 프로파일. <strong>Unburned gases</strong>(안쪽 연소 전 가스)와 <strong>Burnt gases</strong>(바깥 연소 생성물)가 색으로 갈린다. 고난류(Re 15,000~30,000)에서 <strong>화염면이 주름지고 접히는 «국소 소화» 자리</strong>를 찾는 방법이다. <span class="fig-src-line">Md. A. Hossain, Md. N. A. Islam, M. De La Torre, A. A. Zamora, A. Choudhuri, <i>Fundamental Study of Premixed Methane Air Combustion in Extreme Turbulent Conditions Using PIV and C-X CH PLIF</i>, Aerospace 10(7) 620 (2023), Fig 10 · <a href="https://doi.org/10.3390/aerospace10070620">doi:10.3390/aerospace10070620</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>CH-PLIF image (i)</b> = CH-PLIF 원본 — 반응대의 얇은 띠 · <b>HSV colormap (ii)</b> = HSV 색 변환 — 밝기·색으로 구분 · <b>Wrinkle initiation (iii)</b> = 주름 시작점 표시 · <b>Flame edge (iv)</b> = 화염면 가장자리 · <b>Flame profile with cusps (v)</b> = 화염면 프로파일 — cusp(뾰족점) 표시 · <b>Unburned gases</b> = 연소 전 가스 — 안쪽 · <b>Burnt gases</b> = 연소 생성물 — 바깥쪽</span></figcaption>
+        </figure>
+        <p><strong>MTV(분자 태깅 유속계)</strong>는 PLIF의 «형광»을 속도계로 바꾸는 사촌이다. 레이저 시트로 <strong>NO(또는 I₂) 분자의 일부를 격자 무늬나 선 모양으로 «태그»</strong>(들뜨거나 다른 상태로 바꿈)해 놓고, 시간 Δt 후의 이동 거리를 형광으로 읽어 <strong>u = Δx/Δt</strong>로 속도를 얻는다.</p>
+        <div class="callout">
+          <strong>식 (20) — MTV(분자 태깅) — 태그 무늬의 이동 거리로 속도를 잰다</strong><br>
+          <img src="assets/img/meas-ch11-eq22.svg" alt="식 (20)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          태그 간격 L_tag를 유동이 지나가는 시간보다 짧게 Δt를 잡아야 «어느 태그가 어디로 갔는지» 짝지을 수 있다. 예: L_tag = 1 mm, u = 100 m/s면 Δt ≤ 10 µs. 레이저 펄스(10 ns)로 태그하므로 시간 분해가 «펄스 폭» 수준이고, 입자를 심지 않으므로 <strong>충격파·초음속</strong>에도 쓸 수 있다 — 다만 태그 수명(형광 소멸 10~100 ns)·확산·온도 의존이 한계다. NO-태깅은 극초음속 풍동의 «입자 없는 속도계»로 쓰인다.
+        </div>
+
+        <h2 id="sec9">9. 적용 사례 I — 가스터빈 · 버너 · 화염 구조</h2>
+        <h3 id="s9-1">9-1 그림 먼저 — CH₄와 합성가스 희박 화염의 속도·OH 구조 (Energies 2021)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f27-ohplif-gas-turbine.jpg" width="1300" height="841" loading="lazy" decoding="async" alt="CH4와 합성가스 희박 화염의 속도·OH-PLIF 시간 평균 네 패널">
+          <figcaption>그림 11-38. <strong>모형 가스터빈 연소기에서 CH₄·합성가스 희박 화염의 시간 평균 OH-PLIF</strong>(Energies 2021, Fig 2). 각 패널 위에는 <strong>시간 평균 속도장</strong>(화살표), 색은 <strong>정규화 OH 세기</strong>다. <strong>(a) CH₄ 정상</strong>, <strong>(b) 합성가스 정상</strong>, <strong>(c) CH₄ 고압·고온</strong>, <strong>(d) 합성가스 고압·고온</strong>. CH₄는 화염대가 «V자»로 노즐 뒤에서 시작되지만, <strong>합성가스(수소 포함)</strong>는 <strong>안쪽까지 OH가 채워져</strong> «M자·접힌» 구조를 만들고, 고압·고온에서는 화염대가 <strong>노즐에 더 가깝게 붙는다</strong>. 가스터빈 «희박 예혼합»의 안정성은 이런 화염대 위치·모양에 달려 있다. <span class="fig-src-line">V. Dulin, L. Chikishev, D. Sharaborin, A. Lobasov, R. Tolstoguzov, Z. Liu, X. Shi, Y. Li, D. Markovich, <i>On the Flow Structure and Dynamics of Methane and Syngas Lean Flames in a Model Gas-Turbine Combustor</i>, Energies 14(24) 8267 (2021), Fig 2 · <a href="https://doi.org/10.3390/en14248267">doi:10.3390/en14248267</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>x/D, y/D</b> = 무차원 좌표 · <b>x I_OH/I_max</b> = 정규화 OH 세기 · <b>x/U_0</b> = 정규화 속도 · <b>(a) CH₄ normal</b> = CH₄ 정상 조건 · <b>(b) syngas normal</b> = 합성가스 정상 · <b>(c)(d) elevated P,T</b> = 고압·고온 조건</span></figcaption>
+        </figure>
+        <h3 id="s9-2">9-2 CARSOXY 연소 — CO₂·아르곤·수증기 희석에서 OH-PLIF가 보는 것</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f28-carsoxy-plif-samples.jpg" width="1300" height="1001" loading="lazy" decoding="async" alt="CARSOXY와 CH4/공기 OH-PLIF 샘플 이미지 비교">
+          <figcaption>그림 11-39. <strong>CARSOXY(CO₂-Ar-스팀 산소 연소)와 CH₄/공기 화염의 OH-PLIF 샘플</strong>(Energies 2022, Fig 11). 왼쪽 네 패널은 <strong>작동유체 Re = 2000·2250·2500</strong>에 따른 <strong>CARSOXY</strong> 화염(OH-PLIF)이고, 오른쪽은 같은 조건의 <strong>CH₄/공기</strong> 화염이다. 가로 X(mm) 0~60, 세로 Y(mm) 0~45. CARSOXY 화염은 <strong>OH가 두 갈래 얇은 띠</strong>로만 나타나고, CH₄/공기 화염은 <strong>넓게 퍼진 OH 덩어리</strong>를 이룬다 — 스팀·CO₂ 희석이 <strong>화염 온도와 반응 속도를 낮춰</strong> OH가 «얇은 반응대»에만 존재하게 됨을 보여 준다. 형광 세기는 정규화되어 «상대 분포»만 비교한다. <span class="fig-src-line">O. Fawwaz Alrebei, A. I. Amhamed, S. Mashruk, P. Bowen, A. Valera Medina, <i>Planar Laser-Induced Fluorescence and Chemiluminescence Analyses of CO2-Argon-Steam Oxyfuel (CARSOXY) Combustion</i>, Energies 15(1) 263 (2022), Fig 11 · <a href="https://doi.org/10.3390/en15010263">doi:10.3390/en15010263</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>CARSOXY</b> = CARSOXY — CO₂·아르곤·스팀 희석 산소 연소 · <b>CH₄/air</b> = CH₄/공기 화염 · <b>Re = 2000 … 2500</b> = 작동유체 레이놀즈 수 · <b>X(mm) / Y(mm)</b> = 시험부 좌표 [mm] · <b>Normalized intensity</b> = 정규화 세기 — 최소~최대</span></figcaption>
+        </figure>
+        <h3 id="s9-3">9-3 NH₃-CH₄ 스월 화염 — 파일럿이 OH 분포를 바꾼다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f29-nh3-ch4-ohplif.jpg" width="1300" height="745" loading="lazy" decoding="async" alt="NH3-CH4 스월 화염의 자발광과 OH-PLIF 비교 격자">
+          <figcaption>그림 11-40. <strong>NH₃-CH₄-공기 스월 화염: 모양 사진과 OH-PLIF</strong>(Energies 2023, Fig 4). 왼쪽(회색–푸른 사진)은 <strong>광대역 자발광</strong>, 오른쪽(흑백)은 <strong>단발 OH-PLIF</strong>다. 위 행은 <strong>CH₄만(PR = 0)</strong>, 아래 행은 <strong>NH₃ 70 %(X_NH3 = 0.70)</strong>이며, 파일럿 비(PR)를 0 → 5 → 10 → 15 → 20 %로 올린다. NH₃를 넣으면 화염이 <strong>짧고 둥글게</strong> 바뀌고, 파일럿을 키우면 OH 띠가 <strong>안쪽까지 채워져</strong> «M자»에서 «V자»로 변한다. OH-PLIF(단발)는 자발광보다 <strong>화염면의 얇은 구조</strong>를 더 또렷이 보여 준다. <span class="fig-src-line">C. D. Avila Jimenez, S. Cardona, M. A. Juaied, M. Younes, A. Jamal, T. F. Guiberti, W. L. Roberts, <i>Influence of the Pilot Flame on the Morphology and Exhaust Emissions of NH3-CH4-Air Swirl Flames Using a Reduced-Scale Burner at Atmospheric Pressure</i>, Energies 16(1) 231 (2023), Fig 4 · <a href="https://doi.org/10.3390/en16010231">doi:10.3390/en16010231</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>PR = 0, 5, 10, 15, 20</b> = 파일럿 비 PR [%] — CH₄ 파일럿의 화력 비율 · <b>X_NH3 = 0.00 / 0.70</b> = NH₃ 몰분율 0 또는 0.70 · <b>Broadband luminescence</b> = 광대역 자발광 — 사진(왼쪽) · <b>Single-shot OH-PLIF images</b> = 단발 OH-PLIF — 오른쪽(흑백) · <b>25 mm scale</b> = 25 mm 눈금</span></figcaption>
+        </figure>
+        <h3 id="s9-4">9-4 고속 OH-PLIF — 중유 보일러 화염의 «진화»</h3>
+        <p>가스터빈·버너에서 «시간 평균»만 보면 놓치는 것이 <strong>점화·착화 지연·화염 전파</strong>다. 보일러 버너의 강제 착화에서는 점화 불꽃에서 시작된 화염면이 «주름»을 만들며 전파하는데, 그 속도가 연료·공기 혼합의 질을 말해 준다. 400 Hz(2.5 ms 간격) OH-PLIF는 110 mm 시야에서 화염면을 연속으로 찍어 «전파 속도»를 실측한다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f30-boiler-highspeed.jpg" width="1300" height="608" loading="lazy" decoding="async" alt="400 Hz OH-PLIF로 본 보일러 화염 전파 시퀀스">
+          <figcaption>그림 11-41. <strong>고속(400 Hz) OH-PLIF로 본 중유 보일러 점화 후 화염 진화</strong>(Applied Sciences 2018, Fig 2). 화염면의 <strong>«주름 구조»</strong>(A·B 표시)가 점화 직후 오른쪽에서 왼쪽으로 <strong>전파</strong>한다. 시야 110 × 110 mm, 프레임 간격 2.5 ms(400 Hz), 산소 33 %. <strong>«화염면»(A)과 «주름»(B)의 이동 속도</strong>를 프레임 간 추적으로 계산해 «화염 전파 속도»를 낸다 — 보일러 버너의 <strong>강제 착화·자발 착화</strong> 설계에 쓰이는 실측이다. <span class="fig-src-line">J. Peng, Z. Cao, X. Yu, Y. Yu, G. Chang, Z. Wang, <i>Investigation of Flame Evolution in Heavy Oil Boiler Bench Using High-Speed Planar Laser-Induced Fluorescence Imaging</i>, Applied Sciences 8(9) 1691 (2018), Fig 2 · <a href="https://doi.org/10.3390/app8091691">doi:10.3390/app8091691</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Flame surface</b> = 화염면 — A 표시(밝은 경계) · <b>Wrinkled structure</b> = 주름 구조 — B 표시 · <b>Frame rate = 400 Hz</b> = 프레임률 400 Hz(2.5 ms 간격) · <b>Field of view = 110 mm × 110 mm</b> = 시야 110 × 110 mm · <b>oxygen concentration 33 %</b> = 산소 농도 33 % 조건</span></figcaption>
+        </figure>
+        <h3 id="s9-5">9-5 물분무 소화 — OH-PLIF로 «불이 꺼지는 자리»를 본다</h3>
+        <p>물방울 분무로 소화할 때 <strong>OH 라디칼 농도 분포</strong>가 어떻게 줄어드는지는 <strong>McKenna 버너</strong>(정량 평면 화염) 위 <strong>OH-PLIF</strong>로 직접 본다(그림 11-42, Fire 2025). <strong>분무 없음(0 %) → 100 %</strong>로 갈수록 OH 띠가 <strong>낮아지고 좁아지며</strong>, 당량비 φ = 0.78~2.00에서 «어느 영역이 먼저 꺼지는가»가 보인다(그림 11-43).</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f42-mckenna-layout.jpg" width="1300" height="1309" loading="lazy" decoding="async" alt="McKenna 버너 OH-PLIF와 물분무 장치 개략도">
+          <figcaption>그림 11-42. <strong>McKenna 버너 위 OH-PLIF와 아래로 뿌리는 물분무 장치</strong>(Fire 2025, Fig 1). 위: <strong>질량 유량 제어기</strong>로 CH₄·공기를 보내 <strong>McKenna 버너</strong>(80 mm) 위에 층류 평면 화염을 만들고, <strong>물분무 노즐</strong>(22 mm)이 위에서 분무를 내린다. <strong>펄스 Nd:YAG(532 nm)→색소 레이저→시트 광학</strong>으로 <strong>283 nm</strong> 시트를 버너 표면에 맞추고, <strong>OH 필터·UV 렌즈·IRO(강화기)·ICCD</strong>로 형광을 잡는다. 아래: 분무 노즐 높이 H·분무각 θ_w·<strong>OH-PLIF 시야(FoV 364.6 × 364.6 mm²)</strong>의 기하. <span class="fig-src-line">Y. Liu, Y. Zhou, Y. Zhong, C. Pan, G. Li, Z. Wu, <i>Fire Extinction Analysis and OH-PLIF Visualization of the Methane–Air Premixed Laminar Flame Interacting with the Downward Water Mist</i>, Fire 8(10) 375 (2025), Fig 1 · <a href="https://doi.org/10.3390/fire8100375">doi:10.3390/fire8100375</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Methane cylinder and air cylinder</b> = 메탄·공기 실린더 · <b>Mass flow controller</b> = 질량 유량 제어기 · <b>McKenna burner</b> = McKenna 버너 — 정량 평면 화염 버너 · <b>Water mist nozzle</b> = 물분무 노즐 — 위에서 분무 · <b>Pulse Nd:YAG laser → Dye laser</b> = 펄스 Nd:YAG → 색소 레이저 — 283 nm · <b>Sheet optics</b> = 시트 광학 — 레이저 시트 · <b>OH-filter</b> = OH 필터 — 형광 대역만 통과 · <b>UV lens / IRO / ICCD camera</b> = UV 렌즈·강화기·ICCD 카메라 · <b>FoV 364.6 × 364.6 mm²</b> = OH-PLIF 시야</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f43-oh-vs-phi.jpg" width="1300" height="405" loading="lazy" decoding="async" alt="당량비와 물분무에 따른 OH-PLIF 분포와 직접 사진">
+          <figcaption>그림 11-43. <strong>당량비와 분무에 따른 OH 라디칼 농도 분포</strong>(Fire 2025, Fig 3). 왼쪽 <strong>(a)</strong>는 분무 없음(0 %)과 100 %를 비교 — 100 %에서는 OH 띠가 <strong>버너 표면에 바짝 붙고 낮아진</strong>다. 오른쪽 <strong>(b)</strong>는 당량비 φ = 2.00(왼쪽, 과농) → 0.78(오른쪽, 희박)로 가며 OH 띠가 <strong>점점 낮아지고 꼭대기가 무뎌지는</strong> 모습을 보여 준다. 각 패널 위에 같은 순간의 <strong>직접 사진(화염 모양)</strong>이 있어 «사진»과 «OH»를 나란히 볼 수 있다. OH가 «열방출·반응대»의 자리를 보여 주는 대표 예다. <span class="fig-src-line">Y. Liu, Y. Zhou, Y. Zhong, C. Pan, G. Li, Z. Wu, <i>Fire Extinction Analysis and OH-PLIF Visualization of the Methane–Air Premixed Laminar Flame Interacting with the Downward Water Mist</i>, Fire 8(10) 375 (2025), Fig 3 · <a href="https://doi.org/10.3390/fire8100375">doi:10.3390/fire8100375</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>OH-PLIF</b> = OH-PLIF — 형광 세기 분포(농도) · <b>φ = 2.00 … 0.78</b> = 당량비 φ — 왼쪽 과농에서 오른쪽 희박으로 · <b>0 % / 100 %</b> = 물분무 유량 비율 0 % 또는 100 % · <b>z (cm) / x (cm)</b> = 높이·수평 좌표 [cm] · <b>30 mm scale</b> = 30 mm 눈금</span></figcaption>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-8. 적용 사례 I 요약 — 가스터빈·버너 연소기에서 PLIF가 답한 것</caption>
+            <thead><tr><th scope="col">사례(문헌)</th><th scope="col">표적</th><th scope="col">연소기·조건</th><th scope="col">핵심 결과</th><th scope="col">이 장의 그림</th></tr></thead>
+            <tbody>
+              <tr><td>Dulin 2021 (Energies 14 8267)</td><td>OH (+PIV)</td><td>모형 가스터빈, CH₄ vs 합성가스, 상압·고압</td><td>합성가스는 화염대가 안쪽으로 접힘(OH가 중심까지), 고압에서 화염이 노즐에 붙음</td><td>그림 11-38</td></tr>
+              <tr><td>Alrebei 2022 (Energies 15 263)</td><td>OH</td><td>20 kW 버너, CARSOXY vs CH₄/공기</td><td>CARSOXY(OH 두 갈래 얇은 띠)는 희석으로 반응대가 얇아짐</td><td>그림 11-39</td></tr>
+              <tr><td>Avila Jimenez 2023 (Energies 16 231)</td><td>OH</td><td>NH₃-CH₄ 스월 화염, 파일럿 PR 0~20 %</td><td>NH₃ 70 %에서 화염이 짧고 둥글게, 파일럿 증가로 OH가 안쪽까지 채워짐</td><td>그림 11-40</td></tr>
+              <tr><td>Lian 2026 (Appl Sci 16 4704)</td><td>NH + OH</td><td>이중 스월 NH₃/공기, 파일럿 NH₃ vs CH₄</td><td>NH(연료 쪽)와 OH(타 버린 쪽)를 함께 찍어 화염대 위치를 가름</td><td>그림 11-16</td></tr>
+              <tr><td>Peng 2018 (Appl Sci 8 1691)</td><td>OH 400 Hz</td><td>중유 보일러 버너, 점화·자발 착화</td><td>화염면·주름 구조를 2.5 ms 간격으로 추적해 전파 속도 측정</td><td>그림 11-41</td></tr>
+              <tr><td>Liu 2025 (Fire 8 375)</td><td>OH</td><td>McKenna 층류 화염 + 물분무</td><td>분무 100 %에서 OH 띠가 버너 표면에 바짝 붙어 낮아짐, φ 의존 명확</td><td>그림 11-42·11-43</td></tr>
+              <tr><td>Yang 2020 (Energies 13 325)</td><td>OH + CH₂O</td><td>제트 난류 예혼합 화염, 희석 4조건</td><td>OH(타 버린 쪽)·CH₂O(곧 탈 쪽)의 경계로 화염면·HRR 표시자 추출</td><td>그림 11-4·11-15</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">«OH-PLIF가 답한 것»은 대부분 «화염대가 어디에·얼마나 두껍게·어떻게 움직이는가»다.</p>
+        </figure>
+
+        <h2 id="sec10">10. 적용 사례 II — 스크램제트 · 극초음속 · 고체추진제</h2>
+        <h3 id="s10-1">10-1 그림 먼저 — 캐비티 기반 모델 스크램제트 연소기 (Energies 2020)</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f31-scramjet-cavity.jpg" width="1300" height="402" loading="lazy" decoding="async" alt="캐비티 기반 모델 스크램제트 연소기 개략도와 치수">
+          <figcaption>그림 11-44. <strong>캐비티 기반 모델 스크램제트 연소기의 개략도</strong>(Energies 2020, Fig 1). 사각 단면(높이 25 mm, 폭 52 mm)의 <strong>초음속 유동 통로</strong>(공기 또는 N₂) 바닥에 <strong>캐비티(공동)</strong>가 있고, 앞쪽에 <strong>연료 분사기(fuel injectors)</strong>들이 늘어서 있다. 캐비티 앞전·뒷전 치수(15° 경사·깊이 3.5 mm·길이 20 mm·18 mm·22.5° 후벽)와 <strong>삼각 배열 분사공</strong>(11 mm·10 mm 간격)이 표기되어 있다. 지붕의 <strong>UV 용융 석영 창(UV fused silica windows)</strong>으로 레이저 시트를 넣고 OH-PLIF를 찍으며, 바닥에는 <strong>압력 탭</strong>이 있어 벽면 압력을 함께 잰다. <strong>«분사 위치(경사·평행·상류)»가 화염 유지 한계를 바꾼다</strong>는 것이 이 논문의 질문이다. <span class="fig-src-line">E. Jeong, S. O’Byrne, I.-S. Jeung, A. F. P. Houwing, <i>The Effect of Fuel Injection Location on Supersonic Hydrogen Combustion in a Cavity-Based Model Scramjet Combustor</i>, Energies 13(1) 193 (2020), Fig 1 · <a href="https://doi.org/10.3390/en13010193">doi:10.3390/en13010193</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Air or N₂</b> = 공기 또는 질소 — 시험 유동 · <b>Fuel injectors</b> = 연료 분사기 — 수소 분사공 배열 · <b>UV fused silica windows</b> = UV 용융 석영 창 — 레이저 시트·카메라 광로 · <b>Pressure taps</b> = 압력 탭 — 벽면 압력 측정 구멍 · <b>Cavity</b> = 캐비티 — 화염 안정화를 위한 공동 · <b>25 mm / 52 mm</b> = 연소기 단면 높이·폭 [mm] · <b>11 mm / 10 mm</b> = 분사공 간격 [mm] · <b>15° / 22.5° / 3.5 mm / 20 mm / 18 mm</b> = 캐비티 앞전·뒷전·깊이·길이 치수</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f32-scramjet-ohplif-h0.jpg" width="1300" height="1316" loading="lazy" decoding="async" alt="유동 엔탈피와 분사 방식에 따른 스크램제트 OH-PLIF 여섯 패널">
+          <figcaption>그림 11-45. <strong>유동 엔탈피 h₀에 따른 OH-PLIF</strong>(Energies 2020, Fig 3). 유량비 Φ = 0.13에서 <strong>(a) 경사 분사 h₀ = 6.45 MJ/kg</strong>, <strong>(b) 경사 분사 h₀ = 5.16 MJ/kg</strong>, <strong>(c) 경사 분사 h₀ = 3.82 MJ/kg</strong>, <strong>(d)~(f) 상류 분사·평행 분사</strong>를 비교했다. <strong>h₀(유동 엔탈피, 마하 수와 정체 온도를 정한다)</strong>가 높을수록 OH 띠가 캐비티 <strong>뒤쪽에서만</strong> 나타나고, 낮을수록 <strong>캐비티 안쪽까지</strong> 붙는다 — «고속·저속에 따라 화염 유지 방식이 달라진다»를 직접 보여 준다. 각 패널 위: 평균 OH 신호, 아래: 거리 x에 따른 신호 분포. <span class="fig-src-line">E. Jeong, S. O’Byrne, I.-S. Jeung, A. F. P. Houwing, <i>The Effect of Fuel Injection Location on Supersonic Hydrogen Combustion in a Cavity-Based Model Scramjet Combustor</i>, Energies 13(1) 193 (2020), Fig 3 · <a href="https://doi.org/10.3390/en13010193">doi:10.3390/en13010193</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Mean signal, 10³ counts</b> = 평균 신호 — OH-PLIF 세기 · <b>Distance from corner, mm</b> = 캐비티 모서리로부터 거리 [mm] · <b>z, mm</b> = 높이 방향 좌표 [mm] · <b>h₀ = 6.45 / 5.16 / 3.82 MJ/kg</b> = 유동 엔탈피 — 마하 수·정체 온도 조건 · <b>angled / upstream / parallel injection</b> = 경사·상류·평행 분사</span></figcaption>
+        </figure>
+        <p>스크램제트 OH-PLIF의 «읽는 법»은 세 가지다. ① <strong>OH 띠의 시작점</strong> = 점화·화염 유지 위치. ② <strong>OH 띠의 두께·높이</strong> = 반응대가 전단층에 붙어 있는지(얇음) 아니면 캐비티 전체로 퍼졌는지(두꺼움). ③ <strong>벽면 압력 상승</strong>(같은 논문 Fig 5·6)과 겹쳐 보면 «연소가 실제로 일어났는지»를 압력으로 확인한다. 스크램제트 시험은 <strong>UV 석영 창·고온 챔버·진동</strong> 때문에 PLIF가 어렵지만, «연소가 어디서 일어나는가»에 대답할 수 있는 유일한 면 도구다.</p>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f36-nasa-x43a-scramjet.jpg" width="1150" height="920" loading="lazy" decoding="async" alt="B-52B 날개 아래 페가수스 부스터에 붙은 X-43A 스크램제트">
+          <figcaption>그림 11-46. <strong>NASA X-43A 초음속 연소 램제트(스크램제트) 시험기</strong>(NASA 드라이든, 2004-11-15). B-52B 모체기 날개 아래 <strong>개조된 페가수스 부스터</strong>에 붙은 X-43A를 <strong>정면에서</strong> 찍은 사진이다 — 기체가 «얼마나 작은지»(길이 ~3.7 m)가 보인다. 2004년 <strong>마하 9.6</strong> 비행을 한 이 기체의 연소실(초음속 유동 속에서 수소를 타는 공간, 수 ms)은 지상 시험에서 <strong>OH-PLIF·벽면 압력</strong>으로 진단된다 — 그림 11-1의 캐비티 실험이 그 «지상 버전»이다. <span class="fig-src-line">NASA Dryden Flight Research Center, <i>EC04-0324-146 — The small size of the X-43A scramjet is evident in this nose-on view while mounted to its modified Pegasus booster under the wing of NASA’s B-52B mothership</i> (2004-11-15) · <a href="https://images.nasa.gov/details/EC04-0324-146">images.nasa.gov ID EC04-0324-146</a> · 공공 영역 (NASA · 미국 정부 저작물)</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>X-43A scramjet</b> = X-43A 스크램제트 — NASA의 극초음속 시험기 · <b>modified Pegasus booster</b> = 개조된 페가수스 부스터 — 초음속까지 가속 · <b>B-52B mothership</b> = B-52B 모체기 — 공중 발사용 · <b>nose-on view</b> = 정면에서 본 모습 — 작은 크기가 드러남</span></figcaption>
+        </figure>
+        <h3 id="s10-2">10-2 초음속 유동의 PLIF — 핀 배열 뒤 유동과 아세톤 추적</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f33-pin-array-plif.jpg" width="1300" height="444" loading="lazy" decoding="async" alt="초음속 유동 핀 배열 뒤 단발 PLIF 세 패널">
+          <figcaption>그림 11-47. <strong>초음속 유동에서 가로 핀 배열 뒤의 단발 PLIF</strong>(Aerospace 2024, Fig 7). 마하 2급 초음속 터널에서 <strong>(a) 25 mm</strong>, <strong>(b) 10 mm</strong>, <strong>(c) 5 mm</strong> 핀 배열 뒤의 <strong>PLIF(아세톤/산소 LIF)</strong> 이미지다. 흰 윤곽이 핀 배열의 자리다. 핀 뒤로 <strong>충격파·팽창팬·후류</strong>가 «밝고 어두운 띠»로 보이며, 핀이 클수록 후류가 <strong>깊고 길게</strong> 이어진다. 초음속 유동에서 PLIF는 «농도(아세톤)» 또는 «밀도(산소 LIF)»를 시트 위에 직접 그려 <strong>비평형·난류 후류의 구조</strong>를 보여 준다. <span class="fig-src-line">P. A. Lax, S. Elliott, S. Gordeyev, M. R. Kemnetz, S. B. Leonov, <i>Flow Structure behind Spanwise Pin Array in Supersonic Flow</i>, Aerospace 11(1) 93 (2024), Fig 7 · <a href="https://doi.org/10.3390/aerospace11010093">doi:10.3390/aerospace11010093</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a) 25 mm pins</b> = 핀 지름 25 mm · <b>(b) 10 mm pins</b> = 핀 지름 10 mm · <b>(c) 5 mm pins</b> = 핀 지름 5 mm · <b>Pin array outlined in white</b> = 핀 배열 — 흰 윤곽 · <b>Single shot PLIF</b> = 단발 PLIF 이미지</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f34-pin-array-density.jpg" width="1300" height="1295" loading="lazy" decoding="async" alt="초음속 핀 배열 뒤 PLIF로 계산한 기체 밀도장 세 패널">
+          <figcaption>그림 11-48. <strong>PLIF 이미지로 계산한 기체 밀도장</strong>(Aerospace 2024, Fig 8). 같은 핀 배열(25·10·5 mm) 뒤에서 <strong>PLIF 신호(농도·형광) → 밀도</strong>로 환산한 순간 분포다. <strong>충격파의 «밝은 선» · 팽창 영역의 «어두운 띠»</strong>가 밀도장으로 드러나고, 핀 뒤 <strong>와류 후류</strong>의 세부 구조(핀 간격마다 반복되는 «물결»)가 보인다. PLIF가 «농도»만이 아니라, <strong>상태 방정식·등엔트로피 관계</strong>를 곁들이면 «밀도장»까지 준다는 예 — 같은 논문의 <strong>섀도우그래프(07편)</strong>와 짝지어 비교한다. <span class="fig-src-line">P. A. Lax, S. Elliott, S. Gordeyev, M. R. Kemnetz, S. B. Leonov, <i>Flow Structure behind Spanwise Pin Array in Supersonic Flow</i>, Aerospace 11(1) 93 (2024), Fig 8 · <a href="https://doi.org/10.3390/aerospace11010093">doi:10.3390/aerospace11010093</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Gas density fields</b> = 기체 밀도장 — PLIF에서 환산 · <b>(a) 25 mm pins</b> = 핀 25 mm · <b>(b) 10 mm pins</b> = 핀 10 mm · <b>(c) 5 mm pins</b> = 핀 5 mm</span></figcaption>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f35-supersonic-acetone-shot.jpg" width="1300" height="484" loading="lazy" decoding="async" alt="초음속 횡류 초임계 제트의 아세톤 형광 순간 이미지 네 패널">
+          <figcaption>그림 11-49. <strong>초음속 횡류에 분사된 초임계 제트의 아세톤 형광</strong>(Aerospace 2022, Fig 9). 마하 2 횡류(Test 1-1)에 초임계 등유(EHF) 제트를 수직 분사할 때, <strong>시간 1 s → 4 s</strong>의 순간 형광 이미지다. <strong>제트 기둥이 횡류에 휘어지며 배럴 충격파·상류 재순환 구역</strong>을 만들고, 아세톤 형광의 <strong>밝기 분포</strong>가 혼합 농도를 보여 준다. 같은 논문이 <strong>CFD 결과와 농도 곡선을 비교</strong>(Fig 14·15)하는 기준이 이 PLIF 영상이다. <span class="fig-src-line">W. Zhou, K. Xing, S. Dou, Q. Yang, X. Xu, <i>Experimental and Numerical Investigations on the Mixing Process of Supercritical Jet Injected into a Supersonic Crossflow</i>, Aerospace 9(11) 631 (2022), Fig 9 · <a href="https://doi.org/10.3390/aerospace9110631">doi:10.3390/aerospace9110631</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Instantaneous images of fluorescence signal</b> = 순간 형광 이미지 — 아세톤 · <b>t = 1 s … 4 s</b> = 촬영 시각 1~4 s · <b>Test 1-1</b> = 시험 조건 1-1 · <b>Ma 2.0 crossflow</b> = 마하 2.0 횡류 · <b>injector</b> = 분사기 — 초임계 제트 노즐</span></figcaption>
+        </figure>
+        <h3 id="s10-3">10-3 고체추진제 불꽃 — OH-PLIF와 Al 원자 LIF</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f37-propellant-ohplif.jpg" width="1300" height="355" loading="lazy" decoding="async" alt="고체추진제 불꽃 OH-PLIF 이미지 — DB1·DB2·DB3">
+          <figcaption>그림 11-50. <strong>더블베이스·개량 더블베이스 고체추진제 불꽃의 OH-PLIF</strong>(Molecules 2024, Fig 1). 1기압에서 <strong>DB1(NG 16 %)</strong>·<strong>DB2(NG 26 %)</strong>·<strong>DB3</strong> 세 추진제의 OH-PLIF 이미지다(수평 200~1000 px, 1 cm 눈금). 추진제 표면(아래) 위로 <strong>OH 띠가 «혀» 모양</strong>으로 솟고, <strong>NG(니트로글리세린) 함량이 높을수록 OH 신호가 강하고 높다</strong>(색 눈금 최대 1800~2000). 고체추진제 연소는 «표면에서 기화 → 기상 반응 → OH 띠»의 구조라, <strong>OH-PLIF가 연소파 구조(1차 반응대 위치·두께)</strong>를 직접 보여 준다. <span class="fig-src-line">Y. Wang, Y. Zhang, H. Li, E. Yao, J. Yu, F. Zhao, S. Xu, <i>Investigation of Flame Structures of Double-Base Propellant and Modified Double-Base Propellant Containing Nitramine Using OH-PLIF and Kinetic Simulation</i>, Molecules 29(5) 1175 (2024), Fig 1 · <a href="https://doi.org/10.3390/molecules29051175">doi:10.3390/molecules29051175</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>(a) DB1, 16 % NG</b> = DB1 — 니트로글리세린 16 % · <b>(b) DB2, 26 % NG</b> = DB2 — 니트로글리세린 26 % · <b>(c) DB3</b> = DB3 — 개량 조성 · <b>1 cm</b> = 1 cm 눈금 · <b>200 … 1000</b> = 화소 좌표(수평)</span></figcaption>
+        </figure>
+        <p>고체추진제와 <strong>Al 원자 5 kHz LIF</strong>(그림 11-17)를 합치면 «추진제 연소»의 두 얼굴이 완성된다 — <strong>OH-PLIF</strong>는 «가스상 반응대»를, <strong>Al-LIF</strong>는 «응축상 알루미늄 액적의 증기»를 본다. 둘 다 <strong>UV(283·309 nm)</strong>와 <strong>고압 챔버·UV 창</strong>이 필요하고, <strong>5~10 kHz</strong>의 빠른 시간 해상도가 액적·화염의 «순간»을 잡는다. 이는 10편 LDV·09편 PIV로는 불가능한 «불꽃 속의 분자» 계측이다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-9. 적용 사례 II 요약 — 극초음속·초음속·고체추진제에서 PLIF가 답한 것</caption>
+            <thead><tr><th scope="col">사례(문헌)</th><th scope="col">표적</th><th scope="col">유동·조건</th><th scope="col">핵심 결과</th><th scope="col">이 장의 그림</th></tr></thead>
+            <tbody>
+              <tr><td>Jeong 2020 (Energies 13 193)</td><td>OH</td><td>모델 스크램제트 캐비티, H₂, h₀ 3.82~6.45 MJ/kg</td><td>분사 위치·당량비·엔탈피에 따라 OH 띠 시작점·두께가 바뀜 — 화염 유지 한계</td><td>그림 11-44·11-45</td></tr>
+              <tr><td>Lax 2024 (Aerospace 11 93)</td><td>PLIF(아세톤/산소)</td><td>마하 2 초음속, 가로 핀 배열 25·10·5 mm</td><td>핀 뒤 충격·후류·와류를 PLIF(→밀도장)로 가시화</td><td>그림 11-47·11-48</td></tr>
+              <tr><td>Zhou 2022 (Aerospace 9 631)</td><td>아세톤 형광</td><td>마하 2 횡류 + 초임계 제트</td><td>제트 기둥·배럴 충격·혼합 분포를 순간 촬영, CFD 검증 기준</td><td>그림 11-18·11-49</td></tr>
+              <tr><td>Wang 2024 (Molecules 29 1175)</td><td>OH</td><td>더블베이스·개량 더블베이스 고체추진제, 1 atm</td><td>NG 함량이 높을수록 OH 띠가 강하고 높음 — 1차 반응대 구조</td><td>그림 11-50</td></tr>
+              <tr><td>Vilmart 2019 (Materials 12 2421)</td><td>Al 원자 (5 kHz)</td><td>AP/HTPB+Al 고체추진제, 1.2~1.5 MPa</td><td>Al 액적 증기·비행 궤적을 0.2 ms 간격으로 추적</td><td>그림 11-17</td></tr>
+              <tr><td>NASA (EC04-0324-146)</td><td>—</td><td>X-43A 스크램제트 (마하 9.6 비행)</td><td>지상 시험(캐비티 OH-PLIF·벽면 압력)의 «실물» 맥락</td><td>그림 11-46</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">극초음속 PLIF의 열쇠는 «UV 윈도·강한 펄스·짧은 게이트·아세톤/NO 추적»이다 — 입자(시딩)의 «따라감» 문제가 없기 때문이다.</p>
+        </figure>
+
+        <h2 id="sec11">11. 적용 사례 III — 분무 · 혼합장 · 액체막 · 교반</h2>
+        <h3 id="s11-1">11-1 분무 화염 — OH-PLIF와 PAH-LIF를 함께</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f38-ohplif-pah-spray.jpg" width="1300" height="328" loading="lazy" decoding="async" alt="스월 수별 OH-PLIF와 PAH 등고선 시간 평균·순간 이미지">
+          <figcaption>그림 11-51. <strong>가압 스월 분무 화염의 OH-PLIF와 PAH 분포</strong>(Energies 2025, Fig 4). 1 bar에서 스월 수 <strong>S_N = S1~S5</strong>에 대해 <strong>시간 평균(왼쪽)·순간(오른쪽)</strong> 이미지를 <strong>OH-PLIF(밝은 띠) + PAH 등고선(붉은 선)</strong>으로 겹쳤다. <strong>PAH(다환방향족탄화수소)</strong>는 <strong>그을음(soot) 전구체</strong>로 연료가 풍부한 안쪽(분무 중심)에 나타나고, <strong>OH</strong>는 바깥 화염대에 나타난다. 스월이 강해지면(S5) PAH 영역이 <strong>중심에 몰리고</strong> OH 띠는 <strong>넓게 퍼진다</strong>. 가압(1→3 bar)에서 PAH-LIF 세기가 <strong>급격히 변하는</strong> 것도 같은 논문이 보여 준다. <span class="fig-src-line">W. Wang, R. Zhu, S. Liu, Y. He, W. Weng, S. Wang, W. L. Roberts, Z. Wang, <i>Investigation of Flame Structure and PAHs’ Evolution in a Swirl-Stabilized Spray Flame at Elevated Pressure</i>, Energies 18(15) 3923 (2025), Fig 4 · <a href="https://doi.org/10.3390/en18153923">doi:10.3390/en18153923</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Time-averaged OH-PLIF</b> = 시간 평균 OH-PLIF — 왼쪽 · <b>Instantaneous OH-PLIF</b> = 순간 OH-PLIF — 오른쪽 · <b>PAH contour</b> = PAH 등고선 — 그을음 전구체 분포 · <b>S1 … S5</b> = 스월 수 S1~S5 — 스월 강도 · <b>HAB (mm)</b> = 버너 출구로부터 높이 [mm]</span></figcaption>
+        </figure>
+        <p><strong>PAH-LIF</strong>는 OH-PLIF와 같은 266·355 nm 레이저로 «다파장 방출(340·386·525 nm)»을 고르는 PAH 형광을 찍어 <strong>그을음 생성·산화</strong>를 본다. 압력이 오르면 PAH 형광 세기가 <strong>증가(386/340 비)</strong>하거나 <strong>급감(525/340 비)</strong>하는데, 이는 PAH 분자가 커지며 응축(soot)으로 넘어가는 «화학»을 시사한다. <strong>분무 화염 = 안쪽 PAH(그을음) + 바깥 OH(산화)</strong>라는 그림이 <strong>OH-PLIF+PAH-LIF</strong>의 대표 결과다.</p>
+        <h3 id="s11-2">11-2 분무 연소 시뮬레이션 검증 — CH₂O PLIF와 LES/RANS</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f39-ch2o-plif-vs-les.jpg" width="1300" height="1194" loading="lazy" decoding="async" alt="CH2O-PLIF와 RANS·LES의 시간 진화 비교 — n-도데케인과 OME">
+          <figcaption>그림 11-52. <strong>CH₂O-PLIF(실험)와 LES·RANS 시뮬레이션의 시간 진화 비교</strong>(Energies 2024, Fig 13). n-도데케인(위)·OME(아래) 스프레이 연소에서 <strong>분사 후 200~600 µs</strong>의 <strong>CH₂O 분포</strong>를 비교했다. 왼쪽 두 열이 <strong>RANS·LES 계산의 정규화 CH₂O 농도</strong>, 오른쪽 열이 <strong>실험 PLIF 세기</strong>다. <strong>발화(ignition) 전의 저온 CH₂O 구름</strong>이 «어디서·언제» 생겼다 사라지는지가 실험과 계산에서 <strong>같은 모양</strong>으로 나오면, 분무 연소 모델이 맞다는 뜻이다. PLIF가 «모델 검증의 기준 데이터»로 쓰이는 예다. <span class="fig-src-line">F. Wiesmann, T. M. Nguyen, J. Manin, L. M. Pickett, K. Wan, F. Tagliante, T. Lauer, <i>LES and RANS Spray Combustion Analysis of OME3-5 and n-Dodecane</i>, Energies 17(10) 2265 (2024), Fig 13 · <a href="https://doi.org/10.3390/en17102265">doi:10.3390/en17102265</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>RANS</b> = RANS 계산 — 평균 모델 · <b>LES</b> = LES 계산 — 큰 소용돌이 모사 · <b>Exp.</b> = 실험 — CH₂O-PLIF 세기 · <b>Normalized CH₂O concentration [−]</b> = 정규화 CH₂O 농도 · <b>Normalized CH₂O-PLIF intensity [−]</b> = 정규화 CH₂O-PLIF 세기 · <b>t_ASOI = 200 µs … 600 µs</b> = 분사 후 시간 [µs] · <b>n-dodecane / OME</b> = n-도데케인 / OME 연료 · <b>Axial distance [mm]</b> = 축 방향 거리 [mm]</span></figcaption>
+        </figure>
+        <h3 id="s11-3">11-3 교반조 — PLIF+PIV로 «섞이지 않는 구역»을 찾는다</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f40-plif-stirred-vessel.jpg" width="1174" height="1600" loading="lazy" decoding="async" alt="교반조의 Re별 PLIF 이미지와 이진화 결과 격자">
+          <figcaption>그림 11-53. <strong>교반조의 PLIF 이진화와 유동 구조</strong>(Processes 2026, Fig 4). 사각 교반조에서 Reynolds 수 <strong>Re = 1.76~10.58</strong> 범위의 층류 교반 유동을 <strong>PLIF(형광 염료)</strong>로 시각화하고, 위 이미지를 <strong>이진화(검정/흰색)</strong>해 «섞인 영역»과 «섞이지 않는 구역(IMR)»을 가른다. 각 Re의 위 칸이 PLIF, 아래 칸이 이진화 결과다. <strong>PIV 속도장</strong>과 같은 장치에서 동시에 찍어(그림 11-33와 같은 발상), <strong>IMR 경계에서의 속도·전단</strong>을 측정한다. <span class="fig-src-line">S. Sun, H. Liu, <i>Experimental Study of Laminar Flow Characteristics in a Stirred Vessel Using Simultaneous PLIF–PIV Measurements</i>, Processes 14(16) 2638 (2026), Fig 4 · <a href="https://doi.org/10.3390/pr14162638">doi:10.3390/pr14162638</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>PLIF visualization</b> = PLIF 시각화 — 염료 분포 · <b>binary identification</b> = 이진화 — 섞임/안 섞임 구분 · <b>Re = 1.76 … 10.58</b> = 레이놀즈 수 1.76~10.58 · <b>mixing vessel</b> = 교반조 — 사각 수조</span></figcaption>
+        </figure>
+        <h3 id="s11-4">11-4 액체막 — 파이프 벽면 필름 두께와 «거울 상»</h3>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-f41-liquid-film-mirror.jpg" width="1300" height="371" loading="lazy" decoding="async" alt="파이프 액체 필름 PLIF의 거울 상 왜곡 비교 두 패널">
+          <figcaption>그림 11-54. <strong>파이프 안 액체 필름 PLIF의 «거울 상» 왜곡</strong>(Energies 2023, Fig 4). <strong>(a)</strong> 회색조의 원본 PLIF 이미지 — 액체 필름과 «거울에 비친 가짜 필름»이 밝은 선으로 갈린다. <strong>(b)</strong> 거울 상을 뺀 비교 — <strong>Gas–liquid interface</strong>(기체–액체 계면)와 <strong>Solid–liquid interface</strong>(고체 벽–액체 계면)가 분리되어 실제 «필름 두께»를 읽을 수 있다. 파이프 벽·FEP 관 안의 액체막은 <strong>굴절·반사</strong> 때문에 PLIF 있어 «보이는 두께»가 «참 두께»와 다르다 — 굴절 보정·거울 상 제거가 정량의 전제다(그림 11-54) <span class="fig-src-line">V. Dulin, A. Cherdantsev, R. Volkov, D. Markovich, <i>Application of Planar Laser-Induced Fluorescence for Interfacial Transfer Phenomena</i>, Energies 16(4) 1877 (2023), Fig 4 · <a href="https://doi.org/10.3390/en16041877">doi:10.3390/en16041877</a> · CC BY 4.0</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>Raw PLIF image</b> = 원본 PLIF 이미지 — 참·거울 상 혼재 · <b>Gas–liquid interface</b> = 기체–액체 계면 — 필름 표면 · <b>Solid–liquid interface</b> = 고체–액체 계면 — 파이프 벽 · <b>mirror effect</b> = 거울 상 — 반사로 생긴 가짜 필름 상</span></figcaption>
+        </figure>
+        <p>액체막·분무·기포처럼 <strong>곡면 계면</strong>이 있는 PLIF는 «굴절»이 주적이다. 파이프 벽(FEP·석영)과 액체의 굴절률 차로 빛이 꺾여 <strong>참 계면이 아닌 곳에 상</strong>이 생기고(거울 상), 액체 깊이가 깊으면 <strong>내부 전반사</strong>로 카메라에 닿는 빛이 줄어든다. 대책은 ① <strong>굴절률 정합</strong>(물·글리세린 혼합), ② <strong>광학 상자(optical box)</strong>로 정사각형 창을 씌워 굴절을 없앰, ③ <strong>거울 상·전반사 보정</strong>(그림 11-54)이다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-10. 적용 사례 III 요약 — 분무·혼합·교반·액체막에서 PLIF가 답한 것</caption>
+            <thead><tr><th scope="col">사례(문헌)</th><th scope="col">표적</th><th scope="col">조건</th><th scope="col">핵심 결과</th><th scope="col">이 장의 그림</th></tr></thead>
+            <tbody>
+              <tr><td>Wang 2025 (Energies 18 3923)</td><td>OH + PAH</td><td>가압 스월 분무 화염, 1~3 bar, S1~S5</td><td>PAH(그을음 전구체)는 중심·OH는 바깥 화염대, 스월·압력에 따라 분포 변화</td><td>그림 11-51</td></tr>
+              <tr><td>Wiesmann 2024 (Energies 17 2265)</td><td>CH₂O</td><td>n-도데케인·OME 스프레이 연소, 900·1200 K</td><td>CH₂O 구름의 시간 진화가 실험(LIF)과 LES/RANS에서 같은 모양</td><td>그림 11-52</td></tr>
+              <tr><td>Sun 2026 (Processes 14 2638)</td><td>염료 PLIF + PIV</td><td>사각 교반조, Re 1.76~10.58</td><td>PLIF 이진화로 «섞이지 않는 구역(IMR)»을 가르고 PIV 속도와 연결</td><td>그림 11-53</td></tr>
+              <tr><td>Dulin 2023 (Energies 16 1877)</td><td>염료 PLIF</td><td>파이프 액체 필름·물방울·분무</td><td>거울 상·내부 전반사·다중 산란을 보정해 «참 두께·온도» 회복</td><td>그림 11-54·11-32</td></tr>
+              <tr><td>Mishra 2020 (Appl Sci 10 1369)</td><td>SLIPI LIF/Mie</td><td>분무 (액적 지름·농도)</td><td>구조화 조명으로 다중 산란을 빼 분무 «안쪽» 정량</td><td>그림 11-36</td></tr>
+              <tr><td>Ribeiro 2022 (Processes 10 1916)</td><td>RPLIF</td><td>마이크로 T-제트 반응기, Re 50~200</td><td>비반응 염료 vs AB·Oxi-RPLIF로 «미세혼합·반응 진행»을 구분</td><td>그림 11-19</td></tr>
+              <tr><td>Koegl 2019 (Sensors 19 2822)</td><td>닐레 레드 LIF</td><td>가솔린·등유·바이오 혼합, 263~343 K</td><td>염료 흡수·방출 스펙트럼의 온도 이동 — 액체 연료 온도계의 기초</td><td>그림 11-7</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">분무·액체 PLIF의 주적은 «다중 산란·굴절·거울 상»이다 — SLIPI·굴절률 정합·광학 상자가 그 대책이다.</p>
+        </figure>
+
+        <h2 id="sec12">12. 현장 설치·레이저 안전·교정 체크리스트 · 증상표</h2>
+        <h3 id="s12-1">12-1 설치 전 — 레이저·파장·광학·시료의 조건</h3>
+        <p>PLIF 설치의 첫 질문은 «어느 분자를, 어느 파장으로, 어느 크기로 찍을 것인가»다. ① <strong>표적 결정</strong>(OH·CH₂O·아세톤·PAH…) → ② <strong>여기 파장·레이저</strong>(색소·OPO·엑시머) → ③ <strong>검출 대역·필터</strong>(형광 파장에서 레이저 파장을 10⁻⁴ 이하로 막는 OD) → ④ <strong>시트 크기</strong>(시야와 ±10 % 안쪽) → ⑤ <strong>게이트 폭</strong>(형광 수명의 2~10배) → ⑥ <strong>에너지·포화도</strong>(F_sat와 비교) → ⑦ <strong>보정 자료</strong>(암·배경·플랫필드·시트 G(y)·기준 버너) 순이다. 이 순서를 뒤집으면 «찍긴 찍었는데 무엇을 본 건지 모르는» 이미지가 나온다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-11. PLIF 설치·교정 체크리스트 — 점검 항목과 합격 기준</caption>
+            <thead><tr><th scope="col">분야</th><th scope="col">점검 항목</th><th scope="col">합격 기준 / 확인법</th></tr></thead>
+            <tbody>
+              <tr><td>레이저</td><td>출력 안정성(펄스별)·파장 안정성</td><td>펄스 에너지 요동 < ±5 %(모니터 기록), 파장 표류 &lt; 0.05 cm⁻¹</td></tr>
+              <tr><td>파장 동조</td><td>표적 선 중심에 맞췄는가</td><td>기준 버너(OH) 또는 셀의 형광 최대에서 확인·잠금(기준 화염의 형광 최대)</td></tr>
+              <tr><td>선폭</td><td>레이저 선폭 ≤ 흡수선 폭</td><td>OH는 0.1~0.4 cm⁻¹급 선택 — 선폭 확인·기록</td></tr>
+              <tr><td>시트</td><td>시트 두께·높이·균일도</td><td>두께 0.2~1 mm(시야 폭의 1 % 이하), G(y) 평탄부 ±10 % 이내만 사용</td></tr>
+              <tr><td>빔 경로</td><td>UV 광학·윈도의 투과·오염</td><td>용융 석영 사용, 창 오염·변색 0, 빔 덤프 정렬</td></tr>
+              <tr><td>표적</td><td>종·농도·트레이서</td><td>OH는 화염 조건에서 신호 확인, 아세톤은 시드 1~5 %(혼합·온도)</td></tr>
+              <tr><td>검출</td><td>게이트 지연·폭</td><td>형광 시작(펄스+수 ns)으로 지연, 폭 100~400 ns(형광 수명의 2~10배)</td></tr>
+              <tr><td>필터</td><td>대역필터·OD</td><td>레이저 파장 차단 OD ≥ 4, 형광 대역 투과 ≥ 50 %</td></tr>
+              <tr><td>배경</td><td>암프레임·off 프레임</td><td>레이저 off 신호 < 신호의 10 %, 배경 뺄셈 후 음수 화소 &lt; 1 %</td></tr>
+              <tr><td>보정</td><td>플랫필드·시트 프로파일</td><td>화소 감도 편차 < ±5 %로 보정, 매 측정·매 정렬마다 G(y) 기록</td></tr>
+              <tr><td>포화·소광</td><td>F/F_sat·Φ 모형</td><td>F/F_sat 기록, Φ는 (T,P,조성)으로 계산해 불확도에 반영</td></tr>
+              <tr><td>기준</td><td>CARS·열전대·압력 검증</td><td>2선 온도는 기준점 ±50 K 이내, 연소는 벽면 압력·자발광과 일치</td></tr>
+              <tr><td>기록</td><td>메타데이터</td><td>날짜·시트·펄스·게이트·필터·시료·시각(표준시) 모두 저장</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">«흔히 빠뜨리는 것» — 시트 프로파일의 매 정렬 재측정, 레이저 펄스별 에너지 기록, 기준 버너로의 파장 잠금.</p>
+        </figure>
+        <h3 id="s12-2">12-2 레이저 안전 — UV·고에너지 펄스의 수칙</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-12. PLIF 레이저 안전 수칙 — UV와 고에너지 펄스에서 특히 조심할 것</caption>
+            <thead><tr><th scope="col">위험</th><th scope="col">무엇이 위험한가</th><th scope="col">수칙</th></tr></thead>
+            <tbody>
+              <tr><td>직접광·반사광</td><td>532·355·283 nm 펄스는 눈 망막을 순간 손상(맹점)</td><td>레이저 안경(파장별 OD) 착용, 광로 높이 고정, 거울·창 반사 차단</td></tr>
+              <tr><td>UV 산란·형광</td><td>290~400 nm UV는 각막·피부를 태운다(광선각막염)</td><td>차광 커튼·UV 차폐판, 노출 피부 최소화, 창문에 UV 차단 필름</td></tr>
+              <tr><td>오존·질소산화물</td><td>< 240 nm UV가 공기 중 O₃·NOx 생성</td><td>국소 배기·환기, 개방 광로 최소화, 실내 냄새·두통 시 중단</td></tr>
+              <tr><td>빔 덤프·스톱</td><td>고에너지 펄스가 금속·플라스틱 태우고 발화</td><td>적합한 흡수 빔 덤프, 가연물 제거, 소화기 비치</td></tr>
+              <tr><td>레이저 창·렌즈</td><td>오염·흠집에서 파손·비산</td><td>용융 석영만, 정기 점검, 흠집 시 교체</td></tr>
+              <tr><td>시료·연소</td><td>H₂·CH₄·아세톤 증기 화재·독성</td><td>가스 감지기·국소 배기, 점화원 관리, 아세톤은 환기·정전기 주의</td></tr>
+              <tr><td>전기·고전압</td><td>펄스 레이저 전원·플래시램프 충전부</td><td>인터록·접지, 정비 시 방전 확인</td></tr>
+              <tr><td>비상</td><td>눈·피부 노출 시</td><td>즉시 레이저 차단·냉수 세척·안과 진료(UV 각막염은 수시간 뒤 증상)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">PLIF는 «UV»라서 일반 가시광 레이저보다 각막·피부 위험이 크고, «펄스»라서 반사 한 번에 망막을 다친다. 보호 안경은 반드시 해당 파장용(예: 280 nm용 OD 5+)을 쓴다.</p>
+        </figure>
+        <h3 id="s12-3">12-3 증상표 — «신호가 안 나온다»의 원인 찾기</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-13. 증상표 — PLIF가 안 나오거나 값이 이상할 때</caption>
+            <thead><tr><th scope="col">증상</th><th scope="col">가능한 원인</th><th scope="col">확인·조치</th></tr></thead>
+            <tbody>
+              <tr><td>화면이 까맣다(신호 0)</td><td>파장 이탈·게이트 지연 어긋남·필터 잘못·레이저 미발진</td><td>기준 버너로 파장 확인, 게이트 지연 ns 단위 점검, 필터 파장 확인, 펄스 모니터</td></tr>
+              <tr><td>화면 전체가 밝다(백화)</td><td>레이저 Mie 산란(시트가 창·벽·액적에 맞음)·게이트 너무 넓음</td><td>시트를 대상 안쪽으로, 필터 OD 높임, 게이트 축소·배경 뺄셈</td></tr>
+              <tr><td>가로 줄무늬가 신호를 가린다</td><td>시트 모드(간섭 줄)·빔 핫스폿·시트 프로파일 보정 누락</td><td>빔을 약간 흔들어(디더) 모드 제거, 큐벳으로 G(y) 보정, 평탄부만 사용</td></tr>
+              <tr><td>가장자리가 급격히 어둡다</td><td>가우시안 시트(중심 대비 1/40)·렌즈 주변 감쇠</td><td>G(y)로 보정하고 유효 시야를 ±w/2로 축소, 플랫필드</td></tr>
+              <tr><td>신호가 온도의존과 반대로 간다</td><td>소광(Φ) 변화·흡수·포화(LIPF) 미보정</td><td>Φ(T,P,조성) 계산, 흡수 τ 보정, F/F_sat 확인</td></tr>
+              <tr><td>고압에서 신호가 사라진다</td><td>소광(Φ ∝ 1/P)·흡수(τ ∝ P)·배경 증가</td><td>Φ·τ 모형 보정, 시트 에너지·게이트 최적화, 앙상블 평균</td></tr>
+              <tr><td>2선 온도가 ±100 K 이상 튄다</td><td>비율 잡음·보정 상수 C 온도의존·시트 정렬 차</td><td>두 점 보정(그림 31), SNR ≥ 20인 영역만, 두 선 동시·동일 시트</td></tr>
+              <tr><td>순간 이미지가 거의 안 보이고 평균만 보인다</td><td>SNR 낮음(화소당 18 e⁻)·게이트 배경·부족한 앙상블</td><td>binning 2×2~4×4, 게이트·필터 개선, 100~1 000장 평균</td></tr>
+              <tr><td>아세톤·추적자 신호가 약하다</td><td>시드 부족·흡수 단면 작음(5×10⁻²⁰)·레이저 약</td><td>시드 1~5 %, 시트 에너지↑(선형 영역 유지), α–β 대조(그림 18)</td></tr>
+              <tr><td>버스트 20 kHz에서 밝기가 들쭉날쭉</td><td>펄스별 에너지 요동·큐벳 보정 누락·게이트 배경</td><td>매 펄스 큐벳 보정(그림 23), 게이트 축소, 펄스 모니터 기록</td></tr>
+              <tr><td>유동이 흐려지고 화염면이 뭉개진다</td><td>시트 두께 > 화소 크기·노출 중 이동·시트 평면 벗어남</td><td>시트 두께 축소(0.2~0.5 mm), 게이트 ns, 시트-화염면 직각 정렬</td></tr>
+              <tr><td>액체막·분무 두께가 실제와 다르다</td><td>굴절·거울 상·다중 산란</td><td>굴절률 정합·광학 상자, 거울 상 제거(그림 54)·다중 산란은 SLIPI(그림 36)</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">증상표는 «처방»이지 «진단»이 아니다 — 원인을 하나씩 끄고 켜서(on/off 대조) 확인한다.</p>
+        </figure>
+
+        <h2 id="sec13">13. GUM 불확도 — 소광 · 레이저 요동 · 흡수 · 샷 노이즈</h2>
+        <h3 id="s13-1">13-1 GUM 불확도 전파 — 식 12의 인자마다</h3>
+        <div class="callout">
+          <strong>식 (21) — GUM 합성 불확도 — 각 인자의 상대 기여를 제곱해 더한다</strong><br>
+          <img src="assets/img/meas-ch11-eq20.svg" alt="식 (21)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto 8px;padding:8px 10px;background:#fff;border-radius:8px">
+          OH-PLIF «농도/신호량 반환»의 모형 y = S/(K·η·(Ω/4π)·F·σ·Φ·f_exc)에 대해, 각 인자의 상대표준불확도 u_i를 <strong>민감도 계수 c_i = ∂ln y/∂ln x_i</strong>(보통 1)와 함께 제곱합한다. 식 12의 곱 인자들은 로그 미분하면 <strong>각 인자의 상대 불확도가 그대로 더해진다</strong> — u_c² = Σ(δΦ/Φ)² + (δF/F)² + (δσ/σ)² + (δf_exc/f_exc)² + …. 확장 불확도는 <strong>U = k·u_c (k = 2, 약 95 %)</strong>다.
+        </div>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-14. GUM 불확도 예산 — OH-PLIF 신호에서 농도(상대 %)로의 반환 (대표 조건)</caption>
+            <thead><tr><th scope="col">성분</th><th scope="col">상대표준불확도 u_i [%]</th><th scope="col">민감도 c_i</th><th scope="col">기여 [%]</th><th scope="col">줄이는 법</th></tr></thead>
+            <tbody>
+              <tr><td>소광(양자수율 Φ 모형)</td><td>3.0</td><td>1</td><td>3.00</td><td>문헌 k_q(T) 정밀화·RC·문헌 조성·2선 온도와 연계</td></tr>
+              <tr><td>포화도(LIPF) 모형 오차</td><td>1.5</td><td>1</td><td>1.50</td><td>F/F_sat 낮추기(선형) 또는 포화 모형 정밀화·쌍곡선 피팅</td></tr>
+              <tr><td>샷 노이즈 (화소당 18 e⁻)</td><td>1.5</td><td>1</td><td>1.50</td><td>binning·앙상블(√N)·게이트·필터</td></tr>
+              <tr><td>시트 프로파일 보정 잔차</td><td>1.2</td><td>1</td><td>1.20</td><td>매 펄스 큐벳 보정·평탄부만 사용</td></tr>
+              <tr><td>검출기 플랫필드·선형성</td><td>1.0</td><td>1</td><td>1.00</td><td>플랫필드 재측정·노출 범위(비포화) 확인</td></tr>
+              <tr><td>온도 의존 볼츠만 인자 (T ±30 K)</td><td>1.0</td><td>1</td><td>1.00</td><td>온도계 병용·모델 T 갱신</td></tr>
+              <tr><td>레이저 펄스 에너지 요동</td><td>0.8</td><td>1</td><td>0.80</td><td>샷 모니터 보정·시트 균일화</td></tr>
+              <tr><td>흡수(Beer–Lambert) 보정 잔차</td><td>0.8</td><td>1</td><td>0.80</td><td>τ 직접 측정·경로 단축·저농도 가장자리</td></tr>
+              <tr><td>게이트 배경 잔차</td><td>0.5</td><td>1</td><td>0.50</td><td>off 프레임 정밀 뺄셈·필터 OD</td></tr>
+              <tr><td>합성표준불확도 u_c</td><td>—</td><td>—</td><td>4.30</td><td>제곱합의 제곱근</td></tr>
+              <tr><td>확장불확도 U (k = 2)</td><td>—</td><td>—</td><td>8.60</td><td>약 95 % 포함 구간</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">plif_uncertainty_budget.csv(11행)와 같은 예산이다. <strong>소광 3.0 %가 가장 크다</strong> — «PLIF로 농도의 1 %를 말하려면 소광 모형을 1 % 이내로 알아야 한다»는 뜻이다.</p>
+        </figure>
+        <figure class="diagram sheet">
+          <img src="assets/img/meas-ch11-own9-gum-budget.jpg" width="1700" height="1069" loading="lazy" decoding="async" alt="GUM 불확도 예산 수평 막대 그래프">
+          <figcaption>그림 11-55. <strong>GUM 불확도 예산 막대</strong>(자체 계산). 가장 큰 기여는 <strong>소광(양자수율 모형) 3.0 %</strong>이고, 다음이 포화 모형 1.5 %, 샷 노이즈 1.5 %, 시트 프로파일 1.2 %다. 제곱합의 제곱근 <strong>u_c = 4.30 %, U(k = 2) = 8.60 %</strong>. «기계(레이저·카메라)»보다 «분자(양자수율·포화)»가 불확도의 절반을 차지한다 — 개선의 우선순위도 그대로다. 온도(2선)의 불확도는 별도로 식 19(δT = T²/ΔE·δR/R)로 계산해 <strong>2000 K에서 11.5 K(1 % 비율 오차)</strong>다. <span class="fig-src-line">자체 계산 · plif_calcs.py · 자체 계산 · plif_calcs.py</span><br><span class="fig-label-line"><b>영어 라벨 1:1 한글 풀이</b> — <b>relative std contribution [%]</b> = 상대표준불확도 기여 [%] · <b>quenching model</b> = 소광(양자수율) 모형 — 가장 큰 기여 · <b>combined u_c</b> = 합성표준불확도 4.30 %</span></figcaption>
+        </figure>
+        <p>불확도를 «숫자 하나»로 끝내지 말고 <strong>성분별로</strong> 적는다. 표에서 보듯 <strong>소광·포화</strong>(분자 모형)이 4.0 %p, <strong>샷 노이즈·시트·플랫필드</strong>(기계·영상)가 3.1 %p다. 즉 «카메라를 바꾸는 것»보다 <strong>양자수율 모형과 포화 보정을 정교하게</strong> 하는 것이 PLIF 정량을 가장 크게 개선한다. 온도(2선 비율)의 불확도는 비율 잡음 δR/R이 그대로 T²/ΔE 배로 번지며, <strong>ΔE를 키우고 SNR을 올리는 것</strong>이 답이다.</p>
+
+        <h2 id="sec14">14. 손계산 예제 — 다섯 문제</h2>
+        <h3 id="s14-1">14-1 문제 1 — OH 283.55 nm: 광자 에너지와 도플러 선폭</h3>
+        <div class="callout"><strong>문제 1</strong> — OH A–X(1,0) Q₁(8) 여기선 λ = 283.55 nm를 쓴다. ① 광자 에너지 hν[J]와 파수 ν̃[cm⁻¹], ② 300 K와 2000 K에서 OH(M = 17.007 g/mol)의 도플러 FWHM Δν_D[GHz], ③ 색소 레이저 선폭 0.4 cm⁻¹와 비교하라.</div>
+        <p><strong>풀이</strong> — ① ν₀ = c/λ = 2.998×10⁸ / 283.55×10⁻⁹ = <strong>1.0573×10¹⁵ Hz</strong>, hν = 6.626×10⁻³⁴ × 1.0573×10¹⁵ = <strong>7.006×10⁻¹⁹ J = 4.373 eV</strong>, ν̃ = 1/(283.55×10⁻⁷ cm) = <strong>35 267 cm⁻¹</strong>. ② Δν_D = 7.1623×10⁻⁷·ν̃₀·√(T/M): 300 K → 7.1623×10⁻⁷ × 35 267 × √(300/17.007) = 25.26 × 4.200 = <strong>106.1×10⁻³ cm⁻¹ = 0.106 cm⁻¹ = 3.18 GHz</strong>. 2000 K → 25.26 × √(2000/17.007) = 25.26 × 10.84 = <strong>0.274 cm⁻¹ = 8.21 GHz</strong>. ③ 레이저 선폭 0.4 cm⁻¹ = 0.4 × 29.979 = <strong>12.0 GHz</strong> — 300 K 선폭의 3.8배, 2000 K 선폭의 1.5배다. 따라서 레이저가 «선 중심»에 맞아도 <strong>흡수선보다 넓어</strong> 효율 η_tune &lt; 1이고, 레이저 선폭을 줄이거나 분광 보정을 해야 한다(식 9·그림 8).</p>
+        <h3 id="s14-2">14-2 문제 2 — 시트 플루언스와 포화도(LIPF)</h3>
+        <div class="callout"><strong>문제 2</strong> — 시트 55 mm(높이) × 0.4 mm(두께)에 펄스 에너지 3 mJ을 넣는다. ① 플루언스 F[mJ/cm²]는? ② σ₂₁ = 2.5×10⁻¹⁶ cm²(SIGMA_PEAK), hν = 7.006×10⁻¹⁹ J일 때 F_sat와 F/F_sat, 포화 들뜸 비율 f_exc는? ③ «약-여기 선형» 흡수 광자/분자는 몇 개이며, 왜 말이 안 되는가?</div>
+        <p><strong>풀이</strong> — ① 면적 A = 5.5 cm × 0.04 cm = 0.22 cm² → F = 3×10⁻³ J / 0.22 cm² = <strong>13.64 mJ/cm²</strong>. ② F_sat = hν/(2σ) = 7.006×10⁻¹⁹/(2×2.5×10⁻¹⁶) = 1.401×10⁻³ J/cm² = <strong>1.40 mJ/cm²</strong> → F/F_sat = <strong>9.74</strong>, f_exc = ½ × 9.74/(9.74+1) = <strong>45.3 %</strong>(S/S∞ = 90.7 %). ③ 선형 한계 흡수 광자/분자 = σF/hν = 2.5×10⁻¹⁶ × 0.01364/7.006×10⁻¹⁹ = <strong>4.87개</strong> — 분자 하나가 광자 5개를 «먹는다»는 것은 아래 준위가 소모된다는 뜻이므로 선형 가정이 무너졌다. 실제 들뜬 비율은 45 %에서 멈춘다(그림 10). <strong>결론: 보통 OH-PLIF는 포화(LIPF) 영역</strong>이며, 신호는 F에 둔감하지만 «농도에 비례»하려면 F ≪ F_sat로 낮추거나 포화 모형으로 보정해야 한다.</p>
+        <h3 id="s14-3">14-3 문제 3 — Stern–Volmer: 압력과 조성이 양자수율을 바꾼다</h3>
+        <div class="callout"><strong>문제 3</strong> — OH의 τ₀ = 0.7 µs(A₂₁ = 1.43×10⁶ s⁻¹), k_q: H₂O 4.5×10⁻¹⁰, CO₂ 3.3×10⁻¹⁰, N₂ 2.0×10⁻¹¹, O₂ 7.0×10⁻¹¹ cm³/s. ① 2000 K·1 atm CH₄/공기 화염(N₂ 0.72·H₂O 0.18·CO₂ 0.10)에서 q와 Φ, ② 같은 화염 10 atm에서 Φ, ③ 300 K·1 atm 공기(N₂ 0.79·O₂ 0.21)에서 Φ를 각각 구하라.</div>
+        <p><strong>풀이</strong> — 수밀도 n = P/(k_BT): 2000 K·1 atm → 3.67×10¹⁸ cm⁻³, 300 K·1 atm → 2.45×10¹⁹ cm⁻³. ① CH₄/공기 2000 K에서 k_q = 0.72×2.0×10⁻¹¹ + 0.18×4.5×10⁻¹⁰ + 0.10×3.3×10⁻¹⁰ = 1.44×10⁻¹¹ + 8.10×10⁻¹¹ + 3.30×10⁻¹¹ = 1.284×10⁻¹⁰ cm³/s → q = 1.284×10⁻¹⁰ × 3.67×10¹⁸ = <strong>4.71×10⁸ s⁻¹</strong>, Φ = A/(A+q) = 1.43×10⁶/(1.43×10⁶+4.71×10⁸) = <strong>0.00302 = 0.302 %</strong>(τ_eff = 2.1 ns). ② 10 atm이면 n이 10배 → q = 4.71×10⁹ s⁻¹, Φ = <strong>0.0302 %</strong> — <strong>압력에 반비례</strong>. ③ 300 K 공기: k_q = 0.79×2.0×10⁻¹¹ + 0.21×7.0×10⁻¹¹ = 1.58×10⁻¹¹ + 1.47×10⁻¹¹ = 3.05×10⁻¹¹ → q = 3.05×10⁻¹¹×2.45×10¹⁹ = 7.46×10⁸ s⁻¹ → Φ = <strong>0.191 %</strong>(τ_eff 1.3 ns). <strong>결론: Φ는 압력·조성에 100배 넘게 변한다</strong>(그림 9) — PLIF 정량에서 소광 보정이 불확도의 주범인 까닭이다.</p>
+        <h3 id="s14-4">14-4 문제 4 — 2선 온도계: 비율·민감도·온도 오차</h3>
+        <div class="callout"><strong>문제 4</strong> — OH A–X(1,0)의 두 회전선 J″ = 3.5(E″ = 429 K)와 J″ = 11.5(E″ = 3911 K)를 쓴다. ① ΔE/k_B와 2000 K에서 R = e^(−ΔE/T)는? ② 2000 K에서 상대 민감도 σ_T[%/K]는? ③ 두 선의 비율을 1 % 오차로 읽으면 온도 오차 δT는? ④ 2500 K에서는?</div>
+        <p><strong>풀이</strong> — ① ΔE/k_B = 3911 − 429 = <strong>3483 K</strong> → R(2000 K) = e^(−3483/2000) = e^(−1.7415) = <strong>0.175</strong>. (교정 상수 C₁/C₂는 «1»로 놓은 상대값 — 실제 C는 기준 버너로 정한다.) ② σ_T = ΔE/(k_BT²) = 3483/2000² = 8.71×10⁻⁴ /K = <strong>0.087 %/K</strong>. ③ δT = T²/ΔE × (δR/R) = 2000²/3483 × 0.01 = <strong>11.5 K</strong>. ④ 2500 K면 σ_T = 3483/2500² = 0.056 %/K, δT = 2500²/3483 × 0.01 = <strong>17.9 K</strong> — <strong>온도가 오르면 T²에 비례해 둔해진다</strong>(그림 28). 1000 K에서는 0.348 %/K·2.9 K로 매우 예민하다. <strong>결론: 고온일수록 ΔE가 큰 선 쌍(NO·아세톤)이나 «더 낮은 비율 잡음»(SNR↑·binning·앙상블)이 필요하다.</strong></p>
+        <h3 id="s14-5">14-5 문제 5 — GUM 불확도: 합성·확장 불확도</h3>
+        <div class="callout"><strong>문제 5</strong> — 소광 모형 3.0 %, 포화 1.5 %, 샷 노이즈 1.5 %, 시트 프로파일 1.2 %, 플랫필드 1.0 %, 온도 인자 1.0 %, 레이저 요동 0.8 %, 흡수 보정 0.8 %, 게이트 배경 0.5 %(모두 상대표준, 민감도 1). ① 합성표준불확도 u_c와 확장불확도 U(k=2)는? ② 가장 큰 성분을 절반으로 줄이면 U는?</div>
+        <p><strong>풀이</strong> — ① 제곱합: 3.0² + 1.5² + 1.5² + 1.2² + 1.0² + 1.0² + 0.8² + 0.8² + 0.5² = 9.00 + 2.25 + 2.25 + 1.44 + 1.00 + 1.00 + 0.64 + 0.64 + 0.25 = <strong>18.47 (%²)</strong> → u_c = √18.47 = <strong>4.30 %</strong>, U = 2 × 4.30 = <strong>8.60 %</strong>(약 95 %). ② 소광을 3.0 → 1.5 %로 줄이면 9.00 → 2.25로 6.75 줄어 제곱합 11.72 → u_c = 3.42 %, U = <strong>6.85 %</strong>. <strong>결론: 8.6 % → 6.9 %로 1.7 %p 좋아진다</strong> — 기계를 바꾸는 것보다 «소광 모형»을 반으로 줄이는 것이 훨씬 크다(그림 55).</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-15. 손계산 5문항 요약 — 답 한눈에</caption>
+            <thead><tr><th scope="col">문항</th><th scope="col">핵심 식</th><th scope="col">답</th><th scope="col">그림·CSV</th></tr></thead>
+            <tbody>
+              <tr><td>1. OH 283.55 nm 광자·선폭</td><td>hν = hc/λ · Δν_D = 7.1623×10⁻⁷ν̃₀√(T/M)</td><td>hν 7.006×10⁻¹⁹ J(4.373 eV) · 35 267 cm⁻¹ · 300 K 3.18 GHz · 2000 K 8.21 GHz · 레이저 12.0 GHz</td><td>그림 8</td></tr>
+              <tr><td>2. 시트 플루언스·포화</td><td>F = E/A · F_sat = hν/(2σ) · f_exc = ½F/(F+F_sat)</td><td>F 13.64 mJ/cm² · F_sat 1.40 mJ/cm² · F/F_sat 9.74 · f_exc 45.3 % · 선형 예상 4.87 광자/분자</td><td>그림 10 · plif_saturation.csv</td></tr>
+              <tr><td>3. Stern–Volmer 소광</td><td>Φ = A/(A + Σk_q n)</td><td>CH₄/공기 2000 K 1 atm: q 4.71×10⁸ s⁻¹ · Φ 0.302 % · 10 atm 0.0302 % · 공기 300 K 0.191 %</td><td>그림 9 · plif_quenching.csv</td></tr>
+              <tr><td>4. 2선 온도계</td><td>R = e^(−ΔE/T) · σ_T = ΔE/T² · δT = T²/ΔE·δR/R</td><td>ΔE 3483 K · R(2000 K) 0.175 · σ_T 0.087 %/K · δT 11.5 K(1 %) · 2500 K 17.9 K</td><td>그림 27·28 · plif_two_line.csv</td></tr>
+              <tr><td>5. GUM 불확도</td><td>u_c = √Σu_i² · U = 2u_c</td><td>u_c 4.30 % · U 8.60 % · 소광 절반 시 U 6.85 %</td><td>그림 55 · plif_uncertainty_budget.csv</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">모든 수치는 plif_calcs.py를 그대로 실행해 재현된다(기준값·가정은 스크립트 머리말).</p>
+        </figure>
+
+        <h2 id="sec15">15. Python 재현 스크립트 — plif_calcs.py와 CSV 4종</h2>
+        <p>이 장의 모든 계산 그림과 손계산 답은 부속 스크립트 <span class="u">plif_calcs.py</span> 하나로 재현된다. 파이썬 3 표준 라이브러리(math·csv)만 쓴다. <span class="u">python3 plif_calcs.py</span>로 실행하면 콘솔에 핵심 수치가 찍히고, <strong>out_csv/</strong>에 CSV 4종이 저장된다(경로는 <span class="u">--csv DIR</span>로 바꿀 수 있다). 함수는 ① <span class="u">photon_energy</span>·<span class="u">doppler_fwhm</span>(식 1·8), ② <span class="u">f_sat</span>·<span class="u">saturation_fraction</span>(식 7), ③ <span class="u">quantum_yield</span>·<span class="u">tau_eff</span>(식 10), ④ <span class="u">oh_level_E_K</span>·<span class="u">rot_population</span>·<span class="u">two_line</span>·<span class="u">ratio_R</span>·<span class="u">sensitivity</span>·<span class="u">dT_for_ratio_noise</span>(식 2·17~19), ⑤ <span class="u">number_density</span>·<span class="u">tau_absorption</span>(식 3·16), ⑥ <span class="u">signal_budget</span>(식 13), ⑦ <span class="u">gum</span>(식 21)이다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 11-16. 부속 스크립트·CSV 4종 — 무엇이 들어 있나</caption>
+            <thead><tr><th scope="col">파일</th><th scope="col">행 수</th><th scope="col">열(요약)</th><th scope="col">쓰는 곳</th></tr></thead>
+            <tbody>
+              <tr><td>plif_calcs.py</td><td>—</td><td>7개 함수군 · 콘솔 출력 · CSV 저장</td><td>본문 모든 계산 그림·손계산 5문항</td></tr>
+              <tr><td>plif_two_line.csv</td><td>12</td><td>T, E₁, E₂, ΔE, R, σ_T, σ_T[%/K], δT(1 %)</td><td>식 17~19·그림 27·28·문제 4</td></tr>
+              <tr><td>plif_quenching.csv</td><td>30</td><td>경우(N₂·공기·CH₄/공기·H₂/공기·H₂O-rich), T, P, q, Φ, τ_eff, Φ/Φ₀</td><td>식 10·그림 9·문제 3</td></tr>
+              <tr><td>plif_saturation.csv</td><td>15</td><td>F[mJ/cm²], F/F_sat, S/S∞, 선형 대비</td><td>식 7·그림 10·문제 2</td></tr>
+              <tr><td>plif_uncertainty_budget.csv</td><td>11</td><td>성분, u_i[%], 민감도, 기여[%], 분산[%²], u_c, U</td><td>식 21·그림 55·문제 5</td></tr>
+            </tbody>
+          </table>
+            <p class="tbl-note">CSV는 UTF-8(BOM)이라 엑셀에서도 한글이 깨지지 않는다. 기준값(σ_peak 2.5×10⁻¹⁶ cm², τ_rad 0.7 µs, B = 18.91 cm⁻¹, k_q 대표값)은 스크립트 머리말에 모두 밝혔다 — 다른 문헌값을 쓰려면 머리말 상수만 바꾸면 된다.</p>
+        </figure>
+        <p>스크립트의 <strong>기준값</strong>을 다시 적으면 — λ(OH) 283.55 nm, M(OH) 17.007 g/mol, B(OH) 18.91 cm⁻¹, τ_rad 0.7 µs, σ_peak 2.5×10⁻¹⁶ cm², k_q(H₂O/CO₂/CH₄/O₂/N₂/Ar) = 4.5/3.3/2.3/0.7/0.2/0.05 ×10⁻¹⁰ cm³/s, 시트 55×0.4 mm·3 mJ, 2선 J″ 3.5↔11.5, GUM 9성분이다. <strong>«가정»과 «측정»을 섞지 않는 것</strong>이 이 장의 원칙이다 — 그림을 만들 때 쓴 가정은 전부 스크립트 머리말과 그림 캡션에 적었다.</p>
+
+        <h2 id="sec16">16. 약어 한 줄 풀이 · 정리</h2>
+        <div class="callout">
+          <strong>약어 한 줄 풀이 — 별책 2 · 11 PLIF의 약어를 새 줄에 하나씩, 넉넉한 풀이로</strong><br>
+          <strong>PLIF</strong> — Planar Laser-Induced Fluorescence · 평면 레이저 유도 형광 — 레이저 시트로 분자를 들떠 얇은 면의 형광을 찍는 기법<br><strong>LIF</strong> — Laser-Induced Fluorescence · 레이저 유도 형광 — PLIF의 점·분광 버전(면이 아님)<br><strong>LIPF</strong> — Laser-Induced Fluorescence in the Saturated Regime · 포화 여기 형광 — F ≫ F_sat에서 나는 형광(신호는 세고 F에 둔감, 정량은 모형)<br><strong>ICCD</strong> — Intensified Charge-Coupled Device · 강화 전하결합소자 카메라 — 나노초 게이트와 이득 증폭(MCP)이 되는 카메라<br><strong>MCP</strong> — Microchannel Plate · 마이크로채널판 — 강화기의 전자 증폭 소자(이득 10³~10⁴)<br><strong>QE</strong> — Quantum Efficiency · 양자효율 — 입사 광자 하나가 광전자 하나가 될 확률<br><strong>Nd:YAG</strong> — Neodymium-doped Yttrium Aluminum Garnet · 네오디뮴 야그 레이저 — 1064 nm(2배음 532·3배음 355·4배음 266 nm)<br><strong>OPO</strong> — Optical Parametric Oscillator · 광학 파라미터 발진기 — 비선형 결정으로 파장을 연속 가변하는 레이저<br><strong>Dye laser</strong> — Dye Laser · 색소 레이저 — 유기 염료 용액으로 파장을 고르는 가변 레이저(UV로 2배음)<br><strong>BBO</strong> — Beta Barium Borate · 베타-바륨 보레이트 — 2배음·합주파수용 비선형 결정(532→266 nm 등)<br><strong>Pellin–Broca prism</strong> — Pellin–Broca Prism · 펠린 브로카 프리즘 — 한 파장만 직선으로 빼내는 분광 프리즘<br><strong>UV</strong> — Ultraviolet · 자외선 — 100~400 nm. OH 283·NO 226·CH₂O 355 nm 등 PLIF 여기 파장이 여기 있다<br><strong>UV fused silica</strong> — UV-grade Fused Silica · UV 용융 석영 — 200 nm까지 투과하는 유리(보통 유리는 UV를 흡수)<br><strong>Beer–Lambert</strong> — Beer–Lambert Law · 베어–람베르트 법칙 — 빛이 지나갈수록 지수로 줄어드는 흡수(I/I₀ = e^(−τ))<br><strong>σ₂₁</strong> — Absorption Cross-Section · 흡수 단면 — 분자 하나가 빛을 먹는 유효 면적[cm²]. OH는 ~10⁻¹⁶, 아세톤은 ~10⁻²⁰<br><strong>σ_peak</strong> — Peak Absorption Cross-Section · 선 중심 흡수 단면 — 도플러 선의 꼭대기 값. 선폭이 넓으면 작아진다<br><strong>F</strong> — Fluence · 플루언스 — 펄스 에너지 ÷ 시트 면적 [J/cm²]<br><strong>F_sat</strong> — Saturation Fluence · 포화 플루언스 — hν/(2σ). F = F_sat에서 들뜬 비율이 25 %<br><strong>Φ (phi)</strong> — Fluorescence Quantum Yield · 형광 양자수율 — 들뜬 분자 중 빛을 내며 내려오는 비율. 화염에서 ~0.3 %<br><strong>q</strong> — Quenching Rate · 소광 속도 — 충돌로 들뜸이 빛 없이 꺼지는 속도 [s⁻¹]<br><strong>k_q</strong> — Quenching Rate Constant · 소광 속도상수 — 소광 분자 종류별(cm³/s). H₂O가 가장 크다<br><strong>Stern–Volmer</strong> — Stern–Volmer Relation · 슈테른–볼머 관계 — Φ = 1/(1+τ₀Σk_q n): 양자수율이 소광 농도에 반비례<br><strong>τ_rad</strong> — Radiative Lifetime · 복사 수명 — 자발 방출만으로 빛나는 시간(OH 0.7 µs)<br><strong>τ_eff</strong> — Effective Lifetime · 유효 수명 — 소광을 포함한 실제 형광 지속 시간(화염 2 ns)<br><strong>A₂₁</strong> — Einstein A Coefficient · 아인슈타인 A 계수 — 자발 방출 확률[1/s] = 1/τ_rad<br><strong>Δν_D</strong> — Doppler FWHM · 도플러 반높이 폭 — 열 운동에 의한 선폭. 온도의 제곱근에 비례<br><strong>J″, J′</strong> — Rotational Quantum Number · 회전 양자수 — 바닥(″)·들뜬(′) 상태<br><strong>ΔE</strong> — Level Energy Difference · 두 준위 에너지 차[K] — 2선 온도계의 지렛대<br><strong>σ_T</strong> — Thermometry Sensitivity · 온도 민감도 — (1/R)dR/dT = ΔE/T² [1/K]<br><strong>2-line</strong> — Two-Line Thermometry · 2선 온도계측 — 두 선의 형광 비율로 온도를 내는 법<br><strong>CARS</strong> — Coherent Anti-Stokes Raman Scattering · 코히런트 반스토크스 라만 — 한 점의 기준 온도를 주는 레이저 분광<br><strong>PIV</strong> — Particle Image Velocimetry · 입자영상 유속계 — 입자 변위로 속도장(09편)<br><strong>MTV</strong> — Molecular Tagging Velocimetry · 분자 태깅 유속계 — NO·I₂를 태그해 이동 거리로 속도를 잰다<br><strong>SLIPI</strong> — Structured Laser Illumination Planar Imaging · 구조화 조명 평면 이미징 — 격자 조명으로 다중 산란 배경을 빼는 기법<br><strong>Tomo-PLIF</strong> — Tomographic PLIF · 단층 PLIF — 여러 방향 촬영으로 3차원 화학종 분포를 재구성<br><strong>CH₂O</strong> — Formaldehyde · 포름알데히드 — 저온 연료 분해 구간(< 1000 K)의 표지. OH×CH₂O = HRR 표시자<br><strong>HRR</strong> — Heat Release Rate · 열방출률 — OH × CH₂O 곱의 적분으로 표시<br><strong>PAH</strong> — Polycyclic Aromatic Hydrocarbon · 다환방향족탄화수소 — 그을음 전구체(266·355 nm LIF)<br><strong>NO</strong> — Nitric Oxide · 일산화질소 — A–X 226 nm. 극초음속 고온·태깅·2선 온도의 표적<br><strong>NH</strong> — Imidogen · 이미도젠 라디칼 — NH₃ 연소의 표지(A–X 305 nm)<br><strong>NO₂·SO₂</strong> — Nitrogen/Sulfur Dioxide · NO₂·SO₂ — 추적자(SO₂-PLIF, 266 nm)로도 쓰임<br><strong>GUM</strong> — Guide to the Expression of Uncertainty in Measurement · 측정 불확도 표현 지침(JCGM 100:2008) — 합성·확장 불확도의 국제 규범<br><strong>SNR</strong> — Signal-to-Noise Ratio · 신호대잡음비 — 샷 노이즈 한계에서 √N_e<br><strong>RMS</strong> — Root Mean Square · 제곱평균제곱근 — 요동의 크기<br><strong>OD</strong> — Optical Density · 광학 밀도 — 필터 차단 세기의 로그 척도(OD 4 = 10⁻⁴)<br><strong>HRR indicator</strong> — OH×CH₂O Product · 열방출률 표시자 — OH와 CH₂O의 곱
+        </div>
+        <p>이 장을 관통하는 생각은 하나다. <strong>분자를 레이저로 들뜨고, 돌아오는 형광을 면으로 찍는다</strong> — 흡수 σ → 여기 f_exc → 형광 Φ → 수집 Ω/4π → 검출 Q_E. 그 사슬의 어느 고리도 «공짜»가 아니다: σ는 파장과 온도를, f_exc는 플루언스와 F_sat를, Φ는 소광(압력·조성)을, Ω와 Q_E는 렌즈·게이트·필터를 따른다. 그래서 PLIF의 정량은 <strong>«보정의 학문»</strong>이고, 이 장의 절반은 그 보정(식 12~16)에 할애했다.</p>
+        <p>09편 PIV가 입자의 변위로 <strong>속도장</strong>을, 10편 LDV가 한 점의 도플러로 <strong>속도·난류</strong>를 주었다면, 11편 PLIF는 <strong>화학종 농도·온도·화염면</strong>을 준다 — 속도 하나만으로는 «무엇이 타고 있는가»를 알 수 없고, PLIF 하나로는 «얼마나 빠른가»를 알 수 없다. 그래서 실전은 <strong>PIV+OH-PLIF(8부)</strong>, <strong>2선 온도(7부)</strong>, <strong>kHz 버스트(8부)</strong>처럼 «겹쳐» 쓴다. 12편 TDLAS가 경로 적분 온도·농도를 주고, 07·08편이 밀도를 주는 것과 짝을 이룬다.</p>
+        <p>불확도는 GUM 예산(식 21, 그림 55)에서 <strong>소광 모형 3.0 %·포화 1.5 %·샷 노이즈 1.5 %·시트 프로파일 1.2 %</strong>가 차지한다 — «기계»보다 «분자 모형»을 다듬는 것이 PLIF 정량의 지름길이다. 예제 1~5의 숫자(4.373 eV·3.18 GHz·13.64 mJ/cm²·F_sat 1.40 mJ/cm²·Φ 0.302 %·ΔE 3483 K·δT 11.5 K·u_c 4.30 %)를 손에 익히면, 어떤 PLIF 논문을 펴도 «무엇을 보정했고 무엇을 놓쳤는가»가 읽힌다.</p>
+        <p>별책 2 「정밀 계측 총람」의 11로 PLIF를 놓은 까닭도 그것이다. 07·08의 슐리렌·간섭계가 <strong>밀도장</strong>, 09 PIV가 <strong>속도장 전체</strong>, 10 LDV가 <strong>한 점의 절대 속도</strong>를 보여 주었다면, 11 PLIF는 <strong>«어느 분자가 어디에»</strong>를 보여 준다 — 3부(광학 시각화·유속장)의 마지막 항목으로서, 속도가 아닌 «종(species)»의 면 계측을 더해 광학 계측의 네 번째 기둥을 세운다. 다음 13편(분광: LITA·LIBS·라만)은 «분자·원소의 종류»를, 4부(12 TDLAS·14 초음파)는 «경로·고체» 쪽을 마무리한다.</p>
+        <div class="callout"><strong>이 장의 핵심 숫자 한 줄 정리</strong><br>
+OH Q₁(8) 283.55 nm · ν̃ 35 267 cm⁻¹ · hν 7.006×10⁻¹⁹ J(4.373 eV) · Δν_D 300 K 3.18 GHz(0.106 cm⁻¹) → 2000 K 8.21 GHz(0.274 cm⁻¹) · 색소 선폭 0.4 cm⁻¹ = 12.0 GHz · σ_peak 2.5×10⁻¹⁶ cm² · F_sat 1.40 mJ/cm² · 시트 55×0.4 mm·3 mJ → F 13.64 mJ/cm² · F/F_sat 9.74 · f_exc 45.3 % · τ_rad 0.7 µs (A 1.43×10⁶ s⁻¹) · Φ(CH₄/공기 2000 K 1 atm) 0.302 % · 10 atm 0.0302 % · τ_eff 2.1 ns · B 18.91 cm⁻¹ · J″ 3.5: 429 K · J″ 11.5: 3911 K · ΔE 3483 K · R(2000 K) 0.175 · σ_T 0.087 %/K · δT(1 %) 11.5 K · τ(흡수 1 atm·x 0.3 %·2 cm) 0.253 → 22 % 흡수 · 시트 G(y) w 20 mm 가장자리 2.3 % · 광자 4.3×10¹⁵ → 광전자 2.9×10⁶ → 18 e⁻/px · u_c 4.30 % · U 8.60 % · σ_acet(266 nm) 5×10⁻²⁰ cm²</div>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — 참고문헌 30항목 (원문 그림 출처 25항목 — MDPI CC BY 4.0 23편(그림 41종) + NASA 공공 영역 2종 · 문헌값 5항목)</p>
+        <ol class="sources-list">
+          <li>E. Jeong, S. O’Byrne, I.-S. Jeung, A. F. P. Houwing, <i>The Effect of Fuel Injection Location on Supersonic Hydrogen Combustion in a Cavity-Based Model Scramjet Combustor</i>, Energies 13(1) 193 (2020). <a href="https://doi.org/10.3390/en13010193">doi:10.3390/en13010193</a> — CC BY 4.0 · Fig 1·2·3</li>
+          <li>L. Yang, W. Weng, Y. Zhu, Y. He, Z. Wang, Z. Li, <i>Investigation of Dilution Effect on CH4/Air Premixed Turbulent Flame Using OH and CH2O Planar Laser-Induced Fluorescence</i>, Energies 13(2) 325 (2020). <a href="https://doi.org/10.3390/en13020325">doi:10.3390/en13020325</a> — CC BY 4.0 · Fig 1·2·3·4</li>
+          <li>G. Li, Z. Zhang, J. Ye, S. Wang, J. Shao, H. Wu, Y. Wang, Z. Hu, J. Wang, Z. Huang, <i>Planar Laser Induced Fluorescence of OH for Thermometry in a Flow Field Based on Two Temperature Point Calibration Method</i>, Applied Sciences 13(1) 176 (2023). <a href="https://doi.org/10.3390/app13010176">doi:10.3390/app13010176</a> — CC BY 4.0 · Fig 2·4·5</li>
+          <li>O. Fawwaz Alrebei, A. I. Amhamed, S. Mashruk, P. Bowen, A. Valera Medina, <i>Planar Laser-Induced Fluorescence and Chemiluminescence Analyses of CO2-Argon-Steam Oxyfuel (CARSOXY) Combustion</i>, Energies 15(1) 263 (2022). <a href="https://doi.org/10.3390/en15010263">doi:10.3390/en15010263</a> — CC BY 4.0 · Fig 4·11</li>
+          <li>J. Peng, Z. Cao, X. Yu, Y. Yu, G. Chang, Z. Wang, <i>Investigation of Flame Evolution in Heavy Oil Boiler Bench Using High-Speed Planar Laser-Induced Fluorescence Imaging</i>, Applied Sciences 8(9) 1691 (2018). <a href="https://doi.org/10.3390/app8091691">doi:10.3390/app8091691</a> — CC BY 4.0 · Fig 2</li>
+          <li>C. Fu, X. Wang, Y. Wu, Y. Gao, <i>20 kHz CH2O- and SO2-PLIF/OH*-Chemiluminescence Measurements on Blowoff in a Non-Premixed Swirling Flame under Fuel Mass Flow Rate Fluctuations</i>, Applied Sciences 14(20) 9419 (2024). <a href="https://doi.org/10.3390/app14209419">doi:10.3390/app14209419</a> — CC BY 4.0 · Fig 3·4·7</li>
+          <li>Y. Liu, Y. Zhou, Y. Zhong, C. Pan, G. Li, Z. Wu, <i>Fire Extinction Analysis and OH-PLIF Visualization of the Methane–Air Premixed Laminar Flame Interacting with the Downward Water Mist</i>, Fire 8(10) 375 (2025). <a href="https://doi.org/10.3390/fire8100375">doi:10.3390/fire8100375</a> — CC BY 4.0 · Fig 1·3</li>
+          <li>G. Vilmart, N. Dorval, R. Devillers, Y. Fabignon, B. Attal-Trétout, A. Bresson, <i>Imaging Aluminum Particles in Solid-Propellant Flames Using 5 kHz LIF of Al Atoms</i>, Materials 12(15) 2421 (2019). <a href="https://doi.org/10.3390/ma12152421">doi:10.3390/ma12152421</a> — CC BY 4.0 · Fig 1</li>
+          <li>V. Dulin, A. Cherdantsev, R. Volkov, D. Markovich, <i>Application of Planar Laser-Induced Fluorescence for Interfacial Transfer Phenomena</i>, Energies 16(4) 1877 (2023). <a href="https://doi.org/10.3390/en16041877">doi:10.3390/en16041877</a> — CC BY 4.0 · Fig 4·9</li>
+          <li>J. P. Ribeiro, M. S. C. A. Brito, R. J. Santos, M. I. Nunes, <i>Reactive PLIF Method for Characterisation of Micromixing in Continuous High-Throughput Chemical Reactors</i>, Processes 10(10) 1916 (2022). <a href="https://doi.org/10.3390/pr10101916">doi:10.3390/pr10101916</a> — CC BY 4.0 · Fig 12</li>
+          <li>A. Savitskii, A. Lobasov, D. Sharaborin, V. Dulin, <i>Testing Basic Gradient Turbulent Transport Models for Swirl Burners Using PIV and PLIF</i>, Fluids 6(11) 383 (2021). <a href="https://doi.org/10.3390/fluids6110383">doi:10.3390/fluids6110383</a> — CC BY 4.0 · Fig 1</li>
+          <li>V. Dulin, L. Chikishev, D. Sharaborin, A. Lobasov, R. Tolstoguzov, Z. Liu, X. Shi, Y. Li, D. Markovich, <i>On the Flow Structure and Dynamics of Methane and Syngas Lean Flames in a Model Gas-Turbine Combustor</i>, Energies 14(24) 8267 (2021). <a href="https://doi.org/10.3390/en14248267">doi:10.3390/en14248267</a> — CC BY 4.0 · Fig 2·5</li>
+          <li>W. Wang, R. Zhu, S. Liu, Y. He, W. Weng, S. Wang, W. L. Roberts, Z. Wang, <i>Investigation of Flame Structure and PAHs’ Evolution in a Swirl-Stabilized Spray Flame at Elevated Pressure</i>, Energies 18(15) 3923 (2025). <a href="https://doi.org/10.3390/en18153923">doi:10.3390/en18153923</a> — CC BY 4.0 · Fig 4</li>
+          <li>S. Sun, H. Liu, <i>Experimental Study of Laminar Flow Characteristics in a Stirred Vessel Using Simultaneous PLIF–PIV Measurements</i>, Processes 14(16) 2638 (2026). <a href="https://doi.org/10.3390/pr14162638">doi:10.3390/pr14162638</a> — CC BY 4.0 · Fig 4</li>
+          <li>W. Zhou, K. Xing, S. Dou, Q. Yang, X. Xu, <i>Experimental and Numerical Investigations on the Mixing Process of Supercritical Jet Injected into a Supersonic Crossflow</i>, Aerospace 9(11) 631 (2022). <a href="https://doi.org/10.3390/aerospace9110631">doi:10.3390/aerospace9110631</a> — CC BY 4.0 · Fig 3·9</li>
+          <li>T. Lian, Y. Zhang, S. Bin, S. Chen, J. Jiang, X. Shi, Y. Li, <i>On Flame Morphologies and Stabilities of NH3/Air Premixed Flames in a Dual-Swirl Gas Turbine Model Combustor: A Comparative Study of NH3 and CH4 as Pilot Fuel</i>, Applied Sciences 16(10) 4704 (2026). <a href="https://doi.org/10.3390/app16104704">doi:10.3390/app16104704</a> — CC BY 4.0 · Fig 2·4</li>
+          <li>C. D. Avila Jimenez, S. Cardona, M. A. Juaied, M. Younes, A. Jamal, T. F. Guiberti, W. L. Roberts, <i>Influence of the Pilot Flame on the Morphology and Exhaust Emissions of NH3-CH4-Air Swirl Flames Using a Reduced-Scale Burner at Atmospheric Pressure</i>, Energies 16(1) 231 (2023). <a href="https://doi.org/10.3390/en16010231">doi:10.3390/en16010231</a> — CC BY 4.0 · Fig 2·4</li>
+          <li>Md. A. Hossain, Md. N. A. Islam, M. De La Torre, A. A. Zamora, A. Choudhuri, <i>Fundamental Study of Premixed Methane Air Combustion in Extreme Turbulent Conditions Using PIV and C-X CH PLIF</i>, Aerospace 10(7) 620 (2023). <a href="https://doi.org/10.3390/aerospace10070620">doi:10.3390/aerospace10070620</a> — CC BY 4.0 · Fig 10</li>
+          <li>Y. N. Mishra, T. Tscharntke, E. Kristensson, E. Berrocal, <i>Application of SLIPI-Based Techniques for Droplet Size, Concentration, and Liquid Volume Fraction Mapping in Sprays</i>, Applied Sciences 10(4) 1369 (2020). <a href="https://doi.org/10.3390/app10041369">doi:10.3390/app10041369</a> — CC BY 4.0 · Fig 1</li>
+          <li>M. Koegl, C. Mull, K. Baderschneider, J. Wislicenus, S. Will, L. Zigan, <i>Characterization of Nile Red as a Tracer for Laser-Induced Fluorescence Spectroscopy of Gasoline and Kerosene and Their Mixture with Biofuels</i>, Sensors 19(12) 2822 (2019). <a href="https://doi.org/10.3390/s19122822">doi:10.3390/s19122822</a> — CC BY 4.0 · Fig 3</li>
+          <li>P. A. Lax, S. Elliott, S. Gordeyev, M. R. Kemnetz, S. B. Leonov, <i>Flow Structure behind Spanwise Pin Array in Supersonic Flow</i>, Aerospace 11(1) 93 (2024). <a href="https://doi.org/10.3390/aerospace11010093">doi:10.3390/aerospace11010093</a> — CC BY 4.0 · Fig 3·7·8</li>
+          <li>Y. Wang, Y. Zhang, H. Li, E. Yao, J. Yu, F. Zhao, S. Xu, <i>Investigation of Flame Structures of Double-Base Propellant and Modified Double-Base Propellant Containing Nitramine Using OH-PLIF and Kinetic Simulation</i>, Molecules 29(5) 1175 (2024). <a href="https://doi.org/10.3390/molecules29051175">doi:10.3390/molecules29051175</a> — CC BY 4.0 · Fig 1</li>
+          <li>F. Wiesmann, T. M. Nguyen, J. Manin, L. M. Pickett, K. Wan, F. Tagliante, T. Lauer, <i>LES and RANS Spray Combustion Analysis of OME3-5 and n-Dodecane</i>, Energies 17(10) 2265 (2024). <a href="https://doi.org/10.3390/en17102265">doi:10.3390/en17102265</a> — CC BY 4.0 · Fig 13</li>
+          <li>NASA Ames Research Center, <i>ARC-1994-AC94-0480-26 — 55% SHARC model in 40×80 ft wind tunnel test-597 with laser sheet</i> (1994-11-28). <a href="https://images.nasa.gov/details/ARC-1994-AC94-0480-26">images.nasa.gov/details/ARC-1994-AC94-0480-26</a> — 공공 영역</li>
+          <li>NASA Dryden Flight Research Center, <i>EC04-0324-146 — The small size of the X-43A scramjet is evident in this nose-on view while mounted to its modified Pegasus booster under the wing of NASA’s B-52B mothership</i> (2004-11-15). <a href="https://images.nasa.gov/details/EC04-0324-146">images.nasa.gov/details/EC04-0324-146</a> — 공공 영역</li>
+          <li>A. C. Eckbreth, <i>Laser Diagnostics for Combustion Temperature and Species</i>, 2nd ed., Gordon & Breach (1996) — 레이저 연소 진단의 표준 교과서(PLIF·라만·CARS, 그림 미수록)</li>
+          <li>J. M. Seitzman, G. Kychakoff, R. K. Hanson, <i>Instantaneous temperature field measurements using planar laser-induced fluorescence</i>, Optics Letters 10(9), 439–441 (1985). <a href="https://doi.org/10.1364/OL.10.000439">doi:10.1364/OL.10.000439</a> — 2선 PLIF 온도장의 고전(그림 미수록)</li>
+          <li>A. Lozano, B. Yip, R. K. Hanson, <i>Acetone: a tracer for concentration measurements in gaseous flows by planar laser-induced fluorescence</i>, Experiments in Fluids 13, 369–376 (1992). <a href="https://doi.org/10.1007/BF00211593">doi:10.1007/BF00211593</a> — 아세톤 추적자 PLIF의 고전(그림 미수록)</li>
+          <li>M. C. Thurber, F. Grisch, R. K. Hanson, <i>Temperature imaging with single- and dual-wavelength acetone planar laser-induced fluorescence</i>, Optics Letters 22(4), 251–253 (1997). <a href="https://doi.org/10.1364/OL.22.000251">doi:10.1364/OL.22.000251</a> — 아세톤 2파장 온도장(그림 미수록)</li>
+          <li>JCGM 100:2008, <i>Evaluation of measurement data — Guide to the expression of uncertainty in measurement (GUM)</i>, BIPM (2008). <a href="https://www.bipm.org/en/committees/jc/jcgm/publications">BIPM JCGM 100:2008</a> — 합성·확장 불확도의 국제 규범(식 21, 그림 미수록)</li>
+        </ol>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="meas-ch10-ldv-lda.html">
+          <span class="k">이전 글</span>
+          <span class="t">별책 2 · 10 LDV · LDA — 레이저 도플러로 한 점의 속도를 재는 법</span>
+        </a>
+        <a class="next" href="index.html#sup2m-outline">
+          <span class="k">별책 2 목차</span>
+          <span class="t">별책 2 · 정밀 계측 총람 — 4개 부 · 01~14번 (01 압력 계측 · 02 PSP · 03 열전대·RTD · 04 IR 열화상 · 05 열유속 · 06 핫와이어 · 07 슐리렌·섀도우그래프·BOS · 08 광학 간섭계·홀로그래피 · 09 PIV·PTV · 10 LDV·LDA · 11 PLIF · 12 TDLAS · 14 고체연료 초음파)</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
