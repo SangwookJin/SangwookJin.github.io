@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🪷 생활·교양 서가 — 진상욱</title>
+<meta name="description" content="진상욱의 생활·교양 서가. 절에서 듣는 예불·기도의 소리와 뜻을 풀어 쓴 해설집처럼, 삶의 결을 다듬는 교양·생활 자료를 차분히 모아 두는 자리. 개인·가족 자료는 비공개로 보관하고, 누구에게나 공유해도 좋은 교양·생활 자료만 이 서가에 올린다.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/life.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<style>
+  /* ── 생활·교양 서가 (life.html) ──────────────────────────────
+     공학 서가(남색 --accent)와 구분되는 차분한 종이·황토 계열.
+     색은 전부 테마 변수(--surface, --warm, --border …)를 써서
+     밝은 화면·어두운 화면 모두에서 자연스럽게 바뀐다. */
+  .life-page { max-width: 940px; margin: 0 auto; padding: 0 20px; }
+  .life-page .eyebrow { color: var(--warm); }
+  .life-page .breadcrumb a:hover { color: var(--warm); }
+  .life-page .article-lead strong { font-weight: 700; }
+
+  /* 서가 머리말 — 차분한 한지 느낌의 띠 */
+  .lf-hero { margin: 26px 0 6px; padding: 22px 24px; border: 1px solid var(--border); border-left: 4px solid var(--warm); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+  .lf-hero p { margin: 0; font-family: var(--serif); font-size: 16.5px; line-height: 1.82; color: var(--ink-soft); word-break: keep-all; }
+  .lf-hero p + p { margin-top: 10px; }
+  .lf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .lf-chips li { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--ink-soft); background: var(--surface-soft); border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; }
+
+  /* 섹션 */
+  .life-page .lf-sec { margin: 42px 0 10px; }
+  .life-page .lf-sec__head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding-bottom: 9px; border-bottom: 2px solid var(--border-strong); margin: 0 0 8px; }
+  .life-page .lf-sec__head h2 { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.35; margin: 0; padding: 0; color: var(--ink); letter-spacing: -0.02em; }
+  .life-page .lf-sec__head h2::before { display: none; }
+  .life-page .lf-sec__tag { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--warm); text-transform: uppercase; }
+  .life-page .lf-sec__sub { font-family: var(--sans); font-size: 13.5px; line-height: 1.7; color: var(--ink-soft); margin: 0 0 16px; word-break: keep-all; }
+
+  /* 카드 */
+  .lf-feature { position: relative; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--warm); border-radius: 14px; padding: 20px 22px 18px; box-shadow: var(--shadow); margin: 0 0 14px; }
+  .lf-feature__k { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--warm); background: var(--warm-soft); border-radius: 6px; padding: 3px 8px; margin-bottom: 10px; }
+  .lf-feature__t { display: block; font-family: var(--serif); font-size: 21px; font-weight: 700; line-height: 1.4; color: var(--ink); letter-spacing: -0.02em; margin: 0 0 8px; word-break: keep-all; }
+  .life-page .lf-feature__d { font-family: var(--sans); font-size: 14px; line-height: 1.75; color: var(--ink-soft); margin: 0 0 12px; word-break: keep-all; }
+  .life-page .lf-feature__meta { font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted); line-height: 1.6; margin: 0 0 6px; }
+  .life-page .lf-feature__note { font-family: var(--sans); font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; margin: 0; word-break: keep-all; }
+
+  .lf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 8px; }
+  .lf-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px 14px; display: flex; flex-direction: column; gap: 7px; box-shadow: var(--shadow); }
+  .lf-card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .lf-card__k { font-family: var(--sans); font-size: 11.5px; font-weight: 700; color: var(--warm); letter-spacing: 0.01em; }
+  .lf-card__badge { font-family: var(--sans); font-size: 11px; font-weight: 700; color: var(--warm); background: var(--warm-soft); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .lf-card__t { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.45; word-break: keep-all; }
+  .lf-card__d { font-family: var(--sans); font-size: 12.5px; color: var(--ink-soft); line-height: 1.65; word-break: keep-all; }
+  .lf-card__meta { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); line-height: 1.55; word-break: break-all; }
+  .lf-btn-off { display: inline-block; margin-top: auto; align-self: flex-start; font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--ink-muted); background: var(--surface-soft); border: 1px dashed var(--border-strong); border-radius: 8px; padding: 7px 12px; cursor: default; }
+  /* 내려받기 버튼 — 공학 서가의 남색(--accent) 대신 생활 서가의 황토(--warm) 계열 */
+  .life-page .dl-btn { background: var(--warm); color: var(--surface); font-family: var(--sans); font-size: 12.5px; }
+  .life-page .dl-card__meta a, .life-page .lf-card__meta a { color: var(--warm); font-weight: 600; }
+
+  .life-page .lf-note { font-family: var(--sans); font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; margin: 14px 0 0; word-break: keep-all; }
+
+  /* 비어 있는 서가 자리 */
+  .lf-empty { border: 1px dashed var(--border-strong); border-radius: 14px; background: var(--surface-soft); padding: 22px 22px; text-align: center; }
+  .lf-empty__mark { display: block; font-size: 24px; line-height: 1; margin-bottom: 8px; }
+  .lf-empty__t { display: block; font-family: var(--serif); font-size: 16.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .life-page .lf-empty__d { font-family: var(--sans); font-size: 13px; color: var(--ink-soft); line-height: 1.7; margin: 0; word-break: keep-all; }
+
+  /* 운영 기준 표 */
+  .lf-table-wrap { overflow-x: auto; margin: 4px 0 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  table.lf-table { border-collapse: collapse; width: 100%; min-width: 560px; font-family: var(--sans); font-size: 13px; line-height: 1.6; }
+  table.lf-table th, table.lf-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--ink-soft); word-break: keep-all; }
+  table.lf-table thead th { font-size: 12px; font-weight: 700; color: var(--ink); background: var(--surface-soft); white-space: nowrap; }
+  table.lf-table tbody th { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  table.lf-table tr:last-child th, table.lf-table tr:last-child td { border-bottom: 0; }
+  table.lf-table td.yes { color: var(--dg-green); font-weight: 700; white-space: nowrap; }
+  table.lf-table td.no { color: var(--ink-muted); font-weight: 600; white-space: nowrap; }
+  table.lf-table td.ok { color: var(--warm); font-weight: 700; }
+  table.lf-table td.plain { color: var(--ink-soft); font-weight: 600; }
+
+  .life-page .lf-rules { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .life-page .lf-rules li { font-family: var(--sans); font-size: 13.5px; line-height: 1.7; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin: 0; word-break: keep-all; }
+  .life-page .lf-rules li strong { color: var(--ink); }
+  .life-page .lf-rules code { font-size: 0.9em; }
+
+  @media (max-width: 720px) {
+    .lf-grid { grid-template-columns: 1fr; }
+    .life-page .lf-sec__head h2 { font-size: 19px; }
+    .lf-feature { padding: 16px 16px 14px; }
+    .lf-feature__t { font-size: 18.5px; }
+    .lf-hero { padding: 16px 16px; }
+  }
+
+  /* 좀은 화면에서는 운영 기준 표를 가로 쓰크롤 대신 카드형으로 펼친다 */
+  @media (max-width: 640px) {
+    .life-page .lf-table-wrap { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+    .life-page table.lf-table { display: block; min-width: 0; font-size: 13px; }
+    .life-page table.lf-table thead { display: none; }
+    .life-page table.lf-table tbody { display: grid; gap: 8px; }
+    .life-page table.lf-table tr { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px 9px; box-shadow: var(--shadow); }
+    .life-page table.lf-table tbody th { display: block; padding: 0 0 6px; border-bottom: 1px solid var(--border); margin-bottom: 6px; white-space: normal; }
+    .life-page table.lf-table td { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border: 0; padding: 3px 0; text-align: right; word-break: keep-all; }
+    .life-page table.lf-table td::before { content: attr(data-label); font-family: var(--sans); font-size: 11.5px; font-weight: 600; color: var(--ink-muted); text-align: left; white-space: nowrap; flex-shrink: 0; }
+    .life-page table.lf-table td.yes, .life-page table.lf-table td.no, .life-page table.lf-table td.ok, .life-page table.lf-table td.plain { white-space: normal; }
+  }
+</style>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">서가</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html" title="바람과 불의 공학 홈으로">← 바람과 불의 공학</a>
+      <a href="downloads.html">내려받기</a>
+      <a href="life.html" aria-current="page">🪷 생활·교양 서가</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="life-page">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><span>생활·교양 서가</span>
+        </nav>
+        <p class="eyebrow">생활 서가 · 교양과 일상</p>
+        <h1>🪷 생활·교양 서가</h1>
+        <p class="article-lead">「바람과 불의 공학」이 열·유체와 하늘을 다루는 <strong>공학 서가</strong>라면, 이곳은 삶의 결을 다듬는 <strong>교양과 생활</strong>의 자료를 차분히 모아 두는 자리다. 누구에게나 공유해도 좋은 글과 책만 올린다.</p>
+      </header>
+
+      <div class="lf-hero">
+        <p>절에서 하루 세 번 올리는 예불의 말이 무슨 뜻인지 몰라 답답했던 기억에서 이 서가가 시작됐다. 어렵게만 들리던 소리와 글을 쉬운 우리말로 풀어 쓴 책, 생활 속에서 바로 써먹을 수 있는 정리와 안내를 한 권씩 이 자리에 세운다.</p>
+        <ul class="lf-chips">
+          <li>공학 서가와 분리 운영</li>
+          <li>공유 가능한 교양·생활 자료만</li>
+          <li>개인·가족 자료는 비공개 보관</li>
+        </ul>
+      </div>
+
+      <div class="prose">
+
+        <!-- ── 1. 문화 · 교양 ─────────────────────────────── -->
+        <section class="lf-sec" id="culture">
+          <div class="lf-sec__head">
+            <span class="lf-sec__tag">01</span>
+            <h2>🪷 문화 · 교양</h2>
+          </div>
+          <p class="lf-sec__sub">전통·종교·독서처럼 삶의 결을 다듬는 교양 자료를 한 권씩 이 자리에 세운다.</p>
+
+          <div class="lf-feature">
+            <span class="lf-feature__k">교양 · 해설집 · 3종 완성</span>
+            <span class="lf-feature__t">이암사 예불·기도 해설집 — 들리는 소리를 쉬운 말로 풀어 읽다</span>
+            <p class="lf-feature__d">충북 영동 이암사(理巖寺)에서 1박 2일을 지내며 하루 세 번(새벽예불 · 사시불공 · 저녁예불) 드리는 예불과 기도가 무슨 말인지 이해하기 쉽게 풀어 쓴 단행본. 구절마다 <strong>들리는 발음 → 한자·산스크리트 원문 → 쉬운 우리말 뜻</strong>을 1:1로 맞춰 놓고, 절에서 자주 듣는 말 사전과 이암사·관세음보살 이야기까지 담았다.</p>
+            <p class="lf-feature__meta">예불문(칠정례) · 천수경 핵심 · 반야심경 전문 · 정근·사홍서원 · 절 용어 사전 · 이암사와 마애불 이야기</p>
+            <p class="lf-feature__note">세 판본 모두 완성되어 아래 카드에서 바로 내려받을 수 있다. 같은 내용을 판형만 달리 담았으니 읽을 기기에 맞는 것을 고르면 된다. PDF는 공개 저장소 <a href="https://github.com/SangwookJin/life" rel="noopener">SangwookJin/life</a>에도 같은 파일로 올려 두었다.</p>
+          </div>
+
+          <div class="lf-grid">
+            <div class="lf-card">
+              <span class="lf-card__top"><span class="lf-card__k">판본 ①</span><span class="lf-card__badge">내려받기 가능</span></span>
+              <span class="lf-card__t">사륙판 (128 × 188 mm)</span>
+              <span class="lf-card__d">진중문고·아이패드 11인치에 넣어 들고 다니기 좋은 작은 판형. 본문 9.3 pt.</span>
+              <span class="lf-card__meta">128 × 188 mm · 86쪽 · 0.79 MB<br>iamsa-yeobul-guide-46pan.pdf</span>
+              <a class="dl-btn" href="downloads/iamsa-yeobul-guide-46pan.pdf" download>PDF 내려받기 ↓</a>
+            </div>
+            <div class="lf-card">
+              <span class="lf-card__top"><span class="lf-card__k">판본 ②</span><span class="lf-card__badge">내려받기 가능</span></span>
+              <span class="lf-card__t">휴대폰용 (90 × 195 mm)</span>
+              <span class="lf-card__d">아이폰 세로 화면(9 : 19.5)에 맞춘 1단 큰 글씨. 확대·가로 스크롤 없이 한 손으로 넘긴다.</span>
+              <span class="lf-card__meta">90 × 195 mm · 117쪽 · 0.81 MB<br>iamsa-yeobul-guide-phone.pdf</span>
+              <a class="dl-btn" href="downloads/iamsa-yeobul-guide-phone.pdf" download>PDF 내려받기 ↓</a>
+            </div>
+            <div class="lf-card">
+              <span class="lf-card__top"><span class="lf-card__k">판본 ③</span><span class="lf-card__badge">내려받기 가능</span></span>
+              <span class="lf-card__t">A4 (210 × 297 mm)</span>
+              <span class="lf-card__d">집에서 인쇄하거나 종이로 읽을 때, 원문 대조표가 3열로 넓고 시원하게 펼쳐지는 기본 판본.</span>
+              <span class="lf-card__meta">210 × 297 mm · 52쪽 · 0.76 MB<br>iamsa-yeobul-guide-a4.pdf</span>
+              <a class="dl-btn" href="downloads/iamsa-yeobul-guide-a4.pdf" download>PDF 내려받기 ↓</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── 2. 일상 · 가이드 ──────────────────────────── -->
+        <section class="lf-sec" id="daily">
+          <div class="lf-sec__head">
+            <span class="lf-sec__tag">02</span>
+            <h2>🍳 일상 · 가이드</h2>
+          </div>
+          <p class="lf-sec__sub">살림·여행·건강처럼 날마다 부딪히는 일을 정리한 가이드와 체크리스트.</p>
+          <div class="lf-empty">
+            <span class="lf-empty__mark" aria-hidden="true">📭</span>
+            <span class="lf-empty__t">아직 올라온 가이드가 없다</span>
+            <p class="lf-empty__d">첫 생활 가이드가 준비되면 이 자리에 카드가 세워진다. 개인적인 일정·가족 기록은 여기가 아니라 비공개 보관함에만 둔다.</p>
+          </div>
+        </section>
+
+        <!-- ── 3. 서가 운영 기준 ─────────────────────────── -->
+        <section class="lf-sec" id="policy">
+          <div class="lf-sec__head">
+            <span class="lf-sec__tag">03</span>
+            <h2>ℹ️ 서가 운영 기준</h2>
+          </div>
+          <p class="lf-sec__sub">자료는 두 갈래로 나누어 둔다. <strong>개인·가족 자료는 비공개 보관소</strong>에, <strong>공유해도 좋은 교양·생활 자료만</strong> 이 공개 서가에 올린다.</p>
+
+          <div class="lf-table-wrap">
+            <table class="lf-table">
+              <thead>
+                <tr><th scope="col">자료</th><th scope="col">비공개 보관 (life-private)</th><th scope="col">공개 서가 (life.html · life)</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">여행 일정표 · 예약 정보</th><td class="yes" data-label="비공개 보관소">수록</td><td class="no" data-label="공개 서가">비공개</td></tr>
+                <tr><th scope="row">가족 · 자녀 교육 · 생활기록부</th><td class="yes" data-label="비공개 보관소">수록</td><td class="no" data-label="공개 서가">비공개</td></tr>
+                <tr><th scope="row">자산 · 연금 · 보험 · 세무 정리</th><td class="yes" data-label="비공개 보관소">수록</td><td class="no" data-label="공개 서가">비공개</td></tr>
+                <tr><th scope="row">문화 · 교양 해설집</th><td class="yes" data-label="비공개 보관소">개인 소장본 수록</td><td class="ok" data-label="공개 서가">누구나 읽을 해설만 공개</td></tr>
+                <tr><th scope="row">생활 가이드 · 서식</th><td class="yes" data-label="비공개 보관소">개인용 수록</td><td class="ok" data-label="공개 서가">일반 배포용만 공개</td></tr>
+                <tr><th scope="row">공학 총서 「바람과 불의 공학」</th><td class="plain" data-label="비공개 보관소">해당 없음</td><td class="plain" data-label="공개 서가">공학 서가 본진 그대로</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ul class="lf-rules">
+            <li><strong>개인정보는 공개하지 않는다.</strong> 예약번호·계좌·연락처·생년월일이 담긴 파일은 공개 서가로 옮기지 않는다.</li>
+            <li><strong>공학 서가와 섞지 않는다.</strong> 「바람과 불의 공학」의 목차·편수·내려받기 목록은 이 서가와 무관하게 그대로 유지한다.</li>
+            <li><strong>한 권이 완성되면 카드로 세운다.</strong> 판형별(사륙판 · 휴대폰 · A4) PDF와 짧은 소개 글을 한 카드에 묶는다.</li>
+            <li><strong>비공개 보관소는 따로 있다.</strong> 개인·가족 자료는 비공개 저장소 <code>life-private</code>에만 보관하고, 공개해도 좋은 자료만 공개 저장소 <a href="https://github.com/SangwookJin/life" rel="noopener"><code>SangwookJin/life</code></a>에 올린다.</li>
+          </ul>
+        </section>
+
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2027 진상욱 · <em>생활·교양 서가</em> — 삶의 결을 다듬는 교양과 생활의 자료</span>
+    <span><a href="index.html">바람과 불의 공학</a> · <a href="downloads.html">PDF 내려받기</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
