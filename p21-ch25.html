@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>★ 실현형 챌린지 별도 장 ⑥(신설 · 2027-01-02). [챌린지 2-8] 열 관리 — 공력 가열 · 둔두 25 mm 통일 · JP-7 재생냉각 · 1-D TPS: 표준 360 km/h 닫힌 해 F-TH (M 10.18 · h 60.5 km) — 바람과 불의 공학</title>
+<meta name="description" content="★ 실현형 챌린지 별도 장 ⑥(신설 · 2027-01-02) — 별도 장 ⑤(p21-ch24) 3-DOF 에 열 관리를 넣었다. 둔두 R_n 2 mm(16.08 MW/m² · 4,274 K)를 25 mm 로 통일하고 qcap(재진입 열유속 상한 추종 · 고받음각 α≤40°)으로 1.230 MW/m² · 2,248 K 로 낮췄다. R_n 2/10/20/25/35 mm 스윕 — 16.08/7.19/5.08/4.54/3.84 MW/m² · Q 1,802.5→430.5 MJ/m² · 둔두 항력 ΔC_D 3.84×10⁻⁵(무시). TPS 를 부위별 1-D 열전도로 65.76 kg 재산정(배정 55.91 → Δm_TPS +9.85 kg; F kS 1.75 는 58.14, +12.86). JP-7 재생냉각: DMRJ 내벽 3.86 m² · q_wall 0.998 MW/m² · Q̇ 3.85 MW → 냉각 과잉 28.84 kg(102.5 s). F + 열 관리(무조정)는 M 9.581 · 360.0 km/h 로 무너진다. 조정한 닫힌 해 F-TH: kS 2.16 · ×1.76 · JP-7 +165 · 로켓 +265 · Δm_TPS +9.85 → M 10.183 · h 60.48 km · 358.2 km/h · 중단 2.77 km · T/W 0.562, G-TH: 10.195 · 60.37 km · 361.5 km/h. 8종 민감도 3/9 PASS(박빙), 자립 번들 ch2-thermal-20270102 · python3 run_verify_thermal.py.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-ch25.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="★ 실현형 챌린지 별도 장 ⑥(신설 · 2027-01-02). [챌린지 2-8] 열 관리 — 공력 가열 · 둔두 25 mm 통일 · JP-7 재생냉각 · 1-D TPS: 표준 360 km/h 닫힌 해 F-TH (M 10.18 · h 60.5 km)">
+<meta property="og:description" content="★ 실현형 챌린지 별도 장 ⑥(신설 · 2027-01-02) — 별도 장 ⑤(p21-ch24) 3-DOF 에 열 관리를 넣었다. 둔두 R_n 2 mm(16.08 MW/m² · 4,274 K)를 25 mm 로 통일하고 qcap(재진입 열유속 상한 추종 · 고받음각 α≤40°)으로 1.230 MW/m² · 2,248 K 로 낮췄다. R_n 2/10/20/25/35 mm 스윕 — 16.08/7.19/5.08/4.54/3.84 MW/m² · Q 1,802.5→430.5 MJ/m² · 둔두 항력 ΔC_D 3.84×10⁻⁵(무시). TPS 를 부위별 1-D 열전도로 65.76 kg 재산정(배정 55.91 → Δm_TPS +9.85 kg; F kS 1.75 는 58.14, +12.86). JP-7 재생냉각: DMRJ 내벽 3.86 m² · q_wall 0.998 MW/m² · Q̇ 3.85 MW → 냉각 과잉 28.84 kg(102.5 s). F + 열 관리(무조정)는 M 9.581 · 360.0 km/h 로 무너진다. 조정한 닫힌 해 F-TH: kS 2.16 · ×1.76 · JP-7 +165 · 로켓 +265 · Δm_TPS +9.85 → M 10.183 · h 60.48 km · 358.2 km/h · 중단 2.77 km · T/W 0.562, G-TH: 10.195 · 60.37 km · 361.5 km/h. 8종 민감도 3/9 PASS(박빙), 자립 번들 ch2-thermal-20270102 · python3 run_verify_thermal.py.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-ch25.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/ch2-thermal-20270102.png">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:section" content="★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "★ 실현형 챌린지 별도 장 ⑥(신설 · 2027-01-02). [챌린지 2-8] 열 관리 — 공력 가열 · 둔두 25 mm 통일 · JP-7 재생냉각 · 1-D TPS: 표준 360 km/h 닫힌 해 F-TH (M 10.18 · h 60.5 km)",
+  "description": "★ 실현형 챌린지 별도 장 ⑥(신설 · 2027-01-02) — 별도 장 ⑤(p21-ch24) 3-DOF 에 열 관리를 넣었다. 둔두 R_n 2 mm(16.08 MW/m² · 4,274 K)를 25 mm 로 통일하고 qcap(재진입 열유속 상한 추종 · 고받음각 α≤40°)으로 1.230 MW/m² · 2,248 K 로 낮췄다. R_n 2/10/20/25/35 mm 스윕 — 16.08/7.19/5.08/4.54/3.84 MW/m² · Q 1,802.5→430.5 MJ/m² · 둔두 항력 ΔC_D 3.84×10⁻⁵(무시). TPS 를 부위별 1-D 열전도로 65.76 kg 재산정(배정 55.91 → Δm_TPS +9.85 kg; F kS 1.75 는 58.14, +12.86). JP-7 재생냉각: DMRJ 내벽 3.86 m² · q_wall 0.998 MW/m² · Q̇ 3.85 MW → 냉각 과잉 28.84 kg(102.5 s). F + 열 관리(무조정)는 M 9.581 · 360.0 km/h 로 무너진다. 조정한 닫힌 해 F-TH: kS 2.16 · ×1.76 · JP-7 +165 · 로켓 +265 · Δm_TPS +9.85 → M 10.183 · h 60.48 km · 358.2 km/h · 중단 2.77 km · T/W 0.562, G-TH: 10.195 · 60.37 km · 361.5 km/h. 8종 민감도 3/9 PASS(박빙), 자립 번들 ch2-thermal-20270102 · python3 run_verify_thermal.py.",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://sangwookjin.github.io/p21-ch25.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch25.html",
+  "image": "https://sangwookjin.github.io/assets/img/ch2-thermal-20270102.png",
+  "articleSection": "★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-fullscale">★ 실현형 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21f-outline">★ 실현형 챌린지 · 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급</a>
+        </nav>
+        <p class="eyebrow">★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 별도 장 ⑥(신설 · 2027-01-02) (열 관리 통합)</p>
+        <span class="chip">★ 실현형 챌린지 · 별도 장 ⑥ · 열 관리 통합</span>
+        <h1>열 관리 — 공력 가열 · 둔두 25 mm 통일 · JP-7 재생냉각 · 1-D TPS: 표준 360 km/h 닫힌 해 F-TH (M 10.18 · h 60.5 km) 와 대차 G-TH</h1>
+        <div class="article-meta"><span>2027. 01. 02.</span><span>약 40분</span><span>진상욱</span></div>
+        <p class="article-lead">별도 장 ⑤(<a href="p21-ch24.html">p21-ch24</a>)는 뮤우의 5대 지적을 모두 닫아 <strong>F(M 10.452 · h 65.56 km)</strong>를 냈지만, 그 3-DOF 적분기 안에는 <strong>열 관리가 없었다</strong> — 정체점 열유속은 <strong>R<sub>n</sub> 2 mm</strong> 기준 <strong>16.08 MW/m² · 4,274 K</strong> 로 남아 있었고(<a href="p21-ch12.html">p21-ch12</a> 의 설계 <strong>25 mm · 1.43 MW/m² · 2,335 K</strong> 와 10배 불일치), TPS 는 경험치 단가, 연소기 재생냉각은 아예 없었다. 이 장은 <strong>공력 가열(둔두 25 mm 통일 · qcap)</strong> · <strong>부위별 1-D TPS</strong> · <strong>JP-7 재생냉각 열수지</strong>를 3-DOF 안으로 들여와 다시 계산한 기록이다. 결과부터 말하면 — <strong>F 는 열 관리를 넣는 순간 무너진다</strong>(M 9.581 · 360.0 km/h · 냉각 과잉 28.8 kg · TPS Δ +12.9 kg). 그래서 JP-7·로켓 추진제·날개(k<sub>S</sub>)를 최소 조정해 <strong>표준 타이어 360 km/h 닫힌 해 F-TH — M<sub>max</sub> 10.183 · h<sub>max</sub> 60.48 km · 358.2 km/h · 중단 2.77 km · T/W 0.562</strong>(k<sub>S</sub> 2.16 · 유로 ×1.76 · JP-7 +165 · 로켓 +265 · Δm<sub>TPS</sub> +9.85 kg)를 도출했다. 대차 400 km/h급 <strong>G-TH</strong> 는 10.195 · 60.37 km · 361.5 km/h. 다만 <strong>여유는 거의 없다</strong> — 8종 보수 민감도는 명목 포함 <strong>3/9 PASS</strong> 이고 최악(복합 보수)은 M 9.856 · h 59.54 km 다. 숨기지 않고 표에 다 적었다.</p>
+      </header>
+
+      <div class="prose">
+
+        <div class="callout">
+          <strong>먼저 읽을 것 — 이 장의 줄임 표기와 쉬운 말</strong><br>
+          · <strong>별도 장 ⑤(<a href="p21-ch24.html">p21-ch24</a>)</strong> — 직전 장. D=0 · 예비 10.515 kg · 0 km 연속 상승 · 표준 360 km/h 닫힌 해 F(M 10.452 · h 65.56 km · 357.4 km/h) · 대차 400급 해 G(10.446 · 65.81 km · 396.0 km/h)<br>
+          · <strong>R<sub>n</sub> (둔두 반경)</strong> — 기수 끝의 뭉툭한 캡 반지름. 정체점 열유속 q<sub>w</sub> ∝ 1/√R<sub>n</sub>. ⑤는 2 mm, ⑫는 25 mm 를 썼다 — 이 장이 <strong>25 mm 로 통일</strong>한다<br>
+          · <strong>q<sub>w</sub> · T<sub>rad</sub> · Q<sub>total</sub></strong> — 정체점 열유속(Sutton–Graves, MW/m²) · 복사 평형 온도(q = εσT⁴, ε 0.85) · 누적 열부하 ∫q<sub>w</sub>dt (MJ/m²)<br>
+          · <strong>qcap (열유속 상한 추종)</strong> — 재진입 활공에서 q<sub>w</sub> 가 상한을 넘으려 하면 비행경로각 γ 를 끌어올리고 받음각을 <strong>40°까지</strong> 키워 고도에서 감속하는 폐루프(α &gt; 12° 는 수정 뉴턴 확장 · n ≤ 3 g)<br>
+          · <strong>TPS · 1-D · Δm<sub>TPS</sub></strong> — 열보호 시스템 · 부위별 1-D 열전도(복사 경계)로 두께를 정하는 계산 · 새 TPS 질량에서 기존 배정(24.95 + 0.87 + dm<sub>w</sub>)을 뺀 차액(부족)<br>
+          · <strong>재생냉각 · φ &gt; 1(냉각 과잉)</strong> — 연소기·격리부·노즐 벽을 연료로 식힘. 필요 냉각 유량이 추력용 연료 유량보다 큰 상태(φ = ṁ<sub>cool,min</sub>/ṁ<sub>thrust</sub> &gt; 1) — 초과분은 추력에 기여하지 못하고 JP-7 만 축낸다<br>
+          · <strong>Bartz</strong> — 로켓·램 연소기 벽면 난류 대류 열전달 상관식(h ∝ D<sup>−0.2</sup>(μ<sup>0.2</sup>c<sub>p</sub>/Pr<sup>0.6</sup>)(p<sub>c</sub>/c*<sup>0.8</sup>)σ)<br>
+          · <strong>F-열 · F-TH · G-TH</strong> — F + 열 관리(무조정) · 열 관리까지 넣은 360 km/h 닫힌 해 · 대차 400 km/h급 닫힌 해<br>
+          · <strong>에어로겔 블랭킷</strong> — 세라믹 섬유 블랭킷(k 0.050 W/mK)을 실리카 에어로겔(k 0.022)로 바꾼 경량 단열재. 이 한 가지가 F-TH 를 가능하게 했다(§4-3)<br>
+          · <strong>뮤우</strong> — p21-ch23·24 를 검토한 외부 AI 에이전트. 이 장 끝 5-3 에 감사 체크리스트 [A]~[N] 을 기대값과 함께 추렸다
+        </div>
+
+        <h2 id="sec1">1. 결과 먼저 — 열 관리 통합 한눈 요약과 그림 25-1</h2>
+        <p>아래 그림 <strong>25-1</strong> 이 이 장의 답이다. (a) F-TH 전 비행의 q<sub>w</sub>(t) · T<sub>rad</sub>(t) · 누적 Q<sub>total</sub>(t) — 상승 구간의 작은 봉우리, TRJ·DMRJ, 그리고 qcap 이 눌러놓은 재진입 정체점이 한눈에 보인다. (b) 둔두 반경 스윕 — q<sub>w</sub>(R<sub>n</sub>) 와 T<sub>rad</sub>, 그리고 UHTC·C/C 재료 한계선. (c) TRJ·DMRJ 시간대의 <strong>ṁ<sub>thrust</sub> vs ṁ<sub>cool,min</sub></strong> — 두 곡선 사이의 붉은 면적이 냉각 과잉(초과분은 그대로 JP-7 손실)이다. (d) h–M 궤적 — ⑤ F(열 관리 없음) · F+열 · F-TH · G-TH. (e) F → F-TH 질량 차액 막대 — 열 관리가 밀어 올린 무게(TPS·엔진·날개·연료의 연쇄)다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/ch2-thermal-20270102.png" width="2145" height="2795" loading="eager" decoding="async" alt="챌린지 2 열 관리 통합 그림 25-1: (a) F-TH 전 비행 q_w(t)·T_rad(t)·Q_total(t), (b) 둔두 반경 스윕 q_w·T_rad 와 UHTC/C-C 한계선, (c) TRJ·DMRJ 시간대별 mdot_thrust vs mdot_cool,min 재생냉각 열수지, (d) F·F-열·F-TH·G-TH h–M 궤적, (e) F→F-TH 질량 차액 막대">
+          <figcaption>그림 25-1. <strong>열 관리 통합 한눈 그림 — 공력 가열(상단) · 재생냉각 열수지(중단) · 궤적과 질량 차액(하단)</strong> — (a) F-TH: q<sub>w</sub> 피크 1.230 MW/m²(R<sub>n</sub> 25 mm · qcap) · T<sub>rad</sub> 2,248 K · Q<sub>total</sub> 682.5 MJ/m². (b) R<sub>n</sub> 2→35 mm: 16.080 → 3.839 MW/m², T<sub>rad</sub> 4,274 → 2,987 K(무제어 활공). (c) 냉각 과잉 28.84 kg(102.5 s), q<sub>w,wall</sub> 최대 0.998 MW/m², Q̇ 최대 3.85 MW. (d) F 10.452/65.56 → F-열 9.581/63.57(FAIL) → F-TH 10.183/60.48 · G-TH 10.195/60.37. (e) M<sub>0</sub> 878.5 → 1,089.4 kg(+211.1 kg = +24.0 %): TPS Δ +9.8 · 날개 +10.6 · 엔진 +14.8 · 탱크 +30.7 · JP-7 +70.0 · 로켓 +75.0 kg. 자체 계산(<code>run_verify_thermal.py</code>) · 자체 그래프(<code>make_chart.py</code>).</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-1. 열 관리 통합 한눈 요약 — 별도 장 ⑤ F · F+열(무조정) · F-TH · G-TH (D=0 · 예비 10.515 kg · 0 km 연속 3-DOF · JP-7 단독 4모드)</caption>
+            <thead><tr><th>구분</th><th>⑤ F (열 관리 없음)</th><th>F + 열 관리 (무조정)</th><th>F-TH (채택 · 360 km/h)</th><th>G-TH (대차 400급)</th></tr></thead>
+            <tbody>
+              <tr><th>설계 요약</th><td>k<sub>S</sub> 1.75 · ×1.45 · JP-7 +95 · 로켓 +190 · 플랩 0.94</td><td>F 그대로 + 열 관리(둔두 25 mm · qcap · 냉각 · TPS 1-D)</td><td><strong>k<sub>S</sub> 2.16 · ×1.76 · JP-7 +165(총 252.5) · 로켓 +265(총 414.0) · 플랩 0.94</strong></td><td><strong>k<sub>S</sub> 2.10 · ×1.76 · JP-7 +160(총 247.5) · 로켓 +262(총 411.0) · 플랩 0.94</strong></td></tr>
+              <tr><th>이륙 질량 M<sub>0</sub></th><td>878.5 kg</td><td>891.3 kg</td><td>1,089.4 kg</td><td>1,078.9 kg</td></tr>
+              <tr><th>건조 질량 (예비 10.515 포함)</th><td>357.02 kg</td><td>369.88 kg</td><td>422.99 kg</td><td>420.45 kg</td></tr>
+              <tr><th>TPS 1-D 질량 (Δm<sub>TPS</sub>)</th><td>미산정 — R<sub>n</sub> 2 mm · q<sub>w</sub> 16.08 MW/m²</td><td>58.14 kg (+12.86)</td><td><strong>65.76 kg (+9.85)</strong></td><td>64.95 kg (+10.60)</td></tr>
+              <tr><th>정체점 q<sub>w</sub> 피크 · T<sub>rad</sub></th><td>16.080 MW/m² · 4,274 K</td><td>1.229 MW/m² · 2,247 K</td><td><strong>1.230 MW/m² · 2,248 K</strong></td><td>1.230 MW/m² · 2,248 K</td></tr>
+              <tr><th>누적 열부하 Q<sub>total</sub></th><td>1,802.5 MJ/m²</td><td>587.6 MJ/m²</td><td>682.5 MJ/m²</td><td>688.5 MJ/m²</td></tr>
+              <tr><th>JP-7 냉각 과잉 (φ&gt;1)</th><td>—</td><td>18.58 kg (79.2 s)</td><td><strong>28.84 kg (102.5 s)</strong></td><td>28.04 kg (101.5 s)</td></tr>
+              <tr><th>이륙 속도 v<sub>lof</sub> (360 / 400 기준)</th><td>357.4 km/h — 360 통과</td><td>360.0 km/h — <strong>360 탈락</strong></td><td><strong>358.2 km/h — 360 통과</strong></td><td>361.5 km/h — 360 탈락 · <strong>400 통과</strong></td></tr>
+              <tr><th>보수 이륙 중단 거리 (한계 3.5 km)</th><td>2.74 km</td><td>2.79 km</td><td>2.77 km</td><td>2.81 km</td></tr>
+              <tr><th>T/W (한계 ≥ 0.55)</th><td>0.574</td><td>0.566</td><td>0.562</td><td>0.567</td></tr>
+              <tr><th>DMRJ 종료 M · 로켓 상단 끝 M</th><td>4.918 · 10.161</td><td>4.426 · 9.289</td><td>4.873 · 10.079</td><td>4.874 · 10.093</td></tr>
+              <tr><th><strong>최고 마하수 M<sub>max</sub></strong></th><td><strong>10.452</strong></td><td><strong>9.581</strong></td><td><strong>10.183</strong></td><td><strong>10.195</strong></td></tr>
+              <tr><th><strong>최고 고도 h<sub>max</sub></strong></th><td><strong>65.56 km</strong></td><td><strong>63.57 km</strong></td><td><strong>60.48 km</strong></td><td><strong>60.37 km</strong></td></tr>
+              <tr><th><strong>판정 (목표 · 타이어 · 중단 · T/W)</strong></th><td>통과 — <strong>단 열 관리 미반영</strong></td><td><strong>불가 (FAIL)</strong></td><td><strong>통과 (PASS) — 360 기준</strong></td><td><strong>통과 (PASS) — 400급 기준</strong></td></tr>
+              <tr><th>8종 보수 민감도</th><td>9/9 PASS (⑤)</td><td>—</td><td><strong>3/9 PASS</strong> (최악 combined 9.856 · h 59.54)</td><td>미수행 (§5-2 참고)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <ul>
+          <li><strong>둔두 통일 — R<sub>n</sub> 2 mm → 25 mm</strong>: ⑤ F 궤적에 25 mm 를 넣으면 q<sub>w</sub> 피크가 16.080 → <strong>4.544 MW/m²</strong> (T<sub>rad</sub> 4,274 → 3,116 K), Q<sub>total</sub> 1,802.5 → 509.5 MJ/m² 로 줄어든다(√(2/25)=0.2828 배). 둔두 항력 증분은 수정 뉴턴 구형 캡으로 <strong>ΔC<sub>D</sub> 3.84×10⁻⁵</strong>(정면 원판 상한을 다 써도 0.00204) — M<sub>max</sub> 는 10.452 → 10.450 으로 <strong>사실상 변하지 않는다</strong>. “둔두를 키우면 조파 항력이 문제”라는 통념은 이 크기(25 mm)에서는 성립하지 않는다.</li>
+          <li><strong>그래도 25 mm 만으로는 안 된다</strong>: 4.54 MW/m² 는 T<sub>rad</sub> 3,116 K — UHTC 상한 2,500 K 를 600 K 넘는다. 무제어 γ −8° 활공에서 UHTC 상한(2,500 K = 1.883 MW/m²)에 맞추려면 <strong>R<sub>n</sub> 145.9 mm</strong>, C/C 하한(1,900 K)은 <strong>1,310.7 mm</strong> 라는 비현실적인 둔두가 필요하다(표 25-6). → <strong>수동적 둔두만으로는 불가, qcap(능동 열유속 관리)이 필수</strong>다.</li>
+          <li><strong>qcap — 재진입 열유속 상한 추종</strong>: 둔두 25 mm 에서 γ<sub>cmd</sub> = −8° + 40°·(q<sub>w</sub>/(0.8·1.30 MW/m²) − 1) 로 끌어올리고 받음각을 40°까지 열어 고도에서 감속한다. 피크 <strong>1.230 MW/m² · 2,248 K</strong>(ε 0.85; ε 0.80 이면 2,286 K) — UHTC ZrB₂–SiC(2,200~2,500 K) 안이다. 대가는 열부하: Q<sub>재진입</sub> 333.1 → 496.9 MJ/m²(+49 %), 착지 1,028 → 1,664 km, 재진입 시간 856 → 1,192 s. “피크를 낮추면 같은 열을 더 오래 받는다”는 맞바꿈이 그대로 보인다.</li>
+          <li><strong>TPS 1-D — 경험치 단가를 버리고 다시 쌓았다</strong>: 부위별 q<sub>w</sub>(t) 이력으로 1-D 열전도(외피 C/C+UHTC 10 mm · C-SiC CMC 4 mm + 에어로겔 k 0.022 / LI-900 타일, 배면 450 K)를 풀어 <strong>65.76 kg</strong>(F-TH · k<sub>S</sub> 2.16 · 면적 ×1.348). 기존 배정(기준차량 24.95 + TPS_delta 0.87 + 날개 dm<sub>w</sub> 30.09 = 55.91 kg) 대비 <strong>Δm<sub>TPS</sub> = +9.85 kg 부족</strong>. F(k<sub>S</sub> 1.75)에서는 58.14 kg vs 배정 45.27 → <strong>+12.86 kg</strong>. 세라믹 블랭킷(k 0.050)을 그대로 쓰면 F-TH 에서 76.92 kg(+21.01)이 되어 <strong>닫히지 않는다</strong> — 에어로겔 전환이 결정적 조정이었다.</li>
+          <li><strong>JP-7 재생냉각 — φ &gt; 1 이었다</strong>: DMRJ 유로(격리부 0.87 + 연소기 1.65 + 노즐 1.33 = <strong>3.86 m²</strong> · ×1.76) · TRJ 2.98 m² · D<sub>h</sub> 0.341 m. Bartz 대류로 q<sub>w,wall</sub> 최대 <strong>0.998 MW/m²</strong>(T<sub>wg</sub> 800 K) · Q̇ 최대 <strong>3.85 MW</strong> → ṁ<sub>cool,min</sub> = Q̇/Δh(3.0 MJ/kg) ≈ 1.28 kg/s 인데 추력용 유량은 0.6~0.8 kg/s — <strong>DMRJ 내내 φ &gt; 1</strong>. 3-DOF 에 ṁ<sub>fuel</sub> = max(ṁ<sub>thrust</sub>, ṁ<sub>cool</sub>) 를 물린 결과 <strong>과잉 28.84 kg(102.5 s)</strong> — TRJ 1.63 kg(23.0 s) + DMRJ 27.21 kg(79.5 s).</li>
+          <li><strong>F 는 무너진다</strong>: F 그대로에 열 관리를 넣으면(에어로겔 Δm<sub>TPS</sub> +12.86) JP-7 이 DMRJ M 4.426 에서 먼저 소진되고 로켓도 M 9.289 에서 바닥나 <strong>M<sub>max</sub> 9.581 · h<sub>max</sub> 63.57 km · v<sub>lof</sub> 360.0 km/h</strong> — M 도 타이어도 미달한다.</li>
+          <li><strong>F-TH (채택 — 표준 타이어 360 km/h)</strong>: k<sub>S</sub> 1.75→<strong>2.16</strong> · 유로 ×1.45→<strong>1.76</strong> · JP-7 +95→<strong>+165</strong> · 로켓 +190→<strong>+265</strong> · 플랩 0.94 · Δm<sub>TPS</sub> +9.85 kg → <strong>M<sub>max</sub> 10.183 · h<sub>max</sub> 60.48 km · 358.2 km/h · 중단 2.77 km · T/W 0.562</strong>. M<sub>0</sub> 878.5 → 1,089.4 kg(+24.0 %).</li>
+          <li><strong>G-TH (대차 400 km/h급)</strong>: k<sub>S</sub> 2.10 · ×1.76 · JP-7 +160 · 로켓 +262 · Δm<sub>TPS</sub> +10.60 → <strong>M 10.195 · h 60.37 km · 361.5 km/h · 중단 2.81 km · T/W 0.567</strong>. 360 기준에서는 361.5 로 탈락하지만 대차 400 기준으로는 통과한다.</li>
+          <li><strong>정직한 경고 — 여유가 없다</strong>: F-TH 의 8종 보수 민감도는 <strong>3/9 PASS</strong>(명목 · DMRJ I<sub>sp</sub> −10 % · 킥 M 3.55 만 통과). 실패 5건도 M 9.94~10.02 · h 59.5~60.4 로 “아슬아슬하게” 미달한다 — cd_p10 9.938 · ab_18 9.985 · rk_4 10.019 · tps_35 9.953 · combined 9.856. 열 관리가 ⑤ F 의 M<sub>max</sub> 여유(+0.45)를 통째로 먹어버렸다. 수치 수렴은 dt 0.25→0.125 s 에서 ΔM −0.0010 · Δh −0.020 km.</li>
+          <li><strong>자립 번들</strong>: <code>assets/downloads/ch2-thermal-20270102/</code> — <code>python3 run_verify_thermal.py</code>(표준 라이브러리만 · 약 99 s) → <code>results.json</code> · <code>profiles.json</code> · <code>report.md</code> 재생성. digest <code>8430a28bdc11a2b5353ce792d70ffc48324d77bef8cbc7e622c848b9211d481b</code>. <code>/tmp/repro_thermal</code> 단독 실행 바이트 동일 확인.</li>
+        </ul>
+
+        <h2 id="sec2">2. 상세 변경 이력 — p21-ch24 와 무엇이 달라졌나</h2>
+        <p>⑤(p21-ch24)의 3-DOF · 질량식 · 활주 · 플랩 · 8종 민감도 정의는 <strong>한 글자도 바꾸지 않았다</strong>. 이 장은 그 위에 <strong>열 관리 층</strong>을 얹고, 열 관리가 깨뜨린 것을 최소 조정으로 다시 닫은 기록이다. 바뀐 것만 추리면 아래 표 25-2 다.</p>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-2. p21-ch24 → p21-ch25 변경 이력 (항목 · ⑤ · ⑥ · 근거)</caption>
+            <thead><tr><th>항목</th><th>p21-ch24 (별도 장 ⑤)</th><th>p21-ch25 (별도 장 ⑥)</th><th>근거</th></tr></thead>
+            <tbody>
+              <tr><th>둔두 반경 R<sub>n</sub></th><td>2 mm (q<sub>w</sub> 16.080 MW/m² · 4,274 K) — p21-ch12 25 mm 와 10배 불일치</td><td><strong>25 mm 단일 기준</strong> (p21-ch12 · ch13 기수 둔두 R 25 mm)</td><td>§4-1 스윕 — q<sub>w</sub> ∝ 1/√R<sub>n</sub> · T<sub>rad</sub> ∝ R<sub>n</sub><sup>−1/4</sup></td></tr>
+              <tr><th>재진입 유도</th><td>γ −8° 고정 · α ≤ 12° · n ≤ 3 g (무제어)</td><td><strong>qcap 1.30 MW/m² 추종</strong> · α ≤ 40° 수정 뉴턴 확장 · n ≤ 3 g</td><td>무제어 4.54 MW/m² 는 UHTC 상한 초과 → §4-2</td></tr>
+              <tr><th>둔두 항력</th><td>없음</td><td>ΔC<sub>D</sub> 수정 뉴턴 (R<sub>n</sub> 25 mm → 3.84×10⁻⁵) · 상한 민감도 0.00204</td><td>§4-1 · ΔM −0.002 (무시)</td></tr>
+              <tr><th>TPS 질량</th><td>날개 dm<sub>w</sub> 25 kg/m² 경험치 + TPS_delta 0.87 kg (별도 산정 없음)</td><td><strong>부위별 1-D 열전도</strong> 65.76 kg (에어로겔) — Δm<sub>TPS</sub> +9.85 kg (F-TH) · +12.86 (F)</td><td>§4-3 · q<sub>w</sub>(t) · T<sub>rad</sub>(t) · Q<sub>total</sub></td></tr>
+              <tr><th>재생냉각</th><td>없음 (ṁ<sub>fuel</sub> = ṁ<sub>thrust</sub>)</td><td><strong>ṁ<sub>fuel</sub> = max(ṁ<sub>thrust</sub>, Q̇<sub>cool</sub>/Δh)</strong> — 과잉 28.84 kg</td><td>§4-4 · Bartz · 유로 ×1.76 → 3.86 m²</td></tr>
+              <tr><th>최종 해</th><td>F: k<sub>S</sub> 1.75 · ×1.45 · JP-7 +95 · 로켓 +190 → M 10.452 · 65.56 km</td><td><strong>F-TH: k<sub>S</sub> 2.16 · ×1.76 · JP-7 +165 · 로켓 +265 → M 10.183 · 60.48 km</strong> · G-TH 10.195 · 60.37 km</td><td>§4-5 — F+열(무조정) 9.581 FAIL → 최소 조정</td></tr>
+              <tr><th>질량 M<sub>0</sub></th><td>878.5 kg</td><td>1,089.4 kg (+211.1 kg = +24.0 %)</td><td>§4-5 · 그림 25-1(e)</td></tr>
+              <tr><th>8종 민감도</th><td>9/9 PASS (최악 10.155)</td><td><strong>3/9 PASS</strong> (최악 combined 9.856)</td><td>§4-6 — 여유 소멸</td></tr>
+              <tr><th>자립 번들</th><td>ch2-standalone-20270102 (run_verify.py · 11 파일)</td><td><strong>ch2-thermal-20270102</strong> (run_verify_thermal.py · thermal.py · 13 파일)</td><td>§5-1</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <div class="callout">
+          <strong>⑤ 에서 그대로 가져온 것 (감사 편의)</strong> — 단계 0~8 (AB 터보젯 → TRJ → 로켓 킥 → DMRJ → 로켓 상단 → 정점 → 재진입 → 드로그 → 메인) · 질량식 <code>건조 = 233.013 + D + dm_w + dEng + dR + dFr + extra + St + dR_extra + 예비 10.515 + extra_dry</code> · 활주 연속 상승(h=0, V=v<sub>lof</sub>) · 플랩 CL<sub>max</sub> 0.94 · 타이어 360/400 km/h · 보수 중단 μ 0.30 · T/W ≥ 0.55 · 8종 민감도 정의 · D=0 · F·G 재현값(10.452/10.446)이 소수점까지 같다.
+        </div>
+
+        <h2 id="sec3">3. 가정·상수·문헌·열수지 방정식·감사 체크리스트</h2>
+
+        <h3 id="sec3-1">3-1. 열수지 방정식 — 네 장의 식 카드</h3>
+        <div class="callout">
+          <strong>식 25-1. 공력 가열 (Sutton–Graves · 복사 평형)</strong><br>
+          q<sub>w</sub>(t) = K·√(ρ(h)/R<sub>n</sub>)·V³ ,  K = 1.83×10⁻⁴ ,  R<sub>n</sub> = 25 mm ,  ρ(h) USSA1976<br>
+          T<sub>rad</sub> = (q<sub>w</sub>/(ε σ))<sup>1/4</sup> ,  ε = 0.85 (민감도 0.80) ,  σ = 5.670374419×10⁻⁸<br>
+          Q<sub>total</sub> = ∫ q<sub>w</sub>(t) dt (이륙~착지 전 구간 · 상승 + 재진입 분리 기록)
+        </div>
+        <div class="callout">
+          <strong>식 25-2. 둔두 항력 (수정 뉴턴 구형 캡) · qcap (재진입 열유속 상한 추종)</strong><br>
+          Cp = Cp<sub>max</sub> cos²φ ,  Cp<sub>max</sub> = 1.9 ,  θ = 8° (p21-ch13 스테이션 0.025→0.60 m 반폭 기울기 8.1°)<br>
+          ΔD/q = Cp<sub>max</sub>·π·R<sub>n</sub>²·[ (1 − cos⁴θ)/2 − sin⁴θ ]  →  ΔC<sub>D</sub> = ΔD/(q·S<sub>ref</sub>) (2 mm 대비 · M 1.5→3 완만 적용)<br>
+          상한: ΔC<sub>D</sub> = Cp<sub>max</sub>·π·(R<sub>n</sub>² − R<sub>0</sub>²)/S<sub>ref</sub> (둔두 정면 원판 전체가 새 항력)<br>
+          qcap: γ<sub>cmd</sub> = −8° + 40°·(q<sub>w</sub>/(0.80·1.30 MW/m²) − 1) ,  γ<sub>cmd</sub> ∈ [−8°, +6°] ,  γ̇<sub>cmd</sub> = clamp[0.20(γ<sub>cmd</sub>−γ)] ≤ 4°/s<br>
+          α &gt; 12°: C<sub>L</sub> = C<sub>L</sub>(12°)·sin2α/sin24° ,  C<sub>D</sub> = C<sub>D</sub>(12°) + 1.8(sin³α − sin³12°) ,  α ≤ 40° ,  n ≤ 3 g
+        </div>
+        <div class="callout">
+          <strong>식 25-3. JP-7 재생냉각 열수지 (Bartz 대류 · ṁ = max(추력, 냉각))</strong><br>
+          h<sub>g</sub> = (0.026/D<sub>h</sub><sup>0.2</sup>)(μ<sup>0.2</sup>c<sub>p</sub>/Pr<sup>0.6</sup>)(p<sub>t7</sub>/c*)<sup>0.8</sup>(D<sub>h</sub>/r<sub>c</sub>)<sup>0.1</sup>(A<sub>t</sub>/A)<sup>0.9</sup>σ ,  c* = p<sub>t7</sub>·A<sub>lip</sub>/ṁ<sub>tot</sub> ,  σ = 1/{[½(T<sub>wg</sub>/T<sub>t7</sub>)(1+0.15M²)+½]<sup>0.68</sup>…}<br>
+          q<sub>wall</sub> = h<sub>g</sub>·(T<sub>t7</sub> − T<sub>wg</sub>) ,  T<sub>wg</sub> = 800 K (JP-7 코킹 한계 700~1,000 K)<br>
+          Q̇<sub>cool</sub> = q<sub>wall</sub>·A<sub>cool</sub> ,  ṁ<sub>cool,min</sub> = Q̇<sub>cool</sub>/Δh<sub>sink</sub> ,  Δh<sub>sink</sub> = 3.0 MJ/kg (2.6~3.4 민감도)<br>
+          <strong>ṁ<sub>fuel</sub> = max(ṁ<sub>thrust</sub>, ṁ<sub>cool,min</sub>)</strong> ,  φ = ṁ<sub>cool,min</sub>/ṁ<sub>thrust</sub> ,  과잉 = ∫max(0, ṁ<sub>cool</sub>−ṁ<sub>thrust</sub>)dt
+        </div>
+        <div class="callout">
+          <strong>식 25-4. 부위별 1-D TPS 두께 · 질량 · Δm<sub>TPS</sub> 장부</strong><br>
+          1-D 열전도 (층상 · 후진 오일러 + Thomas): ρc·dx·dT<sub>i</sub>/dt = G<sub>L</sub>(T<sub>i−1</sub>−T<sub>i</sub>) + G<sub>R</sub>(T<sub>i+1</sub>−T<sub>i</sub>) ,  G = 1/[dx<sub>i</sub>/(2k<sub>i</sub>) + dx<sub>j</sub>/(2k<sub>j</sub>)]<br>
+          표면: q<sub>conv</sub>(t)·k<sub>zone</sub> − εσ(T<sub>s</sub>⁴−T<sub>env</sub>⁴) ;  배면 단열 → T<sub>back</sub> ≤ 450 K 가 되는 최소 두께 (bisection)<br>
+          k<sub>zone</sub> = 1.00 기수 · 0.40 앞전 · 0.35 바람맞이 앞 · 0.18 바람맞이 뒤 · 0.08 윗면 · 0.15 바닥 · 0(내부) (p21-ch12 배분) · 면적 ×(1 + 0.30(k<sub>S</sub>−1))<br>
+          m<sub>TPS</sub> = Σ(면적×(ρ<sub>외피</sub>t<sub>외피</sub> + ρ<sub>단열</sub>L)) + 내부 0.8 kg/m²×1.12A + 실·체결재 8 %<br>
+          Δm<sub>TPS</sub> = m<sub>TPS</sub> − [ 기준차량 TPS 24.95 + TPS_delta 0.87 + dm<sub>w</sub> 25·S<sub>ref0</sub>·(k<sub>S</sub>−1) ]  →  extra_dry 로 3-DOF 에 되먹임(수렴 3~5회)
+        </div>
+
+        <h3 id="sec3-2">3-2. 상수와 모델 (표 25-3)</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-3. 열 관리 상수 · 물성 · 모델 (스크립트 상수명 그대로)</caption>
+            <thead><tr><th>기호 · 이름</th><th>값</th><th>뜻 · 근거</th></tr></thead>
+            <tbody>
+              <tr><td>R<sub>n</sub> (설계)</td><td>0.025 m</td><td>둔두 반경 25 mm — p21-ch12 · p21-ch13 기수 둔두 R 25 mm</td></tr>
+              <tr><td>R<sub>n</sub> 스윕</td><td>2 · 10 · 20 · 25 · 35 mm</td><td>p21-ch24(2 mm) ↔ p21-ch12(25 mm) 불일치 해소용</td></tr>
+              <tr><td>K<sub>Sutton</sub></td><td>1.83×10⁻⁴</td><td>Sutton–Graves 상수 (kg<sup>½</sup>/m) — p21-ch08~ch12 계승</td></tr>
+              <tr><td>ε (복사율)</td><td>0.85 (민감도 0.80)</td><td>T<sub>rad</sub> = (q/εσ)<sup>1/4</sup> — ε 0.80 이면 T 1.6 % 상승</td></tr>
+              <tr><td>θ · Cp<sub>max</sub></td><td>8° · 1.9</td><td>등가 전방 원뿔 반각 · 수정 뉴턴 정체 압력계수</td></tr>
+              <tr><td>Q_CAP · gain · margin · α<sub>hi</sub></td><td>1.30 MW/m² · 40° · 0.80 · 40°</td><td>qcap 상한 · 되먹임 이득 · 미리 진입 비율 · 고받음각 상한 (p21-ch12 식 12-2 와 같은 40°)</td></tr>
+              <tr><td>T<sub>wg</sub></td><td>800 K</td><td>연소기 벽(가스 쪽) 설계 온도 — JP-7 코킹 한계 700~1,000 K (민감도 700 · 1,000)</td></tr>
+              <tr><td>Δh<sub>sink</sub></td><td>3.0 MJ/kg</td><td>JP-7 촉매 흡열 포함 열흡수능 (X-51A급 2.6~3.4 · p21-ch02 표 4-1)</td></tr>
+              <tr><td>유로 치수</td><td>W 0.330 · H 0.210 m (립) · SERN 0.290×0.272 m</td><td>p21-ch13 표 4-1 · p21-ch18 목 폭 330 mm. 격리부 0.61 m · 연소기 1.15 m · 노즐 0.913 m</td></tr>
+              <tr><td>eng_scale (유로)</td><td>×1.76 (F-TH)</td><td>A<sub>cap</sub>·A<sub>core</sub> 면적 배율 → 둘레·내벽 면적 · D<sub>h</sub> 는 ×√1.76 = 1.327</td></tr>
+              <tr><td>TPS 외피</td><td>C/C+UHTC 10 mm · C-SiC CMC 4 mm</td><td>기수 캡 · 앞전 · 바람맞이 앞. p21-ch12 1차 규칙의 두께를 고정값으로</td></tr>
+              <tr><td>TPS 단열 (채택)</td><td>에어로겔 k 0.022 · ρ 150 · c<sub>p</sub> 1,000 · ε 0.85</td><td>실리카 에어로겔 블랭킷 — 세라믹 블랭킷(k 0.050 · ρ 100) 대비 두께·질량 40 %↓</td></tr>
+              <tr><td>TPS 단열 (바람맞이 뒤)</td><td>LI-900 실리카 타일 k 0.060 · ρ 144 · c<sub>p</sub> 630</td><td>HRSI 계열 — T<sub>rad</sub> 1,464 K 가 1,533 K 이내</td></tr>
+              <tr><td>배면 한계 · 내부 · 실</td><td>450 K · 0.8 kg/m² · 8 %</td><td>구조 접합면(epoxy 복합재) 한계 · 내부 덕트·탱크 절연 · 실·체결재</td></tr>
+              <tr><td>기준차량 TPS 몫</td><td>24.95 kg = 3.7 kg/m² × 6.744 m²</td><td>p21-ch12 §7 — dry 233.013 kg 의 기체·TPS 60.69 kg 안</td></tr>
+              <tr><td>TPS_delta · dm<sub>w</sub></td><td>0.87 kg · 25 kg/m²×S<sub>ref0</sub>(k<sub>S</sub>−1)</td><td>p21-ch12 재산정 증분 · ⑤ 날개 확대분(구조+TPS 통합 단가)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h3 id="sec3-3">3-3. 문헌·출처</h3>
+        <ul>
+          <li><strong>Sutton–Graves 정체점 열유속</strong> — Sutton, K.; Graves, R. A., “A General Stagnation-Point Convective-Heating Equation for Arbitrary Gas Mixtures”, NASA TR R-376 (1971) : q<sub>w</sub> = K √(ρ/R<sub>n</sub>) V³, K 1.83×10⁻⁴ (공기).</li>
+          <li><strong>복사 평형</strong> — q = εσT⁴, σ 5.670374419×10⁻⁸ W/(m²K⁴). p21-ch12 가 C-SiC 2,000 K = 0.7712 MW/m² 로 통일한 같은 식.</li>
+          <li><strong>수정 뉴턴 · 구형 캡 둔두</strong> — Anderson, <em>Hypersonic and High-Temperature Gas Dynamics</em>, 3rd ed., Ch. 3 (modified Newtonian, Cp = Cp<sub>max</sub> sin²θ). 뾰족 원뿔 대비 구형 캡의 항력 증분을 해석적으로 적분한 1차식(식 25-2).</li>
+          <li><strong>Bartz 대류</strong> — Bartz, D. R., “A Simple Equation for Rapid Estimation of Rocket Nozzle Convective Heat Transfer Coefficients”, <em>Jet Propulsion</em> 27 (1957) 49–51 · Sutton &amp; Biblarz, <em>Rocket Propulsion Elements</em> 제8판 8-22식 형태.</li>
+          <li><strong>JP-7 흡열 열흡수능</strong> — p21-ch02(JP-7 단독 연료 전략) 표 4-1: Δh<sub>design</sub> 3.0 MJ/kg · Δh<sub>limit</sub> 3.5 · 코킹 벽온 600~700 K(촉매 흡열 ~1,000 K). X-51A 가 JP-7 재생냉각으로 흡열 분해를 쓴 공개 문헌 서술(2.6~3.4 MJ/kg 범위).</li>
+          <li><strong>재료 한계</strong> — UHTC ZrB₂–SiC 2,200~2,500 K · C/C 1,900~2,100 K · C-SiC CMC 2,000 K(0.77 MW/m²) · LI-900 타일 1,533 K(0.27 MW/m²) — p21-ch12 §5~§7 에서 정리한 값.</li>
+          <li><strong>유로 치수</strong> — p21-ch13 표 4-1(TRBCC v0.2 주요 치수: 립 0.33×0.21 m · SERN 출구 0.290×0.272 m·0.0674 m² · 하부 램프 6.0° x 3,550→4,463) · p21-ch18(목 330×125→330×8 mm).</li>
+          <li><strong>1-D TPS 물성</strong> — C/C ρ 1,700 kg/m³ · k 8 W/mK · c<sub>p</sub> 1,400 · C-SiC CMC ρ 2,000 · k 5 · c<sub>p</sub> 1,200 · LI-900 ρ 144 · k 0.060 · c<sub>p</sub> 630 · 실리카 에어로겔 블랭킷 ρ 150 · k 0.022 · c<sub>p</sub> 1,000 (1차 대표값 · 문헌 범위 안).</li>
+        </ul>
+
+        <h3 id="sec3-4">3-4. 독립 감사 체크리스트 [A]~[N] — 스크립트 기대값</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-4. 감사 체크리스트 — 결과 파일에서 바로 확인할 수 있는 값 (동봉 번들 기준)</caption>
+            <thead><tr><th>번호</th><th>검사</th><th>기대값</th></tr></thead>
+            <tbody>
+              <tr><td>[A]</td><td>⑤ 무손상 재현(열 관리 끔: R<sub>n</sub> 2 mm · qcap 없음 · 냉각 없음)</td><td>F 10.452 · 65.56 km · 357.4 km/h / G 10.446 · 65.81 km · 396.0 km/h</td></tr>
+              <tr><td>[B]</td><td>R<sub>n</sub> 스윕 q<sub>w</sub> 피크 (2/10/20/25/35 mm)</td><td>16.080 / 7.190 / 5.082 / 4.544 / 3.839 MW/m²</td></tr>
+              <tr><td>[C]</td><td>Q<sub>total</sub> (2 → 35 mm · ⑤ F 궤적)</td><td>1,802.5 → 806.0 → 569.8 → 509.5 → 430.5 MJ/m²</td></tr>
+              <tr><td>[D]</td><td>둔두 항력 ΔC<sub>D</sub> (25 mm · 수정 뉴턴 / 상한)</td><td>3.84×10⁻⁵ / 0.002042 · M<sub>max</sub> 10.450 (2 mm 10.452)</td></tr>
+              <tr><td>[E]</td><td>무제어 25 mm 필요 R<sub>n</sub> (UHTC 2,500 K · C/C 1,900 K)</td><td>145.9 mm · 1,310.7 mm</td></tr>
+              <tr><td>[F]</td><td>qcap (F-TH 궤적 · R<sub>n</sub> 25 mm)</td><td>q<sub>w</sub> 1.230 MW/m² · T<sub>rad</sub> 2,248 K · Q<sub>re</sub> 496.9 MJ/m² · 착지 1,664 km · α<sub>max</sub> 40°</td></tr>
+              <tr><td>[G]</td><td>TPS 1-D (F-TH · 에어로겔)</td><td>65.76 kg = 부위 59.68 + 내부 1.21 + 실 4.87 · 면적 ×1.348 · 배정 55.91 → Δm<sub>TPS</sub> +9.85</td></tr>
+              <tr><td>[H]</td><td>TPS 세라믹 블랭킷 변형 (F-TH 기하)</td><td>76.92 kg (Δ +21.01) — F-TH 무너짐(M 9.967 · h 59.53)</td></tr>
+              <tr><td>[I]</td><td>재생냉각 유로 (F-TH · ×1.76)</td><td>격리부 0.87 · 연소기 1.65 · 노즐 1.33 = DMRJ 3.86 m² / TRJ 2.98 m² · D<sub>h</sub> 0.341 m</td></tr>
+              <tr><td>[J]</td><td>재생냉각 열수지 (F-TH)</td><td>q<sub>w,wall</sub> 최대 0.998 MW/m² · Q̇ 최대 3.848 MW · 과잉 28.84 kg (102.5 s) — TRJ 1.63 + DMRJ 27.21</td></tr>
+              <tr><td>[K]</td><td>F + 열 관리(무조정)</td><td>M 9.581 · h 63.57 km · 360.0 km/h · Δm<sub>TPS</sub> +12.86 · 냉각 과잉 18.58 kg — FAIL</td></tr>
+              <tr><td>[L]</td><td>F-TH (채택)</td><td>M 10.183 · h 60.48 km · 358.2 km/h · 중단 2.77 km · T/W 0.562 · M<sub>0</sub> 1,089.4 kg</td></tr>
+              <tr><td>[M]</td><td>G-TH (대차 400급)</td><td>M 10.195 · h 60.37 km · 361.5 km/h · 중단 2.81 km · T/W 0.567 · M<sub>0</sub> 1,078.9 kg</td></tr>
+              <tr><td>[N]</td><td>수렴 (F-TH dt 0.25→0.125 s) · digest</td><td>ΔM −0.0010 · Δh −0.020 km · Q 682.5→682.6 MJ/m² · <code>8430a28b…1d481b</code></td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec4">4. 둔두·TPS 정산 · JP-7 재생냉각 판정 · F-TH/G-TH 3-DOF</h2>
+
+        <h3 id="sec4-1">4-1. 둔두 반경 스윕 — 2 / 10 / 20 / 25 / 35 mm</h3>
+        <p>⑤ F 궤적(열 관리 끔)에 R<sub>n</sub> 만 바꿔 끼우고, 둔두 항력 ΔC<sub>D</sub> (수정 뉴턴 · 식 25-2)를 <strong>3-DOF 에 실제로 넣어 다시 적분</strong>했다. q<sub>w</sub> 는 R<sub>n</sub><sup>−1/2</sup>, T<sub>rad</sub> 는 R<sub>n</sub><sup>−1/4</sup> 로 줄어든다. 2 mm → 25 mm 에서 q<sub>w</sub> 16.080 → 4.544 MW/m²(−72 %), T<sub>rad</sub> 4,274 → 3,116 K, Q<sub>total</sub> 1,802.5 → 509.5 MJ/m²(−72 %). <strong>ΔC<sub>D</sub> 는 3.84×10⁻⁵</strong> 로 M<sub>max</sub> 를 10.452 → 10.450 밖에 못 바꾼다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-5. 둔두 반경 스윕 — ⑤ F 궤적 · ΔC<sub>D</sub> 포함 3-DOF 재적분 (ε 0.85 · 0.80 병기)</caption>
+            <thead><tr><th>R<sub>n</sub> mm</th><th>q<sub>w</sub> 피크 MW/m²</th><th>T<sub>rad</sub> (ε0.85) K</th><th>T<sub>rad</sub> (ε0.80) K</th><th>Q<sub>total</sub> MJ/m²</th><th>상승 Q</th><th>재진입 Q</th><th>ΔC<sub>D</sub> 수정 뉴턴</th><th>ΔC<sub>D</sub> 상한</th><th>M<sub>max</sub></th><th>h<sub>max</sub> km</th><th>v<sub>lof</sub> km/h</th></tr></thead>
+            <tbody>
+              <tr><th>2</th><td>16.080</td><td>4,274</td><td>4,339</td><td>1,802.5</td><td>621.9</td><td>1,180.6</td><td>0</td><td>0</td><td>10.452</td><td>65.56</td><td>357.4</td></tr>
+              <tr><th>10</th><td>7.190</td><td>3,495</td><td>3,548</td><td>806.0</td><td>278.1</td><td>527.9</td><td>5.94×10⁻⁶</td><td>0.00032</td><td>10.452</td><td>65.56</td><td>357.4</td></tr>
+              <tr><th>20</th><td>5.082</td><td>3,204</td><td>3,253</td><td>569.8</td><td>196.6</td><td>373.1</td><td>2.45×10⁻⁵</td><td>0.00130</td><td>10.451</td><td>65.56</td><td>357.4</td></tr>
+              <tr><th><strong>25 (설계)</strong></th><td><strong>4.544</strong></td><td><strong>3,116</strong></td><td>3,164</td><td>509.5</td><td>175.9</td><td>333.7</td><td><strong>3.84×10⁻⁵</strong></td><td>0.00204</td><td><strong>10.450</strong></td><td>65.56</td><td>357.4</td></tr>
+              <tr><th>35</th><td>3.839</td><td>2,987</td><td>3,033</td><td>430.5</td><td>148.6</td><td>281.9</td><td>7.55×10⁻⁵</td><td>0.00401</td><td>10.453</td><td>65.57</td><td>357.4</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-6. 재료 한계별 “무제어 γ −8° 활공”에서 필요로 하는 둔두 반경 (ε 0.85 · q<sub>lim</sub> = εσT<sub>lim</sub>⁴)</caption>
+            <thead><tr><th>재료 한계</th><th>T<sub>lim</sub> K</th><th>q<sub>lim</sub> MW/m²</th><th>필요 R<sub>n</sub> = 2 mm·(16.080/q<sub>lim</sub>)² mm</th></tr></thead>
+            <tbody>
+              <tr><td>C/C 하한</td><td>1,900</td><td>0.628</td><td><strong>1,310.7</strong> — 비현실</td></tr>
+              <tr><td>C/C 상한</td><td>2,100</td><td>0.937</td><td>588.6</td></tr>
+              <tr><td>UHTC 하한</td><td>2,200</td><td>1.129</td><td>405.7</td></tr>
+              <tr><td>UHTC 상한</td><td>2,500</td><td>1.883</td><td><strong>145.9</strong> — 4.5 m 기체 기수로 불가</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p><strong>판정 — 둔두 25 mm 가 현실적 최소값이다.</strong> 25 mm 는 p21-ch12 설계값이자 p21-ch13 의 기수 둔두 R 25 mm(스테이션 0.025 m 반폭 25 mm)과 같은 값이다. 더 줄이면(10~20 mm) q<sub>w</sub> 가 5.08~7.19 MW/m² 로 뛰어 <strong>qcap 이 눌러도 UHTC 상한을 넘길 위험</strong>이 커진다 — 열 민감도 R<sub>n</sub> 20 mm 에서 q<sub>w</sub> 1.252 MW/m² · 2,258 K 로 여전히 통과하지만 여유가 10 K 급으로 줄어든다(표 25-14). 반대로 35 mm 는 통과하나 기수 캡 질량·형상 부담이 커져 이득이 없다. <strong>R<sub>n</sub> 25 mm + qcap(1.30 MW/m²) 가 채택점</strong>이다.</p>
+
+        <h3 id="sec4-2">4-2. 재진입 열유속 상한 추종 (qcap) — 무제어 vs qcap</h3>
+        <p>R<sub>n</sub> 25 mm 만으로는 4.54 MW/m²(3,116 K). qcap 은 stage 6(재진입 활공)에서 q<sub>w</sub> 가 0.8×1.30 MW/m² 를 넘으려 하면 γ<sub>cmd</sub> 를 끌어올리고 α 를 40°까지 열어 고도에서 속도를 깎는다. 표 25-7 이 F-TH 설계 궤적에서 무제어와 qcap 을 나란히 놓은 것이다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-7. 재진입 열유속 상한 추종 — 무제어 γ −8° vs qcap 1.30 MW/m² (F-TH 설계 · R<sub>n</sub> 25 mm · extra_dry 11.1 kg)</caption>
+            <thead><tr><th>모드</th><th>q<sub>w</sub> 피크 MW/m²</th><th>T<sub>rad</sub> K</th><th>Q<sub>재진입</sub> MJ/m²</th><th>Q<sub>total</sub> MJ/m²</th><th>착지 t s</th><th>착지 km</th><th>양력 포화 s</th><th>α 최대 deg</th></tr></thead>
+            <tbody>
+              <tr><th>무제어 γ −8°</th><td>4.433</td><td>3,097</td><td>333.1</td><td>517.6</td><td>856.4</td><td>1,028.1</td><td>79.7</td><td>12.0</td></tr>
+              <tr><th><strong>qcap 1.30 MW/m²</strong></th><td><strong>1.230</strong></td><td><strong>2,248</strong></td><td>496.9</td><td>681.4</td><td>1,192.3</td><td>1,664.3</td><td>93.4</td><td>40.0</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>qcap 은 피크를 <strong>−72 %</strong>(4.433 → 1.230 MW/m²) 낮추는 대신 열부하를 <strong>+49 %</strong>(333.1 → 496.9 MJ/m²), 착지를 1,028 → 1,664 km 로 밀어냈다. 재진입 활공 시간은 435 → 484 s 로 늘고 양력 포화(n ≤ 3 g 한계)는 93.4 s 다. T<sub>rad</sub> 2,248 K 는 UHTC ZrB₂–SiC(2,200~2,500 K) 안이며, ε 0.80 에서도 2,286 K 로 여전히 안이다. qcap 1.60 MW/m² 로 완화하면(표 25-14) q<sub>w</sub> 1.516 · 2,368 K · TPS 65.0 kg — 여전히 통과하지만 UHTC 상한에 더 붙는다. <strong>1.30 MW/m² 를 채택</strong>했다.</p>
+
+        <h3 id="sec4-3">4-3. 부위별 1-D TPS — 두께 · 질량 · Δm<sub>TPS</sub> 장부</h3>
+        <p>TPS 는 “25 kg/m²” 같은 경험치 단가를 버리고, <strong>F-TH 궤적의 q<sub>w</sub>(t) 이력</strong>을 부위별 계수 k 로 나눈 뒤 1-D 열전도(복사 경계 · 배면 450 K)로 두께를 정해 질량을 쌓았다. 외피는 C/C+UHTC(기수 10 mm) · C-SiC CMC(앞전·바람맞이 앞 4 mm), 단열은 실리카 에어로겔(k 0.022) — 바람맞이 뒤만 LI-900 타일이다. 모든 부위가 배면 450 K 에서 두께가 결정됐다(두께는 “그 부위 q(t) 를 전 비행 내내 받는다”는 가장 보수적 가정).</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-8. 부위별 TPS 1-D 재산정 — F-TH · k<sub>S</sub> 2.16 (면적 ×1.348 · 배면 450 K · q 피크는 부위 k×정체점)</caption>
+            <thead><tr><th>부위</th><th>면적 m²</th><th>k</th><th>q 피크 MW/m²</th><th>T<sub>rad</sub> K</th><th>외피</th><th>단열 (k)</th><th>단열 두께 mm</th><th>면밀도 kg/m²</th><th>외피 kg</th><th>단열 kg</th><th>합 kg</th></tr></thead>
+            <tbody>
+              <tr><th>기수 둔두 캡</th><td>0.162</td><td>1.00</td><td>1.230</td><td>2,248</td><td>C/C+UHTC 10 mm</td><td>에어로겔 (0.022)</td><td>34.6</td><td>5.18</td><td>2.75</td><td>0.84</td><td>3.59</td></tr>
+              <tr><th>앞전·립·카울</th><td>0.809</td><td>0.40</td><td>0.492</td><td>1,788</td><td>C-SiC CMC 4 mm</td><td>에어로겔 (0.022)</td><td>32.9</td><td>4.93</td><td>6.47</td><td>3.99</td><td>10.46</td></tr>
+              <tr><th>바람맞이 앞</th><td>0.741</td><td>0.35</td><td>0.431</td><td>1,729</td><td>C-SiC CMC 4 mm</td><td>에어로겔 (0.022)</td><td>32.5</td><td>4.87</td><td>5.93</td><td>3.61</td><td>9.54</td></tr>
+              <tr><th>바람맞이 뒤</th><td>1.752</td><td>0.18</td><td>0.221</td><td>1,464</td><td>—</td><td>LI-900 타일 (0.060)</td><td>68.9</td><td>9.92</td><td>0</td><td>17.39</td><td>17.39</td></tr>
+              <tr><th>윗면 (leeside)</th><td>3.505</td><td>0.08</td><td>0.098</td><td>1,195</td><td>—</td><td>에어로겔 (0.022)</td><td>30.0</td><td>4.51</td><td>0</td><td>15.79</td><td>15.79</td></tr>
+              <tr><th>바닥·노즐 스커트</th><td>0.607</td><td>0.15</td><td>0.185</td><td>1,399</td><td>—</td><td>에어로겔 (0.022)</td><td>32.0</td><td>4.80</td><td>0</td><td>2.91</td><td>2.91</td></tr>
+              <tr><th>부위 소계</th><td>7.58</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>15.15</td><td>44.53</td><td><strong>59.68</strong></td></tr>
+              <tr><th>내부 절연 (1.12×1.348 m² × 0.8 kg/m²)</th><td colspan="11">1.21 kg</td></tr>
+              <tr><th>실·체결재 (소계 8 %)</th><td colspan="11">4.87 kg</td></tr>
+              <tr><th><strong>TPS 합계</strong></th><td colspan="11"><strong>65.76 kg</strong></td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-9. TPS 질량 장부 — 기존 배정과의 차액 Δm<sub>TPS</sub> (1 kg 단위 정산)</caption>
+            <thead><tr><th>항목</th><th>F + 열 관리 (k<sub>S</sub> 1.75)</th><th>F-TH (k<sub>S</sub> 2.16)</th></tr></thead>
+            <tbody>
+              <tr><td>(a) 기준차량 TPS 몫 3.7 kg/m² × 6.744 m² (p21-ch12 §7 · dry 안)</td><td>24.95</td><td>24.95</td></tr>
+              <tr><td>(b) TPS_delta (p21-ch12 재산정 증분 · 성장 여유 배분)</td><td>0.87</td><td>0.87</td></tr>
+              <tr><td>(c) 날개 확대 dm<sub>w</sub> = 25 kg/m² · S<sub>ref0</sub> · (k<sub>S</sub>−1)</td><td>19.45</td><td>30.09</td></tr>
+              <tr><th>배정 합계 (a+b+c)</th><th>45.27</th><th>55.91</th></tr>
+              <tr><td>이 장 1-D 재산정 m<sub>TPS</sub></td><td>58.14</td><td>65.76</td></tr>
+              <tr><th><strong>Δm<sub>TPS</sub> = m<sub>TPS</sub> − 배정 (부족 +)</strong></th><td><strong>+12.86</strong></td><td><strong>+9.85</strong></td></tr>
+              <tr><td>3-DOF extra_dry 로 투입 (수렴 후)</td><td>12.86</td><td>9.85</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p style="font-size:14px;color:var(--ink-muted)"><strong>장부 읽기 — 정직한 주석.</strong> (c) dm<sub>w</sub> 25 kg/m² 는 ⑤가 쓴 “날개 구조+TPS 통합 단가”다. 이 장은 그 전액을 TPS 배정으로 <em>인정한 가장 관대한</em> 해석으로 Δm<sub>TPS</sub> 를 계산했다. 구조 몫을 떼면 부족은 더 커진다. 반대로 (a) 24.95 kg 은 dry 233.013 kg 의 기체·TPS 60.69 kg 안에 묻혀 있어 “TPS 전용”으로 분리한 값이다. 어느 해석에서도 <strong>Δm<sub>TPS 는 부족(+쪽)</strong>이며, +9.85 kg(F-TH) · +12.86 kg(F) 을 3-DOF 건조 질량에 더했다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-10. TPS 변형 (F-TH 궤적 · 열 민감도) — 단열재·배면 한계가 질량을 얼마나 바꾸나</caption>
+            <thead><tr><th>변형</th><th>TPS kg</th><th>Δ vs 배정 kg</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>에어로겔 450 K (채택)</th><td>65.76</td><td>+9.85</td><td>k 0.022 · ρ 150</td></tr>
+              <tr><th>세라믹 블랭킷 450 K</th><td>76.92</td><td>+21.01</td><td>k 0.050 · ρ 100 — F-TH 무너짐(M 9.967 · h 59.53)</td></tr>
+              <tr><th>에어로겔 500 K</th><td>62.01</td><td>+6.10</td><td>배면 한계 500 K</td></tr>
+              <tr><th>에어로겔 600 K</th><td>56.18</td><td>+0.27</td><td>배면 한계 600 K (BMI·금속 구조)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h3 id="sec4-4">4-4. JP-7 재생냉각 열수지 — TRJ · DMRJ 시간대 판정</h3>
+        <p>유로는 p21-ch13·ch18 치수로 잡았다 — 격리부 x 1.79→2.40(0.61 m) · 연소기 2.40→3.55(1.15 m) · SERN 노즐 3.55→4.463(0.913 m), 폭 330 mm(×√1.76). 1-D 엔진 모델의 매 스텝 정온도 T<sub>t7</sub> · 전압 p<sub>t7</sub> · 유량으로 Bartz h<sub>g</sub> 를 계산해 q<sub>wall</sub> = h<sub>g</sub>(T<sub>t7</sub>−800 K) 를 얻고, <strong>ṁ<sub>cool,min</sub> = q<sub>wall</sub>·A<sub>cool</sub>/3.0 MJ/kg</strong> 를 추력용 유량 ṁ<sub>thrust</sub>(DMRJ 실측 I<sub>sp</sub> 곡선으로 나오는 유량)과 매 스텝 비교했다. 3-DOF 적분기는 <strong>ṁ<sub>fuel</sub> = max(ṁ<sub>thrust</sub>, ṁ<sub>cool,min</sub>)</strong> 를 쓴다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-11. 재생냉각 단계별 열수지 — F-TH (유로 ×1.76 · D<sub>h</sub> 0.341 m · T<sub>wg</sub> 800 K · Δh 3.0 MJ/kg)</caption>
+            <thead><tr><th>단계</th><th>지속 s</th><th>M<sub>0</sub>→M<sub>1</sub></th><th>JP-7 kg</th><th>추력 유량 적분 kg</th><th>냉각 유량 적분 kg</th><th>실제 연료 kg</th><th>과잉 kg</th><th>과잉 s</th><th>q<sub>wall</sub> 최대 MW/m²</th><th>Q̇ 최대 MW</th></tr></thead>
+            <tbody>
+              <tr><th>1 TRJ</th><td>37.25</td><td>2.503→3.20</td><td>19.34</td><td>17.73</td><td>18.77</td><td>19.36</td><td>1.63</td><td>23.0</td><td>0.612</td><td>1.824</td></tr>
+              <tr><th>3 DMRJ</th><td>79.75</td><td>3.50→4.873</td><td>90.29</td><td>62.97</td><td>90.18</td><td>90.18</td><td>27.21</td><td>79.5</td><td>0.998</td><td>3.848</td></tr>
+              <tr><th>합계</th><td>117.0</td><td></td><td>109.63</td><td>80.70</td><td>108.94</td><td>109.53</td><td><strong>28.84</strong></td><td>102.5</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>그림 25-1(c) 가 이 표를 시간축으로 본 것이다. <strong>TRJ</strong>는 q<sub>wall</sub> 0.46→0.61 MW/m² · Q̇ 1.4→1.8 MW — 냉각 유량이 추력 유량을 23 s 동안 조금 넘는다(과잉 1.63 kg). <strong>DMRJ</strong>는 T<sub>t7</sub> 이 1,500→2,500 K 로 오르며 q<sub>wall</sub> 0.60→0.998 MW/m², Q̇ 2.3→3.85 MW — 냉각 유량 1.28 kg/s 가 추력 유량 0.6~0.8 kg/s 를 <strong>79.5 s 내내</strong> 웃돈다(과잉 27.21 kg). 즉 이 항체의 DMRJ 는 “연료를 태워 미는” 시간의 대부분이 <strong>“연료로 벽을 식히는” 시간</strong>이다 — φ &gt; 1. DMRJ 의 I<sub>sp</sub> 가 −10 %(dmrj_m10) 되어도 결과가 거의 같은 이유가 여기 있다(냉각 유량이 이미 상한이라 연료 유량이 더 늘지 않는다).</p>
+        <p>정직한 한계: q<sub>wall</sub> 0.5~2.0 MW/m² 로 흔들면 결과가 크게 요동친다(표 25-14) — 0.5 면 과잉 0.8 kg 로 줄어 <em>냉각이 덜 필요해</em> DMRJ 가 M<sub>hand</sub> 5.0 까지 가지만 h<sub>max</sub> 58.63 으로 떨어지고, 2.0 이면 과잉 81.2 kg 로 불어나 M<sub>max</sub> 8.628 로 무너진다. <strong>Bartz 추정 자체가 ±2배의 불확실성</strong>을 안고 있다는 뜻이다.</p>
+
+        <h3 id="sec4-5">4-5. 열 관리 통합 해 — F-TH · G-TH 3-DOF</h3>
+        <p>F + 열 관리(무조정)는 M 9.581 · 360.0 km/h 로 무너졌다(표 25-1). 그래서 ⑤가 허용한 손잡이 — <strong>JP-7 · 로켓 추진제 · 날개(k<sub>S</sub>) · 플랩 · 둔두</strong> — 만 최소로 돌렸다. 둔두는 25 mm 로 통일(더 키우지 않음), 플랩은 0.94 그대로, 대신 <strong>k<sub>S</sub> 2.16 · 유로 ×1.76 · JP-7 +165 · 로켓 +265</strong> 로 키워 F-TH 를 닫았다. 수렴은 궤적 → TPS → Δm<sub>TPS</sub> → 궤적 의 고정점 반복(2~3 회)으로 했다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-12. 열 관리 통합 해의 이륙 · 비행 · 질량 (3-DOF · D=0 · 예비 10.515 · 0 km 연속)</caption>
+            <thead><tr><th>항목</th><th>F + 열 (무조정)</th><th>F-TH (채택 · 360)</th><th>G-TH (대차 400)</th></tr></thead>
+            <tbody>
+              <tr><th>k<sub>S</sub> · 유로 · 플랩 CL<sub>max</sub></th><td>1.75 · ×1.45 · 0.94</td><td><strong>2.16 · ×1.76 · 0.94</strong></td><td>2.10 · ×1.76 · 0.94</td></tr>
+              <tr><th>JP-7 총량 · 로켓 추진제 총량</th><td>182.47 · 338.97 kg</td><td>252.47 · 413.97 kg</td><td>247.47 · 410.97 kg</td></tr>
+              <tr><th>M<sub>0</sub> · 건조 · 예비</th><td>891.3 · 369.88 · 10.52</td><td>1,089.4 · 422.99 · 10.52</td><td>1,078.9 · 420.45 · 10.52</td></tr>
+              <tr><th>질량 분해 (dm<sub>w</sub>·dEng·St·extra·extra_dry)</th><td>19.45 · 21.42 · 28.50 · 30.72 · 12.86</td><td>30.09 · 36.18 · 43.00 · 46.94 · 9.85</td><td>28.53 · 36.18 · 42.20 · 46.02 · 10.60</td></tr>
+              <tr><th>이륙 v<sub>lof</sub> · 중단 · T/W</th><td>360.0 km/h · 2.79 km · 0.566</td><td><strong>358.2 km/h · 2.77 km · 0.562</strong></td><td>361.5 km/h · 2.81 km · 0.567</td></tr>
+              <tr><th>활주 (t·거리·연료)</th><td>19.36 s · 0.989 km · 16.04 kg</td><td>19.37 s · 0.984 km · 19.48 kg</td><td>19.35 s · 0.992 km · 19.45 kg</td></tr>
+              <tr><th>단계별 마하 (0→1→2→3→4)</th><td>0.294→2.50→3.20→3.50→4.43→9.29</td><td>0.292→2.50→3.20→3.50→4.87→10.08</td><td>0.292→2.50→3.20→3.50→4.87→10.09</td></tr>
+              <tr><th>DMRJ 종료 · 로켓 상단 끝</th><td>M 4.426 · M 9.289</td><td>M 4.873 · M 10.079</td><td>M 4.874 · M 10.093</td></tr>
+              <tr><th>JP-7 잔 · 로켓 잔</th><td>−0.06 · −0.29 kg</td><td>−0.10 · −0.15 kg</td><td>−0.06 · −0.09 kg</td></tr>
+              <tr><th><strong>M<sub>max</sub> · h<sub>max</sub></strong></th><td><strong>9.581 · 63.57 km</strong></td><td><strong>10.183 · 60.48 km</strong></td><td><strong>10.195 · 60.37 km</strong></td></tr>
+              <tr><th>착지 (t · 거리)</th><td>1,126.9 s · 1,467 km</td><td>1,194.0 s · 1,668 km</td><td>1,195.4 s · 1,676 km</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p><strong>판정</strong> — F-TH: <strong>M 10.183 ≥ 10 · h 60.48 ≥ 60 km · 358.2 ≤ 360 km/h · 2.77 ≤ 3.5 km · T/W 0.562 ≥ 0.55 → 통과(PASS)</strong>. G-TH: <strong>10.195 · 60.37 km · 361.5 km/h(400 기준 통과 · 360 기준 탈락) · 2.81 · 0.567 → 통과(PASS)</strong>. 다만 h<sub>max</sub> 여유가 <strong>0.48 km(0.8 %)</strong>, v<sub>lof</sub> 여유가 <strong>1.8 km/h</strong> · T/W 여유 0.012 뿐이다. “닫혔다”는 말은 “겨우 닫혔다”는 뜻이다.</p>
+
+        <h3 id="sec4-6">4-6. 8종 보수 민감도 · 열 민감도 · 수렴</h3>
+        <p>⑤와 <strong>같은 8종</strong>(① 명목 ② C<sub>D</sub> +10 % ③ AB 비질량 18 kg/kN ④ 로켓 비질량 4 kg/kN ⑤ 날개 구조/TPS 35 kg/m² ⑥ DMRJ I<sub>sp</sub> −10 % ⑦ 킥 종료 M 3.55 ⑧ 복합 보수)을 F-TH 에 재적분했다. 이륙 3제약도 케이스마다 다시 검사했다.</p>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-13. F-TH 8종 보수 민감도 — 3/9 PASS (정직 기록 · 실패 5건 모두 “박빙 미달”)</caption>
+            <thead><tr><th>케이스</th><th>이륙 km/h</th><th>중단 km</th><th>T/W</th><th>M<sub>max</sub></th><th>h<sub>max</sub> km</th><th>판정</th><th>미달 사유</th></tr></thead>
+            <tbody>
+              <tr><th>1 명목</th><td>358.2</td><td>2.77</td><td>0.562</td><td><strong>10.183</strong></td><td><strong>60.48</strong></td><td><strong>PASS</strong></td><td>—</td></tr>
+              <tr><th>2 C<sub>D</sub> +10 %</th><td>358.2</td><td>2.77</td><td>0.562</td><td>9.938</td><td>60.42</td><td>FAIL</td><td>M −0.06</td></tr>
+              <tr><th>3 AB 18 kg/kN</th><td>359.9</td><td>2.81</td><td>0.556</td><td>9.985</td><td>59.61</td><td>FAIL</td><td>M −0.02 · h −0.39</td></tr>
+              <tr><th>4 로켓 4 kg/kN</th><td>359.6</td><td>2.80</td><td>0.557</td><td>10.019</td><td>59.76</td><td>FAIL</td><td>h −0.24</td></tr>
+              <tr><th>5 날개 구조/TPS 35 kg/m²</th><td>360.2</td><td>2.81</td><td>0.555</td><td>9.953</td><td>59.47</td><td>FAIL</td><td>M −0.03 · v +0.2 · h −0.53</td></tr>
+              <tr><th>6 DMRJ I<sub>sp</sub> −10 %</th><td>358.2</td><td>2.77</td><td>0.562</td><td>10.181</td><td>60.48</td><td><strong>PASS</strong></td><td>— (냉각 유량이 상한)</td></tr>
+              <tr><th>7 킥 종료 M 3.55</th><td>358.2</td><td>2.77</td><td>0.562</td><td>10.151</td><td>60.53</td><td><strong>PASS</strong></td><td>—</td></tr>
+              <tr><th>8 복합 보수 (C<sub>D</sub>+5 %, TPS 30, 로켓+5 kg)</th><td>360.0</td><td>2.81</td><td>0.556</td><td><strong>9.856</strong></td><td>59.54</td><td>FAIL</td><td>M −0.14 · h −0.46</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-14. 열 관리 민감도 (F-TH · 1종씩 바꿔 재적분) — q<sub>wall</sub>·Δh·T<sub>wg</sub> 가 가장 민감</caption>
+            <thead><tr><th>변형</th><th>q<sub>w</sub> 피크</th><th>T<sub>rad</sub> K</th><th>q<sub>wall</sub> 최대</th><th>냉각 과잉 kg</th><th>M<sub>max</sub></th><th>h<sub>max</sub> km</th><th>판정</th></tr></thead>
+            <tbody>
+              <tr><th>명목</th><td>1.230</td><td>2,248</td><td>0.998</td><td>28.84</td><td>10.183</td><td>60.48</td><td>PASS</td></tr>
+              <tr><th>q<sub>wall</sub> 0.5 MW/m²</th><td>1.230</td><td>2,248</td><td>0.50</td><td>0.82</td><td>10.019</td><td>58.63</td><td>FAIL</td></tr>
+              <tr><th>q<sub>wall</sub> 2.0 MW/m²</th><td>1.228</td><td>2,247</td><td>2.00</td><td>81.22</td><td>8.628</td><td>58.61</td><td>FAIL</td></tr>
+              <tr><th>Δh 2.6 MJ/kg</th><td>1.230</td><td>2,248</td><td>0.994</td><td>37.10</td><td>9.982</td><td>60.62</td><td>FAIL</td></tr>
+              <tr><th>Δh 3.4 MJ/kg</th><td>1.230</td><td>2,248</td><td>1.000</td><td>21.41</td><td>10.254</td><td>60.13</td><td>PASS</td></tr>
+              <tr><th>R<sub>n</sub> 20 mm</th><td>1.252</td><td>2,258</td><td>0.998</td><td>28.84</td><td>10.184</td><td>60.48</td><td>PASS</td></tr>
+              <tr><th>R<sub>n</sub> 35 mm</th><td>1.231</td><td>2,248</td><td>0.998</td><td>28.76</td><td>10.190</td><td>60.48</td><td>PASS</td></tr>
+              <tr><th>qcap 1.60 MW/m²</th><td>1.516</td><td>2,368</td><td>0.998</td><td>28.84</td><td>10.183</td><td>60.48</td><td>PASS</td></tr>
+              <tr><th>둔두 항력 상한</th><td>1.229</td><td>2,247</td><td>0.996</td><td>28.38</td><td>10.106</td><td>60.46</td><td>PASS</td></tr>
+              <tr><th>T<sub>wg</sub> 700 K</th><td>1.230</td><td>2,248</td><td>1.076</td><td>34.36</td><td>10.049</td><td>60.58</td><td>PASS</td></tr>
+              <tr><th>T<sub>wg</sub> 1,000 K</th><td>1.230</td><td>2,248</td><td>0.848</td><td>17.29</td><td>10.236</td><td>59.89</td><td>FAIL</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 25-15. 수치 수렴(F-TH · dt 0.25→0.125 s) · 탐색 요약 — 어떤 조정으로 닫았나</caption>
+            <thead><tr><th>탐색 · 검사</th><th>시도</th><th>기준 만족</th><th>최선 · 결과</th></tr></thead>
+            <tbody>
+              <tr><td>수렴 dt 0.25→0.125 s (F-TH)</td><td>1</td><td>—</td><td>ΔM −0.0010 · Δh −0.020 km · Q 682.5→682.6 MJ/m²</td></tr>
+              <tr><td>열 관리 없는 ⑤ F (R<sub>n</sub> 2 mm · 냉각 없음)</td><td>1</td><td>1</td><td>M 10.452 · h 65.56 · 357.4 km/h — PASS (열 관리 미반영)</td></tr>
+              <tr><td>F + 열 관리(무조정 · 에어로겔 Δm +12.9)</td><td>1</td><td>0</td><td>M 9.581 · h 63.57 · 360.0 km/h — FAIL</td></tr>
+              <tr><td>세라믹 블랭킷 고정 Δm +20 kg 무작위 탐색</td><td>120</td><td>0</td><td>k<sub>S</sub> 2.18 · ×1.81 · CL<sub>max</sub> 0.96 · JP-7 +162 · 로켓 +281 → M 10.034 · h 59.28 — FAIL(h 0.72 km)</td></tr>
+              <tr><td>에어로겔 전환 후 국소 격자(수렴 재계산)</td><td>16</td><td>16</td><td>k<sub>S</sub> 2.16 · ×1.76 · JP-7 +165 · 로켓 +265 → M 10.183 · h 60.48 (<strong>채택 F-TH</strong>)</td></tr>
+              <tr><td>대차 400 km/h급 수렴 격자 24점</td><td>24</td><td>4</td><td>k<sub>S</sub> 2.10 · ×1.76 · JP-7 +160 · 로켓 +262 → M 10.195 · h 60.37 · 361.5 km/h (<strong>채택 G-TH</strong>)</td></tr>
+              <tr><td>F-TH 에 세라믹 블랭킷(Δm +21.0 · TPS 76.92) 그대로</td><td>1</td><td>0</td><td>M 9.967 · h 59.53 · 360.1 km/h — FAIL</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h2 id="sec5">5. 자립 재현 번들 · 남은 위험</h2>
+
+        <h3 id="sec5-1">5-1. 완전 자립 재현 번들 — 외부 파일 없이 <code>python3 run_verify_thermal.py</code> 한 줄</h3>
+        <p>⑤의 번들 <code>ch2-standalone-20270102</code> 를 그대로 이어받아, 이 장의 열 관리 층(<code>thermal.py</code>)과 새 검증 스크립트를 더한 <strong>별도 번들</strong>이다. 읽는 모든 파일을 <code>assets/downloads/ch2-thermal-20270102/</code> 안에 함께 넣었고, 표준 라이브러리만 쓰므로 약 99 s 에 <code>results.json</code> · <code>profiles.json</code> · <code>report.md</code> 가 다시 생성된다(그림만 별도 <code>make_chart.py</code>).</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">메인 스크립트 (PY)</span>
+            <span class="dl-card__t">run_verify_thermal.py</span>
+            <span class="dl-card__d">⑤ 재현 · R_n 스윕 · qcap · TPS 1-D · 재생냉각 3-DOF · F-TH/G-TH · 8종+열 민감도 · 수렴 · report.md 생성. 표준 라이브러리만(약 99 s).</span>
+            <span class="dl-card__meta">Python 3.8+ · 약 81 KB</span>
+            <a class="dl-btn" href="assets/downloads/ch2-thermal-20270102/run_verify_thermal.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">열 모듈 (PY)</span>
+            <span class="dl-card__t">thermal.py</span>
+            <span class="dl-card__d">Sutton–Graves · 복사 평형 · 수정 뉴턴 둔두 항력 · Bartz 대류 · 1-D 층상 TPS(후진 오일러 + Thomas).</span>
+            <span class="dl-card__meta">약 8 KB · ff4ebd23…</span>
+            <a class="dl-btn" href="assets/downloads/ch2-thermal-20270102/thermal.py" download>모듈 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 (JSON·JSON) · 보고서 (MD)</span>
+            <span class="dl-card__t">results.json · profiles.json · report.md</span>
+            <span class="dl-card__d">results: 전체 수치(466 KB · digest 8430a28bdc11a2b5) · profiles: 그림용 시간 이력 · report: 표 15개 보고서. 결정론적으로 같은 바이트.</span>
+            <span class="dl-card__meta">results 93ddca82… · report a49a5ed5… · profiles f8148d7c…</span>
+            <a class="dl-btn" href="assets/downloads/ch2-thermal-20270102/results.json" download>결과 JSON 내려받기</a>
+            <a class="dl-btn" href="assets/downloads/ch2-thermal-20270102/report.md" download>보고서 MD 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">그림 (PNG) · 재현 안내 (MD)</span>
+            <span class="dl-card__t">ch2-thermal-20270102.png · README_repro.md</span>
+            <span class="dl-card__d">PNG: 그림 25-1 원본(2145×2795). README: 파일 목록·의존성·실행 명령·기대 SHA·핵심 수치 표.</span>
+            <span class="dl-card__meta">PNG 6635ae3e… · README 약 7 KB</span>
+            <a class="dl-btn" href="assets/img/ch2-thermal-20270102.png" download>그림 내려받기</a>
+            <a class="dl-btn" href="assets/downloads/ch2-thermal-20270102/README_repro.md" download>README 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">의존 파일 (같은 폴더에 동봉)</span>
+            <span class="dl-card__t">traj3_mod.py · takeoff_calc.py · wing_scale_tradeoff.py · challenge2_baseline.json · aero_db_v0.1.csv · make_chart.py</span>
+            <span class="dl-card__d">⑤ 번들과 같은 원 3-DOF 라이브러리·활주 RK4·cd0_scaled·차량 기준값·공력표(112행)·그림 스크립트. 내부 경로는 모두 폴더 기준 상대경로.</span>
+            <span class="dl-card__meta">폴더 하나 복사로 완결 · 13 파일 1.4 MB</span>
+            <a class="dl-btn" href="assets/downloads/ch2-thermal-20270102/README_repro.md">폴더 안내 보기</a>
+          </div>
+        </div>
+        <p><strong>단독 실행 검증</strong>: 번들 폴더를 <code>/tmp/repro_thermal</code> 로 통째 복사해(결과 파일 삭제 후) 그 안에서 <code>python3 run_verify_thermal.py</code> 를 실행했다. 결과는 <code>results.json</code> SHA-256 <code>93ddca821fde988642cb78a1b95ec8029ae0c32a3b49aab58efd522e73b79242</code> · <code>report.md</code> <code>a49a5ed57d44e16fbeb86f3982b1d59814127794b59389cb7f20e42058e55032</code> · <code>profiles.json</code> <code>f8148d7c00b762054f97ad2fcdc95adae77aa030687d3743a166471dfbc57b02</code> 로 번들의 파일과 <strong>바이트까지 일치</strong>, digest <code>8430a28bdc11a2b5353ce792d70ffc48324d77bef8cbc7e622c848b9211d481b</code> 도 같다.</p>
+
+        <h3 id="sec5-2">5-2. “열 관리 통합”이 실제로 무엇을 바꿨나 — 질량 연쇄</h3>
+        <p>그림 25-1(e) 의 막대가 이 장의 가장 중요한 정직한 그림이다. F → F-TH 의 질량 증가 <strong>+211.1 kg(+24.0 %)</strong> 는 전부 열 관리에서 출발한다: TPS Δ +9.85 · 날개 dm<sub>w</sub> +10.64 · 엔진 dEng +14.76 · 탱크 St·extra +30.7 · JP-7 +70.0 · 로켓 +75.0 kg. 특히 <strong>냉각 과잉 JP-7 28.84 kg</strong> 은 “DMRJ 연료의 32 %를 벽을 식히는 데 썼다”는 뜻이고, 그 무게를 이륙·가속·로켓으로 나르느라 JP-7·로켓·날개·엔진·탱크가 도미노처럼 커졌다. ⑤ F 의 M<sub>max</sub> 여유(+0.452)가 이 연쇄 앞에서 전부 사라진 것이 이 장의 결론이다.</p>
+
+        <h3 id="sec5-3">5-3. 남은 위험 · 권고 (정직한 한계)</h3>
+        <ul>
+          <li><strong>F-TH 는 “겨우 닫힌 해”다</strong>: M<sub>max</sub> 10.183(여유 0.183) · h<sub>max</sub> 60.48 km(여유 0.48 km) · v<sub>lof</sub> 358.2 km/h(여유 1.8) · T/W 0.562(여유 0.012). 8종 민감도 3/9 PASS · 최악 combined 9.856 · h 59.54 km. 열 관리 항목 하나만 조금 보수적으로 잡아도(“q<sub>wall</sub> 2.0 MW/m²”면 M 8.63) 무너진다. <strong>“닫혔다”를 “여유가 생겼다”로 읽으면 안 된다.</strong></li>
+          <li><strong>Bartz · T<sub>wg</sub> · Δh 가 최대 불확실성</strong>: q<sub>wall</sub> 은 1차 상관식(유효 물성) 추정으로 ±2배가 가능하다. q<sub>wall</sub> 0.5→2.0 MW/m² 에서 과잉 0.8→81.2 kg, M<sub>max</sub> 10.019→8.628. Δh 2.6→3.4 MJ/kg 에서 과잉 37.1→21.4 kg. T<sub>wg</sub> 700→1,000 K 에서 과잉 34.4→17.3 kg. <strong>연소기 열유속 실험(또는 CFD) 없이는 방향성 판단만 가능</strong>하다.</li>
+          <li><strong>1-D TPS 의 가정</strong>: 부위별 k(1·0.40·0.35·0.18·0.08·0.15)는 p21-ch12 의 1차 배분을 그대로 썼고, “그 부위가 전 비행 q(t) 를 그대로 받는다”고 봤다(보수적). 배면 450 K 도 가정(500 K 이면 62.0, 600 K 이면 56.2 kg). 에어로겔 블랭킷은 고온 접촉면 한계로 실제로는 세라믹 파이버+에어로겔 다층이어야 할 수 있다 — 1층 등가 물성으로 다뤘다.</li>
+          <li><strong>qcap 은 재진입 후반의 일</strong>: qcap 은 stage 6(재진입) 만 바꾼다 — M<sub>max</sub> · h<sub>max</sub> 에는 영향 0. 대신 착지 거리가 1,028 → 1,668 km 로 밀리고(⑥·⑤ 모두 같은 비행), 양력 포화 93 s · α 40° · n 3 g 이 걸린다. α &gt; 12° 수정 뉴턴 확장은 p21-ch12 와 같은 1차 모델이다.</li>
+          <li><strong>상승 구간 가열도 무시할 수 없다</strong>: Q<sub>total</sub> 682.5 중 <strong>상승(발사~정점)이 184.9 MJ/m²(27 %)</strong>, 재진입 497.6. M 9~10 에서 25 km 를 지나는 로켓 상단 구간의 q<sub>w</sub>(25 mm) 0.7 MW/m² 가 그것이다 — “재진입만이 아니다”.</li>
+          <li><strong>G-TH 는 플랩을 유지했다</strong>: ⑤ G 는 플랩 없는 해(CL<sub>max</sub> 0.70)였지만, 이 장의 G-TH 는 대차 400 km/h 기준에 <strong>플랩 0.94</strong> 를 함께 썼다(무플랩 + 열 관리는 탐색 범위에서 닫히지 않았다). “대차 계열”의 정의는 타이어(400 km/h)다.</li>
+          <li><strong>함께 보지 않은 것</strong>: ⑤의 설계 창 F2~F4 같은 “인접 설계점 군(群)”, 가혹 5중, 6-DOF 자세, 구조 열응력 · 열팽창 · TPS 박리, 실물 열시험은 이 장에서 다루지 않았다. 특히 F-TH 는 여유가 없어 <strong>설계 창이 한 점</strong>으로 좁아졌다.</li>
+          <li><strong>다음 권고</strong>: ① 연소기 q<sub>wall</sub> 실측·CFD 로 Bartz 가정 확인(최우선 — 과잉 28.8 kg 이 M<sub>max</sub> 0.6 을 좌우), ② 냉각 면적·유량 최적화(노즐 냉각 제외·T<sub>wg</sub> 상향·에어로겔 두께) 로 과잉 10 kg 이하를 노린다, ③ qcap 을 1.6 MW/m² 로 완화하면 TPS 65.0 kg · T<sub>rad</sub> 2,368 K — UHTC 한계 안에서 질량을 조금 더 줄일 수 있다, ④ “플랩 0.94 · 2.16 배 날개 · ×1.76 유로” 는 ⑤ F 에서 크게 바뀐 설계 결정이므로 풍동·구조 검증이 필요하다.</li>
+        </ul>
+        <div class="callout"><strong>재현 명령 (번들 안에서)</strong><br>1) <code>cd ch2-thermal-20270102</code> → <code>python3 run_verify_thermal.py</code> (표준 라이브러리만 · 약 99 s → results.json · profiles.json · report.md)<br>2) (선택) <code>python3 make_chart.py</code> → <code>ch2-thermal-20270102.png</code> (matplotlib + 한글 폰트)<br>3) 기대값: digest <code>8430a28bdc11a2b5353ce792d70ffc48324d77bef8cbc7e622c848b9211d481b</code> · results.json SHA-256 <code>93ddca821fde988642cb78a1b95ec8029ae0c32a3b49aab58efd522e73b79242</code> · report.md <code>a49a5ed57d44e16fbeb86f3982b1d59814127794b59389cb7f20e42058e55032</code></div>
+
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch24.html">별도 장 ⑤(2027-01-02). 뮤우 5대 지적 완결 — 0 km 연속 상승 · 예비 10.515 kg · D=0: 표준 360 km/h 닫힌 해 F</a> · <a href="p21-ch12.html">실현형 3장(2026-12-25). 둔두 25 mm · 재진입 15~16 MW/m² TPS · TVC ±8°</a> · <a href="p21-ch13.html">비교 1장. 기체 형상 정의서 v0.2 (R_n 25 mm · 립 · SERN 치수)</a> · <a href="p21-ch18.html">비교 3장. 가변 흡입구 상세 설계 (목 폭 330 mm)</a> · <a href="p21-ch02.html">축소형 4장. JP-7 연료 전략 (Δh 3.0 MJ/kg)</a> · <a href="p21-ch23.html">별도 장 ④. 통합 4모드 검증</a></p>
+        <p class="sources"><strong>문헌 출처</strong> — Sutton &amp; Graves (1971) NASA TR R-376 (Sutton–Graves 정체점 열유속) · Bartz, D. R. (1957), <em>Jet Propulsion</em> 27, 49–51 (로켓 노즐 대류 열전달) · Sutton &amp; Biblarz, <em>Rocket Propulsion Elements</em>, 8th ed., Eq. 8-22 · Anderson, <em>Hypersonic and High-Temperature Gas Dynamics</em>, 3rd ed. (수정 뉴턴) · X-51A JP-7 재생냉각·흡열 분해 공개 문헌 (2.6~3.4 MJ/kg 범위) · p21-ch12 재료 한계(UHTC ZrB₂–SiC 2,200~2,500 K · C/C 1,900~2,100 K · C-SiC 2,000 K · LI-900 1,533 K).</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p21-ch24.html">
+          <span class="k">이전 글</span>
+          <span class="t">★ 실현형 챌린지 별도 장 ⑤(신설 · 2027-01-02). [챌린지 2-7] 뮤우 5대 지적 완결 — 0 km 연속 상승 · 예비 10.515 kg · D=0: 표준 360 km/h 닫힌 해 F (M 10.45 · h 65.6 km)</span>
+        </a>
+        <a class="next" href="p21-ch13.html">
+          <span class="k">다음 글</span>
+          <span class="t">★ 축소형 vs 실현형 비교 1장(구 13장, 초안). 기체 형상 정의서 v0.2 — 3면도 · 치수선 · AR 1.65 정합 &amp; 3D 외형(STL/OBJ)</span>
+        </a>
+      </nav>
+      <p style="font-size:13px;color:var(--ink-muted)"><strong>변경 기록 · 2027-01-02</strong> — 별도 장 ⑥ 신설(열 관리 통합). 둔두 R<sub>n</sub> 2 mm → 25 mm 통일 · 재진입 qcap(1.30 MW/m² · α ≤ 40°) · 부위별 1-D TPS(에어로겔 65.76 kg · Δm<sub>TPS</sub> +9.85) · JP-7 재생냉각(Bartz · 과잉 28.84 kg)을 3-DOF 에 넣어, F+열(무조정) M 9.581 FAIL → 최소 조정 해 F-TH(M 10.183 · h 60.48 km · 358.2 km/h · 중단 2.77 km · T/W 0.562)·G-TH(10.195 · 60.37 km · 361.5 km/h)를 도출. 8종 민감도 3/9 PASS(정직 기록). 자립 재현 번들 ch2-thermal-20270102 · 그림 25-1 · 표 25-1~25-15 · 감사 체크리스트 [A]~[N].</p>
+</article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
