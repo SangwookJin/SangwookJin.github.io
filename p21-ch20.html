@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>★ 실현형 챌린지 별도 장 ①(신설 · 2027-01-02). 정식 4모드 3-DOF 검증 — AB 터보젯 → 터보램제트 → 로켓 킥 → 이중램(DMRJ) → 로켓 상단: 세 안 모두 통과 — 바람과 불의 공학</title>
+<meta name="description" content="★ 실현형 챌린지 별도 장 ①(신설 · 2027-01-02) — 챌린지 2 정식 4모드 3-DOF 검증: AB 터보젯 → 터보램제트(M 3.2) → 로켓 킥(M 3.5, 9.0 kN·345 s 실제 적분) → 이중램(DMRJ 실측 곡선 1,000→800 s) → 로켓 상단. 세 안 모두 통과 — ① m0 687.7 kg M_max 10.696 h_max 74.45 km · ② 700.0 kg 10.797·74.75 km · ③ 705.5 kg 10.772·74.19 km, 8종 보수 민감도 24케이스 전부 PASS(복합 보수 10.29~10.40, 가혹 5중 9.60~9.71만 FAIL). 1차 근사의 죽은 질량 오류 제거(킥 추진제 23.94 kg 실제 배출), C3 재판정 PASS, 기준선 8.11·53.66 FAIL. 질량 내역·타임라인·민감도·감사 체크리스트 A~F·재현 스크립트(ch2_verify_4mode_20270102.py)와 결과 JSON·그림.">
+<meta name="author" content="진상욱">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sangwookjin.github.io/p21-ch20.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="바람과 불의 공학" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="바람과 불의 공학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="★ 실현형 챌린지 별도 장 ①(신설 · 2027-01-02). 정식 4모드 3-DOF 검증 — AB 터보젯 → 터보램제트 → 로켓 킥 → 이중램(DMRJ) → 로켓 상단">
+<meta property="og:description" content="챌린지 2 정식 4모드 3-DOF 검증 — 로켓 킥을 실제로 태워 다시 적분하니 세 안 모두 통과(M_max 10.70 / 10.80 / 10.77 · h_max 74.45 / 74.75 / 74.19 km), 8종 민감도 24케이스 PASS. 질량·타임라인·감사 체크리스트·재현 스크립트.">
+<meta property="og:url" content="https://sangwookjin.github.io/p21-ch20.html">
+<meta property="og:image" content="https://sangwookjin.github.io/assets/img/ch2-4mode-verified-20270102.png">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:section" content="★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "★ 실현형 챌린지 별도 장 ①(신설 · 2027-01-02). 정식 4모드 3-DOF 검증 — AB 터보젯 → 터보램제트 → 로켓 킥 → 이중램(DMRJ) → 로켓 상단",
+  "description": "★ 실현형 챌린지 별도 장 ①(신설 · 2027-01-02) — 챌린지 2 정식 4모드 3-DOF 검증: AB 터보젯 → 터보램제트(M 3.2) → 로켓 킥(M 3.5, 9.0 kN·345 s 실제 적분) → 이중램(DMRJ 실측 곡선 1,000→800 s) → 로켓 상단. 세 안 모두 통과 — ① m0 687.7 kg M_max 10.696 h_max 74.45 km · ② 700.0 kg 10.797·74.75 km · ③ 705.5 kg 10.772·74.19 km, 8종 보수 민감도 24케이스 전부 PASS(복합 보수 10.29~10.40, 가혹 5중 9.60~9.71만 FAIL). 1차 근사의 죽은 질량 오류 제거(킥 추진제 23.94 kg 실제 배출), C3 재판정 PASS, 기준선 8.11·53.66 FAIL. 질량 내역·타임라인·민감도·감사 체크리스트 A~F·재현 스크립트(ch2_verify_4mode_20270102.py)와 결과 JSON·그림.",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://sangwookjin.github.io/p21-ch20.html",
+  "mainEntityOfPage": "https://sangwookjin.github.io/p21-ch20.html",
+  "image": "https://sangwookjin.github.io/assets/img/ch2-4mode-verified-20270102.png",
+  "articleSection": "★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급",
+  "author": {
+    "@type": "Person",
+    "name": "진상욱",
+    "url": "https://github.com/SangwookJin"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "바람과 불의 공학 — 열·유체에서 하늘과 우주까지",
+    "url": "https://sangwookjin.github.io/"
+  }
+}
+</script>
+</head>
+<body class="is-article">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">총서</span>
+      <span class="brand__title">바람과 불의 공학</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">홈</a>
+      <a href="prologue.html">프롤로그</a>
+      <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a>
+      <a href="https://github.com/SangwookJin" rel="me noopener">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="어두운 화면으로 전환">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.7A8.6 8.6 0 1 1 9.3 3.5a6.9 6.9 0 0 0 11.2 11.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <article>
+      <header class="article-head">
+        <nav class="breadcrumb" aria-label="계층 위치">
+          <a href="index.html">바람과 불의 공학</a><span class="sep" aria-hidden="true">›</span><a href="index.html#book-fullscale">★ 실현형 챌린지</a><span class="sep" aria-hidden="true">›</span><a href="index.html#p21f-outline">★ 실현형 챌린지 · 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 480~503.8 kg급</a>
+        </nav>
+        <p class="eyebrow">★ 실현형 챌린지 — 가상 단일기체 AB 터보젯 TRBCC · 60 km · M 10 · 별도 장 ①(신설 · 2027-01-02) (궤적 검증)</p>
+        <span class="chip">★ 실현형 챌린지 · 별도 장 ① · 궤적 검증</span>
+        <h1>정식 4모드 3-DOF 검증 — <span style="white-space:nowrap">AB 터보젯 → 터보램제트 → 로켓 킥 →</span> <span style="white-space:nowrap">이중램(DMRJ) → 로켓 상단:</span> 세 안 모두 통과했다</h1>
+        <div class="article-meta">
+          <span>2027. 1. 2.</span>
+          <span>약 30분</span>
+          <span>진상욱</span>
+        </div>
+        <p class="article-lead">2027-01-02 하루 동안 챌린지 2의 궤적 계산은 여러 번 다시 쓰였다 — 연료를 <strong>JP-7/LOX 단독</strong>으로 확정하고, 날개 면적을 <strong>k<sub>S</sub> 1.65</strong>로 키워 이륙 제약을 풀고, 이중램(DMRJ)의 비추력을 실측에 맞춰 <strong>1,740~1,990 s → 800~1,000 s</strong>로 내렸다. 그 결과는 3장(<a href="p21-ch12.html">p21-ch12</a>) 뒤에 덧붙이지 않고 <strong>별도 장</strong>으로 뗐다. 이 장은 그 최종 검증 — <strong>로켓 킥을 실제로 태워 시간 적분하는 정식 4모드 3-DOF 적분기</strong>로 다시 계산한 결과다. <strong>세 안 모두 목표(M 10.0 · 60 km)를 통과했고, 요구된 8종 보수 민감도 24케이스도 전부 통과</strong>했다. 다만 정직하게 말하면 <strong>소진 시점의 에너지 여유는 사실상 0</strong>이고, 정점에서 보이는 <strong>M 10.70~10.80</strong> 은 상승 중 음속이 314 → 289 m/s 로 줄어서 얻는 값이다.</p>
+      </header>
+
+      <div class="prose">
+
+        <div class="callout">
+          <strong>먼저 읽을 것 — 이 장의 줄임 표기와 쉬운 말</strong><br>
+          · <strong>AB 터보젯</strong> — 애프터버너(Afterburner, 배기 뒤에 연료를 더 태워 밀어 주는 장치)를 켠 터보제트<br>
+          · <strong>터보램제트(TRJ)</strong> — 터보제트와 램제트를 한 몸으로 쓰는 엔진(터보램제트, Turboramjet). 여기서는 M 2.50 → 3.20<br>
+          · <strong>로켓 킥</strong> — 램제트가 켜지기 전 공백(M 3.20 → 3.50)을 메우는 9.0 kN 상단 로켓 점화(9초 남짓)<br>
+          · <strong>이중램(DMRJ)</strong> — 아음속 연소와 초음속 연소를 한 연소기에서 겸하는 램제트(Dual-Mode Ramjet). 여기서는 M 3.50 → JP-7 소진<br>
+          · <strong>로켓 상단</strong> — 위 연소가 끝난 뒤 남은 로켓 추진제로 다시 올라가는 단계<br>
+          · <strong>비추력 I<sub>sp</sub></strong> — 연료 1 kg의 무게(1 kgf)가 1초 동안 내는 추력 [s]. 클수록 연료를 적게 먹는다<br>
+          · <strong>로켓 추진제 P +120 kg</strong> — 액체 산소와 JP-7 을 합친 <em>로켓용</em> 추진제를 기준 148.97 kg 에 더한 양(합계 269 kg). 표의 “P”는 이 값<br>
+          · <strong>공중흡입 JP-7 +30 kg</strong> — 로켓용이 아니라 <em>공기흡입 엔진</em>이 태우는 JP-7 을 기준 87.47 kg 에 더한 양(합계 117.47 kg)<br>
+          · <strong>건조 질량 D −20 kg</strong> — 연료·추진제를 뺀 기체 자체의 질량을 기준 233.01 kg 에서 줄여 보는 <em>가정</em>값<br>
+          · <strong>k<sub>S</sub> = S/S<sub>0</sub></strong> — 날개 면적을 기준(1.0375 m²)의 몇 배로 키웠는가(여기서는 1.65배 → 1.7119 m²)<br>
+          · <strong>T/W</strong> — 이륙 순간 추력 ÷ 무게(무게는 질량 × g). 하한 0.55. <strong>동압 q</strong> — ½ρV² (공기의 세게 누르는 정도). <strong>정온도 T₀</strong> — 본래 온도 + 움직임 열 몫
+        </div>
+
+        <h2 id="sec1">1. 결과 먼저 — 성공한 최종 4모드 궤적과 한눈 요약표</h2>
+        <p>세 안 모두 <strong>목표 M<sub>max</sub> ≥ 10.0 · h<sub>max</sub> ≥ 60.0 km</strong> 와 이륙 3제약(타이어 ≤ 427 km/h · 보수 이륙 중단 거리 ≤ 3.5 km · T/W ≥ 0.55)을 만족한다. 아래 그림의 <strong>상단 세 패널</strong>이 세 안의 고도–마하 궤적(엔진 모드별 색), <strong>하단</strong>이 민감도 감사다.</p>
+
+        <figure class="diagram sheet">
+          <img src="assets/img/ch2-4mode-verified-20270102.png" width="2788" height="1972" loading="eager" decoding="async" alt="챌린지 2 정식 4모드 3-DOF 검증: 상단 세 패널의 고도–마하 궤적(AB 터보젯, 터보램제트, 로켓 킥, 이중램 DMRJ, 로켓 상단, 무추력 정점, 재진입)과 하단의 민감도 M_max 막대 3안 × 8종 + 참고 가혹">
+          <figcaption>그림 20-1. <strong>성공한 최종 4모드 3-DOF 궤적(상단)과 민감도 M<sub>max</sub> 감사(하단)</strong> — ① 더 가벼운 안(m0 687.7 kg · M<sub>max</sub> 10.70 · h<sub>max</sub> 74.45 km) · ② 중간 여유 안(700.0 kg · 10.80 · 74.75 km) · ③ 이중램 최대 안(705.5 kg · 10.77 · 74.19 km). 별표는 목표점 (M 10, 60 km), 빨간 실선은 목표 M 10.0, 해칭 막대는 참고용 가혹 5중 복합. 자체 계산(<code>ch2_verify_4mode_20270102.py</code>) · 자체 그래프.</figcaption>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 20-1. 통과 3안 한눈 요약 (명목 · 전부 3-DOF 실제 재적분)</caption>
+            <thead><tr><th>구분</th><th>① 더 가벼운 안</th><th>② 중간 여유 안</th><th>③ 이중램 최대 안</th></tr></thead>
+            <tbody>
+              <tr><th>설계 요약</th><td>k<sub>S</sub> 1.65 · 공기흡입 유로·AB ×1.30 · 로켓 9.0 kN·345 s · 건조 −20 kg · <strong>로켓 추진제 +120 kg</strong>(총 269 kg) · <strong>공중흡입 JP-7 +30 kg</strong>(총 117.5 kg) · 전환 목표 M 4.8</td><td>①과 같되 <strong>로켓 추진제 +130 kg</strong>(총 279 kg) · 전환 목표 M 4.9 · 건조 −20 kg</td><td>k<sub>S</sub> 1.65 · ×1.30 · 9.0 kN·345 s · 건조 −15 kg · <strong>로켓 추진제 +120 kg</strong>(총 269 kg) · <strong>공중흡입 JP-7 +40 kg</strong>(총 127.5 kg) · 전환 목표 M 5.0</td></tr>
+              <tr><th>이륙 질량 m<sub>0</sub> (활주 연료 포함)</th><td><strong>687.7 kg</strong></td><td><strong>700.0 kg</strong></td><td><strong>705.5 kg</strong></td></tr>
+              <tr><th>건조 질량</th><td>288.2 kg</td><td>290.2 kg</td><td>295.4 kg</td></tr>
+              <tr><th>이륙 속도 (타이어 한계 427 km/h)</th><td>379.0 km/h</td><td>382.4 km/h</td><td>383.9 km/h</td></tr>
+              <tr><th>보수 이륙 중단 거리 (μ 0.30·반응 1 s, 한계 3.5 km)</th><td><strong>2.94 km</strong></td><td><strong>3.01 km</strong></td><td><strong>3.04 km</strong></td></tr>
+              <tr><th>T/W (한계 ≥ 0.55)</th><td>0.657</td><td>0.646</td><td>0.641</td></tr>
+              <tr><th><strong>최고 마하수 M<sub>max</sub></strong></th><td><strong>10.696</strong></td><td><strong>10.797</strong></td><td><strong>10.772</strong></td></tr>
+              <tr><th><strong>최고 고도 h<sub>max</sub></strong></th><td><strong>74.45 km</strong></td><td><strong>74.75 km</strong></td><td><strong>74.19 km</strong></td></tr>
+              <tr><th>소진(로켓 상단 연소 종료) 시점</th><td>t 340.5 s · M 10.00 · h 60.0 km</td><td>t 341.6 s · M 10.10 · h 60.4 km</td><td>t 356.1 s · M 10.10 · h 60.3 km</td></tr>
+              <tr><th>이중램(DMRJ) 종료 (JP-7 소진)</th><td>M 4.71 · h 26.7 km · t 248.3 s</td><td>M 4.66 · h 26.6 km · t 245.7 s</td><td>M 4.93 · h 27.3 km · t 264.1 s</td></tr>
+              <tr><th>로켓 킥 추진제 / 시간</th><td>23.94 kg / 9.00 s</td><td>24.34 kg / 9.15 s</td><td>24.74 kg / 9.30 s</td></tr>
+              <tr><th>재진입 최대 동압 / 착지</th><td>215.5 kPa @16.5 km · 착지 1,028 km · 9.2 m/s</td><td>218.5 kPa @16.5 km · 1,037 km · 9.2 m/s</td><td>222.4 kPa @16.3 km · 1,055 km · 9.3 m/s</td></tr>
+              <tr><th><strong>판정 (M<sub>max</sub>·h<sub>max</sub>·이륙 3제약)</strong></th><td><strong>PASS</strong></td><td><strong>PASS</strong></td><td><strong>PASS</strong></td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <ul>
+          <li><strong>세 안 모두</strong> 이륙 3제약, 목표(M<sub>max</sub> ≥ 10.0 · h<sub>max</sub> ≥ 60.0 km), 그리고 <strong>요구 8종 민감도 24케이스 전부 PASS</strong>.</li>
+          <li>소진 시점에 JP-7·로켓 추진제가 <strong>모두 0</strong>으로 떨어지며(잔량 0), 그 직후 무추력 정점 상승에서 h<sub>max</sub>·M<sub>max</sub> 에 도달한다.</li>
+          <li>그림 하단: 8종 민감도 중 가장 나쁜 <strong>복합 보수</strong>에서도 M<sub>max</sub> <strong>10.29 / 10.36 / 10.40</strong>, h<sub>max</sub> <strong>72.1 / 72.3 / 72.0 km</strong> 로 통과. 요구 외 참고로 돌린 <strong>가혹 5중 복합</strong>(항력 +10 % · AB 18 kg/kN · 로켓 4 kg/kN · TPS 35 kg/m² · DMRJ −10 % 동시)에서만 M<sub>max</sub> <strong>9.60 / 9.68 / 9.71</strong>, h<sub>max</sub> <strong>68.6 / 68.9 / 68.7 km</strong> 로 탈락한다(파괴 한계점).</li>
+          <li><strong>권고</strong>: 기준안은 <strong>① 더 가벼운 안</strong>(m<sub>0</sub> 687.7 kg). 여유를 조금 더 두려면 ②(+10 kg, M<sub>max</sub> +0.10), 이중램 구간을 길게 보여 주는 데모 목적이면 ③(DMRJ M 4.93까지).</li>
+        </ul>
+
+        <h2 id="sec2">2. 상세 변경 이력 — 무엇이 왜 어떻게 바뀌었나</h2>
+        <div class="callout" id="sec0-change">
+          <b>변경 기록 · 2027-01-02 — 별도 장 ① 신설(정식 4모드 3-DOF 검증)</b><br>
+          <strong>이유</strong> — 같은 날 3장(<a href="p21-ch12.html">p21-ch12</a>) 뒤에 궤적 검토가 여러 겹으로 쌓였다(JP-7 단독 확정 · 날개 면적 확대 · DMRJ 비추력 재판정 · 정식 4모드). 사용자 지시에 따라 3장 본문은 건드리지 않고 <strong>별도 장</strong>으로 분리했다(URL <code>p21-ch20.html</code> 신규, 총 266편).<br>
+          <strong>이전 값 → 새 값</strong> — 1차 4모드 근사(무연료 건너뛰기) ① 10.04 · 69.7 km → 정식 4모드 <strong>10.696 · 74.45 km</strong>. 차이의 원인은 <strong>질량 처리 한 가지</strong>: 1차 근사는 킥 추진제 23.7 kg 을 계산으로만 빼고 건조 쪽에 더해 전 비행 동안 죽은 질량으로 달고 갔다. 정식 4모드는 킥 구간에서 실제 로켓(9.0 kN·345 s)으로 9.0초 동안 태워 배출한다. 그 결과 소진 시 질량이 23.94 kg 가벼워져 상단 로켓 ΔV +약 120 m/s, M<sub>max</sub> +0.66 · h<sub>max</sub> +4.7 km 가 됐다.<br>
+          <strong>정직한 재판정</strong> — 1차에서 “C3 탈락(9.75)”으로 적었던 C3 그대로(로켓 추진제 +150 kg · 공중흡입 JP-7 +15 kg)는 정식 4모드에서 <strong>10.435 · 73.35 km 로 통과</strong>한다. 다만 JP-7 이 M 4.16 에서 먼저 소진돼 이중램 역할이 작고, 이륙 질량 705.8 kg 으로 ①보다 18 kg 무거우며 M<sub>max</sub> 도 ①보다 0.26 낮아 3안 선정은 유지한다(참고 대조로만 기록).
+        </div>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 20-2. 2026-12-25 ~ 2027-01-02 상세 변경 이력</caption>
+            <thead><tr><th>시점</th><th>변경</th><th>왜 바뀌었나 (근거·수치)</th></tr></thead>
+            <tbody>
+              <tr><td>2026-12-25~26</td><td><strong>단일기체 AB 터보젯 TRBCC 기준선 480 kg급</strong>에서 출발. 기준선 480 kg 은 정점 58.80 km · M 9.52 로 60 km 에 1.2 km 미달. 상단 로켓 TVC ±8° 를 넣은 닫힌 해 A(503.8 kg)가 M 10.008 · 64.13 km, JP-7/GOX RDE 338 s 를 넣은 B′(496.4 kg)가 M 10.014 · 64.27 km 로 통과.</td><td>60 km·M 10 목표에 대해 기준선이 미달 → 여유를 만드는 조합이 필요해짐. 이때는 메탄 계열 검토가 섞여 있었음.</td></tr>
+              <tr><td>2026-12-26</td><td><strong>연료를 메탄 → JP-7(케로신계)로 전환</strong>해 전 챌린지 재검토.</td><td>사용자가 “실제 적용 가능한 케로신 계열, 특히 JP-7”으로 확정.</td></tr>
+              <tr><td>2026-12-28</td><td><strong>DMRJ M 2.5 시동 불가</strong>를 최우선 문제로 확정: M 2.5 정체온도 T<sub>0</sub> = 487.5 K(214 °C) &lt; JP-7 자발화 555 K(282 °C). J58 실재 기준선(M 0~3.2, M 2.2 블리드 바이패스, M 3.2 순항 Isp ≈ 1,900 s) 확인 → <strong>M 2.5~3.5 천이 공백</strong>이 개선 출발점.</td><td>DMRJ 를 M 2.5 에서 켜는 것은 물리적으로 불가능. 이번 4모드의 <strong>TRJ 상한 M 3.2</strong>와 <strong>로켓 킥 M 3.2→3.5</strong>의 직접 근거.</td></tr>
+              <tr><td>2027-01-02 (정합성·활주)</td><td><strong>모선 투하 폐기 → 자력 이륙 확정</strong>. 활주를 무항력·무마찰 이상치(1.08 km·18.3 s)에서 <strong>RK4(공기항력·구름마찰·로테이션 포함)</strong>로 재계산. 기준 528 kg(W/S 508.9 kg/m²)에서 이륙 429 km/h·보수 중단 3.17~3.78 km 로 <strong>타이어 427 km/h·중단 3.5 km 제약 위반</strong> 확인.</td><td>옛 본문 “이륙 T/W 0.63으로는 지상 이륙 불가 → 모선 투하 필요”를 정정. 모선 투하는 불가·폐기, 병목은 <strong>날개 하중(W/S)</strong>.</td></tr>
+              <tr><td>2027-01-02 (JP-7 단독 확정)</td><td><strong>“연료는 JP-7으로만”</strong> — 메탄 계열 조합 제외, JP-7 단독 기준으로 확정. JP-7 단독 연료 증량의 정밀 재계산: 마진 0(① +112 m/s)에는 로켓 추진제 +20.2 kg, +50(② +162 m/s)에는 +29.6 kg 이 필요하나 <strong>타이어·중단 제약을 지키려면 건조 −30~−41 kg(11.7~15.9 %)이 필요</strong>해 물리적으로 성립 곤란. Isp 1,500 s 캡 기준은 연료 단독 불가.</td><td>“무조건 물리적으로 타당해야 해” 원칙. 질량 상한(중단 3.5 km → m<sub>0</sub> ≤ 504.6 kg)이 추진제 증량을 상쇄.</td></tr>
+              <tr><td>2027-01-02 (날개 면적 확대)</td><td><strong>기체 스케일 재설계(k<sub>S</sub> = S/S<sub>0</sub>)</strong> — 날개 구조/TPS 질량 25 kg/m²(낙관 15·보수 35), 항력 재스케일(f<sub>w</sub> 0.30), 활주 질량 고정점 반복 수렴. k<sub>S</sub> = 1.65 에서 이륙 379~384 km/h · 중단 2.94~3.04 km · T/W 0.64~0.66 으로 <strong>세 제약 동시 만족</strong>.</td><td>날개만 키우면 날개 질량·항력 대가가 붙지만, 이륙 제약을 푸는 유일한 물리적 창이 열림.</td></tr>
+              <tr><td>2027-01-02 (DMRJ Isp 문헌 검증)</td><td>모델 Isp 1,740~1,990 s 는 <strong>실측의 2.1~2.5배 과대</strong>로 판정. 실측 반영 곡선 <strong>DMRJ_CURVE</strong> 채택: M 3.5 1,000 s, 4.0 <strong>967 s</strong>, 4.5 880 s, 5.0~5.5 <strong>800 s</strong>, 6.0 790 s, 6.5 750 s. 근거 Byun &amp; Kim (2026, AST 176, 112144) · Byun &amp; Choi (2026, JPP 42(4) 558–573) · Jin et al. (2024, ETFS 111050). 3-DOF 상대 점검에서 Δv 적자 <strong>−460~−510 m/s</strong> 확인.</td><td>실측과 모델의 2배 차이를 그대로 쓰면 “억지 통과”가 됨. 적자를 메우려면 <strong>조기 전환(M 4.7~4.8) + 건조 절감 + k<sub>S</sub> 확대 + 로켓 추진제 증량</strong> 조합이 필요 → 후보 도출.</td></tr>
+              <tr><td>2027-01-02 (1차 4모드 검산)</td><td>4모드 순서를 처음 적용해 <strong>임시 근사</strong>로 계산: DMRJ 곡선에 M 3.21~3.49 구간 <strong>Isp 50,000 s</strong>를 끼워 무연료로 건너뛰고, 킥 추진제는 치올콥스키(Δv 140 m/s)로 미리 계산해 상단 추진제에서 차감·건조에 가산. 결과 ① 10.04·69.7 / ② 10.11·69.8 / ③ 10.12·69.5, <strong>C3 그대로는 9.75·68.5로 탈락</strong>.</td><td>빠른 후보 선별용. 그러나 <strong>킥 추진제를 소진 후에도 죽은 질량으로 싣는</strong> 근사 오류가 있어 정식 재적분 필요 → 이번 작업.</td></tr>
+              <tr><td>2027-01-02 (<strong>이번: 정식 4모드</strong>)</td><td><strong>Isp 50,000 s 트릭 완전 제거.</strong> <code>traj3_mod.Sim</code> 을 상속한 <strong>Sim4</strong> 로 AB 터보젯 → 터보램제트(M 2.5→3.2) → <strong>로켓 킥(M 3.2→3.5, 실제 9.0 kN·345 s)</strong> → DMRJ(M 3.5→전환, JP-7 소진까지) → 로켓 상단을 모두 시간 적분. <strong>킥 추진제 23.94 / 24.34 / 24.74 kg</strong>(1차 23.70 / 24.18 / 24.40과 +0.24 / +0.16 / +0.34 kg 차이; 실제 ΔV 90.9~91.8 m/s, 이상 ΔV 139.1~140.2 m/s, 손실 48.1~48.5 m/s). 결과 <strong>① 10.696·74.45 / ② 10.797·74.75 / ③ 10.772·74.19</strong>.</td><td>1차 근사의 죽은 질량 오류 제거.</td></tr>
+              <tr><td>2027-01-02 (C3 재판정)</td><td><strong>C3 그대로</strong>(로켓 추진제 +150 kg · 공중흡입 JP-7 +15 kg · 건조 −20 kg · 전환 목표 M 4.8)를 정식 4모드로 재적분 → <strong>M 10.435 · h 73.35 km PASS</strong>. 1차의 “탈락(9.75)”은 근사 오류의 산물.</td><td>정직한 재판정. 다만 JP-7 이 M 4.16 에서 소진돼 DMRJ 역할이 작고, 이륙 질량 705.8 kg·M<sub>max</sub> −0.26 으로 3안 선정은 유지.</td></tr>
+              <tr><td>2027-01-02 (기존 기준선 대조)</td><td>기존 기준선(k<sub>S</sub> 1.0 · ×1.0 · 4.8 kN/330 s · 개조 없음)을 정식 4모드로 적분 → <strong>M 8.11 · h 53.66 km FAIL</strong>(1차 7.97·51.9 와 같은 결론).</td><td>개조(3안)의 필요성 재확인.</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 20-3. 직전 1차 근사(무연료 건너뛰기) 대비 정식 4모드 차이</caption>
+            <thead><tr><th>항목</th><th>① 1차</th><th>① 정식</th><th>② 1차</th><th>② 정식</th><th>③ 1차</th><th>③ 정식</th></tr></thead>
+            <tbody>
+              <tr><th>이륙 질량 m<sub>0</sub> (kg)</th><td>687.7</td><td>687.7</td><td>700.0</td><td>700.0</td><td>705.5</td><td>705.5</td></tr>
+              <tr><th>이륙 속도 (km/h)</th><td>379.0</td><td>379.0</td><td>382.4</td><td>382.4</td><td>383.9</td><td>383.9</td></tr>
+              <tr><th>보수 중단 거리 (km)</th><td>2.94</td><td>2.94</td><td>3.01</td><td>3.01</td><td>3.04</td><td>3.04</td></tr>
+              <tr><th>T/W</th><td>0.657</td><td>0.657</td><td>0.646</td><td>0.646</td><td>0.641</td><td>0.641</td></tr>
+              <tr><th><strong>킥 추진제 dm_kick (kg)</strong></th><td>23.8</td><td><strong>23.94</strong></td><td>24.2</td><td><strong>24.34</strong></td><td>24.5</td><td><strong>24.74</strong></td></tr>
+              <tr><th>로켓 상단 추진제 (kg)</th><td>245.2</td><td>245.06</td><td>254.7</td><td>254.93</td><td>244.5</td><td>244.40</td></tr>
+              <tr><th>DMRJ 끝 M</th><td>4.68</td><td>4.714</td><td>4.62</td><td>4.661</td><td>4.88</td><td>4.926</td></tr>
+              <tr><th><strong>M<sub>max</sub></strong></th><td>10.04</td><td><strong>10.696</strong></td><td>10.11</td><td><strong>10.797</strong></td><td>10.12</td><td><strong>10.772</strong></td></tr>
+              <tr><th><strong>h<sub>max</sub> (km)</strong></th><td>69.7</td><td><strong>74.45</strong></td><td>69.8</td><td><strong>74.75</strong></td><td>69.5</td><td><strong>74.19</strong></td></tr>
+              <tr><th>소진 시 질량 (kg)</th><td>312.0 (건조+킥 추진제)</td><td><strong>288.2 (건조)</strong></td><td>314.4</td><td><strong>290.2</strong></td><td>319.9</td><td><strong>295.4</strong></td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p><strong>차이의 원인은 질량 처리 한 가지</strong>다. 1차 근사는 킥 추진제(23.8~24.5 kg)를 미리 치올콥스키로 계산해 상단 추진제에서 빼고 <strong>건조 쪽에 더해 전 비행 동안 죽은 질량으로 달고</strong> 비행했다(킥 구간 M 3.21~3.49에는 Isp 50,000 s 를 넣어 연료 소모 ≈ 0). 정식 4모드는 킥 구간에서 <strong>실제 로켓 추력 9.0 kN·345 s 로 9.0~9.3초 동안 추진제를 태워 배출</strong>하므로, 소진 시 질량이 23.9~24.7 kg 가볍다(상단 로켓 ΔV +약 120 m/s, ① 기준). 그 결과 M<sub>max</sub> +0.66~0.69, h<sub>max</sub> +4.7~5.0 km 가 된다. 이륙 질량·속도·중단거리·T/W 는 질량식이 같아 <strong>소수점까지 동일</strong>하다(검산 일치 확인).</p>
+
+        <h2 id="sec3">3. 가정·상수·전환 규칙 — 그대로 다시 계산할 수 있게</h2>
+        <p>이 절은 <strong>다른 독립 감사자(외부 AI 에이전트 포함)</strong>가 같은 계산을 다시 돌려 교차 검증할 수 있도록 입력·규칙·수식을 전부 적는다. 스크립트는 <code>ch2_verify_4mode_20270102.py</code>, 의존 모듈은 <code>traj3_mod.py</code>, <code>aero_db_v0.1.csv</code>, <code>challenge2_baseline.json</code>, <code>takeoff_calc.py</code>, <code>wing_scale_tradeoff.py</code> 다.</p>
+
+        <h3 id="sec3-1">3-1. 가정과 상수</h3>
+        <ul>
+          <li><strong>목표·연료</strong> — 목표 <code>M_max ≥ 10.0</code>, <code>h_max ≥ 60.0 km</code>(완화 없음). 연료는 <strong>JP-7/LOX 단독</strong>(탄화수소는 JP-7 만). 엔진 사이클 연소열 <code>LHV_JP7 = 43.0 MJ/kg</code>, 문헌 Isp 환산에는 43.9 MJ/kg(환산비 0.917) 사용.</li>
+          <li><strong>기준 차량</strong>(480 kg급, 개조 전) — M0 480 kg · dry 233.013 kg · jp7 87.4717 kg · rp 148.9697 kg · L 4.463166 m · S_ref 1.037492 m² · S_wet 6.743699 m² · A_cap 0.1437193 m² · A_core 0.02176985 m² · 기준 로켓 4,800 N · Isp 330 s.</li>
+          <li><strong>대기·중력</strong> — USSA1976 8개 층(0~84.852 km). g(h) = g0·(R_E/(R_E+h))² · g0 9.80665 · R_E 6,371,000 m · R_air 287.05287 · γ 1.4 · cp 1,005 · σ 5.670374419e−8 · ε_rad 0.85. 정체점 열은 Sutton–Graves q_w = 1.83e−4·√(ρ/R_n)·V³, R_n 2 mm.</li>
+          <li><strong>엔진 상수</strong> — η_cap 0.95 · π_C 5.0 · η_C 0.80 · T_t4 1,250 K · η_T 0.86 · η_M 0.99 · π_BCC 0.95 · π_BYP 0.92 · π_AB 0.93 · T_t7,AB 1,950 K · η_B,core 0.97 · π_DMRJ 0.82 · T_t7,DMRJ 2,500 K · f_stoich 0.067 · η_N 0.95 · η_B 0.95. 손실 π_d,turbo(M) = 0.98 (M≤1) / max(0.25, 1 − 0.075(M−1)<sup>1.35</sup>), π_d,ram(M) = max(0.42, 0.92 − 0.085(M−2.5)). 포착 유량 ṁ_air = η_cap·ρ·V·A_cap, 코어 ṁ_core = min(ṁ_air, η_cap·ρ·V·A_core)(A_cap·A_core 모두 × eng_scale).</li>
+          <li><strong>질량 모델</strong> — dry = 233.013 + D + dm_w + dEng + dR + dFr + St + extra + dR_extra. dm_w = kw·S0·(k_S − 1), kw 25 kg/m²(낙관 15·보수 35) → +16.86 kg. dEng = (3.4·eng_scale − 3.4)·14 kg/kN → +14.28 kg. dFr = (F_rock − 4.8)·2 kg/kN → +8.40 kg, dR +5.0 kg. St = 0.10·(P + jp7_add). vol[L] = (P/3.5)/0.793 + (P·2.5/3.5)/1.141 + jp7_add/0.793 (O/F 2.5 · JP-7 0.793 kg/L · LOX 1.141 kg/L), extra = 0.10·vol kg, 연장 길이 ΔL = vol/1000/0.1521 m. rp_total = 148.9697 + P, jp7 = 87.4717 + jp7_add, M0 = dry + jp7 + rp_total, S_ref = S0·k_S, S_wet = 6.743699·(1 + 0.30(k_S − 1)).</li>
+          <li><strong>지상 활주</strong>(takeoff_calc · RK4 dt 0.005 s) — 해수면 ρ 1.225 · a 340.3 · g 9.78; μ_roll 0.025 · C_L,roll 0.15 · C_L,max 0.70 · K_ind 0.2473 · 로테이션 1.5 s. 정지 AB 추력 F0 = 3.4 kN × eng_scale = 4.42 kN, 유량 1.68e−4·F0[N] = 0.7426 kg/s, cd0 = 0.0325·((1−0.30)/k_S + 0.30)·cd_scale. 활주 연료 고정점 m0_to = M0 + flow·t_lof 반복 → 13.05 / 13.42 / 13.58 kg(3-DOF 장전 JP-7 과 <strong>별도 적재</strong>). 중단거리 = (x_lof + v_lof·1.0 s + v_lof²/(2·μ_brake·g))/1000, 보수 μ_brake 0.30 / 낙관 0.40. 판정: v_lof ≤ 427 km/h · stop_hi ≤ 3.5 km · T/W = F0/(m0_to·g) ≥ 0.55.</li>
+          <li><strong>3-DOF 초기조건</strong> — t 0, x 0, h 2,000 m, M 0.30, γ 0, 상태 y = [x, h, V, γ, m_jp7, m_rp], m = dry + m_jp7 + m_rp. 시간간격: 파워드 0.25 s(로켓 킥만 0.05 s), 무추력·활공 0.15 s, 낙하산 0.05 s; T_MAX 4200 s. 고전 RK4. cutoff_M = 10.15(명목 3안은 모두 추진제 소진이 먼저 일어나 컷오프 미도달).</li>
+          <li><strong>비추력 곡선</strong>(lit_fuel 방식: 추력은 모델값 유지, 연료 유량만 ff = T/(Isp_t·g0)) — TRJ_CURVE = [(2.5, 1980), (3.2, 1900)] s. <strong>DMRJ_CURVE</strong> = [(3.5, 1000), (4.0, 967), (4.5, 880), (5.0, 800), (5.2, 800), (5.5, 800), (6.0, 790), (6.5, 750)] s. M 4.0 967 s 는 Jin et al. (2024, ETFS) ASARI M 4.0 실측 환산(815~967 s, A_eff 0.95 A₄) 상단, M 5.0~5.2 ≈ 800 s 는 Byun &amp; Kim (2026, AST)·Byun &amp; Choi (2026, JPP)의 64 % C₂H₄ + 36 % CH₄ 시험(JP-7 LHV 환산)과 X-51A(2013) JP-7 비행(M 4.83~5.1 ≈ 800 s) 정합. M 3.5(1,000)·M 4.5(880)는 실측점 사이 보간·연장값(<strong>감사 항목 C</strong>).</li>
+        </ul>
+
+        <h3 id="sec3-2">3-2. 4모드 단계 전환 규칙 (stage 0~8)</h3>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 20-4. 4모드 단계 전환 규칙 — Sim4</caption>
+            <thead><tr><th>stage</th><th>이름(보고용)</th><th>시작 조건</th><th>종료·전환 조건</th><th>추진 모델 / 연료 / 통로</th></tr></thead>
+            <tbody>
+              <tr><th>0</th><td><strong>AB 터보젯</strong></td><td>t = 0 (M 0.30)</td><td>M ≥ 2.50 또는 JP-7 소진</td><td>터보젯 + 애프터버너(T_t7 ≤ 1,950 K) · JP-7 · 목표가속 a_t 5.0 m/s² · 통로 turbo_points(M 0.3 h 2.0 km … M 2.5 h 19.0 km)</td></tr>
+              <tr><th>1</th><td><strong>터보램제트</strong></td><td>M ≥ 2.50</td><td>M ≥ 3.20 또는 JP-7 소진</td><td>램제트 모델(T_t7,max 2,500 K) + TRJ_CURVE · JP-7 · a_d 6.0 m/s² · 통로 q = 30 kPa</td></tr>
+              <tr><th>2</th><td><strong>로켓 킥</strong></td><td>M ≥ 3.20</td><td>M ≥ M_kick_end(명목 3.50, 보수 3.55) 또는 로켓 추진제 소진</td><td>F 9.0 kN · Isp 345 s (ve 3,383.3 m/s, ṁ 2.6597 kg/s) · 로켓 추진제 · 통로 q = 30 kPa · dt 0.05 s</td></tr>
+              <tr><th>3</th><td><strong>이중램 DMRJ</strong></td><td>M ≥ M_kick_end</td><td>M ≥ M_hand(4.8 / 4.9 / 5.0) 또는 JP-7 소진</td><td>램제트 모델 + DMRJ_CURVE · JP-7 · a_d 6.0 · 통로 q = 30 kPa</td></tr>
+              <tr><th>4</th><td><strong>로켓 상단</strong></td><td>M ≥ M_hand 또는 JP-7 소진</td><td>M ≥ cutoff_M 10.15 또는 로켓 추진제 소진</td><td>F 9.0 kN · Isp 345 s · 로켓 추진제 · 통로 (M_hand, h_hand) → (M 10, 60 km) 직선(V 기준)</td></tr>
+              <tr><th>5</th><td>무추력 정점</td><td>위 종료</td><td>γ &lt; 0 그리고 q ≥ 2 kPa</td><td>α = 0 (RCS 자세) · 무추력</td></tr>
+              <tr><th>6</th><td>재진입 활공</td><td>stage 5 종료</td><td>M ≤ 1.0 그리고 h ≤ 12 km</td><td>γ_cmd = −8° · 하중배수 ≤ 3 g</td></tr>
+              <tr><th>7</th><td>드로그 낙하산</td><td>위 종료</td><td>h ≤ 1 km</td><td>CdA 4 m² (10 s 제곱 램프 0.03→4)</td></tr>
+              <tr><th>8</th><td>메인 낙하산</td><td>위 종료</td><td>h ≤ 0 (착지)</td><td>CdA 55 m² (4 s 제곱 램프 0.5→55)</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>전환은 시간 적분 루프의 <strong>스텝 시작 시점 상태</strong>로 판정하고 그 시각·상태를 단계 경계로 기록한다(킥 dt 0.05 s → 마하 오버슈트 ≤ 약 0.002). 단계별 추진제는 모두 상태변수 m_jp7 · m_rp 에서 직접 차감된다(공기흡입 stage 0·1·3 → m_jp7; 로켓 stage 2·4 → m_rp). <strong>죽은 질량 없음.</strong></p>
+
+        <h3 id="sec3-3">3-3. 지배방정식·유도·열 (요약)</h3>
+        <p>점질량·수직면 운동방정식(지구 곡률은 g(h) 로 반영)이다 — <code>dx/dt = V·cosγ</code>, <code>dh/dt = V·sinγ</code>, <code>dV/dt = [T_air·cosα + T_rock·cosα − D]/m − g(h)·sinγ</code>, <code>dγ/dt = [T_air·sinα + T_rock·sinα + L]/(m·V) − (g(h)/V)·cosγ</code>, <code>dm_jp7/dt = −ṁ_jp7</code>(stage 0·1·3), <code>dm_rp/dt = −F_rock/(g0·Isp)</code>(stage 2·4), m = m_dry + m_jp7 + m_rp, L = q·S_ref·C_L(M,α), D = q·S_ref·C_D(M,α), q = ½ρV², M = V/a(h).</p>
+        <p><strong>공력</strong>은 M ≤ 5 에서 <code>aero_db_v0.1.csv</code>(M 0.3~5.0 10점 × α −2~12° 8점) 쌍선형 보간, M &gt; 5 에서 aero_db_v0.2 확장식(완전난류 C_f = 0.074·Re<sup>−0.2</sup>, 기준고도 h = 30 + 7.5(M−6) km)을 쓰고 C_D 전체에 cd_scale 배율을 건다. <strong>추력</strong>은 포착 ṁ_air = η_cap·ρVA_cap, 램제트 T_t7 = T_t2 + θ(2,500 K − T_t2), f ≤ f_stoich, F = ṁ_air(1+f)V_e − ṁ_air·V, 스로틀 θ 이분탐색(18회, 최대추력이면 θ = 1), <strong>lit_fuel: T 유지 · ṁ_f = T/(Isp_t(M)·g0)</strong>, 로켓 T_rock = F_rock · ṁ_rp = F_rock/(g0·Isp).</p>
+        <p><strong>유도</strong>는 통로 추종이다 — γ_cmd = atan((dh*/dV)·a_net/V) + atan((h* − h)/T_TRACK), γ̇_cmd = clamp(0.20·(γ_cmd − γ), ±4°/s), 필요 수직력 N_req → L_req = N_req − T·sinα → C_L,req → α ∈ [−2°, 12°] (양력이 모자라면 α = 12° 로 두고 궤적을 그대로 적분 — 3-DOF 의 정직한 차이). T_TRACK 2,500 m(파워드) / 3,000 m(로켓 상단), stage 5 는 α = 0, stage 6 은 γ_cmd = −8°. <strong>킥 검증식</strong>은 ΔV_ideal = ve·ln(m_k0/m_k1), ΔV_actual = V_end − V_start, 손실 = ΔV_ideal − ΔV_actual. <strong>열</strong>은 q_w = 1.83e−4·√(ρ/R_n)·V³, T_rad = (q_w/(εσ))<sup>0.25</sup>, T₀ = T(h)·(1 + 0.2M²).</p>
+        <p><strong>수치 수렴 점검</strong> — ① 명목에서 파워드 dt 0.25 → 0.125 s 로 줄이면 M<sub>max</sub> 10.696 → 10.691(Δ −0.005), h<sub>max</sub> 74.45 → 74.43 km, 킥 추진제 23.94 → 24.07 kg(+0.13 kg, 0.5 %). 수렴 양호.</p>
+
+        <h3 id="sec3-4">3-4. 독립 감사 체크리스트 — 반드시 확인할 핵심 쟁점 6개</h3>
+        <div class="callout">
+          <strong>A. 로켓 킥의 질량·ΔV 정합성 (최우선)</strong> — ① 킥 구간(M 3.2→3.5)에서 m_rp 가 실제로 감소하며(죽은 질량으로 남지 않음) 소진 시 질량이 dry 까지 내려가는가: ① 593.73 → 569.78 kg(Δ23.94), ② 604.50 → 580.16 kg(Δ24.34), ③ 609.28 → 584.54 kg(Δ24.74). ② 검산 F·t_kick/(g0·Isp) = 9000×9.00/(9.80665×345) = 23.94 kg(①) ✓. ③ 실제 ΔV 90.92 / 90.91 / 91.79 m/s vs 이상 ΔV ve·ln(m0/m1) 139.25 / 139.05 / 140.24 m/s, 손실 48.33 / 48.14 / 48.45 m/s(항력 ≈ 25 + 중력 ≈ 15 + 곡률·자세). 같은 실제 ΔV 의 치올콥스키는 15.74 / 16.03 / 16.31 kg(손실 없이) — 실제는 손실 48 m/s 때문에 +8 kg 필요. ④ 1차 근사(23.70 / 24.18 / 24.40)와의 차이 +0.24 / +0.16 / +0.34 kg 가 타당한가. ⑤ 1차의 <strong>죽은 질량 오류</strong>: 1차는 소진 시 질량이 dry + dm_kick(312.0 / 314.4 / 319.9 kg)이었으나 정식은 dry(288.2 / 290.2 / 295.4 kg) — 이 차이가 상단 ΔV +약 120 m/s 와 M<sub>max</sub> +0.66~0.69 의 원인인가.
+        </div>
+        <div class="callout">
+          <strong>B. M<sub>max</sub> 의 정체 — “정점 마하”와 “소진 마하”를 구분할 것</strong> — 소진 시점(로켓 상단 연료 0)은 ① M 10.002 @ h 59.98 km, ② M 10.103 @ 60.41 km, ③ M 10.097 @ 60.33 km. 이후 무추력 정점 상승에서 공기가 희박해져 음속이 314 → 289 m/s 로 떨어지므로 <strong>M 은 오르고 V 는 줄어</strong> 정점에서 M<sub>max</sub> 10.696 / 10.797 / 10.772(h 74.45 / 74.75 / 74.19 km)에 이른다. h@M10 = 59.98 / 60.02 / 59.94 km, M@60 km = 10.006 / 10.029 / 10.050. → 합격 기준으로는 통과이지만 <strong>소진 시점의 에너지 잉여는 0.00~0.10 M</strong>. 민감도 케이스에서는 소진 M 이 9.72~9.98 로 내려가고 M 10 도달 고도가 60.4~66.2 km 로 올라간다. “M<sub>max</sub> 여유 0.70~0.80”을 에너지 여유로 읽으면 과대평가.
+        </div>
+        <div class="callout">
+          <strong>C. DMRJ 실측 곡선의 근거·외삽·민감도</strong> — 실측 앵커는 M 4.0 967 s(Jin et al. 2024, ETFS 111050; ASARI M 4.0, A_eff 0.95·A₄ 에서 815~967 s)와 M 5.0~5.2 ≈ 800 s(Byun &amp; Kim 2026, AST; Byun &amp; Choi 2026, JPP; 64 % C₂H₄ + 36 % CH₄ → JP-7 LHV 환산 0.917). <strong>M 3.5 = 1,000 s 는 실측점이 아니라 M 4.0 값(967 s)보다 높은 연장값</strong>이고 M 4.5 = 880 s 도 보간값이다. DMRJ 는 JP-7 의 30~35 %(35~45 kg)만 태우므로 Isp −10 % 민감도가 −0.16~−0.17 M 로 작지만, 곡선 자체의 ±15~20 % 불확실성(1D 가정)은 별도 검토 대상. 킥 종료 M 3.55 보수는 −0.02~−0.05 M.
+        </div>
+        <div class="callout">
+          <strong>D. 질량 모델·건조 절감 D 의 근거</strong> — D = −20 / −20 / −15 kg(기준 건조의 8.6 / 8.6 / 6.4 %)이 재진입 동압 285 kPa 구조·TPS 질량을 침범하지 않는지; 날개 25 kg/m²(15/35), AB 14 kg/kN(18 보수), 로켓 2 kg/kN(4 보수), 고압 로켓 +5.0 kg, 탱크 구조 10 %, 동체 연장 0.10 kg/L 의 앵커 출처. 민감도에서 가장 치명적인 두 항목은 <strong>항력 +10 %(ΔM −0.25~−0.31)</strong> 와 <strong>로켓 비질량 4 kg/kN(−0.25~−0.30)</strong>; 그다음 TPS 35 kg/m²(−0.20~−0.25), DMRJ −10 %(−0.16~−0.17), AB 18 kg/kN(−0.12~−0.16), 킥 종료 M 3.55(−0.02~−0.05).
+        </div>
+        <div class="callout">
+          <strong>E. 이륙·활주 모델의 정합성</strong> — 정지 AB 추력을 3.4 kN × 1.30 = 4.42 kN 으로 유로 확대에 비례시킨 가정, 활주 유량 1.68e−4·F = 0.7426 kg/s, 활주 연료 13.05 / 13.42 / 13.58 kg 이 3-DOF 장전 JP-7 과 별도인지, 보수 중단거리 μ 0.30·반응 1.0 s(2.94 / 3.01 / 3.04 km ≤ 3.5), cd0 스케일 f_w 0.30, 타이어 379.0 / 382.4 / 383.9 km/h ≤ 427. 최악 이륙 민감도(③+로켓 4 kg/kN): 386.3 km/h · 3.09 km · T/W 0.633 로 통과.
+        </div>
+        <div class="callout">
+          <strong>F. 재진입 열환경·자세 포화 (모델의 상속 한계)</strong> — R_n 2 mm 정체점 식으로 재진입 최대 동압 215.5 / 218.5 / 222.4 kPa(@16.5 / 16.5 / 16.3 km, M 5.67~5.71), 최대 열유속 q_w 14.35 / 14.66 / 14.78 MW/m², 복사평형 T_rad 4,154 / 4,176 / 4,185 K, 최대 전온도 T₀ 5,185 / 5,262 / 5,261 K — 앞선 3장의 <strong>25 mm 둔두 캡 기준(1.43 MW/m² · 2,335 K · 동압 285 kPa)</strong>과 크게 다르므로 TPS·구조 사이징 기준의 정합이 필요하다. α 포화(12° 고정) 시간은 총 66.4 / 68.5 / 75.1 s(AB 14.2~15.0 s · 로켓 상단 23.5~31.2 s · 재진입 28.5~28.8 s).
+        </div>
+
+        <h2 id="sec4">4. 상세 질량 내역</h2>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 20-5. 질량 내역 (명목, kg)</caption>
+            <thead><tr><th>항목</th><th>① 더 가벼운 안</th><th>② 중간 여유 안</th><th>③ 이중램 최대 안</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>기준 건조 질량</th><td>233.01</td><td>233.01</td><td>233.01</td><td>480 kg급 기준선</td></tr>
+              <tr><th>건조 절감 D</th><td>−20.00</td><td>−20.00</td><td>−15.00</td><td>경량화 가정(감사 항목 D)</td></tr>
+              <tr><th>날개 구조/TPS (25 kg/m² × ΔS 0.6744 m²)</th><td>+16.86</td><td>+16.86</td><td>+16.86</td><td>낙관 15 / 보수 35</td></tr>
+              <tr><th>AB 확대 (×1.30, 14 kg/kN × 1.02 kN)</th><td>+14.28</td><td>+14.28</td><td>+14.28</td><td>보수 18 kg/kN</td></tr>
+              <tr><th>고압 로켓 dR</th><td>+5.00</td><td>+5.00</td><td>+5.00</td><td>고압 계통 질량</td></tr>
+              <tr><th>추력 상향 dFr (4.2 kN × 2 kg/kN)</th><td>+8.40</td><td>+8.40</td><td>+8.40</td><td>보수 4 kg/kN</td></tr>
+              <tr><th>탱크 구조 (추가 추진제의 10 %)</th><td>+15.00</td><td>+16.00</td><td>+16.00</td><td>로켓 추진제 120/130/120 + JP-7 30/30/40</td></tr>
+              <tr><th>동체 연장 구조 (0.10 kg/L, 156.2/166.1/168.8 L)</th><td>+15.62</td><td>+16.61</td><td>+16.88</td><td>단면 0.1521 m², L 5.490/5.555/5.573 m</td></tr>
+              <tr><th><strong>건조 합계</strong></th><td><strong>288.17</strong></td><td><strong>290.16</strong></td><td><strong>295.43</strong></td><td></td></tr>
+              <tr><th>JP-7 장전 (3-DOF 비행분)</th><td>117.47</td><td>117.47</td><td>127.47</td><td>기준 87.47 + 30/30/40</td></tr>
+              <tr><th>로켓 추진제 합계 (JP-7+LOX, O/F 2.5)</th><td>268.97</td><td>278.97</td><td>268.97</td><td>기준 148.97 + 120/130/120</td></tr>
+              <tr><th>├ 로켓 킥 (3-DOF 적분값)</th><td>23.94</td><td>24.34</td><td>24.74</td><td>M 3.2→3.5, 9.0~9.3 s</td></tr>
+              <tr><th>└ 로켓 상단 (소모량)</th><td>245.06</td><td>254.93</td><td>244.40</td><td>잔여 전량(스텝 오버슈트 ≤ 0.3 kg 포함)</td></tr>
+              <tr><th><strong>3-DOF 시작 질량 M0</strong></th><td><strong>674.61</strong></td><td><strong>686.60</strong></td><td><strong>691.87</strong></td><td>h 2 km · M 0.30</td></tr>
+              <tr><th>활주 연료 (지상 활주, 별도 적재)</th><td>13.05</td><td>13.42</td><td>13.58</td><td>0.7426 kg/s × t_lof 17.57/18.07/18.29 s</td></tr>
+              <tr><th><strong>이륙 질량 m0</strong></th><td><strong>687.66</strong></td><td><strong>700.02</strong></td><td><strong>705.45</strong></td><td>M0 + 활주 연료</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>활주 상세: 이륙속도 379.0 / 382.4 / 383.9 km/h(실속 95.7 / 96.6 / 97.0 m/s), 활주거리 942 / 978 / 994 m(지상활주 779/812/827 m + 로테이션 1.62~1.63 s), 보수 중단거리 2.94 / 3.01 / 3.04 km(낙관 μ 0.40: 2.46 / 2.53 / 2.55 km), T/W 0.657 / 0.646 / 0.641.</p>
+
+        <h2 id="sec5">5. 단계별 타임라인 (명목)</h2>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 20-6. ① 더 가벼운 안 — 단계별 타임라인</caption>
+            <thead><tr><th>단계</th><th>시작–종료 t (s)</th><th>지속 (s)</th><th>마하 범위</th><th>고도 범위 (km)</th><th>연료/추진제 (kg)</th><th>평균 가속 (m/s²)</th><th>최대 동압 q (kPa)</th><th>평균 Isp (s)</th></tr></thead>
+            <tbody>
+              <tr><th>AB 터보젯</th><td>0.00–136.75</td><td>136.75</td><td>0.300→2.503</td><td>2.00→19.04</td><td>JP-7 68.97</td><td>4.67</td><td>36.51</td><td>1,498</td></tr>
+              <tr><th>터보램제트 (TRJ)</th><td>136.75–173.75</td><td>37.00</td><td>2.503→3.204</td><td>19.04→21.75</td><td>JP-7 11.91</td><td>5.69</td><td>30.12</td><td>1,940</td></tr>
+              <tr><th><strong>로켓 킥</strong></th><td>173.75–182.75</td><td>9.00</td><td>3.204→3.502</td><td>21.75→22.87</td><td>RP 23.94</td><td>10.10</td><td>30.23</td><td>345</td></tr>
+              <tr><th>이중램 (DMRJ)</th><td>182.75–248.25</td><td>65.50</td><td>3.502→4.714</td><td>22.87→26.74</td><td>JP-7 36.62</td><td>5.69</td><td>30.09</td><td>935</td></tr>
+              <tr><th>로켓 상단</th><td>248.25–340.50</td><td>92.25</td><td>4.714→10.002</td><td>26.74→59.98</td><td>RP 245.06</td><td>18.75</td><td>30.23</td><td>345</td></tr>
+              <tr><th>무추력 정점</th><td>340.50–455.40</td><td>114.90</td><td>10.002→9.827</td><td>59.98→57.22 (정점 74.45 @ 395.4 s)</td><td>–</td><td>−0.06</td><td>2.01</td><td>–</td></tr>
+              <tr><th>재진입 활공</th><td>455.40–611.25</td><td>155.85</td><td>9.827→1.000</td><td>57.22→9.07</td><td>–</td><td>−18.17</td><td>215.53 (@16.46 km, M 5.67)</td><td>–</td></tr>
+              <tr><th>드로그 낙하산</th><td>611.25–796.65</td><td>185.40</td><td>1.000→0.106</td><td>9.07→1.00</td><td>–</td><td>−1.45</td><td>21.29</td><td>–</td></tr>
+              <tr><th>메인 낙하산</th><td>796.65–895.35</td><td>98.70</td><td>0.106→0.027</td><td>1.00→0</td><td>–</td><td>−0.27</td><td>0.92</td><td>–</td></tr>
+              <tr><th>착지</th><td>t 895.35 s</td><td>–</td><td>–</td><td>x 1,028.2 km</td><td>–</td><td>–</td><td>–</td><td>V 9.2 m/s</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 20-7. ② 중간 여유 안 — 단계별 타임라인</caption>
+            <thead><tr><th>단계</th><th>시작–종료 t (s)</th><th>지속 (s)</th><th>마하 범위</th><th>고도 범위 (km)</th><th>연료/추진제 (kg)</th><th>평균 가속 (m/s²)</th><th>최대 동압 q (kPa)</th><th>평균 Isp (s)</th></tr></thead>
+            <tbody>
+              <tr><th>AB 터보젯</th><td>0.00–137.00</td><td>137.00</td><td>0.300→2.503</td><td>2.00→19.04</td><td>JP-7 70.04</td><td>4.66</td><td>36.59</td><td>1,495</td></tr>
+              <tr><th>터보램제트 (TRJ)</th><td>137.00–174.00</td><td>37.00</td><td>2.503→3.203</td><td>19.04→21.75</td><td>JP-7 12.05</td><td>5.68</td><td>30.12</td><td>1,940</td></tr>
+              <tr><th><strong>로켓 킥</strong></th><td>174.00–183.15</td><td>9.15</td><td>3.203→3.501</td><td>21.75→22.87</td><td>RP 24.34</td><td>9.94</td><td>30.21</td><td>345</td></tr>
+              <tr><th>이중램 (DMRJ)</th><td>183.15–245.65</td><td>62.50</td><td>3.501→4.661</td><td>22.87→26.59</td><td>JP-7 35.40</td><td>5.70</td><td>30.07</td><td>940</td></tr>
+              <tr><th>로켓 상단</th><td>245.65–341.65</td><td>96.00</td><td>4.661→10.103</td><td>26.59→60.41</td><td>RP 254.93</td><td>18.43</td><td>31.13</td><td>345</td></tr>
+              <tr><th>무추력 정점</th><td>341.65–456.55</td><td>114.90</td><td>10.103→9.913</td><td>60.41→57.36 (정점 74.75 @ 396.2 s)</td><td>–</td><td>−0.05</td><td>2.01</td><td>–</td></tr>
+              <tr><th>재진입 활공</th><td>456.55–612.25</td><td>155.70</td><td>9.913→0.999</td><td>57.36→9.02</td><td>–</td><td>−18.34</td><td>218.48 (@16.46 km, M 5.71)</td><td>–</td></tr>
+              <tr><th>드로그 낙하산</th><td>612.25–796.10</td><td>183.85</td><td>0.999→0.106</td><td>9.02→1.00</td><td>–</td><td>−1.46</td><td>21.44</td><td>–</td></tr>
+              <tr><th>메인 낙하산</th><td>796.10–894.50</td><td>98.40</td><td>0.106→0.027</td><td>1.00→0</td><td>–</td><td>−0.27</td><td>0.92</td><td>–</td></tr>
+              <tr><th>착지</th><td>t 894.50 s</td><td>–</td><td>–</td><td>x 1,036.6 km</td><td>–</td><td>–</td><td>–</td><td>V 9.2 m/s</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 20-8. ③ 이중램 최대 안 — 단계별 타임라인</caption>
+            <thead><tr><th>단계</th><th>시작–종료 t (s)</th><th>지속 (s)</th><th>마하 범위</th><th>고도 범위 (km)</th><th>연료/추진제 (kg)</th><th>평균 가속 (m/s²)</th><th>최대 동압 q (kPa)</th><th>평균 Isp (s)</th></tr></thead>
+            <tbody>
+              <tr><th>AB 터보젯</th><td>0.00–137.00</td><td>137.00</td><td>0.300→2.502</td><td>2.00→19.03</td><td>JP-7 70.48</td><td>4.66</td><td>36.63</td><td>1,494</td></tr>
+              <tr><th>터보램제트 (TRJ)</th><td>137.00–174.00</td><td>37.00</td><td>2.502→3.201</td><td>19.03→21.74</td><td>JP-7 12.12</td><td>5.68</td><td>30.12</td><td>1,940</td></tr>
+              <tr><th><strong>로켓 킥</strong></th><td>174.00–183.30</td><td>9.30</td><td>3.201→3.502</td><td>21.74→22.87</td><td>RP 24.74</td><td>9.87</td><td>30.21</td><td>345</td></tr>
+              <tr><th>이중램 (DMRJ)</th><td>183.30–264.05</td><td>80.75</td><td>3.502→4.926</td><td>22.87→27.32</td><td>JP-7 44.88</td><td>5.42</td><td>30.07</td><td>918</td></tr>
+              <tr><th>로켓 상단</th><td>264.05–356.05</td><td>92.00</td><td>4.926→10.097</td><td>27.32→60.33</td><td>RP 244.40</td><td>18.34</td><td>30.39</td><td>345</td></tr>
+              <tr><th>무추력 정점</th><td>356.05–469.15</td><td>113.10</td><td>10.097→9.908</td><td>60.33→57.31 (정점 74.19 @ 409.7 s)</td><td>–</td><td>−0.05</td><td>2.02</td><td>–</td></tr>
+              <tr><th>재진입 활공</th><td>469.15–625.45</td><td>156.30</td><td>9.908→0.999</td><td>57.31→8.89</td><td>–</td><td>−18.27</td><td>222.44 (@16.33 km, M 5.70)</td><td>–</td></tr>
+              <tr><th>드로그 낙하산</th><td>625.45–805.45</td><td>180.00</td><td>0.999→0.107</td><td>8.89→1.00</td><td>–</td><td>−1.49</td><td>21.80</td><td>–</td></tr>
+              <tr><th>메인 낙하산</th><td>805.45–902.75</td><td>97.30</td><td>0.107→0.027</td><td>1.00→0</td><td>–</td><td>−0.27</td><td>0.94</td><td>–</td></tr>
+              <tr><th>착지</th><td>t 902.75 s</td><td>–</td><td>–</td><td>x 1,055.0 km</td><td>–</td><td>–</td><td>–</td><td>V 9.3 m/s</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 20-9. 로켓 킥 상세 — 실적분 vs 치올콥스키 근사</caption>
+            <thead><tr><th>안</th><th>킥 시작 질량 (kg)</th><th>킥 종료 질량 (kg)</th><th>실제 ΔV (m/s)</th><th>이상 ΔV = ve·ln(m0/m1) (m/s)</th><th>손실 = 항력+중력 (m/s)</th><th>실제 킥 추진제 (kg)</th><th>같은 실제 ΔV의 치올콥스키 (kg)</th><th>1차 근사 dm (kg)</th></tr></thead>
+            <tbody>
+              <tr><th>①</th><td>593.73</td><td>569.78</td><td>90.92</td><td>139.25</td><td>48.33</td><td><strong>23.94</strong></td><td>15.74</td><td>23.70</td></tr>
+              <tr><th>②</th><td>604.50</td><td>580.16</td><td>90.91</td><td>139.05</td><td>48.14</td><td><strong>24.34</strong></td><td>16.03</td><td>24.18</td></tr>
+              <tr><th>③</th><td>609.28</td><td>584.54</td><td>91.79</td><td>140.24</td><td>48.45</td><td><strong>24.74</strong></td><td>16.31</td><td>24.40</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>실제 킥 추진제는 ① 23.94 kg 으로 1차 치올콥스키 근사(23.70)와 <strong>0.24 kg 차이</strong>뿐이다(1차의 Δv 140 m/s 가정이 실제 손실 48 m/s 를 포함한 139.1~140.2 m/s 와 우연히 잘 맞음). 결정적 차이는 추진제량이 아니라 <strong>그 질량을 소진 후에도 달고 날았는지(1차) vs 태워 버렸는지(정식)</strong>였다.</p>
+
+        <h2 id="sec6">6. 8종 민감도 감사 (3안 × 8종 = 24케이스, 전부 3-DOF 재적분)</h2>
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 20-10. M<sub>max</sub> (판정: 목표 10.0) — 3안 × 8종 + 참고 가혹</caption>
+            <thead><tr><th>케이스</th><th>① M<sub>max</sub></th><th>② M<sub>max</sub></th><th>③ M<sub>max</sub></th><th>판정</th></tr></thead>
+            <tbody>
+              <tr><th>1. 명목(Nominal)</th><td>10.696</td><td>10.797</td><td>10.772</td><td>PASS</td></tr>
+              <tr><th>2. 항력 C_D +10 %</th><td>10.426</td><td>10.488</td><td>10.519</td><td>PASS</td></tr>
+              <tr><th>3. AB 터보젯 비질량 보수 18 kg/kN (명목 14)</th><td>10.572</td><td>10.636</td><td>10.643</td><td>PASS</td></tr>
+              <tr><th>4. 로켓 비질량 보수 4 kg/kN (명목 2)</th><td>10.423</td><td>10.496</td><td>10.524</td><td>PASS</td></tr>
+              <tr><th>5. 날개 구조/TPS 보수 35 kg/m² (명목 25)</th><td>10.485</td><td>10.548</td><td>10.573</td><td>PASS</td></tr>
+              <tr><th>6. DMRJ Isp −10 %</th><td>10.539</td><td>10.625</td><td>10.615</td><td>PASS</td></tr>
+              <tr><th>7. 킥 종료 마하수 보수 M 3.55 (명목 3.50)</th><td>10.673</td><td>10.781</td><td>10.727</td><td>PASS</td></tr>
+              <tr><th>8. 복합 보수 (C_D +5 %, TPS 30 kg/m², 로켓 +5 kg)</th><td><strong>10.289</strong></td><td><strong>10.359</strong></td><td><strong>10.398</strong></td><td>PASS</td></tr>
+              <tr><th><em>참고: 가혹 5중 복합 (C_D+10 %·AB18·로켓4·TPS35·DMRJ−10 %)</em></th><td><em>9.597</em></td><td><em>9.677</em></td><td><em>9.705</em></td><td><em>FAIL</em></td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 20-11. h<sub>max</sub> (km) — 전 케이스 60 km 이상</caption>
+            <thead><tr><th>케이스</th><th>① h<sub>max</sub></th><th>② h<sub>max</sub></th><th>③ h<sub>max</sub></th></tr></thead>
+            <tbody>
+              <tr><th>1. 명목</th><td>74.45</td><td>74.75</td><td>74.19</td></tr>
+              <tr><th>2. C_D +10 %</th><td>73.52</td><td>73.71</td><td>73.36</td></tr>
+              <tr><th>3. AB 18 kg/kN</th><td>73.58</td><td>73.72</td><td>73.28</td></tr>
+              <tr><th>4. 로켓 4 kg/kN</th><td>72.57</td><td>72.77</td><td>72.44</td></tr>
+              <tr><th>5. TPS 35 kg/m²</th><td>72.99</td><td>73.13</td><td>72.78</td></tr>
+              <tr><th>6. DMRJ −10 %</th><td>73.99</td><td>74.27</td><td>73.79</td></tr>
+              <tr><th>7. 킥 종료 M 3.55</th><td>74.43</td><td>74.69</td><td>74.07</td></tr>
+              <tr><th>8. 복합 보수</th><td>72.11</td><td>72.33</td><td>72.03</td></tr>
+              <tr><th><em>참고: 가혹 5중</em></th><td><em>68.57</em></td><td><em>68.89</em></td><td><em>68.68</em></td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 20-12. 이륙 제약(타이어 ≤ 427 km/h · 보수 중단 ≤ 3.5 km · T/W ≥ 0.55) — 요구 24케이스 전부 통과</caption>
+            <thead><tr><th>케이스</th><th>① 이륙/중단/TW</th><th>② 이륙/중단/TW</th><th>③ 이륙/중단/TW</th></tr></thead>
+            <tbody>
+              <tr><th>명목</th><td>379.0 / 2.94 / 0.657</td><td>382.4 / 3.01 / 0.646</td><td>383.9 / 3.04 / 0.641</td></tr>
+              <tr><th>C_D +10 %</th><td>379.0 / 2.94 / 0.657</td><td>382.5 / 3.01 / 0.646</td><td>383.9 / 3.04 / 0.641</td></tr>
+              <tr><th>AB 18 kg/kN</th><td>380.2 / 2.96 / 0.653</td><td>383.6 / 3.03 / 0.642</td><td>385.1 / 3.06 / 0.637</td></tr>
+              <tr><th>로켓 4 kg/kN</th><td>381.4 / 2.99 / 0.649</td><td>384.8 / 3.06 / 0.638</td><td><strong>386.3 / 3.09 / 0.633</strong></td></tr>
+              <tr><th>TPS 35 kg/m²</th><td>381.0 / 2.98 / 0.651</td><td>384.3 / 3.05 / 0.639</td><td>385.8 / 3.08 / 0.634</td></tr>
+              <tr><th>DMRJ −10 %</th><td>379.0 / 2.94 / 0.657</td><td>382.4 / 3.01 / 0.646</td><td>383.9 / 3.04 / 0.641</td></tr>
+              <tr><th>킥 종료 M 3.55</th><td>379.0 / 2.94 / 0.657</td><td>382.4 / 3.01 / 0.646</td><td>383.9 / 3.04 / 0.641</td></tr>
+              <tr><th>복합 보수</th><td>381.4 / 2.99 / 0.649</td><td>384.8 / 3.06 / 0.638</td><td>386.3 / 3.09 / 0.633</td></tr>
+              <tr><th><em>참고 가혹 5중</em></th><td><em>384.5 / 3.05 / 0.639</em></td><td><em>387.8 / 3.13 / 0.628</em></td><td><em>389.3 / 3.16 / 0.623</em></td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <figure class="table-figure">
+          <table class="data-table">
+            <caption>표 20-13. 단일 악화폭 ΔM(= 해당 케이스 − 명목)과 병목 순위</caption>
+            <thead><tr><th>순위</th><th>항목</th><th>① ΔM</th><th>② ΔM</th><th>③ ΔM</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><th>1</th><td>항력 C_D +10 %</td><td>−0.270</td><td>−0.309</td><td>−0.253</td><td>이륙은 영향 없음(항력 계수만)</td></tr>
+              <tr><th>1</th><td>로켓 비질량 4 kg/kN (+8.4 kg)</td><td>−0.273</td><td>−0.301</td><td>−0.248</td><td>이륙 질량·중단거리도 가장 나쁨</td></tr>
+              <tr><th>3</th><td>날개 구조/TPS 35 kg/m² (+6.7 kg)</td><td>−0.211</td><td>−0.249</td><td>−0.199</td><td></td></tr>
+              <tr><th>4</th><td>DMRJ Isp −10 %</td><td>−0.157</td><td>−0.172</td><td>−0.157</td><td>DMRJ 소비 JP-7 35~45 kg</td></tr>
+              <tr><th>5</th><td>AB 비질량 18 kg/kN (+4.1 kg)</td><td>−0.124</td><td>−0.161</td><td>−0.129</td><td></td></tr>
+              <tr><th>6</th><td>킥 종료 M 3.55 (+3.6~3.7 kg)</td><td>−0.023</td><td>−0.016</td><td>−0.045</td><td>DMRJ 자발화 여유용</td></tr>
+              <tr><th>–</th><td>복합 보수 (8번)</td><td>−0.407</td><td>−0.438</td><td>−0.374</td><td>그래도 통과</td></tr>
+              <tr><th>–</th><td>참고 가혹 5중</td><td>−1.099</td><td>−1.120</td><td>−1.067</td><td><strong>탈락</strong></td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <h3 id="sec6-1">6-1. 병목 진단 — “여유 0.70~0.80 M”의 실체</h3>
+        <ul>
+          <li><strong>명목 M<sub>max</sub> 여유(+0.70 / +0.80 / +0.77)는 두꺼워 보이지만, 그 대부분은 정점 상승의 음속 감소분</strong>이다. 소진 시점 M 은 10.002 / 10.103 / 10.097 이고 소진 고도는 59.98 / 60.41 / 60.33 km 로, ①은 사실상 목표 경계(M 10 · 60 km)에 정확히 붙어 있다. 소진 후 M 10 에 도달하는 고도 h@M10 = 59.98 / 60.02 / 59.94 km, 60 km 통과 시 M 10.006 / 10.029 / 10.050.</li>
+          <li><strong>보수 조건에서는 소진 M 이 9.72~9.98 로 내려가고, M 10 은 h 60.4~66.2 km(정점 상승 중)</strong>에서 도달한다. 합격 기준(M<sub>max</sub> ≥ 10 &amp; h<sub>max</sub> ≥ 60)으로는 통과이지만 “소진 시점에 M 10 · 60 km”라는 설계점은 명목에서만 성립한다.</li>
+          <li><strong>가장 치명적인 단일 항목은 항력 C_D +10 %(ΔM −0.25~−0.31)와 로켓 비질량 4 kg/kN(−0.25~−0.30)의 공동 1위</strong>다. 둘 다 질량·항력의 ‘상시’ 손실이라 어느 구간에서나 작용한다. 반면 DMRJ Isp −10 %(−0.16~−0.17)와 킥 종료 M 3.55(−0.02~−0.05)는 DMRJ 가 태우는 JP-7 이 30~35 %뿐이고 킥 구간이 9초에 불과해 영향이 제한적이다.</li>
+          <li><strong>파괴 한계점</strong>: 단일 보수 5가지를 동시에 걸면(참고 가혹: C_D+10 %, AB 18, 로켓 4 kg/kN, TPS 35 kg/m², DMRJ −10 %) 3안 모두 M<sub>max</sub> 9.60~9.71 · h<sub>max</sub> 68.6~68.9 km 로 <strong>탈락</strong>한다. 즉 “단일 보수는 모두 견디고, 2~3개 복합(요구 8번 수준)까지 견디며, 5중 동시는 못 견딘다”가 이 설계의 경계다.</li>
+        </ul>
+
+        <h2 id="sec7">7. 남은 위험과 실무 보완 권고</h2>
+        <div class="callout">
+          <strong>핵심 위험·약점 (솔직한 진단)</strong>
+          ① <strong>소진 시점의 에너지 여유가 사실상 0</strong> — 명목 3안 모두 JP-7·로켓 추진제가 잔량 0으로 떨어지며 소진 M 10.00~10.10 에서 끝난다. 예비 추진제가 없으므로 비행 분산이 조금만 나빠도 소진 M 은 10 아래로 내려가고, M ≥ 10 은 정점 상승 구간(h 60.4~66.2 km)에서야 만난다. ② <strong>질량·비질량 가정이 가장 큰 위험</strong> — 로켓 비질량(2→4 kg/kN, +8.4 kg)과 C_D +10 % 가 각각 −0.25~−0.31 M 로 가장 치명적. ③ <strong>DMRJ 실측 곡선의 외삽과 시험 조건 차이</strong> — 실측 앵커는 M 4.0(967 s)과 M 5.0~5.2(≈800 s)뿐이고, M 3.5(1,000 s)는 실측 상한보다 높은 연장값, M 4.5(880 s)는 보간값. 시험연료는 64 % C₂H₄ + 36 % CH₄ 가스 대체연료(JP-7 LHV 환산)다. ④ <strong>재진입 열환경이 상속 한계와 불일치</strong> — R_n 2 mm 식으로 최대 열유속 14.35~14.78 MW/m², 복사평형 4,154~4,185 K, 최대 동압 215.5~222.4 kPa. 3장의 25 mm 둔두 캡·285 kPa·1.43 MW/m² 가정과 다르므로 TPS·구조 질량이 어느 기준으로 사이징됐는지 정합이 필요하다. ⑤ <strong>이륙 모델의 전제</strong> — 정지 AB 추력 4.42 kN(3.4 kN × 1.30), 세 제약 통과 여유는 타이어 ±43~48 km/h, 중단거리 ±0.46~0.56 km, T/W ±0.09~0.11 로 크지 않다.
+        </div>
+        <ol>
+          <li><strong>기준안은 ① 더 가벼운 안</strong>(m<sub>0</sub> 687.7 kg · M<sub>max</sub> 10.696 · h<sub>max</sub> 74.45 km · 중단 2.94 km) 권고. 여유를 조금 더 두려면 ②(+10 kg, M<sub>max</sub> +0.10), 이중램 구간을 길게 보여주는 데모·시험 목적이면 ③(DMRJ M 4.93까지, m<sub>0</sub> 705.5 kg).</li>
+          <li><strong>로켓 비질량(2→4 kg/kN)과 항력(C_D +10 %)을 최우선으로 실측·검증</strong> — 전동펌프 배터리·배관 포함 질량, 공력 DB 의 M 3.5~5.5 C_D(특히 M 4~6 파동항력). 이 둘이 각각 −0.25~−0.31 M 로 가장 큰 단일 위험.</li>
+          <li><strong>DMRJ Isp 곡선 보강</strong> — M 3.5~4.5 구간의 실측(또는 자발화·화염안정화 시험)으로 1,000 s/880 s 가정을 확인. M 3.55 킥 종료 보수는 영향이 작으므로(−0.02~−0.05 M) DMRJ 자발화 여유 확보용으로 채택 가능.</li>
+          <li><strong>소진 시점 여유 확보</strong> — 필요하면 로켓 추진제를 +10~20 kg 더하거나 JP-7 을 늘려 전환 목표를 상향(③ 방식). 이륙 제약 여유(타이어 +43~48 km/h, 중단 +0.46~0.56 km)가 있어 +25 kg 까지는 ③+로켓 4 kg/kN(386 km/h·3.09 km·0.633)으로도 가능하다.</li>
+          <li><strong>재진입 TPS·구조 기준 통일</strong> — 3-DOF 의 R_n 2 mm 열유속(14 MW/m²)을 보수 상한으로 명시하고, 25 mm 둔두 캡 기준(1.43 MW/m²·285 kPa)으로 TPS 질량을 재검증. α 포화 구간(66~75 s)이 유도 오차에 미치는 영향도 별도 확인.</li>
+          <li><strong>다음 장 — 순수 아음속 연소 액체 램제트(LFRJ) 검토</strong>: 이 설계는 DMRJ 를 M 3.5~5.0 에서만 쓴다. 그 창에서 비추력이 더 높은 LFRJ 로 바꾸면 어떤 차이가 나는지는 <a href="p21-ch21.html">별도 장 ②(LFRJ 전환 검토)</a>에서 계산했다 — 같은 기체에서 <strong>M 10.878 · 75.15 km</strong>, 로켓 추진제 +90 kg 까지 줄여도 통과한다.</li>
+        </ol>
+
+        <h2 id="sec8">8. 재현 방법 · 다운로드 · 출처</h2>
+        <p>이 장의 모든 숫자와 그림은 아래 스크립트 두 개로 재현된다(약 50초 + 그림 5초). 3장(<a href="p21-ch12.html">p21-ch12.html</a>)은 변경하지 않았고, 후속 궤적 검토는 이 별도 장(<a href="p21-ch20.html">별도 장 ①</a> · <a href="p21-ch21.html">별도 장 ②</a>)으로 분리했다.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <span class="dl-card__k">Python · 3-DOF 적분기</span>
+            <span class="dl-card__t">ch2_verify_4mode_20270102.py — 정식 4모드 3-DOF 검증·민감도 감사</span>
+            <span class="dl-card__d">Sim4(stage 0~8) · 질량 모델 · 지상 활주 RK4 · 8종 민감도 × 3안 + 참고 가혹 · dt 수렴 점검</span>
+            <span class="dl-card__meta">Python 3 · 표준 라이브러리만 · 약 50초</span>
+            <a class="dl-btn" href="assets/downloads/ch2_verify_4mode_20270102.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">그림 스크립트</span>
+            <span class="dl-card__t">ch2_make_4mode_chart_20270102.py — 그림 20-1 생성</span>
+            <span class="dl-card__d">상단 3패널 h–M 궤적(모드별 색) · 하단 민감도 M_max 막대 + 목표선 M 10.0 · Noto Sans CJK KR</span>
+            <span class="dl-card__meta">matplotlib · 2788×1972 px</span>
+            <a class="dl-btn" href="assets/downloads/ch2_make_4mode_chart_20270102.py" download>스크립트 내려받기</a>
+          </div>
+          <div class="dl-card">
+            <span class="dl-card__k">결과 JSON · 보고서</span>
+            <span class="dl-card__t">ch2_verify_4mode_20270102.json · ch2-4mode-verified-20270102.md</span>
+            <span class="dl-card__d">meta(상수·곡선·한계) · candidates[3](params·nominal·cases[8]·stress·traj) · reference(C3·기준선) · first_pass · convergence</span>
+            <span class="dl-card__meta">UTF-8 JSON 391 KB · Markdown 보고서</span>
+            <a class="dl-btn" href="assets/downloads/ch2_verify_4mode_20270102.json" download>JSON 내려받기</a>
+            <a class="dl-btn" href="assets/downloads/ch2-4mode-verified-20270102.md" download>보고서 내려받기</a>
+          </div>
+        </div>
+        <p class="sources"><strong>이 장의 주요 자료</strong> — <a href="p21-ch10.html">★ 실현형 챌린지 1장(구 10장). [챌린지 2-1] 단일기체 AB 터보젯 TRBCC — 설계점 사이징</a> · <a href="p21-ch11.html">2장(구 11장). [챌린지 2-2] 3-DOF 궤적 검증</a> · <a href="p21-ch12.html">3장(구 12장 · 완결). 닫힌 해 A vs B · 재진입 TPS · TVC ±8° · 재활용 회수</a> · <a href="p21-ch16.html">4장(신설 · 진단). 엔진별 작동 범위 — 마하수 vs 비추력(Isp)</a> · <a href="p21-ch21.html">별도 장 ②. 순수 아음속 연소 액체 램제트(LFRJ) 전환 검토</a> · <a href="p21-ch18.html">★ 비교 3장. 챌린지 1·2 복합사이클 가변 흡입구</a></p>
+        <p class="sources"><strong>문헌 출처 (비추력 곡선·대역)</strong> — Byun &amp; Kim (2026), <em>Aerospace Science and Technology</em> 176, 112144 (DMRJ 실측 · 64 % C₂H₄ + 36 % CH₄ 시험연료) · Byun &amp; Choi (2026), <em>Journal of Propulsion and Power</em> 42(4) 558–573 (같은 시험 · JP-7 LHV 환산 0.917, M 4.0 1,074 s · M 5.0~5.2 ≈ 800 s) · Jin et al. (2024), <em>Experimental Thermal and Fluid Science</em> 111050 (ASARI M 4.0 실측 환산 815~967 s, 경계층 보정 A_eff 0.95 A₄) · X-51A Waverider (2013) JP-7 비행 M 4.83~5.1 ≈ 800 s · J58 실재 기준선(M 0~3.2 · M 3.2 순항 Isp ≈ 1,900 s · 34,000 lbf) · JP-7 자발화 555 K(282 °C) · LHV 43.9 MJ/kg(문헌 환산) · 43.0 MJ/kg(모델).</p>
+      </div>
+
+      <nav class="pager" aria-label="글 이동">
+        <a class="prev" href="p21-ch16.html">
+          <span class="k">이전 글</span>
+          <span class="t">★ 실현형 챌린지 4장(신설 · 진단). [챌린지 2-4] 엔진별 작동 범위 — 마하수 vs 비추력(Isp): J58은 M 3.2까지, 챌린지 2는 M 2.5에서 터보를 끈다</span>
+        </a>
+        <a class="next" href="p21-ch21.html">
+          <span class="k">다음 글</span>
+          <span class="t">★ 실현형 챌린지 별도 장 ②(신설 · 2027-01-02). 순수 아음속 연소 액체 램제트(LFRJ) 전환 검토 — 이중램 대신 M 3.5~5.0 창에서 비추력이 12~25 % 높다</span>
+        </a>
+      </nav>
+
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© 2026 진상욱 · <em>바람과 불의 공학</em> — 열·유체에서 하늘과 우주까지</span>
+    <span><a href="index.html#book-1">제1책</a> · <a href="index.html#book-2">제2책</a> · <a href="index.html#book-3">제3책</a> · <a href="index.html#book-4">제4책</a> · <a href="index.html#book-sup">별책</a> · <a href="index.html#book-subscale">★ 축소형</a> · <a href="index.html#book-fullscale">★ 실현형</a> · <a href="index.html#book-compare">★ 비교</a> · <a href="index.html#outline">1편 목차</a> · <a href="index.html#p18-outline">2편 목차</a> · <a href="index.html#p2-outline">3편 목차</a> · <a href="index.html#p3-outline">4편 목차</a> · <a href="index.html#p14-outline">5편 목차</a> · <a href="index.html#p15-outline">6편 목차</a> · <a href="index.html#sup2-outline">7편 목차</a> · <a href="index.html#p4-outline">8편 목차</a> · <a href="index.html#p9-outline">9편 목차</a> · <a href="index.html#p16-outline">10편 목차</a> · <a href="index.html#p17-outline">11편 목차</a> · <a href="index.html#p20-outline">12편 목차</a> · <a href="index.html#p22-outline">13편 목차</a> · <a href="index.html#p23-outline">14편 목차</a> · <a href="index.html#p24-outline">15편 목차</a> · <a href="index.html#p25-outline">16편 목차</a> · <a href="index.html#p26-outline">17편 목차</a> · <a href="index.html#p27-outline">18편 목차</a> · <a href="index.html#p5-outline">19편 목차</a> · <a href="index.html#p10-outline">20편 목차</a> · <a href="index.html#p28-outline">21편 목차</a> · <a href="index.html#p7-outline">22편 목차</a> · <a href="index.html#sup3-outline">23편 목차</a> · <a href="index.html#p6-outline">24편 목차</a> · <a href="index.html#p11-outline">25편 목차</a> · <a href="index.html#p12-outline">26편 목차</a> · <a href="index.html#p13-outline">27편 목차</a> · <a href="index.html#p21-outline">축소형 목차</a> · <a href="index.html#p21f-outline">실현형 목차</a> · <a href="index.html#p21c-outline">비교 목차</a> · <a href="index.html#sup1-outline">별책 1 목차</a> · <a href="appendix.html">부록 1</a> · <a href="appendix2.html">부록 2</a> · <a href="https://github.com/SangwookJin" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js?v=20261226f"></script>
+</body>
+</html>
